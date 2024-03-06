@@ -19,8 +19,10 @@ const handleLogout = () => {
 <style scoped>
 /* TODO: Remove unnecessary classes after introducing Tailwind */
 .container {
+  width: 100vw;
   display: flex;
   justify-content: flex-end;
+  background-color: blue;
 }
 
 .logo {
