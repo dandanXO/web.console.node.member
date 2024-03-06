@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router'
 </script>
 
 <template>
+  <h1>Landing Page</h1>
   <nav>
     <RouterLink to="/game-1">Game 1</RouterLink>
     <RouterLink to="/game-2">Game 2</RouterLink>
@@ -12,6 +13,10 @@ import { RouterLink } from 'vue-router'
 
 <style scoped>
 /* TODO: Remove unnecessary styles after introducing Tailwind */
+h1 {
+  text-align: center;
+}
+
 nav {
   display: flex;
 }
