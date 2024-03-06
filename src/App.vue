@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
+
+import TopBar from '@/components/TopBar'
 </script>
 
 <template>
-  <!-- TODO: Top bar -->
+  <TopBar />
   <RouterView />
   <!-- TODO: Footer -->
 </template>
