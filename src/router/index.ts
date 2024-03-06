@@ -10,22 +10,22 @@ const router = createRouter({
     {
       path: '/',
       name: 'landing',
-      component: LandingView
+      component: LandingView,
     },
     {
       path: '/game-1',
       name: 'game-1',
-      component: Game1View
+      component: Game1View,
     },
     {
       path: '/game-2',
       name: 'game-2',
-      component: Game2View
+      component: Game2View,
     },
     {
       path: '/game-3',
       name: 'game-3',
-      component: Game3View
+      component: Game3View,
     },
     // TODO: login route
     // TODO: profile route
@@ -37,9 +37,9 @@ const router = createRouter({
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue')
-    }
-  ]
+      component: () => import('../views/AboutView.vue'),
+    },
+  ],
 })
 
 export default router
