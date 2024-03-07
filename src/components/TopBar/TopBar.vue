@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 
+import { useAuthStore } from '@/stores'
+
+const authStore = useAuthStore()
+
 const handleLogout = () => {
-  // TODO: Link up with auth store func
-  console.log('Logout')
+  authStore.logout()
+}
+
+const handleLogin = () => {
+  authStore.login()
 }
 </script>
 
@@ -11,8 +18,13 @@ const handleLogout = () => {
   <div class="container">
     <RouterLink to="/" class="logo">Logo</RouterLink>
 
-    <RouterLink to="/profile">Profile</RouterLink>
-    <button @click="handleLogout">Logout</button>
+    <template v-if="authStore.isLogin">
+      <RouterLink to="/profile">Profile</RouterLink>
+      <button @click="handleLogout">Logout</button>
+    </template>
+    <template v-else>
+      <button @click="handleLogin">Login</button>
+    </template>
   </div>
 </template>
 
