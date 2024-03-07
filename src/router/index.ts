@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import LandingView from '@/views/LandingView.vue'
+import LoginView from '@/views/LoginView.vue'
 import { useAuthStore } from '@/stores'
 
 /**
@@ -16,6 +17,11 @@ const router = createRouter({
       path: '/',
       name: 'landing',
       component: LandingView,
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginView,
     },
     {
       path: '/game-1',
@@ -42,8 +48,8 @@ const router = createRouter({
 })
 
 // Navigation guard
-router.beforeEach(async (to) => {
-  const publicPages = ['']
+router.beforeEach((to) => {
+  const publicPages = ['/login']
   const authRequired = !publicPages.includes(to.path)
   const authStore = useAuthStore()
 
@@ -51,6 +57,8 @@ router.beforeEach(async (to) => {
     authStore.returnUrl = to.fullPath
     return '/login'
   }
+
+  return
 })
 
 export default router
