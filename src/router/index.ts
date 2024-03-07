@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import LandingView from '@/views/LandingView.vue'
+import UserProfileView from '@/views/UserProfileView.vue'
 import Game1View from '@/views/Game1View.vue'
 import Game2View from '@/views/Game2View.vue'
 import Game3View from '@/views/Game3View.vue'
@@ -27,8 +28,12 @@ const router = createRouter({
       name: 'game-3',
       component: Game3View,
     },
+    {
+      path: '/profile',
+      name: 'user-profile',
+      component: UserProfileView,
+    },
     // TODO: login route
-    // TODO: profile route
 
     // TODO: remove this route
     {
