@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
+
 import LandingView from '@/views/LandingView.vue'
+import { useAuthStore } from '@/stores'
 
 /**
  * Use route level code-splitting when a route is not necessary visited.
@@ -37,6 +39,18 @@ const router = createRouter({
     },
     // TODO: login route
   ],
+})
+
+// Navigation guard
+router.beforeEach(async (to) => {
+  const publicPages = ['']
+  const authRequired = !publicPages.includes(to.path)
+  const authStore = useAuthStore()
+
+  if (authRequired && !authStore.user) {
+    authStore.returnUrl = to.fullPath
+    return '/login'
+  }
 })
 
 export default router

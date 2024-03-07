@@ -3,6 +3,8 @@ import { RouterView } from 'vue-router'
 
 import TopBar from '@/components/TopBar'
 import BaseFooter from '@/components/BaseFooter'
+
+// TODO: Call init func in auth store
 </script>
 
 <template>
