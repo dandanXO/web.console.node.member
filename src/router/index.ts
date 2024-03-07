@@ -4,7 +4,7 @@ import LandingView from '@/views/LandingView.vue'
 /**
  * Use route level code-splitting when a route is not necessary visited.
  *
- * (This generates a separate chunk as 'User-Profile.[hash].js' for the route
+ * (This generates a separate chunk as 'Profile.[hash].js' for the route
  * which is lazy-loaded when the route is visited.)
  */
 const router = createRouter({
@@ -32,7 +32,7 @@ const router = createRouter({
     },
     {
       path: '/profile',
-      name: 'user-profile',
+      name: 'profile',
       component: () => import('../views/UserProfileView.vue'),
     },
     // TODO: login route
