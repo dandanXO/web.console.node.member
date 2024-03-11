@@ -14,7 +14,7 @@ export const useAuthStore = defineStore('auth_store', () => {
    * User info placeholder, rename according to business logic.
    * Also need to add the interface for real data structure.
    */
-  const authInfo = ref<any>(JSON.parse(localStorage.getItem('authInfo') || ''))
+  const authInfo = ref<any>(JSON.parse(localStorage.getItem('authInfo') ?? '{}'))
 
   // The url user was at before getting forced logout.
   const returnUrl = ref('')
