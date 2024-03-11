@@ -43,7 +43,6 @@ const router = createRouter({
       name: 'profile',
       component: () => import('../views/UserProfileView.vue'),
     },
-    // TODO: login route
   ],
 })
 
@@ -53,7 +52,7 @@ router.beforeEach((to) => {
   const authRequired = !publicPages.includes(to.path)
   const authStore = useAuthStore()
 
-  if (authRequired && !authStore.user) {
+  if (authRequired && !authStore.authInfo) {
     authStore.returnUrl = to.fullPath
     return '/login'
   }

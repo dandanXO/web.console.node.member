@@ -2,38 +2,47 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
 import router from '@/router'
+import { authenticate } from '@/api'
 
 /**
  * NOTE:
  * Dev phase mock store, implement actual auth related functions later
  */
 export const useAuthStore = defineStore('auth_store', () => {
-  const isLogin = ref(false)
-  const user = ref<any>(null) // FIXME: User info placeholder, rename according to business logic
+  /**
+   * FIXME:
+   * User info placeholder, rename according to business logic.
+   * Also need to add the interface for real data structure.
+   */
+  const authInfo = ref<any>(JSON.parse(localStorage.getItem('authInfo') || ''))
 
   // The url user was at before getting forced logout.
   const returnUrl = ref('')
 
-  const login = () => {
+  const login = async () => {
     console.log('Try login') // FIXME: Remove comment
-    user.value = {
-      name: 'Dave',
-    }
-    isLogin.value = true
 
-    router.push('/')
+    const remoteAuthInfo = await authenticate()
+
+    if (remoteAuthInfo.token && remoteAuthInfo.uid) {
+      authInfo.value = {
+        token: remoteAuthInfo.token,
+        uid: remoteAuthInfo.uid,
+      }
+      localStorage.setItem('authInfo', JSON.stringify(remoteAuthInfo))
+      router.push('/')
+    }
   }
 
   const logout = () => {
     console.log('Try logout') // FIXME: Remove comment
-    user.value = null
-    isLogin.value = false
 
+    authInfo.value = null
+    localStorage.removeItem('authInfo')
     router.push('/login')
   }
 
-  // TODO: Init func
   // TODO: On auth state change callback handling (optional)
 
-  return { isLogin, user, returnUrl, login, logout }
+  return { authInfo, returnUrl, login, logout }
 })

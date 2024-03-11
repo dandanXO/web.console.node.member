@@ -18,7 +18,7 @@ const handleLogin = () => {
   <div class="container">
     <RouterLink to="/" class="logo">Logo</RouterLink>
 
-    <template v-if="authStore.isLogin">
+    <template v-if="authStore.authInfo">
       <RouterLink to="/profile">Profile</RouterLink>
       <button @click="handleLogout">Logout</button>
     </template>
