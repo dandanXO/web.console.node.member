@@ -23,6 +23,7 @@ const headers: Readonly<Record<string, string | boolean>> = {
   'X-Requested-With': 'XMLHttpRequest',
 }
 
+// FIXME: Change according to real api
 const injectToken = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
   try {
     const { user } = useAuthStore()
@@ -65,7 +66,6 @@ class Request {
   }
 
   requestInterceptor(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig {
-    // FIXME: Token handling placeholder, change according to real api
     config = injectToken(config)
 
     return config
