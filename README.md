@@ -31,3 +31,14 @@ npm run build
 ```sh
 npm run lint
 ```
+
+## Folders
+
+- `/api`: api callers
+- `/assets`: static resources
+- `/components`: reusable vue components
+- `/helpers`: contextual functions that contains business logics
+- `/utils`: non-contextual functions that can be imported/removed anywhere anytime
+- `/router`: app's route configs
+- `/stores`: Pinia store related
+- `/views`: UI views
