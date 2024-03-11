@@ -17,42 +17,58 @@ const router = createRouter({
       path: '/',
       name: 'landing',
       component: LandingView,
+      meta: {
+        requiresAuth: true,
+      },
     },
     {
       path: '/login',
       name: 'login',
       component: LoginView,
+      meta: {
+        requiresAuth: false,
+      },
     },
     {
       path: '/game-1',
       name: 'game-1',
       component: () => import('../views/Game1View.vue'),
+      meta: {
+        requiresAuth: true,
+      },
     },
     {
       path: '/game-2',
       name: 'game-2',
       component: () => import('../views/Game2View.vue'),
+      meta: {
+        requiresAuth: true,
+      },
     },
     {
       path: '/game-3',
       name: 'game-3',
       component: () => import('../views/Game3View.vue'),
+      meta: {
+        requiresAuth: true,
+      },
     },
     {
       path: '/profile',
       name: 'profile',
       component: () => import('../views/UserProfileView.vue'),
+      meta: {
+        requiresAuth: true,
+      },
     },
   ],
 })
 
 // Navigation guard
 router.beforeEach((to) => {
-  const publicPages = ['/login']
-  const authRequired = !publicPages.includes(to.path)
   const authStore = useAuthStore()
 
-  if (authRequired && !authStore.authInfo) {
+  if (to.meta.requiresAuth && !authStore.authInfo) {
     authStore.returnUrl = to.fullPath
     return '/login'
   }
