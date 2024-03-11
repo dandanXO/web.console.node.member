@@ -22,15 +22,19 @@ export const useAuthStore = defineStore('auth_store', () => {
   const login = async () => {
     console.log('Try login') // FIXME: Remove comment
 
-    const remoteAuthInfo = await authenticate()
+    try {
+      const remoteAuthInfo = await authenticate()
 
-    if (remoteAuthInfo.token && remoteAuthInfo.uid) {
-      authInfo.value = {
-        token: remoteAuthInfo.token,
-        uid: remoteAuthInfo.uid,
+      if (remoteAuthInfo.token && remoteAuthInfo.uid) {
+        authInfo.value = {
+          token: remoteAuthInfo.token,
+          uid: remoteAuthInfo.uid,
+        }
+        localStorage.setItem('authInfo', JSON.stringify(remoteAuthInfo))
+        router.push('/')
       }
-      localStorage.setItem('authInfo', JSON.stringify(remoteAuthInfo))
-      router.push('/')
+    } catch (err) {
+      // TODO: Add error handling & failed notification
     }
   }
 
