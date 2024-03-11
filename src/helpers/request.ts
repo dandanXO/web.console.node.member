@@ -23,6 +23,11 @@ const headers: Readonly<Record<string, string | boolean>> = {
   'X-Requested-With': 'XMLHttpRequest',
 }
 
+const baseConfig: AxiosRequestConfig = {
+  baseURL: 'https://api.example.com', // FIXME: Use real api host
+  headers,
+}
+
 // FIXME: Change according to real api
 const injectToken = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
   try {
@@ -44,18 +49,15 @@ class Request {
   private instance: AxiosInstance | null = null
 
   private get http(): AxiosInstance {
-    return this.instance != null ? this.instance : this.initHttp()
+    return this.instance != null ? this.instance : this.initHttp(baseConfig)
   }
 
-  constructor() {
-    this.initHttp()
+  constructor(config: AxiosRequestConfig) {
+    this.initHttp(config)
   }
 
-  initHttp() {
-    const http = axios.create({
-      baseURL: 'https://api.example.com', // FIXME: Use real api host
-      headers,
-    })
+  initHttp(config: AxiosRequestConfig) {
+    const http = axios.create(config)
 
     http.interceptors.request.use(this.requestInterceptor)
     http.interceptors.response.use(this.responseInterceptor, this.responseErrorHandler)
@@ -103,7 +105,7 @@ class Request {
       }
     }
 
-    return Promise.reject(response)
+    return Promise.reject(error)
   }
 
   request<T = any, R = AxiosResponse<T>>(config: AxiosRequestConfig): Promise<R> {
@@ -135,4 +137,4 @@ class Request {
   }
 }
 
-export const request = new Request()
+export const request = new Request(baseConfig)
