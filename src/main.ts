@@ -2,6 +2,8 @@ import './assets/base.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import Toast, { type PluginOptions, POSITION } from 'vue-toastification'
+import 'vue-toastification/dist/index.css'
 
 import App from './App.vue'
 import router from './router'
@@ -9,6 +11,11 @@ import router from './router'
 const app = createApp(App)
 
 app.use(router)
+
+const toastOptions: PluginOptions = {
+  position: POSITION.TOP_CENTER, // global default position
+}
+app.use(Toast, toastOptions)
 
 /**
  * 'createPinia()' need to be injected just before app.mount() for devtool to

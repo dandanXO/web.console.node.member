@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useForm } from 'vee-validate'
+import { useToast } from 'vue-toastification'
 
 import { useAuthStore } from '@/stores'
 
@@ -8,8 +9,12 @@ const [account, accountAttrs] = defineField('account')
 const [password, passwordAttrs] = defineField('password')
 
 const { login } = useAuthStore()
+const toast = useToast()
 
 const handleLogin = () => {
+  toast.error('Failed to login', {
+    timeout: 2000,
+  })
   login() // TODO: Pass auth params
 }
 </script>
