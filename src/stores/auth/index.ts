@@ -19,6 +19,7 @@ export const useAuthStore = defineStore('auth_store', () => {
   // The url user was at before getting forced logout.
   const returnUrl = ref('')
 
+  // TODO: Pass auth params
   const login = async () => {
     console.log('Try login') // FIXME: Remove comment
 

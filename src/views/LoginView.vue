@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { useForm } from 'vee-validate'
 
+import { useAuthStore } from '@/stores'
+
 const { values, defineField } = useForm()
 const [account, accountAttrs] = defineField('account')
 const [password, passwordAttrs] = defineField('password')
 
+const { login } = useAuthStore()
+
 const handleLogin = () => {
-  // TODO: Connect to auth store
+  login() // TODO: Pass auth params
 }
 </script>
 <template>
