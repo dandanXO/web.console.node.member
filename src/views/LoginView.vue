@@ -28,7 +28,7 @@ const handleLogin = () => {
     >
       <!-- TODO: Add primary color to Tailwind config #E89900 -->
       <h1
-        class="mb-[40px] py-[7px] pb-[23px] pt-[11px] text-center text-[54px] text-lg font-[700] text-[#E89900]"
+        class="mb-[40px] py-[7px] pb-[23px] pt-[11px] text-center text-[54px] font-[700] leading-normal text-[#E89900]"
       >
         <!-- TODO: Text from i18n -->
         Super Lottery
@@ -43,8 +43,6 @@ const handleLogin = () => {
         <input class="text-black" v-model="password" v-bind="passwordAttrs" type="password" />
       </div>
 
-      <!-- TODO: Add #E89900 as daisyui primary bg color -->
-      <!-- TODO: Add #FFF as daisyui primary text color -->
       <button class="btn btn-primary text-[18px] font-[700] text-white" @click="handleLogin">
         <!-- TODO: Text from i18n -->
         Login

@@ -8,9 +8,12 @@ import BaseFooter from '@/components/BaseFooter'
 </script>
 
 <template>
-  <NavBar v-if="!$route.meta.hideNavbar" />
-  <RouterView />
-  <BaseFooter v-if="!$route.meta.hideFooter" />
+  <!-- TODO: Implement dynamic theme -->
+  <div data-theme="light">
+    <NavBar v-if="!$route.meta.hideNavbar" />
+    <RouterView />
+    <BaseFooter v-if="!$route.meta.hideFooter" />
+  </div>
 </template>
 
 <style>
