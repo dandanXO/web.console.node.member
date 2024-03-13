@@ -22,14 +22,15 @@ const handleLogin = () => {
   <div
     class="flex h-screen w-screen flex-col items-center justify-center gap-3 bg-[url('@/assets/images/bg-img.jpg')] bg-cover bg-center"
   >
+    <!-- TODO: font family Montserrat -->
     <div
       class="card rounded-[20px] bg-gradient-to-b from-white via-gray-300 to-gray-300 p-[50px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
     >
-      <!-- TODO: font family -->
       <!-- TODO: Add primary color to Tailwind config #E89900 -->
       <h1
-        class="my-[7px] mb-[23px] mt-[11px] text-center text-[54px] text-lg font-[700] text-[#E89900]"
+        class="mb-[40px] py-[7px] pb-[23px] pt-[11px] text-center text-[54px] text-lg font-[700] text-[#E89900]"
       >
+        <!-- TODO: Text from i18n -->
         Super Lottery
       </h1>
 
@@ -37,14 +38,17 @@ const handleLogin = () => {
         Account:
         <input class="text-black" v-model="account" v-bind="accountAttrs" type="text" />
       </div>
-      <div class="flex min-w-[250px] justify-between">
+      <div class="mb-[40px] flex min-w-[250px] justify-between">
         Password:
         <input class="text-black" v-model="password" v-bind="passwordAttrs" type="password" />
       </div>
 
-      <button class="btn" @click="handleLogin">Login</button>
-
-      <pre>values: {{ values }}</pre>
+      <!-- TODO: Add #E89900 as daisyui primary bg color -->
+      <!-- TODO: Add #FFF as daisyui primary text color -->
+      <button class="btn btn-primary text-[18px] font-[700] text-white" @click="handleLogin">
+        <!-- TODO: Text from i18n -->
+        Login
+      </button>
     </div>
   </div>
 </template>
