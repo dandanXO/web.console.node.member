@@ -8,9 +8,9 @@ import BaseFooter from '@/components/BaseFooter'
 </script>
 
 <template>
-  <TopBar />
+  <TopBar v-if="!$route.meta.hideNavbar" />
   <RouterView />
-  <BaseFooter />
+  <BaseFooter v-if="!$route.meta.hideFooter" />
 </template>
 
 <style>

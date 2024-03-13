@@ -27,6 +27,8 @@ const router = createRouter({
       component: LoginView,
       meta: {
         requiresAuth: false,
+        hideNavbar: true,
+        hideFooter: true,
       },
     },
     {
