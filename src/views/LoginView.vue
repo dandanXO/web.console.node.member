@@ -25,7 +25,13 @@ const handleLogin = () => {
     <div
       class="card rounded-[20px] bg-gradient-to-b from-white via-gray-300 to-gray-300 p-[50px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
     >
-      <h1 class="text-lg">Login Page</h1>
+      <!-- TODO: font family -->
+      <!-- TODO: Add primary color to Tailwind config #E89900 -->
+      <h1
+        class="my-[7px] mb-[23px] mt-[11px] text-center text-[54px] text-lg font-[700] text-[#E89900]"
+      >
+        Super Lottery
+      </h1>
 
       <div class="flex min-w-[250px] justify-between">
         Account:
