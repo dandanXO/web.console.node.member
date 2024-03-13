@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 
-import TopBar from '@/components/TopBar'
+import NavBar from '@/components/NavBar'
 import BaseFooter from '@/components/BaseFooter'
 
 // TODO: Call init func in auth store
 </script>
 
 <template>
-  <TopBar v-if="!$route.meta.hideNavbar" />
+  <NavBar v-if="!$route.meta.hideNavbar" />
   <RouterView />
   <BaseFooter v-if="!$route.meta.hideFooter" />
 </template>
