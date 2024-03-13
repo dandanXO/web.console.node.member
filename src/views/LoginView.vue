@@ -19,7 +19,9 @@ const handleLogin = () => {
 }
 </script>
 <template>
-  <div class="flex flex-col gap-3 items-start">
+  <div
+    class="flex h-screen w-screen flex-col items-center justify-center gap-3 bg-[url('@/assets/images/bg-img.jpg')] bg-cover bg-center"
+  >
     <h1 class="text-lg">Login Page</h1>
 
     <div class="flex min-w-[250px] justify-between">
