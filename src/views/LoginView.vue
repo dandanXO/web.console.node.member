@@ -34,14 +34,23 @@ const handleLogin = () => {
         Super Lottery
       </h1>
 
-      <div class="flex min-w-[250px] justify-between">
-        Account:
-        <input class="text-black" v-model="account" v-bind="accountAttrs" type="text" />
-      </div>
-      <div class="mb-[40px] flex min-w-[250px] justify-between">
-        Password:
-        <input class="text-black" v-model="password" v-bind="passwordAttrs" type="password" />
-      </div>
+      <!-- TODO: placeholder from i18n -->
+      <input
+        className="input input-bordered w-full text-black mb-[20px] border-none focus:outline-none"
+        type="text"
+        placeholder="帳號"
+        v-model="account"
+        v-bind="accountAttrs"
+      />
+
+      <!-- TODO: placeholder from i18n -->
+      <input
+        className="input input-bordered w-full text-black mb-[40px] border-none focus:outline-none"
+        type="password"
+        placeholder="密碼"
+        v-model="password"
+        v-bind="passwordAttrs"
+      />
 
       <button class="btn btn-primary text-[18px] font-[700] text-white" @click="handleLogin">
         <!-- TODO: Text from i18n -->
