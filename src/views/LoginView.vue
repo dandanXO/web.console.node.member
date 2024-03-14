@@ -12,7 +12,8 @@ const { login } = useAuthStore()
 const toast = useToast()
 
 const handleLogin = () => {
-  toast.error('Failed to login', {
+  // TODO: Text from i18n (SL-44)
+  toast.error('登入失敗', {
     timeout: 2000,
   })
   login() // TODO: Pass auth params
@@ -30,11 +31,11 @@ const handleLogin = () => {
       <h1
         class="mb-[40px] py-[7px] pb-[23px] pt-[11px] text-center text-[54px] font-[700] leading-normal text-[#E89900]"
       >
-        <!-- TODO: Text from i18n -->
+        <!-- TODO: Text from i18n (SL-44) -->
         Super Lottery
       </h1>
 
-      <!-- TODO: placeholder from i18n -->
+      <!-- TODO: placeholder from i18n (SL-44) -->
       <input
         className="input input-bordered w-full text-black mb-[20px] border-none focus:outline-none"
         type="text"
@@ -43,7 +44,7 @@ const handleLogin = () => {
         v-bind="accountAttrs"
       />
 
-      <!-- TODO: placeholder from i18n -->
+      <!-- TODO: placeholder from i18n (SL-44) -->
       <input
         className="input input-bordered w-full text-black mb-[40px] border-none focus:outline-none"
         type="password"
@@ -53,7 +54,7 @@ const handleLogin = () => {
       />
 
       <button class="btn btn-primary text-[18px] font-[700] text-white" @click="handleLogin">
-        <!-- TODO: Text from i18n -->
+        <!-- TODO: Text from i18n (SL-44) -->
         Login
       </button>
     </div>
