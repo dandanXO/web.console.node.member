@@ -25,9 +25,8 @@ const handleLogin = () => {
     <div
       class="card rounded-[20px] bg-gradient-to-b from-white via-gray-300 to-gray-300 p-[50px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
     >
-      <!-- TODO: Add primary color to Tailwind config #E89900 -->
       <h1
-        class="mb-[40px] py-[7px] pb-[23px] pt-[11px] text-center text-[54px] font-[700] leading-normal text-[#E89900]"
+        class="text-main-900 mb-[40px] py-[7px] pb-[23px] pt-[11px] text-center text-[54px] font-[700] leading-normal"
       >
         <!-- TODO: Text from i18n (SL-44) -->
         Super Lottery
@@ -35,7 +34,7 @@ const handleLogin = () => {
 
       <!-- TODO: placeholder from i18n (SL-44) -->
       <input
-        className="input input-bordered w-full text-black mb-[20px] border-none focus:outline-none"
+        className="input input-bordered w-full placeholder:text-txt-placeholder text-black mb-[20px] border-none focus:outline-1 focus:outline-offset-[1px] focus:outline-wave-blue"
         type="text"
         placeholder="帳號"
         v-model="account"
@@ -44,14 +43,17 @@ const handleLogin = () => {
 
       <!-- TODO: placeholder from i18n (SL-44) -->
       <input
-        className="input input-bordered w-full text-black mb-[40px] border-none focus:outline-none"
+        className="input input-bordered w-full placeholder:text-txt-placeholder text-black mb-[40px] border-none focus:outline-1 focus:outline-offset-[1px] focus:outline-wave-blue"
         type="password"
         placeholder="密碼"
         v-model="password"
         v-bind="passwordAttrs"
       />
 
-      <button class="btn btn-primary text-[18px] font-[700] text-white" @click="handleLogin">
+      <button
+        class="hover:bg-main-700 hover:border-main-700 btn btn-primary text-[18px] font-[700] text-white"
+        @click="handleLogin"
+      >
         <!-- TODO: Text from i18n (SL-44) -->
         Login
       </button>

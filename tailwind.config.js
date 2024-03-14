@@ -6,7 +6,15 @@ export default {
   purge: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   content: [],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        'main-700': '#F8AF3E',
+        'main-900': '#E89900',
+        'wave-blue': '#3F78CE',
+        'txt-base': '#666',
+        'txt-placeholder': 'rgba(102,102,102,0.6)',
+      },
+    },
   },
   plugins: [daisyui],
   daisyui: {

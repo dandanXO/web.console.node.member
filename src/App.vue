@@ -18,12 +18,6 @@ import BaseFooter from '@/components/BaseFooter'
 
 <!-- Global styles -->
 <style lang="scss">
-$base-font-size: 10px; // 1rem = 10px
-
-html {
-  font-size: $base-font-size;
-}
-
 #app {
   display: flex;
   flex-direction: column;
