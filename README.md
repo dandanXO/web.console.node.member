@@ -7,6 +7,7 @@
 - [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin)
 - [PostCSS Language Support](https://marketplace.visualstudio.com/items?itemName=csstools.postcss)
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
+- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 
 ## Project Setup
 
@@ -32,13 +33,13 @@ npm run build
 npm run lint
 ```
 
-## Folders
+## Directories
 
 - `/api`: api callers
 - `/assets`: static resources
 - `/components`: reusable vue components
 - `/helpers`: contextual functions that contains business logics
-- `/utils`: non-contextual functions that can be imported/removed anywhere anytime
+- `/utils`: non-contextual functions that can be used anywhere anytime
 - `/router`: app's route configs
 - `/stores`: Pinia store related
 - `/views`: UI views
