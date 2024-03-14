@@ -16,6 +16,7 @@ import BaseFooter from '@/components/BaseFooter'
   </div>
 </template>
 
+<!-- Global styles -->
 <style>
 #app {
   display: flex;
@@ -35,4 +36,18 @@ a,
 a:hover {
   background-color: hsla(160, 100%, 37%, 0.2);
 }
+
+/* Toast global styles overrides start */
+.Vue-Toastification__toast {
+  border: 1px solid white;
+  text-align: center;
+  border-radius: 20px;
+}
+
+@media only screen and (min-width: 600px) {
+  .Vue-Toastification__container .top-center {
+    top: 2em;
+  }
+}
+/* Toast global styles overrides end */
 </style>

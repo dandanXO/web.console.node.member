@@ -13,9 +13,7 @@ const toast = useToast()
 
 const handleLogin = () => {
   // TODO: Text from i18n (SL-44)
-  toast.error('登入失敗', {
-    timeout: 2000,
-  })
+  toast.error('登入失敗')
   login() // TODO: Pass auth params
 }
 </script>
