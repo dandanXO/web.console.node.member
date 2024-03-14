@@ -17,7 +17,13 @@ import BaseFooter from '@/components/BaseFooter'
 </template>
 
 <!-- Global styles -->
-<style>
+<style lang="scss">
+$base-font-size: 10px; // 1rem = 10px
+
+html {
+  font-size: $base-font-size;
+}
+
 #app {
   display: flex;
   flex-direction: column;
