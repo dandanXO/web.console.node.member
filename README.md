@@ -43,3 +43,7 @@ npm run lint
 - `/router`: app's route configs
 - `/stores`: Pinia store related
 - `/views`: UI views
+
+## Development
+
+- Styling: CSS/SCSS, [Tailwind](https://tailwindcss.com/), [Daisyui](https://daisyui.com/)
