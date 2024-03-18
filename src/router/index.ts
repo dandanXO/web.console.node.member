@@ -70,7 +70,7 @@ const router = createRouter({
 router.beforeEach((to) => {
   const authStore = useAuthStore()
 
-  if (to.meta.requiresAuth && !authStore.authInfo) {
+  if (to.meta.requiresAuth && !authStore.isLogin) {
     authStore.returnUrl = to.fullPath
     return '/login'
   }
