@@ -30,15 +30,13 @@ const baseConfig: AxiosRequestConfig = {
   headers,
 }
 
-// FIXME: Change according to real api
 const injectToken = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
   try {
-    const { authInfo } = useAuthStore()
-    const isLoggedIn = !!authInfo?.token
+    const { isLogin, authToken } = useAuthStore()
     const isApiUrl = config.url?.startsWith('https://api.example.com') // FIXME: Use real api host
 
-    if (isLoggedIn && isApiUrl) {
-      config.headers.Authorization = `Bearer ${authInfo.token}`
+    if (isLogin && isApiUrl) {
+      config.headers.Authorization = `Bearer ${authToken}`
     }
 
     return config
