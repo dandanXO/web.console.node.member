@@ -1,37 +1,41 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
 import router from '@/router'
 import { authenticate } from '@/api'
+import { type UserCredentials, type UserInfo } from '@/types'
+import { localStorageKeys } from '@/utils/constants'
 
-/**
- * NOTE:
- * Dev phase mock store, implement actual auth related functions later
- */
 export const useAuthStore = defineStore('auth_store', () => {
-  /**
-   * FIXME:
-   * User info placeholder, rename according to business logic.
-   * Also need to add the interface for real data structure.
-   */
-  const authInfo = ref<any>(JSON.parse(localStorage.getItem('authInfo') ?? '{}'))
+  const userInfo = ref<UserInfo | null>(
+    JSON.parse(localStorage.getItem(localStorageKeys.userInfo) ?? '{}'),
+  )
+  const authToken = ref<string | null>(
+    JSON.parse(localStorage.getItem(localStorageKeys.authToken) ?? '{}'),
+  )
+  const isLogin = computed<Boolean>(() => !!(userInfo.value && authToken.value))
 
   // The url user was at before getting forced logout.
   const returnUrl = ref('')
 
-  // TODO: Pass auth params
-  const login = async () => {
-    console.log('Try login') // FIXME: Remove comment
-
+  const login = async ({ password, username }: UserCredentials) => {
     try {
-      const remoteAuthInfo = await authenticate()
+      const authenticateRes = await authenticate({
+        user: {
+          username,
+          password,
+        },
+        agent: '', // TODO: Get agent at login function
+      })
+      const token = authenticateRes.msg?.token
+      const user = authenticateRes.msg?.user
+      const uid = user?.id
 
-      if (remoteAuthInfo.token && remoteAuthInfo.uid) {
-        authInfo.value = {
-          token: remoteAuthInfo.token,
-          uid: remoteAuthInfo.uid,
-        }
-        localStorage.setItem('authInfo', JSON.stringify(remoteAuthInfo))
+      if (token && uid) {
+        userInfo.value = user
+        authToken.value = token
+        localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(userInfo))
+        localStorage.setItem(localStorageKeys.authToken, token)
         router.push('/')
       }
     } catch (err) {
@@ -40,14 +44,12 @@ export const useAuthStore = defineStore('auth_store', () => {
   }
 
   const logout = () => {
-    console.log('Try logout') // FIXME: Remove comment
-
-    authInfo.value = null
-    localStorage.removeItem('authInfo')
+    userInfo.value = null
+    authToken.value = null
+    localStorage.removeItem(localStorageKeys.userInfo)
+    localStorage.removeItem(localStorageKeys.authToken)
     router.push('/login')
   }
 
-  // TODO: On auth state change callback handling (optional)
-
-  return { authInfo, returnUrl, login, logout }
+  return { userInfo, authToken, isLogin, returnUrl, login, logout }
 })
