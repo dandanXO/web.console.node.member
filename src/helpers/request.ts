@@ -8,10 +8,12 @@ import axios, {
 
 import { useAuthStore } from '@/stores'
 
+/**
+ * 狀態代碼除了非服務管理代碼 (404, 500), 其餘皆回覆 (200);
+ * 前端對應錯誤碼對照表進行錯誤處理 (參考: 內接文件)
+ */
 enum StatusCode {
-  Unauthorized = 401,
-  Forbidden = 403,
-  TooManyRequests = 429,
+  NotFound = 404,
   InternalServerError = 500,
 }
 
@@ -74,7 +76,7 @@ class Request {
   }
 
   responseInterceptor(response: AxiosResponse): AxiosResponse {
-    // TODO: Do something
+    // TODO: 參考錯誤碼對照表進行錯誤處理 (e.g., logout when necessary)
     return response
   }
 
@@ -84,23 +86,14 @@ class Request {
    */
   responseErrorHandler(error: AxiosError): Promise<AxiosError> {
     const { response } = error
-    const { logout } = useAuthStore()
 
     switch (response?.status) {
       case StatusCode.InternalServerError: {
         // Handle InternalServerError
         break
       }
-      case StatusCode.Forbidden: {
-        logout() // TODO: Check doc for real handling mechanism
-        break
-      }
-      case StatusCode.Unauthorized: {
-        logout() // TODO: Check doc for real handling mechanism
-        break
-      }
-      case StatusCode.TooManyRequests: {
-        // Handle TooManyRequests
+      case StatusCode.NotFound: {
+        // Handle NotFound
         break
       }
     }
