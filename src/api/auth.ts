@@ -1,5 +1,5 @@
 import { request } from '@/helpers/request'
-import { type BaseResponse, type UserCredentials } from '@/types'
+import { type BaseResponse, type UserCredentials, type UserInfo } from '@/types'
 
 interface AuthRequest {
   user: UserCredentials
@@ -7,7 +7,8 @@ interface AuthRequest {
 }
 
 interface AuthResponseMsg {
-  id: string
+  user: UserInfo
+  token: string
 }
 
 type AuthResponse = BaseResponse<AuthResponseMsg>
