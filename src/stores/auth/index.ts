@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import { useToast } from 'vue-toastification'
 
 import router from '@/router'
 import { authenticate } from '@/api'
@@ -17,6 +18,8 @@ export const useAuthStore = defineStore('auth_store', () => {
 
   // The url user was at before getting forced logout.
   const returnUrl = ref('')
+
+  const toast = useToast()
 
   const login = async ({ password, username }: UserCredentials) => {
     try {
@@ -39,7 +42,7 @@ export const useAuthStore = defineStore('auth_store', () => {
         router.push('/')
       }
     } catch (err) {
-      // TODO: Add error handling & failed notification
+      toast.error('登入失敗') // TODO: Text from i18n (SL-44)
     }
   }
 

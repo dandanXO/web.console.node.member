@@ -1,34 +1,41 @@
 <script setup lang="ts">
 import { useForm } from 'vee-validate'
-import { useToast } from 'vue-toastification'
+import { object, string } from 'yup'
 
 import { useAuthStore } from '@/stores'
 
-const { values, defineField } = useForm()
+const { defineField, handleSubmit } = useForm({
+  validationSchema: object({
+    username: string().required(),
+    password: string().required(),
+  }),
+})
 const [username, usernameAttrs] = defineField('username')
 const [password, passwordAttrs] = defineField('password')
 
 const { login } = useAuthStore()
-const toast = useToast()
 
-const handleLogin = () => {
-  // TODO: Add form validation here, if failed show following toast
-  // TODO: Text from i18n (SL-44)
-  toast.error('登入失敗')
-
-  login({
-    username: values.username,
-    password: values.password,
-  })
-}
+// handleSubmit automatically prevent the default submission of the form
+const handleLogin = handleSubmit(
+  (values) => {
+    login({
+      username: values.username,
+      password: values.password,
+    })
+  },
+  ({ errors }) => {
+    // TODO: Form errors handling
+  },
+)
 </script>
 <template>
   <div
     class="flex h-screen w-screen flex-col items-center justify-center gap-3 bg-[url('@/assets/images/bg-img.jpg')] bg-cover bg-center"
   >
     <!-- TODO: font family Montserrat -->
-    <div
+    <form
       class="card rounded-[20px] bg-gradient-to-b from-white via-gray-300 to-gray-300 p-[50px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
+      @submit="handleLogin"
     >
       <h1
         class="text-main-900 mb-[40px] py-[7px] pb-[23px] pt-[11px] text-center text-[54px] font-[700] leading-normal"
@@ -57,11 +64,11 @@ const handleLogin = () => {
 
       <button
         class="hover:bg-main-700 hover:border-main-700 btn btn-primary text-[18px] font-[700] text-white"
-        @click="handleLogin"
+        type="submit"
       >
         <!-- TODO: Text from i18n (SL-44) -->
         Login
       </button>
-    </div>
+    </form>
   </div>
 </template>
