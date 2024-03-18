@@ -5,16 +5,21 @@ import { useToast } from 'vue-toastification'
 import { useAuthStore } from '@/stores'
 
 const { values, defineField } = useForm()
-const [account, accountAttrs] = defineField('account')
+const [username, usernameAttrs] = defineField('username')
 const [password, passwordAttrs] = defineField('password')
 
 const { login } = useAuthStore()
 const toast = useToast()
 
 const handleLogin = () => {
+  // TODO: Add form validation here, if failed show following toast
   // TODO: Text from i18n (SL-44)
   toast.error('登入失敗')
-  login() // TODO: Pass auth params
+
+  login({
+    username: values.username,
+    password: values.password,
+  })
 }
 </script>
 <template>
@@ -37,8 +42,8 @@ const handleLogin = () => {
         className="input input-bordered w-full placeholder:text-txt-placeholder text-black mb-[20px] border-none focus:outline-1 focus:outline-offset-[1px] focus:outline-wave-blue"
         type="text"
         placeholder="帳號"
-        v-model="account"
-        v-bind="accountAttrs"
+        v-model="username"
+        v-bind="usernameAttrs"
       />
 
       <!-- TODO: placeholder from i18n (SL-44) -->
