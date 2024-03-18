@@ -1,13 +1,8 @@
 import { request } from '@/helpers/request'
-import { type BaseResponse } from './types'
-
-interface Credentials {
-  username: string
-  password: string
-}
+import { type BaseResponse, type UserCredentials } from '@/types'
 
 interface AuthRequest {
-  user: Credentials
+  user: UserCredentials
   agent: string
 }
 
