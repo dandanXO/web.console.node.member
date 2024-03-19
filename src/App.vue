@@ -3,8 +3,17 @@ import { RouterView } from 'vue-router'
 
 import NavBar from '@/components/NavBar'
 import BaseFooter from '@/components/BaseFooter'
+import { useGameStore, useConnectionStore } from '@/stores'
+import { socket } from '@/helpers/socket'
 
-// TODO: Call init func in auth store
+const gameStore = useGameStore()
+const connectionStore = useConnectionStore()
+
+// remove any existing listeners (after a hot module replacement)
+socket.off()
+
+gameStore.bindEvents()
+connectionStore.bindEvents()
 </script>
 
 <template>
