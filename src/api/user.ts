@@ -1,4 +1,4 @@
-import { request } from '@/helpers/request'
+import { http } from '@/helpers/http'
 
 type UserInfo = {
   id: string
@@ -7,5 +7,5 @@ type UserInfo = {
 
 // FIXME: Dev phase placeholder
 export const fetchUserInfo = async () => {
-  return (await request.get<UserInfo>('/user')).data
+  return (await http.get<UserInfo>('/user')).data
 }

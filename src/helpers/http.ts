@@ -45,7 +45,7 @@ const injectToken = (config: InternalAxiosRequestConfig): InternalAxiosRequestCo
   }
 }
 
-class Request {
+class Http {
   private instance: AxiosInstance | null = null
 
   private get http(): AxiosInstance {
@@ -134,4 +134,4 @@ class Request {
   }
 }
 
-export const request = new Request(baseConfig)
+export const http = new Http(baseConfig)
