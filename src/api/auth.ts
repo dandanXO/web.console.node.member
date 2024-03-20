@@ -1,5 +1,5 @@
 import { http } from '@/helpers/http'
-import { type BaseResponse, type UserCredentials, type UserInfo } from '@/types'
+import type { BaseResponse, UserCredentials, UserInfo } from '@/types'
 
 interface AuthRequest {
   user: UserCredentials
