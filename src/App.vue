@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 
 import NavBar from '@/components/NavBar'
@@ -9,11 +10,17 @@ import { socket } from '@/helpers/socket'
 const gameStore = useGameStore()
 const connectionStore = useConnectionStore()
 
-// remove any existing listeners (after a hot module replacement)
-socket.off()
+const bindStoresSocketEvents = () => {
+  gameStore.bindEvents()
+  connectionStore.bindEvents()
+}
 
-gameStore.bindEvents()
-connectionStore.bindEvents()
+onMounted(() => {
+  // remove any existing listeners (after a hot module replacement)
+  socket.off()
+
+  bindStoresSocketEvents()
+})
 </script>
 
 <template>
