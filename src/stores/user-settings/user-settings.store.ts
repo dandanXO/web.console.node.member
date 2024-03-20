@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
+import { useI18n } from 'vue-i18n'
 
 import { localStorageKeys } from '@/utils/constants'
 
@@ -13,7 +14,7 @@ export const useUserSettingsStore = defineStore('settings', () => {
   const designTheme = ref<DesignTheme>(
     (localStorage.getItem(localStorageKeys.userSettingsTheme) as DesignTheme) || DesignTheme.modern,
   )
-  const lang = ref('cn')
+  const { locale } = useI18n()
 
   const toggleDesignTheme = () => {
     designTheme.value =
@@ -21,5 +22,9 @@ export const useUserSettingsStore = defineStore('settings', () => {
     localStorage.setItem(localStorageKeys.userSettingsTheme, designTheme.value)
   }
 
-  return { designTheme, lang, toggleDesignTheme }
+  const switchLocale = (newLocale: string) => {
+    locale.value = newLocale
+  }
+
+  return { designTheme, locale, toggleDesignTheme, switchLocale }
 })
