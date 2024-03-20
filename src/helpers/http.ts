@@ -103,11 +103,8 @@ class Http {
     return this.http.request(config)
   }
 
-  get<T = any, R = AxiosResponse<T>>(
-    url: string,
-    config?: AxiosRequestConfig,
-  ): Promise<AxiosResponse<R>> {
-    return this.http.get<T, AxiosResponse<R>>(url, config)
+  get<T = any>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    return this.http.get<T>(url, config)
   }
 
   post<T = any, R = AxiosResponse<T>>(
