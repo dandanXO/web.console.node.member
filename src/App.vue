@@ -4,11 +4,12 @@ import { RouterView } from 'vue-router'
 
 import NavBar from '@/components/NavBar'
 import BaseFooter from '@/components/BaseFooter'
-import { useGameStore, useConnectionStore } from '@/stores'
+import { useGameStore, useConnectionStore, useSiteSettingsStore } from '@/stores'
 import { socket } from '@/helpers/socket'
 
 const gameStore = useGameStore()
 const connectionStore = useConnectionStore()
+const { initSiteSettings } = useSiteSettingsStore()
 
 const bindStoresSocketEvents = () => {
   gameStore.bindEvents()
@@ -20,6 +21,8 @@ onMounted(() => {
   socket.off()
 
   bindStoresSocketEvents()
+
+  initSiteSettings()
 })
 </script>
 
