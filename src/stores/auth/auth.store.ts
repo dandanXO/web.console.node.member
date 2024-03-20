@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useToast } from 'vue-toastification'
+import { useI18n } from 'vue-i18n'
 
 import router from '@/router'
 import { authenticate } from '@/api'
@@ -20,6 +21,7 @@ export const useAuthStore = defineStore('auth', () => {
   const returnUrl = ref('')
 
   const toast = useToast()
+  const { t } = useI18n()
 
   const login = async ({ password, username }: UserCredentials) => {
     try {
@@ -42,7 +44,7 @@ export const useAuthStore = defineStore('auth', () => {
         router.push('/')
       }
     } catch (err) {
-      toast.error('登入失敗') // TODO: Text from i18n (SL-44)
+      toast.error(t('login.loginFailedToast'))
     }
   }
 

@@ -24,8 +24,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- TODO: Implement dynamic theme -->
-  <div data-theme="light">
+  <div>
     <NavBar v-if="!$route.meta.hideNavbar" />
     <RouterView />
     <BaseFooter v-if="!$route.meta.hideFooter" />
