@@ -7,7 +7,7 @@ import { authenticate } from '@/api'
 import { type UserCredentials, type UserInfo } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
 
-export const useAuthStore = defineStore('auth_store', () => {
+export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
     JSON.parse(localStorage.getItem(localStorageKeys.userInfo) ?? '{}'),
   )

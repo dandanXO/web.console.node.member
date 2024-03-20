@@ -7,7 +7,7 @@ import { socket } from '@/helpers/socket'
  * NOTE:
  * Dev phase mock store, implement actual game related data logic later
  */
-export const useGameStore = defineStore('game_store', () => {
+export const useGameStore = defineStore('game', () => {
   const ballNumber = ref<Number | null>(null) // FIXME: Mock data from web socket utils
   const ballList = ref<Number[]>([]) // FIXME: Mock data from web socket utils
 
