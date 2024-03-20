@@ -1,0 +1,9 @@
+{
+  "login": {
+    "title": "Super Lottery",
+    "account": "帳號",
+    "password": "密碼",
+    "loginBtn": "Login",
+    "loginFailedToast": "登入失敗"
+  }
+}
