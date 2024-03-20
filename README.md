@@ -46,4 +46,14 @@ npm run lint
 
 ## Development
 
-- Styling: CSS/SCSS, [Tailwind](https://tailwindcss.com/), [Daisyui](https://daisyui.com/)
+### Styling
+
+- [TailwindCSS](https://tailwindcss.com/) for basic styling
+- [Daisyui](https://daisyui.com/) as UIKit
+- Use scoped CSS/SCSS under SFC for edge case styles handling
+- Global styles at `src/assets/styles/base.css`
+
+### i18n ([vue-i18n](https://vue-i18n.intlify.dev/))
+
+- Add language json files under `src/assets/languages/{lang}`
+- Register messages map in `src/assets/languages/index.ts`, `messages` object
