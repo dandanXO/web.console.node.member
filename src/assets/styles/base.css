@@ -119,3 +119,17 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Toast global styles overrides start */
+.Vue-Toastification__toast {
+  border: 1px solid white;
+  text-align: center;
+  border-radius: 20px;
+}
+
+@media only screen and (min-width: 600px) {
+  .Vue-Toastification__container .top-center {
+    top: 2em;
+  }
+}
+/* Toast global styles overrides end */

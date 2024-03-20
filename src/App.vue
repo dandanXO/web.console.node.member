@@ -31,39 +31,3 @@ onMounted(() => {
     <BaseFooter v-if="!$route.meta.hideFooter" />
   </div>
 </template>
-
-<!-- Global styles -->
-<style lang="scss">
-#app {
-  display: flex;
-  flex-direction: column;
-  font-weight: normal;
-  min-height: 100vh;
-}
-
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-a:hover {
-  background-color: hsla(160, 100%, 37%, 0.2);
-}
-
-/* Toast global styles overrides start */
-.Vue-Toastification__toast {
-  border: 1px solid white;
-  text-align: center;
-  border-radius: 20px;
-}
-
-@media only screen and (min-width: 600px) {
-  .Vue-Toastification__container .top-center {
-    top: 2em;
-  }
-}
-/* Toast global styles overrides end */
-</style>
