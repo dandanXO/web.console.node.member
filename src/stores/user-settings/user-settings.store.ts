@@ -10,7 +10,7 @@ enum DesignTheme {
   old = 'old',
 }
 
-export const useUserSettingsStore = defineStore('settings', () => {
+export const useUserSettingsStore = defineStore('user-settings', () => {
   const designTheme = ref<DesignTheme>(
     (localStorage.getItem(localStorageKeys.userSettingsTheme) as DesignTheme) || DesignTheme.modern,
   )
