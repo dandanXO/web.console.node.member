@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import LandingView from '@/views/LandingView.vue'
+import LobbyView from '@/views/LobbyView.vue'
 import LoginView from '@/views/LoginView.vue'
 import { useAuthStore } from '@/stores'
 
@@ -15,8 +15,8 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'landing',
-      component: LandingView,
+      name: 'lobby',
+      component: LobbyView,
       meta: {
         requiresAuth: true,
       },

@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 
 <template>
   <div class="container">
-    <h1>Landing Page</h1>
+    <h1>Lobby</h1>
     <nav>
       <RouterLink to="/game-1">Game 1</RouterLink>
       <RouterLink to="/game-2">Game 2</RouterLink>
