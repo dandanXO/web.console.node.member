@@ -15,4 +15,5 @@ publish:
 	docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build'; \
 	cd ../../deploy.web.console.node.member; \
 	git checkout $$BRANCH; \
+	rm -rf ./dist; \
 	mv ../web.console.node.member/dist .
