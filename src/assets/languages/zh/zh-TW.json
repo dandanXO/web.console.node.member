@@ -8,5 +8,8 @@
   },
   "navbar": {
     "logout": "登出"
+  },
+  "footer": {
+    "copyright": "Copyright © 2024 This site. All rights reserved."
   }
 }
