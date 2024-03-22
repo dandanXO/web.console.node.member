@@ -1,0 +1,14 @@
+version: "3.4"
+
+services:
+
+  node:
+    image: super-lottery-node
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    container_name: super-lottery-web-console-node-member
+    restart: always
+    volumes:
+      - ../:/app
+    command: tail -f /dev/null
