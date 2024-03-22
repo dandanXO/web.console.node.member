@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
-
 import { useAuthStore } from '@/stores'
 
 const authStore = useAuthStore()
@@ -11,24 +9,24 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <div class="container">
-    <RouterLink to="/" class="logo">Logo</RouterLink>
+  <div
+    class="flex w-screen justify-end gap-4 bg-blue-600 bg-main-900 px-6 py-1 text-[14px] text-white"
+  >
+    <!-- TODO: Fetch marquee content from API -->
+    <div class="mr-auto">最新公告跑馬燈</div>
 
-    <RouterLink to="/profile">Profile</RouterLink>
-    <button @click="handleLogout">Logout</button>
+    <!-- TODO: Fetch host UTC and transfer from local Date -->
+    <div>站台時間</div>
+
+    <!-- TODO: Need locale API, use user-settings store for local storage base info -->
+    <div>多國語系 Button</div>
+
+    <!-- TODO: Mobile mode -->
+    <div>Mobile Switch Button</div>
+
+    <!-- TODO: Button CSS -->
+    <button @click="handleLogout">
+      {{ $t('navbar.logout') }}
+    </button>
   </div>
 </template>
-
-<style scoped>
-/* TODO: Remove unnecessary classes after introducing Tailwind */
-.container {
-  width: 100vw;
-  display: flex;
-  justify-content: flex-end;
-  background-color: blue;
-}
-
-.logo {
-  margin-right: auto;
-}
-</style>
