@@ -12,6 +12,7 @@ export default {
         'main-900': '#E89900',
         'wave-blue': '#3F78CE',
         'txt-base': '#666',
+        'txt-tit': '#333',
         'txt-placeholder': 'rgba(102,102,102,0.6)',
       },
     },

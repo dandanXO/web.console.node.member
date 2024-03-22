@@ -11,5 +11,12 @@
   },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
+  },
+  "lobby": {
+    "kickOffResult": "開球結果",
+    "report": "報表",
+    "ledger": "總帳",
+    "gameRules": "玩法規則",
+    "announcements": "平台公告"
   }
 }
