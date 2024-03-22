@@ -22,7 +22,8 @@ onMounted(() => {
 
   bindStoresSocketEvents()
 
-  initSiteSettings()
+  // FIXME: reenable when API is ready
+  // initSiteSettings()
 })
 </script>
 

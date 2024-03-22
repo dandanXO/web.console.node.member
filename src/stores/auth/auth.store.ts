@@ -25,6 +25,10 @@ export const useAuthStore = defineStore('auth', () => {
 
   const login = async ({ password, username }: UserCredentials) => {
     try {
+      // FIXME: Bypass authenticate API call before API is ready
+      router.push('/')
+      return
+
       const authenticateRes = await authenticate({
         user: {
           username,

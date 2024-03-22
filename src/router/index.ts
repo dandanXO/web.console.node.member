@@ -70,10 +70,11 @@ const router = createRouter({
 router.beforeEach((to) => {
   const authStore = useAuthStore()
 
-  if (to.meta.requiresAuth && !authStore.isLogin) {
-    authStore.returnUrl = to.fullPath
-    return '/login'
-  }
+  // FIXME: Bypass login check for lobby dev before login API is ready
+  // if (to.meta.requiresAuth && !authStore.isLogin) {
+  //   authStore.returnUrl = to.fullPath
+  //   return '/login'
+  // }
 
   return
 })
