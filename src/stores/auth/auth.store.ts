@@ -12,10 +12,10 @@ export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
     JSON.parse(localStorage.getItem(localStorageKeys.userInfo) ?? '{}'),
   )
-  const authToken = ref<string | null>(
-    JSON.parse(localStorage.getItem(localStorageKeys.authToken) ?? '{}'),
+  const authToken = ref<string | null>(localStorage.getItem(localStorageKeys.authToken) ?? '')
+  const isLogin = computed<Boolean>(
+    () => !!(Object.keys(userInfo.value as Object).length && authToken.value),
   )
-  const isLogin = computed<Boolean>(() => !!(userInfo.value && authToken.value))
 
   // The url user was at before getting forced logout.
   const returnUrl = ref('')
