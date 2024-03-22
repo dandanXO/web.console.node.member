@@ -27,7 +27,7 @@ export const useAuthStore = defineStore('auth', () => {
   const login = async ({ password, username }: UserCredentials) => {
     try {
       // FIXME: Bypass authenticate API call before API is ready
-      router.push('/')
+      router.push({ name: 'lobby' })
       return
 
       const authenticateRes = await authenticate({
@@ -46,7 +46,7 @@ export const useAuthStore = defineStore('auth', () => {
         authToken.value = token
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(userInfo))
         localStorage.setItem(localStorageKeys.authToken, token)
-        router.push('/')
+        router.push({ name: 'lobby' })
       }
     } catch (err) {
       toast.error(t('login.loginFailedToast'))
@@ -58,7 +58,7 @@ export const useAuthStore = defineStore('auth', () => {
     authToken.value = null
     localStorage.removeItem(localStorageKeys.userInfo)
     localStorage.removeItem(localStorageKeys.authToken)
-    router.push('/login')
+    router.push({ name: 'login' })
   }
 
   return { userInfo, authToken, isLogin, returnUrl, login, logout }
