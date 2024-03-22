@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useForm } from 'vee-validate'
 import { object, string } from 'yup'
 
@@ -13,7 +15,15 @@ const { defineField, handleSubmit } = useForm({
 const [username, usernameAttrs] = defineField('username')
 const [password, passwordAttrs] = defineField('password')
 
-const { login } = useAuthStore()
+const router = useRouter()
+const { login, isLogin } = useAuthStore()
+
+// Redirect to lobby if already login
+onMounted(() => {
+  if (isLogin) {
+    router.push({ name: 'lobby' })
+  }
+})
 
 // handleSubmit automatically prevent the default submission of the form
 const handleLogin = handleSubmit(
