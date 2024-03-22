@@ -2,8 +2,8 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
-import router from '@/router'
 import { authenticate } from '@/api'
 import { type UserCredentials, type UserInfo } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
@@ -20,6 +20,7 @@ export const useAuthStore = defineStore('auth', () => {
   // The url user was at before getting forced logout.
   const returnUrl = ref('')
 
+  const router = useRouter()
   const toast = useToast()
   const { t } = useI18n()
 
