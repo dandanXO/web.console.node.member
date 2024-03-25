@@ -1,5 +1,82 @@
+import { type SpanEditorInfo, type SpanInfo, type GamePreviewInfo, SpanStatus } from '@/types'
+
 export const localStorageKeys = {
   userInfo: 'userInfo',
   authToken: 'authToken',
   userSettingsTheme: 'userSettingsTheme',
 }
+
+export const gameTypeIdMap = {
+  LOTTOSIX: '1', // 六合彩
+  LOTTO649: '2', // 大樂透
+  LOTTO539: '3', // 539
+  SYUANRD: '4', // 迦納彩 // FIXME: Match production ids and names
+  LOTTO638: '5', // 威力彩
+}
+
+// FIXME: mock data, remove later
+const MOCK_SPAN_EDITOR: SpanEditorInfo = {
+  id: '1',
+  name: 'dave',
+  username: 'Dave',
+}
+
+// FIXME: mock data, remove later
+const MOCK_OPENED_SPAN_INFO: SpanInfo = {
+  id: '001',
+  code: '001',
+  status: SpanStatus.created,
+  opened_at: '1711376433000',
+  opened_by: MOCK_SPAN_EDITOR,
+  closed_at: '1711462833000',
+  closed_by: MOCK_SPAN_EDITOR,
+  created_at: '1711203633000',
+  created_by: MOCK_SPAN_EDITOR,
+}
+
+// FIXME: mock data, remove later
+const MOCK_UNOPENED_SPAN_INFO: SpanInfo = {
+  id: '001',
+  code: '001',
+  status: SpanStatus.created,
+  opened_at: '1711635633000',
+  opened_by: MOCK_SPAN_EDITOR,
+  closed_at: '1714314033000',
+  closed_by: MOCK_SPAN_EDITOR,
+  created_at: '1711203633000',
+  created_by: MOCK_SPAN_EDITOR,
+}
+
+// FIXME: mock data, remove later
+export const MOCK_GAMES: GamePreviewInfo[] = [
+  {
+    id: '1',
+    gametype_id: gameTypeIdMap.LOTTO539,
+    name: '六合彩',
+    span: MOCK_OPENED_SPAN_INFO,
+  },
+  {
+    id: '2',
+    gametype_id: gameTypeIdMap.LOTTO649,
+    name: '大樂透',
+    span: MOCK_UNOPENED_SPAN_INFO,
+  },
+  {
+    id: '3',
+    gametype_id: gameTypeIdMap.LOTTO539,
+    name: '539',
+    span: MOCK_UNOPENED_SPAN_INFO,
+  },
+  {
+    id: '4',
+    gametype_id: gameTypeIdMap.SYUANRD,
+    name: '迦納彩',
+    span: MOCK_UNOPENED_SPAN_INFO,
+  },
+  {
+    id: '5',
+    gametype_id: gameTypeIdMap.LOTTO638,
+    name: '威力彩',
+    span: MOCK_UNOPENED_SPAN_INFO,
+  },
+]
