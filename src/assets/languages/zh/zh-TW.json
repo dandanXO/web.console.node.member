@@ -17,6 +17,18 @@
     "report": "報表",
     "ledger": "總帳",
     "gameRules": "玩法規則",
-    "announcements": "平台公告"
+    "announcements": "平台公告",
+    "goBet": "立即下注",
+    "opening": "開盤中",
+    "closed": "關盤",
+    "tillClose": "距離收盤",
+    "tillOpen": "距離開盤"
+  },
+  "games": {
+    "1": "六合彩",
+    "2": "大樂透",
+    "3": "539",
+    "4": "迦納彩",
+    "5": "威力彩"
   }
 }

@@ -25,7 +25,7 @@ const MOCK_SPAN_EDITOR: SpanEditorInfo = {
 const MOCK_OPENED_SPAN_INFO: SpanInfo = {
   id: '001',
   code: '001',
-  status: SpanStatus.created,
+  status: SpanStatus.opened,
   opened_at: '1711376433000',
   opened_by: MOCK_SPAN_EDITOR,
   closed_at: '1711462833000',
@@ -51,7 +51,7 @@ const MOCK_UNOPENED_SPAN_INFO: SpanInfo = {
 export const MOCK_GAMES: GamePreviewInfo[] = [
   {
     id: '1',
-    gametype_id: gameTypeIdMap.LOTTO539,
+    gametype_id: gameTypeIdMap.LOTTOSIX,
     name: '六合彩',
     span: MOCK_OPENED_SPAN_INFO,
   },

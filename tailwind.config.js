@@ -11,6 +11,8 @@ export default {
         'main-700': '#F8AF3E',
         'main-900': '#E89900',
         'wave-blue': '#3F78CE',
+        'wave-red': '#FE314D',
+        'wave-gray': '#9E9E9E',
         'txt-base': '#666',
         'txt-tit': '#333',
         'txt-cardtit': '#464646',
