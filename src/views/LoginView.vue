@@ -40,7 +40,7 @@ const handleLogin = handleSubmit(
 </script>
 <template>
   <div
-    class="flex h-screen w-screen flex-col items-center justify-center gap-3 bg-[url('@/assets/images/login-bg.jpg')] bg-cover bg-center"
+    class="flex h-screen w-screen flex-col items-center justify-center gap-3 bg-[url('src/assets/images/login-bg.jpg')] bg-cover bg-center"
   >
     <form
       class="card rounded-[20px] bg-gradient-to-b from-white via-gray-300 to-gray-300 p-[50px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
