@@ -29,29 +29,34 @@ export interface UserInfo {
   wallets: WalletInfo[]
 }
 
-interface SpanEditorInfo {
+export interface SpanEditorInfo {
   id: string
   username: string
   name: string
 }
 
-interface SpanInfo {
+export enum SpanStatus {
+  created = 1, // 已建盤
+  opened = 2, // 已開盤
+}
+
+export interface SpanInfo {
   id: string
   code: string
-  status: number
-  opened_at: Date
+  status: SpanStatus
+  opened_at: string // timestamp
   opened_by: SpanEditorInfo
-  closed_at: Date
+  closed_at: string // timestamp
   closed_by: SpanEditorInfo
-  claimed_at?: Date
+  claimed_at?: string // timestamp
   claimed_by?: SpanEditorInfo
-  started_at?: Date
+  started_at?: string // timestamp
   started_by?: SpanEditorInfo
-  stopped_at?: Date
+  stopped_at?: string // timestamp
   stopped_by?: SpanEditorInfo
-  shifted_at?: Date
+  shifted_at?: string // timestamp
   shifted_by?: SpanEditorInfo
-  created_at: Date
+  created_at: string // timestamp
   created_by: SpanEditorInfo
 }
 
