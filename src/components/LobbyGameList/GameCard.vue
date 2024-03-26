@@ -23,27 +23,39 @@ const bgStyle = computed(() => ({
 <template>
   <div class="card w-[354px] overflow-hidden rounded-[20px] bg-white p-[10px] text-txt-cardtit">
     <div
-      class="mx-[-10px] mb-[10px] mt-[-10px] flex min-h-[256px] min-w-[256px] flex-col justify-between bg-cover bg-center px-[10px] pt-[10px]"
+      class="relative mx-[-10px] mb-[10px] mt-[-10px] flex min-h-[256px] min-w-[256px] flex-col justify-between bg-cover bg-center px-[10px] pt-[10px]"
       :style="bgStyle"
     >
+      <!-- 開/關盤指示條 -->
       <div
-        class="flex items-center justify-center rounded-[20px] p-[5px] text-[14px] font-[700] text-white"
+        class="relative z-20 flex items-center justify-center rounded-[20px] p-[5px] text-[14px] font-[700] text-white"
         :class="game.span.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
         {{ game.span.status === SpanStatus.opened ? $t('lobby.opening') : $t('lobby.closed') }}
       </div>
+
+      <!-- 開/收盤倒數計時器 -->
       <div
-        class="mx-[-10px] flex items-center justify-center bg-opacity-90 py-[4px] text-white"
+        class="relative z-20 mx-[-10px] flex items-center justify-center bg-opacity-90 py-[4px] text-white"
         :class="game.span.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
         {{ game.span.status === SpanStatus.opened ? $t('lobby.tillClose') : $t('lobby.tillOpen') }}
       </div>
+
+      <!-- 開/關盤背景圖 Mask -->
+      <div
+        class="absolute bottom-0 left-0 right-0 top-0 z-10 bg-gradient-to-r from-black/30 to-black/10"
+        v-show="game.span.status === SpanStatus.created"
+      ></div>
     </div>
 
     <div class="card-body flex w-full flex-col gap-[10px] p-0">
+      <!-- 遊戲 Title -->
       <div class="text-center text-[24px] font-[700]">
         {{ $t(`games.${game.gametype_id}`) }}
       </div>
+
+      <!-- 遊戲跳轉按鈕 -->
       <RouterLink
         class="btn btn-primary w-full rounded-[100px] text-[16px] font-[700] text-white"
         :class="
