@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GamePreviewInfo, SpanStatus } from '@/types'
+import { formatTwoDigitsTime } from '@/utils/time'
 
 const GAME_BACKGROUND_IMAGE_MAP: {
   [key: string]: string
@@ -19,6 +21,16 @@ const { game } = defineProps<{ game: GamePreviewInfo }>()
 const bgStyle = computed(() => ({
   backgroundImage: `url('src/assets/images/${GAME_BACKGROUND_IMAGE_MAP[game.gametype_id]}')`,
 }))
+
+const countDownTime = computed(() => {
+  if (game.span.status === SpanStatus.opened) {
+    const timeDiff = +game.span.closed_at - +game.span.opened_at
+    return timeDiff
+  } else {
+    const timeDiff = +game.span.opened_at - Date.now()
+    return timeDiff
+  }
+})
 </script>
 <template>
   <div class="card w-[354px] overflow-hidden rounded-[20px] bg-white p-[10px] text-txt-cardtit">
@@ -36,10 +48,19 @@ const bgStyle = computed(() => ({
 
       <!-- 開/收盤倒數計時器 -->
       <div
-        class="relative z-20 mx-[-10px] flex items-center justify-center bg-opacity-90 py-[4px] text-white"
+        class="relative z-20 mx-[-10px] flex items-center justify-center gap-1 bg-opacity-90 py-[4px] font-[900] text-white"
         :class="game.span.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
         {{ game.span.status === SpanStatus.opened ? $t('lobby.tillClose') : $t('lobby.tillOpen') }}
+        <VueCountdown
+          class="flex min-w-[75px] items-center justify-start font-[900]"
+          :time="countDownTime"
+          v-slot="{ hours, minutes, seconds }"
+        >
+          {{ formatTwoDigitsTime(hours) }}:{{ formatTwoDigitsTime(minutes) }}:{{
+            formatTwoDigitsTime(seconds)
+          }}
+        </VueCountdown>
       </div>
 
       <!-- 開/關盤背景圖 Mask -->
