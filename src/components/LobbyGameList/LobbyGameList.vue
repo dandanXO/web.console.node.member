@@ -6,10 +6,10 @@ import { MOCK_GAMES } from '@/utils/constants'
 </script>
 
 <template>
-  <div class="mb-5 flex flex-wrap justify-center gap-[30px] px-5">
-    <div v-for="game in MOCK_GAMES" :key="game.id">
-      <GameCard :game="game" />
-    </div>
+  <div
+    class="mb-5 grid w-full grid-cols-[repeat(auto-fit,minmax(354px,max-content))] justify-center gap-[30px] px-5"
+  >
+    <GameCard v-for="game in MOCK_GAMES" :key="game.id" :game="game" />
   </div>
 </template>
 
