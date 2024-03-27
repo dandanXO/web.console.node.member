@@ -19,7 +19,7 @@ const GAME_BACKGROUND_IMAGE_MAP: {
 const { game } = defineProps<{ game: GamePreviewInfo }>()
 
 const bgStyle = computed(() => ({
-  backgroundImage: `url('src/assets/images/${GAME_BACKGROUND_IMAGE_MAP[game.gametype_id]}')`,
+  backgroundImage: `url('/src/assets/images/${GAME_BACKGROUND_IMAGE_MAP[game.gametype_id]}')`,
 }))
 
 const countDownTime = computed(() => {
