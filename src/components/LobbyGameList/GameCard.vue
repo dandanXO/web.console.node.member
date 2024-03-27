@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GamePreviewInfo, SpanStatus } from '@/types'
-import { formatTwoDigitsTime } from '@/utils/time'
+import { getTwoDigitsTimeFormat as timeFormat } from '@/utils/time'
 
 const GAME_BACKGROUND_IMAGE_MAP: {
   [key: string]: string
@@ -57,9 +57,7 @@ const countDownTime = computed(() => {
           :time="countDownTime"
           v-slot="{ hours, minutes, seconds }"
         >
-          {{ formatTwoDigitsTime(hours) }}:{{ formatTwoDigitsTime(minutes) }}:{{
-            formatTwoDigitsTime(seconds)
-          }}
+          {{ timeFormat(hours) }}:{{ timeFormat(minutes) }}:{{ timeFormat(seconds) }}
         </VueCountdown>
       </div>
 
