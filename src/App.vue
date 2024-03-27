@@ -2,7 +2,7 @@
 import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 
-import NavBar from '@/components/NavBar'
+import TopNav from '@/components/TopNav'
 import BaseFooter from '@/components/BaseFooter'
 import { useGameStore, useConnectionStore, useSiteSettingsStore } from '@/stores'
 import { socket } from '@/helpers/socket'
@@ -29,7 +29,7 @@ onMounted(() => {
 
 <template>
   <div class="flex min-h-screen w-screen flex-col">
-    <NavBar v-if="!$route.meta.hideNavbar" />
+    <TopNav v-if="!$route.meta.hideNavbar" />
     <RouterView />
     <BaseFooter v-if="!$route.meta.hideFooter" />
   </div>
