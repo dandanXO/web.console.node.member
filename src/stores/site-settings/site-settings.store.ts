@@ -2,7 +2,7 @@
 import { reactive } from 'vue'
 import { defineStore } from 'pinia'
 
-import { fetchSiteSettings } from '@/api'
+import { getSiteSettings } from '@/api'
 
 interface SiteSettings {
   id?: string
@@ -15,7 +15,7 @@ export const useSiteSettingsStore = defineStore('site-settings', () => {
   const siteSettings = reactive<SiteSettings>({})
 
   const initSiteSettings = async () => {
-    const { msg } = await fetchSiteSettings()
+    const { msg } = await getSiteSettings()
     const { site } = msg
     siteSettings.id = site?.id
     siteSettings.name = site?.name

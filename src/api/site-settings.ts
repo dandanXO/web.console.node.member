@@ -14,6 +14,6 @@ interface SiteSettingsResponseMsg {
 
 type SiteSettingsResponse = BaseResponse<SiteSettingsResponseMsg>
 
-export const fetchSiteSettings = async () => {
+export const getSiteSettings = async () => {
   return (await http.get<SiteSettingsResponse>('/api/v1/site')).data
 }

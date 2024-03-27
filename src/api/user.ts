@@ -6,6 +6,6 @@ type UserInfo = {
 }
 
 // FIXME: Dev phase placeholder
-export const fetchUserInfo = async () => {
+export const getUserInfo = async () => {
   return (await http.get<UserInfo>('/user')).data
 }
