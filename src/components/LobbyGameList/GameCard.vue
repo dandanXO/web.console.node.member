@@ -84,7 +84,12 @@ const countDownTime = computed(() => {
             ? ''
             : 'bg-wave-gray hover:bg-wave-gray btn-ghost cursor-not-allowed'
         "
-        :to="`/${game.gametype_id}`"
+        :to="{
+          name: 'game',
+          params: {
+            gameId: game.gametype_id,
+          },
+        }"
       >
         {{ $t('lobby.goBet') }}
       </RouterLink>
