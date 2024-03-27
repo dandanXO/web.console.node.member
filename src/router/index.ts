@@ -32,25 +32,9 @@ const router = createRouter({
       },
     },
     {
-      path: '/game-1',
-      name: 'game-1',
-      component: () => import('../views/Game1View.vue'),
-      meta: {
-        requiresAuth: true,
-      },
-    },
-    {
-      path: '/game-2',
-      name: 'game-2',
-      component: () => import('../views/Game2View.vue'),
-      meta: {
-        requiresAuth: true,
-      },
-    },
-    {
-      path: '/game-3',
-      name: 'game-3',
-      component: () => import('../views/Game3View.vue'),
+      path: '/game/:gameId',
+      name: 'game',
+      component: () => import('../views/GameView.vue'),
       meta: {
         requiresAuth: true,
       },
