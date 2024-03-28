@@ -4,14 +4,14 @@ import { RouterLink } from 'vue-router'
 
 <template>
   <div
-    class="text-txt-base-dark flex w-screen items-center justify-center gap-2 bg-[#555555] bg-gradient-to-r from-black/0 to-black/5 px-6 py-6"
+    class="flex w-screen items-center justify-center gap-2 bg-[#555555] bg-gradient-to-r from-black/0 to-black/5 px-6 py-6 text-txt-base-dark"
   >
-    <!-- TODO: Click to redirect to lobby -->
-    <div
+    <RouterLink
       class="mr-auto text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]"
+      to="/"
     >
       SuperLottery
-    </div>
+    </RouterLink>
 
     <!-- TODO: Icons for each router link -->
     <RouterLink class="hover:text-white" to="/game-1">
@@ -52,6 +52,12 @@ import { RouterLink } from 'vue-router'
     </RouterLink>
 
     <!-- TODO: Functions & CSS -->
-    <div class="ml-auto">Game info panel</div>
+    <!-- TODO: Use state from game store's currentGameInfo -->
+    <div class="ml-auto">
+      Game info panel
+      <!-- TODO: 期數 -->
+      <!-- TODO: 開盤狀態 -->
+      <!-- TODO: 開/封盤倒數 -->
+    </div>
   </div>
 </template>
