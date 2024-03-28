@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import GameNav from '@/components/GameNav'
 import GameMenu from '@/components/GameMenu'
+import BallPickerDashboard from '@/components/BallPickerDashboard'
 import { useGameStore } from '@/stores'
 
 const route = useRoute()
@@ -29,17 +30,6 @@ onMounted(() => {
   >
     <GameNav />
     <GameMenu />
-
-    <!-- Game content -->
-    <!-- FIXME: Remove bg -->
-    <div class="flex flex-1 gap-5 bg-red-600">
-      <!-- FIXME: Remove later -->
-      <h1>Game type: {{ $t(`games.${route.params.gameId}`) }}</h1>
-
-      <div>收單區</div>
-      <div>快選區</div>
-      <div>選球器組件</div>
-      <div>包牌區</div>
-    </div>
+    <BallPickerDashboard />
   </div>
 </template>
