@@ -3,21 +3,16 @@ import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
 import GameNav from '@/components/GameNav'
-import { getGameInfo } from '@/api'
+import { useGameStore } from '@/stores'
 
 const route = useRoute()
+const { updateCurrentGameInfo } = useGameStore()
 
 const updateGameInfo = async () => {
   if (route.params.gameId) {
-    try {
-      // FIXME: Remove console
-      console.log('Get game data from game id:', route.params.gameId)
-
-      // TODO: Fetch individual game info (API - 02.04), if failed then redirect to lobby
-      // const res = await getGameInfo(`${route.params.gameId}`)
-    } catch (err) {
-      // TODO: Redirect to lobby when failed to fetch game info
-    }
+    // FIXME: Remove console
+    console.log('Get game data from game id:', route.params.gameId)
+    await updateCurrentGameInfo(`${route.params.gameId}`)
   } else {
     // TODO: Redirect to lobby when there's no gameId in url params
   }
