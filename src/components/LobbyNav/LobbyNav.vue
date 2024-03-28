@@ -4,7 +4,9 @@
   <div
     class="flex w-screen items-center justify-center gap-[40px] bg-[#e2e2e2] bg-gradient-to-r from-black/0 to-black/5 px-6 py-6 text-txt-base"
   >
-    <div class="mr-auto text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_#fff]">
+    <div
+      class="mr-auto select-none text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_#fff]"
+    >
       SuperLottery
     </div>
 
