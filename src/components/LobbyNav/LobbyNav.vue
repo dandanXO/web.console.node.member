@@ -11,11 +11,21 @@ import { RouterLink } from 'vue-router'
     </div>
 
     <!-- TODO: Icons for each router link -->
-    <RouterLink class="hover:text-txt-tit" to="/game-1">{{ $t('lobby.kickOffResult') }}</RouterLink>
-    <RouterLink class="hover:text-txt-tit" to="/game-1">{{ $t('lobby.report') }}</RouterLink>
-    <RouterLink class="hover:text-txt-tit" to="/game-1">{{ $t('lobby.ledger') }}</RouterLink>
-    <RouterLink class="hover:text-txt-tit" to="/game-1">{{ $t('lobby.gameRules') }}</RouterLink>
-    <RouterLink class="hover:text-txt-tit" to="/game-1">{{ $t('lobby.announcements') }}</RouterLink>
+    <RouterLink class="hover:text-txt-tit" to="/game-1">
+      {{ $t('lobbyNav.kickOffResult') }}
+    </RouterLink>
+    <RouterLink class="hover:text-txt-tit" to="/game-1">
+      {{ $t('lobbyNav.report') }}
+    </RouterLink>
+    <RouterLink class="hover:text-txt-tit" to="/game-1">
+      {{ $t('lobbyNav.ledger') }}
+    </RouterLink>
+    <RouterLink class="hover:text-txt-tit" to="/game-1">
+      {{ $t('lobbyNav.gameRules') }}
+    </RouterLink>
+    <RouterLink class="hover:text-txt-tit" to="/game-1">
+      {{ $t('lobbyNav.announcements') }}
+    </RouterLink>
 
     <!-- TODO: Functions & CSS -->
     <div class="ml-auto">User info panel</div>

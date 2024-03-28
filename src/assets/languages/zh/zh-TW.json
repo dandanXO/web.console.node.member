@@ -6,18 +6,21 @@
     "loginBtn": "Login",
     "loginFailedToast": "登入失敗"
   },
-  "navbar": {
+  "topNav": {
     "logout": "登出"
   },
-  "footer": {
-    "copyright": "Copyright © 2024 This site. All rights reserved."
-  },
-  "lobby": {
+  "lobbyNav": {
     "kickOffResult": "開球結果",
     "report": "報表",
     "ledger": "總帳",
     "gameRules": "玩法規則",
-    "announcements": "平台公告",
+    "announcements": "平台公告"
+  },
+  "gameNav": {},
+  "footer": {
+    "copyright": "Copyright © 2024 This site. All rights reserved."
+  },
+  "lobby": {
     "goBet": "立即下注",
     "opening": "開盤中",
     "closed": "關盤",

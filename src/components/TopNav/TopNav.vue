@@ -24,7 +24,7 @@ const handleLogout = () => {
 
     <!-- TODO: Button CSS -->
     <button @click="handleLogout">
-      {{ $t('navbar.logout') }}
+      {{ $t('topNav.logout') }}
     </button>
   </div>
 </template>
