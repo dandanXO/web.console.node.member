@@ -13,7 +13,7 @@ import { RouterLink } from 'vue-router'
       SuperLottery
     </RouterLink>
 
-    <!-- TODO: Icons for each router link -->
+    <!-- TODO: Tune icons & CSS for each router link -->
     <RouterLink class="hover:text-white" to="/game-1">
       {{ $t('gameNav.lobby') }}
     </RouterLink>

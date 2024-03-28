@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
 import GameNav from '@/components/GameNav'
+import GameMenu from '@/components/GameMenu'
 import { useGameStore } from '@/stores'
 
 const route = useRoute()
@@ -27,7 +28,7 @@ onMounted(() => {
     class="flex flex-1 flex-col items-center bg-[url('/src/assets/images/game-bg.jpeg')] bg-cover bg-center"
   >
     <GameNav />
-    <div>GameMenu</div>
+    <GameMenu />
 
     <!-- Game content -->
     <!-- FIXME: Remove bg -->

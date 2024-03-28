@@ -30,6 +30,17 @@
     "reports": "報表",
     "interconnectGameReports": "介接遊戲報表"
   },
+  "gameMenu": {
+    "specialNumber": "特碼",
+    "singleUnit": "全車",
+    "multiUnits": "二三四五星",
+    "taihao": "台號",
+    "tianpeng": "天碰",
+    "tewei3": "特尾三",
+    "taocan": "套餐",
+    "selfBuzhong": "自選不中",
+    "expressEnter": "快速輸入"
+  },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
   },
