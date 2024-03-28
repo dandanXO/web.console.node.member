@@ -11,12 +11,25 @@
   },
   "lobbyNav": {
     "kickOffResult": "開球結果",
-    "report": "報表",
+    "reports": "報表",
     "ledger": "總帳",
     "gameRules": "玩法規則",
     "announcements": "平台公告"
   },
-  "gameNav": {},
+  "gameNav": {
+    "lobby": "遊戲大廳",
+    "announcementsHistory": "歷史公告",
+    "contactUs": "聯絡我們",
+    "rules": "規則說明",
+    "currentRoundBetReceipts": "本期注單",
+    "personalInfo": "個人資料",
+    "changePassword": "修改密碼",
+    "gameResults": "開球結果",
+    "betReceipts": "下注明細",
+    "ledger": "總帳",
+    "reports": "報表",
+    "interconnectGameReports": "介接遊戲報表"
+  },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
   },

@@ -14,6 +14,7 @@ export default {
         'wave-red': '#FE314D',
         'wave-gray': '#9E9E9E',
         'txt-base': '#666',
+        'txt-base-dark': '#DDD', // TODO: Add to Tailwind dark mode config, so there's only text-base keyword left (SL-82)
         'txt-tit': '#333',
         'txt-cardtit': '#464646',
         'txt-placeholder': 'rgba(102,102,102,0.6)',

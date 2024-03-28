@@ -15,7 +15,7 @@ import { RouterLink } from 'vue-router'
       {{ $t('lobbyNav.kickOffResult') }}
     </RouterLink>
     <RouterLink class="hover:text-txt-tit" to="/game-1">
-      {{ $t('lobbyNav.report') }}
+      {{ $t('lobbyNav.reports') }}
     </RouterLink>
     <RouterLink class="hover:text-txt-tit" to="/game-1">
       {{ $t('lobbyNav.ledger') }}

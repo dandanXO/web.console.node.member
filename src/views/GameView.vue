@@ -2,6 +2,7 @@
 import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
+import GameNav from '@/components/GameNav'
 import { getGameInfo } from '@/api'
 
 const route = useRoute()
@@ -30,7 +31,7 @@ onMounted(() => {
   <div
     class="flex flex-1 flex-col items-center bg-[url('/src/assets/images/game-bg.jpeg')] bg-cover bg-center"
   >
-    <div>GameNav</div>
+    <GameNav />
     <div>GameMenu</div>
 
     <!-- Game content -->
