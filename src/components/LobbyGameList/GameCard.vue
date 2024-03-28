@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GamePreviewInfo, SpanStatus } from '@/types'
@@ -80,7 +79,7 @@ const countDownTime = computed(() => {
         :class="
           game.span.status === SpanStatus.opened
             ? ''
-            : 'bg-wave-gray hover:bg-wave-gray btn-ghost cursor-not-allowed'
+            : 'btn-ghost cursor-not-allowed bg-wave-gray hover:bg-wave-gray'
         "
         :to="{
           name: 'game',
