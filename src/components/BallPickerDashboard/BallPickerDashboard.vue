@@ -1,8 +1,4 @@
-<script setup lang="ts">
-import { useRoute } from 'vue-router'
-
-const route = useRoute()
-</script>
+<script setup lang="ts"></script>
 <template>
   <!-- TODO: Add i18n config for all text -->
   <div class="w-full flex-1 p-[20px]">
@@ -19,7 +15,7 @@ const route = useRoute()
       <div class="flex-1 rounded-[20px] bg-white px-[15px] py-[10px] text-txt-base">
         <!-- Title bar -->
         <div class="flex items-center justify-between">
-          <h1>Game type: {{ $t(`games.${route.params.gameId}`) }}</h1>
+          <h1>Game type: {{ $t(`games.${$route.params.gameId}`) }}</h1>
 
           <div>
             <button class="btn">一般下注</button>
