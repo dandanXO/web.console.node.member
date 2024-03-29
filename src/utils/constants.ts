@@ -14,6 +14,8 @@ export const gameTypeIdMap = {
   LOTTO638: '5', // 威力彩
 }
 
+export const DEFAULT_BALLS_COUNT = 49
+
 // FIXME: mock data, remove later
 const MOCK_SPAN_EDITOR: SpanEditorInfo = {
   id: '1',

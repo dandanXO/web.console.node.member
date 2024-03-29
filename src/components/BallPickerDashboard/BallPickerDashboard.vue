@@ -1,4 +1,6 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
+</script>
 <template>
   <!-- TODO: Add i18n config for all text -->
   <div class="w-full flex-1 p-[20px]">
@@ -11,7 +13,7 @@
         <div>送出注單按鈕</div>
       </div>
 
-      <!-- TODO: Make into SFC (選球模組) -->
+      <!-- [SFC] 選球模組: BallPickerDashboard -->
       <div class="flex-1 rounded-[20px] bg-white px-[15px] py-[10px] text-txt-base">
         <!-- Title bar -->
         <div class="flex items-center justify-between">
@@ -24,7 +26,7 @@
         </div>
 
         <div class="flex">
-          <!-- 快選區 -->
+          <!-- 快選區: ExpressPicker -->
           <div class="flex flex-col">
             <div>全車累計</div>
             <div>快速選號</div>
@@ -37,7 +39,18 @@
 
           <!-- 選球區 -->
           <div class="flex flex-col">
-            <div>選球器組件</div>
+            <!-- 選球器組件 Loop -->
+            <div class="grid grid-flow-col grid-rows-10 gap-2">
+              <!-- [SFC] 選球器組件: BallPicker -->
+              <div
+                v-for="index in DEFAULT_BALLS_COUNT"
+                :key="index"
+                class="flex items-center justify-center bg-red-500 p-1 text-white"
+              >
+                Ball {{ index }}
+              </div>
+            </div>
+
             <div>清除 & 加入注單按鈕</div>
           </div>
         </div>
