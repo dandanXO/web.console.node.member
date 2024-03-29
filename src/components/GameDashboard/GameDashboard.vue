@@ -5,7 +5,7 @@ import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
   <!-- TODO: Add i18n config for all text -->
   <div class="w-full flex-1 p-[20px]">
     <div class="flex flex-1 gap-2">
-      <!-- TODO: Make into SFC (收單區) -->
+      <!-- [SFC] 收單區: Name TBD -->
       <div class="flex flex-col rounded-[20px] bg-white px-[15px] py-[10px] text-txt-base">
         <div>會員資訊</div>
         <div>下注明細</div>
@@ -56,7 +56,7 @@ import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
         </div>
       </div>
 
-      <!-- TODO: Make into SFC (包牌區) -->
+      <!-- [SFC] 包牌區: Name TBD -->
       <div class="flex flex-col rounded-[20px] bg-white px-[15px] py-[10px] text-txt-base">
         <div>組數倍數</div>
         <div>配比包牌</div>

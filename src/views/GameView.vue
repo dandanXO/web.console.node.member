@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 
 import GameNav from '@/components/GameNav'
 import GameMenu from '@/components/GameMenu'
-import BallPickerDashboard from '@/components/BallPickerDashboard'
+import GameDashboard from '@/components/GameDashboard'
 import { useGameStore } from '@/stores'
 
 const route = useRoute()
@@ -30,6 +30,6 @@ onMounted(() => {
   >
     <GameNav />
     <GameMenu />
-    <BallPickerDashboard />
+    <GameDashboard />
   </div>
 </template>
