@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useField } from 'vee-validate'
+import { number } from 'yup'
 
 import { ballColorSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
@@ -13,6 +15,13 @@ const { ballIndex } = defineProps<Props>()
 const retainRate = ref(72.4) // TODO: From socket for individual ball number
 const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number
 const maxBetCap = ref(2400000) // TODO: From socket for individual ball number
+
+const { value: betUnits } = useField<number>('betUnits', number().required())
+
+watch(betUnits, (newBetUnits) => {
+  // TODO: Emit to parent
+  console.log('Bet', newBetUnits, ballIndex)
+})
 
 // Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
@@ -51,7 +60,15 @@ const ballColor = computed<string>(() => {
       <div class="text-txt-attention text-[12px] font-[400]">{{ maxBetCap }}</div>
 
       <!-- 車數 (單位) -->
-      <div>Units input</div>
+      <div class="flex items-center">
+        <input
+          class="w-[45px] text-end text-[12px] font-[500] text-[#66666680]"
+          type="number"
+          v-model="betUnits"
+          placeholder="0.00"
+        />
+        {{ $t('ballPicker.unit') }}
+      </div>
     </div>
   </div>
 </template>
