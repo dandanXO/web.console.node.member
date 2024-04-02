@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BallPicker from '@/components/BallPicker'
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
 </script>
 <template>
@@ -47,7 +48,7 @@ import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
                 :key="index"
                 class="flex items-center justify-center bg-red-500 p-1 text-white"
               >
-                Ball {{ index }}
+                <BallPicker :ball-index="index" />
               </div>
             </div>
 
