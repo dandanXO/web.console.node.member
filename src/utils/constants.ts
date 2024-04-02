@@ -41,7 +41,7 @@ const MOCK_UNOPENED_SPAN_INFO: SpanInfo = {
   id: '001',
   code: '001',
   status: SpanStatus.created,
-  opened_at: '1711635633000',
+  opened_at: '1721635633000',
   opened_by: MOCK_SPAN_EDITOR,
   closed_at: '1714314033000',
   closed_by: MOCK_SPAN_EDITOR,
