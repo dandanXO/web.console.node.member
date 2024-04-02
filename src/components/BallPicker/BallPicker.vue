@@ -11,6 +11,9 @@ interface Props {
 }
 
 const { ballIndex } = defineProps<Props>()
+const emit = defineEmits<{
+  (e: 'updateBetUnits', { units, ballIndex }: { units: number; ballIndex: number }): void
+}>()
 
 const retainRate = ref(72.4) // TODO: From socket for individual ball number
 const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number
@@ -19,8 +22,10 @@ const maxBetCap = ref(2400000) // TODO: From socket for individual ball number
 const { value: betUnits } = useField<number>('betUnits', number().required())
 
 watch(betUnits, (newBetUnits) => {
-  // TODO: Emit to parent
-  console.log('Bet', newBetUnits, ballIndex)
+  emit('updateBetUnits', {
+    units: newBetUnits,
+    ballIndex,
+  })
 })
 
 // Map to Tailwind theme colors

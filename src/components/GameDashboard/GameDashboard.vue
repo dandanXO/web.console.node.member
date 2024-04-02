@@ -1,6 +1,22 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue'
+
 import BallPicker from '@/components/BallPicker'
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
+
+const totalBets = ref(new Map<number, number>())
+
+const handleUpdateBallBet = ({ units, ballIndex }: { units: number; ballIndex: number }) => {
+  totalBets.value.set(ballIndex, units)
+}
+
+watch(
+  totalBets,
+  (newTotalBets) => {
+    console.log('New Bets:', Object.fromEntries([...newTotalBets]))
+  },
+  { deep: true },
+)
 </script>
 <template>
   <!-- TODO: Add i18n config for all text -->
@@ -48,7 +64,7 @@ import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
                 :key="index"
                 class="flex items-center justify-center bg-gray-400 p-1 text-white"
               >
-                <BallPicker :ball-index="index" />
+                <BallPicker :ball-index="index" @update-bet-units="handleUpdateBallBet" />
               </div>
             </div>
 
