@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { ballColorSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
@@ -9,6 +9,10 @@ interface Props {
 }
 
 const { ballIndex } = defineProps<Props>()
+
+const retainRate = ref(72.4) // TODO: From socket for individual ball number
+const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number
+const maxBetCap = ref(2400000) // TODO: From socket for individual ball number
 
 // Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
@@ -22,7 +26,11 @@ const ballColor = computed<string>(() => {
 })
 </script>
 <template>
+  <!-- TODO: warning icon -->
+  <!-- TODO: Selected bg -->
+  <!-- TODO: Locked bg -->
   <div class="flex items-center justify-start gap-3 p-1">
+    <!-- 球號 -->
     <div
       class="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
       :class="`bg-${ballColor}`"
@@ -30,14 +38,19 @@ const ballColor = computed<string>(() => {
       {{ getTwoDigitsNumString(ballIndex) }}
     </div>
 
-    <!-- retain rate -->
-    <div>72.4</div>
+    <!-- 本金 -->
+    <div
+      class="text-[16px] font-[700]"
+      :class="isRetainRateUpdated ? `text-txt-attention` : `text-wave-blue`"
+    >
+      {{ retainRate }}
+    </div>
 
-    <div class="ml-auto">
-      <!-- max bet cap -->
-      <div>Max bet</div>
+    <div class="ml-auto flex flex-col items-end gap-1">
+      <!-- 下注上限 -->
+      <div class="text-txt-attention text-[12px] font-[400]">{{ maxBetCap }}</div>
 
-      <!-- units input field -->
+      <!-- 車數 (單位) -->
       <div>Units input</div>
     </div>
   </div>

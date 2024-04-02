@@ -41,12 +41,12 @@ import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
           <!-- 選球區 -->
           <div class="flex flex-col">
             <!-- 選球器組件 Loop -->
-            <div class="grid grid-flow-col grid-rows-10 gap-2">
+            <div class="grid grid-flow-col grid-rows-10 gap-[1px]">
               <!-- [SFC] 選球器組件: BallPicker -->
               <div
                 v-for="index in DEFAULT_BALLS_COUNT"
                 :key="index"
-                class="flex items-center justify-center bg-gray-600 p-1 text-white"
+                class="flex items-center justify-center bg-gray-400 p-1 text-white"
               >
                 <BallPicker :ball-index="index" />
               </div>
