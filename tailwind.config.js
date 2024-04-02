@@ -5,6 +5,11 @@ export default {
   // For unused styles tree shaking
   purge: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   content: [],
+  safelist: [
+    {
+      pattern: /bg-+/, // For enabling dynamic bg (Ref: https://stackoverflow.com/a/75907974)
+    },
+  ],
   theme: {
     extend: {
       colors: {
