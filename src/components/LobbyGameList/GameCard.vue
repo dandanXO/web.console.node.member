@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GamePreviewInfo, SpanStatus } from '@/types'
-import { getTwoDigitsTimeFormat as timeFormat } from '@/utils/time'
+import { getTwoDigitsNumString as timeFormat } from '@/utils/numbers'
 
 const GAME_BACKGROUND_IMAGE_MAP: {
   [key: string]: string
