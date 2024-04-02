@@ -15,7 +15,11 @@ const GAME_BACKGROUND_IMAGE_MAP: {
   '5': 'lobby-lotto638.png',
 }
 
-const { game } = defineProps<{ game: GamePreviewInfo }>()
+interface Props {
+  game: GamePreviewInfo
+}
+
+const { game } = defineProps<Props>()
 
 const bgStyle = computed(() => ({
   backgroundImage: `url('/src/assets/images/${GAME_BACKGROUND_IMAGE_MAP[game.gametype_id]}')`,
