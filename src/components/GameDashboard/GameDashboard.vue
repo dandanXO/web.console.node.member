@@ -46,7 +46,7 @@ import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
               <div
                 v-for="index in DEFAULT_BALLS_COUNT"
                 :key="index"
-                class="flex items-center justify-center bg-red-500 p-1 text-white"
+                class="flex items-center justify-center bg-gray-600 p-1 text-white"
               >
                 <BallPicker :ball-index="index" />
               </div>
