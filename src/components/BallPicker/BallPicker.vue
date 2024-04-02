@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import { ballColorSets } from '@/utils/constants'
+import { getTwoDigitsNumString } from '@/utils/numbers'
 
 interface Props {
   ballIndex: number
@@ -23,9 +24,10 @@ const ballColor = computed<string>(() => {
 <template>
   <div class="flex items-center justify-start gap-3 p-1">
     <div
-      :class="`flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full bg-${ballColor}`"
+      class="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
+      :class="`bg-${ballColor}`"
     >
-      {{ ballIndex }}
+      {{ getTwoDigitsNumString(ballIndex) }}
     </div>
 
     <!-- retain rate -->
