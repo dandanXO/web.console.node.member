@@ -66,19 +66,28 @@ const ballColor = computed<string>(() => {
 
       <!-- 車數 (單位) -->
       <div class="flex items-center">
+        <!-- TODO: Dynamic min max value for input tag -->
         <input
-          class="w-[45px] text-end text-[12px] font-[500] text-[#66666680]"
+          class="input mr-1 flex w-[65px] min-w-[45px] py-[2px] pr-[28px] text-end text-[12px] font-[500] focus:border-none focus:outline-none"
+          :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
           v-model="betUnits"
           placeholder="0.00"
           step="0.01"
         />
+        <!-- TODO: Dynamic unit (信用版單位就是元) -->
         {{ $t('ballPicker.unit') }}
       </div>
     </div>
   </div>
 </template>
 <style scoped lang="scss">
+input {
+  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box; /* Firefox, other Gecko */
+  box-sizing: border-box; /* Opera/IE 8+ */
+}
+
 /** 隱藏 input tag type=number 瀏覽器預設 style START */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
