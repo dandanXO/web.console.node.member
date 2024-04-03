@@ -56,9 +56,8 @@ watch(
 
           <!-- 選球區 -->
           <div class="flex flex-col">
-            <!-- 選球器組件 Loop -->
+            <!-- 選球器組件 -->
             <div class="grid grid-flow-col grid-rows-10 gap-[1px]">
-              <!-- [SFC] 選球器組件: BallPicker -->
               <div
                 v-for="index in DEFAULT_BALLS_COUNT"
                 :key="index"

@@ -71,9 +71,23 @@ const ballColor = computed<string>(() => {
           type="number"
           v-model="betUnits"
           placeholder="0.00"
+          step="0.01"
         />
         {{ $t('ballPicker.unit') }}
       </div>
     </div>
   </div>
 </template>
+<style scoped lang="scss">
+/** 隱藏 input tag type=number 瀏覽器預設 style START */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield; /* For Firefox */
+}
+/** 隱藏 input tag type=number 瀏覽器預設 style END */
+</style>
