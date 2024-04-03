@@ -59,6 +59,7 @@
     "5": "威力彩"
   },
   "ballPicker": {
-    "unit": "車"
+    "creditGameUnit": "車",
+    "cashGameUnit": "元"
   }
 }

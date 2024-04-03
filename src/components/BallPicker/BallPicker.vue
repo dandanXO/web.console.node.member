@@ -18,6 +18,7 @@ const emit = defineEmits<{
 const retainRate = ref(72.4) // TODO: From socket for individual ball number
 const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number
 const maxBetCap = ref(2400000) // TODO: From socket for individual ball number
+const isCashGame = ref(false) // TODO: 信用版/現金版 flag
 
 const { value: betUnits } = useField<number>('betUnits', number().required())
 
@@ -75,8 +76,7 @@ const ballColor = computed<string>(() => {
           placeholder="0.00"
           step="0.01"
         />
-        <!-- TODO: Dynamic unit (信用版單位就是元) -->
-        {{ $t('ballPicker.unit') }}
+        {{ isCashGame ? $t('ballPicker.cashGameUnit') : $t('ballPicker.creditGameUnit') }}
       </div>
     </div>
   </div>
