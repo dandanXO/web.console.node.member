@@ -61,6 +61,12 @@ const ballColor = computed<string>(() => {
     return 'wave-green'
   }
 })
+
+const handleKeyDown = (e: KeyboardEvent) => {
+  if (['e', 'E', '+', '-'].includes(e.key)) {
+    e.preventDefault()
+  }
+}
 </script>
 <template>
   <!-- TODO: warning icon -->
@@ -95,6 +101,7 @@ const ballColor = computed<string>(() => {
           type="number"
           v-model="betUnits"
           placeholder="0.00"
+          @keydown="handleKeyDown"
         />
         {{ isCashGame ? $t('ballPicker.cashGameUnit') : $t('ballPicker.creditGameUnit') }}
       </div>
