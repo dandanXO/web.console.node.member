@@ -8,19 +8,41 @@ import { getTwoDigitsNumString } from '@/utils/numbers'
 
 interface Props {
   ballIndex: number
+  defaultBetUnits?: number
 }
 
-const { ballIndex } = defineProps<Props>()
+const { ballIndex, defaultBetUnits } = defineProps<Props>()
 const emit = defineEmits<{
   (e: 'updateBetUnits', { units, ballIndex }: { units: number; ballIndex: number }): void
 }>()
 
-const retainRate = ref(72.4) // TODO: From socket for individual ball number
-const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number
-const maxBetCap = ref(2400000) // TODO: From socket for individual ball number
-const isCashGame = ref(false) // TODO: 信用版/現金版 flag
+const retainRate = ref(72.4) // TODO: From socket for individual ball number (from store)
+const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number (from store)
+const maxBetCap = ref(2400000) // TODO: From socket for individual ball number (from store)
+const maxBetUnits = ref(10) // TODO: (from ws in store)
+const minBetUnits = ref(0.01) // TODO: (from ws in store)
+const isCashGame = ref(false) // TODO: 信用版/現金版 flag (from store)
 
-const { value: betUnits } = useField<number>('betUnits', number().required())
+const { value: betUnits } = useField<number>('betUnits', number().required(), {
+  initialValue: defaultBetUnits,
+})
+
+// TODO: onBlur event callback for input tag formatting, remove later if not in use
+const formatUnits = () => {
+  // Enforce max units
+  if (betUnits.value > maxBetUnits.value) {
+    betUnits.value = maxBetUnits.value
+  }
+  // Enforce min units
+  else if (betUnits.value < minBetUnits.value) {
+    betUnits.value = minBetUnits.value
+  }
+  // Enforce min increment step
+  else if (betUnits.value % minBetUnits.value !== 0) {
+    const times = Math.floor(betUnits.value / minBetUnits.value)
+    betUnits.value = minBetUnits.value * times
+  }
+}
 
 watch(betUnits, (newBetUnits) => {
   emit('updateBetUnits', {
@@ -67,14 +89,12 @@ const ballColor = computed<string>(() => {
 
       <!-- 車數 (單位) -->
       <div class="flex items-center">
-        <!-- TODO: Dynamic min max value for input tag -->
         <input
           class="input mr-1 flex w-[65px] min-w-[45px] py-[2px] pr-[28px] text-end text-[12px] font-[500] focus:border-none focus:outline-none"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
           v-model="betUnits"
           placeholder="0.00"
-          step="0.01"
         />
         {{ isCashGame ? $t('ballPicker.cashGameUnit') : $t('ballPicker.creditGameUnit') }}
       </div>
@@ -82,21 +102,22 @@ const ballColor = computed<string>(() => {
   </div>
 </template>
 <style scoped lang="scss">
+/** 隱藏 input tag type=number 瀏覽器預設 style */
 input {
   -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
   -moz-box-sizing: border-box; /* Firefox, other Gecko */
   box-sizing: border-box; /* Opera/IE 8+ */
 }
 
-/** 隱藏 input tag type=number 瀏覽器預設 style START */
+/** 隱藏 input tag type=number 瀏覽器預設 style */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
+/** 隱藏 input tag type=number 瀏覽器預設 style */
 input[type='number'] {
   -moz-appearance: textfield; /* For Firefox */
 }
-/** 隱藏 input tag type=number 瀏覽器預設 style END */
 </style>
