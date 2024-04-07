@@ -5,6 +5,7 @@ import { number } from 'yup'
 
 import { ballColorSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
+import { useGameStore } from '@/stores'
 
 interface Props {
   ballIndex: number
@@ -12,9 +13,8 @@ interface Props {
 }
 
 const { ballIndex, defaultBetUnits } = defineProps<Props>()
-const emit = defineEmits<{
-  (e: 'updateBetUnits', { units, ballIndex }: { units: number; ballIndex: number }): void
-}>()
+
+const { updateSingleBallBetUnits } = useGameStore()
 
 const retainRate = ref(72.4) // TODO: From socket for individual ball number (from store)
 const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number (from store)
@@ -45,7 +45,7 @@ const formatUnits = () => {
 }
 
 watch(betUnits, (newBetUnits) => {
-  emit('updateBetUnits', {
+  updateSingleBallBetUnits({
     units: newBetUnits,
     ballIndex,
   })

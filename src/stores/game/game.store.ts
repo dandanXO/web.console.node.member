@@ -1,4 +1,4 @@
-import { reactive, ref } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
 import { getGameInfo } from '@/api'
@@ -10,14 +10,13 @@ import type { SpanInfo } from '@/types'
  * Dev phase mock store, implement actual game related data logic later
  */
 export const useGameStore = defineStore('game', () => {
-  const ballNumber = ref<Number | null>(null) // FIXME: Mock data from web socket utils
-  const ballList = ref<Number[]>([]) // FIXME: Mock data from web socket utils
   const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
+  const totalBetUnits = ref(new Map<number, number>())
 
   // FIXME: Mock bind function
   const bindEvents = () => {
-    socket.on('game:numbers', (numbers) => {
-      ballList.value = numbers
+    socket.on('game:numbers', (values) => {
+      // Socket event callbacks
     })
   }
 
@@ -38,25 +37,29 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  // FIXME: Mock function, remove later
-  const fetchLatestBallNumber = () => {
-    console.log('Try login') // FIXME: Remove comment
-    ballNumber.value = 666
-  }
-
   // FIXME: Mock emit function, remove later
-  const betBall = (betNumber: any) => {
+  const makeBets = (betNumber: any) => {
     socket.emit('game:bet', { betNumber }, (res: any) => {
       console.log('Emit response', res.status)
     })
   }
 
+  const updateSingleBallBetUnits = ({ units, ballIndex }: { units: number; ballIndex: number }) => {
+    totalBetUnits.value.set(ballIndex, units)
+  }
+
+  watch(
+    totalBetUnits,
+    (newTotalBetUnits) => {
+      console.log('[Game Store] New Bets:', Object.fromEntries([...newTotalBetUnits]))
+    },
+    { deep: true },
+  )
+
   return {
-    ballNumber,
     currentGameInfo,
     bindEvents,
     updateCurrentGameInfo,
-    fetchLatestBallNumber,
-    betBall,
+    updateSingleBallBetUnits,
   }
 })
