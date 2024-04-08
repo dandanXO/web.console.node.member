@@ -72,7 +72,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
   <!-- TODO: warning icon -->
   <!-- TODO: Selected bg -->
   <!-- TODO: Locked bg -->
-  <div class="flex items-center justify-start gap-3 p-1">
+  <div class="flex items-center justify-start gap-3 bg-white p-1">
     <!-- 球號 -->
     <div
       class="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
@@ -94,9 +94,9 @@ const handleKeyDown = (e: KeyboardEvent) => {
       <div class="text-txt-attention text-[12px] font-[400]">{{ maxBetCap }}</div>
 
       <!-- 車數 (單位) -->
-      <div class="flex items-center">
+      <div class="flex items-center font-[500] text-[#66666680]">
         <input
-          class="input mr-1 flex w-[65px] min-w-[45px] py-[2px] pr-[28px] text-end text-[12px] font-[500] focus:border-none focus:outline-none"
+          class="input mr-1 flex w-[65px] min-w-[45px] py-[2px] pr-[28px] text-end text-[12px] focus:border-none focus:outline-none"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
           v-model="betUnits"

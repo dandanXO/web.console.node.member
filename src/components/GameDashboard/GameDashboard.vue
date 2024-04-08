@@ -51,13 +51,13 @@ watch(
           </div>
 
           <!-- 選球區 -->
-          <div class="flex flex-col">
+          <div class="flex flex-col bg-[#ECECEC]">
             <!-- 選球器組件 -->
-            <div class="grid grid-flow-col grid-rows-10 gap-[1px]">
+            <div class="grid grid-flow-col grid-rows-10 gap-[4px]">
               <div
                 v-for="index in DEFAULT_BALLS_COUNT"
                 :key="index"
-                class="flex items-center justify-center bg-gray-400 p-1 text-white"
+                class="flex items-center justify-center text-white"
               >
                 <BallPicker :ball-index="index" />
               </div>
