@@ -24,6 +24,7 @@ const {
   minBetUnits,
   isCashGame,
   updateSingleBallBetUnits,
+  toggleSelectedBallIndex,
 } = useGameStore()
 
 const retainRateInfo = computed(
@@ -90,24 +91,30 @@ const handleKeyDown = (e: KeyboardEvent) => {
 </script>
 <template>
   <!-- TODO: warning icon -->
-  <div class="flex items-center justify-start gap-3 p-1" :class="`${containerBgColor}`">
+  <div class="flex min-h-[48px] items-center justify-start gap-3" :class="`${containerBgColor}`">
     <!-- 球號 -->
+    <!-- TODO: hover bg TBD  -->
     <div
-      class="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
-      :class="`bg-${ballColor}`"
+      class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-blue-500"
+      @click="toggleSelectedBallIndex(ballIndex)"
     >
-      {{ getTwoDigitsNumString(ballIndex) }}
+      <div
+        class="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
+        :class="`bg-${ballColor}`"
+      >
+        {{ getTwoDigitsNumString(ballIndex) }}
+      </div>
     </div>
 
     <!-- 本金 -->
     <div
-      class="text-[16px] font-[700]"
+      class="flex items-center justify-center p-1 text-[16px] font-[700]"
       :class="retainRateInfo.isModified ? `text-txt-attention` : `text-wave-blue`"
     >
       {{ retainRateInfo.rate }}
     </div>
 
-    <div class="ml-auto flex flex-col items-end gap-1">
+    <div class="ml-auto flex flex-col items-end gap-1 p-1">
       <!-- 每注金額 -->
       <div class="text-txt-attention text-[12px] font-[400]">{{ cashPerUnit }}</div>
 

@@ -57,6 +57,14 @@ export const useGameStore = defineStore('game', () => {
     totalBetUnitsIndexMap.value.set(ballIndex, units)
   }
 
+  const toggleSelectedBallIndex = (ballIndex: number) => {
+    if (selectedBallIndexesSet.value.has(ballIndex)) {
+      selectedBallIndexesSet.value.delete(ballIndex)
+    } else {
+      selectedBallIndexesSet.value.add(ballIndex)
+    }
+  }
+
   watch(
     totalBetUnitsIndexMap,
     (newTotalBetUnits) => {
@@ -78,5 +86,6 @@ export const useGameStore = defineStore('game', () => {
     bindEvents,
     updateCurrentGameInfo,
     updateSingleBallBetUnits,
+    toggleSelectedBallIndex,
   }
 })
