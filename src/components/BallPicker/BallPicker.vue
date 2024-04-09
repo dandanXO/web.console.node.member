@@ -72,6 +72,16 @@ const ballColor = computed<string>(() => {
   }
 })
 
+const containerBgColor = computed(() => {
+  if (isLocked.value) {
+    return 'bg-[#A2A2A2]'
+  } else if (isSelected.value) {
+    return 'bg-txt-attention-light'
+  } else {
+    return 'bg-white'
+  }
+})
+
 const handleKeyDown = (e: KeyboardEvent) => {
   if (['e', 'E', '+', '-'].includes(e.key)) {
     e.preventDefault()
@@ -80,9 +90,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
 </script>
 <template>
   <!-- TODO: warning icon -->
-  <!-- TODO: Selected bg -->
-  <!-- TODO: Locked bg -->
-  <div class="flex items-center justify-start gap-3 bg-white p-1">
+  <div class="flex items-center justify-start gap-3 p-1" :class="`${containerBgColor}`">
     <!-- 球號 -->
     <div
       class="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"

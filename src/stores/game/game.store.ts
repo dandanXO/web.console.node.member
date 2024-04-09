@@ -17,7 +17,7 @@ export const useGameStore = defineStore('game', () => {
   const selectedBallIndexesSet = ref(new Set<number>())
   const lockedBallIndexesSet = ref(new Set<number>())
   const warningBallIndexesSet = ref(new Set<number>())
-  const cashPerUnit = ref<number>(2400000) // TODO: Rename to base unit
+  const cashPerUnit = ref<number>(2400000)
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
   const isCashGame = ref(false) // 信用版or現金版 flag
