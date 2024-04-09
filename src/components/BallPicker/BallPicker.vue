@@ -90,7 +90,6 @@ const handleKeyDown = (e: KeyboardEvent) => {
 }
 </script>
 <template>
-  <!-- TODO: warning icon -->
   <div class="flex min-h-[48px] items-center justify-start gap-3" :class="`${containerBgColor}`">
     <!-- 球號 -->
     <!-- TODO: hover bg TBD  -->
@@ -99,10 +98,17 @@ const handleKeyDown = (e: KeyboardEvent) => {
       @click="toggleSelectedBallIndex(ballIndex)"
     >
       <div
-        class="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
+        class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
         :class="`bg-${ballColor}`"
       >
         {{ getTwoDigitsNumString(ballIndex) }}
+
+        <div
+          v-show="isWarning"
+          class="absolute right-[-10px] top-[-10px] flex h-[15px] w-[15px] items-center justify-center"
+        >
+          <img class="h-full w-full" src="/src/assets/images/warning-icon.svg" alt="Warning" />
+        </div>
       </div>
     </div>
 
