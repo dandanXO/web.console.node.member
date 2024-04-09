@@ -5,17 +5,21 @@ import { getGameInfo } from '@/api'
 import { socket } from '@/helpers/socket'
 import type { SpanInfo } from '@/types'
 
+interface RetainRateInfo {
+  rate: number
+  isModified: boolean
+}
+
 export const useGameStore = defineStore('game', () => {
   const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
   const totalBetUnitsIndexMap = ref(new Map<number, number>())
-  const retainRatesIndexMap = ref(new Map<number, { rate: number; isModified: boolean }>())
+  const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
   const selectedBallIndexesSet = ref(new Set<number>())
   const lockedBallIndexesSet = ref(new Set<number>())
   const warningBallIndexesSet = ref(new Set<number>())
-  const maxBetCap = ref<number>()
-  const maxBetUnits = ref<number>()
-  const minBetUnits = ref<number>()
-  const minBetStep = ref<number>()
+  const cashPerUnit = ref<number>(2400000) // TODO: Rename to base unit
+  const maxBetUnits = ref<number>(10)
+  const minBetUnits = ref<number>(0.01)
   const isCashGame = ref(false) // 信用版or現金版 flag
 
   // FIXME: Mock bind function
@@ -63,14 +67,13 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     currentGameInfo,
-    retainRatesIndexMap,
+    retainRateInfoIndexMap,
     selectedBallIndexesSet,
     lockedBallIndexesSet,
     warningBallIndexesSet,
-    maxBetCap,
+    cashPerUnit,
     maxBetUnits,
     minBetUnits,
-    minBetStep,
     isCashGame,
     bindEvents,
     updateCurrentGameInfo,
