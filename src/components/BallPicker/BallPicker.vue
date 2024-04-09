@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useField } from 'vee-validate'
 import { number } from 'yup'
 
@@ -14,14 +14,24 @@ interface Props {
 
 const { ballIndex, defaultBetUnits } = defineProps<Props>()
 
-const { updateSingleBallBetUnits } = useGameStore()
+const {
+  retainRateInfoIndexMap,
+  selectedBallIndexesSet,
+  lockedBallIndexesSet,
+  warningBallIndexesSet,
+  maxBetCap,
+  maxBetUnits,
+  minBetUnits,
+  isCashGame,
+  updateSingleBallBetUnits,
+} = useGameStore()
 
-const retainRate = ref(72.4) // TODO: From socket for individual ball number (from store)
-const isRetainRateUpdated = ref(false) // TODO: From socket for individual ball number (from store)
-const maxBetCap = ref(2400000) // TODO: From socket for individual ball number (from store)
-const maxBetUnits = ref(10) // TODO: (from ws in store)
-const minBetUnits = ref(0.01) // TODO: (from ws in store)
-const isCashGame = ref(false) // TODO: 信用版/現金版 flag (from store)
+const retainRateInfo = computed(
+  () => retainRateInfoIndexMap.get(ballIndex) || { rate: 72.4, isModified: false },
+)
+const isSelected = computed(() => selectedBallIndexesSet.has(ballIndex))
+const isLocked = computed(() => lockedBallIndexesSet.has(ballIndex))
+const isWarning = computed(() => warningBallIndexesSet.has(ballIndex))
 
 const { value: betUnits } = useField<number>('betUnits', number().required(), {
   initialValue: defaultBetUnits,
@@ -30,17 +40,17 @@ const { value: betUnits } = useField<number>('betUnits', number().required(), {
 // TODO: onBlur event callback for input tag formatting, remove later if not in use
 const formatUnits = () => {
   // Enforce max units
-  if (betUnits.value > maxBetUnits.value) {
-    betUnits.value = maxBetUnits.value
+  if (betUnits.value > maxBetUnits) {
+    betUnits.value = maxBetUnits
   }
   // Enforce min units
-  else if (betUnits.value < minBetUnits.value) {
-    betUnits.value = minBetUnits.value
+  else if (betUnits.value < minBetUnits) {
+    betUnits.value = minBetUnits
   }
   // Enforce min increment step
-  else if (betUnits.value % minBetUnits.value !== 0) {
-    const times = Math.floor(betUnits.value / minBetUnits.value)
-    betUnits.value = minBetUnits.value * times
+  else if (betUnits.value % minBetUnits !== 0) {
+    const times = Math.floor(betUnits.value / minBetUnits)
+    betUnits.value = minBetUnits * times
   }
 }
 
@@ -84,9 +94,9 @@ const handleKeyDown = (e: KeyboardEvent) => {
     <!-- 本金 -->
     <div
       class="text-[16px] font-[700]"
-      :class="isRetainRateUpdated ? `text-txt-attention` : `text-wave-blue`"
+      :class="retainRateInfo.isModified ? `text-txt-attention` : `text-wave-blue`"
     >
-      {{ retainRate }}
+      {{ retainRateInfo.rate }}
     </div>
 
     <div class="ml-auto flex flex-col items-end gap-1">
