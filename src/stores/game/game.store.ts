@@ -5,13 +5,18 @@ import { getGameInfo } from '@/api'
 import { socket } from '@/helpers/socket'
 import type { SpanInfo } from '@/types'
 
-/**
- * NOTE:
- * Dev phase mock store, implement actual game related data logic later
- */
 export const useGameStore = defineStore('game', () => {
   const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
-  const totalBetUnits = ref(new Map<number, number>())
+  const totalBetUnitsIndexMap = ref(new Map<number, number>())
+  const retainRatesIndexMap = ref(new Map<number, { rate: number; isModified: boolean }>())
+  const selectedBallIndexesSet = ref(new Set<number>())
+  const lockedBallIndexesSet = ref(new Set<number>())
+  const warningBallIndexesSet = ref(new Set<number>())
+  const maxBetCap = ref<number>()
+  const maxBetUnits = ref<number>()
+  const minBetUnits = ref<number>()
+  const minBetStep = ref<number>()
+  const isCashGame = ref(false) // 信用版or現金版 flag
 
   // FIXME: Mock bind function
   const bindEvents = () => {
@@ -44,12 +49,12 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const updateSingleBallBetUnits = ({ units, ballIndex }: { units: number; ballIndex: number }) => {
-    totalBetUnits.value.set(ballIndex, units)
+  const updateSingleBallBetUnits = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
+    totalBetUnitsIndexMap.value.set(ballIndex, units)
   }
 
   watch(
-    totalBetUnits,
+    totalBetUnitsIndexMap,
     (newTotalBetUnits) => {
       console.log('[Game Store] New Bets:', Object.fromEntries([...newTotalBetUnits]))
     },
@@ -58,6 +63,15 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     currentGameInfo,
+    retainRatesIndexMap,
+    selectedBallIndexesSet,
+    lockedBallIndexesSet,
+    warningBallIndexesSet,
+    maxBetCap,
+    maxBetUnits,
+    minBetUnits,
+    minBetStep,
+    isCashGame,
     bindEvents,
     updateCurrentGameInfo,
     updateSingleBallBetUnits,
