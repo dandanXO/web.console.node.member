@@ -2,8 +2,7 @@
 import { ref, watch } from 'vue'
 
 import ExpressPicker from '@/components/ExpressPicker'
-import BallPicker from '@/components/BallPicker'
-import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
+import BallPickers from '@/components/BallPickers'
 
 const totalBets = ref(new Map<number, number>())
 
@@ -46,15 +45,7 @@ watch(
           <!-- 選球區 -->
           <div class="flex flex-col bg-[#ECECEC]">
             <!-- 選球器組件 -->
-            <div class="grid grid-flow-col grid-rows-10 gap-[4px]">
-              <div
-                v-for="index in DEFAULT_BALLS_COUNT"
-                :key="index"
-                class="flex items-center justify-center text-white"
-              >
-                <BallPicker :ball-index="index" />
-              </div>
-            </div>
+            <BallPickers />
 
             <div>清除 & 加入注單按鈕</div>
           </div>
