@@ -3,7 +3,7 @@ import { computed, watch } from 'vue'
 import { useField } from 'vee-validate'
 import { number } from 'yup'
 
-import { quickSelectSets } from '@/utils/constants'
+import { ballColorSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
@@ -64,9 +64,9 @@ watch(betUnits, (newBetUnits) => {
 
 // Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
-  if (quickSelectSets.red.has(ballIndex)) {
+  if (ballColorSets.red.has(ballIndex)) {
     return 'txt-attention'
-  } else if (quickSelectSets.blue.has(ballIndex)) {
+  } else if (ballColorSets.blue.has(ballIndex)) {
     return 'wave-blue'
   } else {
     return 'wave-green'
