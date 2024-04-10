@@ -25,6 +25,7 @@ export default {
         'txt-cardtit': '#464646',
         'txt-placeholder': 'rgba(102,102,102,0.6)',
         'txt-attention': '#D3302F',
+        'txt-attention-normal': '#FF626C',
         'txt-attention-light': '#FFBDC1',
       },
     },

@@ -92,9 +92,8 @@ const handleKeyDown = (e: KeyboardEvent) => {
 <template>
   <div class="flex min-h-[48px] items-center justify-start gap-3" :class="`${containerBgColor}`">
     <!-- 球號 -->
-    <!-- TODO: hover bg TBD  -->
     <div
-      class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-blue-500"
+      class="hover:bg-txt-attention-normal flex cursor-pointer items-center justify-center self-stretch p-1"
       @click="toggleSelectedBallIndex(ballIndex)"
     >
       <div
