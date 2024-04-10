@@ -66,6 +66,15 @@
     "fullUnit": "全車累計",
     "confirmWithEnter": "輸入完按 Enter",
     "number": "號碼",
-    "units": "車數"
+    "units": "車數",
+    "quickSelection": "快速選號",
+    "red": "紅",
+    "blue": "藍",
+    "green": "綠",
+    "all": "全",
+    "odd": "單",
+    "even": "雙",
+    "big": "大",
+    "small": "小"
   }
 }

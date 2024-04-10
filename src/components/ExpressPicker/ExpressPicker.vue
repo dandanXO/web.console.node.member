@@ -36,9 +36,8 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
 
     <hr class="my-2 border-wave-gray" />
 
-    <!-- TODO: i18n text config -->
     <div>
-      <div>快速選號</div>
+      <div>{{ $t('expressPicker.quickSelection') }}</div>
 
       <div class="my-2 grid grid-cols-4 justify-items-center gap-3">
         <div
@@ -48,7 +47,7 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
           :class="getQuickSelectClasses(item as QuickSelectionType)"
           @click="quickSelectBallIndexes(item as QuickSelectionType)"
         >
-          {{ item }}
+          {{ $t(`expressPicker.${item}`) }}
         </div>
       </div>
     </div>
