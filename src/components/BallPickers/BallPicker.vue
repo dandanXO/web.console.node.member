@@ -3,7 +3,7 @@ import { computed, watch } from 'vue'
 import { useField } from 'vee-validate'
 import { number } from 'yup'
 
-import { ballColorSets } from '@/utils/constants'
+import { quickSelectSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
@@ -64,9 +64,9 @@ watch(betUnits, (newBetUnits) => {
 
 // Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
-  if (ballColorSets.red.has(ballIndex)) {
+  if (quickSelectSets.red.has(ballIndex)) {
     return 'txt-attention'
-  } else if (ballColorSets.blue.has(ballIndex)) {
+  } else if (quickSelectSets.blue.has(ballIndex)) {
     return 'wave-blue'
   } else {
     return 'wave-green'
@@ -93,7 +93,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
   <div class="flex min-h-[48px] items-center justify-start gap-3" :class="`${containerBgColor}`">
     <!-- 球號 -->
     <div
-      class="hover:bg-txt-attention-normal flex cursor-pointer items-center justify-center self-stretch p-1"
+      class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
       @click="toggleSelectedBallIndex(ballIndex)"
     >
       <div
@@ -121,7 +121,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
 
     <div class="ml-auto flex flex-col items-end gap-1 p-1">
       <!-- 每注金額 -->
-      <div class="text-txt-attention text-[12px] font-[400]">{{ maxBetCap }}</div>
+      <div class="text-[12px] font-[400] text-txt-attention">{{ maxBetCap }}</div>
 
       <!-- 下注單位 -->
       <div class="flex items-center font-[500] text-[#66666680]">
