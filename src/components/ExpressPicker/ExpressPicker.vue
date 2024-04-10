@@ -6,13 +6,13 @@
   >
     <div class="flex flex-col gap-2 border-b border-[#686868]">
       <div class="flex justify-between">
-        <div>全車累計</div>
-        <div>輸入完按 Enter</div>
+        <div>{{ $t('expressPicker.fullUnit') }}</div>
+        <div>{{ $t('expressPicker.confirmWithEnter') }}</div>
       </div>
 
       <div class="flex">
-        <div>號碼</div>
-        <div>車數</div>
+        <div>{{ $t('expressPicker.number') }}</div>
+        <div>{{ $t('expressPicker.units') }}</div>
       </div>
     </div>
 

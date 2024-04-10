@@ -61,5 +61,11 @@
   "ballPicker": {
     "creditGameUnit": "車",
     "cashGameUnit": "元"
+  },
+  "expressPicker": {
+    "fullUnit": "全車累計",
+    "confirmWithEnter": "輸入完按 Enter",
+    "number": "號碼",
+    "units": "車數"
   }
 }
