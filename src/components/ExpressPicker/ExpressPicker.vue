@@ -1,11 +1,37 @@
 <script setup lang="ts"></script>
 <template>
-  <div class="bg-txt-card-base flex flex-col rounded-bl-[20px] text-white">
-    <div>全車累計</div>
+  <!-- TODO: i18n text config -->
+  <div
+    class="bg-txt-card-base flex min-w-[200px] flex-col rounded-bl-[20px] px-[10px] py-[8px] text-white"
+  >
+    <div class="flex flex-col gap-2 border-b border-[#686868]">
+      <div class="flex justify-between">
+        <div>全車累計</div>
+        <div>輸入完按 Enter</div>
+      </div>
+
+      <div class="flex">
+        <div>號碼</div>
+        <div>車數</div>
+      </div>
+    </div>
+
+    <hr class="my-2 border-wave-gray" />
+
     <div>快速選號</div>
-    <div>十位數</div>
-    <div>個位數</div>
-    <div>十位數與個位數相加</div>
+
+    <hr class="my-2 border-wave-gray" />
+
+    <div>十位數 (頭數)</div>
+
+    <div>個位數 (尾數)</div>
+
+    <hr class="my-2 border-wave-gray" />
+
+    <div class="mb-auto">十位數與個位數相加</div>
+
+    <hr class="my-2 border-wave-gray" />
+
     <div>加注車數</div>
     <div>加注按鈕</div>
   </div>
