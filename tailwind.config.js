@@ -22,7 +22,8 @@ export default {
         'txt-base': '#666',
         'txt-base-dark': '#DDD', // TODO: Add to Tailwind dark mode config, so there's only text-base keyword left (SL-82)
         'txt-tit': '#333',
-        'txt-cardtit': '#464646',
+        'txt-card-tit': '#464646',
+        'txt-card-base': '#666666',
         'txt-placeholder': 'rgba(102,102,102,0.6)',
         'txt-attention': '#D3302F',
         'txt-attention-normal': '#FF626C',

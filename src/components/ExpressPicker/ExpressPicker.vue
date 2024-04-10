@@ -1,6 +1,6 @@
 <script setup lang="ts"></script>
 <template>
-  <div class="flex flex-col">
+  <div class="bg-txt-card-base flex flex-col rounded-bl-[20px] text-white">
     <div>全車累計</div>
     <div>快速選號</div>
     <div>十位數</div>

@@ -27,9 +27,10 @@ watch(
       </div>
 
       <!-- [SFC] 選球模組: BallPickerDashboard -->
-      <div class="flex-1 rounded-[20px] bg-white px-[15px] py-[10px] text-txt-base">
+      <!-- TODO: Remove bg at this level -->
+      <div class="flex-1 text-txt-base">
         <!-- Title bar -->
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between rounded-t-[20px] bg-white">
           <h1>Game type: {{ $t(`games.${$route.params.gameId}`) }}</h1>
 
           <div>
@@ -43,7 +44,7 @@ watch(
           <ExpressPicker />
 
           <!-- 選球區 -->
-          <div class="flex flex-col bg-[#ECECEC]">
+          <div class="flex flex-col rounded-br-[20px] bg-[#ECECEC]">
             <!-- 選球器組件 -->
             <BallPickers />
 

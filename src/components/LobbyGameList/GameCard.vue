@@ -36,7 +36,7 @@ const countDownTime = computed(() => {
 })
 </script>
 <template>
-  <div class="card w-[354px] overflow-hidden rounded-[20px] bg-white p-[10px] text-txt-cardtit">
+  <div class="card w-[354px] overflow-hidden rounded-[20px] bg-white p-[10px] text-txt-card-tit">
     <div
       class="relative mx-[-10px] mb-[10px] mt-[-10px] flex min-h-[256px] min-w-[256px] flex-col justify-between bg-cover bg-center px-[10px] pt-[10px]"
       :style="bgStyle"
