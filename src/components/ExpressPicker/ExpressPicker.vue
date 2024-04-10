@@ -1,6 +1,24 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { QuickSelectionType } from '@/types'
+import { useGameStore } from '@/stores'
+
+const { quickSelectBallIndexes } = useGameStore()
+
+const quickSelectionList = Object.keys(QuickSelectionType)
+
+const getQuickSelectClasses = (selectType: QuickSelectionType) => {
+  if (selectType === QuickSelectionType.red) {
+    return 'text-wave-red'
+  } else if (selectType === QuickSelectionType.blue) {
+    return 'text-wave-blue'
+  } else if (selectType === QuickSelectionType.green) {
+    return 'text-wave-green'
+  } else {
+    return 'text-txt-card-base'
+  }
+}
+</script>
 <template>
-  <!-- TODO: i18n text config -->
   <div
     class="bg-txt-card-base flex min-w-[200px] flex-col rounded-bl-[20px] px-[10px] py-[8px] text-white"
   >
@@ -18,7 +36,22 @@
 
     <hr class="my-2 border-wave-gray" />
 
-    <div>快速選號</div>
+    <!-- TODO: i18n text config -->
+    <div>
+      <div>快速選號</div>
+
+      <div class="my-2 grid grid-cols-4 justify-items-center gap-3">
+        <div
+          v-for="item in quickSelectionList"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500]"
+          :class="getQuickSelectClasses(item as QuickSelectionType)"
+          @click="quickSelectBallIndexes(item as QuickSelectionType)"
+        >
+          {{ item }}
+        </div>
+      </div>
+    </div>
 
     <hr class="my-2 border-wave-gray" />
 

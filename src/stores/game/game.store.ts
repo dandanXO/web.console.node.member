@@ -3,7 +3,8 @@ import { defineStore } from 'pinia'
 
 import { getGameInfo } from '@/api'
 import { socket } from '@/helpers/socket'
-import type { SpanInfo } from '@/types'
+import { QuickSelectionType, type SpanInfo } from '@/types'
+import { ballColorSets } from '@/utils/constants'
 
 interface RetainRateInfo {
   rate: number
@@ -27,6 +28,11 @@ export const useGameStore = defineStore('game', () => {
     socket.on('game:numbers', (values) => {
       // Socket event callbacks
     })
+  }
+
+  const resetSelectionAndBetUnits = () => {
+    totalBetUnitsIndexMap.value.clear()
+    selectedBallIndexesSet.value.clear()
   }
 
   const updateCurrentGameInfo = async (gameId: string) => {
@@ -65,6 +71,61 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const quickSelectBallIndexes = (selectType: QuickSelectionType) => {
+    resetSelectionAndBetUnits()
+
+    switch (selectType) {
+      case QuickSelectionType.red: {
+        for (const num of ballColorSets.red) {
+          toggleSelectedBallIndex(num)
+        }
+        return
+      }
+      case QuickSelectionType.blue: {
+        for (const num of ballColorSets.blue) {
+          toggleSelectedBallIndex(num)
+        }
+        return
+      }
+      case QuickSelectionType.green: {
+        for (const num of ballColorSets.green) {
+          toggleSelectedBallIndex(num)
+        }
+        return
+      }
+      case QuickSelectionType.all: {
+        for (let num = 1; num < 50; num++) {
+          toggleSelectedBallIndex(num)
+        }
+        return
+      }
+      case QuickSelectionType.odd: {
+        for (let num = 1; num < 26; num++) {
+          toggleSelectedBallIndex(num * 2 - 1)
+        }
+        return
+      }
+      case QuickSelectionType.even: {
+        for (let num = 1; num < 25; num++) {
+          toggleSelectedBallIndex(num * 2)
+        }
+        return
+      }
+      case QuickSelectionType.big: {
+        for (let num = 25; num < 50; num++) {
+          toggleSelectedBallIndex(num)
+        }
+        return
+      }
+      case QuickSelectionType.small: {
+        for (let num = 1; num < 25; num++) {
+          toggleSelectedBallIndex(num)
+        }
+        return
+      }
+    }
+  }
+
   watch(
     totalBetUnitsIndexMap,
     (newTotalBetUnits) => {
@@ -87,5 +148,6 @@ export const useGameStore = defineStore('game', () => {
     updateCurrentGameInfo,
     updateSingleBallBetUnits,
     toggleSelectedBallIndex,
+    quickSelectBallIndexes,
   }
 })

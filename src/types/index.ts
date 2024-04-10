@@ -66,3 +66,14 @@ export interface GamePreviewInfo {
   name: string
   span: SpanInfo
 }
+
+export enum QuickSelectionType {
+  red = 'red',
+  blue = 'blue',
+  green = 'green',
+  all = 'all',
+  odd = 'odd',
+  even = 'even',
+  big = 'big',
+  small = 'small',
+}
