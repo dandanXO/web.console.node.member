@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
+import ExpressPicker from '@/components/ExpressPicker'
 import BallPicker from '@/components/BallPicker'
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
 
@@ -39,16 +40,8 @@ watch(
         </div>
 
         <div class="flex">
-          <!-- 快選區: ExpressPicker -->
-          <div class="flex flex-col">
-            <div>全車累計</div>
-            <div>快速選號</div>
-            <div>十位數</div>
-            <div>個位數</div>
-            <div>十位數與個位數相加</div>
-            <div>加注車數</div>
-            <div>加注按鈕</div>
-          </div>
+          <!-- 快選區 -->
+          <ExpressPicker />
 
           <!-- 選球區 -->
           <div class="flex flex-col bg-[#ECECEC]">
