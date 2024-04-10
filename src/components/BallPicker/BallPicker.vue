@@ -126,7 +126,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
       <!-- 下注單位 -->
       <div class="flex items-center font-[500] text-[#66666680]">
         <input
-          class="input mr-1 flex w-[65px] min-w-[45px] py-[2px] pr-[28px] text-end text-[12px] focus:border-none focus:outline-none"
+          class="input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
           v-model="betUnits"
