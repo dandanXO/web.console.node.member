@@ -19,7 +19,7 @@ const {
   selectedBallIndexesSet,
   lockedBallIndexesSet,
   warningBallIndexesSet,
-  cashPerUnit,
+  maxBetCap,
   maxBetUnits,
   minBetUnits,
   isCashGame,
@@ -121,7 +121,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
 
     <div class="ml-auto flex flex-col items-end gap-1 p-1">
       <!-- 每注金額 -->
-      <div class="text-txt-attention text-[12px] font-[400]">{{ cashPerUnit }}</div>
+      <div class="text-txt-attention text-[12px] font-[400]">{{ maxBetCap }}</div>
 
       <!-- 下注單位 -->
       <div class="flex items-center font-[500] text-[#66666680]">
