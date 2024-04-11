@@ -30,8 +30,7 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const resetSelectionAndBetUnits = () => {
-    totalBetUnitsIndexMap.value.clear()
+  const resetSelectedBallIndexesSet = () => {
     selectedBallIndexesSet.value.clear()
   }
 
@@ -94,7 +93,7 @@ export const useGameStore = defineStore('game', () => {
     minBetUnits,
     isCashGame,
     bindEvents,
-    resetSelectionAndBetUnits,
+    resetSelectedBallIndexesSet,
     updateCurrentGameInfo,
     updateSingleBallBetUnits,
     toggleSelectedBallIndex,

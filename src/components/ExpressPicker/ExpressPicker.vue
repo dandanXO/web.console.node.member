@@ -3,7 +3,7 @@ import { QuickSelectionType } from '@/types'
 import { useGameStore } from '@/stores'
 import { ballColorSets } from '@/utils/constants'
 
-const { resetSelectionAndBetUnits, addSelectedBallIndexes } = useGameStore()
+const { resetSelectedBallIndexesSet, addSelectedBallIndexes } = useGameStore()
 
 const quickSelectionList = Object.keys(QuickSelectionType)
 
@@ -19,8 +19,8 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   }
 }
 
-const handleAddQuickSelectionType = (selectType: QuickSelectionType) => {
-  resetSelectionAndBetUnits()
+const handleAddQuickSelection = (selectType: QuickSelectionType) => {
+  resetSelectedBallIndexesSet()
 
   const arr = []
 
@@ -99,7 +99,7 @@ const handleAddQuickSelectionType = (selectType: QuickSelectionType) => {
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500]"
           :class="getQuickSelectClasses(item as QuickSelectionType)"
-          @click="handleAddQuickSelectionType(item as QuickSelectionType)"
+          @click="handleAddQuickSelection(item as QuickSelectionType)"
         >
           {{ $t(`expressPicker.${item}`) }}
         </div>
