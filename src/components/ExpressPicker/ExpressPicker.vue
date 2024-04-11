@@ -37,7 +37,7 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
     <hr class="my-2 border-wave-gray" />
 
     <div>
-      <div>{{ $t('expressPicker.quickSelection') }}</div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.quickSelection') }}</div>
 
       <div class="my-2 grid grid-cols-4 justify-items-center gap-3">
         <div
@@ -55,7 +55,7 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
     <hr class="my-2 border-wave-gray" />
 
     <div>
-      <div>{{ $t('expressPicker.tensDigits') }}</div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigits') }}</div>
 
       <!-- TODO: Add click event logic -->
       <div class="my-2 flex gap-2">
@@ -70,7 +70,7 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
     </div>
 
     <div>
-      <div>{{ $t('expressPicker.singleDigit') }}</div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.singleDigit') }}</div>
 
       <!-- TODO: Add click event logic -->
       <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
@@ -86,7 +86,33 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
 
     <hr class="my-2 border-wave-gray" />
 
-    <div class="mb-auto">{{ $t('expressPicker.tensPlusSingleDigits') }}</div>
+    <div class="mb-auto">
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.sumDigits') }}</div>
+
+      <!-- TODO: Add click event logic -->
+      <div class="my-2 grid grid-cols-2 justify-items-center gap-2">
+        <div
+          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
+        >
+          {{ $t('expressPicker.sumOdd') }}
+        </div>
+        <div
+          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
+        >
+          {{ $t('expressPicker.sumEven') }}
+        </div>
+        <div
+          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
+        >
+          {{ $t('expressPicker.sumBig') }}
+        </div>
+        <div
+          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
+        >
+          {{ $t('expressPicker.sumSmall') }}
+        </div>
+      </div>
+    </div>
 
     <hr class="my-2 border-wave-gray" />
 
