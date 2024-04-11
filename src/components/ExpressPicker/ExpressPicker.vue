@@ -54,9 +54,35 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
 
     <hr class="my-2 border-wave-gray" />
 
-    <div>{{ $t('expressPicker.tensDigits') }}</div>
+    <div>
+      <div>{{ $t('expressPicker.tensDigits') }}</div>
 
-    <div>{{ $t('expressPicker.singleDigit') }}</div>
+      <!-- TODO: Add click event logic -->
+      <div class="my-2 flex gap-2">
+        <div
+          v-for="item in 5"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div>{{ $t('expressPicker.singleDigit') }}</div>
+
+      <!-- TODO: Add click event logic -->
+      <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
+        <div
+          v-for="item in 10"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
 
     <hr class="my-2 border-wave-gray" />
 
