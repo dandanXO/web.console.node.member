@@ -71,6 +71,18 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
 
   addSelectedBallIndexes(arr)
 }
+
+const handleAddTensDigitQuickSelection = (digit: number) => {
+  resetSelectedBallIndexesSet()
+
+  const arr = []
+
+  for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
+    arr.push(num)
+  }
+
+  addSelectedBallIndexes(arr)
+}
 </script>
 <template>
   <div
@@ -111,12 +123,12 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
     <div>
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigits') }}</div>
 
-      <!-- TODO: Add click event logic -->
       <div class="my-2 flex gap-2">
         <div
           v-for="item in 5"
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddTensDigitQuickSelection(item - 1)"
         >
           {{ item - 1 }}
         </div>
