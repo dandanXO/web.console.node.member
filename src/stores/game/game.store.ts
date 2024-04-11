@@ -71,59 +71,8 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const quickSelectBallIndexes = (selectType: QuickSelectionType) => {
-    resetSelectionAndBetUnits()
-
-    switch (selectType) {
-      case QuickSelectionType.red: {
-        for (const num of ballColorSets.red) {
-          toggleSelectedBallIndex(num)
-        }
-        return
-      }
-      case QuickSelectionType.blue: {
-        for (const num of ballColorSets.blue) {
-          toggleSelectedBallIndex(num)
-        }
-        return
-      }
-      case QuickSelectionType.green: {
-        for (const num of ballColorSets.green) {
-          toggleSelectedBallIndex(num)
-        }
-        return
-      }
-      case QuickSelectionType.all: {
-        for (let num = 1; num < 50; num++) {
-          toggleSelectedBallIndex(num)
-        }
-        return
-      }
-      case QuickSelectionType.odd: {
-        for (let num = 1; num < 26; num++) {
-          toggleSelectedBallIndex(num * 2 - 1)
-        }
-        return
-      }
-      case QuickSelectionType.even: {
-        for (let num = 1; num < 25; num++) {
-          toggleSelectedBallIndex(num * 2)
-        }
-        return
-      }
-      case QuickSelectionType.big: {
-        for (let num = 25; num < 50; num++) {
-          toggleSelectedBallIndex(num)
-        }
-        return
-      }
-      case QuickSelectionType.small: {
-        for (let num = 1; num < 25; num++) {
-          toggleSelectedBallIndex(num)
-        }
-        return
-      }
-    }
+  const addSelectedBallIndexes = (ballIndexList: number[]) => {
+    ballIndexList.forEach((ballIndex) => selectedBallIndexesSet.value.add(ballIndex))
   }
 
   watch(
@@ -145,9 +94,10 @@ export const useGameStore = defineStore('game', () => {
     minBetUnits,
     isCashGame,
     bindEvents,
+    resetSelectionAndBetUnits,
     updateCurrentGameInfo,
     updateSingleBallBetUnits,
     toggleSelectedBallIndex,
-    quickSelectBallIndexes,
+    addSelectedBallIndexes,
   }
 })

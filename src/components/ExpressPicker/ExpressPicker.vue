@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { QuickSelectionType } from '@/types'
 import { useGameStore } from '@/stores'
+import { ballColorSets } from '@/utils/constants'
 
-const { quickSelectBallIndexes } = useGameStore()
+const { resetSelectionAndBetUnits, addSelectedBallIndexes } = useGameStore()
 
 const quickSelectionList = Object.keys(QuickSelectionType)
 
@@ -16,6 +17,59 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   } else {
     return 'text-txt-card-base'
   }
+}
+
+const handleAddQuickSelectionType = (selectType: QuickSelectionType) => {
+  resetSelectionAndBetUnits()
+
+  const arr = []
+
+  switch (selectType) {
+    case QuickSelectionType.red: {
+      arr.push(...ballColorSets.red)
+      break
+    }
+    case QuickSelectionType.blue: {
+      arr.push(...ballColorSets.blue)
+      break
+    }
+    case QuickSelectionType.green: {
+      arr.push(...ballColorSets.green)
+      break
+    }
+    case QuickSelectionType.all: {
+      for (let num = 1; num < 50; num++) {
+        arr.push(num)
+      }
+      break
+    }
+    case QuickSelectionType.odd: {
+      for (let num = 1; num < 26; num++) {
+        arr.push(num * 2 - 1)
+      }
+      break
+    }
+    case QuickSelectionType.even: {
+      for (let num = 1; num < 25; num++) {
+        arr.push(num * 2)
+      }
+      break
+    }
+    case QuickSelectionType.big: {
+      for (let num = 25; num < 50; num++) {
+        arr.push(num)
+      }
+      break
+    }
+    case QuickSelectionType.small: {
+      for (let num = 1; num < 25; num++) {
+        arr.push(num)
+      }
+      break
+    }
+  }
+
+  addSelectedBallIndexes(arr)
 }
 </script>
 <template>
@@ -45,7 +99,7 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500]"
           :class="getQuickSelectClasses(item as QuickSelectionType)"
-          @click="quickSelectBallIndexes(item as QuickSelectionType)"
+          @click="handleAddQuickSelectionType(item as QuickSelectionType)"
         >
           {{ $t(`expressPicker.${item}`) }}
         </div>
