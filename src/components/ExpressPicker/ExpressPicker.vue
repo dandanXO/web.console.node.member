@@ -72,13 +72,27 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
   addSelectedBallIndexes(arr)
 }
 
-const handleAddTensDigitQuickSelection = (digit: number) => {
+const handleAddTensDigitsQuickSelection = (digit: number) => {
   resetSelectedBallIndexesSet()
 
   const arr = []
 
   for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
     arr.push(num)
+  }
+
+  addSelectedBallIndexes(arr)
+}
+
+const handleAddSingleDigitQuickSelection = (digit: number) => {
+  resetSelectedBallIndexesSet()
+
+  const arr = []
+  let num = digit === 0 ? 10 : digit
+
+  while (num < 50) {
+    arr.push(num)
+    num += 10
   }
 
   addSelectedBallIndexes(arr)
@@ -128,7 +142,7 @@ const handleAddTensDigitQuickSelection = (digit: number) => {
           v-for="item in 5"
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
-          @click="handleAddTensDigitQuickSelection(item - 1)"
+          @click="handleAddTensDigitsQuickSelection(item - 1)"
         >
           {{ item - 1 }}
         </div>
@@ -144,6 +158,7 @@ const handleAddTensDigitQuickSelection = (digit: number) => {
           v-for="item in 10"
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddSingleDigitQuickSelection(item - 1)"
         >
           {{ item - 1 }}
         </div>
