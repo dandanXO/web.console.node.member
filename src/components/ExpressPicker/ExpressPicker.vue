@@ -1,11 +1,21 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import { QuickSelectionType } from '@/types'
 import { useGameStore } from '@/stores'
 import { ballColorSets } from '@/utils/constants'
+import { getDigitsSum } from '@/utils/numbers'
 
+const { t } = useI18n()
 const { resetSelectedBallIndexesSet, addSelectedBallIndexes } = useGameStore()
 
 const quickSelectionList = Object.keys(QuickSelectionType)
+const sumSelectionList = [
+  t('expressPicker.sumOdd'),
+  t('expressPicker.sumEven'),
+  t('expressPicker.sumBig'),
+  t('expressPicker.sumSmall'),
+]
 
 const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   if (selectType === QuickSelectionType.red) {
@@ -97,6 +107,49 @@ const handleAddSingleDigitQuickSelection = (digit: number) => {
 
   addSelectedBallIndexes(arr)
 }
+
+const handleAddSumDigitsQuickSelection = (name: string) => {
+  resetSelectedBallIndexesSet()
+
+  const arr = []
+
+  switch (name) {
+    case t('expressPicker.sumOdd'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) % 2 !== 0) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+    case t('expressPicker.sumEven'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) % 2 === 0) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+    case t('expressPicker.sumBig'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) > 6) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+    case t('expressPicker.sumSmall'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) < 7) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+  }
+
+  addSelectedBallIndexes(arr)
+}
 </script>
 <template>
   <div
@@ -152,7 +205,6 @@ const handleAddSingleDigitQuickSelection = (digit: number) => {
     <div>
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.singleDigit') }}</div>
 
-      <!-- TODO: Add click event logic -->
       <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
         <div
           v-for="item in 10"
@@ -170,27 +222,14 @@ const handleAddSingleDigitQuickSelection = (digit: number) => {
     <div class="mb-auto">
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.sumDigits') }}</div>
 
-      <!-- TODO: Add click event logic -->
       <div class="my-2 grid grid-cols-2 justify-items-center gap-2">
         <div
+          v-for="item in sumSelectionList"
+          :key="item"
           class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddSumDigitsQuickSelection(item)"
         >
-          {{ $t('expressPicker.sumOdd') }}
-        </div>
-        <div
-          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
-        >
-          {{ $t('expressPicker.sumEven') }}
-        </div>
-        <div
-          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
-        >
-          {{ $t('expressPicker.sumBig') }}
-        </div>
-        <div
-          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
-        >
-          {{ $t('expressPicker.sumSmall') }}
+          {{ item }}
         </div>
       </div>
     </div>
