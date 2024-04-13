@@ -3,6 +3,7 @@ import { computed } from 'vue'
 
 import { ballColorSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
+import { handleKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 
 interface Props {
@@ -92,12 +93,6 @@ const handleInput = (e: Event) => {
     ballIndex,
     units: +(e.target as HTMLInputElement).value,
   })
-}
-
-const handleKeyDown = (e: KeyboardEvent) => {
-  if (['e', 'E', '+', '-'].includes(e.key)) {
-    e.preventDefault()
-  }
 }
 </script>
 <template>
