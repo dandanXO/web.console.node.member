@@ -59,6 +59,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const updateSingleBallBetUnits = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
+    // TODO: Need to validate both ballIndex & units (SL-100)
     totalBetUnitsIndexMap.value.set(ballIndex, units)
   }
 

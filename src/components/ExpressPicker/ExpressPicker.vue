@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { QuickSelectionType } from '@/types'
@@ -9,11 +9,36 @@ import { handleKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
 const { t } = useI18n()
-const { resetSelectedBallIndexesSet, addSelectedBallIndexes, minBetUnits, maxBetUnits } =
-  useGameStore()
+const {
+  totalBetUnitsIndexMap,
+  minBetUnits,
+  maxBetUnits,
+  updateSingleBallBetUnits,
+  resetSelectedBallIndexesSet,
+  addSelectedBallIndexes,
+} = useGameStore()
 
 const expressEnterBallIndex = ref()
 const expressEnterUnits = ref()
+
+const handleEnterKeydown = () => {
+  // TODO: Format validation
+  if (expressEnterBallIndex.value && expressEnterUnits.value) {
+    const prevUnits = totalBetUnitsIndexMap.get(expressEnterBallIndex.value) || 0
+    updateSingleBallBetUnits({
+      ballIndex: expressEnterBallIndex.value,
+      units: Number(prevUnits) + Number(expressEnterUnits.value),
+    })
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('keydown', handleEnterKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleEnterKeydown)
+})
 
 const quickSelectionList = Object.keys(QuickSelectionType)
 const sumSelectionList = [
