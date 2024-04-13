@@ -21,7 +21,9 @@ const {
 const expressEnterBallIndex = ref()
 const expressEnterUnits = ref()
 
-const handleEnterKeydown = () => {
+const handleEnterKeydown = (e: KeyboardEvent) => {
+  if (e.key !== 'Enter') return
+
   // TODO: Format validation
   if (expressEnterBallIndex.value && expressEnterUnits.value) {
     const prevUnits = totalBetUnitsIndexMap.get(expressEnterBallIndex.value) || 0
@@ -197,7 +199,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
       <div class="flex gap-2">
         <div>{{ $t('expressPicker.number') }}</div>
         <input
-          class="input input-xs w-[45px] py-[2px] text-end text-[12px] font-[500] text-[#66666680] focus:border-none focus:outline-none"
+          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none"
           v-model="expressEnterBallIndex"
           type="number"
           placeholder="0"
@@ -209,7 +211,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
         <div>{{ $t('expressPicker.units') }}</div>
         <input
-          class="input input-xs w-[45px] py-[2px] text-end text-[12px] font-[500] text-[#66666680] focus:border-none focus:outline-none"
+          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none"
           v-model="expressEnterUnits"
           placeholder="0"
           @keydown="handleKeyDown"
