@@ -1,13 +1,19 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { QuickSelectionType } from '@/types'
 import { useGameStore } from '@/stores'
-import { ballColorSets } from '@/utils/constants'
+import { ballColorSets, DEFAULT_BALLS_COUNT } from '@/utils/constants'
+import { handleKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
 const { t } = useI18n()
-const { resetSelectedBallIndexesSet, addSelectedBallIndexes } = useGameStore()
+const { resetSelectedBallIndexesSet, addSelectedBallIndexes, minBetUnits, maxBetUnits } =
+  useGameStore()
+
+const expressEnterBallIndex = ref()
+const expressEnterUnits = ref()
 
 const quickSelectionList = Object.keys(QuickSelectionType)
 const sumSelectionList = [
@@ -157,13 +163,35 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
   >
     <div class="flex flex-col gap-2 border-b border-[#686868]">
       <div class="flex justify-between">
-        <div>{{ $t('expressPicker.fullUnit') }}</div>
-        <div>{{ $t('expressPicker.confirmWithEnter') }}</div>
+        <div class="text-[13px] font-[700]">{{ $t('expressPicker.fullUnit') }}</div>
+        <div class="text-[12px] font-[400] text-[#ffffff80]">
+          {{ $t('expressPicker.confirmWithEnter') }}
+        </div>
       </div>
 
-      <div class="flex">
+      <div class="flex gap-2">
         <div>{{ $t('expressPicker.number') }}</div>
+        <input
+          class="input input-xs w-[45px] py-[2px] text-end text-[12px] font-[500] text-[#66666680] focus:border-none focus:outline-none"
+          v-model="expressEnterBallIndex"
+          type="number"
+          placeholder="0"
+          @keydown="handleKeyDown"
+          min="1"
+          :max="DEFAULT_BALLS_COUNT"
+          step="1"
+        />
+
         <div>{{ $t('expressPicker.units') }}</div>
+        <input
+          class="input input-xs w-[45px] py-[2px] text-end text-[12px] font-[500] text-[#66666680] focus:border-none focus:outline-none"
+          v-model="expressEnterUnits"
+          placeholder="0"
+          @keydown="handleKeyDown"
+          :min="minBetUnits"
+          :max="maxBetUnits"
+          :step="minBetUnits"
+        />
       </div>
     </div>
 
@@ -240,3 +268,23 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
     <div>{{ $t('expressPicker.addUnits') }} Button</div>
   </div>
 </template>
+<style scoped lang="scss">
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input {
+  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box; /* Firefox, other Gecko */
+  box-sizing: border-box; /* Opera/IE 8+ */
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input[type='number'] {
+  -moz-appearance: textfield; /* For Firefox */
+}
+</style>
