@@ -84,6 +84,7 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     currentGameInfo,
+    totalBetUnitsIndexMap,
     retainRateInfoIndexMap,
     selectedBallIndexesSet,
     lockedBallIndexesSet,

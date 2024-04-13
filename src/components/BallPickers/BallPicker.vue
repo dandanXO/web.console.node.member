@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
-import { useField } from 'vee-validate'
-import { number } from 'yup'
+import { computed } from 'vue'
 
 import { ballColorSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
@@ -9,12 +7,12 @@ import { useGameStore } from '@/stores'
 
 interface Props {
   ballIndex: number
-  defaultBetUnits?: number
 }
 
-const { ballIndex, defaultBetUnits } = defineProps<Props>()
+const { ballIndex } = defineProps<Props>()
 
 const {
+  totalBetUnitsIndexMap,
   retainRateInfoIndexMap,
   selectedBallIndexesSet,
   lockedBallIndexesSet,
@@ -27,6 +25,12 @@ const {
   toggleSelectedBallIndex,
 } = useGameStore()
 
+const betUnits = computed(() => {
+  const units = totalBetUnitsIndexMap.get(ballIndex)
+
+  // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
+  return units !== 0 ? units : undefined
+})
 const retainRateInfo = computed(
   () => retainRateInfoIndexMap.get(ballIndex) || { rate: 72.4, isModified: false },
 )
@@ -34,33 +38,33 @@ const isSelected = computed(() => selectedBallIndexesSet.has(ballIndex))
 const isLocked = computed(() => lockedBallIndexesSet.has(ballIndex))
 const isWarning = computed(() => warningBallIndexesSet.has(ballIndex))
 
-const { value: betUnits } = useField<number>('betUnits', number().required(), {
-  initialValue: defaultBetUnits,
-})
-
 // TODO: onBlur event callback for input tag formatting, remove later if not in use
 const formatUnits = () => {
+  if (!betUnits.value) return
+
   // Enforce max units
   if (betUnits.value > maxBetUnits) {
-    betUnits.value = maxBetUnits
+    updateSingleBallBetUnits({
+      ballIndex,
+      units: maxBetUnits,
+    })
   }
   // Enforce min units
   else if (betUnits.value < minBetUnits) {
-    betUnits.value = minBetUnits
+    updateSingleBallBetUnits({
+      ballIndex,
+      units: minBetUnits,
+    })
   }
   // Enforce min increment step
   else if (betUnits.value % minBetUnits !== 0) {
     const times = Math.floor(betUnits.value / minBetUnits)
-    betUnits.value = minBetUnits * times
+    updateSingleBallBetUnits({
+      ballIndex,
+      units: minBetUnits * times,
+    })
   }
 }
-
-watch(betUnits, (newBetUnits) => {
-  updateSingleBallBetUnits({
-    units: newBetUnits,
-    ballIndex,
-  })
-})
 
 // Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
@@ -82,6 +86,13 @@ const containerBgColor = computed(() => {
     return 'bg-white'
   }
 })
+
+const handleInput = (e: Event) => {
+  updateSingleBallBetUnits({
+    ballIndex,
+    units: +(e.target as HTMLInputElement).value,
+  })
+}
 
 const handleKeyDown = (e: KeyboardEvent) => {
   if (['e', 'E', '+', '-'].includes(e.key)) {
@@ -129,9 +140,13 @@ const handleKeyDown = (e: KeyboardEvent) => {
           class="input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
-          v-model="betUnits"
+          :value="betUnits"
+          @input="handleInput"
           placeholder="0.00"
           @keydown="handleKeyDown"
+          :min="minBetUnits"
+          :max="maxBetUnits"
+          :step="minBetUnits"
         />
         {{ isCashGame ? $t('ballPicker.cashGameUnit') : $t('ballPicker.creditGameUnit') }}
       </div>
