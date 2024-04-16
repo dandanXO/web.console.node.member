@@ -13,6 +13,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        'main-400': '#FFDC66',
         'main-700': '#F8AF3E',
         'main-900': '#E89900',
         'wave-blue': '#3F78CE',

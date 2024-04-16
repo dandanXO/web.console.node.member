@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
+import BetDashboard from '@/components/BetDashboard'
 import ExpressPicker from '@/components/ExpressPicker'
 import BallPickers from '@/components/BallPickers'
 
@@ -18,13 +19,8 @@ watch(
   <!-- TODO: Add i18n config for all text -->
   <div class="w-full flex-1 p-[20px]">
     <div class="flex flex-1 gap-2">
-      <!-- [SFC] 收單區: Name TBD -->
-      <div class="flex flex-col rounded-[20px] bg-white px-[15px] py-[10px] text-txt-base">
-        <div>會員資訊</div>
-        <div>下注明細</div>
-        <div>分組序號</div>
-        <div>送出注單按鈕</div>
-      </div>
+      <!-- 收單區 -->
+      <BetDashboard />
 
       <!-- [SFC] 選球模組: BallPickerDashboard -->
       <!-- TODO: Remove bg at this level -->
