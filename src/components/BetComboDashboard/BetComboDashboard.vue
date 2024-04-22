@@ -102,7 +102,7 @@ const mockComboRatios = [
         <div
           v-for="(item, index) in mockComboRatios"
           :key="index"
-          class="flex border-b border-[#ECECEC] py-2 text-[13px]"
+          class="flex border-b border-[#ECECEC] py-1 text-[13px]"
           :class="item.isCurrentRatio && 'bg-txt-attention-light'"
         >
           <div class="flex w-[50%] items-center justify-center font-[500] text-txt-base">

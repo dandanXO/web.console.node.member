@@ -62,6 +62,12 @@
     "creditGameUnit": "車",
     "cashGameUnit": "元"
   },
+  "ballPickerDashboard": {
+    "regularBet": "一般下注",
+    "expressBet": "快速下注",
+    "clear": "清除",
+    "sendBet": "加入注單"
+  },
   "expressPicker": {
     "fullUnit": "全車累計",
     "confirmWithEnter": "輸入完按 Enter",

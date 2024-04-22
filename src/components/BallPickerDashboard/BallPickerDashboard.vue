@@ -5,12 +5,14 @@ import BallPickers from '@/components/BallPickers'
 <template>
   <div class="text-txt-base">
     <!-- Title bar -->
+    <!-- TODO: CSS -->
     <div class="flex items-center justify-between rounded-t-[20px] bg-white">
       <h1>Game type: {{ $t(`games.${$route.params.gameId}`) }}</h1>
 
+      <!-- TODO: button CSS -->
       <div>
-        <button class="btn">一般下注</button>
-        <button class="btn">快速下注</button>
+        <button class="btn">{{ $t('ballPickerDashboard.regularBet') }}</button>
+        <button class="btn">{{ $t('ballPickerDashboard.expressBet') }}</button>
       </div>
     </div>
 
@@ -23,7 +25,19 @@ import BallPickers from '@/components/BallPickers'
         <!-- 選球器組件 -->
         <BallPickers />
 
-        <div>清除 & 加入注單按鈕</div>
+        <!-- Bet Buttons -->
+        <div class="flex items-center justify-end gap-2 py-[7px] pr-4">
+          <button
+            class="btn h-fit min-h-fit rounded-[100px] bg-[#666] px-[12px] py-[4px] text-white hover:bg-gray-500"
+          >
+            {{ $t('ballPickerDashboard.clear') }}
+          </button>
+          <button
+            class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-white"
+          >
+            {{ $t('ballPickerDashboard.sendBet') }}
+          </button>
+        </div>
       </div>
     </div>
   </div>
