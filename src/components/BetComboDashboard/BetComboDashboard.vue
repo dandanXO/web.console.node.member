@@ -1,4 +1,37 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const mockComboRatios = [
+  {
+    ratio: '1:24',
+    retainRate: '73.6',
+    isCurrentRatio: true,
+    isRetainRateUpdated: false,
+  },
+  {
+    ratio: '1:20',
+    retainRate: '73.6',
+    isCurrentRatio: false,
+    isRetainRateUpdated: false,
+  },
+  {
+    ratio: '1:17',
+    retainRate: '73.6',
+    isCurrentRatio: false,
+    isRetainRateUpdated: false,
+  },
+  {
+    ratio: '1:15',
+    retainRate: '75',
+    isCurrentRatio: false,
+    isRetainRateUpdated: false,
+  },
+  {
+    ratio: '1:10',
+    retainRate: '75',
+    isCurrentRatio: false,
+    isRetainRateUpdated: true,
+  },
+]
+</script>
 <template>
   <div class="flex min-w-[171px] flex-col gap-3 whitespace-nowrap text-[14px] text-txt-base">
     <!-- 組數倍數 Dashboard -->
@@ -54,8 +87,35 @@
         {{ $t('betComboDashboard.comboBet') }}
       </div>
 
-      <!-- TODO: 配比包牌對應 rows -->
-      <div class="flex-1 bg-white"></div>
+      <div class="flex-1 bg-white">
+        <!-- Header -->
+        <div class="flex bg-[#ECECEC] py-1 text-[13px] text-txt-tit">
+          <div class="flex w-[50%] items-center justify-center font-[500]">
+            {{ $t('betComboDashboard.ratioRank') }}
+          </div>
+          <div class="flex w-[50%] items-center justify-center font-[500]">
+            {{ $t('betComboDashboard.retentionRate') }}
+          </div>
+        </div>
+
+        <!-- Ratio List -->
+        <div
+          v-for="(item, index) in mockComboRatios"
+          :key="index"
+          class="flex border-b border-[#ECECEC] py-2 text-[13px]"
+          :class="item.isCurrentRatio && 'bg-txt-attention-light'"
+        >
+          <div class="flex w-[50%] items-center justify-center font-[500] text-txt-base">
+            {{ item.ratio }}
+          </div>
+          <div
+            class="flex w-[50%] items-center justify-center font-[500]"
+            :class="item.isRetainRateUpdated ? 'text-wave-red' : 'text-wave-blue'"
+          >
+            {{ item.retainRate }}
+          </div>
+        </div>
+      </div>
 
       <!-- 送出注單按鈕 -->
       <div class="mt-auto rounded-b-[20px] bg-[#D7D7D7] px-[15px] py-[7px]">

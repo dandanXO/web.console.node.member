@@ -96,6 +96,8 @@
     "exceed": "超過",
     "rejectBalls": "顆(含)拒收",
     "comboBet": "配比包牌",
-    "sendBet": "送出注單"
+    "sendBet": "送出注單",
+    "ratioRank": "項目",
+    "retentionRate": "本金"
   }
 }
