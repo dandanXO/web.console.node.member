@@ -3,7 +3,7 @@ import ExpressPicker from '@/components/ExpressPicker'
 import BallPickers from '@/components/BallPickers'
 </script>
 <template>
-  <div class="flex-1 text-txt-base">
+  <div class="text-txt-base">
     <!-- Title bar -->
     <div class="flex items-center justify-between rounded-t-[20px] bg-white">
       <h1>Game type: {{ $t(`games.${$route.params.gameId}`) }}</h1>

@@ -5,7 +5,7 @@ import BetComboDashboard from '@/components/BetComboDashboard'
 </script>
 <template>
   <div class="w-full flex-1 overflow-x-scroll p-[20px]">
-    <div class="flex flex-1 gap-2">
+    <div class="flex flex-1 justify-start gap-2 2xl:justify-center">
       <!-- 收單區 -->
       <BetDashboard />
 
