@@ -3,7 +3,7 @@ import BallPicker from './BallPicker.vue'
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
 </script>
 <template>
-  <div class="grid grid-flow-col grid-rows-10 gap-[4px]">
+  <div class="grid grid-flow-col grid-rows-10 gap-[4px] bg-[#ECECEC]">
     <div
       v-for="index in DEFAULT_BALLS_COUNT"
       :key="index"

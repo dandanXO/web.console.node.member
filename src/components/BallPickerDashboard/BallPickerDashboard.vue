@@ -21,14 +21,16 @@ import BallPickers from '@/components/BallPickers'
       <ExpressPicker />
 
       <!-- 選球區 -->
-      <div class="flex flex-col rounded-br-[20px] bg-[#ECECEC]">
+      <div class="flex flex-col">
         <!-- 選球器組件 -->
         <BallPickers />
 
         <!-- Bet Buttons -->
-        <div class="flex items-center justify-end gap-2 py-[7px] pr-4">
+        <div
+          class="flex items-center justify-end gap-2 rounded-br-[20px] bg-[#D7D7D7] py-[7px] pr-4"
+        >
           <button
-            class="btn h-fit min-h-fit rounded-[100px] bg-[#666] px-[12px] py-[4px] text-white hover:bg-gray-500"
+            class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-white hover:bg-gray-500"
           >
             {{ $t('ballPickerDashboard.clear') }}
           </button>
