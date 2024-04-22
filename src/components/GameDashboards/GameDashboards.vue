@@ -14,6 +14,9 @@ import BetComboDashboard from '@/components/BetComboDashboard'
 
       <!-- 包牌區 -->
       <BetComboDashboard />
+
+      <!-- Placeholder element, 用以補足 overflow: scroll padding-right 空間 -->
+      <div class="after:content=[' '] divider h-full min-w-[15px]"></div>
     </div>
   </div>
 </template>
