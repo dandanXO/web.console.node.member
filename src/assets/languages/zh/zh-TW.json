@@ -84,5 +84,18 @@
     "even": "雙",
     "big": "大",
     "small": "小"
+  },
+  "betComboDashboard": {
+    "comboMultiplier": "組數倍數",
+    "singleBetCap": "單筆上限",
+    "times": "倍",
+    "unit": "車",
+    "rejectCombo": "配比拒收",
+    "warning": "警示",
+    "ballNumber": "的球號",
+    "exceed": "超過",
+    "rejectBalls": "顆(含)拒收",
+    "comboBet": "配比包牌",
+    "sendBet": "送出注單"
   }
 }
