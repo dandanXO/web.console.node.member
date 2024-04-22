@@ -2,11 +2,9 @@
 <template>
   <!-- TODO: use i18n -->
 
-  <div
-    class="flex min-w-[171px] flex-col gap-3 whitespace-nowrap rounded-[20px] bg-white text-[14px] text-txt-base"
-  >
+  <div class="flex min-w-[171px] flex-col gap-3 whitespace-nowrap text-[14px] text-txt-base">
     <!-- 組數倍數 Dashboard -->
-    <div class="flex flex-col">
+    <div class="flex flex-col rounded-[20px] bg-white">
       <!-- Title -->
       <div class="rounded-t-[20px] bg-[#363636] px-[15px] py-[10px] font-[700] text-white">
         組數倍數
@@ -39,7 +37,7 @@
     </div>
 
     <!-- 配比包牌 Dashboard -->
-    <div class="flex flex-1 flex-col">
+    <div class="flex flex-1 flex-col rounded-[20px] bg-white">
       <!-- Title -->
       <div class="rounded-t-[20px] bg-[#363636] px-[15px] py-[10px] font-[700] text-white">
         配比包牌
