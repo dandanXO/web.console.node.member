@@ -5,15 +5,25 @@ import BallPickers from '@/components/BallPickers'
 <template>
   <div class="text-txt-base">
     <!-- Title bar -->
-    <!-- TODO: CSS -->
-    <div class="flex items-center justify-between rounded-t-[20px] bg-white">
-      <h1>Game type: {{ $t(`games.${$route.params.gameId}`) }}</h1>
-
-      <!-- TODO: button CSS -->
+    <div class="flex items-center justify-start rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div>
-        <button class="btn">{{ $t('ballPickerDashboard.regularBet') }}</button>
-        <button class="btn">{{ $t('ballPickerDashboard.expressBet') }}</button>
+        <span class="text-[14px] font-[700] text-white">
+          {{ $t(`games.${$route.params.gameId}`) }}
+        </span>
+        <span class="mx-1 text-[14px] font-[700] text-white">-</span>
+        <span class="text-[14px] font-[700] text-main-700">{{ $t('gameMenu.singleUnit') }} </span>
       </div>
+
+      <button
+        class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
+      >
+        {{ $t('ballPickerDashboard.regularBet') }}
+      </button>
+      <button
+        class="btn btn-ghost h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+      >
+        {{ $t('ballPickerDashboard.expressBet') }}
+      </button>
     </div>
 
     <div class="flex">
@@ -30,12 +40,12 @@ import BallPickers from '@/components/BallPickers'
           class="flex items-center justify-end gap-2 rounded-br-[20px] bg-[#D7D7D7] py-[7px] pr-4"
         >
           <button
-            class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-white hover:bg-gray-500"
+            class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
           >
             {{ $t('ballPickerDashboard.clear') }}
           </button>
           <button
-            class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-white"
+            class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
           >
             {{ $t('ballPickerDashboard.sendBet') }}
           </button>

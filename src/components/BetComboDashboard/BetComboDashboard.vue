@@ -120,7 +120,7 @@ const mockComboRatios = [
       <!-- 送出注單按鈕 -->
       <div class="mt-auto rounded-b-[20px] bg-[#D7D7D7] px-[15px] py-[7px]">
         <button
-          class="btn btn-primary h-fit min-h-fit w-full rounded-[100px] px-[12px] py-[4px] text-white"
+          class="btn btn-primary h-fit min-h-fit w-full rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
         >
           {{ $t('betComboDashboard.sendBet') }}
         </button>
