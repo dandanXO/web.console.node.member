@@ -20,6 +20,7 @@ const {
 
 const expressEnterBallIndex = ref()
 const expressEnterUnits = ref()
+const expressBetUnits = ref()
 
 const handleEnterKeydown = (e: KeyboardEvent) => {
   if (e.key !== 'Enter') return
@@ -308,9 +309,18 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
       </div>
 
       <div class="flex items-center justify-between text-nowrap">
-        <div>{{ $t('expressPicker.accumulate') }}</div>
-        <input class="max-w-[125px]" />
-        <div>{{ $t('expressPicker.unit') }}</div>
+        <div class="text-[13px] font-[400]">{{ $t('expressPicker.accumulate') }}</div>
+        <input
+          class="input input-xs w-[125px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          v-model="expressBetUnits"
+          type="number"
+          placeholder="0"
+          @keydown="handleKeyDown"
+          :min="minBetUnits"
+          :max="maxBetUnits"
+          :step="minBetUnits"
+        />
+        <div class="text-[13px] font-[400]">{{ $t('expressPicker.unit') }}</div>
       </div>
 
       <button
