@@ -62,6 +62,14 @@
     "creditGameUnit": "車",
     "cashGameUnit": "元"
   },
+  "betDashboard": {
+    "groupNumber": "分組序號",
+    "groupNumberHint": "範圍 1~999",
+    "select": "點選",
+    "sendBet": "送出注單",
+    "toFinishBet": "以完成下注",
+    "clear": "清除"
+  },
   "ballPickerDashboard": {
     "regularBet": "一般下注",
     "expressBet": "快速下注",
