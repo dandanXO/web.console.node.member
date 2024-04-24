@@ -188,6 +188,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
   <div
     class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-txt-card-base px-[10px] py-[8px] text-white"
   >
+    <!-- 全家累計 Enter 選取 -->
     <div class="flex flex-col gap-2 border-b border-[#686868]">
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">{{ $t('expressPicker.fullUnit') }}</div>
@@ -224,6 +225,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
     <hr class="my-2 border-wave-gray" />
 
+    <!-- 快速選號 -->
     <div>
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.quickSelection') }}</div>
 
@@ -242,6 +244,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
     <hr class="my-2 border-wave-gray" />
 
+    <!-- 十位數 -->
     <div>
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigits') }}</div>
 
@@ -257,6 +260,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
       </div>
     </div>
 
+    <!-- 個位數 -->
     <div>
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.singleDigit') }}</div>
 
@@ -274,6 +278,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
     <hr class="my-2 border-wave-gray" />
 
+    <!-- 十位與個位相加 -->
     <div class="mb-auto">
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.sumDigits') }}</div>
 
@@ -291,8 +296,29 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
     <hr class="my-2 border-wave-gray" />
 
-    <div>{{ $t('expressPicker.addUnits') }}</div>
-    <div>{{ $t('expressPicker.addUnits') }} Button</div>
+    <!-- 加注按鈕 -->
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="text-[13px] font-[700] text-white">
+          {{ $t('expressPicker.addUnits') }}
+        </div>
+        <div class="text-[12px] font-[400] text-white">
+          {{ $t('expressPicker.addUnitsHint') }}
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-nowrap">
+        <div>{{ $t('expressPicker.accumulate') }}</div>
+        <input class="max-w-[125px]" />
+        <div>{{ $t('expressPicker.unit') }}</div>
+      </div>
+
+      <button
+        class="btn btn-primary h-fit min-h-fit w-full rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+      >
+        {{ $t('expressPicker.addUnits') }}
+      </button>
+    </div>
   </div>
 </template>
 <style scoped lang="scss">
