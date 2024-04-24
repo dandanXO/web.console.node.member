@@ -201,7 +201,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
       <div class="flex gap-2">
         <div>{{ $t('expressPicker.number') }}</div>
         <input
-          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none"
+          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressEnterBallIndex"
           type="number"
           placeholder="0"
@@ -213,7 +213,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
         <div>{{ $t('expressPicker.units') }}</div>
         <input
-          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none"
+          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressEnterUnits"
           placeholder="0"
           @keydown="handleKeyDown"
@@ -308,10 +308,10 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
         </div>
       </div>
 
-      <div class="flex items-center justify-between text-nowrap">
+      <div class="flex items-center justify-between gap-3 text-nowrap">
         <div class="text-[13px] font-[400]">{{ $t('expressPicker.accumulate') }}</div>
         <input
-          class="input input-xs w-[125px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs min-w-[125px] flex-1 bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressBetUnits"
           type="number"
           placeholder="0"
