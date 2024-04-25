@@ -34,23 +34,23 @@ const userName = ref('測試站台直屬會員01')
       </div>
 
       <div class="flex items-center gap-2 font-[400]">
-        <div>下注金額</div>
+        <div>{{ $t('betDashboard.betAmount') }}</div>
         <div class="font-[700] text-main-400">0</div>
       </div>
       <div class="flex items-center gap-2 font-[400]">
-        <div>總和額度</div>
+        <div>{{ $t('betDashboard.totalAllowance') }}</div>
         <div class="font-[700] text-main-400">1000000</div>
       </div>
       <div class="flex items-center gap-2 font-[400]">
-        <div>剩餘額度</div>
+        <div>{{ $t('betDashboard.remainAllowance') }}</div>
         <div class="font-[700] text-main-400">997350</div>
       </div>
       <div class="flex items-center gap-2 font-[400]">
-        <div>單筆上限</div>
+        <div>{{ $t('betDashboard.maxBet') }}</div>
         <div class="font-[700] text-main-400">20000</div>
       </div>
       <div class="flex items-center gap-2 font-[400]">
-        <div>單筆下限</div>
+        <div>{{ $t('betDashboard.minBet') }}</div>
         <div class="font-[700] text-main-400">0</div>
       </div>
     </div>
