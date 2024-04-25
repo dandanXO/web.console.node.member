@@ -12,9 +12,9 @@ interface RetainRateInfo {
 
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
-  const betsMap = ref()
+  const betsMap = ref(new Map<number, number>())
 
-  // 選球器下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空狀態
+  // 選球器(BallPicker)下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空選球器狀態
   const ballPickerBetsMap = ref(new Map<number, number>())
 
   const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
@@ -94,10 +94,38 @@ export const useGameStore = defineStore('game', () => {
     ballIndexList.forEach((ballIndex) => selectedBallsIndexesSet.value.add(ballIndex))
   }
 
+  // 將選球器輸入狀態加入注單, 並且清空選球器狀態
+  const placeBallPickerBets = () => {
+    ballPickerBetsMap.value.forEach((units, ballIndex) => {
+      // 1. 此 ballIndex 已有 units 數據存在於 betsMap
+      if (betsMap.value.has(ballIndex)) {
+        const originalBetUnits = betsMap.value.get(ballIndex) || 0
+        betsMap.value.set(ballIndex, originalBetUnits + units)
+      }
+      // 2. 此 ballIndex 尚未有 units 數據存在於 betsMap
+      else {
+        betsMap.value.set(ballIndex, units)
+      }
+    })
+
+    ballPickerBetsMap.value.clear()
+  }
+
   watch(
     ballPickerBetsMap,
     (newBallPickerBetsMap) => {
-      console.log('[Game Store] New Bets:', Object.fromEntries([...newBallPickerBetsMap]))
+      console.log(
+        '[Game Store] New BallPicker Bets (當前選球器狀態):',
+        Object.fromEntries([...newBallPickerBetsMap]),
+      )
+    },
+    { deep: true },
+  )
+
+  watch(
+    betsMap,
+    (newBetsMap) => {
+      console.log('[Game Store] New Bets (當前注單明細):', Object.fromEntries([...newBetsMap]))
     },
     { deep: true },
   )
@@ -120,5 +148,6 @@ export const useGameStore = defineStore('game', () => {
     addSelectedBallsBets,
     toggleSelectedBallIndex,
     addSelectedBallIndexes,
+    placeBallPickerBets,
   }
 })
