@@ -3,8 +3,7 @@ import { defineStore } from 'pinia'
 
 import { getGameInfo } from '@/api'
 import { socket } from '@/helpers/socket'
-import { QuickSelectionType, type SpanInfo } from '@/types'
-import { ballColorSets } from '@/utils/constants'
+import { type SpanInfo } from '@/types'
 
 interface RetainRateInfo {
   rate: number
@@ -63,6 +62,20 @@ export const useGameStore = defineStore('game', () => {
     totalBetUnitsIndexMap.value.set(ballIndex, units)
   }
 
+  const addSelectedBallsBetUnits = (addedUnits: number) => {
+    selectedBallIndexesSet.value.forEach((ballIndex) => {
+      // 1. 此 ballIndex 已有 units 數據存在於 totalBetUnitsIndexMap
+      if (totalBetUnitsIndexMap.value.has(ballIndex)) {
+        const originalBetUnits = totalBetUnitsIndexMap.value.get(ballIndex) || 0
+        totalBetUnitsIndexMap.value.set(ballIndex, originalBetUnits + addedUnits)
+      }
+      // 2. 此 ballIndex 尚未有 units 數據存在於 totalBetUnitsIndexMap
+      else {
+        totalBetUnitsIndexMap.value.set(ballIndex, addedUnits)
+      }
+    })
+  }
+
   const toggleSelectedBallIndex = (ballIndex: number) => {
     if (selectedBallIndexesSet.value.has(ballIndex)) {
       selectedBallIndexesSet.value.delete(ballIndex)
@@ -98,6 +111,7 @@ export const useGameStore = defineStore('game', () => {
     resetSelectedBallIndexesSet,
     updateCurrentGameInfo,
     updateSingleBallBetUnits,
+    addSelectedBallsBetUnits,
     toggleSelectedBallIndex,
     addSelectedBallIndexes,
   }
