@@ -26,14 +26,14 @@ const headers: Readonly<Record<string, string | boolean>> = {
 }
 
 const baseConfig: AxiosRequestConfig = {
-  baseURL: 'https://api.example.com', // FIXME: Use real api host
+  baseURL: import.meta.env.VITE_API_HOST,
   headers,
 }
 
 const injectToken = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
   try {
     const { isLogin, authToken } = useAuthStore()
-    const isApiUrl = config.url?.startsWith('https://api.example.com') // FIXME: Use real api host
+    const isApiUrl = config.url?.startsWith(import.meta.env.VITE_API_HOST)
 
     if (isLogin && isApiUrl) {
       config.headers.Authorization = `Bearer ${authToken}`
