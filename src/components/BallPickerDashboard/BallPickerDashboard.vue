@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import ExpressPicker from '@/components/ExpressPicker'
 import BallPickers from '@/components/BallPickers'
+import { useGameStore } from '@/stores'
+
+const { placeBallPickerBets } = useGameStore()
+
+const handlePlaceBets = () => {
+  placeBallPickerBets()
+}
 </script>
 <template>
   <div class="text-txt-base">
@@ -46,6 +53,7 @@ import BallPickers from '@/components/BallPickers'
           </button>
           <button
             class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+            @click="handlePlaceBets"
           >
             {{ $t('ballPickerDashboard.placeBet') }}
           </button>
