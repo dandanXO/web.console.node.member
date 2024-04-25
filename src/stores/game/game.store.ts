@@ -94,6 +94,11 @@ export const useGameStore = defineStore('game', () => {
     ballIndexList.forEach((ballIndex) => selectedBallsIndexesSet.value.add(ballIndex))
   }
 
+  const clearBallPickers = () => {
+    ballPickerBetsMap.value.clear()
+    selectedBallsIndexesSet.value.clear()
+  }
+
   // 將選球器輸入狀態加入注單, 並且清空選球器狀態
   const placeBallPickerBets = () => {
     ballPickerBetsMap.value.forEach((units, ballIndex) => {
@@ -108,8 +113,7 @@ export const useGameStore = defineStore('game', () => {
       }
     })
 
-    ballPickerBetsMap.value.clear()
-    selectedBallsIndexesSet.value.clear()
+    clearBallPickers()
   }
 
   watch(
@@ -150,6 +154,7 @@ export const useGameStore = defineStore('game', () => {
     addSelectedBallsBets,
     toggleSelectedBallIndex,
     addSelectedBallIndexes,
+    clearBallPickers,
     placeBallPickerBets,
   }
 })
