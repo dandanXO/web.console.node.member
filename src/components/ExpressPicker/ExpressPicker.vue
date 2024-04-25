@@ -191,6 +191,7 @@ const handleAddUnitsButtonClick = () => {
 
   // TODO: Format validation for expressAddUnits.value (should be positive integer) (SL-126)
   addSelectedBallsBets(expressAddUnits.value)
+  expressAddUnits.value = 0
 }
 </script>
 <template>
