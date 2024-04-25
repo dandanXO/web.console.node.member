@@ -10,7 +10,7 @@ import { getDigitsSum } from '@/utils/numbers'
 
 const { t } = useI18n()
 const {
-  totalBetUnitsIndexMap,
+  ballPickerBetsMap,
   minBetUnits,
   maxBetUnits,
   updateSingleBallBetUnits,
@@ -28,8 +28,8 @@ const handleEnterKeydown = (e: KeyboardEvent) => {
 
   // TODO: Format validation
   if (expressEnterBallIndex.value && expressEnterUnits.value) {
-    const prevUnits = totalBetUnitsIndexMap.get(expressEnterBallIndex.value) || 0
     updateSingleBallBetUnits({
+    const prevUnits = ballPickerBetsMap.get(expressEnterBallIndex.value) || 0
       ballIndex: expressEnterBallIndex.value,
       units: Number(prevUnits) + Number(expressEnterUnits.value),
     })

@@ -11,8 +11,13 @@ interface RetainRateInfo {
 }
 
 export const useGameStore = defineStore('game', () => {
+  // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
+  const betsMap = ref()
+
+  // 選球器下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空狀態
+  const ballPickerBetsMap = ref(new Map<number, number>())
+
   const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
-  const totalBetUnitsIndexMap = ref(new Map<number, number>())
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
   const selectedBallsIndexesSet = ref(new Set<number>())
   const lockedBallIndexesSet = ref(new Set<number>())
@@ -59,19 +64,19 @@ export const useGameStore = defineStore('game', () => {
 
   const updateSingleBallBetUnits = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
     // TODO: Need to validate both ballIndex & units (SL-100)
-    totalBetUnitsIndexMap.value.set(ballIndex, units)
+    ballPickerBetsMap.value.set(ballIndex, units)
   }
 
   const addSelectedBallsBetUnits = (addedUnits: number) => {
     selectedBallsIndexesSet.value.forEach((ballIndex) => {
-      // 1. 此 ballIndex 已有 units 數據存在於 totalBetUnitsIndexMap
-      if (totalBetUnitsIndexMap.value.has(ballIndex)) {
-        const originalBetUnits = totalBetUnitsIndexMap.value.get(ballIndex) || 0
-        totalBetUnitsIndexMap.value.set(ballIndex, originalBetUnits + addedUnits)
+      // 1. 此 ballIndex 已有 units 數據存在於 ballPickerBetsMap
+      if (ballPickerBetsMap.value.has(ballIndex)) {
+        const originalBetUnits = ballPickerBetsMap.value.get(ballIndex) || 0
+        ballPickerBetsMap.value.set(ballIndex, originalBetUnits + addedUnits)
       }
-      // 2. 此 ballIndex 尚未有 units 數據存在於 totalBetUnitsIndexMap
+      // 2. 此 ballIndex 尚未有 units 數據存在於 ballPickerBetsMap
       else {
-        totalBetUnitsIndexMap.value.set(ballIndex, addedUnits)
+        ballPickerBetsMap.value.set(ballIndex, addedUnits)
       }
     })
   }
@@ -89,16 +94,16 @@ export const useGameStore = defineStore('game', () => {
   }
 
   watch(
-    totalBetUnitsIndexMap,
-    (newTotalBetUnits) => {
-      console.log('[Game Store] New Bets:', Object.fromEntries([...newTotalBetUnits]))
+    ballPickerBetsMap,
+    (newBallPickerBetsMap) => {
+      console.log('[Game Store] New Bets:', Object.fromEntries([...newBallPickerBetsMap]))
     },
     { deep: true },
   )
 
   return {
     currentGameInfo,
-    totalBetUnitsIndexMap,
+    ballPickerBetsMap,
     retainRateInfoIndexMap,
     selectedBallsIndexesSet,
     lockedBallIndexesSet,

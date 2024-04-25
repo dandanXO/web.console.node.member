@@ -13,7 +13,7 @@ interface Props {
 const { ballIndex } = defineProps<Props>()
 
 const {
-  totalBetUnitsIndexMap,
+  ballPickerBetsMap,
   retainRateInfoIndexMap,
   selectedBallsIndexesSet,
   lockedBallIndexesSet,
@@ -27,7 +27,7 @@ const {
 } = useGameStore()
 
 const betUnits = computed(() => {
-  const units = totalBetUnitsIndexMap.get(ballIndex)
+  const units = ballPickerBetsMap.get(ballIndex)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
