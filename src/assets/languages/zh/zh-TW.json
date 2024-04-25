@@ -68,7 +68,15 @@
     "select": "點選",
     "sendBet": "送出注單",
     "toFinishBet": "以完成下注",
-    "clear": "清除"
+    "betAmount": "下注金額",
+    "totalAllowance": "總和額度",
+    "remainAllowance": "剩餘額度",
+    "maxBet": "單筆上限",
+    "minBet": "單筆下限",
+    "clear": "清除",
+    "ballIndex": "號碼",
+    "unit": "車",
+    "deleteBet": "刪單"
   },
   "ballPickerDashboard": {
     "regularBet": "一般下注",

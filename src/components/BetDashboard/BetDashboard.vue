@@ -1,6 +1,18 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import { useGameStore } from '@/stores'
+import { computed } from 'vue'
+
+const { betsMap } = useGameStore()
+
+const betsList = computed(() => {
+  const betsMapList = Array.from(betsMap, ([ballIndex, units]) => ({
+    ballIndex,
+    units,
+  }))
+  return betsMapList
+})
 const userId = ref('testzzzp01')
 const userName = ref('測試站台直屬會員01')
 </script>
@@ -43,7 +55,46 @@ const userName = ref('測試站台直屬會員01')
       </div>
     </div>
 
-    <div class="flex-1 bg-white">下注明細</div>
+    <!-- TODO: iterate data from game store -->
+    <div class="flex max-h-[422px] flex-1 flex-col overflow-auto bg-white">
+      <!-- Header -->
+      <div class="flex w-full items-center justify-between bg-[#ECECEC] px-2 py-1">
+        <div class="flex w-[33%] items-center justify-start text-[13px] font-[500] text-txt-tit">
+          {{ $t('betDashboard.ballIndex') }}
+        </div>
+        <div class="flex w-[33%] items-center justify-center text-[13px] font-[500] text-txt-tit">
+          {{ $t('betDashboard.unit') }}
+        </div>
+        <div class="flex w-[33%] items-center justify-end text-[13px] font-[500] text-txt-tit">
+          {{ $t('betDashboard.deleteBet') }}
+        </div>
+      </div>
+
+      <div
+        v-for="bet in betsList"
+        :key="bet.ballIndex"
+        class="flex w-full items-center justify-between border-b py-1 pl-3 pr-2 hover:bg-txt-attention-light"
+      >
+        <div
+          class="flex w-[33%] items-center justify-start text-[13px] font-[700] text-txt-attention"
+        >
+          {{ bet.ballIndex }}
+        </div>
+        <div class="flex w-[33%] items-center justify-center text-[13px] font-[500] text-txt-base">
+          {{ bet.units }}
+        </div>
+        <div
+          class="flex w-[33%] cursor-pointer items-center justify-end"
+          @click="handleDeleteBet(bet.ballIndex)"
+        >
+          <img
+            class="min-h-[28px] min-w-[28px]"
+            src="/src/assets/images/delete-bet-icon.svg"
+            alt="Delete"
+          />
+        </div>
+      </div>
+    </div>
 
     <!-- TODO: "分組序號"尚未明確功能性 -->
     <div class="mt-auto bg-[#ECECEC] py-2 text-center text-[13px] font-[500] text-txt-card-tit">
