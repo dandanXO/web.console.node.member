@@ -4,7 +4,10 @@ import { ref } from 'vue'
 import { useGameStore } from '@/stores'
 import { computed } from 'vue'
 
-const { betsMap } = useGameStore()
+const { betsMap, deleteBet } = useGameStore()
+
+const userId = ref('testzzzp01')
+const userName = ref('測試站台直屬會員01')
 
 const betsList = computed(() => {
   const betsMapList = Array.from(betsMap, ([ballIndex, units]) => ({
@@ -13,8 +16,10 @@ const betsList = computed(() => {
   }))
   return betsMapList
 })
-const userId = ref('testzzzp01')
-const userName = ref('測試站台直屬會員01')
+
+const handleDeleteBet = (ballIndex: number) => {
+  deleteBet(ballIndex)
+}
 </script>
 <template>
   <!-- TODO: Remove bg at top level container -->
