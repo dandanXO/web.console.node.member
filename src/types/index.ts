@@ -1,9 +1,14 @@
 /**
  * Separate types/interfaces into different files after types grow too complex
  */
+export interface ErrorMsg {
+  code: number
+  data: any
+}
+
 export interface BaseResponse<T> {
   err: number
-  msg: T
+  msg: T & ErrorMsg
 }
 
 export interface UserCredentials {
