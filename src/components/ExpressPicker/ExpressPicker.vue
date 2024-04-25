@@ -14,13 +14,14 @@ const {
   minBetUnits,
   maxBetUnits,
   updateSingleBallBetUnits,
+  addSelectedBallsBetUnits,
   resetSelectedBallIndexesSet,
   addSelectedBallIndexes,
 } = useGameStore()
 
 const expressEnterBallIndex = ref()
 const expressEnterUnits = ref()
-const expressBetUnits = ref()
+const expressAddUnits = ref()
 
 const handleEnterKeydown = (e: KeyboardEvent) => {
   if (e.key !== 'Enter') return
@@ -184,6 +185,13 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
   addSelectedBallIndexes(arr)
 }
+
+const handleAddUnitsButtonClick = () => {
+  if (!expressAddUnits.value) return
+
+  // TODO: Format validation for expressAddUnits.value (should be positive integer) (SL-126)
+  addSelectedBallsBetUnits(expressAddUnits.value)
+}
 </script>
 <template>
   <div
@@ -312,7 +320,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
         <div class="text-[13px] font-[400]">{{ $t('expressPicker.accumulate') }}</div>
         <input
           class="input input-xs min-w-[125px] flex-1 bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
-          v-model="expressBetUnits"
+          v-model="expressAddUnits"
           type="number"
           placeholder="0"
           @keydown="handleKeyDown"
@@ -325,6 +333,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
       <button
         class="btn btn-primary h-fit min-h-fit w-full rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+        @click="handleAddUnitsButtonClick"
       >
         {{ $t('expressPicker.addUnits') }}
       </button>
