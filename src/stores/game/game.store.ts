@@ -109,6 +109,7 @@ export const useGameStore = defineStore('game', () => {
     })
 
     ballPickerBetsMap.value.clear()
+    selectedBallsIndexesSet.value.clear()
   }
 
   watch(
