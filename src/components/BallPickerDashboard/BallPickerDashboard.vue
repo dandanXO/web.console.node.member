@@ -47,7 +47,7 @@ import BallPickers from '@/components/BallPickers'
           <button
             class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
           >
-            {{ $t('ballPickerDashboard.sendBet') }}
+            {{ $t('ballPickerDashboard.placeBet') }}
           </button>
         </div>
       </div>

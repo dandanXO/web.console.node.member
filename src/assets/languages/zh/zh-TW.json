@@ -74,7 +74,7 @@
     "regularBet": "一般下注",
     "expressBet": "快速下注",
     "clear": "清除",
-    "sendBet": "加入注單"
+    "placeBet": "加入注單"
   },
   "expressPicker": {
     "fullUnit": "全車累計",
