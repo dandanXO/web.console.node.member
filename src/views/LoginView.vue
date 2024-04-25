@@ -44,6 +44,7 @@ const handleLogin = handleSubmit(
   >
     <form
       class="card rounded-[20px] bg-gradient-to-b from-white via-gray-300 to-gray-300 p-[50px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
+      autocomplete="on"
       @submit="handleLogin"
     >
       <h1
@@ -58,6 +59,8 @@ const handleLogin = handleSubmit(
         :placeholder="$t('login.account')"
         v-model="username"
         v-bind="usernameAttrs"
+        autocomplete="username"
+        id="login_account"
       />
 
       <input
@@ -66,6 +69,9 @@ const handleLogin = handleSubmit(
         :placeholder="$t('login.password')"
         v-model="password"
         v-bind="passwordAttrs"
+        autocomplete="current-password"
+        id="login_password"
+        required
       />
 
       <button
