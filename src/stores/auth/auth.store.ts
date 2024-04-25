@@ -26,10 +26,6 @@ export const useAuthStore = defineStore('auth', () => {
 
   const login = async ({ password, username }: UserCredentials) => {
     try {
-      // FIXME: Bypass authenticate API call before API is ready
-      router.push({ name: 'lobby' })
-      return
-
       const authenticateRes = await authenticate({
         user: {
           username,
@@ -37,6 +33,11 @@ export const useAuthStore = defineStore('auth', () => {
         },
         agent: '', // TODO: Get agent at login function
       })
+
+      if (authenticateRes.err !== 0) {
+        throw new Error(authenticateRes.msg.code.toString())
+      }
+
       const token = authenticateRes.msg?.token
       const user = authenticateRes.msg?.user
       const uid = user?.id
@@ -44,7 +45,7 @@ export const useAuthStore = defineStore('auth', () => {
       if (token && uid) {
         userInfo.value = user
         authToken.value = token
-        localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(userInfo))
+        localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
         localStorage.setItem(localStorageKeys.authToken, token)
         router.push({ name: 'lobby' })
       }
