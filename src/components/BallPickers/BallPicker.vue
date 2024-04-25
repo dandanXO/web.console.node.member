@@ -15,7 +15,7 @@ const { ballIndex } = defineProps<Props>()
 const {
   totalBetUnitsIndexMap,
   retainRateInfoIndexMap,
-  selectedBallIndexesSet,
+  selectedBallsIndexesSet,
   lockedBallIndexesSet,
   warningBallIndexesSet,
   maxBetCap,
@@ -35,7 +35,7 @@ const betUnits = computed(() => {
 const retainRateInfo = computed(
   () => retainRateInfoIndexMap.get(ballIndex) || { rate: 72.4, isModified: false },
 )
-const isSelected = computed(() => selectedBallIndexesSet.has(ballIndex))
+const isSelected = computed(() => selectedBallsIndexesSet.has(ballIndex))
 const isLocked = computed(() => lockedBallIndexesSet.has(ballIndex))
 const isWarning = computed(() => warningBallIndexesSet.has(ballIndex))
 

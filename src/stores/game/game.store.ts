@@ -14,7 +14,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
   const totalBetUnitsIndexMap = ref(new Map<number, number>())
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
-  const selectedBallIndexesSet = ref(new Set<number>())
+  const selectedBallsIndexesSet = ref(new Set<number>())
   const lockedBallIndexesSet = ref(new Set<number>())
   const warningBallIndexesSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
@@ -30,7 +30,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const resetSelectedBallIndexesSet = () => {
-    selectedBallIndexesSet.value.clear()
+    selectedBallsIndexesSet.value.clear()
   }
 
   const updateCurrentGameInfo = async (gameId: string) => {
@@ -63,7 +63,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const addSelectedBallsBetUnits = (addedUnits: number) => {
-    selectedBallIndexesSet.value.forEach((ballIndex) => {
+    selectedBallsIndexesSet.value.forEach((ballIndex) => {
       // 1. 此 ballIndex 已有 units 數據存在於 totalBetUnitsIndexMap
       if (totalBetUnitsIndexMap.value.has(ballIndex)) {
         const originalBetUnits = totalBetUnitsIndexMap.value.get(ballIndex) || 0
@@ -77,15 +77,15 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const toggleSelectedBallIndex = (ballIndex: number) => {
-    if (selectedBallIndexesSet.value.has(ballIndex)) {
-      selectedBallIndexesSet.value.delete(ballIndex)
+    if (selectedBallsIndexesSet.value.has(ballIndex)) {
+      selectedBallsIndexesSet.value.delete(ballIndex)
     } else {
-      selectedBallIndexesSet.value.add(ballIndex)
+      selectedBallsIndexesSet.value.add(ballIndex)
     }
   }
 
   const addSelectedBallIndexes = (ballIndexList: number[]) => {
-    ballIndexList.forEach((ballIndex) => selectedBallIndexesSet.value.add(ballIndex))
+    ballIndexList.forEach((ballIndex) => selectedBallsIndexesSet.value.add(ballIndex))
   }
 
   watch(
@@ -100,7 +100,7 @@ export const useGameStore = defineStore('game', () => {
     currentGameInfo,
     totalBetUnitsIndexMap,
     retainRateInfoIndexMap,
-    selectedBallIndexesSet,
+    selectedBallsIndexesSet,
     lockedBallIndexesSet,
     warningBallIndexesSet,
     maxBetCap,
