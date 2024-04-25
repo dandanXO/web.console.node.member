@@ -17,12 +17,9 @@ enum StatusCode {
   InternalServerError = 500,
 }
 
-// TODO: Need separate inject function
+// TODO: Might need separate inject function
 const headers: Readonly<Record<string, string | boolean>> = {
-  Accept: 'application/json',
-  'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Credentials': true,
-  'X-Requested-With': 'XMLHttpRequest',
+  'Content-Type': 'application/json',
 }
 
 const baseConfig: AxiosRequestConfig = {
