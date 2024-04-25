@@ -22,7 +22,7 @@ const {
   maxBetUnits,
   minBetUnits,
   isCashGame,
-  updateSingleBallBetUnits,
+  updateBallPickerBet,
   toggleSelectedBallIndex,
 } = useGameStore()
 
@@ -45,14 +45,14 @@ const formatUnits = () => {
 
   // Enforce max units
   if (betUnits.value > maxBetUnits) {
-    updateSingleBallBetUnits({
+    updateBallPickerBet({
       ballIndex,
       units: maxBetUnits,
     })
   }
   // Enforce min units
   else if (betUnits.value < minBetUnits) {
-    updateSingleBallBetUnits({
+    updateBallPickerBet({
       ballIndex,
       units: minBetUnits,
     })
@@ -60,7 +60,7 @@ const formatUnits = () => {
   // Enforce min increment step
   else if (betUnits.value % minBetUnits !== 0) {
     const times = Math.floor(betUnits.value / minBetUnits)
-    updateSingleBallBetUnits({
+    updateBallPickerBet({
       ballIndex,
       units: minBetUnits * times,
     })
@@ -89,7 +89,7 @@ const containerBgColor = computed(() => {
 })
 
 const handleInput = (e: Event) => {
-  updateSingleBallBetUnits({
+  updateBallPickerBet({
     ballIndex,
     units: +(e.target as HTMLInputElement).value,
   })

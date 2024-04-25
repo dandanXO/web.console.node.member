@@ -62,7 +62,8 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const updateSingleBallBetUnits = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
+  // 覆蓋更新單一球號 BallPicker 下注單位
+  const updateBallPickerBet = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
     // TODO: Need to validate both ballIndex & units (SL-100)
     ballPickerBetsMap.value.set(ballIndex, units)
   }
@@ -115,7 +116,7 @@ export const useGameStore = defineStore('game', () => {
     bindEvents,
     resetSelectedBallIndexesSet,
     updateCurrentGameInfo,
-    updateSingleBallBetUnits,
+    updateBallPickerBet,
     addSelectedBallsBetUnits,
     toggleSelectedBallIndex,
     addSelectedBallIndexes,

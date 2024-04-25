@@ -13,7 +13,7 @@ const {
   ballPickerBetsMap,
   minBetUnits,
   maxBetUnits,
-  updateSingleBallBetUnits,
+  updateBallPickerBet,
   addSelectedBallsBetUnits,
   resetSelectedBallIndexesSet,
   addSelectedBallIndexes,
@@ -28,8 +28,8 @@ const handleEnterKeydown = (e: KeyboardEvent) => {
 
   // TODO: Format validation
   if (expressEnterBallIndex.value && expressEnterUnits.value) {
-    updateSingleBallBetUnits({
     const prevUnits = ballPickerBetsMap.get(expressEnterBallIndex.value) || 0
+    updateBallPickerBet({
       ballIndex: expressEnterBallIndex.value,
       units: Number(prevUnits) + Number(expressEnterUnits.value),
     })
