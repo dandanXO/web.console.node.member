@@ -68,7 +68,7 @@ export const useGameStore = defineStore('game', () => {
     ballPickerBetsMap.value.set(ballIndex, units)
   }
 
-  const addSelectedBallsBetUnits = (addedUnits: number) => {
+  const addSelectedBallsBets = (addedUnits: number) => {
     selectedBallsIndexesSet.value.forEach((ballIndex) => {
       // 1. 此 ballIndex 已有 units 數據存在於 ballPickerBetsMap
       if (ballPickerBetsMap.value.has(ballIndex)) {
@@ -117,7 +117,7 @@ export const useGameStore = defineStore('game', () => {
     resetSelectedBallIndexesSet,
     updateCurrentGameInfo,
     updateBallPickerBet,
-    addSelectedBallsBetUnits,
+    addSelectedBallsBets,
     toggleSelectedBallIndex,
     addSelectedBallIndexes,
   }
