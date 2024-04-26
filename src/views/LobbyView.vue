@@ -5,7 +5,7 @@ import LobbyGameList from '@/components/LobbyGameList'
 </script>
 
 <template>
-  <div class="flex w-screen flex-1 flex-col items-center bg-[#e2e2e2]">
+  <div class="flex w-full flex-1 flex-col items-center bg-[#e2e2e2]">
     <LobbyNav />
 
     <LobbyBanner />

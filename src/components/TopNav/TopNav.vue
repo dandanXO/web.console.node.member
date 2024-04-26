@@ -9,7 +9,7 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <div class="flex w-screen justify-end gap-4 bg-main-900 px-6 py-1 text-[14px] text-white">
+  <div class="flex w-full justify-end gap-4 bg-main-900 px-6 py-1 text-[14px] text-white">
     <!-- TODO: Fetch marquee content from API -->
     <div class="mr-auto">最新公告跑馬燈</div>
 
