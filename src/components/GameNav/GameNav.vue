@@ -12,7 +12,9 @@
     </RouterLink>
 
     <!-- TODO: Tune icons & CSS for each router link -->
-    <div class="nav-links flex items-center justify-center">
+    <div
+      class="flex items-center justify-center [&>:not(:last-child)]:border-r [&>:not(:last-child)]:border-[#ffffff30]"
+    >
       <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
         <div class="flex items-center justify-center gap-1">
           <img class="h-[13px] w-[13px]" src="/src/assets/images/home-icon.svg" alt="Lobby" />
@@ -64,10 +66,3 @@
     </div>
   </div>
 </template>
-<style scoped lang="scss">
-.nav-links {
-  & > :not(:last-child) {
-    border-right: 2px solid #ffffff30;
-  }
-}
-</style>
