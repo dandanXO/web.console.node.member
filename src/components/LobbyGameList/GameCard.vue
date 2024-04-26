@@ -5,14 +5,20 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 import { type GamePreviewInfo, SpanStatus } from '@/types'
 import { getTwoDigitsNumString as timeFormat } from '@/utils/numbers'
 
+import lottoSixPath from '@/assets/images/lobby-lottosix.png'
+import lotto639Path from '@/assets/images/lobby-lotto649.png'
+import lotto539Path from '@/assets/images/lobby-lotto539.png'
+import lottoSyuanrdPath from '@/assets/images/lobby-syuanrd.png'
+import lotto638Path from '@/assets/images/lobby-lotto638.png'
+
 const GAME_BACKGROUND_IMAGE_MAP: {
   [key: string]: string
 } = {
-  '1': 'lobby-lottosix.png',
-  '2': 'lobby-lotto649.png',
-  '3': 'lobby-lotto539.png',
-  '4': 'lobby-syuanrd.png',
-  '5': 'lobby-lotto638.png',
+  '1': lottoSixPath,
+  '2': lotto639Path,
+  '3': lotto539Path,
+  '4': lottoSyuanrdPath,
+  '5': lotto638Path,
 }
 
 interface Props {
@@ -22,7 +28,7 @@ interface Props {
 const { game } = defineProps<Props>()
 
 const bgStyle = computed(() => ({
-  backgroundImage: `url('/src/assets/images/${GAME_BACKGROUND_IMAGE_MAP[game.gametype_id]}')`,
+  backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[game.gametype_id]})`,
 }))
 
 const countDownTime = computed(() => {
