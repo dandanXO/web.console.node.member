@@ -130,7 +130,7 @@ const handleInput = (e: Event) => {
       <div class="text-[12px] font-[400] text-txt-attention">{{ maxBetCap }}</div>
 
       <!-- 下注單位 -->
-      <div class="flex items-center font-[500] text-[#66666680]">
+      <div class="flex items-center font-[500] text-[#666666]">
         <input
           class="input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"

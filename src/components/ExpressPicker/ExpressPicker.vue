@@ -196,7 +196,7 @@ const handleAddUnitsButtonClick = () => {
 </script>
 <template>
   <div
-    class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-txt-card-base px-[10px] py-[8px] text-white"
+    class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
   >
     <!-- 全家累計 Enter 選取 -->
     <div class="flex flex-col gap-2 border-b border-[#686868]">
