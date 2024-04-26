@@ -13,7 +13,10 @@
 
     <!-- TODO: Tune icons & CSS for each router link -->
     <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
-      {{ $t('gameNav.lobby') }}
+      <div class="flex items-center justify-center gap-1">
+        <img class="h-[13px] w-[13px]" src="/src/assets/images/home-icon.svg" alt="Lobby" />
+        {{ $t('gameNav.lobby') }}
+      </div>
     </RouterLink>
     <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.announcementsHistory') }}
