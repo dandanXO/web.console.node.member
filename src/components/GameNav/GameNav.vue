@@ -12,40 +12,40 @@
     </RouterLink>
 
     <!-- TODO: Tune icons & CSS for each router link -->
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.lobby') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.announcementsHistory') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.contactUs') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.rules') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.currentRoundBetReceipts') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.personalInfo') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.changePassword') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.gameResults') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.betReceipts') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.ledger') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.reports') }}
     </RouterLink>
-    <RouterLink class="hover:text-white" to="/game-1">
+    <RouterLink class="hover:text-white" :to="{ name: 'lobby' }">
       {{ $t('gameNav.interconnectGameReports') }}
     </RouterLink>
 
