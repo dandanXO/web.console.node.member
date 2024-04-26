@@ -120,6 +120,10 @@ export const useGameStore = defineStore('game', () => {
     betsMap.value.delete(ballIndex)
   }
 
+  const clearBets = () => {
+    betsMap.value.clear()
+  }
+
   watch(
     ballPickerBetsMap,
     (newBallPickerBetsMap) => {
@@ -161,5 +165,6 @@ export const useGameStore = defineStore('game', () => {
     clearBallPickers,
     placeBallPickerBets,
     deleteBet,
+    clearBets,
   }
 })
