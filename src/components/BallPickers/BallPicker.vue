@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { ballColorSets } from '@/utils/constants'
 import { getTwoDigitsNumString } from '@/utils/numbers'
@@ -11,6 +11,8 @@ interface Props {
 }
 
 const { ballIndex } = defineProps<Props>()
+
+const inputRef = ref<HTMLInputElement>()
 
 const {
   ballPickerBetsMap,
@@ -88,6 +90,15 @@ const containerBgColor = computed(() => {
   }
 })
 
+const handleSelectBall = (idx: number) => {
+  toggleSelectedBallIndex(idx)
+
+  // Auto focus on selection
+  if (isSelected.value) {
+    inputRef.value?.focus()
+  }
+}
+
 const handleInput = (e: Event) => {
   updateBallPickerBet({
     ballIndex,
@@ -100,7 +111,7 @@ const handleInput = (e: Event) => {
     <!-- 球號 -->
     <div
       class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
-      @click="toggleSelectedBallIndex(ballIndex)"
+      @click="handleSelectBall(ballIndex)"
     >
       <div
         class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
@@ -135,6 +146,7 @@ const handleInput = (e: Event) => {
           class="input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
+          ref="inputRef"
           :value="betUnits"
           @input="handleInput"
           placeholder="0.00"
