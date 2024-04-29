@@ -11,7 +11,7 @@ export const state = reactive<{
   barEvents: [],
 })
 
-// TODO: Setup NODE_ENV
+// TODO: Use from .env
 const SOCKET_URL = process.env.NODE_ENV === 'production' ? 'ws://prod.com' : 'ws://test.com'
 
 export const socket: Socket = io(SOCKET_URL)
