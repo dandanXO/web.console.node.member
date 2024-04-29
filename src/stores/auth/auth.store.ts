@@ -17,7 +17,7 @@ export const useAuthStore = defineStore('auth', () => {
     () => !!(Object.keys((userInfo.value as Object) || {}).length && authToken.value),
   )
 
-  // The url user was at before getting forced logout.
+  // The url user was at before getting forced logout
   const returnUrl = ref('')
 
   const router = useRouter()
