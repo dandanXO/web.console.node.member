@@ -4,7 +4,7 @@ import daisyui from 'daisyui'
 export default {
   // For unused styles tree shaking
   purge: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
-  content: [],
+  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   safelist: [
     {
       pattern: /bg-+/, // For enabling dynamic bg (Ref: https://stackoverflow.com/a/75907974)
