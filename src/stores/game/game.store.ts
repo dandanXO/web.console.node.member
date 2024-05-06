@@ -2,7 +2,7 @@ import { reactive, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
 import { getGameInfo } from '@/api'
-import { socket } from '@/helpers/socket'
+// import { socket } from '@/helpers/socket'
 import { type SpanInfo } from '@/types'
 
 interface RetainRateInfo {
@@ -27,11 +27,11 @@ export const useGameStore = defineStore('game', () => {
   const minBetUnits = ref<number>(0.01)
   const isCashGame = ref(false) // 信用版or現金版 flag
 
-  // FIXME: Mock bind function
+  // FIXME: Mock bind ws action handlers
   const bindEvents = () => {
-    socket.on('game:numbers', (values) => {
-      // Socket event callbacks
-    })
+    //   socket.on('game:numbers', (values) => {
+    //     Socket event callbacks
+    //   })
   }
 
   const resetSelectedBallIndexesSet = () => {
@@ -57,11 +57,12 @@ export const useGameStore = defineStore('game', () => {
 
   // FIXME: Mock emit function, remove later
   const makeBets = (betNumber: any) => {
-    socket.emit('game:bet', { betNumber }, (res: any) => {
-      console.log('Emit response', res.status)
-    })
+    // socket.emit('game:bet', { betNumber }, (res: any) => {
+    //   console.log('Emit response', res.status)
+    // })
   }
 
+  // TODO: add a function only for incrementing ballIndex's units
   // 覆蓋更新單一球號 BallPicker 下注單位
   const updateBallPickerBet = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
     // TODO: Need to validate both ballIndex & units (SL-100)
