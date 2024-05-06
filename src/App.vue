@@ -3,22 +3,19 @@ import { onMounted } from 'vue'
 
 import TopNav from '@/components/TopNav'
 import BaseFooter from '@/components/BaseFooter'
-import { useGameStore, useConnectionStore, useSiteSettingsStore } from '@/stores'
-import { socket } from '@/helpers/socket'
+import {
+  useGameStore,
+  // useSiteSettingsStore
+} from '@/stores'
 
 const gameStore = useGameStore()
-const connectionStore = useConnectionStore()
-const { initSiteSettings } = useSiteSettingsStore()
+// const { initSiteSettings } = useSiteSettingsStore()
 
 const bindStoresSocketEvents = () => {
   gameStore.bindEvents()
-  connectionStore.bindEvents()
 }
 
 onMounted(() => {
-  // remove any existing listeners (after a hot module replacement)
-  socket.off()
-
   bindStoresSocketEvents()
 
   // FIXME: reenable when API is ready
