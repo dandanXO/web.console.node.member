@@ -1,3 +1,8 @@
+export interface SocketRequest {
+  action: string
+  data: any
+}
+
 class Socket {
   private instance: WebSocket | null = null
   private pingInterval: number | null = null
@@ -25,7 +30,14 @@ class Socket {
     return socket
   }
 
-  // TODO: emit method to unify data
+  emit(requestMsg: SocketRequest) {
+    if (this.instance?.readyState === 1) {
+      this.instance.send(JSON.stringify(requestMsg))
+    } else {
+      // TODO: Throw error when trying to send message when not connected (SL-145)
+    }
+  }
+
   // TODO: on method to bind action listener
 
   /**
