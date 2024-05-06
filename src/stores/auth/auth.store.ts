@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
@@ -7,6 +7,7 @@ import { useRouter } from 'vue-router'
 import { authenticate } from '@/api'
 import { type UserCredentials, type UserInfo } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
+import { socket } from '@/helpers/socket'
 
 export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
@@ -61,6 +62,17 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem(localStorageKeys.authToken)
     router.push({ name: 'login' })
   }
+
+  // Re-init socket when token changed
+  watch(
+    authToken,
+    (newAuthToken) => {
+      newAuthToken && socket.initSocket(newAuthToken)
+    },
+    {
+      immediate: true,
+    },
+  )
 
   return { userInfo, authToken, isLogin, returnUrl, login, logout }
 })
