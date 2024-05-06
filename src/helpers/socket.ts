@@ -1,29 +1,48 @@
-import { reactive } from 'vue'
-import { io, Socket } from 'socket.io-client'
+class Socket {
+  private instance: WebSocket | null = null
+  private pingInterval: number | null = null
 
-export const state = reactive<{
-  connected: boolean
-  fooEvents: any[]
-  barEvents: any[]
-}>({
-  connected: false,
-  fooEvents: [],
-  barEvents: [],
-})
+  initSocket(token: string) {
+    // TODO: Use url from env var
+    // Auth token is only needed once when establishing init connection
+    const socket = new WebSocket(`wss://lottery-member.wincore.io/ws?token=${token}`)
 
-// TODO: Use from .env
-const SOCKET_URL = process.env.NODE_ENV === 'production' ? 'ws://prod.com' : 'ws://test.com'
+    this.instance = socket
 
-export const socket: Socket = io(SOCKET_URL)
+    this.instance.onopen = (e) => {
+      console.log('OPEN')
+    }
 
-socket.on('connect', () => {
-  state.connected = true
-})
+    this.instance.onmessage = (e) => {
+      console.log('MESSAGE', JSON.parse(e.data))
+      const msg = JSON.parse(e.data)
 
-socket.on('foo', (...args) => {
-  state.fooEvents.push(args)
-})
+      if (msg.action === 'CONNECTED') {
+        this.setupPingInterval()
+      }
+    }
 
-socket.on('bar', (...args) => {
-  state.barEvents.push(args)
-})
+    return socket
+  }
+
+  // TODO: Send method to unify data
+
+  /**
+   * Web socket will disconnect if not ping in 15 sec.
+   */
+  setupPingInterval() {
+    if (this.pingInterval) {
+      clearInterval(this.pingInterval)
+    }
+
+    this.pingInterval = setInterval(() => {
+      this.instance?.send(
+        JSON.stringify({
+          action: 'REQ.PING',
+        }),
+      )
+    }, 15 * 1000)
+  }
+}
+
+export const socket = new Socket()
