@@ -25,7 +25,8 @@ class Socket {
     return socket
   }
 
-  // TODO: Send method to unify data
+  // TODO: emit method to unify data
+  // TODO: on method to bind action listener
 
   /**
    * Web socket will disconnect if not ping in 15 sec.
@@ -36,11 +37,12 @@ class Socket {
     }
 
     this.pingInterval = setInterval(() => {
-      this.instance?.send(
-        JSON.stringify({
+      if (this.instance?.readyState === 1) {
+        const msg = {
           action: 'REQ.PING',
-        }),
-      )
+        }
+        this.instance?.send(JSON.stringify(msg))
+      }
     }, 15 * 1000)
   }
 }
