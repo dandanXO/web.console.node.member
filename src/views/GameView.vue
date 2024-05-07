@@ -8,13 +8,13 @@ import GameDashboards from '@/components/GameDashboards'
 import { useGameStore } from '@/stores'
 
 const route = useRoute()
-const { updateCurrentGameInfo } = useGameStore()
+const gameStore = useGameStore()
 
 const updateGameInfo = async () => {
   if (route.params.gameId) {
     // FIXME: Remove console
     console.log('Get game data from game id:', route.params.gameId)
-    await updateCurrentGameInfo(`${route.params.gameId}`)
+    await gameStore.updateCurrentGameInfo(`${route.params.gameId}`)
   } else {
     // TODO: Redirect to lobby when there's no gameId in url params
   }

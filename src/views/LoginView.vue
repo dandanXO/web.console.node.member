@@ -16,11 +16,11 @@ const [username, usernameAttrs] = defineField('username')
 const [password, passwordAttrs] = defineField('password')
 
 const router = useRouter()
-const { login, isLogin } = useAuthStore()
+const authStore = useAuthStore()
 
 // Redirect to lobby if already login
 onMounted(() => {
-  if (isLogin) {
+  if (authStore.isLogin) {
     router.push({ name: 'lobby' })
   }
 })
@@ -28,7 +28,7 @@ onMounted(() => {
 // handleSubmit automatically prevent the default submission of the form
 const handleLogin = handleSubmit(
   (values) => {
-    login({
+    authStore.login({
       username: values.username,
       password: values.password,
     })
