@@ -55,11 +55,20 @@ class Socket {
   }
 
   _listenSocketMessage() {
-    this.instance!.onmessage = ({ data }) => {
-      const msg = JSON.parse(data)
+    this.instance!.onmessage = (e) => {
+      this.events.emit('message', e)
 
-      if (msg.action === 'CONNECTED') {
-        this._setupPingInterval()
+      try {
+        const msg = JSON.parse(e.data)
+        const { action, data } = msg
+
+        if (action === 'CONNECTED') {
+          this._setupPingInterval()
+        }
+
+        this.events.emit(action, data)
+      } catch (err) {
+        // TODO: Handle ws message parse error
       }
     }
   }
