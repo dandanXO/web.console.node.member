@@ -7,7 +7,7 @@ import { useRouter } from 'vue-router'
 import { authenticate } from '@/api'
 import { type UserCredentials, type UserInfo } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
-import { socket } from '@/helpers/socket'
+import { useSocketStore } from '@/stores'
 
 export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
@@ -24,6 +24,7 @@ export const useAuthStore = defineStore('auth', () => {
   const router = useRouter()
   const toast = useToast()
   const { t } = useI18n()
+  const { initSocket } = useSocketStore()
 
   const login = async ({ password, username }: UserCredentials) => {
     try {
@@ -67,7 +68,7 @@ export const useAuthStore = defineStore('auth', () => {
   watch(
     authToken,
     (newAuthToken) => {
-      newAuthToken && socket.initSocket(newAuthToken)
+      newAuthToken && initSocket(newAuthToken)
     },
     {
       immediate: true,

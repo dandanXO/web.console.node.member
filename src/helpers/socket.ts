@@ -1,3 +1,7 @@
+/**
+ * TODO: Remove socket.ts helper once socket store is fully functional
+ */
+
 import Events from '@/utils/events'
 
 export interface SocketRequestMsg {
