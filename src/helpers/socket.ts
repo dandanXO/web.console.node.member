@@ -13,9 +13,8 @@ class Socket {
   private isReconnecting: boolean = false
 
   initSocket(token: string) {
-    // TODO: Use url from env var
     // Auth token is only needed once when establishing init connection
-    this.instance = new WebSocket(`wss://lottery-member.wincore.io/ws?token=${token}`)
+    this.instance = new WebSocket(`${import.meta.env.VITE_WS_HOST}?token=${token}`)
     this._listenConnectSuccess()
     this._listenConnectError()
     this._listenSocketMessage()
