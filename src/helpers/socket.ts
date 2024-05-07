@@ -1,4 +1,6 @@
-export interface SocketRequest {
+import Events from '@/utils/events'
+
+export interface SocketRequestMsg {
   action: string
   data: any
 }
@@ -6,6 +8,7 @@ export interface SocketRequest {
 class Socket {
   private instance: WebSocket | null = null
   private pingInterval: number | null = null
+  private events: Events = new Events()
 
   initSocket(token: string) {
     // TODO: Use url from env var
@@ -30,15 +33,19 @@ class Socket {
     return socket
   }
 
-  emit(requestMsg: SocketRequest) {
+  emit(msg: SocketRequestMsg) {
     if (this.instance?.readyState === 1) {
-      this.instance.send(JSON.stringify(requestMsg))
+      this.instance.send(JSON.stringify(msg))
     } else {
       // TODO: Throw error when trying to send message when not connected (SL-145)
     }
   }
 
-  // TODO: on method to bind action listener
+  on(action: string, cb: Function) {
+    if (typeof cb !== 'function') return
+
+    this.events.on(action, cb)
+  }
 
   /**
    * Web socket will disconnect if not ping in 15 sec.
