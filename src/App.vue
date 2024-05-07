@@ -24,7 +24,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex w-full flex-col">
+  <div class="flex h-screen w-full flex-col">
     <TopNav v-if="!$route.meta.hideNavbar" />
     <RouterView />
     <BaseFooter v-if="!$route.meta.hideFooter" />
