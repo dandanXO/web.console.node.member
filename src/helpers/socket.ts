@@ -5,17 +5,12 @@ export interface SocketRequestMsg {
   data: any
 }
 
-enum SocketReadyState {
-  'CONNECTING' = 0,
-  'OPEN' = 1,
-  'CLOSING' = 2,
-  'CLOSED' = 3,
-}
-
 class Socket {
   private instance: WebSocket | null = null
   private pingInterval: number | null = null
+  private reconnectInterval: number | null = null
   private events: Events = new Events()
+  private isReconnecting: boolean = false
 
   initSocket(token: string) {
     // TODO: Use url from env var
@@ -25,7 +20,9 @@ class Socket {
     this.instance = socket
 
     this.instance.onopen = (e) => {
-      console.log('OPEN')
+      this.reconnectInterval && clearInterval(this.reconnectInterval)
+      this.isReconnecting = false
+      this.events.emit('open', e)
     }
 
     this.instance.onmessage = (e) => {
@@ -41,7 +38,7 @@ class Socket {
   }
 
   emit(msg: SocketRequestMsg) {
-    if (this.instance?.readyState === SocketReadyState.OPEN) {
+    if (this.instance?.readyState === WebSocket.OPEN) {
       this.instance.send(JSON.stringify(msg))
     } else {
       // TODO: Throw error when trying to send message when not connected (SL-145)
@@ -54,6 +51,18 @@ class Socket {
     this.events.on(action, cb)
   }
 
+  close() {
+    this.instance?.close()
+  }
+
+  reconnect(token: string) {
+    if (this.isReconnecting) return
+
+    this.isReconnecting = true
+    this.reconnectInterval ? clearInterval(this.reconnectInterval) : this.initSocket(token)
+    this.reconnectInterval = setInterval(() => this.initSocket(token), 15 * 1000)
+  }
+
   /**
    * Web socket will disconnect if not ping in 15 sec.
    */
@@ -63,7 +72,7 @@ class Socket {
     }
 
     this.pingInterval = setInterval(() => {
-      if (this.instance?.readyState === SocketReadyState.OPEN) {
+      if (this.instance?.readyState === WebSocket.OPEN) {
         const msg = {
           action: 'REQ.PING',
         }
