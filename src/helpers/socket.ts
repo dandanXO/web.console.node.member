@@ -5,6 +5,13 @@ export interface SocketRequestMsg {
   data: any
 }
 
+enum SocketReadyState {
+  'CONNECTING' = 0,
+  'OPEN' = 1,
+  'CLOSING' = 2,
+  'CLOSED' = 3,
+}
+
 class Socket {
   private instance: WebSocket | null = null
   private pingInterval: number | null = null
@@ -34,7 +41,7 @@ class Socket {
   }
 
   emit(msg: SocketRequestMsg) {
-    if (this.instance?.readyState === 1) {
+    if (this.instance?.readyState === SocketReadyState.OPEN) {
       this.instance.send(JSON.stringify(msg))
     } else {
       // TODO: Throw error when trying to send message when not connected (SL-145)
@@ -56,7 +63,7 @@ class Socket {
     }
 
     this.pingInterval = setInterval(() => {
-      if (this.instance?.readyState === 1) {
+      if (this.instance?.readyState === SocketReadyState.OPEN) {
         const msg = {
           action: 'REQ.PING',
         }
