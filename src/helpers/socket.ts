@@ -15,26 +15,54 @@ class Socket {
   initSocket(token: string) {
     // TODO: Use url from env var
     // Auth token is only needed once when establishing init connection
-    const socket = new WebSocket(`wss://lottery-member.wincore.io/ws?token=${token}`)
+    this.instance = new WebSocket(`wss://lottery-member.wincore.io/ws?token=${token}`)
+    this._listenConnectSuccess()
+    this._listenConnectError()
+    this._listenSocketMessage()
 
-    this.instance = socket
+    return socket
+  }
 
-    this.instance.onopen = (e) => {
+  _listenConnectSuccess() {
+    this.instance!.onopen = (e) => {
       this.reconnectInterval && clearInterval(this.reconnectInterval)
       this.isReconnecting = false
       this.events.emit('open', e)
     }
+  }
 
-    this.instance.onmessage = (e) => {
-      console.log('MESSAGE', JSON.parse(e.data))
-      const msg = JSON.parse(e.data)
+  _listenConnectError() {
+    this.instance!.onerror = (e) => {
+      // TODO: Handle ws connect error
+    }
+  }
 
-      if (msg.action === 'CONNECTED') {
-        this.setupPingInterval()
-      }
+  /**
+   * Web socket will disconnect if not ping in 15 sec.
+   */
+  _setupPingInterval() {
+    if (this.pingInterval) {
+      clearInterval(this.pingInterval)
     }
 
-    return socket
+    this.pingInterval = setInterval(() => {
+      if (this.instance?.readyState === WebSocket.OPEN) {
+        const msg = {
+          action: 'REQ.PING',
+        }
+        this.instance?.send(JSON.stringify(msg))
+      }
+    }, 15 * 1000)
+  }
+
+  _listenSocketMessage() {
+    this.instance!.onmessage = ({ data }) => {
+      const msg = JSON.parse(data)
+
+      if (msg.action === 'CONNECTED') {
+        this._setupPingInterval()
+      }
+    }
   }
 
   emit(msg: SocketRequestMsg) {
@@ -61,24 +89,6 @@ class Socket {
     this.isReconnecting = true
     this.reconnectInterval ? clearInterval(this.reconnectInterval) : this.initSocket(token)
     this.reconnectInterval = setInterval(() => this.initSocket(token), 15 * 1000)
-  }
-
-  /**
-   * Web socket will disconnect if not ping in 15 sec.
-   */
-  setupPingInterval() {
-    if (this.pingInterval) {
-      clearInterval(this.pingInterval)
-    }
-
-    this.pingInterval = setInterval(() => {
-      if (this.instance?.readyState === WebSocket.OPEN) {
-        const msg = {
-          action: 'REQ.PING',
-        }
-        this.instance?.send(JSON.stringify(msg))
-      }
-    }, 15 * 1000)
   }
 }
 
