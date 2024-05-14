@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
 import Events from '@/utils/events'
@@ -6,6 +6,16 @@ import Events from '@/utils/events'
 interface SocketRequestMsg {
   action: string
   data: any
+}
+
+interface SocketResponseData {
+  err: number
+  msg: any
+}
+
+interface SocketResponseMsg {
+  action: string
+  data: SocketResponseData
 }
 
 export const useSocketStore = defineStore('socket', () => {
@@ -76,11 +86,11 @@ export const useSocketStore = defineStore('socket', () => {
   const listenSocketMessage = () => {
     if (!socket.value) return
 
-    socket.value.onmessage = (e) => {
+    socket.value.onmessage = (e: MessageEvent) => {
       events.value.emit('message', e)
 
       try {
-        const msg = JSON.parse(e.data)
+        const msg = JSON.parse(e.data) as SocketResponseMsg
         const { action, data } = msg
 
         // FIXME: Remove after dev phase
@@ -106,7 +116,7 @@ export const useSocketStore = defineStore('socket', () => {
     }
   }
 
-  const on = (action: string, cb: Function) => {
+  const on = (action: string, cb: (data: SocketResponseData) => void) => {
     if (typeof cb !== 'function') return
 
     events.value.on(action, cb)
