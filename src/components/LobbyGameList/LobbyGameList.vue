@@ -1,8 +1,22 @@
 <script setup lang="ts">
-import GameCard from './GameCard.vue'
-import { MOCK_GAMES } from '@/utils/constants'
+import { watch } from 'vue'
 
-// TODO: Fetch games from API then remove MOCK_GAMES
+import GameCard from './GameCard.vue'
+import { useSocketStore, useGameStore } from '@/stores'
+
+const socketStore = useSocketStore()
+const gameStore = useGameStore()
+
+watch(
+  () => socketStore.isConnected,
+  (newIsConnected) => {
+    if (newIsConnected) {
+      socketStore.emit({
+        action: 'REQ.GET.games',
+      })
+    }
+  },
+)
 </script>
 
 <template>

@@ -2,8 +2,9 @@ import { reactive, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
 import { getGameInfo } from '@/api'
-// import { socket } from '@/helpers/socket'
-import { type SpanInfo } from '@/types'
+import type { GameInfo, SpanInfo, SocketResponseData } from '@/types'
+import { useSocketStore } from '@/stores'
+import { MOCK_GAMES } from '@/utils/constants' // FIXME: Remove after WS updated with span value
 
 interface RetainRateInfo {
   rate: number
@@ -17,6 +18,7 @@ export const useGameStore = defineStore('game', () => {
   // 選球器(BallPicker)下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空選球器狀態
   const ballPickerBetsMap = ref(new Map<number, number>())
 
+  const gameInfoList = ref<GameInfo[]>([])
   const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
   const selectedBallsIndexesSet = ref(new Set<number>())
@@ -27,15 +29,22 @@ export const useGameStore = defineStore('game', () => {
   const minBetUnits = ref<number>(0.01)
   const isCashGame = ref(false) // 信用版or現金版 flag
 
-  // FIXME: Mock bind ws action handlers
+  const socketStore = useSocketStore()
+
   const bindEvents = () => {
-    //   socket.on('game:numbers', (values) => {
-    //     Socket event callbacks
-    //   })
+    socketStore.on('RSP.GET.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
+      updateGameInfoList(e.msg.games)
+    })
   }
 
   const resetSelectedBallIndexesSet = () => {
     selectedBallsIndexesSet.value.clear()
+  }
+
+  const updateGameInfoList = async (games: GameInfo[]) => {
+    // gameInfoList.value = [...games] // FIXME: Use this line when span value patched in WS
+    gameInfoList.value = MOCK_GAMES // FIXME: Remove after WS updated with span value
+    console.log('[Game Store] gameInfoList updated', games, gameInfoList.value)
   }
 
   const updateCurrentGameInfo = async (gameId: string) => {
@@ -147,6 +156,7 @@ export const useGameStore = defineStore('game', () => {
   return {
     betsMap,
     ballPickerBetsMap,
+    gameInfoList,
     currentGameInfo,
     retainRateInfoIndexMap,
     selectedBallsIndexesSet,
