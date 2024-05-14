@@ -7,11 +7,12 @@ export const localStorageKeys = {
 }
 
 export const gameTypeIdMap = {
-  LOTTOSIX: '1', // 六合彩
-  LOTTO649: '2', // 大樂透
-  LOTTO539: '3', // 539
-  SYUANRD: '4', // 迦納彩 // FIXME: Match production ids and names
-  LOTTO638: '5', // 威力彩
+  LOTTOSIX: 'LOTTOSIX', // 六合彩
+  LOTTO649: 'LOTTO649', // 大樂透
+  LOTTO539: 'LOTTO539', // 539
+  SYUANRD: 'SYUANRD', // 迦納彩
+  LOTTO638: 'LOTTO638', // 威力彩
+  LOTTOCA5: 'LOTTOCA5', // 天天樂
 }
 
 export const DEFAULT_BALLS_COUNT = 49
@@ -58,31 +59,31 @@ const MOCK_UNOPENED_SPAN_INFO: SpanInfo = {
 // FIXME: mock data, remove later
 export const MOCK_GAMES: GameInfo[] = [
   {
-    id: '1',
+    id: gameTypeIdMap.LOTTOSIX,
     gametype_id: gameTypeIdMap.LOTTOSIX,
     name: '六合彩',
     span: MOCK_OPENED_SPAN_INFO,
   },
   {
-    id: '2',
+    id: gameTypeIdMap.LOTTO649,
     gametype_id: gameTypeIdMap.LOTTO649,
     name: '大樂透',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: '3',
+    id: gameTypeIdMap.LOTTO539,
     gametype_id: gameTypeIdMap.LOTTO539,
     name: '539',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: '4',
+    id: gameTypeIdMap.SYUANRD,
     gametype_id: gameTypeIdMap.SYUANRD,
     name: '迦納彩',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: '5',
+    id: gameTypeIdMap.LOTTO638,
     gametype_id: gameTypeIdMap.LOTTO638,
     name: '威力彩',
     span: MOCK_UNOPENED_SPAN_INFO,

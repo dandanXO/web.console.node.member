@@ -52,11 +52,12 @@
     "tillOpen": "距離開盤"
   },
   "games": {
-    "1": "六合彩",
-    "2": "大樂透",
-    "3": "539",
-    "4": "迦納彩",
-    "5": "威力彩"
+    "LOTTOSIX": "六合彩",
+    "LOTTO649": "大樂透",
+    "LOTTO539": "539",
+    "SYUANRD": "迦納彩",
+    "LOTTO638": "威力彩",
+    "LOTTOCA5": "天天樂"
   },
   "ballPicker": {
     "creditGameUnit": "車",

@@ -4,9 +4,10 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GameInfo, SpanStatus } from '@/types'
 import { getTwoDigitsNumString as timeFormat } from '@/utils/numbers'
+import { gameTypeIdMap } from '@/utils/constants'
 
 import lottoSixPath from '@/assets/images/lobby-lottosix.png'
-import lotto639Path from '@/assets/images/lobby-lotto649.png'
+import lotto649Path from '@/assets/images/lobby-lotto649.png'
 import lotto539Path from '@/assets/images/lobby-lotto539.png'
 import lottoSyuanrdPath from '@/assets/images/lobby-syuanrd.png'
 import lotto638Path from '@/assets/images/lobby-lotto638.png'
@@ -14,11 +15,11 @@ import lotto638Path from '@/assets/images/lobby-lotto638.png'
 const GAME_BACKGROUND_IMAGE_MAP: {
   [key: string]: string
 } = {
-  '1': lottoSixPath,
-  '2': lotto639Path,
-  '3': lotto539Path,
-  '4': lottoSyuanrdPath,
-  '5': lotto638Path,
+  [gameTypeIdMap.LOTTOSIX]: lottoSixPath,
+  [gameTypeIdMap.LOTTO649]: lotto649Path,
+  [gameTypeIdMap.LOTTO539]: lotto539Path,
+  [gameTypeIdMap.SYUANRD]: lottoSyuanrdPath,
+  [gameTypeIdMap.LOTTO638]: lotto638Path,
 }
 
 interface Props {
@@ -28,7 +29,7 @@ interface Props {
 const { gameInfo } = defineProps<Props>()
 
 const bgStyle = computed(() => ({
-  backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[gameInfo.gametype_id]})`,
+  backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[gameInfo.id]})`,
 }))
 
 const countDownTime = computed(() => {
@@ -82,7 +83,7 @@ const countDownTime = computed(() => {
     <div class="card-body flex w-full flex-col gap-[10px] p-0">
       <!-- 遊戲 Title -->
       <div class="text-center text-[24px] font-[700]">
-        {{ $t(`games.${gameInfo.gametype_id}`) }}
+        {{ $t(`games.${gameInfo.id}`) }}
       </div>
 
       <!-- 遊戲跳轉按鈕 -->
@@ -96,7 +97,7 @@ const countDownTime = computed(() => {
         :to="{
           name: 'game',
           params: {
-            gameId: gameInfo.gametype_id,
+            gameId: gameInfo.id,
           },
         }"
       >
