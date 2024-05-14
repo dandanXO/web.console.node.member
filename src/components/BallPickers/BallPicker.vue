@@ -6,6 +6,14 @@ import { getTwoDigitsNumString } from '@/utils/numbers'
 import { handleKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 
+/**
+ * TODO: Data needed from props
+ * Index = 球號 ball number
+ * retainRateInfo (rate: number, isModified: boolean)
+ * maxBetCap of specific ball number
+ * isLocked
+ * isWarning
+ */
 interface Props {
   ballIndex: number
 }

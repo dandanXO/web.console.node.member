@@ -4,6 +4,19 @@ import { ref } from 'vue'
 import { useGameStore } from '@/stores'
 import { computed } from 'vue'
 
+/**
+ * TODO:
+ * Data needed from game store:
+ * - 下注金額
+ * - 總和額度
+ * - 剩餘額度
+ * - 單筆上限
+ * - 單筆下限
+ *
+ * Data needed from other store:
+ * - User id
+ * - User name
+ */
 const { betsMap, deleteBet, clearBets } = useGameStore()
 
 const userId = ref('testzzzp01')
