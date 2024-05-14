@@ -65,7 +65,7 @@ export interface SpanInfo {
   created_by: SpanEditorInfo
 }
 
-export interface GamePreviewInfo {
+export interface GameInfo {
   id: string
   gametype_id: string
   name: string

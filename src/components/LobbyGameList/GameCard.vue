@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 
-import { type GamePreviewInfo, SpanStatus } from '@/types'
+import { type GameInfo, SpanStatus } from '@/types'
 import { getTwoDigitsNumString as timeFormat } from '@/utils/numbers'
 
 import lottoSixPath from '@/assets/images/lobby-lottosix.png'
@@ -22,7 +22,7 @@ const GAME_BACKGROUND_IMAGE_MAP: {
 }
 
 interface Props {
-  game: GamePreviewInfo
+  game: GameInfo
 }
 
 const { game } = defineProps<Props>()

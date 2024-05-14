@@ -1,4 +1,4 @@
-import { type SpanEditorInfo, type SpanInfo, type GamePreviewInfo, SpanStatus } from '@/types'
+import { type SpanEditorInfo, type SpanInfo, type GameInfo, SpanStatus } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -56,7 +56,7 @@ const MOCK_UNOPENED_SPAN_INFO: SpanInfo = {
 }
 
 // FIXME: mock data, remove later
-export const MOCK_GAMES: GamePreviewInfo[] = [
+export const MOCK_GAMES: GameInfo[] = [
   {
     id: '1',
     gametype_id: gameTypeIdMap.LOTTOSIX,
