@@ -11,6 +11,21 @@ export interface BaseResponse<T> {
   msg: T & ErrorMsg
 }
 
+export interface SocketRequestMsg {
+  action: string
+  data?: any
+}
+
+export interface SocketResponseData<T> {
+  err: number
+  msg: T
+}
+
+export interface SocketResponseMsg {
+  action: string
+  data: SocketResponseData<any>
+}
+
 export interface UserCredentials {
   username: string
   password: string

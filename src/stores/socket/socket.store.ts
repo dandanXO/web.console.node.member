@@ -1,22 +1,8 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
+import type { SocketRequestMsg, SocketResponseMsg, SocketResponseData } from '@/types'
 import Events from '@/utils/events'
-
-interface SocketRequestMsg {
-  action: string
-  data: any
-}
-
-interface SocketResponseData {
-  err: number
-  msg: any
-}
-
-interface SocketResponseMsg {
-  action: string
-  data: SocketResponseData
-}
 
 export const useSocketStore = defineStore('socket', () => {
   const socket = ref<WebSocket>()
@@ -116,7 +102,7 @@ export const useSocketStore = defineStore('socket', () => {
     }
   }
 
-  const on = (action: string, cb: (data: SocketResponseData) => void) => {
+  const on = (action: string, cb: (data: SocketResponseData<any>) => void) => {
     if (typeof cb !== 'function') return
 
     events.value.on(action, cb)
