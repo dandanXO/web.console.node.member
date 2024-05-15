@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { defineStore } from 'pinia'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
@@ -26,6 +26,11 @@ export const useAuthStore = defineStore('auth', () => {
   const { t } = useI18n()
   const { initSocket } = useSocketStore()
 
+  onMounted(() => {
+    // 若本地已有 authToken 直接初始化 ws
+    authToken.value && initSocket(authToken.value)
+  })
+
   const login = async ({ password, username }: UserCredentials) => {
     try {
       const authenticateRes = await authenticate({
@@ -49,6 +54,8 @@ export const useAuthStore = defineStore('auth', () => {
         authToken.value = token
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
         localStorage.setItem(localStorageKeys.authToken, token)
+
+        initSocket(authToken.value)
         router.push({ name: 'lobby' })
       }
     } catch (err) {
@@ -63,17 +70,6 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem(localStorageKeys.authToken)
     router.push({ name: 'login' })
   }
-
-  // Re-init socket when token changed
-  watch(
-    authToken,
-    (newAuthToken) => {
-      newAuthToken && initSocket(newAuthToken)
-    },
-    {
-      immediate: true,
-    },
-  )
 
   return { userInfo, authToken, isLogin, returnUrl, login, logout }
 })

@@ -125,5 +125,18 @@ export const useSocketStore = defineStore('socket', () => {
     reconnectInterval.value && clearInterval(reconnectInterval.value)
   }
 
-  return { socket, isConnected, initSocket, emit, on, close, reconnect }
+  const waitForWsConnection = () => {
+    return new Promise((res) => on('CONNECTED', res))
+  }
+
+  return {
+    socket,
+    isConnected,
+    initSocket,
+    emit,
+    on,
+    close,
+    reconnect,
+    waitForWsConnection,
+  }
 })

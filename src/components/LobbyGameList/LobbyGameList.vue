@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch } from 'vue'
+import { onMounted } from 'vue'
 
 import GameCard from './GameCard.vue'
 import { useSocketStore, useGameStore } from '@/stores'
@@ -7,16 +7,11 @@ import { useSocketStore, useGameStore } from '@/stores'
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
 
-watch(
-  () => socketStore.isConnected,
-  (newIsConnected) => {
-    if (newIsConnected) {
-      socketStore.emit({
-        action: 'REQ.GET.games',
-      })
-    }
-  },
-)
+onMounted(() => {
+  socketStore.emit({
+    action: 'REQ.GET.games',
+  })
+})
 </script>
 
 <template>
