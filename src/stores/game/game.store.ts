@@ -4,7 +4,6 @@ import { defineStore } from 'pinia'
 import { getGameInfo } from '@/api'
 import type { GameInfo, SpanInfo, SocketResponseData } from '@/types'
 import { useSocketStore } from '@/stores'
-import { MOCK_GAMES } from '@/utils/constants' // FIXME: Remove after WS updated with span value
 
 interface RetainRateInfo {
   rate: number
@@ -42,9 +41,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const updateGameInfoList = async (games: GameInfo[]) => {
-    // gameInfoList.value = [...games] // FIXME: Use this line when span value patched in WS
-    gameInfoList.value = MOCK_GAMES // FIXME: Remove after WS updated with span value
-    console.log('[Game Store] gameInfoList updated', games, gameInfoList.value)
+    gameInfoList.value = games
   }
 
   const updateCurrentGameInfo = async (gameId: string) => {
