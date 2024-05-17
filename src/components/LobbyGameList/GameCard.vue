@@ -19,6 +19,7 @@ const GAME_BACKGROUND_IMAGE_MAP: {
   [gameTypeIdMap.LOTTO649]: lotto649Path,
   [gameTypeIdMap.LOTTO539]: lotto539Path,
   [gameTypeIdMap.SYUANRD]: lottoSyuanrdPath,
+  [gameTypeIdMap.LOTTOCA5]: lottoSyuanrdPath, // NOTE: Use the same cover picture as SYUANRD for now, since there's no SYUANRD in our system yet
   [gameTypeIdMap.LOTTO638]: lotto638Path,
 }
 
@@ -53,18 +54,19 @@ const countDownTime = computed(() => {
       <!-- 開/關盤指示條 -->
       <div
         class="relative z-20 flex items-center justify-center rounded-[20px] p-[5px] text-[14px] font-[700] text-white"
-        :class="gameInfo.span.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
+        :class="gameInfo.span?.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
-        {{ gameInfo.span.status === SpanStatus.opened ? $t('lobby.opening') : $t('lobby.closed') }}
+        {{ gameInfo.span?.status === SpanStatus.opened ? $t('lobby.opening') : $t('lobby.closed') }}
       </div>
 
       <!-- 開/收盤倒數計時器 -->
       <div
+        v-show="countDownTime"
         class="relative z-20 mx-[-10px] flex items-center justify-center gap-1 bg-opacity-90 py-[4px] font-[900] text-white"
-        :class="gameInfo.span.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
+        :class="gameInfo.span?.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
         {{
-          gameInfo.span.status === SpanStatus.opened ? $t('lobby.tillClose') : $t('lobby.tillOpen')
+          gameInfo.span?.status === SpanStatus.opened ? $t('lobby.tillClose') : $t('lobby.tillOpen')
         }}
         <VueCountdown
           class="flex min-w-[75px] items-center justify-start font-[900]"
@@ -78,7 +80,7 @@ const countDownTime = computed(() => {
       <!-- 開/關盤背景圖 Mask -->
       <div
         class="absolute bottom-0 left-0 right-0 top-0 z-10 bg-gradient-to-r from-black/30 to-black/10"
-        v-show="gameInfo.span.status === SpanStatus.created"
+        v-show="gameInfo.span?.status !== SpanStatus.opened"
       ></div>
     </div>
 
@@ -92,7 +94,7 @@ const countDownTime = computed(() => {
       <RouterLink
         class="btn btn-primary w-full rounded-[100px] text-[16px] font-[700] text-white"
         :class="
-          gameInfo.span.status === SpanStatus.opened
+          gameInfo.span?.status === SpanStatus.opened
             ? ''
             : 'btn-ghost cursor-not-allowed bg-wave-gray hover:bg-wave-gray'
         "
