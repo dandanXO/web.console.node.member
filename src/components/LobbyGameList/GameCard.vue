@@ -33,11 +33,13 @@ const bgStyle = computed(() => ({
 }))
 
 const countDownTime = computed(() => {
+  if (!gameInfo.span) return 0
+
   if (gameInfo.span.status === SpanStatus.opened) {
-    const timeDiff = +gameInfo.span.closed_at - +gameInfo.span.opened_at
+    const timeDiff = Date.parse(gameInfo.span.closed_at) - Date.parse(gameInfo.span.opened_at)
     return timeDiff
   } else {
-    const timeDiff = +gameInfo.span.opened_at - Date.now()
+    const timeDiff = Date.parse(gameInfo.span.opened_at) - Date.now()
     return timeDiff
   }
 })
