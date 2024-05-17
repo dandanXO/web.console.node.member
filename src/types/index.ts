@@ -64,19 +64,19 @@ export interface SpanInfo {
   id: string
   code: string
   status: SpanStatus
-  opened_at: string // timestamp
+  opened_at: string // time format: 2024-05-18T01:00:00
   opened_by: SpanEditorInfo
-  closed_at: string // timestamp
+  closed_at: string // time format: 2024-05-18T01:00:00
   closed_by: SpanEditorInfo
-  claimed_at?: string // timestamp
+  claimed_at?: string // time format: 2024-05-18T01:00:00
   claimed_by?: SpanEditorInfo
-  started_at?: string // timestamp
+  started_at?: string // time format: 2024-05-18T01:00:00
   started_by?: SpanEditorInfo
-  stopped_at?: string // timestamp
+  stopped_at?: string // time format: 2024-05-18T01:00:00
   stopped_by?: SpanEditorInfo
-  shifted_at?: string // timestamp
+  shifted_at?: string // time format: 2024-05-18T01:00:00
   shifted_by?: SpanEditorInfo
-  created_at: string // timestamp
+  created_at: string // time format: 2024-05-18T01:00:00
   created_by: SpanEditorInfo
 }
 
@@ -84,7 +84,7 @@ export interface GameInfo {
   id: string
   gametype_id: string
   name: string
-  span: SpanInfo
+  span?: SpanInfo
 }
 
 export enum QuickSelectionType {
