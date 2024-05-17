@@ -10,6 +10,11 @@ const gameStore = useGameStore()
 onMounted(() => {
   socketStore.emit({
     action: 'REQ.GET.games',
+    data: {
+      query: {
+        fields: 'span', // 需要 span 資訊以展示遊戲細節數據 (e.g., 開關盤狀態 & 時間...etc.)
+      },
+    },
   })
 })
 </script>
