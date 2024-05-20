@@ -70,6 +70,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   // FIXME: Mock emit function, remove later
+  // TODO: 0399 integration
   const makeBets = (betNumber: any) => {
     // socket.emit('game:bet', { betNumber }, (res: any) => {
     //   console.log('Emit response', res.status)
