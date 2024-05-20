@@ -36,6 +36,13 @@ export const useGameStore = defineStore('game', () => {
     socketStore.on('RSP.GET.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
       updateGameInfoList(e.msg.games)
     })
+    socketStore.on('RSP.SUBSCRIBE.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
+      /**
+       * TODO:
+       * - 等候 0002 回傳資料完善, 目前資料不足
+       * - 這個 ws action 未來會監聽訂閱之遊戲內容資料更動, 這邊未來加上資料更動的 handler
+       */
+    })
   }
 
   const getGamesFromWs = () => {
@@ -49,6 +56,13 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const subscribeGamesFromWs = (games: { id: string }[]) => {
+    socketStore.emit({
+      action: 'REQ.SUBSCRIBE.games',
+      data: {
+        games,
+      },
+    })
   }
 
   const resetSelectedBallIndexesSet = () => {

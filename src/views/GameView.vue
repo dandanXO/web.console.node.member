@@ -12,11 +12,9 @@ const gameStore = useGameStore()
 
 const updateGameInfo = async () => {
   if (route.params.gameId) {
-    // FIXME: Remove console
-    console.log('Get game data from game id:', route.params.gameId)
-    await gameStore.updateCurrentGameInfo(`${route.params.gameId}`)
+    gameStore.subscribeGamesFromWs([{ id: String(route.params.gameId) }])
   } else {
-    // TODO: Redirect to lobby when there's no gameId in url params
+    // TODO: Redirect to lobby or show error when there's no gameId in url params
   }
 }
 
