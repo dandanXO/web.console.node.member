@@ -1,8 +1,7 @@
-import { reactive, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
-import { getGameInfo } from '@/api'
-import type { GameInfo, SpanInfo, SocketResponseData } from '@/types'
+import type { GameInfo, SocketResponseData } from '@/types'
 import { useSocketStore } from '@/stores'
 
 interface RetainRateInfo {
@@ -18,7 +17,6 @@ export const useGameStore = defineStore('game', () => {
   const ballPickerBetsMap = ref(new Map<number, number>())
 
   const gameInfoList = ref<GameInfo[]>([])
-  const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
   const selectedBallsIndexesSet = ref(new Set<number>())
   const lockedBallIndexesSet = ref(new Set<number>())
@@ -51,25 +49,10 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const resetSelectedBallIndexesSet = () => {
-    selectedBallsIndexesSet.value.clear()
   }
 
-  const updateCurrentGameInfo = async (gameId: string) => {
-    try {
-      // TODO: Fetch individual game info (API - 02.04), if failed then redirect to lobby
-      const res = await getGameInfo(gameId)
-
-      if (res.msg?.game) {
-        const { game } = res.msg
-        const { gametype_id, span } = game
-
-        currentGameInfo.gameTypeId = gametype_id
-        currentGameInfo.span = span // TODO: Might need to parse from string, if so, need to update interface type
-      }
-    } catch (err) {
-      // TODO: Redirect to lobby when there's no gameId in url params
-    }
+  const resetSelectedBallIndexesSet = () => {
+    selectedBallsIndexesSet.value.clear()
   }
 
   // FIXME: Mock emit function, remove later
@@ -165,7 +148,6 @@ export const useGameStore = defineStore('game', () => {
     betsMap,
     ballPickerBetsMap,
     gameInfoList,
-    currentGameInfo,
     retainRateInfoIndexMap,
     selectedBallsIndexesSet,
     lockedBallIndexesSet,
@@ -176,8 +158,8 @@ export const useGameStore = defineStore('game', () => {
     isCashGame,
     bindEvents,
     getGamesFromWs,
+    subscribeGamesFromWs,
     resetSelectedBallIndexesSet,
-    updateCurrentGameInfo,
     updateBallPickerBet,
     addSelectedBallsBets,
     toggleSelectedBallIndex,
