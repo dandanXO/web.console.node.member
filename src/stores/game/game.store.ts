@@ -29,6 +29,7 @@ export const useGameStore = defineStore('game', () => {
   const isCashGame = ref(false) // 信用版or現金版 flag
   const currentGameId = ref()
   const currentPlayId = ref(playIdMap.QUANCHE) // TODO: Dynamically set from GameMenu
+  const currentSpanId = ref()
 
   const socketStore = useSocketStore()
   const route = useRoute()
@@ -37,6 +38,13 @@ export const useGameStore = defineStore('game', () => {
     () => route.params.gameId,
     (newGameId) => {
       currentGameId.value = newGameId
+    },
+  )
+
+  watch(
+    () => route.params.spanId,
+    (newSpanId) => {
+      currentSpanId.value = newSpanId
     },
   )
 
@@ -185,6 +193,7 @@ export const useGameStore = defineStore('game', () => {
     isCashGame,
     currentGameId,
     currentPlayId,
+    currentSpanId,
     bindEvents,
     getGamesFromWs,
     subscribeGamesFromWs,

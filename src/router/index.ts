@@ -32,7 +32,7 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/:gameId',
+      path: '/game/:gameId/:spanId?',
       name: 'game',
       component: () => import('../views/GameView.vue'),
       meta: {
