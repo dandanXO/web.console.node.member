@@ -32,7 +32,7 @@
   },
   "gameMenu": {
     "specialNumber": "特碼",
-    "singleUnit": "全車",
+    "QUANCHE": "全車",
     "multiUnits": "二三四五星",
     "taihao": "台號",
     "tianpeng": "天碰",

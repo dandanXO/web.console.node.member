@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import type { GameInfo, SocketResponseData } from '@/types'
 import { useSocketStore } from '@/stores'
+import { playIdMap } from '@/utils/constants'
 
 interface RetainRateInfo {
   rate: number
@@ -27,6 +28,7 @@ export const useGameStore = defineStore('game', () => {
   const minBetUnits = ref<number>(0.01)
   const isCashGame = ref(false) // 信用版or現金版 flag
   const currentGameId = ref()
+  const currentPlayId = ref(playIdMap.QUANCHE) // TODO: Dynamically set from GameMenu
 
   const socketStore = useSocketStore()
   const route = useRoute()
@@ -182,6 +184,7 @@ export const useGameStore = defineStore('game', () => {
     minBetUnits,
     isCashGame,
     currentGameId,
+    currentPlayId,
     bindEvents,
     getGamesFromWs,
     subscribeGamesFromWs,

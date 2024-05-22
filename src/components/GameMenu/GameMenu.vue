@@ -7,7 +7,7 @@
         {{ $t('gameMenu.specialNumber') }}
       </RouterLink>
       <RouterLink class="text-txt-base-dark hover:text-white" to="/game-1">
-        {{ $t('gameMenu.singleUnit') }}
+        {{ $t('gameMenu.QUANCHE') }}
       </RouterLink>
       <RouterLink class="text-txt-base-dark hover:text-white" to="/game-1">
         {{ $t('gameMenu.multiUnits') }}

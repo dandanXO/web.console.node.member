@@ -15,6 +15,10 @@ export const gameTypeIdMap = {
   LOTTOCA5: 'LOTTOCA5', // 天天樂
 }
 
+export const playIdMap = {
+  QUANCHE: 'QUANCHE', // 全車
+}
+
 export const DEFAULT_BALLS_COUNT = 49
 
 export const ballColorSets = {
