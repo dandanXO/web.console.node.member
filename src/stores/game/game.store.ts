@@ -1,5 +1,6 @@
 import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { useRoute } from 'vue-router'
 
 import type { GameInfo, SocketResponseData } from '@/types'
 import { useSocketStore } from '@/stores'
@@ -25,8 +26,17 @@ export const useGameStore = defineStore('game', () => {
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
   const isCashGame = ref(false) // 信用版or現金版 flag
+  const currentGameId = ref()
 
   const socketStore = useSocketStore()
+  const route = useRoute()
+
+  watch(
+    () => route.params.gameId,
+    (newGameId) => {
+      currentGameId.value = newGameId
+    },
+  )
 
   const updateGameInfoList = async (games: GameInfo[]) => {
     gameInfoList.value = games
@@ -171,6 +181,7 @@ export const useGameStore = defineStore('game', () => {
     maxBetUnits,
     minBetUnits,
     isCashGame,
+    currentGameId,
     bindEvents,
     getGamesFromWs,
     subscribeGamesFromWs,

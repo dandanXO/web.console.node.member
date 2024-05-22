@@ -3,7 +3,7 @@ import ExpressPicker from '@/components/ExpressPicker'
 import BallPickers from '@/components/BallPickers'
 import { useGameStore } from '@/stores'
 
-const { clearBallPickers, placeBallPickerBets } = useGameStore()
+const { clearBallPickers, placeBallPickerBets, currentGameId } = useGameStore()
 
 const handleClearBallPickers = () => {
   clearBallPickers()
@@ -19,7 +19,7 @@ const handlePlaceBets = () => {
     <div class="flex items-center justify-start rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div>
         <span class="text-[14px] font-[700] text-white">
-          {{ $t(`games.${$route.params.gameId}`) }}
+          {{ $t(`games.${currentGameId}`) }}
         </span>
         <span class="mx-1 text-[14px] font-[700] text-white">-</span>
         <span class="text-[14px] font-[700] text-main-700">{{ $t('gameMenu.singleUnit') }} </span>
