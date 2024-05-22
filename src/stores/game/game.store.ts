@@ -11,6 +11,20 @@ interface RetainRateInfo {
   isModified: boolean
 }
 
+interface SlipInfo {
+  play_id: string
+  data: {
+    number: string
+    unit: string
+  }
+}
+
+interface BetInfo {
+  game_id: string
+  span_id: string
+  slips: SlipInfo[]
+}
+
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
@@ -89,16 +103,37 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const resetSelectedBallIndexesSet = () => {
-    selectedBallsIndexesSet.value.clear()
+  const postCurrentBetsToWs = (betInfo?: BetInfo) => {
+    const slips: SlipInfo[] = []
+    betsMap.value.forEach((unit, number) => {
+      slips.push({
+        play_id: currentPlayId.value,
+        data: {
+          number: String(number),
+          unit: String(unit),
+        },
+      })
+    })
+
+    const order: BetInfo = {
+      game_id: currentGameId.value,
+      span_id: currentSpanId.value,
+      slips,
+    }
+
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        order,
+      },
+    })
+
+    clearBets()
   }
 
-  // FIXME: Mock emit function, remove later
-  // TODO: 0399 integration
-  const makeBets = (betNumber: any) => {
-    // socket.emit('game:bet', { betNumber }, (res: any) => {
-    //   console.log('Emit response', res.status)
-    // })
+  const resetSelectedBallIndexesSet = () => {
+    selectedBallsIndexesSet.value.clear()
   }
 
   // TODO: add a function only for incrementing ballIndex's units
@@ -201,6 +236,7 @@ export const useGameStore = defineStore('game', () => {
     bindEvents,
     getGamesFromWs,
     subscribeGamesFromWs,
+    postCurrentBetsToWs,
     resetSelectedBallIndexesSet,
     updateBallPickerBet,
     addSelectedBallsBets,

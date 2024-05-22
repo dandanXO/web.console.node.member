@@ -17,7 +17,7 @@ import { computed } from 'vue'
  * - User id
  * - User name
  */
-const { betsMap, deleteBet, clearBets } = useGameStore()
+const { betsMap, deleteBet, clearBets, postCurrentBetsToWs } = useGameStore()
 
 const userId = ref('testzzzp01')
 const userName = ref('測試站台直屬會員01')
@@ -36,6 +36,10 @@ const handleDeleteBet = (ballIndex: number) => {
 
 const handleClearBets = () => {
   clearBets()
+}
+
+const handleSendBets = () => {
+  postCurrentBetsToWs()
 }
 </script>
 <template>
@@ -148,6 +152,7 @@ const handleClearBets = () => {
         </button>
         <button
           class="btn btn-primary h-fit min-h-fit flex-1 rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+          @click="handleSendBets"
         >
           {{ $t('betDashboard.sendBet') }}
         </button>
