@@ -53,9 +53,11 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const bindEvents = () => {
+    // WS: 02.03
     socketStore.on('RSP.GET.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
       updateGameInfoList(e.msg.games)
     })
+    // WS: 00.02
     socketStore.on('RSP.SUBSCRIBE.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
       /**
        * TODO:
@@ -66,6 +68,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const getGamesFromWs = () => {
+    // WS: 02.03
     socketStore.emit({
       action: 'REQ.GET.games',
       data: {
@@ -77,6 +80,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const subscribeGamesFromWs = (games: { id: string }[]) => {
+    // WS: 00.02
     socketStore.emit({
       action: 'REQ.SUBSCRIBE.games',
       data: {
