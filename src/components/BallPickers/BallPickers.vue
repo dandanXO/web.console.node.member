@@ -1,6 +1,19 @@
 <script setup lang="ts">
+import { computed, type StyleValue } from 'vue'
+
 import BallPicker from './BallPicker.vue'
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
+
+const DEFAULT_COLS_COUNT = 5
+const DEFAULT_ROWS_COUNT = 10
+
+const gridHeaderStyle = computed<StyleValue>(() => ({
+  gridTemplateColumns: `repeat(${DEFAULT_COLS_COUNT},minmax(0,1fr))`,
+}))
+
+const gridCellsStyle = computed<StyleValue>(() => ({
+  gridTemplateRows: `repeat(${DEFAULT_ROWS_COUNT},minmax(0,1fr))`,
+}))
 
 /**
  * TODO: BallPicker 的 v-for 來源是一個完整的 array, array item 中有單個 BallPicker
@@ -8,13 +21,31 @@ import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
  */
 </script>
 <template>
-  <div class="grid grid-flow-col grid-rows-10 gap-[2px] bg-[#ECECEC]">
-    <div
-      v-for="index in DEFAULT_BALLS_COUNT"
-      :key="index"
-      class="flex items-center justify-center text-white"
-    >
-      <BallPicker :ball-index="index" />
+  <div class="flex flex-col">
+    <!-- headers -->
+    <div class="font-noto-sans-tc grid bg-[#ECECEC]" :style="gridHeaderStyle">
+      <div
+        v-for="index in DEFAULT_COLS_COUNT"
+        :key="index"
+        class="flex items-center justify-start py-[3px]"
+      >
+        <div class="ml-[10px] text-[12px] font-[500] text-txt-card-tit">正碼</div>
+
+        <div class="ml-[30px] text-[12px] font-[500] text-txt-card-tit">本金</div>
+
+        <div class="ml-auto mr-[6px] text-[12px] font-[500] text-txt-card-tit">下注金額</div>
+      </div>
+    </div>
+
+    <!-- grid cells -->
+    <div class="grid grid-flow-col gap-[2px] bg-[#ECECEC]" :style="gridCellsStyle">
+      <div
+        v-for="index in DEFAULT_BALLS_COUNT"
+        :key="index"
+        class="flex items-center justify-center text-white"
+      >
+        <BallPicker :ball-index="index" />
+      </div>
     </div>
   </div>
 </template>
