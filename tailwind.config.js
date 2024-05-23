@@ -30,6 +30,10 @@ export default {
         'txt-attention-normal': '#FF626C',
         'txt-attention-light': '#FFBDC1',
       },
+      fontFamily: {
+        roboto: ['Roboto'],
+        'noto-sans-tc': ['Noto Sans TC'],
+      },
     },
   },
   plugins: [daisyui],
