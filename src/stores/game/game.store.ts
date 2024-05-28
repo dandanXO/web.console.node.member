@@ -34,7 +34,7 @@ export const useGameStore = defineStore('game', () => {
 
   const gameInfoList = ref<GameInfo[]>([])
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
-  const selectedBallsIndexesSet = ref(new Set<number>())
+  const selectedNumbersSet = ref(new Set<number>())
   const lockedBallIndexesSet = ref(new Set<number>())
   const warningBallIndexesSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
@@ -133,7 +133,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const resetSelectedBallIndexesSet = () => {
-    selectedBallsIndexesSet.value.clear()
+    selectedNumbersSet.value.clear()
   }
 
   // TODO: add a function only for incrementing ballIndex's units
@@ -144,7 +144,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const addSelectedBallsBets = (addedUnits: number) => {
-    selectedBallsIndexesSet.value.forEach((ballIndex) => {
+    selectedNumbersSet.value.forEach((ballIndex) => {
       // 1. 此 ballIndex 已有 units 數據存在於 ballPickerBetsMap
       if (ballPickerBetsMap.value.has(ballIndex)) {
         const originalBetUnits = ballPickerBetsMap.value.get(ballIndex) || 0
@@ -158,20 +158,21 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const toggleSelectedBallIndex = (ballIndex: number) => {
-    if (selectedBallsIndexesSet.value.has(ballIndex)) {
-      selectedBallsIndexesSet.value.delete(ballIndex)
+    if (selectedNumbersSet.value.has(ballIndex)) {
+      selectedNumbersSet.value.delete(ballIndex)
     } else {
-      selectedBallsIndexesSet.value.add(ballIndex)
+      selectedNumbersSet.value.add(ballIndex)
     }
   }
 
+  // TODO: rename -> addSelectedNumbers
   const addSelectedBallIndexes = (ballIndexList: number[]) => {
-    ballIndexList.forEach((ballIndex) => selectedBallsIndexesSet.value.add(ballIndex))
+    ballIndexList.forEach((ballIndex) => selectedNumbersSet.value.add(ballIndex))
   }
 
   const clearBallPickers = () => {
     ballPickerBetsMap.value.clear()
-    selectedBallsIndexesSet.value.clear()
+    selectedNumbersSet.value.clear()
   }
 
   // 將選球器輸入狀態加入注單, 並且清空選球器狀態
@@ -223,7 +224,7 @@ export const useGameStore = defineStore('game', () => {
     ballPickerBetsMap,
     gameInfoList,
     retainRateInfoIndexMap,
-    selectedBallsIndexesSet,
+    selectedNumbersSet,
     lockedBallIndexesSet,
     warningBallIndexesSet,
     maxBetCap,

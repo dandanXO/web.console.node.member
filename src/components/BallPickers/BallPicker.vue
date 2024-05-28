@@ -25,7 +25,7 @@ const inputRef = ref<HTMLInputElement>()
 const {
   ballPickerBetsMap,
   retainRateInfoIndexMap,
-  selectedBallsIndexesSet,
+  selectedNumbersSet,
   lockedBallIndexesSet,
   warningBallIndexesSet,
   maxBetCap,
@@ -45,7 +45,7 @@ const betUnits = computed(() => {
 const retainRateInfo = computed(
   () => retainRateInfoIndexMap.get(ballIndex) || { rate: 72.4, isModified: false },
 )
-const isSelected = computed(() => selectedBallsIndexesSet.has(ballIndex))
+const isSelected = computed(() => selectedNumbersSet.has(ballIndex))
 const isLocked = computed(() => lockedBallIndexesSet.has(ballIndex))
 const isWarning = computed(() => warningBallIndexesSet.has(ballIndex))
 
