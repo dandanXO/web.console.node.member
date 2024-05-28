@@ -143,16 +143,16 @@ export const useGameStore = defineStore('game', () => {
     ballPickerBetsMap.value.set(ballIndex, units)
   }
 
-  const addSelectedBallsBets = (addedUnits: number) => {
+  const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
     selectedNumbersSet.value.forEach((ballIndex) => {
       // 1. 此 ballIndex 已有 units 數據存在於 ballPickerBetsMap
       if (ballPickerBetsMap.value.has(ballIndex)) {
         const originalBetUnits = ballPickerBetsMap.value.get(ballIndex) || 0
-        ballPickerBetsMap.value.set(ballIndex, originalBetUnits + addedUnits)
+        ballPickerBetsMap.value.set(ballIndex, originalBetUnits + incrementUnits)
       }
       // 2. 此 ballIndex 尚未有 units 數據存在於 ballPickerBetsMap
       else {
-        ballPickerBetsMap.value.set(ballIndex, addedUnits)
+        ballPickerBetsMap.value.set(ballIndex, incrementUnits)
       }
     })
   }
@@ -240,7 +240,7 @@ export const useGameStore = defineStore('game', () => {
     postCurrentBetsToWs,
     clearSelectedNumbers,
     updateBallPickerBet,
-    addSelectedBallsBets,
+    incrementSelectedNumbersBetUnits,
     toggleSelectedBallIndex,
     addSelectedBallIndexes,
     clearBallPickers,

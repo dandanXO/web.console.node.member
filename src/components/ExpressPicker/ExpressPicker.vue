@@ -14,7 +14,7 @@ const {
   minBetUnits,
   maxBetUnits,
   updateBallPickerBet,
-  addSelectedBallsBets,
+  incrementSelectedNumbersBetUnits,
   clearSelectedNumbers,
   addSelectedBallIndexes,
 } = useGameStore()
@@ -190,7 +190,7 @@ const handleAddUnitsButtonClick = () => {
   if (!expressAddUnits.value) return
 
   // TODO: Format validation for expressAddUnits.value (should be positive integer) (SL-126)
-  addSelectedBallsBets(expressAddUnits.value)
+  incrementSelectedNumbersBetUnits(expressAddUnits.value)
   expressAddUnits.value = 0
 }
 </script>
