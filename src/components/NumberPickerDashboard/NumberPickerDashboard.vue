@@ -28,12 +28,12 @@ const handlePlaceBets = () => {
       <button
         class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
       >
-        {{ $t('ballPickerDashboard.regularBet') }}
+        {{ $t('numberPickerDashboard.regularBet') }}
       </button>
       <button
         class="btn btn-ghost h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
       >
-        {{ $t('ballPickerDashboard.expressBet') }}
+        {{ $t('numberPickerDashboard.expressBet') }}
       </button>
     </div>
 
@@ -54,13 +54,13 @@ const handlePlaceBets = () => {
             class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
             @click="handleClearNumberPickers"
           >
-            {{ $t('ballPickerDashboard.clear') }}
+            {{ $t('numberPickerDashboard.clear') }}
           </button>
           <button
             class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
             @click="handlePlaceBets"
           >
-            {{ $t('ballPickerDashboard.placeBet') }}
+            {{ $t('numberPickerDashboard.placeBet') }}
           </button>
         </div>
       </div>

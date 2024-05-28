@@ -23,15 +23,15 @@ const userId = ref('testzzzp01')
 const userName = ref('測試站台直屬會員01')
 
 const betsList = computed(() => {
-  const betsMapList = Array.from(betsMap, ([ballIndex, units]) => ({
-    ballIndex,
+  const betsMapList = Array.from(betsMap, ([number, units]) => ({
+    number,
     units,
   }))
   return betsMapList
 })
 
-const handleDeleteBet = (ballIndex: number) => {
-  deleteBet(ballIndex)
+const handleDeleteBet = (betNumber: number) => {
+  deleteBet(betNumber)
 }
 
 const handleClearBets = () => {
@@ -86,7 +86,7 @@ const handleSendBets = () => {
       <!-- Header -->
       <div class="flex w-full items-center justify-between bg-[#ECECEC] px-2 py-1">
         <div class="flex w-[33%] items-center justify-start text-[13px] font-[500] text-txt-tit">
-          {{ $t('betDashboard.ballIndex') }}
+          {{ $t('betDashboard.number') }}
         </div>
         <div class="flex w-[33%] items-center justify-center text-[13px] font-[500] text-txt-tit">
           {{ $t('betDashboard.unit') }}
@@ -98,20 +98,20 @@ const handleSendBets = () => {
 
       <div
         v-for="bet in betsList"
-        :key="bet.ballIndex"
+        :key="bet.number"
         class="flex w-full items-center justify-between border-b py-1 pl-3 pr-2 hover:bg-txt-attention-light"
       >
         <div
           class="flex w-[33%] items-center justify-start text-[13px] font-[700] text-txt-attention"
         >
-          {{ bet.ballIndex }}
+          {{ bet.number }}
         </div>
         <div class="flex w-[33%] items-center justify-center text-[13px] font-[500] text-txt-base">
           {{ bet.units }}
         </div>
         <div
           class="flex w-[33%] cursor-pointer items-center justify-end"
-          @click="handleDeleteBet(bet.ballIndex)"
+          @click="handleDeleteBet(bet.number)"
         >
           <img
             class="min-h-[28px] min-w-[28px]"

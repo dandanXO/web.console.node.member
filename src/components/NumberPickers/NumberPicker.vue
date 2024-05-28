@@ -163,7 +163,7 @@ const handleInput = (e: Event) => {
           :max="maxBetUnits"
           :step="minBetUnits"
         />
-        {{ isCashGame ? $t('ballPicker.cashGameUnit') : $t('ballPicker.creditGameUnit') }}
+        {{ isCashGame ? $t('numberPicker.cashGameUnit') : $t('numberPicker.creditGameUnit') }}
       </div>
     </div>
   </div>

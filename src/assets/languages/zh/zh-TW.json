@@ -59,7 +59,7 @@
     "LOTTO638": "威力彩",
     "LOTTOCA5": "天天樂"
   },
-  "ballPicker": {
+  "numberPicker": {
     "creditGameUnit": "車",
     "cashGameUnit": "元"
   },
@@ -75,11 +75,11 @@
     "maxBet": "單筆上限",
     "minBet": "單筆下限",
     "clear": "清除",
-    "ballIndex": "號碼",
+    "number": "號碼",
     "unit": "車",
     "deleteBet": "刪單"
   },
-  "ballPickerDashboard": {
+  "numberPickerDashboard": {
     "regularBet": "一般下注",
     "expressBet": "快速下注",
     "clear": "清除",
@@ -120,7 +120,7 @@
     "warning": "警示",
     "ballNumber": "的球號",
     "exceed": "超過",
-    "rejectBalls": "顆(含)拒收",
+    "rejectNumbers": "顆(含)拒收",
     "comboBet": "配比包牌",
     "sendBet": "送出注單",
     "ratioRank": "項目",

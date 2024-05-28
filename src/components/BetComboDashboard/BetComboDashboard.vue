@@ -75,7 +75,7 @@ const mockComboRatios = [
         <div class="font-[900]">
           {{ $t('betComboDashboard.exceed') }}
           <span class="mx-1 font-[900]">2</span>
-          {{ $t('betComboDashboard.rejectBalls') }}
+          {{ $t('betComboDashboard.rejectNumbers') }}
         </div>
       </div>
     </div>
