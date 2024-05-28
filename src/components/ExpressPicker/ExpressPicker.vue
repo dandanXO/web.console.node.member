@@ -16,7 +16,7 @@ const {
   updateBallPickerBet,
   incrementSelectedNumbersBetUnits,
   clearSelectedNumbers,
-  addSelectedBallIndexes,
+  addSelectedNumbers,
 } = useGameStore()
 
 const expressEnterBallIndex = ref()
@@ -114,7 +114,7 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
     }
   }
 
-  addSelectedBallIndexes(arr)
+  addSelectedNumbers(arr)
 }
 
 const handleAddTensDigitsQuickSelection = (digit: number) => {
@@ -126,7 +126,7 @@ const handleAddTensDigitsQuickSelection = (digit: number) => {
     arr.push(num)
   }
 
-  addSelectedBallIndexes(arr)
+  addSelectedNumbers(arr)
 }
 
 const handleAddSingleDigitQuickSelection = (digit: number) => {
@@ -140,7 +140,7 @@ const handleAddSingleDigitQuickSelection = (digit: number) => {
     num += 10
   }
 
-  addSelectedBallIndexes(arr)
+  addSelectedNumbers(arr)
 }
 
 const handleAddSumDigitsQuickSelection = (name: string) => {
@@ -183,7 +183,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
     }
   }
 
-  addSelectedBallIndexes(arr)
+  addSelectedNumbers(arr)
 }
 
 const handleAddUnitsButtonClick = () => {
