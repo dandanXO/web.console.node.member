@@ -136,23 +136,23 @@ export const useGameStore = defineStore('game', () => {
     selectedNumbersSet.value.clear()
   }
 
-  // TODO: add a function only for incrementing ballIndex's units
+  // TODO: add a function only for incrementing specific number's units
   // 覆蓋更新單一選號器 NumberPicker 下注單位
   const updateNumberPickerBet = ({ number, units }: { number: number; units: number }) => {
-    // TODO: Need to validate both ballIndex & units (SL-100)
+    // TODO: Need to validate both number & units (SL-100)
     numberPickerBetsMap.value.set(number, units)
   }
 
   const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
-    selectedNumbersSet.value.forEach((ballIndex) => {
-      // 1. 此 ballIndex 已有 units 數據存在於 numberPickerBetsMap
-      if (numberPickerBetsMap.value.has(ballIndex)) {
-        const originalBetUnits = numberPickerBetsMap.value.get(ballIndex) || 0
-        numberPickerBetsMap.value.set(ballIndex, originalBetUnits + incrementUnits)
+    selectedNumbersSet.value.forEach((num) => {
+      // 1. 此 number 已有 units 數據存在於 numberPickerBetsMap
+      if (numberPickerBetsMap.value.has(num)) {
+        const originalBetUnits = numberPickerBetsMap.value.get(num) || 0
+        numberPickerBetsMap.value.set(num, originalBetUnits + incrementUnits)
       }
-      // 2. 此 ballIndex 尚未有 units 數據存在於 numberPickerBetsMap
+      // 2. 此 number 尚未有 units 數據存在於 numberPickerBetsMap
       else {
-        numberPickerBetsMap.value.set(ballIndex, incrementUnits)
+        numberPickerBetsMap.value.set(num, incrementUnits)
       }
     })
   }
@@ -175,24 +175,24 @@ export const useGameStore = defineStore('game', () => {
   }
 
   // 將選號器輸入狀態加入注單, 並且清空選號器狀態
-  const placeBallPickerBets = () => {
-    numberPickerBetsMap.value.forEach((units, ballIndex) => {
-      // 1. 此 ballIndex 已有 units 數據存在於 betsMap
-      if (betsMap.value.has(ballIndex)) {
-        const originalBetUnits = betsMap.value.get(ballIndex) || 0
-        betsMap.value.set(ballIndex, originalBetUnits + units)
+  const placeNumberPickerBets = () => {
+    numberPickerBetsMap.value.forEach((units, num) => {
+      // 1. 此 number 已有 units 數據存在於 betsMap
+      if (betsMap.value.has(num)) {
+        const originalBetUnits = betsMap.value.get(num) || 0
+        betsMap.value.set(num, originalBetUnits + units)
       }
-      // 2. 此 ballIndex 尚未有 units 數據存在於 betsMap
+      // 2. 此 number 尚未有 units 數據存在於 betsMap
       else {
-        betsMap.value.set(ballIndex, units)
+        betsMap.value.set(num, units)
       }
     })
 
     resetNumberPickers()
   }
 
-  const deleteBet = (ballIndex: number) => {
-    betsMap.value.delete(ballIndex)
+  const deleteBet = (betNumber: number) => {
+    betsMap.value.delete(betNumber)
   }
 
   const clearBets = () => {
@@ -243,7 +243,7 @@ export const useGameStore = defineStore('game', () => {
     toggleSelectedNumber,
     addSelectedNumbers,
     resetNumberPickers,
-    placeBallPickerBets,
+    placeNumberPickerBets,
     deleteBet,
     clearBets,
   }

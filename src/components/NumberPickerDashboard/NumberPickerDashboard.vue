@@ -3,14 +3,14 @@ import ExpressPicker from '@/components/ExpressPicker'
 import NumberPickers from '@/components/NumberPickers'
 import { useGameStore } from '@/stores'
 
-const { resetNumberPickers, placeBallPickerBets, currentGameId } = useGameStore()
+const { resetNumberPickers, placeNumberPickerBets, currentGameId } = useGameStore()
 
 const handleClearNumberPickers = () => {
   resetNumberPickers()
 }
 
 const handlePlaceBets = () => {
-  placeBallPickerBets()
+  placeNumberPickerBets()
 }
 </script>
 <template>
