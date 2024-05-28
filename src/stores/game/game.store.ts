@@ -138,9 +138,9 @@ export const useGameStore = defineStore('game', () => {
 
   // TODO: add a function only for incrementing ballIndex's units
   // 覆蓋更新單一選號器 NumberPicker 下注單位
-  const updateBallPickerBet = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
+  const updateNumberPickerBet = ({ number, units }: { number: number; units: number }) => {
     // TODO: Need to validate both ballIndex & units (SL-100)
-    numberPickerBetsMap.value.set(ballIndex, units)
+    numberPickerBetsMap.value.set(number, units)
   }
 
   const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
@@ -238,7 +238,7 @@ export const useGameStore = defineStore('game', () => {
     subscribeGamesFromWs,
     postCurrentBetsToWs,
     clearSelectedNumbers,
-    updateBallPickerBet,
+    updateNumberPickerBet,
     incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
     addSelectedNumbers,

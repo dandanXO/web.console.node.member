@@ -15,10 +15,10 @@ import { useGameStore } from '@/stores'
  * isWarning
  */
 interface Props {
-  ballIndex: number
+  number: number
 }
 
-const { ballIndex } = defineProps<Props>()
+const { number } = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
 
@@ -32,22 +32,22 @@ const {
   maxBetUnits,
   minBetUnits,
   isCashGame,
-  updateBallPickerBet,
+  updateNumberPickerBet,
   toggleSelectedNumber,
 } = useGameStore()
 
 const betUnits = computed(() => {
-  const units = numberPickerBetsMap.get(ballIndex)
+  const units = numberPickerBetsMap.get(number)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 const retainRateInfo = computed(
-  () => retainRateInfoIndexMap.get(ballIndex) || { rate: 72.4, isModified: false },
+  () => retainRateInfoIndexMap.get(number) || { rate: 72.4, isModified: false },
 )
-const isSelected = computed(() => selectedNumbersSet.has(ballIndex))
-const isLocked = computed(() => lockedNumbersSet.has(ballIndex))
-const isWarning = computed(() => warningNumbersSet.has(ballIndex))
+const isSelected = computed(() => selectedNumbersSet.has(number))
+const isLocked = computed(() => lockedNumbersSet.has(number))
+const isWarning = computed(() => warningNumbersSet.has(number))
 
 // TODO: onBlur event callback for input tag formatting, remove later if not in use
 const formatUnits = () => {
@@ -55,23 +55,23 @@ const formatUnits = () => {
 
   // Enforce max units
   if (betUnits.value > maxBetUnits) {
-    updateBallPickerBet({
-      ballIndex,
+    updateNumberPickerBet({
+      number,
       units: maxBetUnits,
     })
   }
   // Enforce min units
   else if (betUnits.value < minBetUnits) {
-    updateBallPickerBet({
-      ballIndex,
+    updateNumberPickerBet({
+      number,
       units: minBetUnits,
     })
   }
   // Enforce min increment step
   else if (betUnits.value % minBetUnits !== 0) {
     const times = Math.floor(betUnits.value / minBetUnits)
-    updateBallPickerBet({
-      ballIndex,
+    updateNumberPickerBet({
+      number,
       units: minBetUnits * times,
     })
   }
@@ -79,9 +79,9 @@ const formatUnits = () => {
 
 // Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
-  if (ballColorSets.red.has(ballIndex)) {
+  if (ballColorSets.red.has(number)) {
     return 'txt-attention'
-  } else if (ballColorSets.blue.has(ballIndex)) {
+  } else if (ballColorSets.blue.has(number)) {
     return 'wave-blue'
   } else {
     return 'wave-green'
@@ -108,8 +108,8 @@ const handleToggleNumber = (idx: number) => {
 }
 
 const handleInput = (e: Event) => {
-  updateBallPickerBet({
-    ballIndex,
+  updateNumberPickerBet({
+    number,
     units: +(e.target as HTMLInputElement).value,
   })
 }
@@ -119,13 +119,13 @@ const handleInput = (e: Event) => {
     <!-- 球號 -->
     <div
       class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
-      @click="handleToggleNumber(ballIndex)"
+      @click="handleToggleNumber(number)"
     >
       <div
         class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
         :class="`bg-${ballColor}`"
       >
-        {{ getTwoDigitsNumString(ballIndex) }}
+        {{ getTwoDigitsNumString(number) }}
 
         <div
           v-show="isWarning"

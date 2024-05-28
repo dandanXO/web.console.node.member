@@ -13,13 +13,13 @@ const {
   numberPickerBetsMap,
   minBetUnits,
   maxBetUnits,
-  updateBallPickerBet,
+  updateNumberPickerBet,
   incrementSelectedNumbersBetUnits,
   clearSelectedNumbers,
   addSelectedNumbers,
 } = useGameStore()
 
-const expressEnterBallIndex = ref()
+const expressEnterNumber = ref()
 const expressEnterUnits = ref()
 const expressAddUnits = ref()
 
@@ -27,10 +27,10 @@ const handleEnterKeydown = (e: KeyboardEvent) => {
   if (e.key !== 'Enter') return
 
   // TODO: Format validation
-  if (expressEnterBallIndex.value && expressEnterUnits.value) {
-    const prevUnits = numberPickerBetsMap.get(expressEnterBallIndex.value) || 0
-    updateBallPickerBet({
-      ballIndex: expressEnterBallIndex.value,
+  if (expressEnterNumber.value && expressEnterUnits.value) {
+    const prevUnits = numberPickerBetsMap.get(expressEnterNumber.value) || 0
+    updateNumberPickerBet({
+      number: expressEnterNumber.value,
       units: Number(prevUnits) + Number(expressEnterUnits.value),
     })
   }
@@ -211,7 +211,7 @@ const handleAddUnitsButtonClick = () => {
         <div>{{ $t('expressPicker.number') }}</div>
         <input
           class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
-          v-model="expressEnterBallIndex"
+          v-model="expressEnterNumber"
           type="number"
           placeholder="0"
           @keydown="handleKeyDown"

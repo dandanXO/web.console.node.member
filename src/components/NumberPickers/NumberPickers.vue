@@ -44,7 +44,7 @@ const gridCellsStyle = computed<StyleValue>(() => ({
         :key="index"
         class="flex items-center justify-center text-white"
       >
-        <NumberPicker :ball-index="index" />
+        <NumberPicker :number="index" />
       </div>
     </div>
   </div>
