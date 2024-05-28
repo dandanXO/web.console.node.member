@@ -15,7 +15,7 @@ const {
   maxBetUnits,
   updateBallPickerBet,
   addSelectedBallsBets,
-  resetSelectedBallIndexesSet,
+  clearSelectedNumbers,
   addSelectedBallIndexes,
 } = useGameStore()
 
@@ -65,7 +65,7 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
 }
 
 const handleAddQuickSelection = (selectType: QuickSelectionType) => {
-  resetSelectedBallIndexesSet()
+  clearSelectedNumbers()
 
   const arr = []
 
@@ -118,7 +118,7 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
 }
 
 const handleAddTensDigitsQuickSelection = (digit: number) => {
-  resetSelectedBallIndexesSet()
+  clearSelectedNumbers()
 
   const arr = []
 
@@ -130,7 +130,7 @@ const handleAddTensDigitsQuickSelection = (digit: number) => {
 }
 
 const handleAddSingleDigitQuickSelection = (digit: number) => {
-  resetSelectedBallIndexesSet()
+  clearSelectedNumbers()
 
   const arr = []
   let num = digit === 0 ? 10 : digit
@@ -144,7 +144,7 @@ const handleAddSingleDigitQuickSelection = (digit: number) => {
 }
 
 const handleAddSumDigitsQuickSelection = (name: string) => {
-  resetSelectedBallIndexesSet()
+  clearSelectedNumbers()
 
   const arr = []
 

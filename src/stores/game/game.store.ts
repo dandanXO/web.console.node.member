@@ -132,7 +132,7 @@ export const useGameStore = defineStore('game', () => {
     clearBets()
   }
 
-  const resetSelectedBallIndexesSet = () => {
+  const clearSelectedNumbers = () => {
     selectedNumbersSet.value.clear()
   }
 
@@ -238,7 +238,7 @@ export const useGameStore = defineStore('game', () => {
     getGamesFromWs,
     subscribeGamesFromWs,
     postCurrentBetsToWs,
-    resetSelectedBallIndexesSet,
+    clearSelectedNumbers,
     updateBallPickerBet,
     addSelectedBallsBets,
     toggleSelectedBallIndex,
