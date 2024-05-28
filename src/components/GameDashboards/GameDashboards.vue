@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BetDashboard from '@/components/BetDashboard'
-import BallPickerDashboard from '@/components/BallPickerDashboard'
+import NumberPickerDashboard from '@/components/NumberPickerDashboard'
 import BetComboDashboard from '@/components/BetComboDashboard'
 </script>
 <template>
@@ -9,8 +9,8 @@ import BetComboDashboard from '@/components/BetComboDashboard'
       <!-- 收單區 -->
       <BetDashboard />
 
-      <!-- 選球模組 -->
-      <BallPickerDashboard />
+      <!-- 選號模組 -->
+      <NumberPickerDashboard />
 
       <!-- 包牌區 -->
       <BetComboDashboard />

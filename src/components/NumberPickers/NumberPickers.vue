@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
-import BallPicker from './BallPicker.vue'
+import NumberPicker from './NumberPicker.vue'
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
 
 const DEFAULT_COLS_COUNT = 5
@@ -16,14 +16,14 @@ const gridCellsStyle = computed<StyleValue>(() => ({
 }))
 
 /**
- * TODO: BallPicker 的 v-for 來源是一個完整的 array, array item 中有單個 BallPicker
+ * TODO: NumberPicker 的 v-for 來源是一個完整的 array, array item 中有單個 NumberPicker
  * 所需的所有資料 (array from game store)
  */
 </script>
 <template>
   <div class="flex flex-col">
     <!-- headers -->
-    <div class="font-noto-sans-tc grid bg-[#ECECEC]" :style="gridHeaderStyle">
+    <div class="grid bg-[#ECECEC] font-noto-sans-tc" :style="gridHeaderStyle">
       <div
         v-for="index in DEFAULT_COLS_COUNT"
         :key="index"
@@ -44,7 +44,7 @@ const gridCellsStyle = computed<StyleValue>(() => ({
         :key="index"
         class="flex items-center justify-center text-white"
       >
-        <BallPicker :ball-index="index" />
+        <NumberPicker :ball-index="index" />
       </div>
     </div>
   </div>

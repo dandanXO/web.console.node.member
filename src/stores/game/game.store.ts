@@ -29,7 +29,7 @@ export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
 
-  // 選球器(BallPicker)下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空選球器狀態
+  // 選球器(NumberPicker)下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空選球器狀態
   const ballPickerBetsMap = ref(new Map<number, number>())
 
   const gameInfoList = ref<GameInfo[]>([])
@@ -137,7 +137,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   // TODO: add a function only for incrementing ballIndex's units
-  // 覆蓋更新單一球號 BallPicker 下注單位
+  // 覆蓋更新單一球號 NumberPicker 下注單位
   const updateBallPickerBet = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
     // TODO: Need to validate both ballIndex & units (SL-100)
     ballPickerBetsMap.value.set(ballIndex, units)
@@ -203,7 +203,7 @@ export const useGameStore = defineStore('game', () => {
     ballPickerBetsMap,
     (newBallPickerBetsMap) => {
       console.log(
-        '[Game Store] New BallPicker Bets (當前選球器狀態):',
+        '[Game Store] New NumberPicker Bets (當前選球器狀態):',
         Object.fromEntries([...newBallPickerBetsMap]),
       )
     },

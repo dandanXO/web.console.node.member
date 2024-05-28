@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ExpressPicker from '@/components/ExpressPicker'
-import BallPickers from '@/components/BallPickers'
+import NumberPickers from '@/components/NumberPickers'
 import { useGameStore } from '@/stores'
 
 const { resetNumberPickers, placeBallPickerBets, currentGameId } = useGameStore()
@@ -41,10 +41,10 @@ const handlePlaceBets = () => {
       <!-- 快選區 -->
       <ExpressPicker />
 
-      <!-- 選球區 -->
+      <!-- 選號區 -->
       <div class="flex flex-col">
-        <!-- 選球器組件 -->
-        <BallPickers />
+        <!-- 選號器組件 -->
+        <NumberPickers />
 
         <!-- Bet Buttons -->
         <div
