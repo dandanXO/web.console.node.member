@@ -35,8 +35,8 @@ export const useGameStore = defineStore('game', () => {
   const gameInfoList = ref<GameInfo[]>([])
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
   const selectedNumbersSet = ref(new Set<number>())
-  const lockedBallIndexesSet = ref(new Set<number>())
-  const warningBallIndexesSet = ref(new Set<number>())
+  const lockedNumbersSet = ref(new Set<number>())
+  const warningNumbersSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
@@ -224,8 +224,8 @@ export const useGameStore = defineStore('game', () => {
     gameInfoList,
     retainRateInfoIndexMap,
     selectedNumbersSet,
-    lockedBallIndexesSet,
-    warningBallIndexesSet,
+    lockedNumbersSet,
+    warningNumbersSet,
     maxBetCap,
     maxBetUnits,
     minBetUnits,

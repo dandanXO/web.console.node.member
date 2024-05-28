@@ -26,8 +26,8 @@ const {
   numberPickerBetsMap,
   retainRateInfoIndexMap,
   selectedNumbersSet,
-  lockedBallIndexesSet,
-  warningBallIndexesSet,
+  lockedNumbersSet,
+  warningNumbersSet,
   maxBetCap,
   maxBetUnits,
   minBetUnits,
@@ -46,8 +46,8 @@ const retainRateInfo = computed(
   () => retainRateInfoIndexMap.get(ballIndex) || { rate: 72.4, isModified: false },
 )
 const isSelected = computed(() => selectedNumbersSet.has(ballIndex))
-const isLocked = computed(() => lockedBallIndexesSet.has(ballIndex))
-const isWarning = computed(() => warningBallIndexesSet.has(ballIndex))
+const isLocked = computed(() => lockedNumbersSet.has(ballIndex))
+const isWarning = computed(() => warningNumbersSet.has(ballIndex))
 
 // TODO: onBlur event callback for input tag formatting, remove later if not in use
 const formatUnits = () => {
