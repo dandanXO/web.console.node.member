@@ -29,8 +29,8 @@ export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
 
-  // 選球器(NumberPicker)下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空選球器狀態
-  const ballPickerBetsMap = ref(new Map<number, number>())
+  // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
+  const numberPickerBetsMap = ref(new Map<number, number>())
 
   const gameInfoList = ref<GameInfo[]>([])
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
@@ -137,22 +137,22 @@ export const useGameStore = defineStore('game', () => {
   }
 
   // TODO: add a function only for incrementing ballIndex's units
-  // 覆蓋更新單一球號 NumberPicker 下注單位
+  // 覆蓋更新單一選號器 NumberPicker 下注單位
   const updateBallPickerBet = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
     // TODO: Need to validate both ballIndex & units (SL-100)
-    ballPickerBetsMap.value.set(ballIndex, units)
+    numberPickerBetsMap.value.set(ballIndex, units)
   }
 
   const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
     selectedNumbersSet.value.forEach((ballIndex) => {
-      // 1. 此 ballIndex 已有 units 數據存在於 ballPickerBetsMap
-      if (ballPickerBetsMap.value.has(ballIndex)) {
-        const originalBetUnits = ballPickerBetsMap.value.get(ballIndex) || 0
-        ballPickerBetsMap.value.set(ballIndex, originalBetUnits + incrementUnits)
+      // 1. 此 ballIndex 已有 units 數據存在於 numberPickerBetsMap
+      if (numberPickerBetsMap.value.has(ballIndex)) {
+        const originalBetUnits = numberPickerBetsMap.value.get(ballIndex) || 0
+        numberPickerBetsMap.value.set(ballIndex, originalBetUnits + incrementUnits)
       }
-      // 2. 此 ballIndex 尚未有 units 數據存在於 ballPickerBetsMap
+      // 2. 此 ballIndex 尚未有 units 數據存在於 numberPickerBetsMap
       else {
-        ballPickerBetsMap.value.set(ballIndex, incrementUnits)
+        numberPickerBetsMap.value.set(ballIndex, incrementUnits)
       }
     })
   }
@@ -170,13 +170,13 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const resetNumberPickers = () => {
-    ballPickerBetsMap.value.clear()
+    numberPickerBetsMap.value.clear()
     selectedNumbersSet.value.clear()
   }
 
-  // 將選球器輸入狀態加入注單, 並且清空選球器狀態
+  // 將選號器輸入狀態加入注單, 並且清空選號器狀態
   const placeBallPickerBets = () => {
-    ballPickerBetsMap.value.forEach((units, ballIndex) => {
+    numberPickerBetsMap.value.forEach((units, ballIndex) => {
       // 1. 此 ballIndex 已有 units 數據存在於 betsMap
       if (betsMap.value.has(ballIndex)) {
         const originalBetUnits = betsMap.value.get(ballIndex) || 0
@@ -200,11 +200,11 @@ export const useGameStore = defineStore('game', () => {
   }
 
   watch(
-    ballPickerBetsMap,
-    (newBallPickerBetsMap) => {
+    numberPickerBetsMap,
+    (newMap) => {
       console.log(
-        '[Game Store] New NumberPicker Bets (當前選球器狀態):',
-        Object.fromEntries([...newBallPickerBetsMap]),
+        '[Game Store] New NumberPicker Bets (當前選號器狀態):',
+        Object.fromEntries([...newMap]),
       )
     },
     { deep: true },
@@ -220,7 +220,7 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     betsMap,
-    ballPickerBetsMap,
+    numberPickerBetsMap,
     gameInfoList,
     retainRateInfoIndexMap,
     selectedNumbersSet,

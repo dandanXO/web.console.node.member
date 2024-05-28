@@ -23,7 +23,7 @@ const { ballIndex } = defineProps<Props>()
 const inputRef = ref<HTMLInputElement>()
 
 const {
-  ballPickerBetsMap,
+  numberPickerBetsMap,
   retainRateInfoIndexMap,
   selectedNumbersSet,
   lockedBallIndexesSet,
@@ -37,7 +37,7 @@ const {
 } = useGameStore()
 
 const betUnits = computed(() => {
-  const units = ballPickerBetsMap.get(ballIndex)
+  const units = numberPickerBetsMap.get(ballIndex)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
