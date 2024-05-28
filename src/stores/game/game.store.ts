@@ -157,11 +157,11 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const toggleSelectedBallIndex = (ballIndex: number) => {
-    if (selectedNumbersSet.value.has(ballIndex)) {
-      selectedNumbersSet.value.delete(ballIndex)
+  const toggleSelectedNumber = (num: number) => {
+    if (selectedNumbersSet.value.has(num)) {
+      selectedNumbersSet.value.delete(num)
     } else {
-      selectedNumbersSet.value.add(ballIndex)
+      selectedNumbersSet.value.add(num)
     }
   }
 
@@ -241,7 +241,7 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedNumbers,
     updateBallPickerBet,
     incrementSelectedNumbersBetUnits,
-    toggleSelectedBallIndex,
+    toggleSelectedNumber,
     addSelectedBallIndexes,
     clearBallPickers,
     placeBallPickerBets,

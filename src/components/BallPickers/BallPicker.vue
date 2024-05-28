@@ -33,7 +33,7 @@ const {
   minBetUnits,
   isCashGame,
   updateBallPickerBet,
-  toggleSelectedBallIndex,
+  toggleSelectedNumber,
 } = useGameStore()
 
 const betUnits = computed(() => {
@@ -98,8 +98,8 @@ const containerBgColor = computed(() => {
   }
 })
 
-const handleSelectBall = (idx: number) => {
-  toggleSelectedBallIndex(idx)
+const handleToggleNumber = (idx: number) => {
+  toggleSelectedNumber(idx)
 
   // Auto focus on selection
   if (isSelected.value) {
@@ -119,7 +119,7 @@ const handleInput = (e: Event) => {
     <!-- 球號 -->
     <div
       class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
-      @click="handleSelectBall(ballIndex)"
+      @click="handleToggleNumber(ballIndex)"
     >
       <div
         class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
