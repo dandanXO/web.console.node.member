@@ -169,7 +169,7 @@ export const useGameStore = defineStore('game', () => {
     selectedNumbers.forEach((num) => selectedNumbersSet.value.add(num))
   }
 
-  const clearBallPickers = () => {
+  const resetNumberPickers = () => {
     ballPickerBetsMap.value.clear()
     selectedNumbersSet.value.clear()
   }
@@ -188,7 +188,7 @@ export const useGameStore = defineStore('game', () => {
       }
     })
 
-    clearBallPickers()
+    resetNumberPickers()
   }
 
   const deleteBet = (ballIndex: number) => {
@@ -242,7 +242,7 @@ export const useGameStore = defineStore('game', () => {
     incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
     addSelectedNumbers,
-    clearBallPickers,
+    resetNumberPickers,
     placeBallPickerBets,
     deleteBet,
     clearBets,

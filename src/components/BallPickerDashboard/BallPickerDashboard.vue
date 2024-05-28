@@ -3,10 +3,10 @@ import ExpressPicker from '@/components/ExpressPicker'
 import BallPickers from '@/components/BallPickers'
 import { useGameStore } from '@/stores'
 
-const { clearBallPickers, placeBallPickerBets, currentGameId } = useGameStore()
+const { resetNumberPickers, placeBallPickerBets, currentGameId } = useGameStore()
 
-const handleClearBallPickers = () => {
-  clearBallPickers()
+const handleClearNumberPickers = () => {
+  resetNumberPickers()
 }
 
 const handlePlaceBets = () => {
@@ -52,7 +52,7 @@ const handlePlaceBets = () => {
         >
           <button
             class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
-            @click="handleClearBallPickers"
+            @click="handleClearNumberPickers"
           >
             {{ $t('ballPickerDashboard.clear') }}
           </button>
