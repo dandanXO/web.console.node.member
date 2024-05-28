@@ -8,9 +8,9 @@ import { useGameStore } from '@/stores'
 
 /**
  * TODO: Data needed from props
- * Index = 球號 ball number
+ * Index = 球號 number
  * retainRateInfo (rate: number, isModified: boolean)
- * maxBetCap of specific ball number
+ * maxBetCap of specific number
  * isLocked
  * isWarning
  */
