@@ -80,9 +80,17 @@ export interface SpanInfo {
   created_by: SpanEditorInfo
 }
 
+export type GameTypeId =
+  | 'LOTTOSIX' // 六合彩
+  | 'LOTTO649' // 大樂透
+  | 'LOTTO539' // 539
+  | 'SYUANRD' // 迦納彩
+  | 'LOTTO638' // 威力彩
+  | 'LOTTOCA5' // 天天樂
+
 export interface GameInfo {
-  id: string
-  gametype_id: string
+  id: GameTypeId
+  gametype_id: GameTypeId
   name: string
   span?: SpanInfo
 }

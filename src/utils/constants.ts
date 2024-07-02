@@ -6,15 +6,6 @@ export const localStorageKeys = {
   userSettingsTheme: 'userSettingsTheme',
 }
 
-export const gameTypeIdMap = {
-  LOTTOSIX: 'LOTTOSIX', // 六合彩
-  LOTTO649: 'LOTTO649', // 大樂透
-  LOTTO539: 'LOTTO539', // 539
-  SYUANRD: 'SYUANRD', // 迦納彩
-  LOTTO638: 'LOTTO638', // 威力彩
-  LOTTOCA5: 'LOTTOCA5', // 天天樂
-}
-
 export const playIdMap = {
   QUANCHE: 'QUANCHE', // 全車
 }
@@ -63,32 +54,32 @@ const MOCK_UNOPENED_SPAN_INFO: SpanInfo = {
 // FIXME: mock data, remove later
 export const MOCK_GAMES: GameInfo[] = [
   {
-    id: gameTypeIdMap.LOTTOSIX,
-    gametype_id: gameTypeIdMap.LOTTOSIX,
+    id: 'LOTTOSIX',
+    gametype_id: 'LOTTOSIX',
     name: '六合彩',
     span: MOCK_OPENED_SPAN_INFO,
   },
   {
-    id: gameTypeIdMap.LOTTO649,
-    gametype_id: gameTypeIdMap.LOTTO649,
+    id: 'LOTTO649',
+    gametype_id: 'LOTTO649',
     name: '大樂透',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: gameTypeIdMap.LOTTO539,
-    gametype_id: gameTypeIdMap.LOTTO539,
+    id: 'LOTTO539',
+    gametype_id: 'LOTTO539',
     name: '539',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: gameTypeIdMap.SYUANRD,
-    gametype_id: gameTypeIdMap.SYUANRD,
+    id: 'SYUANRD',
+    gametype_id: 'SYUANRD',
     name: '迦納彩',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: gameTypeIdMap.LOTTO638,
-    gametype_id: gameTypeIdMap.LOTTO638,
+    id: 'LOTTO638',
+    gametype_id: 'LOTTO638',
     name: '威力彩',
     span: MOCK_UNOPENED_SPAN_INFO,
   },

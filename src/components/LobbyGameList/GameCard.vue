@@ -2,9 +2,8 @@
 import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 
-import { type GameInfo, SpanStatus } from '@/types'
+import { type GameInfo, SpanStatus, type GameTypeId } from '@/types'
 import { getTwoDigitsNumString as timeFormat } from '@/utils/numbers'
-import { gameTypeIdMap } from '@/utils/constants'
 
 import lottoSixPath from '@/assets/images/lobby-lottosix.png'
 import lotto649Path from '@/assets/images/lobby-lotto649.png'
@@ -13,14 +12,14 @@ import lottoSyuanrdPath from '@/assets/images/lobby-syuanrd.png'
 import lotto638Path from '@/assets/images/lobby-lotto638.png'
 
 const GAME_BACKGROUND_IMAGE_MAP: {
-  [key: string]: string
+  [key in GameTypeId]: string
 } = {
-  [gameTypeIdMap.LOTTOSIX]: lottoSixPath,
-  [gameTypeIdMap.LOTTO649]: lotto649Path,
-  [gameTypeIdMap.LOTTO539]: lotto539Path,
-  [gameTypeIdMap.SYUANRD]: lottoSyuanrdPath,
-  [gameTypeIdMap.LOTTOCA5]: lottoSyuanrdPath, // NOTE: Use the same cover picture as SYUANRD for now, since there's no SYUANRD in our system yet
-  [gameTypeIdMap.LOTTO638]: lotto638Path,
+  LOTTOSIX: lottoSixPath,
+  LOTTO649: lotto649Path,
+  LOTTO539: lotto539Path,
+  SYUANRD: lottoSyuanrdPath,
+  LOTTOCA5: lottoSyuanrdPath, // NOTE: Use the same cover picture as SYUANRD for now, since there's no SYUANRD in our system yet
+  LOTTO638: lotto638Path,
 }
 
 interface Props {
