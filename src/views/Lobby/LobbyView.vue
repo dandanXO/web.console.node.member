@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import LobbyNav from '@/components/LobbyNav'
-import LobbyBanner from '@/components/LobbyBanner'
-import LobbyGameList from '@/components/LobbyGameList'
+import LobbyNav from './LobbyNav.vue'
+import LobbyBanner from './LobbyBanner.vue'
+import LobbyGameList from './LobbyGameList.vue'
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import LobbyView from '@/views/LobbyView.vue'
+import LobbyView from '@/views/Lobby/LobbyView.vue'
 import LoginView from '@/views/Login/LoginView.vue'
 import { useAuthStore, useSocketStore } from '@/stores'
 
