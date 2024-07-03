@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { computed } from 'vue'
 
 /**
  * TODO:

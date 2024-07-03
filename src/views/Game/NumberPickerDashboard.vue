@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import ExpressPicker from '@/components/ExpressPicker'
-import NumberPickers from '@/components/NumberPickers'
+import ExpressPicker from './ExpressPicker.vue'
+import NumberPickers from './NumberPickers.vue'
 import { useGameStore } from '@/stores'
 
 const { resetNumberPickers, placeNumberPickerBets, currentGameId } = useGameStore()

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import BetDashboard from '@/components/BetDashboard'
-import NumberPickerDashboard from '@/components/NumberPickerDashboard'
-import BetComboDashboard from '@/components/BetComboDashboard'
+import BetDashboard from './BetDashboard.vue'
+import NumberPickerDashboard from './NumberPickerDashboard.vue'
+import BetComboDashboard from './BetComboDashboard.vue'
 </script>
 <template>
   <div class="w-full flex-1 overflow-auto p-[20px]">

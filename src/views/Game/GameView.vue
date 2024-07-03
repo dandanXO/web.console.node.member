@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 
-import GameNav from '@/components/GameNav'
-import GameMenu from '@/components/GameMenu'
-import GameDashboards from '@/components/GameDashboards'
 import { useGameStore } from '@/stores'
+import GameNav from './GameNav.vue'
+import GameMenu from './GameMenu.vue'
+import GameDashboards from './GameDashboards.vue'
 
 const gameStore = useGameStore()
 
