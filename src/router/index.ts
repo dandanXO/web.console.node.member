@@ -34,15 +34,7 @@ const router = createRouter({
     {
       path: '/game/:gameId/:spanId?',
       name: 'game',
-      component: () => import('../views/GameView.vue'),
-      meta: {
-        requiresAuth: true,
-      },
-    },
-    {
-      path: '/profile',
-      name: 'profile',
-      component: () => import('../views/UserProfileView.vue'),
+      component: () => import('../views/Game/GameView.vue'),
       meta: {
         requiresAuth: true,
       },
