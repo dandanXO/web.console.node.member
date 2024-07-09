@@ -8,7 +8,7 @@ import GameDashboards from './GameDashboards.vue'
 
 const gameStore = useGameStore()
 
-const updateGameInfo = async () => {
+const updateGameInfo = () => {
   if (gameStore.currentGameId) {
     gameStore.subscribeGamesFromWs([{ id: gameStore.currentGameId }])
   } else {
