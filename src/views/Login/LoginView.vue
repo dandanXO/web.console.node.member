@@ -3,14 +3,18 @@ import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useForm } from 'vee-validate'
 import { object, string } from 'yup'
+import { toTypedSchema } from '@vee-validate/yup'
 
 import { useAuthStore } from '@/stores'
 
-const { defineField, handleSubmit } = useForm({
-  validationSchema: object({
+const validationSchema = toTypedSchema(
+  object({
     username: string().required(),
     password: string().required(),
   }),
+)
+const { defineField, handleSubmit } = useForm({
+  validationSchema,
 })
 const [username, usernameAttrs] = defineField('username')
 const [password, passwordAttrs] = defineField('password')
