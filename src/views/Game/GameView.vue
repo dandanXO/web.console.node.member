@@ -8,7 +8,7 @@ import GameDashboards from './GameDashboards.vue'
 
 const gameStore = useGameStore()
 
-const updateGameInfo = () => {
+const updateGameData = () => {
   if (gameStore.currentGameId) {
     gameStore.subscribeGamesFromWs([{ id: gameStore.currentGameId }])
   } else {
@@ -17,7 +17,7 @@ const updateGameInfo = () => {
 }
 
 onMounted(() => {
-  updateGameInfo()
+  updateGameData()
 })
 </script>
 <template>
