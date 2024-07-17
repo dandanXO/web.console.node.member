@@ -1,4 +1,4 @@
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { defineStore } from 'pinia'
 import { useRoute } from 'vue-router'
 
@@ -64,21 +64,6 @@ export const useGameStore = defineStore('game', () => {
 
   const updateGameInfoList = (games: GameInfo[]) => {
     gameInfoList.value = games
-  }
-
-  const bindEvents = () => {
-    // WS: 02.03
-    socketStore.on('RSP.GET.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
-      updateGameInfoList(e.msg.games)
-    })
-    // WS: 00.02
-    socketStore.on('RSP.SUBSCRIBE.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
-      /**
-       * TODO:
-       * - 等候 0002 回傳資料完善, 目前資料不足
-       * - 這個 ws action 未來會監聽訂閱之遊戲內容資料更動, 這邊未來加上資料更動的 handler
-       */
-    })
   }
 
   const getGamesFromWs = () => {
@@ -218,6 +203,25 @@ export const useGameStore = defineStore('game', () => {
     { deep: true },
   )
 
+  const bindEvents = () => {
+    // WS: 02.03
+    socketStore.on('RSP.GET.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
+      updateGameInfoList(e.msg.games)
+    })
+    // WS: 00.02
+    socketStore.on('RSP.SUBSCRIBE.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
+      /**
+       * TODO:
+       * - 等候 0002 回傳資料完善, 目前資料不足
+       * - 這個 ws action 未來會監聽訂閱之遊戲內容資料更動, 這邊未來加上資料更動的 handler
+       */
+    })
+  }
+
+  onMounted(() => {
+    bindEvents()
+  })
+
   return {
     betsMap,
     numberPickerBetsMap,
@@ -233,7 +237,6 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentPlayId,
     currentSpanId,
-    bindEvents,
     getGamesFromWs,
     subscribeGamesFromWs,
     postCurrentBetsToWs,

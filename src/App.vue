@@ -5,22 +5,14 @@ import TopNav from '@/components/TopNav'
 import BaseFooter from '@/components/BaseFooter'
 import LoadingBlock from '@/components/LoadingBlock'
 import {
-  useGameStore,
   useSocketStore,
   // useSiteSettingsStore
 } from '@/stores'
 
-const gameStore = useGameStore()
 const socketStore = useSocketStore()
 // const { initSiteSettings } = useSiteSettingsStore()
 
-const bindStoresSocketEvents = () => {
-  gameStore.bindEvents()
-}
-
 onMounted(() => {
-  bindStoresSocketEvents()
-
   // FIXME: reenable when API is ready
   // initSiteSettings()
 })
