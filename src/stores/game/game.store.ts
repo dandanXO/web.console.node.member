@@ -62,7 +62,7 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const updateGameInfoList = async (games: GameInfo[]) => {
+  const updateGameInfoList = (games: GameInfo[]) => {
     gameInfoList.value = games
   }
 
