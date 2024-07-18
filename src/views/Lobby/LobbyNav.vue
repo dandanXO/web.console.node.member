@@ -143,12 +143,6 @@ const usedGameAllowance = ref(0)
   mask-repeat: no-repeat;
 }
 
-.arrowdrop-icon {
-  mask: url('/src/assets/images/arrowdrop-icon.svg');
-  mask-size: cover;
-  mask-repeat: no-repeat;
-}
-
 .kickoff-icon {
   mask: url('/src/assets/images/kickoff-icon.svg');
 }
