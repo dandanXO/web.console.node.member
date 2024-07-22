@@ -5,14 +5,33 @@ import { useAuthStore } from '@/stores'
 
 const authStore = useAuthStore()
 
-const totalAllowance = ref(1000000)
-const usedTotalAllowance = ref(2650)
-const packageAllowance = ref(0)
-const usedPackageAllowance = ref(0)
-const deposit = ref(0)
-const usedDeposit = ref(0)
-const gameAllowance = ref(0)
-const usedGameAllowance = ref(0)
+interface linkData {
+  id: string
+  url: string
+  iconUrl: string
+  text: string
+}
+
+interface allowanceData {
+  id: string
+  amount: number
+  usedAmount: number
+  text: string
+}
+
+const linkArray = ref<Array<linkData>>([])
+linkArray.value.push({ id: 'kickOff', url: '/game-1', iconUrl: '/src/assets/images/kickoff-icon.svg', text: 'kickOffResult' })
+linkArray.value.push({ id: 'reports', url: '/game-1', iconUrl: '/src/assets/images/reports-icon.svg', text: 'reports' })
+linkArray.value.push({ id: 'ledger', url: '/game-1', iconUrl: '/src/assets/images/ledger-icon.svg', text: 'ledger' })
+linkArray.value.push({ id: 'rules', url: '/game-1', iconUrl: '/src/assets/images/rules-icon.svg', text: 'gameRules' })
+linkArray.value.push({ id: 'announcements', url: '/game-1', iconUrl: '/src/assets/images/announcements-icon.svg', text: 'announcements' })
+linkArray.value.push({ id: 'profile', url: '/game-1', iconUrl: '/src/assets/images/profile-icon.svg', text: 'personalInfo' })
+
+const allowanceArray = ref<Array<allowanceData>>([])
+allowanceArray.value.push({ id: 'total', amount: 1000000, usedAmount: 2650, text: 'totalAllowance' })
+allowanceArray.value.push({ id: 'package', amount: 0, usedAmount: 0, text: 'packageAllowance' })
+allowanceArray.value.push({ id: 'deposit', amount: 0, usedAmount: 0, text: 'deposit' })
+allowanceArray.value.push({ id: 'game', amount: 0, usedAmount: 0, text: 'gameAllowance' })
 </script>
 
 <template>
@@ -22,100 +41,38 @@ const usedGameAllowance = ref(0)
       SuperLottery
     </div>
 
-    <RouterLink class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100" to="/game-1">
-      <div class="flex flex-col items-center p-[5px]">
-        <div class="kickoff-icon h-[40px] w-[40px]"></div>
-        <div class="font-[500] text-sm font-noto-sans-tc">
-          {{ $t('lobbyNav.kickOffResult') }}
+    <RouterLink v-for="link in linkArray" class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100"
+      :key="link.id" :to="link.url">
+      <div class="flex flex-col items-center text-center p-[5px]">
+        <div class="lobby-icon h-[40px] w-[40px]" :style="{ mask: 'url(' + link.iconUrl + ') 0% 0% / cover' }">
         </div>
-      </div>
-    </RouterLink>
-    <RouterLink class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100" to="/game-1">
-      <div class="flex flex-col items-center p-[5px]">
-        <div class="reports-icon h-[40px] w-[40px]"></div>
         <div class="font-[500] text-sm font-noto-sans-tc">
-          {{ $t('lobbyNav.reports') }}
-        </div>
-      </div>
-    </RouterLink>
-    <RouterLink class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100" to="/game-1">
-      <div class="flex flex-col items-center p-[5px]">
-        <div class="ledger-icon h-[40px] w-[40px]"></div>
-        <div class="font-[500] text-sm font-noto-sans-tc">
-          {{ $t('lobbyNav.ledger') }}
-        </div>
-      </div>
-    </RouterLink>
-    <RouterLink class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100" to="/game-1">
-      <div class="flex flex-col items-center p-[5px]">
-        <div class="rules-icon h-[40px] w-[40px]"></div>
-        <div class="font-[500] text-sm font-noto-sans-tc">
-          {{ $t('lobbyNav.gameRules') }}
-        </div>
-      </div>
-    </RouterLink>
-    <RouterLink class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100" to="/game-1">
-      <div class="flex flex-col items-center p-[5px]">
-        <div class="announcements-icon h-[40px] w-[40px]"></div>
-        <div class="font-[500] text-sm font-noto-sans-tc">
-          {{ $t('lobbyNav.announcements') }}
-        </div>
-      </div>
-    </RouterLink>
-    <RouterLink class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100" to="/game-1">
-      <div class="flex flex-col items-center p-[5px]">
-        <div class="personal-icon h-[40px] w-[40px]"></div>
-        <div class="font-[500] text-sm font-noto-sans-tc">
-          {{ $t('lobbyNav.personalInfo') }}
+          {{ $t('lobbyNav.' + link.text) }}
         </div>
       </div>
     </RouterLink>
 
-    <!-- TODO: Functions & CSS -->
     <div class="flex ml-auto px-2.5 py-3.5 relative font-noto-sans-tc">
       <details class="dropdown static">
         <summary class="flex cursor-pointer relative">
           <div class="m-[3px] user-icon h-[44px] w-[44px]"></div>
           <div class="absolute right-0 bottom-0 rounded-full bg-main-700">
-            <img src="/src/assets/images/arrowdrop-icon.svg">
+            <img src="/src/assets/images/arrow-down-icon.svg">
           </div>
         </summary>
         <div
           class="dropdown-content bg-white rounded-b-lg z-[1] pt-2.5 pb-[15px] px-2.5 mt-[14px] right-0 shadow-[0_0_13px_0_rgba(0,0,0,0.45)]">
           <table class="table-auto dropdown-table text-nowrap">
             <tbody>
-              <!-- row 1 -->
-              <tr>
-                <td>{{ $t('lobbyNav.totalAllowance') }}</td>
-                <td class="text-wave-blue">{{ totalAllowance }}</td>
+              <tr v-for="allowance in allowanceArray" :key="allowance.id">
+                <td>{{ $t('lobbyNav.' + allowance.text) }}</td>
+                <td class="text-wave-blue">{{ allowance.amount }}</td>
                 <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
-                <td class="text-wave-red">{{ usedTotalAllowance }}</td>
-              </tr>
-              <!-- row 2 -->
-              <tr>
-                <td>{{ $t('lobbyNav.packageAllowance') }}</td>
-                <td class="text-wave-blue">{{ packageAllowance }}</td>
-                <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
-                <td class="text-wave-red">{{ usedPackageAllowance }}</td>
-              </tr>
-              <!-- row 3 -->
-              <tr>
-                <td>{{ $t('lobbyNav.deposit') }}</td>
-                <td class="text-wave-blue">{{ deposit }}</td>
-                <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
-                <td class="text-wave-red">{{ usedDeposit }}</td>
-              </tr>
-              <!-- row 4 -->
-              <tr>
-                <td>{{ $t('lobbyNav.gameAllowance') }}</td>
-                <td class="text-wave-blue">{{ gameAllowance }}</td>
-                <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
-                <td class="text-wave-red">{{ usedGameAllowance }}</td>
+                <td class="text-wave-red">{{ allowance.usedAmount }}</td>
               </tr>
             </tbody>
           </table>
         </div>
-
       </details>
       <div ref="memberPanel"
         class="flex flex-col justify-center items-end font-[700] text-sm font-noto-sans-tc gap-[5px]">
@@ -125,9 +82,9 @@ const usedGameAllowance = ref(0)
         </div>
         <div class="font-[700] text-right">
           {{ $t('lobbyNav.totalAllowance') }}
-          <span class="text-wave-blue font-[700]">{{ totalAllowance }}</span>
+          <span class="text-wave-blue font-[700]">{{ allowanceArray[0].amount }}</span>
           [{{ $t('lobbyNav.usedAllowance') }}
-          <span class="text-wave-red font-[700]">{{ usedTotalAllowance }}</span>
+          <span class="text-wave-red font-[700]">{{ allowanceArray[0].usedAmount }}</span>
           ]
         </div>
       </div>
@@ -140,53 +97,16 @@ const usedGameAllowance = ref(0)
   mask: url('/src/assets/images/user-icon.svg');
   background-color: theme('colors.main-700');
   mask-size: cover;
-  mask-repeat: no-repeat;
-}
-
-.kickoff-icon {
-  mask: url('/src/assets/images/kickoff-icon.svg');
-}
-
-.reports-icon {
-  mask: url('/src/assets/images/reports-icon.svg');
-}
-
-.ledger-icon {
-  mask: url('/src/assets/images/ledger-icon.svg');
-}
-
-.rules-icon {
-  mask: url('/src/assets/images/rules-icon.svg');
-}
-
-.personal-icon {
-  mask: url('/src/assets/images/personal-icon.svg');
-
-}
-
-.announcements-icon {
-  mask: url('/src/assets/images/announcements-icon.svg');
 }
 
 
-.kickoff-icon,
-.reports-icon,
-.ledger-icon,
-.rules-icon,
-.personal-icon,
-.announcements-icon {
-  mask-size: cover;
+.lobby-icon {
   background-color: theme('colors.txt-base');
 }
 
 .function-btn:hover {
 
-  .kickoff-icon,
-  .reports-icon,
-  .ledger-icon,
-  .rules-icon,
-  .personal-icon,
-  .announcements-icon {
+  .lobby-icon {
     background-color: theme('colors.main-900');
   }
 }
