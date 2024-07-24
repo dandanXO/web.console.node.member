@@ -2,89 +2,104 @@
 import { ref } from 'vue'
 
 import { useAuthStore } from '@/stores'
+import { NAV_LINKS } from '@/utils/constants'
+import type { NavLink } from '@/types'
 
 const authStore = useAuthStore()
 
-interface linkData {
-  id: string
-  url: string
-  iconUrl: string
-  text: string
-}
+const navLinks = ref<NavLink[]>(NAV_LINKS)
 
-interface allowanceData {
-  id: string
-  amount: number
-  usedAmount: number
-  text: string
-}
-
-const linkArray = ref<Array<linkData>>([])
-linkArray.value.push({ id: 'kickOff', url: '/game-1', iconUrl: '/src/assets/images/kickoff-icon.svg', text: 'kickOffResult' })
-linkArray.value.push({ id: 'reports', url: '/game-1', iconUrl: '/src/assets/images/reports-icon.svg', text: 'reports' })
-linkArray.value.push({ id: 'ledger', url: '/game-1', iconUrl: '/src/assets/images/ledger-icon.svg', text: 'ledger' })
-linkArray.value.push({ id: 'rules', url: '/game-1', iconUrl: '/src/assets/images/rules-icon.svg', text: 'gameRules' })
-linkArray.value.push({ id: 'announcements', url: '/game-1', iconUrl: '/src/assets/images/announcements-icon.svg', text: 'announcements' })
-linkArray.value.push({ id: 'profile', url: '/game-1', iconUrl: '/src/assets/images/profile-icon.svg', text: 'personalInfo' })
-
-const allowanceArray = ref<Array<allowanceData>>([])
-allowanceArray.value.push({ id: 'total', amount: 1000000, usedAmount: 2650, text: 'totalAllowance' })
-allowanceArray.value.push({ id: 'package', amount: 0, usedAmount: 0, text: 'packageAllowance' })
-allowanceArray.value.push({ id: 'deposit', amount: 0, usedAmount: 0, text: 'deposit' })
-allowanceArray.value.push({ id: 'game', amount: 0, usedAmount: 0, text: 'gameAllowance' })
+const totalAllowance = ref(1000000)
+const usedTotalAllowance = ref(2650)
+const packageAllowance = ref(0)
+const usedPackageAllowance = ref(0)
+const deposit = ref(0)
+const usedDeposit = ref(0)
+const gameAllowance = ref(0)
+const usedGameAllowance = ref(0)
 </script>
 
 <template>
   <div
-    class="flex w-full items-center justify-center gap-[40px] bg-[#e2e2e2] bg-gradient-to-r from-black/0 to-black/5 px-5 text-txt-base">
-    <div class="mr-auto select-none text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_#fff]">
+    class="flex w-full items-center justify-center gap-[40px] bg-[#e2e2e2] bg-gradient-to-r from-black/0 to-black/5 px-5 text-txt-base"
+  >
+    <div
+      class="mr-auto select-none text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_#fff]"
+    >
       SuperLottery
     </div>
 
-    <RouterLink v-for="link in linkArray" class="hover:text-txt-tit function-btn opacity-60 hover:opacity-100"
-      :key="link.id" :to="link.url">
-      <div class="flex flex-col items-center text-center p-[5px]">
-        <div class="lobby-icon h-[40px] w-[40px]" :style="{ mask: 'url(' + link.iconUrl + ') 0% 0% / cover' }">
-        </div>
-        <div class="font-[500] text-sm font-noto-sans-tc">
+    <RouterLink
+      v-for="link in navLinks"
+      class="function-btn opacity-60 hover:text-txt-tit hover:opacity-100"
+      :key="link.id"
+      :to="link.url"
+    >
+      <div class="flex flex-col items-center p-[5px] text-center">
+        <div
+          class="lobby-icon h-[40px] w-[40px]"
+          :style="{ mask: 'url(' + link.iconUrl + ') 0% 0% / cover' }"
+        ></div>
+        <div class="font-noto-sans-tc text-sm font-[500]">
           {{ $t('lobbyNav.' + link.text) }}
         </div>
       </div>
     </RouterLink>
 
-    <div class="flex ml-auto px-2.5 py-3.5 relative font-noto-sans-tc">
+    <div class="relative ml-auto flex items-center gap-1 px-2.5 py-3.5 font-noto-sans-tc">
       <details class="dropdown static">
-        <summary class="flex cursor-pointer relative">
-          <div class="m-[3px] user-icon h-[44px] w-[44px]"></div>
-          <div class="absolute right-0 bottom-0 rounded-full bg-main-700">
-            <img src="/src/assets/images/arrow-down-icon.svg">
+        <summary class="relative flex cursor-pointer">
+          <div class="user-icon m-[3px] h-[44px] w-[44px]"></div>
+          <div class="absolute bottom-0 right-0 rounded-full bg-main-700">
+            <img src="/src/assets/images/arrow-down-icon.svg" />
           </div>
         </summary>
         <div
-          class="dropdown-content bg-white rounded-b-lg z-[1] pt-2.5 pb-[15px] px-2.5 mt-[14px] right-0 shadow-[0_0_13px_0_rgba(0,0,0,0.45)]">
-          <table class="table-auto dropdown-table text-nowrap">
+          class="dropdown-content right-0 top-full z-[1] rounded-b-lg bg-white px-2.5 pb-[15px] pt-2.5 shadow-[0_0_13px_0_rgba(0,0,0,0.45)]"
+        >
+          <table class="dropdown-table table-auto text-nowrap">
             <tbody>
-              <tr v-for="allowance in allowanceArray" :key="allowance.id">
-                <td>{{ $t('lobbyNav.' + allowance.text) }}</td>
-                <td class="text-wave-blue">{{ allowance.amount }}</td>
+              <tr>
+                <td>{{ $t('lobbyNav.totalAllowance') }}</td>
+                <td class="text-wave-blue">{{ totalAllowance }}</td>
                 <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
-                <td class="text-wave-red">{{ allowance.usedAmount }}</td>
+                <td class="text-wave-red">{{ usedTotalAllowance }}</td>
+              </tr>
+              <tr>
+                <td>{{ $t('lobbyNav.packageAllowance') }}</td>
+                <td class="text-wave-blue">{{ packageAllowance }}</td>
+                <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
+                <td class="text-wave-red">{{ usedPackageAllowance }}</td>
+              </tr>
+              <tr>
+                <td>{{ $t('lobbyNav.deposit') }}</td>
+                <td class="text-wave-blue">{{ deposit }}</td>
+                <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
+                <td class="text-wave-red">{{ usedDeposit }}</td>
+              </tr>
+              <tr>
+                <td>{{ $t('lobbyNav.gameAllowance') }}</td>
+                <td class="text-wave-blue">{{ gameAllowance }}</td>
+                <td>{{ $t('lobbyNav.usedAllowanceShort') }}</td>
+                <td class="text-wave-red">{{ usedGameAllowance }}</td>
               </tr>
             </tbody>
           </table>
         </div>
       </details>
-      <div ref="memberPanel"
-        class="flex flex-col justify-center items-end font-[700] text-sm font-noto-sans-tc gap-[5px]">
+      <div
+        ref="memberPanel"
+        class="flex flex-col items-end justify-center gap-[5px] text-right font-noto-sans-tc text-sm font-[700]"
+      >
         <div v-if="authStore.userInfo">
           <span class="font-[700]">{{ authStore.userInfo.username }}</span>
           <span class="font-[400]"> [{{ authStore.userInfo.name }}]</span>
         </div>
-        <div class="font-[700] text-right">
+        <div class="font-[700]">
           {{ $t('lobbyNav.totalAllowance') }}
-          <span class="text-wave-blue font-[700]">{{ allowanceArray[0].amount }}</span>
+          <span class="font-[700] text-wave-blue">{{ totalAllowance }}</span>
           [{{ $t('lobbyNav.usedAllowance') }}
-          <span class="text-wave-red font-[700]">{{ allowanceArray[0].usedAmount }}</span>
+          <span class="font-[700] text-wave-red">{{ usedTotalAllowance }}</span>
           ]
         </div>
       </div>
@@ -99,13 +114,11 @@ allowanceArray.value.push({ id: 'game', amount: 0, usedAmount: 0, text: 'gameAll
   mask-size: cover;
 }
 
-
 .lobby-icon {
   background-color: theme('colors.txt-base');
 }
 
 .function-btn:hover {
-
   .lobby-icon {
     background-color: theme('colors.main-900');
   }
@@ -122,7 +135,7 @@ allowanceArray.value.push({ id: 'game', amount: 0, usedAmount: 0, text: 'gameAll
   }
 
   tr:not(:last-child) {
-    border-color: #ECECEC;
+    border-color: #ececec;
     border-bottom-width: 1px;
   }
 }

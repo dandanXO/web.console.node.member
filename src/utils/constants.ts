@@ -1,4 +1,4 @@
-import { type SpanEditorInfo, type SpanInfo, type GameInfo, SpanStatus } from '@/types'
+import { type SpanEditorInfo, type SpanInfo, type GameInfo, type NavLink, SpanStatus } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -83,4 +83,43 @@ export const MOCK_GAMES: GameInfo[] = [
     name: '威力彩',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
+]
+
+export const NAV_LINKS: NavLink[] = [
+  {
+    id: 'kickOff',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/kickoff-icon.svg',
+    text: 'kickOffResult',
+  },
+  {
+    id: 'reports',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/reports-icon.svg',
+    text: 'reports',
+  },
+  {
+    id: 'ledger',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/ledger-icon.svg',
+    text: 'ledger',
+  },
+  {
+    id: 'rules',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/rules-icon.svg',
+    text: 'gameRules',
+  },
+  {
+    id: 'announcements',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/announcements-icon.svg',
+    text: 'announcements',
+  },
+  {
+    id: 'profile',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/profile-icon.svg',
+    text: 'personalInfo',
+  }
 ]
