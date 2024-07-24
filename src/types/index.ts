@@ -105,3 +105,10 @@ export enum QuickSelectionType {
   big = 'big',
   small = 'small',
 }
+
+export interface NavLink {
+  id: string
+  url: string
+  iconUrl: string
+  text: string
+}

@@ -15,7 +15,14 @@
     "reports": "報表",
     "ledger": "總帳",
     "gameRules": "玩法規則",
-    "announcements": "平台公告"
+    "announcements": "平台公告",
+    "personalInfo": "個人資料",
+    "totalAllowance": "總額度",
+    "usedAllowance": "已使用",
+    "usedAllowanceShort": "已用",
+    "packageAllowance": "套餐額度",
+    "deposit": "押金",
+    "gameAllowance": "遊戲額度"
   },
   "gameNav": {
     "lobby": "遊戲大廳",

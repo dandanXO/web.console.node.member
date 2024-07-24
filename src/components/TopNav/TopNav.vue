@@ -4,7 +4,9 @@ import { ref } from 'vue'
 import { useAuthStore } from '@/stores'
 
 const authStore = useAuthStore()
-const announcementText = ref('樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元')
+const announcementText = ref(
+  '樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元',
+)
 const currentTime = ref('2024-03-03 20:09:33')
 
 const handleLogout = () => {
@@ -13,7 +15,9 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <div class="flex items-center w-full justify-end gap-4 bg-main-900 px-6 py-1 text-[14px] text-white">
+  <div
+    class="flex w-full items-center justify-end gap-4 bg-main-900 px-6 py-1 text-[14px] text-white"
+  >
     <!-- TODO: Fetch marquee content from API -->
     <div class="mr-auto font-[500]">{{ $t('topNav.announcements') }} ｜ {{ announcementText }}</div>
 
@@ -27,13 +31,20 @@ const handleLogout = () => {
 
     <!-- TODO: Need locale API, use user-settings store for local storage base info -->
     <button>
-      <img class="min-h-[20px] min-w-[20px] border border-color-white border-opacity-70 rounded-full"
-        src="/src/assets/images/tw-icon.svg" alt="Taiwan" />
+      <img
+        class="border-color-white min-h-[20px] min-w-[20px] rounded-full border border-opacity-70"
+        src="/src/assets/images/tw-icon.svg"
+        alt="Taiwan"
+      />
     </button>
 
     <!-- TODO: Mobile mode -->
     <button>
-      <img class="min-h-[20px] min-w-[20px]" src="/src/assets/images/mobile-icon.svg" alt="Mobile" />
+      <img
+        class="min-h-[20px] min-w-[20px]"
+        src="/src/assets/images/mobile-icon.svg"
+        alt="Mobile"
+      />
     </button>
 
     <!-- TODO: Button CSS -->

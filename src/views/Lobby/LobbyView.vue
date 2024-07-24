@@ -5,7 +5,7 @@ import LobbyGameList from './LobbyGameList.vue'
 </script>
 
 <template>
-  <div class="flex w-full flex-1 flex-col items-center bg-[#e2e2e2]">
+  <div class="lobby-bg flex w-full flex-1 flex-col items-center">
     <LobbyNav />
 
     <LobbyBanner />
@@ -14,4 +14,10 @@ import LobbyGameList from './LobbyGameList.vue'
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.lobby-bg {
+  background:
+    linear-gradient(0deg, rgba(226, 226, 226, 0.75) 0%, rgba(226, 226, 226, 0.75) 100%),
+    url('/src/assets/images/lobby-bg.jpeg') lightgray 50% / cover no-repeat;
+}
+</style>
