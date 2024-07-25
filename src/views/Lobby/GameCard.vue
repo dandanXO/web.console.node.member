@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GameInfo, SpanStatus, type GameTypeId } from '@/types'
-import { getTwoDigitsNumString as timeFormat } from '@/utils/numbers'
+import { padLeadingZero } from '@/utils/numbers'
 
 import lottoSixPath from '@/assets/images/lobby-lottosix.png'
 import lotto649Path from '@/assets/images/lobby-lotto649.png'
@@ -72,7 +72,9 @@ const countDownTime = computed(() => {
           :time="countDownTime"
           v-slot="{ hours, minutes, seconds }"
         >
-          {{ timeFormat(hours) }}:{{ timeFormat(minutes) }}:{{ timeFormat(seconds) }}
+          {{ padLeadingZero(hours, 2) }}:{{ padLeadingZero(minutes, 2) }}:{{
+            padLeadingZero(seconds, 2)
+          }}
         </VueCountdown>
       </div>
 

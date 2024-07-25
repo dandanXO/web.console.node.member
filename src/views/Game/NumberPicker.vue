@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 
 import { ballColorSets } from '@/utils/constants'
-import { getTwoDigitsNumString } from '@/utils/numbers'
+import { padLeadingZero } from '@/utils/numbers'
 import { handleKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 
@@ -125,7 +125,7 @@ const handleInput = (e: Event) => {
         class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
         :class="`bg-${ballColor}`"
       >
-        {{ getTwoDigitsNumString(number) }}
+        {{ padLeadingZero(number, 2) }}
 
         <div
           v-show="isWarning"

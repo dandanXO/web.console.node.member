@@ -1,5 +1,5 @@
-export const getTwoDigitsNumString = (num: string | number): string => {
-  return `${num}`.length < 2 ? `0${num}` : `${num}`
+export const padLeadingZero = (num: string | number, len: number): string => {
+  return Array(len + 1 - num.toString().length).join('0') + num.toString()
 }
 
 /**
