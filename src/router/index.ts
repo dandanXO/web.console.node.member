@@ -2,8 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import LobbyView from '@/views/Lobby/LobbyView.vue'
 import LoginView from '@/views/Login/LoginView.vue'
-import { useAuthStore, useSocketStore } from '@/stores'
-
+import { useAuthStore, useSocketStore, useGameStore } from '@/stores'
+import { SpanStatus } from '@/types'
 /**
  * Use route level code-splitting when a route is not necessary visited.
  *
