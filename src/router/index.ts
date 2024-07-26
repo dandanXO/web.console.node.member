@@ -45,17 +45,17 @@ const router = createRouter({
 // Navigation guard
 router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
-  const { waitForWsConnection, isConnected } = useSocketStore()
+  const socketStore = useSocketStore()
 
   if (to.meta.requiresAuth && !authStore.isLogin) {
     authStore.returnUrl = to.fullPath
     return '/login'
-  } else if (to.meta.requiresAuth && authStore.isLogin && !isConnected) {
+  } else if (to.meta.requiresAuth && authStore.isLogin && !socketStore.isConnected) {
     /**
      * 若導向之頁面 requiresAuth 且當前 WebSocket 處於斷線狀態，等候 WebSocket CONNECTED
      * 再進行跳轉，以確保每個頁面在 mounted 時都是 WebSocket 已連線狀態。
      */
-    await waitForWsConnection()
+    await socketStore.waitForWsConnection()
     next()
   } else {
     next()

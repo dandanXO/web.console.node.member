@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { storeToRefs } from 'pinia'
 
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
@@ -22,6 +23,8 @@ const { number } = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
 
+const gameStore = useGameStore()
+const { updateNumberPickerBet, toggleSelectedNumber } = gameStore
 const {
   numberPickerBetsMap,
   retainRateInfoIndexMap,
@@ -32,47 +35,45 @@ const {
   maxBetUnits,
   minBetUnits,
   isCashGame,
-  updateNumberPickerBet,
-  toggleSelectedNumber,
-} = useGameStore()
+} = storeToRefs(gameStore)
 
 const betUnits = computed(() => {
-  const units = numberPickerBetsMap.get(number)
+  const units = numberPickerBetsMap.value.get(number)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 const retainRateInfo = computed(
-  () => retainRateInfoIndexMap.get(number) || { rate: 72.4, isModified: false },
+  () => retainRateInfoIndexMap.value.get(number) || { rate: 72.4, isModified: false },
 )
-const isSelected = computed(() => selectedNumbersSet.has(number))
-const isLocked = computed(() => lockedNumbersSet.has(number))
-const isWarning = computed(() => warningNumbersSet.has(number))
+const isSelected = computed(() => selectedNumbersSet.value.has(number))
+const isLocked = computed(() => lockedNumbersSet.value.has(number))
+const isWarning = computed(() => warningNumbersSet.value.has(number))
 
 // TODO: onBlur event callback for input tag formatting, remove later if not in use
 const formatUnits = () => {
   if (!betUnits.value) return
 
   // Enforce max units
-  if (betUnits.value > maxBetUnits) {
+  if (betUnits.value > maxBetUnits.value) {
     updateNumberPickerBet({
       number,
-      units: maxBetUnits,
+      units: maxBetUnits.value,
     })
   }
   // Enforce min units
-  else if (betUnits.value < minBetUnits) {
+  else if (betUnits.value < minBetUnits.value) {
     updateNumberPickerBet({
       number,
-      units: minBetUnits,
+      units: minBetUnits.value,
     })
   }
   // Enforce min increment step
-  else if (betUnits.value % minBetUnits !== 0) {
-    const times = Math.floor(betUnits.value / minBetUnits)
+  else if (betUnits.value % minBetUnits.value !== 0) {
+    const times = Math.floor(betUnits.value / minBetUnits.value)
     updateNumberPickerBet({
       number,
-      units: minBetUnits * times,
+      units: minBetUnits.value * times,
     })
   }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { storeToRefs } from 'pinia'
 
 import { QuickSelectionType } from '@/types'
 import { useGameStore } from '@/stores'
@@ -9,15 +10,14 @@ import { handleKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
 const { t } = useI18n()
+const gameStore = useGameStore()
 const {
-  numberPickerBetsMap,
-  minBetUnits,
-  maxBetUnits,
   updateNumberPickerBet,
   incrementSelectedNumbersBetUnits,
   clearSelectedNumbers,
   addSelectedNumbers,
-} = useGameStore()
+} = gameStore
+const { numberPickerBetsMap, minBetUnits, maxBetUnits } = storeToRefs(gameStore)
 
 const expressEnterNumber = ref()
 const expressEnterUnits = ref()
@@ -28,7 +28,7 @@ const handleEnterKeydown = (e: KeyboardEvent) => {
 
   // TODO: Format validation
   if (expressEnterNumber.value && expressEnterUnits.value) {
-    const prevUnits = numberPickerBetsMap.get(expressEnterNumber.value) || 0
+    const prevUnits = numberPickerBetsMap.value.get(expressEnterNumber.value) || 0
     updateNumberPickerBet({
       number: expressEnterNumber.value,
       units: Number(prevUnits) + Number(expressEnterUnits.value),

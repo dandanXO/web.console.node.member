@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
 
@@ -16,13 +17,15 @@ import { useGameStore } from '@/stores'
  * - User id
  * - User name
  */
-const { betsMap, deleteBet, clearBets, postCurrentBetsToWs } = useGameStore()
+const gameStore = useGameStore()
+const { deleteBet, clearBets, postCurrentBetsToWs } = gameStore
+const { betsMap } = storeToRefs(gameStore)
 
 const userId = ref('testzzzp01')
 const userName = ref('測試站台直屬會員01')
 
 const betsList = computed(() => {
-  const betsMapList = Array.from(betsMap, ([number, units]) => ({
+  const betsMapList = Array.from(betsMap.value, ([number, units]) => ({
     number,
     units,
   }))

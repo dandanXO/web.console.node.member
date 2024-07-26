@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
+
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
 import { useGameStore } from '@/stores'
 
-const { resetNumberPickers, placeNumberPickerBets, currentGameId } = useGameStore()
+const gameStore = useGameStore()
+const { resetNumberPickers, placeNumberPickerBets } = gameStore
+const { currentGameId } = storeToRefs(gameStore)
 
 const handleClearNumberPickers = () => {
   resetNumberPickers()
