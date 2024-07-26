@@ -1,0 +1,363 @@
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import { QuickSelectionType } from '@/types'
+import { useGameStore } from '@/stores'
+import { ballColorSets, DEFAULT_BALLS_COUNT } from '@/utils/constants'
+import { handleKeyDown } from '@/utils/keyboard'
+import { getDigitsSum } from '@/utils/numbers'
+
+const { t } = useI18n()
+const {
+  numberPickerBetsMap,
+  minBetUnits,
+  maxBetUnits,
+  updateNumberPickerBet,
+  incrementSelectedNumbersBetUnits,
+  clearSelectedNumbers,
+  addSelectedNumbers,
+} = useGameStore()
+
+const expressEnterNumber = ref()
+const expressEnterUnits = ref()
+const expressAddUnits = ref()
+
+const handleEnterKeydown = (e: KeyboardEvent) => {
+  if (e.key !== 'Enter') return
+
+  // TODO: Format validation
+  if (expressEnterNumber.value && expressEnterUnits.value) {
+    const prevUnits = numberPickerBetsMap.get(expressEnterNumber.value) || 0
+    updateNumberPickerBet({
+      number: expressEnterNumber.value,
+      units: Number(prevUnits) + Number(expressEnterUnits.value),
+    })
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('keydown', handleEnterKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleEnterKeydown)
+})
+
+const quickSelectionList = Object.keys(QuickSelectionType)
+const sumSelectionList = [
+  t('expressPicker.sumOdd'),
+  t('expressPicker.sumEven'),
+  t('expressPicker.sumBig'),
+  t('expressPicker.sumSmall'),
+]
+
+const getQuickSelectClasses = (selectType: QuickSelectionType) => {
+  if (selectType === QuickSelectionType.red) {
+    return 'text-wave-red'
+  } else if (selectType === QuickSelectionType.blue) {
+    return 'text-wave-blue'
+  } else if (selectType === QuickSelectionType.green) {
+    return 'text-wave-green'
+  } else {
+    return 'text-txt-card-base'
+  }
+}
+
+const handleAddQuickSelection = (selectType: QuickSelectionType) => {
+  clearSelectedNumbers()
+
+  const arr = []
+
+  switch (selectType) {
+    case QuickSelectionType.red: {
+      arr.push(...ballColorSets.red)
+      break
+    }
+    case QuickSelectionType.blue: {
+      arr.push(...ballColorSets.blue)
+      break
+    }
+    case QuickSelectionType.green: {
+      arr.push(...ballColorSets.green)
+      break
+    }
+    case QuickSelectionType.all: {
+      for (let num = 1; num < 50; num++) {
+        arr.push(num)
+      }
+      break
+    }
+    case QuickSelectionType.odd: {
+      for (let num = 1; num < 26; num++) {
+        arr.push(num * 2 - 1)
+      }
+      break
+    }
+    case QuickSelectionType.even: {
+      for (let num = 1; num < 25; num++) {
+        arr.push(num * 2)
+      }
+      break
+    }
+    case QuickSelectionType.big: {
+      for (let num = 25; num < 50; num++) {
+        arr.push(num)
+      }
+      break
+    }
+    case QuickSelectionType.small: {
+      for (let num = 1; num < 25; num++) {
+        arr.push(num)
+      }
+      break
+    }
+  }
+
+  addSelectedNumbers(arr)
+}
+
+const handleAddTensDigitsQuickSelection = (digit: number) => {
+  clearSelectedNumbers()
+
+  const arr = []
+
+  for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
+    arr.push(num)
+  }
+
+  addSelectedNumbers(arr)
+}
+
+const handleAddSingleDigitQuickSelection = (digit: number) => {
+  clearSelectedNumbers()
+
+  const arr = []
+  let num = digit === 0 ? 10 : digit
+
+  while (num < 50) {
+    arr.push(num)
+    num += 10
+  }
+
+  addSelectedNumbers(arr)
+}
+
+const handleAddSumDigitsQuickSelection = (name: string) => {
+  clearSelectedNumbers()
+
+  const arr = []
+
+  switch (name) {
+    case t('expressPicker.sumOdd'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) % 2 !== 0) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+    case t('expressPicker.sumEven'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) % 2 === 0) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+    case t('expressPicker.sumBig'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) > 6) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+    case t('expressPicker.sumSmall'): {
+      for (let num = 1; num < 50; num++) {
+        if (getDigitsSum(num) < 7) {
+          arr.push(num)
+        }
+      }
+      break
+    }
+  }
+
+  addSelectedNumbers(arr)
+}
+
+const handleAddUnitsButtonClick = () => {
+  if (!expressAddUnits.value) return
+
+  // TODO: Format validation for expressAddUnits.value (should be positive integer) (SL-126)
+  incrementSelectedNumbersBetUnits(expressAddUnits.value)
+  expressAddUnits.value = 0
+}
+</script>
+<template>
+  <div
+    class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
+  >
+    <!-- 全家累計 Enter 選取 -->
+    <div class="flex flex-col gap-2 border-b border-[#686868]">
+      <div class="flex justify-between">
+        <div class="text-[13px] font-[700]">{{ $t('expressPicker.fullUnit') }}</div>
+        <div class="text-[12px] font-[400] text-[#ffffff80]">
+          {{ $t('expressPicker.confirmWithEnter') }}
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <div>{{ $t('expressPicker.number') }}</div>
+        <input
+          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          v-model="expressEnterNumber"
+          type="number"
+          placeholder="0"
+          @keydown="handleKeyDown"
+          min="1"
+          :max="DEFAULT_BALLS_COUNT"
+          step="1"
+        />
+
+        <div>{{ $t('expressPicker.units') }}</div>
+        <input
+          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          v-model="expressEnterUnits"
+          placeholder="0"
+          @keydown="handleKeyDown"
+          :min="minBetUnits"
+          :max="maxBetUnits"
+          :step="minBetUnits"
+        />
+      </div>
+    </div>
+
+    <hr class="my-2 border-wave-gray" />
+
+    <!-- 快速選號 -->
+    <div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.quickSelection') }}</div>
+
+      <div class="my-2 grid grid-cols-4 justify-items-center gap-3">
+        <div
+          v-for="item in quickSelectionList"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500]"
+          :class="getQuickSelectClasses(item as QuickSelectionType)"
+          @click="handleAddQuickSelection(item as QuickSelectionType)"
+        >
+          {{ $t(`expressPicker.${item}`) }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-2 border-wave-gray" />
+
+    <!-- 十位數 -->
+    <div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigits') }}</div>
+
+      <div class="my-2 flex gap-2">
+        <div
+          v-for="item in 5"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddTensDigitsQuickSelection(item - 1)"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
+
+    <!-- 個位數 -->
+    <div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.singleDigit') }}</div>
+
+      <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
+        <div
+          v-for="item in 10"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddSingleDigitQuickSelection(item - 1)"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-2 border-wave-gray" />
+
+    <!-- 十位與個位相加 -->
+    <div class="mb-auto">
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.sumDigits') }}</div>
+
+      <div class="my-2 grid grid-cols-2 justify-items-center gap-2">
+        <div
+          v-for="item in sumSelectionList"
+          :key="item"
+          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddSumDigitsQuickSelection(item)"
+        >
+          {{ item }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-2 border-wave-gray" />
+
+    <!-- 加注按鈕 -->
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="text-[13px] font-[700] text-white">
+          {{ $t('expressPicker.addUnits') }}
+        </div>
+        <div class="text-[12px] font-[400] text-white">
+          {{ $t('expressPicker.addUnitsHint') }}
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 text-nowrap">
+        <div class="text-[13px] font-[400]">{{ $t('expressPicker.accumulate') }}</div>
+        <input
+          class="input input-xs min-w-[125px] flex-1 bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          v-model="expressAddUnits"
+          type="number"
+          placeholder="0"
+          @keydown="handleKeyDown"
+          :min="minBetUnits"
+          :max="maxBetUnits"
+          :step="minBetUnits"
+        />
+        <div class="text-[13px] font-[400]">{{ $t('expressPicker.unit') }}</div>
+      </div>
+
+      <button
+        class="btn btn-primary h-fit min-h-fit w-full rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+        @click="handleAddUnitsButtonClick"
+      >
+        {{ $t('expressPicker.addUnits') }}
+      </button>
+    </div>
+  </div>
+</template>
+<style scoped lang="scss">
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input {
+  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box; /* Firefox, other Gecko */
+  box-sizing: border-box; /* Opera/IE 8+ */
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input[type='number'] {
+  -moz-appearance: textfield; /* For Firefox */
+}
+</style>

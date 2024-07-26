@@ -1,5 +1,13 @@
-export const getTwoDigitsNumString = (num: string | number): string => {
-  return `${num}`.length < 2 ? `0${num}` : `${num}`
+/**
+ * 填補 0 開頭字串
+ *
+ * Examples:
+ * - (num = 1, len = 2) => 01
+ * - (num = 1, len = 3) => 001
+ * - (num = 12, len = 3) => 012
+ */
+export const padLeadingZero = (num: string | number, len: number): string => {
+  return Array(len + 1 - num.toString().length).join('0') + num.toString()
 }
 
 /**

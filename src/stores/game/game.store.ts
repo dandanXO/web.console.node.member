@@ -1,123 +1,183 @@
-import { reactive, ref, watch } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { defineStore } from 'pinia'
+import { useRoute } from 'vue-router'
 
-import { getGameInfo } from '@/api'
-import { socket } from '@/helpers/socket'
-import { type SpanInfo } from '@/types'
+import type { GameInfo, SocketResponseData } from '@/types'
+import { useSocketStore } from '@/stores'
+import { playIdMap } from '@/utils/constants'
 
 interface RetainRateInfo {
   rate: number
   isModified: boolean
 }
 
+interface SlipInfo {
+  play_id: string
+  data: {
+    number: string
+    unit: string
+  }
+}
+
+interface BetInfo {
+  game_id: string
+  span_id: string
+  slips: SlipInfo[]
+}
+
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
 
-  // 選球器(BallPicker)下注狀態: 當選球器按下"加入注單"時, 加入 betsMap 並且清空選球器狀態
-  const ballPickerBetsMap = ref(new Map<number, number>())
+  // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
+  const numberPickerBetsMap = ref(new Map<number, number>())
 
-  const currentGameInfo = reactive<{ gameTypeId?: string; span?: SpanInfo }>({})
+  const gameInfoList = ref<GameInfo[]>([])
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
-  const selectedBallsIndexesSet = ref(new Set<number>())
-  const lockedBallIndexesSet = ref(new Set<number>())
-  const warningBallIndexesSet = ref(new Set<number>())
+  const selectedNumbersSet = ref(new Set<number>())
+  const lockedNumbersSet = ref(new Set<number>())
+  const warningNumbersSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
   const isCashGame = ref(false) // 信用版or現金版 flag
+  const currentGameId = ref()
+  const currentPlayId = ref(playIdMap.QUANCHE) // TODO: Dynamically set from GameMenu
+  const currentSpanId = ref()
 
-  // FIXME: Mock bind function
-  const bindEvents = () => {
-    socket.on('game:numbers', (values) => {
-      // Socket event callbacks
+  const socketStore = useSocketStore()
+  const route = useRoute()
+
+  watch(
+    () => route.params.gameId,
+    (newGameId) => {
+      currentGameId.value = newGameId
+    },
+  )
+
+  watch(
+    () => route.params.spanId,
+    (newSpanId) => {
+      currentSpanId.value = newSpanId
+    },
+  )
+
+  const updateGameInfoList = (games: GameInfo[]) => {
+    gameInfoList.value = games
+  }
+
+  const getGamesFromWs = () => {
+    // WS: 02.03
+    socketStore.emit({
+      action: 'REQ.GET.games',
+      data: {
+        query: {
+          fields: 'span', // 需要 span 資訊以展示遊戲細節數據 (e.g., 開關盤狀態 & 時間...etc.)
+        },
+      },
     })
   }
 
-  const resetSelectedBallIndexesSet = () => {
-    selectedBallsIndexesSet.value.clear()
+  const subscribeGamesFromWs = (games: { id: string }[]) => {
+    // WS: 00.02
+    socketStore.emit({
+      action: 'REQ.SUBSCRIBE.games',
+      data: {
+        games,
+      },
+    })
   }
 
-  const updateCurrentGameInfo = async (gameId: string) => {
-    try {
-      // TODO: Fetch individual game info (API - 02.04), if failed then redirect to lobby
-      const res = await getGameInfo(gameId)
+  const postCurrentBetsToWs = (betInfo?: BetInfo) => {
+    const slips: SlipInfo[] = []
+    betsMap.value.forEach((unit, number) => {
+      slips.push({
+        play_id: currentPlayId.value,
+        data: {
+          number: String(number),
+          unit: String(unit),
+        },
+      })
+    })
 
-      if (res.msg?.game) {
-        const { game } = res.msg
-        const { gametype_id, span } = game
-
-        currentGameInfo.gameTypeId = gametype_id
-        currentGameInfo.span = span // TODO: Might need to parse from string, if so, need to update interface type
-      }
-    } catch (err) {
-      // TODO: Redirect to lobby when there's no gameId in url params
+    const order: BetInfo = {
+      game_id: currentGameId.value,
+      span_id: currentSpanId.value,
+      slips,
     }
-  }
 
-  // FIXME: Mock emit function, remove later
-  const makeBets = (betNumber: any) => {
-    socket.emit('game:bet', { betNumber }, (res: any) => {
-      console.log('Emit response', res.status)
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        order,
+      },
     })
+
+    clearBets()
   }
 
-  // 覆蓋更新單一球號 BallPicker 下注單位
-  const updateBallPickerBet = ({ ballIndex, units }: { ballIndex: number; units: number }) => {
-    // TODO: Need to validate both ballIndex & units (SL-100)
-    ballPickerBetsMap.value.set(ballIndex, units)
+  const clearSelectedNumbers = () => {
+    selectedNumbersSet.value.clear()
   }
 
-  const addSelectedBallsBets = (addedUnits: number) => {
-    selectedBallsIndexesSet.value.forEach((ballIndex) => {
-      // 1. 此 ballIndex 已有 units 數據存在於 ballPickerBetsMap
-      if (ballPickerBetsMap.value.has(ballIndex)) {
-        const originalBetUnits = ballPickerBetsMap.value.get(ballIndex) || 0
-        ballPickerBetsMap.value.set(ballIndex, originalBetUnits + addedUnits)
+  // TODO: add a function only for incrementing specific number's units
+  // 覆蓋更新單一選號器 NumberPicker 下注單位
+  const updateNumberPickerBet = ({ number, units }: { number: number; units: number }) => {
+    // TODO: Need to validate both number & units (SL-100)
+    numberPickerBetsMap.value.set(number, units)
+  }
+
+  const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
+    selectedNumbersSet.value.forEach((num) => {
+      // 1. 此 number 已有 units 數據存在於 numberPickerBetsMap
+      if (numberPickerBetsMap.value.has(num)) {
+        const originalBetUnits = numberPickerBetsMap.value.get(num) || 0
+        numberPickerBetsMap.value.set(num, originalBetUnits + incrementUnits)
       }
-      // 2. 此 ballIndex 尚未有 units 數據存在於 ballPickerBetsMap
+      // 2. 此 number 尚未有 units 數據存在於 numberPickerBetsMap
       else {
-        ballPickerBetsMap.value.set(ballIndex, addedUnits)
+        numberPickerBetsMap.value.set(num, incrementUnits)
       }
     })
   }
 
-  const toggleSelectedBallIndex = (ballIndex: number) => {
-    if (selectedBallsIndexesSet.value.has(ballIndex)) {
-      selectedBallsIndexesSet.value.delete(ballIndex)
+  const toggleSelectedNumber = (num: number) => {
+    if (selectedNumbersSet.value.has(num)) {
+      selectedNumbersSet.value.delete(num)
     } else {
-      selectedBallsIndexesSet.value.add(ballIndex)
+      selectedNumbersSet.value.add(num)
     }
   }
 
-  const addSelectedBallIndexes = (ballIndexList: number[]) => {
-    ballIndexList.forEach((ballIndex) => selectedBallsIndexesSet.value.add(ballIndex))
+  const addSelectedNumbers = (selectedNumbers: number[]) => {
+    selectedNumbers.forEach((num) => selectedNumbersSet.value.add(num))
   }
 
-  const clearBallPickers = () => {
-    ballPickerBetsMap.value.clear()
-    selectedBallsIndexesSet.value.clear()
+  const resetNumberPickers = () => {
+    numberPickerBetsMap.value.clear()
+    selectedNumbersSet.value.clear()
   }
 
-  // 將選球器輸入狀態加入注單, 並且清空選球器狀態
-  const placeBallPickerBets = () => {
-    ballPickerBetsMap.value.forEach((units, ballIndex) => {
-      // 1. 此 ballIndex 已有 units 數據存在於 betsMap
-      if (betsMap.value.has(ballIndex)) {
-        const originalBetUnits = betsMap.value.get(ballIndex) || 0
-        betsMap.value.set(ballIndex, originalBetUnits + units)
+  // 將選號器輸入狀態加入注單, 並且清空選號器狀態
+  const placeNumberPickerBets = () => {
+    numberPickerBetsMap.value.forEach((units, num) => {
+      // 1. 此 number 已有 units 數據存在於 betsMap
+      if (betsMap.value.has(num)) {
+        const originalBetUnits = betsMap.value.get(num) || 0
+        betsMap.value.set(num, originalBetUnits + units)
       }
-      // 2. 此 ballIndex 尚未有 units 數據存在於 betsMap
+      // 2. 此 number 尚未有 units 數據存在於 betsMap
       else {
-        betsMap.value.set(ballIndex, units)
+        betsMap.value.set(num, units)
       }
     })
 
-    clearBallPickers()
+    resetNumberPickers()
   }
 
-  const deleteBet = (ballIndex: number) => {
-    betsMap.value.delete(ballIndex)
+  const deleteBet = (betNumber: number) => {
+    betsMap.value.delete(betNumber)
   }
 
   const clearBets = () => {
@@ -125,11 +185,11 @@ export const useGameStore = defineStore('game', () => {
   }
 
   watch(
-    ballPickerBetsMap,
-    (newBallPickerBetsMap) => {
+    numberPickerBetsMap,
+    (newMap) => {
       console.log(
-        '[Game Store] New BallPicker Bets (當前選球器狀態):',
-        Object.fromEntries([...newBallPickerBetsMap]),
+        '[Game Store] New NumberPicker Bets (當前選號器狀態):',
+        Object.fromEntries([...newMap]),
       )
     },
     { deep: true },
@@ -143,27 +203,50 @@ export const useGameStore = defineStore('game', () => {
     { deep: true },
   )
 
+  const bindEvents = () => {
+    // WS: 02.03
+    socketStore.on('RSP.GET.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
+      updateGameInfoList(e.msg.games)
+    })
+    // WS: 00.02
+    socketStore.on('RSP.SUBSCRIBE.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
+      /**
+       * TODO:
+       * - 等候 0002 回傳資料完善, 目前資料不足
+       * - 這個 ws action 未來會監聽訂閱之遊戲內容資料更動, 這邊未來加上資料更動的 handler
+       */
+    })
+  }
+
+  onMounted(() => {
+    bindEvents()
+  })
+
   return {
     betsMap,
-    ballPickerBetsMap,
-    currentGameInfo,
+    numberPickerBetsMap,
+    gameInfoList,
     retainRateInfoIndexMap,
-    selectedBallsIndexesSet,
-    lockedBallIndexesSet,
-    warningBallIndexesSet,
+    selectedNumbersSet,
+    lockedNumbersSet,
+    warningNumbersSet,
     maxBetCap,
     maxBetUnits,
     minBetUnits,
     isCashGame,
-    bindEvents,
-    resetSelectedBallIndexesSet,
-    updateCurrentGameInfo,
-    updateBallPickerBet,
-    addSelectedBallsBets,
-    toggleSelectedBallIndex,
-    addSelectedBallIndexes,
-    clearBallPickers,
-    placeBallPickerBets,
+    currentGameId,
+    currentPlayId,
+    currentSpanId,
+    getGamesFromWs,
+    subscribeGamesFromWs,
+    postCurrentBetsToWs,
+    clearSelectedNumbers,
+    updateNumberPickerBet,
+    incrementSelectedNumbersBetUnits,
+    toggleSelectedNumber,
+    addSelectedNumbers,
+    resetNumberPickers,
+    placeNumberPickerBets,
     deleteBet,
     clearBets,
   }

@@ -46,6 +46,15 @@ npm run lint
 
 ## Development
 
+### Vue-router Navigation Guard
+
+由於前後端資料流預設以 WebSocket 進行交互, 當頁面需要 authentication 時 (`meta.requiresAuth = true`),
+默認等待 socket 回傳 `CONNECTED` event 後才進行跳轉，透過此方式進入每個 View Component 時可確保 WebSocket 已是連線狀態，可以直接進行 socket store `emit` function 不需要額外判斷已連線與否。
+
+具體實作於 `src/router/index.ts` 中的 `beforeEach` method, 當 WebSocket 尚未連線,
+呼叫 `waitForWsConnection()` function 非同步進行 `next()` 呼叫;
+同時, 於 `src/App.vue` conditional render `<LoadingBlock />` 當作等候連線階段的展示元件。
+
 ### Styling
 
 - [TailwindCSS](https://tailwindcss.com/) for basic styling

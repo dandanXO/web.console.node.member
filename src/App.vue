@@ -3,33 +3,32 @@ import { onMounted } from 'vue'
 
 import TopNav from '@/components/TopNav'
 import BaseFooter from '@/components/BaseFooter'
-import { useGameStore, useConnectionStore, useSiteSettingsStore } from '@/stores'
-import { socket } from '@/helpers/socket'
+import LoadingBlock from '@/components/LoadingBlock'
+import {
+  useSocketStore,
+  // useSiteSettingsStore
+} from '@/stores'
 
-const gameStore = useGameStore()
-const connectionStore = useConnectionStore()
-const { initSiteSettings } = useSiteSettingsStore()
-
-const bindStoresSocketEvents = () => {
-  gameStore.bindEvents()
-  connectionStore.bindEvents()
-}
+const socketStore = useSocketStore()
+// const { initSiteSettings } = useSiteSettingsStore()
 
 onMounted(() => {
-  // remove any existing listeners (after a hot module replacement)
-  socket.off()
-
-  bindStoresSocketEvents()
-
   // FIXME: reenable when API is ready
   // initSiteSettings()
 })
 </script>
 
 <template>
-  <div class="flex min-h-screen w-screen flex-col">
-    <TopNav v-if="!$route.meta.hideNavbar" />
-    <RouterView />
-    <BaseFooter v-if="!$route.meta.hideFooter" />
+  <div class="flex h-screen w-full flex-col">
+    <TopNav v-show="!$route.meta.hideNavbar" />
+    <!-- NOTE: Show LoadingBlock while ws not connected yet -->
+    <template v-if="!$route.meta.hideNavbar && !socketStore.isConnected">
+      <LoadingBlock />
+    </template>
+    <template v-else>
+      <RouterView />
+    </template>
+
+    <BaseFooter v-show="!$route.meta.hideFooter" />
   </div>
 </template>

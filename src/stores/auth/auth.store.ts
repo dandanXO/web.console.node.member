@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { defineStore } from 'pinia'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
@@ -7,6 +7,7 @@ import { useRouter } from 'vue-router'
 import { authenticate } from '@/api'
 import { type UserCredentials, type UserInfo } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
+import { useSocketStore } from '@/stores'
 
 export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
@@ -17,12 +18,18 @@ export const useAuthStore = defineStore('auth', () => {
     () => !!(Object.keys((userInfo.value as Object) || {}).length && authToken.value),
   )
 
-  // The url user was at before getting forced logout.
+  // The url user was at before getting forced logout
   const returnUrl = ref('')
 
   const router = useRouter()
   const toast = useToast()
   const { t } = useI18n()
+  const { initSocket } = useSocketStore()
+
+  onMounted(() => {
+    // 若本地已有 authToken 直接初始化 ws
+    authToken.value && initSocket(authToken.value)
+  })
 
   const login = async ({ password, username }: UserCredentials) => {
     try {
@@ -47,6 +54,8 @@ export const useAuthStore = defineStore('auth', () => {
         authToken.value = token
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
         localStorage.setItem(localStorageKeys.authToken, token)
+
+        initSocket(authToken.value)
         router.push({ name: 'lobby' })
       }
     } catch (err) {

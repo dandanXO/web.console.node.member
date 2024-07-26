@@ -11,6 +11,21 @@ export interface BaseResponse<T> {
   msg: T & ErrorMsg
 }
 
+export interface SocketRequestMsg {
+  action: string
+  data?: any
+}
+
+export interface SocketResponseData<T> {
+  err: number
+  msg: T
+}
+
+export interface SocketResponseMsg {
+  action: string
+  data: SocketResponseData<any>
+}
+
 export interface UserCredentials {
   username: string
   password: string
@@ -49,27 +64,35 @@ export interface SpanInfo {
   id: string
   code: string
   status: SpanStatus
-  opened_at: string // timestamp
+  opened_at: string // time format: 2024-05-18T01:00:00
   opened_by: SpanEditorInfo
-  closed_at: string // timestamp
+  closed_at: string // time format: 2024-05-18T01:00:00
   closed_by: SpanEditorInfo
-  claimed_at?: string // timestamp
+  claimed_at?: string // time format: 2024-05-18T01:00:00
   claimed_by?: SpanEditorInfo
-  started_at?: string // timestamp
+  started_at?: string // time format: 2024-05-18T01:00:00
   started_by?: SpanEditorInfo
-  stopped_at?: string // timestamp
+  stopped_at?: string // time format: 2024-05-18T01:00:00
   stopped_by?: SpanEditorInfo
-  shifted_at?: string // timestamp
+  shifted_at?: string // time format: 2024-05-18T01:00:00
   shifted_by?: SpanEditorInfo
-  created_at: string // timestamp
+  created_at: string // time format: 2024-05-18T01:00:00
   created_by: SpanEditorInfo
 }
 
-export interface GamePreviewInfo {
-  id: string
-  gametype_id: string
+export type GameTypeId =
+  | 'LOTTOSIX' // 六合彩
+  | 'LOTTO649' // 大樂透
+  | 'LOTTO539' // 539
+  | 'SYUANRD' // 迦納彩
+  | 'LOTTO638' // 威力彩
+  | 'LOTTOCA5' // 天天樂
+
+export interface GameInfo {
+  id: GameTypeId
+  gametype_id: GameTypeId
   name: string
-  span: SpanInfo
+  span?: SpanInfo
 }
 
 export enum QuickSelectionType {
@@ -81,4 +104,11 @@ export enum QuickSelectionType {
   even = 'even',
   big = 'big',
   small = 'small',
+}
+
+export interface NavLink {
+  id: string
+  url: string
+  iconUrl: string
+  text: string
 }

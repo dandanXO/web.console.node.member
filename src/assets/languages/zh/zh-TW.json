@@ -7,14 +7,22 @@
     "loginFailedToast": "登入失敗"
   },
   "topNav": {
-    "logout": "登出"
+    "logout": "登出",
+    "announcements": "最新公告"
   },
   "lobbyNav": {
     "kickOffResult": "開球結果",
     "reports": "報表",
     "ledger": "總帳",
     "gameRules": "玩法規則",
-    "announcements": "平台公告"
+    "announcements": "平台公告",
+    "personalInfo": "個人資料",
+    "totalAllowance": "總額度",
+    "usedAllowance": "已使用",
+    "usedAllowanceShort": "已用",
+    "packageAllowance": "套餐額度",
+    "deposit": "押金",
+    "gameAllowance": "遊戲額度"
   },
   "gameNav": {
     "lobby": "遊戲大廳",
@@ -32,7 +40,7 @@
   },
   "gameMenu": {
     "specialNumber": "特碼",
-    "singleUnit": "全車",
+    "QUANCHE": "全車",
     "multiUnits": "二三四五星",
     "taihao": "台號",
     "tianpeng": "天碰",
@@ -52,13 +60,14 @@
     "tillOpen": "距離開盤"
   },
   "games": {
-    "1": "六合彩",
-    "2": "大樂透",
-    "3": "539",
-    "4": "迦納彩",
-    "5": "威力彩"
+    "LOTTOSIX": "六合彩",
+    "LOTTO649": "大樂透",
+    "LOTTO539": "539",
+    "SYUANRD": "迦納彩",
+    "LOTTO638": "威力彩",
+    "LOTTOCA5": "天天樂"
   },
-  "ballPicker": {
+  "numberPicker": {
     "creditGameUnit": "車",
     "cashGameUnit": "元"
   },
@@ -74,11 +83,11 @@
     "maxBet": "單筆上限",
     "minBet": "單筆下限",
     "clear": "清除",
-    "ballIndex": "號碼",
+    "number": "號碼",
     "unit": "車",
     "deleteBet": "刪單"
   },
-  "ballPickerDashboard": {
+  "numberPickerDashboard": {
     "regularBet": "一般下注",
     "expressBet": "快速下注",
     "clear": "清除",
@@ -119,7 +128,7 @@
     "warning": "警示",
     "ballNumber": "的球號",
     "exceed": "超過",
-    "rejectBalls": "顆(含)拒收",
+    "rejectNumbers": "顆(含)拒收",
     "comboBet": "配比包牌",
     "sendBet": "送出注單",
     "ratioRank": "項目",

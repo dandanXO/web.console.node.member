@@ -1,4 +1,4 @@
-import { type SpanEditorInfo, type SpanInfo, type GamePreviewInfo, SpanStatus } from '@/types'
+import { type SpanEditorInfo, type SpanInfo, type GameInfo, type NavLink, SpanStatus } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -6,12 +6,8 @@ export const localStorageKeys = {
   userSettingsTheme: 'userSettingsTheme',
 }
 
-export const gameTypeIdMap = {
-  LOTTOSIX: '1', // 六合彩
-  LOTTO649: '2', // 大樂透
-  LOTTO539: '3', // 539
-  SYUANRD: '4', // 迦納彩 // FIXME: Match production ids and names
-  LOTTO638: '5', // 威力彩
+export const playIdMap = {
+  QUANCHE: 'QUANCHE', // 全車
 }
 
 export const DEFAULT_BALLS_COUNT = 49
@@ -56,35 +52,74 @@ const MOCK_UNOPENED_SPAN_INFO: SpanInfo = {
 }
 
 // FIXME: mock data, remove later
-export const MOCK_GAMES: GamePreviewInfo[] = [
+export const MOCK_GAMES: GameInfo[] = [
   {
-    id: '1',
-    gametype_id: gameTypeIdMap.LOTTOSIX,
+    id: 'LOTTOSIX',
+    gametype_id: 'LOTTOSIX',
     name: '六合彩',
     span: MOCK_OPENED_SPAN_INFO,
   },
   {
-    id: '2',
-    gametype_id: gameTypeIdMap.LOTTO649,
+    id: 'LOTTO649',
+    gametype_id: 'LOTTO649',
     name: '大樂透',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: '3',
-    gametype_id: gameTypeIdMap.LOTTO539,
+    id: 'LOTTO539',
+    gametype_id: 'LOTTO539',
     name: '539',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: '4',
-    gametype_id: gameTypeIdMap.SYUANRD,
+    id: 'SYUANRD',
+    gametype_id: 'SYUANRD',
     name: '迦納彩',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
   {
-    id: '5',
-    gametype_id: gameTypeIdMap.LOTTO638,
+    id: 'LOTTO638',
+    gametype_id: 'LOTTO638',
     name: '威力彩',
     span: MOCK_UNOPENED_SPAN_INFO,
   },
+]
+
+export const NAV_LINKS: NavLink[] = [
+  {
+    id: 'kickOff',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/kickoff-icon.svg',
+    text: 'kickOffResult',
+  },
+  {
+    id: 'reports',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/reports-icon.svg',
+    text: 'reports',
+  },
+  {
+    id: 'ledger',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/ledger-icon.svg',
+    text: 'ledger',
+  },
+  {
+    id: 'rules',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/rules-icon.svg',
+    text: 'gameRules',
+  },
+  {
+    id: 'announcements',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/announcements-icon.svg',
+    text: 'announcements',
+  },
+  {
+    id: 'profile',
+    url: '/game-1',
+    iconUrl: '/src/assets/images/profile-icon.svg',
+    text: 'personalInfo',
+  }
 ]

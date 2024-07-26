@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import LobbyView from '@/views/LobbyView.vue'
-import LoginView from '@/views/LoginView.vue'
-import { useAuthStore } from '@/stores'
+import LobbyView from '@/views/Lobby/LobbyView.vue'
+import LoginView from '@/views/Login/LoginView.vue'
+import { useAuthStore, useSocketStore } from '@/stores'
 
 /**
  * Use route level code-splitting when a route is not necessary visited.
@@ -32,17 +32,9 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/:gameId',
+      path: '/game/:gameId/:spanId?',
       name: 'game',
-      component: () => import('../views/GameView.vue'),
-      meta: {
-        requiresAuth: true,
-      },
-    },
-    {
-      path: '/profile',
-      name: 'profile',
-      component: () => import('../views/UserProfileView.vue'),
+      component: () => import('../views/Game/GameView.vue'),
       meta: {
         requiresAuth: true,
       },
@@ -51,15 +43,23 @@ const router = createRouter({
 })
 
 // Navigation guard
-router.beforeEach((to) => {
+router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
+  const { waitForWsConnection, isConnected } = useSocketStore()
 
   if (to.meta.requiresAuth && !authStore.isLogin) {
     authStore.returnUrl = to.fullPath
     return '/login'
+  } else if (to.meta.requiresAuth && authStore.isLogin && !isConnected) {
+    /**
+     * 若導向之頁面 requiresAuth 且當前 WebSocket 處於斷線狀態，等候 WebSocket CONNECTED
+     * 再進行跳轉，以確保每個頁面在 mounted 時都是 WebSocket 已連線狀態。
+     */
+    await waitForWsConnection()
+    next()
+  } else {
+    next()
   }
-
-  return
 })
 
 export default router
