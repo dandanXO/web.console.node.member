@@ -1,5 +1,9 @@
 # web.console.node.member
 
+Dev site: https://lottery-member.wincore.io
+- USERNAME: member-1111111
+- PASSWORD: P@ssw0rd
+
 ## Recommended IDE Setup
 
 - [VSCode](https://code.visualstudio.com/) with following extensions
