@@ -43,7 +43,7 @@ const router = createRouter({
 })
 
 // Navigation guard
-router.beforeEach(async (to, from, next) => {
+router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
 
@@ -56,9 +56,6 @@ router.beforeEach(async (to, from, next) => {
      * 再進行跳轉，以確保每個頁面在 mounted 時都是 WebSocket 已連線狀態。
      */
     await socketStore.waitForWsConnection()
-    next()
-  } else {
-    next()
   }
 })
 
