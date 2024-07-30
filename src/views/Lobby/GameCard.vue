@@ -92,7 +92,8 @@ const countDownTime = computed(() => {
       </div>
 
       <!-- 遊戲跳轉按鈕 -->
-      <RouterLink
+      <component
+        :is="gameInfo.span?.status === SpanStatus.opened ? 'router-link' : 'span'"
         class="btn btn-primary w-full rounded-[100px] text-[16px] font-[700] text-white"
         :class="
           gameInfo.span?.status === SpanStatus.opened
@@ -108,7 +109,7 @@ const countDownTime = computed(() => {
         }"
       >
         {{ $t('lobby.goBet') }}
-      </RouterLink>
+      </component>
     </div>
   </div>
 </template>

@@ -2,8 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import LobbyView from '@/views/Lobby/LobbyView.vue'
 import LoginView from '@/views/Login/LoginView.vue'
-import { useAuthStore, useSocketStore } from '@/stores'
-
+import { useAuthStore, useSocketStore, useGameStore } from '@/stores'
+import { SpanStatus } from '@/types'
 /**
  * Use route level code-splitting when a route is not necessary visited.
  *
@@ -56,6 +56,14 @@ router.beforeEach(async (to) => {
      * 再進行跳轉，以確保每個頁面在 mounted 時都是 WebSocket 已連線狀態。
      */
     await socketStore.waitForWsConnection()
+  }
+
+  if (to.name === 'game') {
+    const { gameInfoList } = useGameStore()
+    const gameInfo = gameInfoList.find(({ id }) => id === to.params.gameId)
+    if (gameInfo?.span?.status !== SpanStatus.opened) {
+      return '/'
+    }
   }
 })
 
