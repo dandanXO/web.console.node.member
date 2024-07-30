@@ -57,6 +57,14 @@ router.beforeEach(async (to) => {
      */
     await socketStore.waitForWsConnection()
   }
+
+  if (to.name === 'game') {
+    const { gameInfoList } = useGameStore()
+    const gameInfo = gameInfoList.find(({ id }) => id === to.params.gameId)
+    if (gameInfo?.span?.status !== SpanStatus.opened) {
+      return '/'
+    }
+  }
 })
 
 export default router
