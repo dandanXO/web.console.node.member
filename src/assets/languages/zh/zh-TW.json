@@ -36,7 +36,12 @@
     "betReceipts": "下注明細",
     "ledger": "總帳",
     "reports": "報表",
-    "interconnectGameReports": "介接遊戲報表"
+    "interconnectGameReports": "介接遊戲報表",
+    "span": "期",
+    "opened": "已開盤",
+    "closed": "已關盤",
+    "tillOpen": "距開盤",
+    "tillClose": "距封盤"
   },
   "gameMenu": {
     "specialNumber": "特碼",
