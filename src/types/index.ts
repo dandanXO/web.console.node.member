@@ -56,8 +56,15 @@ export interface SpanEditorInfo {
 }
 
 export enum SpanStatus {
+  canceled = 0, // 已取消
   created = 1, // 已建盤
   opened = 2, // 已開盤
+  closed = 3, // 已關盤
+  closedWithResult = 4, // 已關盤 + 已開獎
+  closedAndRedeeming = 5, // 已關盤 + 兌獎中
+  closedAndRedeemed = 6, // 已關盤 + 已兌獎
+  closedAndBackuping = 7, // 已關盤 + 歸檔中
+  closedAndBackuped = 8, // 已關盤 + 已歸檔
 }
 
 export interface SpanInfo {
@@ -93,6 +100,7 @@ export interface GameInfo {
   gametype_id: GameTypeId
   name: string
   span?: SpanInfo
+  status: SpanStatus
 }
 
 export enum QuickSelectionType {
