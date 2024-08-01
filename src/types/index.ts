@@ -37,9 +37,15 @@ export interface WalletInfo {
   balance: string
 }
 
+// 1 = 信用, 2 = 現金
+export enum UserCategory {
+  credit = 1,
+  cash = 2,
+}
+
 export interface UserInfo {
   id: string
-  category: number
+  category: UserCategory
   username: string
   mode: number
   name: string
