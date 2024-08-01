@@ -5,10 +5,11 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
+import { type GameInfo } from '@/types'
 
 const gameStore = useGameStore()
 
-const gameInfo = computed(() => {
+const gameInfo = computed<GameInfo | undefined>(() => {
   return gameStore.gameInfoList.find((game) => game.id === gameStore.currentGameId)
 })
 
