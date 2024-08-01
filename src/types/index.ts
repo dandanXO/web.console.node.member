@@ -91,9 +91,9 @@ export type GameTypeId =
   | 'LOTTOSIX' // 六合彩
   | 'LOTTO649' // 大樂透
   | 'LOTTO539' // 539
-  | 'SYUANRD' // 迦納彩
-  | 'LOTTO638' // 威力彩
   | 'LOTTOCA5' // 天天樂
+  | 'LOTTO638' // 威力彩
+  | 'SYUANRD' // 迦納彩
 
 export interface GameInfo {
   id: GameTypeId
@@ -120,3 +120,39 @@ export interface NavLink {
   iconUrl: string
   text: string
 }
+
+export type MainPlayType =
+  | 'QUANCHE' // 全車
+  | 'TEMA' // 特碼
+  | 'ZHENGMA' // 正碼
+  | 'XINGPENG' // 星碰
+  | 'TAIHAO' // 台號
+  | 'TIANPENG' // 天碰
+  | 'TEWEI3' // 特尾三
+  | 'TAOCAN' // 套餐
+  | 'BUZHONG' // 自選不中
+  | 'EXPRESS_INPUT' // 快速輸入
+
+export type DetailPlayType =
+  | Partial<MainPlayType>
+  | 'QUANCHE_PEIBI' // 全車配比包牌
+  | 'QUANCHE_SHUANGMIAN' // 全車雙面包牌
+  | 'ZHENGMA_PEIBI' // 正碼配比包牌
+  | 'ZHENGMA_SHUANGMIAN' // 正碼雙面包牌
+  | 'TEMA_PEIBI' // 特碼配比包牌
+  | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
+  | '2XING' // 二星
+  | '3XING' // 三星
+  | '4XING' // 四星
+  | '5XING' // 五星
+  | 'TIANPENG2' // 天碰二
+  | 'TIANPENG3' // 天碰三
+  | 'TIANPENG4' // 天碰四
+  | '5BUZHONG' // 五不中
+  | '6BUZHONG' // 六不中
+  | '7BUZHONG' // 七不中
+  | '8BUZHONG' // 八不中
+  | '9BUZHONG' // 九不中
+  | '10BUZHONG' // 十不中
+  | '11BUZHONG' // 十一不中
+  | '12BUZHONG' // 十二不中
