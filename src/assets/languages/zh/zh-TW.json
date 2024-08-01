@@ -43,16 +43,12 @@
     "tillOpen": "距開盤",
     "tillClose": "距封盤"
   },
-  "gameMenu": {
-    "specialNumber": "特碼",
+  "play": {
     "QUANCHE": "全車",
-    "multiUnits": "二三四五星",
-    "taihao": "台號",
-    "tianpeng": "天碰",
-    "tewei3": "特尾三",
-    "taocan": "套餐",
-    "selfBuzhong": "自選不中",
-    "expressEnter": "快速輸入"
+    "ZHENGMA": "正碼",
+    "TEMA": "特碼",
+    "PEIBI": "配比",
+    "SHUANGMIAN": "雙面"
   },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."

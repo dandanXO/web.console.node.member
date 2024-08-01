@@ -3,7 +3,7 @@ import { onMounted } from 'vue'
 
 import { useGameStore } from '@/stores'
 import GameNav from './GameNav.vue'
-import GameMenu from './GameMenu.vue'
+import PlayNav from './PlayNav.vue'
 import GameDashboards from './GameDashboards.vue'
 
 const gameStore = useGameStore()
@@ -25,7 +25,7 @@ onMounted(() => {
     class="flex flex-1 flex-col items-center bg-[url('/src/assets/images/game-bg.jpeg')] bg-cover bg-center"
   >
     <GameNav />
-    <GameMenu />
+    <PlayNav />
     <GameDashboards />
   </div>
 </template>
