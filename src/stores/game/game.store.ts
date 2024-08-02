@@ -2,7 +2,7 @@ import { ref, watch, onMounted } from 'vue'
 import { defineStore } from 'pinia'
 import { useRoute } from 'vue-router'
 
-import type { GameInfo, SocketResponseData, MainPlayType } from '@/types'
+import { type GameInfo, type SocketResponseData, type MainPlayType, ErrorCode } from '@/types'
 import { useSocketStore } from '@/stores'
 
 interface RetainRateInfo {
@@ -204,11 +204,21 @@ export const useGameStore = defineStore('game', () => {
 
   const bindEvents = () => {
     // WS: 02.03
-    socketStore.on('RSP.GET.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
-      updateGameInfoList(e.msg.games)
+    socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
+      if (data.err === ErrorCode.success) {
+        updateGameInfoList(data.msg.games)
+      }
     })
+
+    // WS: 02.03
+    socketStore.on('PUSH.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
+      if (data.err === ErrorCode.success) {
+        updateGameInfoList(data.msg.games)
+      }
+    })
+
     // WS: 00.02
-    socketStore.on('RSP.SUBSCRIBE.games', (e: SocketResponseData<{ games: GameInfo[] }>) => {
+    socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
       /**
        * TODO:
        * - 等候 0002 回傳資料完善, 目前資料不足

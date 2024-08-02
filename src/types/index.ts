@@ -6,6 +6,10 @@ export interface ErrorMsg {
   data: any
 }
 
+export enum ErrorCode {
+  'success' = 0,
+}
+
 export interface BaseResponse<T> {
   err: number
   msg: T & ErrorMsg
