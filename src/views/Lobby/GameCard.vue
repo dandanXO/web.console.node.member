@@ -32,16 +32,18 @@ const bgStyle = computed(() => ({
   backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[gameInfo.id]})`,
 }))
 
-const countDownTime = computed(() => {
+const countDownTime = computed<number>(() => {
   if (!gameInfo.span) return 0
 
+  let timeDiff
   if (gameInfo.span.status === SpanStatus.opened) {
-    const timeDiff = Date.parse(gameInfo.span.closed_at) - Date.parse(gameInfo.span.opened_at)
-    return timeDiff
+    if (!gameInfo.span.stopped_at) return 0
+    timeDiff = Date.parse(gameInfo.span.stopped_at) - Date.now()
   } else {
-    const timeDiff = Date.parse(gameInfo.span.opened_at) - Date.now()
-    return timeDiff
+    if (!gameInfo.span.started_at) return 0
+    timeDiff = Date.now() - Date.parse(gameInfo.span.started_at)
   }
+  return timeDiff > 0 ? timeDiff : 0
 })
 </script>
 <template>
@@ -60,7 +62,7 @@ const countDownTime = computed(() => {
 
       <!-- 開/收盤倒數計時器 -->
       <div
-        v-show="countDownTime"
+        v-show="countDownTime > 0"
         class="relative z-20 mx-[-10px] flex items-center justify-center gap-1 bg-opacity-90 py-[4px] font-[900] text-white"
         :class="gameInfo.span?.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
