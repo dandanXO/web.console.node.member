@@ -37,11 +37,11 @@ const countDownTime = computed<number>(() => {
 
   let timeDiff
   if (gameInfo.span.status === SpanStatus.opened) {
-    if (!gameInfo.span.stopped_at) return 0
-    timeDiff = Date.parse(gameInfo.span.stopped_at) - Date.now()
+    if (!gameInfo.span.closed_at) return 0
+    timeDiff = Date.parse(gameInfo.span.closed_at) - Date.now()
   } else {
     if (!gameInfo.span.started_at) return 0
-    timeDiff = Date.now() - Date.parse(gameInfo.span.started_at)
+    timeDiff = Date.parse(gameInfo.span.started_at) - Date.now()
   }
   return timeDiff > 0 ? timeDiff : 0
 })
