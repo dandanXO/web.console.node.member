@@ -48,7 +48,9 @@
     "ZHENGMA": "正碼",
     "TEMA": "特碼",
     "PEIBI": "配比",
-    "SHUANGMIAN": "雙面"
+    "SHUANGMIAN": "雙面",
+    "gameResults": "開獎結果",
+    "span": "期"
   },
   "zodiac": {
     "dragon": "龍",
