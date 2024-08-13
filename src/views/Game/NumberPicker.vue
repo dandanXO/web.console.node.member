@@ -19,7 +19,7 @@ interface Props {
   number: number
 }
 
-const { number } = defineProps<Props>()
+const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
 
@@ -38,17 +38,17 @@ const {
 } = storeToRefs(gameStore)
 
 const betUnits = computed(() => {
-  const units = numberPickerBetsMap.value.get(number)
+  const units = numberPickerBetsMap.value.get(props.number)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 const retainRateInfo = computed(
-  () => retainRateInfoIndexMap.value.get(number) || { rate: 72.4, isModified: false },
+  () => retainRateInfoIndexMap.value.get(props.number) || { rate: 72.4, isModified: false },
 )
-const isSelected = computed(() => selectedNumbersSet.value.has(number))
-const isLocked = computed(() => lockedNumbersSet.value.has(number))
-const isWarning = computed(() => warningNumbersSet.value.has(number))
+const isSelected = computed(() => selectedNumbersSet.value.has(props.number))
+const isLocked = computed(() => lockedNumbersSet.value.has(props.number))
+const isWarning = computed(() => warningNumbersSet.value.has(props.number))
 
 // TODO: onBlur event callback for input tag formatting, remove later if not in use
 const formatUnits = () => {
@@ -57,14 +57,14 @@ const formatUnits = () => {
   // Enforce max units
   if (betUnits.value > maxBetUnits.value) {
     updateNumberPickerBet({
-      number,
+      number: props.number,
       units: maxBetUnits.value,
     })
   }
   // Enforce min units
   else if (betUnits.value < minBetUnits.value) {
     updateNumberPickerBet({
-      number,
+      number: props.number,
       units: minBetUnits.value,
     })
   }
@@ -72,7 +72,7 @@ const formatUnits = () => {
   else if (betUnits.value % minBetUnits.value !== 0) {
     const times = Math.floor(betUnits.value / minBetUnits.value)
     updateNumberPickerBet({
-      number,
+      number: props.number,
       units: minBetUnits.value * times,
     })
   }
@@ -80,9 +80,9 @@ const formatUnits = () => {
 
 // Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
-  if (ballColorSets.red.has(number)) {
+  if (ballColorSets.red.has(props.number)) {
     return 'txt-attention'
-  } else if (ballColorSets.blue.has(number)) {
+  } else if (ballColorSets.blue.has(props.number)) {
     return 'wave-blue'
   } else {
     return 'wave-green'
@@ -110,7 +110,7 @@ const handleToggleNumber = (idx: number) => {
 
 const handleInput = (e: Event) => {
   updateNumberPickerBet({
-    number,
+    number: props.number,
     units: +(e.target as HTMLInputElement).value,
   })
 }

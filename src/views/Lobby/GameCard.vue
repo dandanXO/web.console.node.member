@@ -26,22 +26,22 @@ interface Props {
   gameInfo: GameInfo
 }
 
-const { gameInfo } = defineProps<Props>()
+const props = defineProps<Props>()
 
 const bgStyle = computed(() => ({
-  backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[gameInfo.id]})`,
+  backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[props.gameInfo.id]})`,
 }))
 
 const countDownTime = computed<number>(() => {
-  if (!gameInfo.span) return 0
+  if (!props.gameInfo.span) return 0
 
   let timeDiff
-  if (gameInfo.span.status === SpanStatus.opened) {
-    if (!gameInfo.span.closed_at) return 0
-    timeDiff = Date.parse(gameInfo.span.closed_at) - Date.now()
+  if (props.gameInfo.span.status === SpanStatus.opened) {
+    if (!props.gameInfo.span.closed_at) return 0
+    timeDiff = Date.parse(props.gameInfo.span.closed_at) - Date.now()
   } else {
-    if (!gameInfo.span.started_at) return 0
-    timeDiff = Date.parse(gameInfo.span.started_at) - Date.now()
+    if (!props.gameInfo.span.started_at) return 0
+    timeDiff = Date.parse(props.gameInfo.span.started_at) - Date.now()
   }
   return timeDiff > 0 ? timeDiff : 0
 })
