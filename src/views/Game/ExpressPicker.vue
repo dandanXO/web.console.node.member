@@ -3,8 +3,8 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
-import { QuickSelectionType } from '@/types'
-import { useGameStore } from '@/stores'
+import { QuickSelectionType, UserCategory } from '@/types'
+import { useGameStore, useAuthStore } from '@/stores'
 import { ballColorSets, DEFAULT_BALLS_COUNT } from '@/utils/constants'
 import { handleKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
@@ -18,6 +18,7 @@ const {
   addSelectedNumbers,
 } = gameStore
 const { numberPickerBetsMap, minBetUnits, maxBetUnits } = storeToRefs(gameStore)
+const authStore = useAuthStore()
 
 const expressEnterNumber = ref()
 const expressEnterUnits = ref()
@@ -198,8 +199,11 @@ const handleAddUnitsButtonClick = () => {
   <div
     class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
   >
-    <!-- 全家累計 Enter 選取 -->
-    <div class="flex flex-col gap-2 border-b border-[#686868]">
+    <!-- 全車累計 Enter 選取 -->
+    <div
+      v-show="authStore.userInfo?.category === UserCategory.credit"
+      class="flex flex-col gap-2 border-b border-[#686868]"
+    >
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">{{ $t('expressPicker.fullUnit') }}</div>
         <div class="text-[12px] font-[400] text-[#ffffff80]">
@@ -233,7 +237,48 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr class="my-2 border-wave-gray" />
+    <hr
+      v-show="authStore.userInfo?.category === UserCategory.credit"
+      class="my-2 border-txt-base"
+    />
+
+    <!-- 十位數 -->
+    <div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigits') }}</div>
+
+      <div class="my-2 flex gap-2">
+        <div
+          v-for="item in 5"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddTensDigitsQuickSelection(item - 1)"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-2 border-txt-base" />
+
+    <!-- 個位數 -->
+    <div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.singleDigit') }}</div>
+
+      <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
+        <div
+          v-for="item in 10"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddSingleDigitQuickSelection(item - 1)"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-2 border-txt-base" />
+
+    <!-- TODO: 生肖 pickers here -->
 
     <!-- 快速選號 -->
     <div>
@@ -252,44 +297,13 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr class="my-2 border-wave-gray" />
-
-    <!-- 十位數 -->
-    <div>
-      <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigits') }}</div>
-
-      <div class="my-2 flex gap-2">
-        <div
-          v-for="item in 5"
-          :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
-          @click="handleAddTensDigitsQuickSelection(item - 1)"
-        >
-          {{ item - 1 }}
-        </div>
-      </div>
-    </div>
-
-    <!-- 個位數 -->
-    <div>
-      <div class="text-[13px] font-[700]">{{ $t('expressPicker.singleDigit') }}</div>
-
-      <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
-        <div
-          v-for="item in 10"
-          :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
-          @click="handleAddSingleDigitQuickSelection(item - 1)"
-        >
-          {{ item - 1 }}
-        </div>
-      </div>
-    </div>
-
-    <hr class="my-2 border-wave-gray" />
+    <hr
+      v-show="authStore.userInfo?.category === UserCategory.credit"
+      class="my-2 border-txt-base"
+    />
 
     <!-- 十位與個位相加 -->
-    <div class="mb-auto">
+    <div v-show="authStore.userInfo?.category === UserCategory.credit">
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.sumDigits') }}</div>
 
       <div class="my-2 grid grid-cols-2 justify-items-center gap-2">
@@ -304,7 +318,7 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr class="my-2 border-wave-gray" />
+    <hr class="my-2 mt-auto border-txt-base" />
 
     <!-- 加注按鈕 -->
     <div class="flex flex-col gap-3">
@@ -312,7 +326,7 @@ const handleAddUnitsButtonClick = () => {
         <div class="text-[13px] font-[700] text-white">
           {{ $t('expressPicker.addUnits') }}
         </div>
-        <div class="text-[12px] font-[400] text-white">
+        <div class="text-[12px] font-[400] text-white opacity-80">
           {{ $t('expressPicker.addUnitsHint') }}
         </div>
       </div>
@@ -320,7 +334,7 @@ const handleAddUnitsButtonClick = () => {
       <div class="flex items-center justify-between gap-3 text-nowrap">
         <div class="text-[13px] font-[400]">{{ $t('expressPicker.accumulate') }}</div>
         <input
-          class="input input-xs min-w-[125px] flex-1 bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs min-w-[125px] flex-1 rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressAddUnits"
           type="number"
           placeholder="0"
