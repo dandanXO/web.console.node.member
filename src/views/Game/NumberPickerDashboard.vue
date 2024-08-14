@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 
-import { useAuthStore, useGameStore } from '@/stores'
-import { UserCategory } from '@/types'
+import { useGameStore } from '@/stores'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
 
-const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { resetNumberPickers, placeNumberPickerBets } = gameStore
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
@@ -29,7 +27,7 @@ const handlePlaceBets = () => {
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
       <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
 
-      <template v-if="authStore.userInfo?.category === UserCategory.credit">
+      <template v-if="!gameStore.isCashGame">
         <button
           class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
         >

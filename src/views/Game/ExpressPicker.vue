@@ -3,8 +3,8 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
-import { QuickSelectionType, UserCategory } from '@/types'
-import { useGameStore, useAuthStore } from '@/stores'
+import { QuickSelectionType } from '@/types'
+import { useGameStore } from '@/stores'
 import { ballColorSets, DEFAULT_BALLS_COUNT } from '@/utils/constants'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
@@ -17,8 +17,7 @@ const {
   clearSelectedNumbers,
   addSelectedNumbers,
 } = gameStore
-const { numberPickerBetsMap, minBetUnits, maxBetUnits } = storeToRefs(gameStore)
-const authStore = useAuthStore()
+const { numberPickerBetsMap, minBetUnits, maxBetUnits, isCashGame } = storeToRefs(gameStore)
 
 const expressEnterNumber = ref()
 const expressEnterUnits = ref()
@@ -200,10 +199,7 @@ const handleAddUnitsButtonClick = () => {
     class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
   >
     <!-- 全車累計 Enter 選取 -->
-    <div
-      v-show="authStore.userInfo?.category === UserCategory.credit"
-      class="flex flex-col gap-2 border-b border-[#686868]"
-    >
+    <div v-show="!isCashGame" class="flex flex-col gap-2 border-b border-[#686868]">
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">{{ $t('expressPicker.fullUnit') }}</div>
         <div class="text-[12px] font-[400] text-[#ffffff80]">
@@ -237,10 +233,7 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr
-      v-show="authStore.userInfo?.category === UserCategory.credit"
-      class="my-2 border-txt-base"
-    />
+    <hr v-show="!isCashGame" class="my-2 border-txt-base" />
 
     <!-- 十位數 -->
     <div>
@@ -297,13 +290,10 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr
-      v-show="authStore.userInfo?.category === UserCategory.credit"
-      class="my-2 border-txt-base"
-    />
+    <hr v-show="!isCashGame" class="my-2 border-txt-base" />
 
     <!-- 十位與個位相加 -->
-    <div v-show="authStore.userInfo?.category === UserCategory.credit">
+    <div v-show="!isCashGame">
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.sumDigits') }}</div>
 
       <div class="my-2 grid grid-cols-2 justify-items-center gap-2">

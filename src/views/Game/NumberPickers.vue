@@ -2,14 +2,13 @@
 import { computed, type StyleValue } from 'vue'
 
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
-import { useAuthStore } from '@/stores'
-import { UserCategory } from '@/types'
+import { useGameStore } from '@/stores'
 import NumberPicker from './NumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 const DEFAULT_ROWS_COUNT = 10
 
-const authStore = useAuthStore()
+const gameStore = useGameStore()
 
 const gridHeaderStyle = computed<StyleValue>(() => ({
   gridTemplateColumns: `repeat(${DEFAULT_COLS_COUNT},minmax(0,1fr))`,
@@ -38,7 +37,7 @@ const gridCellsStyle = computed<StyleValue>(() => ({
         </div>
 
         <div class="ml-[30px] text-[12px] font-[500] text-txt-card-tit">
-          <template v-if="authStore.userInfo?.category === UserCategory.cash">
+          <template v-if="gameStore.isCashGame">
             {{ $t('numberPicker.odds') }}
           </template>
           <template v-else>

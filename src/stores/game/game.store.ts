@@ -1,9 +1,15 @@
-import { ref, watch, onMounted } from 'vue'
+import { ref, watch, onMounted, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { useRoute } from 'vue-router'
 
-import { type GameInfo, type SocketResponseData, type MainPlayType, ErrorCode } from '@/types'
-import { useSocketStore } from '@/stores'
+import {
+  type GameInfo,
+  type SocketResponseData,
+  type MainPlayType,
+  ErrorCode,
+  UserCategory,
+} from '@/types'
+import { useSocketStore, useAuthStore } from '@/stores'
 
 interface RetainRateInfo {
   rate: number
@@ -39,13 +45,15 @@ export const useGameStore = defineStore('game', () => {
   const maxBetCap = ref<number>(2400000)
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
-  const isCashGame = ref(false) // 信用版or現金版 flag
   const currentGameId = ref()
   const currentPlayId = ref<MainPlayType>('QUANCHE') // TODO: Dynamically set from PlayNav
   const currentSpanId = ref()
 
   const socketStore = useSocketStore()
+  const authStore = useAuthStore()
   const route = useRoute()
+
+  const isCashGame = computed<boolean>(() => authStore.userInfo?.category === UserCategory.cash)
 
   watch(
     () => route.params.gameId,
