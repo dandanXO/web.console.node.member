@@ -69,6 +69,10 @@
     "LOTTOCA5": "天天樂"
   },
   "numberPicker": {
+    "number": "號碼",
+    "retentionRate": "本金",
+    "odds": "賠率",
+    "betAmount": "下注金額",
     "creditGameUnit": "車",
     "cashGameUnit": "元"
   },

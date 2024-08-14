@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
-import NumberPicker from './NumberPicker.vue'
 import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
+import { useAuthStore } from '@/stores'
+import { UserCategory } from '@/types'
+import NumberPicker from './NumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 const DEFAULT_ROWS_COUNT = 10
+
+const authStore = useAuthStore()
 
 const gridHeaderStyle = computed<StyleValue>(() => ({
   gridTemplateColumns: `repeat(${DEFAULT_COLS_COUNT},minmax(0,1fr))`,
@@ -29,11 +33,22 @@ const gridCellsStyle = computed<StyleValue>(() => ({
         :key="index"
         class="flex items-center justify-start py-[3px]"
       >
-        <div class="ml-[10px] text-[12px] font-[500] text-txt-card-tit">正碼</div>
+        <div class="ml-[10px] text-[12px] font-[500] text-txt-card-tit">
+          {{ $t('numberPicker.number') }}
+        </div>
 
-        <div class="ml-[30px] text-[12px] font-[500] text-txt-card-tit">本金</div>
+        <div class="ml-[30px] text-[12px] font-[500] text-txt-card-tit">
+          <template v-if="authStore.userInfo?.category === UserCategory.cash">
+            {{ $t('numberPicker.odds') }}
+          </template>
+          <template v-else>
+            {{ $t('numberPicker.retentionRate') }}
+          </template>
+        </div>
 
-        <div class="ml-auto mr-[6px] text-[12px] font-[500] text-txt-card-tit">下注金額</div>
+        <div class="ml-auto mr-[6px] text-[12px] font-[500] text-txt-card-tit">
+          {{ $t('numberPicker.betAmount') }}
+        </div>
       </div>
     </div>
 
