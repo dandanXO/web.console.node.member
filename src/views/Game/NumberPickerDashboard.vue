@@ -53,21 +53,21 @@ const handlePlaceBets = () => {
         <NumberPickers />
 
         <!-- Bet Buttons -->
-        <div
-          class="flex items-center justify-end gap-2 rounded-br-[20px] bg-[#D7D7D7] py-[7px] pr-4"
-        >
-          <button
-            class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
-            @click="handleClearNumberPickers"
-          >
-            {{ $t('numberPickerDashboard.clear') }}
-          </button>
-          <button
-            class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
-            @click="handlePlaceBets"
-          >
-            {{ $t('numberPickerDashboard.placeBet') }}
-          </button>
+        <div class="flex items-center justify-end gap-2 rounded-br-[20px] bg-white py-[7px] pr-4">
+          <template v-if="!gameStore.isCashGame">
+            <button
+              class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
+              @click="handleClearNumberPickers"
+            >
+              {{ $t('numberPickerDashboard.clear') }}
+            </button>
+            <button
+              class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+              @click="handlePlaceBets"
+            >
+              {{ $t('numberPickerDashboard.placeBet') }}
+            </button>
+          </template>
         </div>
       </div>
     </div>
