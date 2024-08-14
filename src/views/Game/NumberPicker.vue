@@ -119,7 +119,10 @@ const handleInput = (e: Event) => {
 }
 </script>
 <template>
-  <div class="flex min-h-[48px] items-center justify-start gap-3" :class="`${containerBgColor}`">
+  <div
+    class="flex min-h-[48px] items-center justify-start gap-3 border-b-[1px] border-r-[1px] border-[#ECECEC]"
+    :class="`${containerBgColor}`"
+  >
     <!-- 球號 -->
     <div
       class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"

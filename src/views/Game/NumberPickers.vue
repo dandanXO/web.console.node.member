@@ -52,7 +52,10 @@ const gridCellsStyle = computed<StyleValue>(() => ({
     </div>
 
     <!-- grid cells -->
-    <div class="grid grid-flow-col gap-[2px] bg-[#ECECEC]" :style="gridCellsStyle">
+    <div
+      class="grid grid-flow-col border-l-[1px] border-t-[1px] border-[#ECECEC] bg-white"
+      :style="gridCellsStyle"
+    >
       <div
         v-for="index in DEFAULT_BALLS_COUNT"
         :key="index"
