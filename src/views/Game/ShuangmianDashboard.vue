@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { handleKeyDown } from '@/utils/keyboard'
+import { preventNonNumberKeyDown } from '@/utils/keyboard'
 
 // TODO: From game store
 const betUnits = ref()
@@ -47,7 +47,7 @@ const handleClearNumberPickers = () => {
           :value="betUnits"
           @input="handleInput"
           placeholder="0.00"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           :min="gameStore.minBetUnits"
           :max="gameStore.maxBetUnits"
           :step="gameStore.minBetUnits"
@@ -74,7 +74,7 @@ const handleClearNumberPickers = () => {
           :value="betUnits"
           @input="handleInput"
           placeholder="0.00"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           :min="gameStore.minBetUnits"
           :max="gameStore.maxBetUnits"
           :step="gameStore.minBetUnits"
@@ -101,7 +101,7 @@ const handleClearNumberPickers = () => {
           :value="betUnits"
           @input="handleInput"
           placeholder="0.00"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           :min="gameStore.minBetUnits"
           :max="gameStore.maxBetUnits"
           :step="gameStore.minBetUnits"
@@ -128,7 +128,7 @@ const handleClearNumberPickers = () => {
           :value="betUnits"
           @input="handleInput"
           placeholder="0.00"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           :min="gameStore.minBetUnits"
           :max="gameStore.maxBetUnits"
           :step="gameStore.minBetUnits"

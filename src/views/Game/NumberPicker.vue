@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
-import { handleKeyDown } from '@/utils/keyboard'
+import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 
 /**
@@ -159,7 +159,7 @@ const handleInput = (e: Event) => {
           :value="betUnits"
           @input="handleInput"
           placeholder="0.00"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           :min="minBetUnits"
           :max="maxBetUnits"
           :step="minBetUnits"

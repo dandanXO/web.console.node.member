@@ -6,7 +6,7 @@ import { storeToRefs } from 'pinia'
 import { QuickSelectionType, UserCategory } from '@/types'
 import { useGameStore, useAuthStore } from '@/stores'
 import { ballColorSets, DEFAULT_BALLS_COUNT } from '@/utils/constants'
-import { handleKeyDown } from '@/utils/keyboard'
+import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
 const { t } = useI18n()
@@ -218,7 +218,7 @@ const handleAddUnitsButtonClick = () => {
           v-model="expressEnterNumber"
           type="number"
           placeholder="0"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           min="1"
           :max="DEFAULT_BALLS_COUNT"
           step="1"
@@ -229,7 +229,7 @@ const handleAddUnitsButtonClick = () => {
           class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressEnterUnits"
           placeholder="0"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           :min="minBetUnits"
           :max="maxBetUnits"
           :step="minBetUnits"
@@ -338,7 +338,7 @@ const handleAddUnitsButtonClick = () => {
           v-model="expressAddUnits"
           type="number"
           placeholder="0"
-          @keydown="handleKeyDown"
+          @keydown="preventNonNumberKeyDown"
           :min="minBetUnits"
           :max="maxBetUnits"
           :step="minBetUnits"
