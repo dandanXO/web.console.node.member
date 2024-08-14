@@ -49,6 +49,8 @@ const handlePlaceBets = () => {
 
       <!-- 選號區 -->
       <div class="flex flex-col">
+        <!-- TODO: 正碼 tab component (SL-249) -->
+
         <!-- 選號器組件 -->
         <NumberPickers />
 
