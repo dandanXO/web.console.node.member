@@ -6,13 +6,17 @@ import BaseFooter from '@/components/BaseFooter'
 import LoadingBlock from '@/components/LoadingBlock'
 import {
   useSocketStore,
+  useGameStore,
   // useSiteSettingsStore
 } from '@/stores'
 
 const socketStore = useSocketStore()
+const gameStore = useGameStore()
 // const { initSiteSettings } = useSiteSettingsStore()
 
 onMounted(() => {
+  gameStore.bindEvents()
+
   // FIXME: reenable when API is ready
   // initSiteSettings()
 })
