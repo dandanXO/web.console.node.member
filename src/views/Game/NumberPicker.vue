@@ -43,9 +43,13 @@ const betUnits = computed(() => {
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
+
+// TODO: Data from WS format
 const retainRateInfo = computed(
   () => retainRateInfoIndexMap.value.get(props.number) || { rate: 72.4, isModified: false },
 )
+// TODO: Data from WS format
+const oddsInfo = computed(() => ({ rate: 7.98, isModified: false }))
 const isSelected = computed(() => selectedNumbersSet.value.has(props.number))
 const isLocked = computed(() => lockedNumbersSet.value.has(props.number))
 const isWarning = computed(() => warningNumbersSet.value.has(props.number))
@@ -78,10 +82,9 @@ const formatUnits = () => {
   }
 }
 
-// Map to Tailwind theme colors
 const ballColor = computed<string>(() => {
   if (ballColorSets.red.has(props.number)) {
-    return 'txt-attention'
+    return 'wave-red'
   } else if (ballColorSets.blue.has(props.number)) {
     return 'wave-blue'
   } else {
@@ -140,14 +143,29 @@ const handleInput = (e: Event) => {
     <!-- 本金 -->
     <div
       class="flex items-center justify-center p-1 text-[16px] font-[700]"
-      :class="retainRateInfo.isModified ? `text-txt-attention` : `text-wave-blue`"
+      :class="
+        isCashGame
+          ? oddsInfo.isModified
+            ? `text-txt-attention`
+            : `text-wave-blue`
+          : retainRateInfo.isModified
+            ? `text-txt-attention`
+            : `text-wave-blue`
+      "
     >
-      {{ retainRateInfo.rate }}
+      <template v-if="isCashGame">
+        {{ oddsInfo.rate }}
+      </template>
+      <template v-else>
+        {{ retainRateInfo.rate }}
+      </template>
     </div>
 
     <div class="ml-auto flex flex-col items-end gap-1 p-1">
       <!-- 每注金額 -->
-      <div class="text-[12px] font-[400] text-txt-attention">{{ maxBetCap }}</div>
+      <div v-show="!isCashGame" class="text-[12px] font-[400] text-txt-attention">
+        {{ maxBetCap }}
+      </div>
 
       <!-- 下注單位 -->
       <div class="flex items-center font-[500] text-[#666666]">
@@ -164,7 +182,9 @@ const handleInput = (e: Event) => {
           :max="maxBetUnits"
           :step="minBetUnits"
         />
-        {{ isCashGame ? $t('numberPicker.cashGameUnit') : $t('numberPicker.creditGameUnit') }}
+        <template v-if="!isCashGame">
+          {{ $t('numberPicker.creditGameUnit') }}
+        </template>
       </div>
     </div>
   </div>
