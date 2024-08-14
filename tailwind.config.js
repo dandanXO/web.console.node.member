@@ -29,6 +29,7 @@ export default {
         'txt-attention': '#D3302F',
         'txt-attention-normal': '#FF626C',
         'txt-attention-light': '#FFBDC1',
+        'bw-100': '#ECECEC',
       },
       fontFamily: {
         roboto: ['Roboto'],

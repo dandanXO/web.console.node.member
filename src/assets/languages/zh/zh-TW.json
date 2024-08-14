@@ -134,5 +134,14 @@
     "sendBet": "送出注單",
     "ratioRank": "項目",
     "retentionRate": "本金"
+  },
+  "shuangmianDashboard": {
+    "quancheTitle": "六球總和雙面",
+    "clearAll": "清除全部",
+    "sendBets": "送出注單",
+    "quancheBiggerThan": "大 ≥ 151",
+    "quancheSmallerThan": "小 ≤ 149",
+    "oddNumber": "單數",
+    "evenNumber": "雙數"
   }
 }
