@@ -146,7 +146,7 @@ const handleClearNumberPickers = () => {
       class="bg-bw-100 flex items-center justify-center gap-[5px] rounded-b-[20px] px-[10px] py-[8px]"
     >
       <button
-        class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
+        class="btn h-fit min-h-fit rounded-[100px] border-none bg-txt-card-base px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
         @click="handleClearNumberPickers"
       >
         {{ $t('shuangmianDashboard.clearAll') }}
