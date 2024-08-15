@@ -6,7 +6,6 @@ import { useGameStore } from '@/stores'
 import NumberPicker from './NumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
-const DEFAULT_ROWS_COUNT = 10
 
 const gameStore = useGameStore()
 
@@ -14,9 +13,12 @@ const gridHeaderStyle = computed<StyleValue>(() => ({
   gridTemplateColumns: `repeat(${DEFAULT_COLS_COUNT},minmax(0,1fr))`,
 }))
 
-const gridCellsStyle = computed<StyleValue>(() => ({
-  gridTemplateRows: `repeat(${DEFAULT_ROWS_COUNT},minmax(0,1fr))`,
-}))
+const gridCellsStyle = computed<StyleValue>(() => {
+  const rowsCount = Math.ceil(DEFAULT_BALLS_COUNT / DEFAULT_COLS_COUNT)
+  return {
+    gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))`,
+  }
+})
 
 /**
  * TODO: NumberPicker 的 v-for 來源是一個完整的 array, array item 中有單個 NumberPicker
