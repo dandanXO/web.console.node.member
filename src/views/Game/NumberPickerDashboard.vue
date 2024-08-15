@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
@@ -9,13 +10,13 @@ const gameStore = useGameStore()
 const { resetNumberPickers, placeNumberPickerBets } = gameStore
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 
-const handleClearNumberPickers = () => {
-  resetNumberPickers()
-}
-
 const handlePlaceBets = () => {
   placeNumberPickerBets()
 }
+
+onBeforeUnmount(() => {
+  resetNumberPickers()
+})
 </script>
 <template>
   <div class="font-noto-sans-tc text-txt-base">
@@ -59,7 +60,7 @@ const handlePlaceBets = () => {
           <template v-if="!gameStore.isCashGame">
             <button
               class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
-              @click="handleClearNumberPickers"
+              @click="resetNumberPickers"
             >
               {{ $t('numberPickerDashboard.clear') }}
             </button>
