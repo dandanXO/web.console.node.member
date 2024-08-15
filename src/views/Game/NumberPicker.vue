@@ -179,7 +179,7 @@ const handleInput = (e: Event) => {
           ref="inputRef"
           :value="betUnits"
           @input="handleInput"
-          placeholder="0.00"
+          :placeholder="isCashGame ? '0' : '0.00'"
           @keydown="preventNonNumberKeyDown"
           :min="minBetUnits"
           :max="maxBetUnits"

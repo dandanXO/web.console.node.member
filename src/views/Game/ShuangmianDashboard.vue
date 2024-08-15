@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
-import ShuangmianInputRow from './ShuangmianInputRow.vue'
+import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 
 const gameStore = useGameStore()
 
@@ -21,22 +21,22 @@ const handleClearNumberPickers = () => {
 
     <!-- Inputs -->
     <div class="flex flex-1 flex-col bg-white py-[10px]">
-      <ShuangmianInputRow
+      <ShuangmianNumberPicker
         title-color="wave-red"
         :title-text="$t('shuangmianDashboard.quancheBiggerThan')"
       />
 
-      <ShuangmianInputRow
+      <ShuangmianNumberPicker
         title-color="wave-blue"
         :title-text="$t('shuangmianDashboard.quancheSmallerThan')"
       />
 
-      <ShuangmianInputRow
+      <ShuangmianNumberPicker
         title-color="wave-red"
         :title-text="$t('shuangmianDashboard.oddNumber')"
       />
 
-      <ShuangmianInputRow
+      <ShuangmianNumberPicker
         title-color="wave-blue"
         :title-text="$t('shuangmianDashboard.evenNumber')"
       />

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 
@@ -8,9 +10,17 @@ interface Props {
 }
 
 defineProps<Props>()
-const model = defineModel()
-
 const gameStore = useGameStore()
+
+const betUnits = computed(() => {
+  // TODO: Get units from game store
+  return 0
+})
+
+const handleInput = (e: Event) => {
+  // update new value to game store
+  console.log((e.target as HTMLInputElement).value)
+}
 </script>
 <template>
   <div class="grid w-full grid-cols-3 content-start items-center gap-[10px] py-[10px]">
@@ -23,11 +33,11 @@ const gameStore = useGameStore()
 
     <input
       class="input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent"
-      :class="`${model ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+      :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
       type="number"
-      ref="inputRef"
-      v-model="model"
-      placeholder="0.00"
+      :value="betUnits"
+      @input="handleInput"
+      :placeholder="gameStore.isCashGame ? '0' : '0.00'"
       @keydown="preventNonNumberKeyDown"
       :min="gameStore.minBetUnits"
       :max="gameStore.maxBetUnits"
