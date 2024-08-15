@@ -12,6 +12,21 @@ export const playIdMap = {
 
 export const DEFAULT_BALLS_COUNT = 49
 
+export const zodiacSets = {
+  dragon: new Set([1, 13, 25, 37, 49]),
+  rabbit: new Set([2, 14, 26, 38]),
+  tiger: new Set([3, 15, 27, 39]),
+  ox: new Set([4, 16, 28, 40]),
+  rat: new Set([5, 17, 29, 41]),
+  pig: new Set([6, 18, 30, 42]),
+  dog: new Set([7, 19, 31, 43]),
+  rooster: new Set([8, 20, 32, 44]),
+  monkey: new Set([9, 21, 33, 45]),
+  goat: new Set([10, 22, 34, 46]),
+  horse: new Set([11, 23, 35, 47]),
+  snake: new Set([12, 24, 36, 48]),
+}
+
 export const ballColorSets = {
   red: new Set([1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]),
   blue: new Set([3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]),

@@ -113,6 +113,21 @@ export interface GameInfo {
   status: SpanStatus
 }
 
+export enum ZodiacType {
+  dragon = 'dragon',
+  rabbit = 'rabbit',
+  tiger = 'tiger',
+  ox = 'ox',
+  rat = 'rat',
+  pig = 'pig',
+  dog = 'dog',
+  rooster = 'rooster',
+  monkey = 'monkey',
+  goat = 'goat',
+  horse = 'horse',
+  snake = 'snake',
+}
+
 export enum QuickSelectionType {
   red = 'red',
   blue = 'blue',

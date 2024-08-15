@@ -3,9 +3,9 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
-import { QuickSelectionType } from '@/types'
+import { QuickSelectionType, ZodiacType } from '@/types'
 import { useGameStore } from '@/stores'
-import { ballColorSets, DEFAULT_BALLS_COUNT } from '@/utils/constants'
+import { ballColorSets, DEFAULT_BALLS_COUNT, zodiacSets } from '@/utils/constants'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
@@ -45,6 +45,7 @@ onUnmounted(() => {
 })
 
 const quickSelectionList = Object.keys(QuickSelectionType)
+const zodiacList = Object.keys(ZodiacType)
 const sumSelectionList = [
   t('expressPicker.sumOdd'),
   t('expressPicker.sumEven'),
@@ -62,6 +63,41 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   } else {
     return 'text-txt-card-base'
   }
+}
+
+const handleAddTensDigitsQuickSelection = (digit: number) => {
+  clearSelectedNumbers()
+
+  const arr = []
+
+  for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
+    arr.push(num)
+  }
+
+  addSelectedNumbers(arr)
+}
+
+const handleAddSingleDigitQuickSelection = (digit: number) => {
+  clearSelectedNumbers()
+
+  const arr = []
+  let num = digit === 0 ? 10 : digit
+
+  while (num < 50) {
+    arr.push(num)
+    num += 10
+  }
+
+  addSelectedNumbers(arr)
+}
+
+const handleAddZodiacSelection = (zodiac: ZodiacType) => {
+  clearSelectedNumbers()
+
+  const arr = []
+  arr.push(...zodiacSets[zodiac])
+
+  addSelectedNumbers(arr)
 }
 
 const handleAddQuickSelection = (selectType: QuickSelectionType) => {
@@ -112,32 +148,6 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
       }
       break
     }
-  }
-
-  addSelectedNumbers(arr)
-}
-
-const handleAddTensDigitsQuickSelection = (digit: number) => {
-  clearSelectedNumbers()
-
-  const arr = []
-
-  for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
-    arr.push(num)
-  }
-
-  addSelectedNumbers(arr)
-}
-
-const handleAddSingleDigitQuickSelection = (digit: number) => {
-  clearSelectedNumbers()
-
-  const arr = []
-  let num = digit === 0 ? 10 : digit
-
-  while (num < 50) {
-    arr.push(num)
-    num += 10
   }
 
   addSelectedNumbers(arr)
@@ -271,7 +281,23 @@ const handleAddUnitsButtonClick = () => {
 
     <hr class="my-2 border-txt-base" />
 
-    <!-- TODO: 生肖 pickers here -->
+    <!-- 生肖 -->
+    <div>
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.zodiac') }}</div>
+
+      <div class="my-2 grid grid-cols-4 content-between justify-items-center gap-2">
+        <div
+          v-for="item in zodiacList"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base"
+          @click="handleAddZodiacSelection(item as ZodiacType)"
+        >
+          {{ $t(`zodiac.${item}`) }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-2 border-txt-base" />
 
     <!-- 快速選號 -->
     <div>

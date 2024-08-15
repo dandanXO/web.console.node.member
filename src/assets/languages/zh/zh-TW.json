@@ -50,6 +50,20 @@
     "PEIBI": "配比",
     "SHUANGMIAN": "雙面"
   },
+  "zodiac": {
+    "dragon": "龍",
+    "rabbit": "兔",
+    "tiger": "虎",
+    "ox": "牛",
+    "rat": "鼠",
+    "pig": "豬",
+    "dog": "狗",
+    "rooster": "雞",
+    "monkey": "猴",
+    "goat": "羊",
+    "horse": "馬",
+    "snake": "蛇"
+  },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
   },
@@ -105,6 +119,7 @@
     "quickSelection": "快速選號",
     "tensDigits": "十位數 (頭數)",
     "singleDigit": "個位數 (尾數)",
+    "zodiac": "生肖",
     "sumDigits": "十位數與個位數相加",
     "sumOdd": "總和單",
     "sumEven": "總和雙",
