@@ -159,6 +159,12 @@
     "sendBets": "送出注單",
     "quancheBiggerThan": "大 ≥ 151",
     "quancheSmallerThan": "小 ≤ 149",
+    "temaBiggerThan": "大 25-48",
+    "temaSmallerThan": "小 01-24",
+    "sumBig": "合大",
+    "sumSmall": "合小",
+    "sumOdd": "合單",
+    "sumEven": "合雙",
     "oddNumber": "單數",
     "evenNumber": "雙數"
   }

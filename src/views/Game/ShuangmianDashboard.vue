@@ -21,15 +21,49 @@ const handleClearNumberPickers = () => {
 
     <!-- Inputs -->
     <div class="flex flex-1 flex-col bg-white py-[10px]">
-      <ShuangmianNumberPicker
-        title-color="wave-red"
-        :title-text="$t('shuangmianDashboard.quancheBiggerThan')"
-      />
+      <template v-if="gameStore.currentPlayId === 'QUANCHE'">
+        <ShuangmianNumberPicker
+          title-color="wave-red"
+          :title-text="$t('shuangmianDashboard.quancheBiggerThan')"
+        />
 
-      <ShuangmianNumberPicker
-        title-color="wave-blue"
-        :title-text="$t('shuangmianDashboard.quancheSmallerThan')"
-      />
+        <ShuangmianNumberPicker
+          title-color="wave-blue"
+          :title-text="$t('shuangmianDashboard.quancheSmallerThan')"
+        />
+      </template>
+
+      <template v-if="gameStore.currentPlayId === 'TEMA'">
+        <ShuangmianNumberPicker
+          title-color="wave-red"
+          :title-text="$t('shuangmianDashboard.temaBiggerThan')"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-blue"
+          :title-text="$t('shuangmianDashboard.temaSmallerThan')"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-red"
+          :title-text="$t('shuangmianDashboard.sumBig')"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-blue"
+          :title-text="$t('shuangmianDashboard.sumSmall')"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-red"
+          :title-text="$t('shuangmianDashboard.sumOdd')"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-blue"
+          :title-text="$t('shuangmianDashboard.sumEven')"
+        />
+      </template>
 
       <ShuangmianNumberPicker
         title-color="wave-red"
