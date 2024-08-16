@@ -38,9 +38,9 @@ const getBallStyles = (number: number): StyleValue => {
 
 const getPlayButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
   if (id === currentId) {
-    return 'border border-main-400'
+    return 'border-main-400'
   } else {
-    return 'border border-transparent'
+    return 'border-transparent'
   }
 }
 </script>
@@ -52,7 +52,7 @@ const getPlayButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
         <div
           v-for="playType in PLAY_NAV_LIST"
           :key="playType.id"
-          class="cursor-pointer rounded-[20px] px-[12px] py-[4px] text-txt-base-dark hover:bg-[#5E5E5E] hover:text-white"
+          class="cursor-pointer rounded-[20px] border px-[12px] py-[4px] text-txt-base-dark hover:bg-[#5E5E5E] hover:text-white"
           :class="getPlayButtonClass(playType.id, gameStore.currentPlayId)"
           @click="gameStore.currentPlayId = playType.id"
         >
