@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { ballColorSets, PLAY_NAV_LIST } from '@/utils/constants'
@@ -16,31 +16,31 @@ const specialBallNumber = ref(45)
 const specialZodiacAnimal = ref('豬')
 const gameTypeShort = ref('六和')
 
-const ballColor = (number: number) => {
+const getBallStyles = (number: number): StyleValue => {
+  let borderColor, backgroundColor
+
   if (ballColorSets.red.has(number)) {
-    return 'txt-attention'
+    backgroundColor = '#FE314D'
+    borderColor = '#FF7171'
   } else if (ballColorSets.blue.has(number)) {
-    return 'wave-blue'
+    backgroundColor = '#3F78CE'
+    borderColor = '#4A9BF9'
   } else {
-    return 'wave-green'
+    backgroundColor = '#3EA887'
+    borderColor = '#60B39F'
+  }
+
+  return {
+    borderColor,
+    backgroundColor,
   }
 }
 
-const ballBorderColor = (number: number) => {
-  if (ballColorSets.red.has(number)) {
-    return '#FF7171'
-  } else if (ballColorSets.blue.has(number)) {
-    return '#4A9BF9'
-  } else {
-    return '#60B39F'
-  }
-}
-
-const playButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
+const getPlayButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
   if (id === currentId) {
     return 'border border-main-400'
   } else {
-    return ''
+    return 'border border-transparent'
   }
 }
 </script>
@@ -53,8 +53,7 @@ const playButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
           v-for="playType in PLAY_NAV_LIST"
           :key="playType.id"
           class="cursor-pointer rounded-[20px] px-[12px] py-[4px] text-txt-base-dark hover:bg-[#5E5E5E] hover:text-white"
-          :class="playButtonClass(playType.id, gameStore.currentPlayId)"
-          to="/game-1"
+          :class="getPlayButtonClass(playType.id, gameStore.currentPlayId)"
           @click="gameStore.currentPlayId = playType.id"
         >
           {{ playType.title }}
@@ -68,21 +67,20 @@ const playButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
         <div
           class="flex flex-col items-start justify-center gap-[2px] font-[Arial] text-[10px] font-[700]"
         >
-          {{ $t('play.gameResults') }}
+          {{ $t('playNav.gameResults') }}
           <div class="flex flex-row font-[700]">
             {{ gameTypeShort }}
             <div class="mx-0.5 font-[700] text-[#FDFFAB]">
               {{ gameInfo?.span?.code }}
             </div>
-            {{ $t('play.span') }}
+            {{ $t('playNav.span') }}
           </div>
         </div>
         <div class="flex items-center gap-[10px] font-noto-sans-tc text-[12px]">
           <div v-for="(number, index) in ballNumbers" :key="number" class="flex flex-row">
             <div
               class="flex h-[18px] w-[19px] items-center justify-center rounded-full border px-[1px] py-[3px] font-[900]"
-              :class="`bg-${ballColor(number)}`"
-              :style="{ borderColor: ballBorderColor(number) }"
+              :style="getBallStyles(number)"
             >
               {{ padLeadingZero(number, 2) }}
             </div>
@@ -95,8 +93,7 @@ const playButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
           <div class="flex flex-row">
             <div
               class="flex h-[18px] w-[19px] items-center justify-center rounded-full border px-[1px] py-[3px] font-[900]"
-              :class="`bg-${ballColor(specialBallNumber)}`"
-              :style="{ borderColor: ballBorderColor(specialBallNumber) }"
+              :style="getBallStyles(specialBallNumber)"
             >
               {{ padLeadingZero(specialBallNumber, 2) }}
             </div>
