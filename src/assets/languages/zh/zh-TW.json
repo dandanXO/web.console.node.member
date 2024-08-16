@@ -50,6 +50,10 @@
     "PEIBI": "配比",
     "SHUANGMIAN": "雙面"
   },
+  "playNav": {
+    "gameResults": "開獎結果",
+    "span": "期"
+  },
   "zodiac": {
     "dragon": "龍",
     "rabbit": "兔",
