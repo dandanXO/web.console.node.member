@@ -16,6 +16,9 @@ const handleClearNumberPickers = () => {
         <template v-if="gameStore.currentPlayId === 'QUANCHE'">
           {{ $t('shuangmianDashboard.quancheTitle') }}
         </template>
+        <template v-if="gameStore.currentPlayId === 'TEMA'">
+          {{ $t('shuangmianDashboard.temaTitle') }}
+        </template>
       </div>
     </div>
 
