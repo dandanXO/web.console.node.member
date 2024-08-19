@@ -55,13 +55,13 @@ const sumSelectionList = [
 
 const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   if (selectType === QuickSelectionType.red) {
-    return 'text-wave-red'
+    return 'text-wave-red hover:bg-wave-red'
   } else if (selectType === QuickSelectionType.blue) {
-    return 'text-wave-blue'
+    return 'text-wave-blue hover:bg-wave-blue'
   } else if (selectType === QuickSelectionType.green) {
-    return 'text-wave-green'
+    return 'text-wave-green hover:bg-wave-green'
   } else {
-    return 'text-txt-card-base'
+    return 'text-txt-card-base hover:bg-main-700'
   }
 }
 
@@ -307,7 +307,7 @@ const handleAddUnitsButtonClick = () => {
         <div
           v-for="item in quickSelectionList"
           :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] hover:bg-main-700 hover:text-white"
+          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] hover:text-white"
           :class="getQuickSelectClasses(item as QuickSelectionType)"
           @click="handleAddQuickSelection(item as QuickSelectionType)"
         >
