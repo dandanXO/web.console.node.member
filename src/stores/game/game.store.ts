@@ -3,13 +3,15 @@ import { defineStore } from 'pinia'
 import { useRoute } from 'vue-router'
 
 import {
+  ErrorCode,
+  UserCategory,
   type GameInfo,
   type SocketResponseData,
   type MainPlayType,
-  ErrorCode,
-  UserCategory,
+  type GameTypeId,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
+import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
 
 interface RetainRateInfo {
   rate: number
@@ -46,8 +48,9 @@ export const useGameStore = defineStore('game', () => {
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
   const currentGameId = ref()
-  const currentPlayId = ref<MainPlayType>('QUANCHE') // TODO: Dynamically set from PlayNav
+  const currentPlayId = ref<MainPlayType>('QUANCHE')
   const currentSpanId = ref()
+  const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
 
   const socketStore = useSocketStore()
   const authStore = useAuthStore()
@@ -88,6 +91,15 @@ export const useGameStore = defineStore('game', () => {
       }
     })
 
+    // WS: 02.04
+    socketStore.on('RSP.GET.game', (data: SocketResponseData<{ game: GameInfo }>) => {
+      if (data.err === ErrorCode.success) {
+        if (data.msg.game.data?.numbers.length) {
+          currentGameNumbersCount.value = data.msg.game.data?.numbers.length
+        }
+      }
+    })
+
     // WS: 00.02
     socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
       /**
@@ -105,6 +117,18 @@ export const useGameStore = defineStore('game', () => {
       data: {
         query: {
           fields: 'span', // 需要 span 資訊以展示遊戲細節數據 (e.g., 開關盤狀態 & 時間...etc.)
+        },
+      },
+    })
+  }
+
+  const getGameFromWs = (gameId: GameTypeId) => {
+    // WS: 02.04
+    socketStore.emit({
+      action: 'REQ.GET.game',
+      data: {
+        route: {
+          game_id: gameId,
         },
       },
     })
@@ -217,6 +241,17 @@ export const useGameStore = defineStore('game', () => {
   }
 
   watch(
+    currentGameId,
+    (newGameId) => {
+      getGameFromWs(newGameId)
+    },
+    {
+      immediate: true,
+    },
+  )
+
+  // FIXME: Remove after test phase
+  watch(
     numberPickerBetsMap,
     (newMap) => {
       console.log(
@@ -227,6 +262,7 @@ export const useGameStore = defineStore('game', () => {
     { deep: true },
   )
 
+  // FIXME: Remove after test phase
   watch(
     betsMap,
     (newBetsMap) => {
@@ -250,6 +286,7 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentPlayId,
     currentSpanId,
+    currentGameNumbersCount,
     bindEvents,
     getGamesFromWs,
     subscribeGamesFromWs,

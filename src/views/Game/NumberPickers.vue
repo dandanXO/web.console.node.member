@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
-import { DEFAULT_BALLS_COUNT } from '@/utils/constants'
 import { useGameStore } from '@/stores'
 import NumberPicker from './NumberPicker.vue'
 
@@ -14,7 +13,7 @@ const gridHeaderStyle = computed<StyleValue>(() => ({
 }))
 
 const gridCellsStyle = computed<StyleValue>(() => {
-  const rowsCount = Math.ceil(DEFAULT_BALLS_COUNT / DEFAULT_COLS_COUNT)
+  const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
   return {
     gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))`,
   }
@@ -59,7 +58,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :style="gridCellsStyle"
     >
       <div
-        v-for="index in DEFAULT_BALLS_COUNT"
+        v-for="index in gameStore.currentGameNumbersCount"
         :key="index"
         class="flex items-center justify-center text-white"
       >

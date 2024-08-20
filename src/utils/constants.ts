@@ -10,7 +10,7 @@ export const playIdMap = {
   QUANCHE: 'QUANCHE', // 全車
 }
 
-export const DEFAULT_BALLS_COUNT = 49
+export const DEFAULT_NUMBERS_COUNT = 49
 
 export const zodiacSets = {
   dragon: new Set([1, 13, 25, 37, 49]),

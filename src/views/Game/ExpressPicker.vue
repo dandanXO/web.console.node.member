@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia'
 
 import { QuickSelectionType, ZodiacType } from '@/types'
 import { useGameStore } from '@/stores'
-import { ballColorSets, DEFAULT_BALLS_COUNT, zodiacSets } from '@/utils/constants'
+import { ballColorSets, zodiacSets } from '@/utils/constants'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
@@ -17,7 +17,8 @@ const {
   clearSelectedNumbers,
   addSelectedNumbers,
 } = gameStore
-const { numberPickerBetsMap, minBetUnits, maxBetUnits, isCashGame } = storeToRefs(gameStore)
+const { numberPickerBetsMap, minBetUnits, maxBetUnits, isCashGame, currentGameNumbersCount } =
+  storeToRefs(gameStore)
 
 const expressEnterNumber = ref()
 const expressEnterUnits = ref()
@@ -226,7 +227,7 @@ const handleAddUnitsButtonClick = () => {
           placeholder="0"
           @keydown="preventNonNumberKeyDown"
           min="1"
-          :max="DEFAULT_BALLS_COUNT"
+          :max="currentGameNumbersCount"
           step="1"
         />
 
