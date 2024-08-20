@@ -258,7 +258,7 @@ const handleAddUnitsButtonClick = () => {
         <div
           v-for="item in 5"
           :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
+          class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
           @click="handleAddTensDigitsQuickSelection(item - 1)"
         >
           {{ item - 1 }}
@@ -276,7 +276,7 @@ const handleAddUnitsButtonClick = () => {
         <div
           v-for="item in 10"
           :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
+          class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
           @click="handleAddSingleDigitQuickSelection(item - 1)"
         >
           {{ item - 1 }}
@@ -294,7 +294,7 @@ const handleAddUnitsButtonClick = () => {
         <div
           v-for="item in zodiacList"
           :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
+          class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
           @click="handleAddZodiacSelection(item as ZodiacType)"
         >
           {{ $t(`zodiac.${item}`) }}
@@ -312,7 +312,7 @@ const handleAddUnitsButtonClick = () => {
         <div
           v-for="item in quickSelectionList"
           :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] hover:text-white"
+          class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] hover:text-white"
           :class="getQuickSelectClasses(item as QuickSelectionType)"
           @click="handleAddQuickSelection(item as QuickSelectionType)"
         >
@@ -331,7 +331,7 @@ const handleAddUnitsButtonClick = () => {
         <div
           v-for="item in sumSelectionList"
           :key="item"
-          class="flex h-[30px] w-fit cursor-pointer items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
+          class="flex h-[30px] w-fit cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
           @click="handleAddSumDigitsQuickSelection(item)"
         >
           {{ item }}
