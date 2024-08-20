@@ -72,7 +72,9 @@ const handleAddTensDigitsQuickSelection = (digit: number) => {
   const arr = []
 
   for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
-    arr.push(num)
+    if (num <= currentGameNumbersCount.value) {
+      arr.push(num)
+    }
   }
 
   addSelectedNumbers(arr)
@@ -84,7 +86,7 @@ const handleAddSingleDigitQuickSelection = (digit: number) => {
   const arr = []
   let num = digit === 0 ? 10 : digit
 
-  while (num < 50) {
+  while (num <= currentGameNumbersCount.value) {
     arr.push(num)
     num += 10
   }
@@ -96,7 +98,8 @@ const handleAddZodiacSelection = (zodiac: ZodiacType) => {
   clearSelectedNumbers()
 
   const arr = []
-  arr.push(...zodiacSets[zodiac])
+  const zodiacArr = [...zodiacSets[zodiac]].filter((num) => num <= currentGameNumbersCount.value)
+  arr.push(...zodiacArr)
 
   addSelectedNumbers(arr)
 }
@@ -107,44 +110,45 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
   const arr = []
 
   switch (selectType) {
-    case QuickSelectionType.red: {
-      arr.push(...ballColorSets.red)
-      break
-    }
-    case QuickSelectionType.blue: {
-      arr.push(...ballColorSets.blue)
-      break
-    }
+    case QuickSelectionType.red:
+    case QuickSelectionType.blue:
     case QuickSelectionType.green: {
-      arr.push(...ballColorSets.green)
+      const colorArr = [...ballColorSets[selectType]].filter(
+        (num) => num <= currentGameNumbersCount.value,
+      )
+      arr.push(...colorArr)
       break
     }
     case QuickSelectionType.all: {
-      for (let num = 1; num < 50; num++) {
+      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
         arr.push(num)
       }
       break
     }
     case QuickSelectionType.odd: {
-      for (let num = 1; num < 26; num++) {
+      for (let num = 1; num <= Math.ceil(currentGameNumbersCount.value / 2); num++) {
         arr.push(num * 2 - 1)
       }
       break
     }
     case QuickSelectionType.even: {
-      for (let num = 1; num < 25; num++) {
+      for (let num = 1; num <= Math.floor(currentGameNumbersCount.value / 2); num++) {
         arr.push(num * 2)
       }
       break
     }
     case QuickSelectionType.big: {
-      for (let num = 25; num < 50; num++) {
+      for (
+        let num = Math.ceil(currentGameNumbersCount.value / 2);
+        num <= currentGameNumbersCount.value;
+        num++
+      ) {
         arr.push(num)
       }
       break
     }
     case QuickSelectionType.small: {
-      for (let num = 1; num < 25; num++) {
+      for (let num = 1; num <= Math.floor(currentGameNumbersCount.value / 2); num++) {
         arr.push(num)
       }
       break
@@ -161,7 +165,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
 
   switch (name) {
     case t('expressPicker.sumOdd'): {
-      for (let num = 1; num < 50; num++) {
+      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
         if (getDigitsSum(num) % 2 !== 0) {
           arr.push(num)
         }
@@ -169,7 +173,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
       break
     }
     case t('expressPicker.sumEven'): {
-      for (let num = 1; num < 50; num++) {
+      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
         if (getDigitsSum(num) % 2 === 0) {
           arr.push(num)
         }
@@ -177,7 +181,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
       break
     }
     case t('expressPicker.sumBig'): {
-      for (let num = 1; num < 50; num++) {
+      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
         if (getDigitsSum(num) > 6) {
           arr.push(num)
         }
@@ -185,7 +189,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
       break
     }
     case t('expressPicker.sumSmall'): {
-      for (let num = 1; num < 50; num++) {
+      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
         if (getDigitsSum(num) < 7) {
           arr.push(num)
         }
