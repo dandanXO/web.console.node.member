@@ -161,6 +161,120 @@ interface GameControlGroup {
   set?: PeibiSet[]
 }
 
+export interface PlayControlCommonOption {
+  enabled: boolean // true: 啟用, false: 停用 (封號)
+  amount: string // 風險限額
+}
+
+export interface PlayControlRetainOption {
+  base: string
+  change0: string
+  change1: string
+}
+
+export interface PlayControlRewardOption {
+  base: string
+  change0: string
+  change1: string
+}
+
+// 此 interface 為前端渲染用介面
+export interface PlayControlRenderOption extends PlayControlCommonOption {
+  number: string // 球號
+  retain_rate?: PlayControlRetainOption
+  reward_rate?: PlayControlRewardOption
+}
+
+export interface StepData {
+  option: {
+    play: {
+      [key in DetailPlayType]?: {
+        CF0: {
+          number: {
+            [key: string]: PlayControlCommonOption
+          }
+        }
+        CF1: {
+          CTA: {
+            CGM: {
+              number: {
+                [key: string]: {
+                  retain_rate: PlayControlRetainOption
+                }
+              }
+            }
+            CGS: {
+              number: {
+                [key: string]: {
+                  retain_rate: PlayControlRetainOption
+                }
+              }
+            }
+          }
+          CTB: {
+            CGM: {
+              number: {
+                [key: string]: {
+                  retain_rate: PlayControlRetainOption
+                }
+              }
+            }
+            CGS: {
+              number: {
+                [key: string]: {
+                  retain_rate: PlayControlRetainOption
+                }
+              }
+            }
+          }
+        }
+        CF2: {
+          CTA: {
+            CGM: {
+              number: {
+                [key: string]: {
+                  reward_rate: PlayControlRewardOption
+                }
+              }
+            }
+            CGS: {
+              number: {
+                [key: string]: {
+                  reward_rate: PlayControlRewardOption
+                }
+              }
+            }
+          }
+          CTB: {
+            CGM: {
+              number: {
+                [key: string]: {
+                  reward_rate: PlayControlRewardOption
+                }
+              }
+            }
+            CGS: {
+              number: {
+                [key: string]: {
+                  reward_rate: PlayControlRewardOption
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export interface Step {
+  id: string
+  game_id: string
+  span_id: string
+  play_id: string
+  data: StepData
+}
+
 /**
  * CF = Control From
  * CF1 = Control From Mode 1，成本盤

@@ -9,6 +9,9 @@ import {
   type SocketResponseData,
   type MainPlayType,
   type GameTypeId,
+  type PlayControlRenderOption,
+  type Step,
+  type StepData,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
@@ -38,6 +41,9 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
+
+  // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
+  const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   const gameInfoList = ref<GameInfo[]>([])
   const retainRateInfoIndexMap = ref(new Map<number, RetainRateInfo>())
@@ -76,6 +82,39 @@ export const useGameStore = defineStore('game', () => {
     gameInfoList.value = games
   }
 
+  const setPlayControlRenderOptionMap = (data: StepData) => {
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
+      return
+
+    const playData = data.option.play[currentPlayId.value]
+    if (!playData) return
+
+    playControlRenderOptionMap.value.clear()
+
+    Object.entries(playData.CF0.number).forEach(([key, value]) => {
+      playControlRenderOptionMap.value.set(key, {
+        number: key,
+        enabled: value.enabled,
+        amount: value.amount,
+      })
+    })
+
+    const controlModeData =
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+        .number
+    if (controlModeData) {
+      Object.entries(controlModeData).forEach(([key, value]) => {
+        const existingData = playControlRenderOptionMap.value.get(key)
+        if (existingData) {
+          playControlRenderOptionMap.value.set(key, {
+            ...existingData,
+            ...value,
+          })
+        }
+      })
+    }
+  }
+
   const bindEvents = () => {
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -99,6 +138,15 @@ export const useGameStore = defineStore('game', () => {
         }
       }
     })
+
+    // WS: 04.02
+    socketStore.on('RSP.GET.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
+      if (data.err === ErrorCode.success) {
+        setPlayControlRenderOptionMap(data.msg.step.data)
+      }
+    })
+
+    // TODO: Add 04.02 PUSH handling
 
     // WS: 00.02
     socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -129,6 +177,19 @@ export const useGameStore = defineStore('game', () => {
       data: {
         route: {
           game_id: gameId,
+        },
+      },
+    })
+  }
+
+  const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
+    // WS: 04.02
+    socketStore.emit({
+      action: 'REQ.GET.game.span.step.play',
+      data: {
+        route: {
+          game_id: gameId,
+          play_id: playId,
         },
       },
     })
@@ -250,6 +311,10 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
+  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
+    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
+  })
+
   // FIXME: Remove after test phase
   watch(
     numberPickerBetsMap,
@@ -289,6 +354,7 @@ export const useGameStore = defineStore('game', () => {
     currentGameNumbersCount,
     bindEvents,
     getGamesFromWs,
+    getGamePlayStep,
     subscribeGamesFromWs,
     postCurrentBetsToWs,
     clearSelectedNumbers,
