@@ -5,7 +5,13 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import { authenticate } from '@/api'
-import { type UserCredentials, type UserInfo } from '@/types'
+import {
+  ControlMode,
+  ControlType,
+  ControlUserGroup,
+  type UserCredentials,
+  type UserInfo,
+} from '@/types'
 import { localStorageKeys } from '@/utils/constants'
 import { useSocketStore } from '@/stores'
 
@@ -17,6 +23,9 @@ export const useAuthStore = defineStore('auth', () => {
   const isLogin = computed<Boolean>(
     () => !!(Object.keys((userInfo.value as Object) || {}).length && authToken.value),
   )
+  const userControlMode = computed<ControlMode | undefined>(() => userInfo.value?.cf)
+  const userControlType = computed<ControlType | undefined>(() => userInfo.value?.ct)
+  const userControlGroup = computed<ControlUserGroup | undefined>(() => userInfo.value?.cg)
 
   // The url user was at before getting forced logout
   const returnUrl = ref('')
@@ -71,5 +80,15 @@ export const useAuthStore = defineStore('auth', () => {
     router.push({ name: 'login' })
   }
 
-  return { userInfo, authToken, isLogin, returnUrl, login, logout }
+  return {
+    userInfo,
+    authToken,
+    isLogin,
+    userControlMode,
+    userControlType,
+    userControlGroup,
+    returnUrl,
+    login,
+    logout,
+  }
 })
