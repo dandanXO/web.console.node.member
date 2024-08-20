@@ -339,6 +339,7 @@ export const useGameStore = defineStore('game', () => {
   return {
     betsMap,
     numberPickerBetsMap,
+    playControlRenderOptionMap,
     gameInfoList,
     retainRateInfoIndexMap,
     selectedNumbersSet,

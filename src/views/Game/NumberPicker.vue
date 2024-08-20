@@ -1,20 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import BigNumber from 'bignumber.js'
 
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 
-/**
- * TODO: Data needed from props
- * Index = 球號 number
- * retainRateInfo (rate: number, isModified: boolean)
- * maxBetCap of specific number
- * isLocked
- * isWarning
- */
 interface Props {
   number: number
 }
@@ -35,7 +28,51 @@ const {
   maxBetUnits,
   minBetUnits,
   isCashGame,
+  playControlRenderOptionMap,
 } = storeToRefs(gameStore)
+
+const rewardRateObj = computed(
+  () => playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.reward_rate,
+)
+
+const retainRateObj = computed(
+  () => playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.retain_rate,
+)
+
+const rewardRate = computed<string>(() => {
+  if (!rewardRateObj.value) return ''
+
+  const base = new BigNumber(rewardRateObj.value.base)
+  const change0 = new BigNumber(rewardRateObj.value.change0)
+  const change1 = new BigNumber(rewardRateObj.value.change1)
+
+  return base.plus(change0).plus(change1).toString()
+})
+
+const retainRate = computed<string>(() => {
+  if (!retainRateObj.value) return ''
+
+  const base = new BigNumber(retainRateObj.value.base)
+  const change0 = new BigNumber(retainRateObj.value.change0)
+  const change1 = new BigNumber(retainRateObj.value.change1)
+
+  return base.plus(change0).plus(change1).toString()
+})
+
+const rateDisplayClasses = computed(() => {
+  if ((isCashGame.value && !rewardRateObj.value) || (!isCashGame.value && !retainRateObj.value))
+    return ''
+
+  const change1 = new BigNumber(
+    isCashGame.value ? rewardRateObj.value?.change1 || '0' : retainRateObj.value?.change1 || '0',
+  )
+
+  return change1.isZero()
+    ? 'text-wave-blue'
+    : change1.isPositive()
+      ? 'text-wave-red'
+      : 'text-wave-green'
+})
 
 const betUnits = computed(() => {
   const units = numberPickerBetsMap.value.get(props.number)
@@ -44,12 +81,6 @@ const betUnits = computed(() => {
   return units !== 0 ? units : undefined
 })
 
-// TODO: Data from WS format
-const retainRateInfo = computed(
-  () => retainRateInfoIndexMap.value.get(props.number) || { rate: 72.4, isModified: false },
-)
-// TODO: Data from WS format
-const oddsInfo = computed(() => ({ rate: 7.98, isModified: false }))
 const isSelected = computed(() => selectedNumbersSet.value.has(props.number))
 const isLocked = computed(() => lockedNumbersSet.value.has(props.number))
 const isWarning = computed(() => warningNumbersSet.value.has(props.number))
@@ -143,25 +174,12 @@ const handleInput = (e: Event) => {
       </div>
     </div>
 
-    <!-- 本金 -->
+    <!-- 本金 (信用版) or 賠率 (現金版) -->
     <div
       class="flex items-center justify-center p-1 text-[16px] font-[700]"
-      :class="
-        isCashGame
-          ? oddsInfo.isModified
-            ? `text-txt-attention`
-            : `text-wave-blue`
-          : retainRateInfo.isModified
-            ? `text-txt-attention`
-            : `text-wave-blue`
-      "
+      :class="rateDisplayClasses"
     >
-      <template v-if="isCashGame">
-        {{ oddsInfo.rate }}
-      </template>
-      <template v-else>
-        {{ retainRateInfo.rate }}
-      </template>
+      {{ isCashGame ? rewardRate : retainRate }}
     </div>
 
     <div class="ml-auto flex flex-col items-end gap-1 p-1">
