@@ -20,9 +20,7 @@ const gameStore = useGameStore()
 const { updateNumberPickerBet, toggleSelectedNumber } = gameStore
 const {
   numberPickerBetsMap,
-  retainRateInfoIndexMap,
   selectedNumbersSet,
-  lockedNumbersSet,
   warningNumbersSet,
   maxBetCap,
   maxBetUnits,
@@ -81,9 +79,11 @@ const betUnits = computed(() => {
   return units !== 0 ? units : undefined
 })
 
-const isSelected = computed(() => selectedNumbersSet.value.has(props.number))
-const isLocked = computed(() => lockedNumbersSet.value.has(props.number))
-const isWarning = computed(() => warningNumbersSet.value.has(props.number))
+const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
+const isLocked = computed<boolean>(
+  () => !playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.enabled,
+)
+const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
 // TODO: onBlur event callback for input tag formatting, remove later if not in use
 const formatUnits = () => {
@@ -125,7 +125,7 @@ const ballColor = computed<string>(() => {
 
 const containerBgColor = computed(() => {
   if (isLocked.value) {
-    return 'bg-[#A2A2A2]'
+    return 'bg-txt-attention-disable'
   } else if (isSelected.value) {
     return 'bg-txt-attention-light'
   } else {
@@ -157,6 +157,7 @@ const handleInput = (e: Event) => {
     <!-- 球號 -->
     <div
       class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
+      :class="isLocked ? 'pointer-events-none' : ''"
       @click="handleToggleNumber(number)"
     >
       <div
@@ -191,7 +192,7 @@ const handleInput = (e: Event) => {
       <!-- 下注單位 -->
       <div class="flex items-center font-[500] text-[#666666]">
         <input
-          class="input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="disabled:bg-bw-300 input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
           ref="inputRef"
@@ -202,6 +203,7 @@ const handleInput = (e: Event) => {
           :min="minBetUnits"
           :max="maxBetUnits"
           :step="minBetUnits"
+          :disabled="isLocked"
         />
         <template v-if="!isCashGame">
           {{ $t('numberPicker.creditGameUnit') }}
