@@ -37,6 +37,7 @@ export const useGameStore = defineStore('game', () => {
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
   const currentGameId = ref()
+  const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>('QUANCHE')
   const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
@@ -117,6 +118,7 @@ export const useGameStore = defineStore('game', () => {
     socketStore.on('RSP.GET.game', (data: SocketResponseData<{ game: GameInfo }>) => {
       if (data.err === ErrorCode.success) {
         if (data.msg.game.data?.numbers.length) {
+          currentGameInfo.value = data.msg.game
           currentGameNumbersCount.value = data.msg.game.data?.numbers.length
         }
       }
@@ -188,7 +190,7 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const postCurrentBetsToWs = ({ isTest = false }: { isTest: boolean }) => {
+  const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     const slips: Slip[] = []
     betsMap.value.forEach((unit, number) => {
       slips.push({
@@ -333,6 +335,7 @@ export const useGameStore = defineStore('game', () => {
     minBetUnits,
     isCashGame,
     currentGameId,
+    currentGameInfo,
     currentPlayId,
     currentSpanId,
     currentGameNumbersCount,
