@@ -90,10 +90,9 @@ const handleClearNumberPickers = () => {
         {{ $t('shuangmianDashboard.clearAll') }}
       </button>
 
-      <!-- TODO: Add sendBet function -->
       <button
         class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
-        @click="() => {}"
+        @click="gameStore.postCurrentBetsToWs({ isTest: true })"
       >
         {{ $t('shuangmianDashboard.sendBets') }}
       </button>
