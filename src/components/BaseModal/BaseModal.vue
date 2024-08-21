@@ -38,8 +38,8 @@ defineExpose({
       class="modal-box px-[20px] py-[10px] text-[14px] font-[400] text-txt-card-base"
       v-bind="$attrs"
     >
-      <div class="mb-[10px] flex items-center">
-        <div class="flex items-center text-[16px] font-bold leading-[30px] text-txt-card-tit">
+      <div class="relative mb-[10px] flex items-center">
+        <div class="text-txt-card-title flex items-center text-[16px] font-bold leading-[30px]">
           <slot name="title">{{ title }}</slot>
         </div>
         <img

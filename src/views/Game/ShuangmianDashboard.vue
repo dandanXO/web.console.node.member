@@ -1,11 +1,39 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+
 import { useGameStore } from '@/stores'
+import BaseModal from '@/components/BaseModal'
+import { type GameInfo } from '@/types'
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 
 const gameStore = useGameStore()
 
+const betConfirmModal = ref<InstanceType<typeof BaseModal> | null>(null)
+
+const gameInfo = computed<GameInfo | undefined>(() => {
+  return gameStore.gameInfoList.find((game) => game.id === gameStore.currentGameId)
+})
+
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
+}
+
+const handleSendBet = () => {
+  gameStore.postCurrentBetsToWs({ isTest: true })
+
+  /**
+   * TODO:
+   * 開啟 modal 的事件應該監聽於 WS RSP:
+   *
+   * RSP 成功 show confirm modal;
+   * RSP 失敗 show error modal.
+   */
+  betConfirmModal.value?.showModal()
+}
+
+const handleConfirmBet = () => {
+  // TODO: uncomment after test phase
+  // gameStore.postCurrentBetsToWs()
 }
 </script>
 <template>
@@ -92,10 +120,117 @@ const handleClearNumberPickers = () => {
 
       <button
         class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
-        @click="gameStore.postCurrentBetsToWs({ isTest: true })"
+        @click="handleSendBet"
       >
         {{ $t('shuangmianDashboard.sendBets') }}
       </button>
     </div>
+
+    <BaseModal
+      ref="betConfirmModal"
+      :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
+      show-close-button
+      @onConfirmModal="handleConfirmBet"
+      @onCloseModal="betConfirmModal?.close()"
+      class="min-w-[500px]"
+    >
+      <template v-slot:title>
+        <div
+          class="absolute bottom-[-10px] left-[-20px] right-[-20px] border-b border-[#ECECEC]"
+        ></div>
+        <div class="flex items-center text-[16px] font-[700]">
+          {{ gameStore.currentGameInfo?.name }}
+          <span class="px-[5px] text-[16px] font-[700] text-wave-blue">
+            {{ gameStore.currentGameInfo?.span?.code }}
+          </span>
+          {{ $t('shuangmianDashboard.span') }}
+        </div>
+      </template>
+
+      <!-- TODO: 一個玩法一個 Row (make into SFC), v-for -->
+      <div class="mb-[15px] mt-[30px] flex flex-col">
+        <!-- TODO: From WS -->
+        <div class="text-txt-card-title text-[14px] font-[700]">號碼 - 特碼</div>
+
+        <!-- TODO: v-for from WS -->
+        <div class="grid w-full grid-cols-2 content-between items-center justify-between">
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">06</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">07</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">13</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">22</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">28</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">37</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">45</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+          <div class="flex items-center gap-[5px] p-[5px]">
+            <span class="text-[15px] font-[700] text-wave-blue">49</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
+            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+          </div>
+        </div>
+
+        <!-- TODO: Conditional divider if not the end of orders list -->
+      </div>
+
+      <!-- 總覽 -->
+      <div
+        class="font-arial mx-[-20px] flex items-center justify-center bg-bw-100 px-4 py-2 text-[15px] font-[700]"
+      >
+        <div class="text-txt-card-title font-[700]">
+          {{ $t('shuangmianDashboard.slipsCount') }}
+        </div>
+        <div
+          class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
+        ></div>
+        <!-- TODO: Data from WS -->
+        <div class="font-[700] text-wave-blue">3</div>
+
+        <div class="text-txt-card-title ml-auto font-[700]">
+          {{ $t('shuangmianDashboard.betAmount') }}
+        </div>
+        <div
+          class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
+        ></div>
+        <!-- TODO: Data from WS -->
+        <div class="font-[700] text-wave-red">14400</div>
+      </div>
+    </BaseModal>
+
+    <!-- TODO: With error version modal -->
   </div>
 </template>

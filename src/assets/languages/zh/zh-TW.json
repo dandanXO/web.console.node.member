@@ -171,6 +171,14 @@
     "sumOdd": "合單",
     "sumEven": "合雙",
     "oddNumber": "單數",
-    "evenNumber": "雙數"
+    "evenNumber": "雙數",
+    "betConfirm": "確認投注",
+    "span": "期",
+    "slipsCount": "筆數",
+    "betAmount": "投注"
+  },
+  "modal": {
+    "cancel": "取消",
+    "confirm": "確認"
   }
 }
