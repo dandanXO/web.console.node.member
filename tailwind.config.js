@@ -36,6 +36,7 @@ export default {
       fontFamily: {
         roboto: ['Roboto'],
         'noto-sans-tc': ['Noto Sans TC'],
+        arial: ['Arial'],
       },
     },
   },
