@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 interface Props {
   title?: string
   closeButtonText?: string
@@ -30,7 +34,10 @@ defineExpose({
 </script>
 <template>
   <dialog ref="dialogRef" class="modal">
-    <div class="modal-box px-[20px] py-[10px] text-[14px] font-[400] text-txt-card-base">
+    <div
+      class="modal-box px-[20px] py-[10px] text-[14px] font-[400] text-txt-card-base"
+      v-bind="$attrs"
+    >
       <div class="mb-[10px] flex items-center">
         <div class="flex items-center text-[16px] font-bold leading-[30px] text-txt-card-tit">
           <slot name="title">{{ title }}</slot>
@@ -54,7 +61,7 @@ defineExpose({
         </button>
         <!-- TODO: Make into SFC (PillButton) -->
         <button
-          class="btn h-fit min-h-[30px] rounded-[20px] border-main-700 bg-main-400 px-[20px] py-[5px] text-[12px] font-[700] text-white hover:border-main-700 hover:bg-main-400"
+          class="btn h-fit min-h-[30px] rounded-[20px] border-main-700 bg-main-700 px-[20px] py-[5px] text-[13px] font-[700] text-white hover:border-main-700 hover:bg-main-400"
           @click="emit('onConfirmModal')"
         >
           {{ confirmButtonText || $t('modal.confirm') }}
