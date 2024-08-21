@@ -5,23 +5,19 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { type GameInfo } from '@/types'
 
 const gameStore = useGameStore()
 
-const gameInfo = computed<GameInfo | undefined>(() => {
-  return gameStore.gameInfoList.find((game) => game.id === gameStore.currentGameId)
-})
-
 const countDownTime = computed(() => {
-  if (!gameInfo.value?.span) return 0
+  if (!gameStore.currentGameInfo?.span) return 0
 
-  if (gameInfo.value?.span?.status === SpanStatus.opened) {
+  if (gameStore.currentGameInfo?.span?.status === SpanStatus.opened) {
     const timeDiff =
-      Date.parse(gameInfo.value?.span?.closed_at) - Date.parse(gameInfo.value?.span?.opened_at)
+      Date.parse(gameStore.currentGameInfo?.span?.closed_at) -
+      Date.parse(gameStore.currentGameInfo?.span?.opened_at)
     return timeDiff
   } else {
-    const timeDiff = Date.parse(gameInfo.value?.span?.opened_at) - Date.now()
+    const timeDiff = Date.parse(gameStore.currentGameInfo?.span?.opened_at) - Date.now()
     return timeDiff
   }
 })
@@ -85,22 +81,24 @@ const countDownTime = computed(() => {
 
     <div class="ml-auto flex flex-col gap-[5px] font-noto-sans-tc text-white">
       <div class="flex flex-row items-center justify-between">
-        <div class="text-[20px] font-[700] leading-[29px] tracking-[1px]">{{ gameInfo?.name }}</div>
+        <div class="text-[20px] font-[700] leading-[29px] tracking-[1px]">
+          {{ gameStore.currentGameInfo?.name }}
+        </div>
         <div class="rounded-[20px] bg-wave-red px-2.5 py-0.5 text-[13px] tracking-[0.65px]">
-          {{ gameInfo?.span?.code + $t('gameNav.span') }}
+          {{ gameStore.currentGameInfo?.span?.code + $t('gameNav.span') }}
         </div>
       </div>
       <div class="flex flex-row">
         <div class="rounded-l-[20px] bg-wave-red px-[15px] py-0.5 text-[14px] tracking-[0.7px]">
           {{
-            gameInfo?.span?.status === SpanStatus.opened
+            gameStore.currentGameInfo?.span?.status === SpanStatus.opened
               ? $t('gameNav.opened')
               : $t('gameNav.closed')
           }}
         </div>
         <div class="rounded-r-[20px] bg-[#555] px-[15px] py-0.5 text-[14px] tracking-[0.7px]">
           {{
-            gameInfo?.span?.status === SpanStatus.opened
+            gameStore.currentGameInfo?.span?.status === SpanStatus.opened
               ? $t('gameNav.tillClose')
               : $t('gameNav.tillOpen')
           }}
