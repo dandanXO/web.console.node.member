@@ -12,28 +12,12 @@ import {
   type PlayControlRenderOption,
   type Step,
   type StepData,
+  type Slip,
+  type Order,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
-
-interface RetainRateInfo {
-  rate: number
-  isModified: boolean
-}
-
-interface SlipInfo {
-  play_id: string
-  data: {
-    number: string
-    unit: string
-  }
-}
-
-interface BetInfo {
-  game_id: string
-  span_id: string
-  slips: SlipInfo[]
-}
+import { padLeadingZero } from '@/utils/numbers'
 
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
@@ -204,19 +188,19 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const postCurrentBetsToWs = (betInfo?: BetInfo) => {
-    const slips: SlipInfo[] = []
+  const postCurrentBetsToWs = ({ isTest = false }: { isTest: boolean }) => {
+    const slips: Slip[] = []
     betsMap.value.forEach((unit, number) => {
       slips.push({
         play_id: currentPlayId.value,
         data: {
-          number: String(number),
-          unit: String(unit),
+          number: padLeadingZero(number, 2),
+          ...(isCashGame.value ? { amount: String(unit) } : { unit: String(unit) }),
         },
       })
     })
 
-    const order: BetInfo = {
+    const order: Order = {
       game_id: currentGameId.value,
       span_id: currentSpanId.value,
       slips,
@@ -226,10 +210,12 @@ export const useGameStore = defineStore('game', () => {
     socketStore.emit({
       action: 'REQ.POST.bet',
       data: {
-        order,
+        test: isTest,
+        orders: [order],
       },
     })
 
+    // FIXME: 成功才清除
     clearBets()
   }
 

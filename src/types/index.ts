@@ -406,3 +406,18 @@ export type DetailPlayType =
   | '10BUZHONG' // 十不中
   | '11BUZHONG' // 十一不中
   | '12BUZHONG' // 十二不中
+
+export interface Slip {
+  play_id: string
+  data: {
+    number: string
+    amount?: string // 現金版 Cash game
+    unit?: string // 信用版 Credit game
+  }
+}
+
+export interface Order {
+  game_id: string
+  span_id: string
+  slips: Slip[]
+}
