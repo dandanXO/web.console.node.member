@@ -267,7 +267,7 @@ onMounted(() => {
       </template>
 
       <div
-        v-for="betError in gameStore.testBetErrorList"
+        v-for="betError in gameStore.testBetErrors"
         :key="betError.code"
         class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
       >

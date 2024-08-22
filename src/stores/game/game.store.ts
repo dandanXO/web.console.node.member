@@ -25,10 +25,7 @@ export const useGameStore = defineStore('game', () => {
   const betsMap = ref(new Map<number, number>())
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
-  const testBetErrorMap = ref(new Map<number, string[]>())
-
-  // 用以展示測試注單錯誤的列表, 透過 testBetErrorMap 轉換而來
-  const testBetErrorList = ref<{ code: number; numbers: string[] }[]>([])
+  const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
@@ -105,34 +102,25 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const generateTestBetErrorMap = (orders: Order[]) => {
-    testBetErrorMap.value.clear()
+  const generateTestBetErrors = (orders: Order[]) => {
+    const errorMap = new Map<number, string[]>()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
         if (slip.error) {
           const errorCode = slip.error.code
-          const existingErrors = testBetErrorMap.value.get(errorCode) || []
+          const existingErrors = errorMap.get(errorCode) || []
           slip.data?.data?.number &&
-            testBetErrorMap.value.set(errorCode, [...existingErrors, slip.data.data.number].sort())
+            errorMap.set(errorCode, [...existingErrors, slip.data.data.number])
         }
       })
     })
-  }
 
-  // Update testBetErrorList when testBetErrorMap changes
-  watch(
-    testBetErrorMap,
-    (newMap) => {
-      testBetErrorList.value = Object.entries(Object.fromEntries(newMap)).map(([key, value]) => ({
-        code: +key,
-        numbers: value,
-      }))
-    },
-    {
-      deep: true,
-    },
-  )
+    testBetErrors.value = Array.from(errorMap.entries()).map(([code, numbers]) => ({
+      code,
+      numbers: numbers.sort(),
+    }))
+  }
 
   const bindEvents = () => {
     // WS: 02.03
@@ -165,7 +153,7 @@ export const useGameStore = defineStore('game', () => {
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
           if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            generateTestBetErrorMap(data.msg.orders)
+            generateTestBetErrors(data.msg.orders)
           } else if (data.err === ErrorCode.success) {
             // Generate success render list
           }
@@ -396,7 +384,7 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     betsMap,
-    testBetErrorList,
+    testBetErrors,
     numberPickerBetsMap,
     playControlRenderOptionMap,
     gameInfoList,
