@@ -175,7 +175,8 @@
     "betConfirm": "確認投注",
     "span": "期",
     "slipsCount": "筆數",
-    "betAmount": "投注"
+    "betAmount": "投注",
+    "betHint": "下注提示"
   },
   "modal": {
     "cancel": "取消",

@@ -8,12 +8,13 @@ import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 const gameStore = useGameStore()
 
 const betConfirmModal = ref<InstanceType<typeof BaseModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
 }
 
-const handleSendBet = () => {
+const handleTestConfirmBet = () => {
   gameStore.postCurrentBetsToWs({ isTest: true })
 
   /**
@@ -226,6 +227,52 @@ const handleConfirmBet = () => {
       </div>
     </BaseModal>
 
-    <!-- TODO: With error version modal -->
+    <BaseModal
+      ref="betErrorModal"
+      show-close-button
+      :show-cancel-button="false"
+      @onConfirmModal="betErrorModal?.close()"
+      class="min-w-[500px]"
+    >
+      <template v-slot:title>
+        <div
+          class="absolute bottom-[-10px] left-[-20px] right-[-20px] border-b border-[#ECECEC]"
+        ></div>
+        <div class="flex items-center text-[16px] font-[700]">
+          <img
+            src="/src/assets/images/warning-icon.svg"
+            alt="Warning"
+            class="mr-[8px] h-[20px] w-[20px]"
+          />
+          {{ $t('shuangmianDashboard.betHint') }}
+        </div>
+      </template>
+
+      <!-- TODO: 一個玩法一個 Row (make into SFC), v-for -->
+      <div class="mb-[15px] mt-[30px] flex flex-col gap-[5px]">
+        <!-- TODO: From WS -->
+        <div class="text-txt-card-title text-[14px] font-[700]">單筆限額錯誤</div>
+
+        <div class="text-[14px]] flex items-center gap-[5px]">
+          球號
+
+          <!-- v-for numbers here -->
+          <div class="font-[400]">1</div>
+          <div class="font-[400]">2</div>
+          <div class="font-[400]">3</div>
+          <div class="font-[400]">4</div>
+          <div class="font-[400]">5</div>
+          <div class="font-[400]">6</div>
+          <div class="font-[400]">7</div>
+          <div class="font-[400]">8</div>
+          <div class="font-[400]">9</div>
+          <div class="font-[400]">10</div>
+        </div>
+
+        <div
+          class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
+        ></div>
+      </div>
+    </BaseModal>
   </div>
 </template>
