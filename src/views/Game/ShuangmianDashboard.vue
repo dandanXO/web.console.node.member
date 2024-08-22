@@ -1,18 +1,13 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
-import { type GameInfo } from '@/types'
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 
 const gameStore = useGameStore()
 
 const betConfirmModal = ref<InstanceType<typeof BaseModal> | null>(null)
-
-const gameInfo = computed<GameInfo | undefined>(() => {
-  return gameStore.gameInfoList.find((game) => game.id === gameStore.currentGameId)
-})
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
