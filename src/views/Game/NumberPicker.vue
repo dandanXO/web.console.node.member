@@ -192,7 +192,7 @@ const handleInput = (e: Event) => {
       <!-- 下注單位 -->
       <div class="flex items-center font-[500] text-[#666666]">
         <input
-          class="disabled:bg-bw-300 input input-sm mr-1 flex w-[65px] min-w-[45px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none"
+          class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
           :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
           type="number"
           ref="inputRef"
