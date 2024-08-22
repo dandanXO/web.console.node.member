@@ -192,15 +192,31 @@ export const useGameStore = defineStore('game', () => {
 
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     const slips: Slip[] = []
-    betsMap.value.forEach((unit, number) => {
-      slips.push({
-        play_id: currentPlayId.value,
-        data: {
-          number: padLeadingZero(number, 2),
-          ...(isCashGame.value ? { amount: String(unit) } : { unit: String(unit) }),
-        },
+    if (isCashGame.value) {
+      if (numberPickerBetsMap.value.size === 0) return
+
+      numberPickerBetsMap.value.forEach((unit, number) => {
+        slips.push({
+          play_id: currentPlayId.value,
+          data: {
+            number: padLeadingZero(number, 2),
+            amount: String(unit),
+          },
+        })
       })
-    })
+    } else {
+      if (betsMap.value.size === 0) return
+
+      betsMap.value.forEach((unit, number) => {
+        slips.push({
+          play_id: currentPlayId.value,
+          data: {
+            number: padLeadingZero(number, 2),
+            unit: String(unit),
+          },
+        })
+      })
+    }
 
     const order: Order = {
       game_id: currentGameId.value,
