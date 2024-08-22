@@ -178,13 +178,12 @@
     "betAmount": "投注",
     "betHint": "下注提示",
     "betErrorPlaceholder": "錯誤",
-    "ballNumber": "球號"
+    "ballNumber": "球號",
+    "betFailed": "下注失敗",
+    "betSuccess": "下注成功"
   },
   "modal": {
     "cancel": "取消",
     "confirm": "確認"
-  },
-  "errors": {
-    "betFailed": "下注失敗"
   }
 }

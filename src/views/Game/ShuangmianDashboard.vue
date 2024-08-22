@@ -42,7 +42,14 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         betErrorModal.value?.showModal()
       } else {
-        toast.error(t('errors.betFailed'))
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
       }
     }
   })

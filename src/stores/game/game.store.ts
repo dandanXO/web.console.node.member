@@ -204,7 +204,9 @@ export const useGameStore = defineStore('game', () => {
             generateTestBetConfirmTotalSlips(data.msg.orders)
           }
         } else {
-          // Handle non-test results
+          if (data.err === ErrorCode.success) {
+            clearBets()
+          }
         }
       },
     )
@@ -333,9 +335,6 @@ export const useGameStore = defineStore('game', () => {
         orders: [order],
       },
     })
-
-    // FIXME: 成功才清除
-    // clearBets()
   }
 
   const clearSelectedNumbers = () => {
@@ -403,7 +402,7 @@ export const useGameStore = defineStore('game', () => {
 
   const clearBets = () => {
     if (isCashGame.value) {
-      numberPickerBetsMap.value.clear()
+      resetNumberPickers()
     } else {
       betsMap.value.clear()
     }
