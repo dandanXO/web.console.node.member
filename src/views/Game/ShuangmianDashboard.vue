@@ -33,15 +33,17 @@ const handleConfirmBet = () => {
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ orders: Order[] }>) => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
     if (!isComponentActive.value) return
 
-    if (data.err === ErrorCode.success) {
-      betConfirmModal.value?.showModal()
-    } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-      betErrorModal.value?.showModal()
-    } else {
-      toast.error(t('errors.betFailed'))
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('errors.betFailed'))
+      }
     }
   })
 }
