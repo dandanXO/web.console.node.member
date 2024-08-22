@@ -301,7 +301,11 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const clearBets = () => {
-    betsMap.value.clear()
+    if (isCashGame.value) {
+      numberPickerBetsMap.value.clear()
+    } else {
+      betsMap.value.clear()
+    }
   }
 
   watch(
