@@ -410,11 +410,21 @@ export type DetailPlayType =
   | '12BUZHONG' // 十二不中
 
 export interface Slip {
+  id?: string
+  game_id?: string
   play_id: string
   data: {
     number: string
     amount?: string // 現金版 Cash game
     unit?: string // 信用版 Credit game
+    data?: {
+      number: string
+      amount?: string
+    }
+  }
+  error?: {
+    code: number
+    data: any
   }
 }
 

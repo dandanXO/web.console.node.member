@@ -176,7 +176,9 @@
     "span": "期",
     "slipsCount": "筆數",
     "betAmount": "投注",
-    "betHint": "下注提示"
+    "betHint": "下注提示",
+    "betErrorPlaceholder": "錯誤",
+    "ballNumber": "球號"
   },
   "modal": {
     "cancel": "取消",

@@ -135,3 +135,11 @@ export const PLAY_NAV_LIST: { id: MainPlayType; title: string }[] = [
   },
   // TODO: 多選中一
 ]
+
+export const betErrorMap: { [key: number]: string } = {
+  90101: '號碼不存在',
+  90102: '號碼已停用（封牌）',
+  90103: '號碼已超出系統單號限額',
+  90104: '號碼已超出會員單號限額',
+  90105: '號碼下注金額超出系統限額範圍',
+}

@@ -18,10 +18,17 @@ import {
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
+import { isErrorCodeWithinSeries } from '@/utils/error'
 
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
+
+  // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
+  const testBetErrorMap = ref(new Map<number, string[]>())
+
+  // 用以展示測試注單錯誤的列表, 透過 testBetErrorMap 轉換而來
+  const testBetErrorList = ref<{ code: number; numbers: string[] }[]>([])
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
@@ -98,6 +105,35 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const generateTestBetErrorMap = (orders: Order[]) => {
+    testBetErrorMap.value.clear()
+
+    orders.forEach((order) => {
+      order.slips.forEach((slip) => {
+        if (slip.error) {
+          const errorCode = slip.error.code
+          const existingErrors = testBetErrorMap.value.get(errorCode) || []
+          slip.data?.data?.number &&
+            testBetErrorMap.value.set(errorCode, [...existingErrors, slip.data.data.number].sort())
+        }
+      })
+    })
+  }
+
+  // Update testBetErrorList when testBetErrorMap changes
+  watch(
+    testBetErrorMap,
+    (newMap) => {
+      testBetErrorList.value = Object.entries(Object.fromEntries(newMap)).map(([key, value]) => ({
+        code: +key,
+        numbers: value,
+      }))
+    },
+    {
+      deep: true,
+    },
+  )
+
   const bindEvents = () => {
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -122,6 +158,22 @@ export const useGameStore = defineStore('game', () => {
         }
       }
     })
+
+    // WS: 03.99
+    socketStore.on(
+      'RSP.POST.bet',
+      (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+        if (data.msg.test) {
+          if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+            generateTestBetErrorMap(data.msg.orders)
+          } else if (data.err === ErrorCode.success) {
+            // Generate success render list
+          }
+        } else {
+          // Handle non-test results
+        }
+      },
+    )
 
     // WS: 04.02
     socketStore.on('RSP.GET.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
@@ -247,7 +299,7 @@ export const useGameStore = defineStore('game', () => {
     })
 
     // FIXME: 成功才清除
-    clearBets()
+    // clearBets()
   }
 
   const clearSelectedNumbers = () => {
@@ -344,6 +396,7 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     betsMap,
+    testBetErrorList,
     numberPickerBetsMap,
     playControlRenderOptionMap,
     gameInfoList,
