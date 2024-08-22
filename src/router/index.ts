@@ -58,13 +58,14 @@ router.beforeEach(async (to) => {
     await socketStore.waitForWsConnection()
   }
 
-  if (to.name === 'game') {
-    const { gameInfoList } = useGameStore()
-    const gameInfo = gameInfoList.find(({ id }) => id === to.params.gameId)
-    if (gameInfo?.span?.status !== SpanStatus.opened) {
-      return '/'
-    }
-  }
+  // TODO: 必須判斷當前時間是否在開盤時間內，若是 Date.now() 在 opened_at & closed_at 之間，則允許進入，否則導向 lobby
+  // if (to.name === 'game') {
+  //   const { gameInfoList } = useGameStore()
+  //   const gameInfo = gameInfoList.find(({ id }) => id === to.params.gameId)
+  // if (gameInfo?.span?.status !== SpanStatus.opened) {
+  //   return '/'
+  // }
+  // }
 })
 
 export default router
