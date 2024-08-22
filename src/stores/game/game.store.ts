@@ -1,6 +1,7 @@
 import { ref, watch, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { useRoute } from 'vue-router'
+import BigNumber from 'bignumber.js'
 
 import {
   ErrorCode,
@@ -26,6 +27,13 @@ export const useGameStore = defineStore('game', () => {
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
+
+  // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
+  const testBetConfirmSlips = ref<
+    { play_id: string; slipInfo: { number: string; reward_rate: string; amount: string }[] }[]
+  >([])
+  const testBetConfirmTotalAmount = ref<string>()
+  const testBetConfirmTotalSlips = ref<number>()
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
@@ -122,6 +130,42 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
+  const generateTestBetConfirmSlips = (orders: Order[]) => {
+    const confirmMap = new Map<string, { number: string; reward_rate: string; amount: string }[]>()
+
+    orders.forEach((order) => {
+      order.slips.forEach((slip) => {
+        if (!slip.data?.data?.number || !slip.reward_rate || !slip.amount) return
+
+        const existingSlips = confirmMap.get(slip.play_id) || []
+        confirmMap.set(slip.play_id, [
+          ...existingSlips,
+          {
+            number: slip.data.data.number,
+            reward_rate: slip.reward_rate,
+            amount: slip.amount,
+          },
+        ])
+      })
+    })
+
+    testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
+      play_id,
+      slipInfo: slipInfo.sort((a, b) => a.number.localeCompare(b.number)),
+    }))
+  }
+
+  const generateTestBetConfirmTotalAmount = (orders: Order[]) => {
+    testBetConfirmTotalAmount.value = orders.reduce(
+      (total, order) => new BigNumber(total).plus(order.amount || 0).toString(),
+      '0',
+    )
+  }
+
+  const generateTestBetConfirmTotalSlips = (orders: Order[]) => {
+    testBetConfirmTotalSlips.value = orders.reduce((total, order) => total + order.slips.length, 0)
+  }
+
   const bindEvents = () => {
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -155,7 +199,9 @@ export const useGameStore = defineStore('game', () => {
           if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
             generateTestBetErrors(data.msg.orders)
           } else if (data.err === ErrorCode.success) {
-            // Generate success render list
+            generateTestBetConfirmSlips(data.msg.orders)
+            generateTestBetConfirmTotalAmount(data.msg.orders)
+            generateTestBetConfirmTotalSlips(data.msg.orders)
           }
         } else {
           // Handle non-test results
@@ -385,6 +431,9 @@ export const useGameStore = defineStore('game', () => {
   return {
     betsMap,
     testBetErrors,
+    testBetConfirmSlips,
+    testBetConfirmTotalAmount,
+    testBetConfirmTotalSlips,
     numberPickerBetsMap,
     playControlRenderOptionMap,
     gameInfoList,

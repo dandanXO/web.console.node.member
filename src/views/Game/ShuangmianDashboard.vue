@@ -161,67 +161,38 @@ onMounted(() => {
         </div>
       </template>
 
-      <!-- TODO: 一個玩法一個 Row (make into SFC), v-for -->
-      <div class="mb-[15px] mt-[30px] flex flex-col">
-        <!-- TODO: From WS -->
-        <div class="text-txt-card-title text-[14px] font-[700]">號碼 - 特碼</div>
+      <div
+        v-for="slip in gameStore.testBetConfirmSlips"
+        :key="slip.play_id"
+        class="mb-[15px] mt-[30px] flex flex-col"
+      >
+        <div class="text-txt-card-title text-[14px] font-[700]">
+          {{ $t(`play.${slip.play_id}`) }}
+        </div>
 
-        <!-- TODO: v-for from WS -->
         <div class="grid w-full grid-cols-2 content-between items-center justify-between">
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">06</span>
+          <div
+            v-for="info in slip.slipInfo"
+            :key="info.number"
+            class="flex items-center gap-[5px] p-[5px]"
+          >
+            <span class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
             <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
-          </div>
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">07</span>
-            <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
-          </div>
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">13</span>
-            <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
-          </div>
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">22</span>
-            <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
-          </div>
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">28</span>
-            <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
-          </div>
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">37</span>
-            <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
-          </div>
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">45</span>
-            <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
-          </div>
-          <div class="flex items-center gap-[5px] p-[5px]">
-            <span class="text-[15px] font-[700] text-wave-blue">49</span>
-            <span>@</span>
-            <span class="text-[15px] font-[400] text-wave-red">48.26</span>
-            <span class="text-[14px] font-[700] text-txt-base">$500</span>
+            <span class="text-[15px] font-[400] text-wave-red">{{ info.reward_rate }}</span>
+            <span class="text-[14px] font-[700] text-txt-base">${{ info.amount }}</span>
           </div>
         </div>
 
-        <!-- TODO: Conditional divider if not the end of orders list -->
+        <div
+          v-show="
+            slip.play_id !==
+            gameStore.testBetConfirmSlips[gameStore.testBetConfirmSlips.length - 1].play_id
+          "
+          class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
+        ></div>
       </div>
 
-      <!-- 總覽 -->
+      <!-- 底部總覽 -->
       <div
         class="font-arial mx-[-20px] flex items-center justify-center bg-bw-100 px-4 py-2 text-[15px] font-[700]"
       >
@@ -231,8 +202,7 @@ onMounted(() => {
         <div
           class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
         ></div>
-        <!-- TODO: Data from WS -->
-        <div class="font-[700] text-wave-blue">3</div>
+        <div class="font-[700] text-wave-blue">{{ gameStore.testBetConfirmTotalSlips }}</div>
 
         <div class="text-txt-card-title ml-auto font-[700]">
           {{ $t('shuangmianDashboard.betAmount') }}
@@ -240,8 +210,7 @@ onMounted(() => {
         <div
           class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
         ></div>
-        <!-- TODO: Data from WS -->
-        <div class="font-[700] text-wave-red">14400</div>
+        <div class="font-[700] text-wave-red">{{ gameStore.testBetConfirmTotalAmount }}</div>
       </div>
     </BaseModal>
 

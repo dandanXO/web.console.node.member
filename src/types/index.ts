@@ -413,6 +413,8 @@ export interface Slip {
   id?: string
   game_id?: string
   play_id: string
+  reward_rate?: string
+  amount?: string
   data: {
     number: string
     amount?: string // 現金版 Cash game
@@ -432,4 +434,5 @@ export interface Order {
   game_id: string
   span_id: string
   slips: Slip[]
+  amount?: string
 }
