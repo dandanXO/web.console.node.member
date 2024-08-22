@@ -30,7 +30,6 @@ export const useGameStore = defineStore('game', () => {
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   const gameInfoList = ref<GameInfo[]>([])
-
   const selectedNumbersSet = ref(new Set<number>())
   const warningNumbersSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
@@ -167,6 +166,16 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  watch(
+    currentGameId,
+    (newGameId) => {
+      getGameFromWs(newGameId)
+    },
+    {
+      immediate: true,
+    },
+  )
+
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
     // WS: 04.02
     socketStore.emit({
@@ -179,6 +188,10 @@ export const useGameStore = defineStore('game', () => {
       },
     })
   }
+
+  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
+    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
+  })
 
   const subscribeGamesFromWs = (games: { id: string }[]) => {
     // WS: 00.02
@@ -307,20 +320,6 @@ export const useGameStore = defineStore('game', () => {
       betsMap.value.clear()
     }
   }
-
-  watch(
-    currentGameId,
-    (newGameId) => {
-      getGameFromWs(newGameId)
-    },
-    {
-      immediate: true,
-    },
-  )
-
-  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
-    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
-  })
 
   // FIXME: Remove after test phase
   watch(
