@@ -107,7 +107,7 @@ const handleConfirmBet = () => {
       class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
       <button
-        class="btn h-fit min-h-fit rounded-[100px] border-none bg-txt-card-base px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
+        class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
         @click="handleClearNumberPickers"
       >
         {{ $t('shuangmianDashboard.clearAll') }}

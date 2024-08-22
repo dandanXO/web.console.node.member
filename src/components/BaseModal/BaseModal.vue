@@ -61,7 +61,7 @@ defineExpose({
         <!-- TODO: Make into SFC (PillButton) -->
         <button
           v-if="showCancelButton"
-          class="btn h-fit min-h-[30px] rounded-[20px] border-[#A3A3A3] bg-[#B4B4B4] px-[20px] py-[5px] text-[12px] font-[700] text-white hover:border-[#A3A3A3] hover:bg-[#B4B4B4]"
+          class="btn h-fit min-h-[30px] rounded-[20px] border-[#666] bg-[#666] px-[20px] py-[5px] text-[12px] font-[700] text-white hover:border-txt-card-tit hover:bg-txt-card-tit"
           @click="emit('onCloseModal')"
         >
           {{ cancelButtonText || $t('modal.cancel') }}
@@ -69,7 +69,7 @@ defineExpose({
         <!-- TODO: Make into SFC (PillButton) -->
         <button
           v-if="showConfirmButton"
-          class="btn h-fit min-h-[30px] rounded-[20px] border-main-700 bg-main-700 px-[20px] py-[5px] text-[13px] font-[700] text-white hover:border-main-700 hover:bg-main-400"
+          class="btn h-fit min-h-[30px] rounded-[20px] border-main-700 bg-main-700 px-[20px] py-[5px] text-[13px] font-[700] text-white hover:border-main-900 hover:bg-main-900"
           @click="emit('onConfirmModal')"
         >
           {{ confirmButtonText || $t('modal.confirm') }}
