@@ -8,6 +8,8 @@ export interface ErrorMsg {
 
 export enum ErrorCode {
   'success' = 0,
+  'bet' = 90000,
+  'site' = 900,
 }
 
 export interface BaseResponse<T> {

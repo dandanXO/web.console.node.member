@@ -181,5 +181,8 @@
   "modal": {
     "cancel": "取消",
     "confirm": "確認"
+  },
+  "errors": {
+    "betFailed": "下注失敗"
   }
 }

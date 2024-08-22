@@ -1,11 +1,20 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useToast } from 'vue-toastification'
+import { useI18n } from 'vue-i18n'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useSocketStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
+import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import { useIsComponentActive } from '@/composables'
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 
+const toast = useToast()
+const { t } = useI18n()
+const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
+const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof BaseModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BaseModal> | null>(null)
@@ -16,21 +25,29 @@ const handleClearNumberPickers = () => {
 
 const handleTestConfirmBet = () => {
   gameStore.postCurrentBetsToWs({ isTest: true })
-
-  /**
-   * TODO:
-   * 開啟 modal 的事件應該監聽於 WS RSP:
-   *
-   * RSP 成功 show confirm modal;
-   * RSP 失敗 show error modal.
-   */
-  betConfirmModal.value?.showModal()
 }
 
 const handleConfirmBet = () => {
-  // TODO: uncomment after test phase
-  // gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentBetsToWs()
 }
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.err === ErrorCode.success) {
+      betConfirmModal.value?.showModal()
+    } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+      betErrorModal.value?.showModal()
+    } else {
+      toast.error(t('errors.betFailed'))
+    }
+  })
+}
+
+onMounted(() => {
+  bindEvents()
+})
 </script>
 <template>
   <div class="flex min-w-[200px] flex-col font-noto-sans-tc text-txt-base">
@@ -116,7 +133,7 @@ const handleConfirmBet = () => {
 
       <button
         class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
-        @click="handleSendBet"
+        @click="handleTestConfirmBet"
       >
         {{ $t('shuangmianDashboard.sendBets') }}
       </button>
