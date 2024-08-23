@@ -1,0 +1,100 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+import { useGameStore } from '@/stores'
+import BaseModal from '@/components/BaseModal'
+
+interface Props {
+  onConfirm: () => void
+  onCancel: () => void
+}
+
+defineProps<Props>()
+const gameStore = useGameStore()
+const modal = ref<InstanceType<typeof BaseModal> | null>(null)
+
+const showModal = () => {
+  modal.value?.showModal()
+}
+
+const close = () => {
+  modal.value?.close()
+}
+
+defineExpose({ showModal, close })
+</script>
+<template>
+  <BaseModal
+    ref="modal"
+    :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
+    show-close-button
+    @onConfirmModal="onConfirm"
+    @onCloseModal="onCancel"
+    class="min-w-[500px]"
+  >
+    <template v-slot:title>
+      <div
+        class="absolute bottom-[-10px] left-[-20px] right-[-20px] border-b border-[#ECECEC]"
+      ></div>
+      <div class="flex items-center text-[16px] font-[700]">
+        {{ gameStore.currentGameInfo?.name }}
+        <span class="px-[5px] text-[16px] font-[700] text-wave-blue">
+          {{ gameStore.currentGameInfo?.span?.code }}
+        </span>
+        {{ $t('shuangmianDashboard.span') }}
+      </div>
+    </template>
+
+    <div
+      v-for="slip in gameStore.testBetConfirmSlips"
+      :key="slip.play_id"
+      class="mb-[15px] mt-[30px] flex flex-col"
+    >
+      <div class="text-txt-card-title text-[14px] font-[700]">
+        {{ $t(`play.${slip.play_id}`) }}
+      </div>
+
+      <div class="grid w-full grid-cols-2 content-between items-center justify-between">
+        <div
+          v-for="info in slip.slipInfo"
+          :key="info.number"
+          class="flex items-center gap-[5px] p-[5px]"
+        >
+          <span class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
+          <span>@</span>
+          <span class="text-[15px] font-[400] text-wave-red">{{ info.reward_rate }}</span>
+          <span class="text-[14px] font-[700] text-txt-base">${{ info.amount }}</span>
+        </div>
+      </div>
+
+      <div
+        v-show="
+          slip.play_id !==
+          gameStore.testBetConfirmSlips[gameStore.testBetConfirmSlips.length - 1].play_id
+        "
+        class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
+      ></div>
+    </div>
+
+    <!-- 底部總覽 -->
+    <div
+      class="font-arial mx-[-20px] flex items-center justify-center bg-bw-100 px-4 py-2 text-[15px] font-[700]"
+    >
+      <div class="text-txt-card-title font-[700]">
+        {{ $t('shuangmianDashboard.slipsCount') }}
+      </div>
+      <div
+        class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
+      ></div>
+      <div class="font-[700] text-wave-blue">{{ gameStore.testBetConfirmTotalSlips }}</div>
+
+      <div class="text-txt-card-title ml-auto font-[700]">
+        {{ $t('shuangmianDashboard.betAmount') }}
+      </div>
+      <div
+        class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
+      ></div>
+      <div class="font-[700] text-wave-red">{{ gameStore.testBetConfirmTotalAmount }}</div>
+    </div>
+  </BaseModal>
+</template>
