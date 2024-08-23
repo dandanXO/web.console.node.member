@@ -1,0 +1,66 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import BaseModal from '@/components/BaseModal'
+import { useGameStore } from '@/stores'
+import { betErrorMap } from '@/utils/constants'
+
+const { t } = useI18n()
+const gameStore = useGameStore()
+
+const modal = ref<InstanceType<typeof BaseModal> | null>(null)
+
+const showModal = () => {
+  modal.value?.showModal()
+}
+
+defineExpose({
+  showModal,
+})
+</script>
+
+<template>
+  <BaseModal
+    ref="modal"
+    :title="t('betErrorModal.title')"
+    :show-cancel-button="false"
+    @onConfirmModal="modal?.close()"
+    show-close-button
+  >
+    <template v-slot:title>
+      <div
+        class="absolute bottom-[-10px] left-[-20px] right-[-20px] border-b border-[#ECECEC]"
+      ></div>
+      <div class="flex items-center text-[16px] font-[700]">
+        <img
+          src="/src/assets/images/warning-icon.svg"
+          alt="Warning"
+          class="mr-[8px] h-[20px] w-[20px]"
+        />
+        {{ $t('shuangmianDashboard.betHint') }}
+      </div>
+    </template>
+
+    <div
+      v-for="error in gameStore.testBetErrors"
+      :key="error.code"
+      class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
+    >
+      <div class="text-txt-card-title text-[14px] font-[700]">
+        {{ betErrorMap[error.code] || $t('shuangmianDashboard.betErrorPlaceholder') }}
+      </div>
+
+      <div class="text-[14px]] flex items-center gap-[5px]">
+        {{ $t('shuangmianDashboard.ballNumber') }}
+        <div v-for="number in error.numbers" :key="number" class="font-[400]">
+          {{ number }}
+        </div>
+      </div>
+
+      <div
+        class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
+      ></div>
+    </div>
+  </BaseModal>
+</template>

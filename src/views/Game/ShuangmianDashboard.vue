@@ -4,13 +4,12 @@ import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import BaseModal from '@/components/BaseModal'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { betErrorMap } from '@/utils/constants'
 import { useIsComponentActive } from '@/composables'
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 import BetConfirmModal from './BetConfirmModal.vue'
+import BetErrorModal from './BetErrorModal.vue'
 
 const toast = useToast()
 const { t } = useI18n()
@@ -19,7 +18,7 @@ const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BaseModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
@@ -156,47 +155,6 @@ onMounted(() => {
       :on-cancel="() => betConfirmModal?.close()"
     />
 
-    <BaseModal
-      ref="betErrorModal"
-      show-close-button
-      :show-cancel-button="false"
-      @onConfirmModal="betErrorModal?.close()"
-      class="min-w-[500px]"
-    >
-      <template v-slot:title>
-        <div
-          class="absolute bottom-[-10px] left-[-20px] right-[-20px] border-b border-[#ECECEC]"
-        ></div>
-        <div class="flex items-center text-[16px] font-[700]">
-          <img
-            src="/src/assets/images/warning-icon.svg"
-            alt="Warning"
-            class="mr-[8px] h-[20px] w-[20px]"
-          />
-          {{ $t('shuangmianDashboard.betHint') }}
-        </div>
-      </template>
-
-      <div
-        v-for="betError in gameStore.testBetErrors"
-        :key="betError.code"
-        class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
-      >
-        <div class="text-txt-card-title text-[14px] font-[700]">
-          {{ betErrorMap[betError.code] || $t('shuangmianDashboard.betErrorPlaceholder') }}
-        </div>
-
-        <div class="text-[14px]] flex items-center gap-[5px]">
-          {{ $t('shuangmianDashboard.ballNumber') }}
-          <div v-for="number in betError.numbers" :key="number" class="font-[400]">
-            {{ number }}
-          </div>
-        </div>
-
-        <div
-          class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
-        ></div>
-      </div>
-    </BaseModal>
+    <BetErrorModal ref="betErrorModal" />
   </div>
 </template>
