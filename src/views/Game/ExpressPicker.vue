@@ -345,7 +345,7 @@ const handleAddUnitsButtonClick = () => {
     <div class="flex flex-col gap-3">
       <div class="flex items-center justify-between">
         <div class="text-[13px] font-[700] text-white">
-          {{ $t('expressPicker.addUnits') }}
+          {{ isCashGame ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}
         </div>
         <div class="text-[12px] font-[400] text-white opacity-80">
           {{ $t('expressPicker.addUnitsHint') }}
@@ -364,14 +364,16 @@ const handleAddUnitsButtonClick = () => {
           :max="maxBetUnits"
           :step="minBetUnits"
         />
-        <div class="text-[13px] font-[400]">{{ $t('expressPicker.unit') }}</div>
+        <div class="text-[13px] font-[400]">
+          {{ isCashGame ? $t('expressPicker.yuan') : $t('expressPicker.unit') }}
+        </div>
       </div>
 
       <button
         class="btn btn-primary h-fit min-h-fit w-full rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
         @click="handleAddUnitsButtonClick"
       >
-        {{ $t('expressPicker.addUnits') }}
+        {{ isCashGame ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}
       </button>
     </div>
   </div>
