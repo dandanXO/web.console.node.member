@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
@@ -7,6 +7,7 @@ import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
+import { useChipSelector } from '@/composables/useChipSelector'
 import ChipSelector from './ChipSelector.vue'
 
 const TEMP_CHIPS = [10, 100, 500]
@@ -18,8 +19,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
-const dropdownRef = ref<HTMLElement | null>(null)
-const isDropdownOpen = ref(false)
+const chipSelectorRef = ref<HTMLElement | null>(null)
 
 const gameStore = useGameStore()
 const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
@@ -33,6 +33,16 @@ const {
   isCashGame,
   playControlRenderOptionMap,
 } = storeToRefs(gameStore)
+const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
+  inputRef,
+  chipSelectorRef,
+  (chip: number) => {
+    incrementNumberPickerBet({
+      number: props.number,
+      incrementUnits: chip,
+    })
+  },
+)
 
 const rewardRateObj = computed(
   () => playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.reward_rate,
@@ -153,36 +163,6 @@ const handleInput = (e: Event) => {
     units: +(e.target as HTMLInputElement).value,
   })
 }
-
-const handleChipClick = (chip: number) => {
-  incrementNumberPickerBet({
-    number: props.number,
-    incrementUnits: chip,
-  })
-}
-
-const handleInputFocus = () => {
-  isDropdownOpen.value = true
-}
-
-const handleClickOutside = (event: MouseEvent) => {
-  const target = event.target as Node
-  const isInputClicked = inputRef.value?.contains(target)
-  const isDropdownClicked =
-    dropdownRef.value instanceof HTMLElement && dropdownRef.value.contains(target)
-
-  if (!isInputClicked && !isDropdownClicked) {
-    isDropdownOpen.value = false
-  }
-}
-
-onMounted(() => {
-  document.addEventListener('click', handleClickOutside)
-})
-
-onUnmounted(() => {
-  document.removeEventListener('click', handleClickOutside)
-})
 </script>
 <template>
   <div
@@ -234,7 +214,7 @@ onUnmounted(() => {
             ref="inputRef"
             :value="betUnits"
             @input="handleInput"
-            @focus="handleInputFocus"
+            @focus="showChipSelector"
             :placeholder="isCashGame ? '0' : '0.00'"
             @keydown="preventNonNumberKeyDown"
             :min="minBetUnits"
@@ -243,10 +223,10 @@ onUnmounted(() => {
             :disabled="isLocked"
           />
           <ChipSelector
-            v-if="isDropdownOpen"
+            v-if="isSelectorOpen"
             :chips="TEMP_CHIPS"
             :onChipClick="handleChipClick"
-            ref="dropdownRef"
+            ref="chipSelectorRef"
           />
         </div>
         <template v-if="!isCashGame">
