@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
@@ -7,6 +7,9 @@ import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
+import ChipSelector from './ChipSelector.vue'
+
+const TEMP_CHIPS = [10, 100, 500]
 
 interface Props {
   number: number
@@ -15,9 +18,11 @@ interface Props {
 const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
+const dropdownRef = ref<HTMLElement | null>(null)
+const isDropdownOpen = ref(false)
 
 const gameStore = useGameStore()
-const { updateNumberPickerBet, toggleSelectedNumber } = gameStore
+const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
 const {
   numberPickerBetsMap,
   selectedNumbersSet,
@@ -148,6 +153,36 @@ const handleInput = (e: Event) => {
     units: +(e.target as HTMLInputElement).value,
   })
 }
+
+const handleChipClick = (chip: number) => {
+  incrementNumberPickerBet({
+    number: props.number,
+    incrementUnits: chip,
+  })
+}
+
+const handleInputFocus = () => {
+  isDropdownOpen.value = true
+}
+
+const handleClickOutside = (event: MouseEvent) => {
+  const target = event.target as Node
+  const isInputClicked = inputRef.value?.contains(target)
+  const isDropdownClicked =
+    dropdownRef.value instanceof HTMLElement && dropdownRef.value.contains(target)
+
+  if (!isInputClicked && !isDropdownClicked) {
+    isDropdownOpen.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 <template>
   <div
@@ -191,20 +226,29 @@ const handleInput = (e: Event) => {
 
       <!-- 下注單位 -->
       <div class="flex items-center font-[500] text-[#666666]">
-        <input
-          class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
-          :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
-          type="number"
-          ref="inputRef"
-          :value="betUnits"
-          @input="handleInput"
-          :placeholder="isCashGame ? '0' : '0.00'"
-          @keydown="preventNonNumberKeyDown"
-          :min="minBetUnits"
-          :max="maxBetUnits"
-          :step="minBetUnits"
-          :disabled="isLocked"
-        />
+        <div class="dropdown dropdown-top">
+          <input
+            class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
+            :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+            type="number"
+            ref="inputRef"
+            :value="betUnits"
+            @input="handleInput"
+            @focus="handleInputFocus"
+            :placeholder="isCashGame ? '0' : '0.00'"
+            @keydown="preventNonNumberKeyDown"
+            :min="minBetUnits"
+            :max="maxBetUnits"
+            :step="minBetUnits"
+            :disabled="isLocked"
+          />
+          <ChipSelector
+            v-if="isDropdownOpen"
+            :chips="TEMP_CHIPS"
+            :onChipClick="handleChipClick"
+            ref="dropdownRef"
+          />
+        </div>
         <template v-if="!isCashGame">
           {{ $t('numberPicker.creditGameUnit') }}
         </template>
