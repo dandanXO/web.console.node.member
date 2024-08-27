@@ -10,7 +10,7 @@ defineProps<Props>()
 <template>
   <div
     tabindex="0"
-    class="custom-gradient dropdown-top-auto dropdown-content z-[1] mb-[5px] flex min-h-[47px] w-[186px] gap-[8px] rounded-[8px] px-[10px] py-[8px] shadow"
+    class="container dropdown-content z-[1] mb-[5px] flex min-h-[47px] w-[186px] gap-[8px] rounded-[8px] px-[10px] py-[8px]"
   >
     <div
       v-for="chip in chips"
@@ -28,7 +28,8 @@ defineProps<Props>()
 </template>
 
 <style scoped>
-.custom-gradient {
+.container {
   background: linear-gradient(0deg, #ececec 0%, #ececec 100%), #2e2e2e;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.15);
 }
 </style>
