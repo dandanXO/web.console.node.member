@@ -15,13 +15,13 @@ defineProps<Props>()
     <div
       v-for="chip in chips"
       :key="chip"
-      class="flex cursor-pointer flex-col items-center"
+      class="group flex h-[30px] w-[50px] cursor-pointer flex-col items-center"
       @click="onChipClick(chip)"
     >
       <img
         :src="`/src/assets/images/chip-${chip}.svg`"
         :alt="chip.toString()"
-        class="h-[30px] w-[50px]"
+        class="h-full w-full group-hover:translate-y-[-4px] group-hover:drop-shadow-[0_4px_4px_rgba(0,0,0,0.15)] group-active:translate-y-0 group-active:drop-shadow-none"
       />
     </div>
   </div>
