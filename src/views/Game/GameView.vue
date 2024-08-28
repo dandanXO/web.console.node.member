@@ -2,7 +2,7 @@
 import { onMounted } from 'vue'
 
 import { useGameStore } from '@/stores'
-import GameNav from './GameNav.vue'
+import GameNav from '@/components/GameNav'
 import PlayNav from './PlayNav.vue'
 import GameDashboards from './GameDashboards.vue'
 
