@@ -46,6 +46,7 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
+  const { gameInfoList } = useGameStore()
 
   if (to.meta.requiresAuth && !authStore.isLogin) {
     authStore.returnUrl = to.fullPath
@@ -59,12 +60,16 @@ router.beforeEach(async (to) => {
   }
 
   if (to.name === 'game') {
-    const { gameInfoList } = useGameStore()
     const gameInfo = gameInfoList.find(({ id }) => id === to.params.gameId)
-    if (
-      gameInfo?.span?.status !== SpanStatus.opened &&
-      (!gameInfo?.span?.closed_at || Date.now() > Date.parse(gameInfo?.span?.closed_at))
-    ) {
+    if (!gameInfo) {
+      return '/'
+    }
+
+    const isSpanClosed = gameInfo.span?.status !== SpanStatus.opened
+    const isSpanExpired =
+      !gameInfo.span?.closed_at || Date.now() > Date.parse(gameInfo.span.closed_at)
+
+    if (isSpanClosed && isSpanExpired) {
       return '/'
     }
   }

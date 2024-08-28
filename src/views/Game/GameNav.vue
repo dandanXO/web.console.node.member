@@ -5,16 +5,13 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
+import { transformDaysToHours } from '@/utils/time'
 
 const gameStore = useGameStore()
 
-const isSpanOpen = computed(() => {
-  return gameStore.currentGameInfo?.span?.status === SpanStatus.opened
-})
+const isSpanOpen = computed(() => gameStore.currentGameInfo?.span?.status === SpanStatus.opened)
 
-const showSpanCode = computed(() => {
-  return gameStore.currentGameInfo?.span && gameStore.currentGameInfo.span.status !== null
-})
+const showSpanCode = computed(() => !!gameStore.currentGameInfo?.span?.status)
 
 const showCountDown = computed(() => {
   if (!gameStore.currentGameInfo?.span || gameStore.currentGameInfo.span.status === null) {
@@ -36,13 +33,6 @@ const countDownTime = computed(() => {
     return timeDiff
   }
 })
-
-// In case time difference is greater than one day
-const transformDaysToHours = (props: any) => {
-  const newProps = { ...props }
-  newProps.hours += newProps.days * 24
-  return newProps
-}
 </script>
 
 <template>
