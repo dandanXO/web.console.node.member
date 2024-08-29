@@ -127,15 +127,34 @@ const changePageSize = (size: number) => {
             <!-- </li> -->
           </ul>
         </div>
+      </div>
 
-        <!-- Footer Section -->
-        <div>
-          <!-- Summary -->
-          <div class="summary">
-            <!-- <span>Total Bets: {{ receiptsStore.totalBets }}</span> -->
-            <!-- <span>Total Amount: {{ receiptsStore.totalAmount }}</span> -->
-          </div>
-        </div>
+      <!-- TODO: Tune table style -->
+      <!-- Footer Section -->
+      <div
+        class="bg-main-300 flex w-full items-center rounded-b-[var(--rounded-box)] px-[15px] py-[5px]"
+      >
+        <table class="table w-full">
+          <tfoot>
+            <tr>
+              <th>
+                <!-- Blank for order -->
+              </th>
+              <th>
+                <!-- Blank for 注單訊息 -->
+              </th>
+              <th class="text-[13px] font-[700] text-txt-tit">合計</th>
+              <th class="text-[13px] font-[700] text-wave-blue">投注額</th>
+              <th class="text-[13px] font-[700] text-txt-base">投注後餘額</th>
+              <th class="text-[13px] font-[700] text-txt-base">可贏</th>
+              <th class="text-[13px] font-[700] text-txt-base">結果</th>
+              <th class="text-[13px] font-[700] text-txt-base">返還</th>
+              <th>
+                <!-- Blank for delete button -->
+              </th>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </div>
   </div>
