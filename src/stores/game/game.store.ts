@@ -54,6 +54,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>('QUANCHE')
+  const zhengmaBallIndex = ref<number>(1)
   const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
 
@@ -76,6 +77,10 @@ export const useGameStore = defineStore('game', () => {
       currentSpanId.value = newSpanId
     },
   )
+
+  watch(currentPlayId, () => {
+    zhengmaBallIndex.value = 1
+  })
 
   const updateGameInfoList = (games: GameInfo[]) => {
     gameInfoList.value = games
@@ -519,6 +524,7 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentGameInfo,
     currentPlayId,
+    zhengmaBallIndex,
     currentSpanId,
     currentGameNumbersCount,
     bindEvents,

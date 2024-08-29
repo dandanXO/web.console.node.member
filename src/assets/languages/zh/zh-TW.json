@@ -113,7 +113,9 @@
     "regularBet": "一般下注",
     "expressBet": "快速下注",
     "clear": "清除",
-    "placeBet": "加入注單"
+    "placeBet": "加入注單",
+    "number": "第",
+    "ball": "球"
   },
   "expressPicker": {
     "fullUnit": "全車累計",
@@ -182,7 +184,9 @@
     "betErrorPlaceholder": "錯誤",
     "ballNumber": "球號",
     "betFailed": "下注失敗",
-    "betSuccess": "下注成功"
+    "betSuccess": "下注成功",
+    "number": "第",
+    "zhengmaTitle": "球 - 雙面"
   },
   "modal": {
     "cancel": "取消",

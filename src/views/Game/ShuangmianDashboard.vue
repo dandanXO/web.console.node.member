@@ -70,6 +70,13 @@ onMounted(() => {
         <template v-if="gameStore.currentPlayId === 'TEMA'">
           {{ $t('shuangmianDashboard.temaTitle') }}
         </template>
+        <template v-if="gameStore.currentPlayId === 'ZHENGMA'">
+          {{
+            $t('shuangmianDashboard.number') +
+            gameStore.zhengmaBallIndex +
+            $t('shuangmianDashboard.zhengmaTitle')
+          }}
+        </template>
       </div>
     </div>
 
@@ -87,7 +94,7 @@ onMounted(() => {
         />
       </template>
 
-      <template v-if="gameStore.currentPlayId === 'TEMA'">
+      <template v-if="gameStore.currentPlayId === 'TEMA' || gameStore.currentPlayId === 'ZHENGMA'">
         <ShuangmianNumberPicker
           title-color="wave-red"
           :title-text="$t('shuangmianDashboard.temaBiggerThan')"
