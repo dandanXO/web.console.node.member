@@ -5,19 +5,31 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
+import { transformDaysToHours } from '@/utils/time'
 
 const gameStore = useGameStore()
 
-const countDownTime = computed(() => {
-  if (!gameStore.currentGameInfo?.span) return 0
+const isSpanOpen = computed(() => gameStore.currentGameInfo?.span?.status === SpanStatus.opened)
 
-  if (gameStore.currentGameInfo?.span?.status === SpanStatus.opened) {
-    const timeDiff =
-      Date.parse(gameStore.currentGameInfo?.span?.closed_at) -
-      Date.parse(gameStore.currentGameInfo?.span?.opened_at)
+const showSpanCode = computed(() => !!gameStore.currentGameInfo?.span?.status)
+
+const showCountDown = computed(() => {
+  if (!gameStore.currentGameInfo?.span || gameStore.currentGameInfo.span.status === null) {
+    return false
+  }
+  if (gameStore.currentGameInfo.span.status === SpanStatus.opened) {
+    return true
+  }
+  return Date.now() < Date.parse(gameStore.currentGameInfo.span.opened_at)
+})
+
+const countDownTime = computed(() => {
+  if (!gameStore.currentGameInfo?.span || gameStore.currentGameInfo.span.status === null) return 0
+  if (gameStore.currentGameInfo.span.status === SpanStatus.opened) {
+    const timeDiff = Date.parse(gameStore.currentGameInfo.span.closed_at) - Date.now()
     return timeDiff
   } else {
-    const timeDiff = Date.parse(gameStore.currentGameInfo?.span?.opened_at) - Date.now()
+    const timeDiff = Date.parse(gameStore.currentGameInfo.span.opened_at) - Date.now()
     return timeDiff
   }
 })
@@ -80,34 +92,45 @@ const countDownTime = computed(() => {
     </div>
 
     <div class="ml-auto flex flex-col gap-[5px] font-noto-sans-tc text-white">
-      <div class="flex flex-row items-center justify-between">
+      <div
+        class="flex flex-row items-center gap-1"
+        :class="showSpanCode ? 'justify-between' : 'justify-center'"
+      >
         <div class="text-[20px] font-[700] leading-[29px] tracking-[1px]">
           {{ gameStore.currentGameInfo?.name }}
         </div>
-        <div class="rounded-[20px] bg-wave-red px-2.5 py-0.5 text-[13px] tracking-[0.65px]">
+        <div
+          v-if="showSpanCode"
+          class="rounded-[20px] bg-wave-red px-2.5 py-0.5 text-[13px] tracking-[0.65px]"
+        >
           {{ gameStore.currentGameInfo?.span?.code + $t('gameNav.span') }}
         </div>
       </div>
-      <div class="flex flex-row">
-        <div class="rounded-l-[20px] bg-wave-red px-[15px] py-0.5 text-[14px] tracking-[0.7px]">
-          {{
-            gameStore.currentGameInfo?.span?.status === SpanStatus.opened
-              ? $t('gameNav.opened')
-              : $t('gameNav.closed')
-          }}
+      <div v-if="showCountDown" class="flex flex-row">
+        <div
+          class="rounded-l-[20px] px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
+          :class="isSpanOpen ? 'bg-wave-red' : 'bg-wave-blue'"
+        >
+          {{ isSpanOpen ? $t('gameNav.opened') : $t('gameNav.closed') }}
         </div>
         <div class="rounded-r-[20px] bg-[#555] px-[15px] py-0.5 text-[14px] tracking-[0.7px]">
-          {{
-            gameStore.currentGameInfo?.span?.status === SpanStatus.opened
-              ? $t('gameNav.tillClose')
-              : $t('gameNav.tillOpen')
-          }}
-          <VueCountdown :time="countDownTime" v-slot="{ hours, minutes, seconds }">
+          {{ isSpanOpen ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
+          <VueCountdown
+            :time="countDownTime"
+            v-slot="{ hours, minutes, seconds }"
+            :transform="transformDaysToHours"
+          >
             {{ padLeadingZero(hours, 2) }}:{{ padLeadingZero(minutes, 2) }}:{{
               padLeadingZero(seconds, 2)
             }}
           </VueCountdown>
         </div>
+      </div>
+      <div
+        v-else
+        class="self-end rounded-[20px] bg-wave-blue px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
+      >
+        {{ $t('gameNav.closed') }}
       </div>
     </div>
   </div>
