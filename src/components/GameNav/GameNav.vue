@@ -21,6 +21,25 @@ const countDownTime = computed(() => {
     return timeDiff
   }
 })
+
+const navItems = [
+  { name: 'lobby', label: 'gameNav.lobby', icon: '/src/assets/images/home-icon.svg' },
+  { name: 'lobby', label: 'gameNav.announcementsHistory' },
+  { name: 'lobby', label: 'gameNav.contactUs' },
+  { name: 'lobby', label: 'gameNav.rules' },
+  { name: 'lobby', label: 'gameNav.currentRoundBetReceipts' },
+  { name: 'lobby', label: 'gameNav.personalInfo' },
+  { name: 'lobby', label: 'gameNav.changePassword' },
+  { name: 'lobby', label: 'gameNav.gameResults' },
+  {
+    name: 'game-receipts',
+    label: 'gameNav.betReceipts',
+    params: { gameId: gameStore.currentGameId, spanId: gameStore.currentSpanId },
+  },
+  { name: 'lobby', label: 'gameNav.ledger' },
+  { name: 'lobby', label: 'gameNav.reports' },
+  { name: 'lobby', label: 'gameNav.interconnectGameReports' },
+]
 </script>
 
 <template>
@@ -34,48 +53,23 @@ const countDownTime = computed(() => {
       SuperLottery
     </RouterLink>
 
-    <!-- TODO: Tune icons & CSS for each router link -->
     <div
       class="flex items-center justify-center [&>:not(:last-child)]:border-r [&>:not(:last-child)]:border-[#ffffff30]"
     >
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        <div class="flex items-center justify-center gap-1">
-          <img class="h-[13px] w-[13px]" src="/src/assets/images/home-icon.svg" alt="Lobby" />
-          {{ $t('gameNav.lobby') }}
+      <RouterLink
+        v-for="item in navItems"
+        :key="item.label"
+        class="px-2 hover:text-white"
+        :to="{ name: item.name, params: item.params }"
+        active-class="text-main-400 hover:text-main-400"
+      >
+        <div v-if="item.icon" class="flex items-center justify-center gap-1">
+          <img class="h-[13px] w-[13px]" :src="item.icon" :alt="$t(item.label)" />
+          {{ $t(item.label) }}
         </div>
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.announcementsHistory') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.contactUs') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.rules') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.currentRoundBetReceipts') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.personalInfo') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.changePassword') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.gameResults') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.betReceipts') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.ledger') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.reports') }}
-      </RouterLink>
-      <RouterLink class="px-2 hover:text-white" :to="{ name: 'lobby' }">
-        {{ $t('gameNav.interconnectGameReports') }}
+        <template v-else>
+          {{ $t(item.label) }}
+        </template>
       </RouterLink>
     </div>
 
