@@ -46,7 +46,7 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
-  const { gameInfoList } = useGameStore()
+  const gameStore = useGameStore()
 
   if (to.meta.requiresAuth && !authStore.isLogin) {
     authStore.returnUrl = to.fullPath
@@ -60,7 +60,7 @@ router.beforeEach(async (to) => {
   }
 
   if (to.name === 'game') {
-    const gameInfo = gameInfoList.find(({ id }) => id === to.params.gameId)
+    const gameInfo = gameStore.gameInfoList.find(({ id }) => id === to.params.gameId)
     if (!gameInfo) {
       return '/'
     }
