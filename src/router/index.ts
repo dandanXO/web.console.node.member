@@ -54,6 +54,7 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
+  const gameStore = useGameStore()
 
   if (to.meta.requiresAuth && !authStore.isLogin) {
     authStore.returnUrl = to.fullPath
@@ -66,14 +67,20 @@ router.beforeEach(async (to) => {
     await socketStore.waitForWsConnection()
   }
 
-  // TODO: 必須判斷當前時間是否在開盤時間內，若是 Date.now() 在 opened_at & closed_at 之間，則允許進入，否則導向 lobby
-  // if (to.name === 'game') {
-  //   const { gameInfoList } = useGameStore()
-  //   const gameInfo = gameInfoList.find(({ id }) => id === to.params.gameId)
-  // if (gameInfo?.span?.status !== SpanStatus.opened) {
-  //   return '/'
-  // }
-  // }
+  if (to.name === 'game') {
+    const gameInfo = gameStore.gameInfoList.find(({ id }) => id === to.params.gameId)
+    if (!gameInfo) {
+      return '/'
+    }
+
+    const isSpanClosed = gameInfo.span?.status !== SpanStatus.opened
+    const isSpanExpired =
+      !gameInfo.span?.closed_at || Date.now() > Date.parse(gameInfo.span.closed_at)
+
+    if (isSpanClosed && isSpanExpired) {
+      return '/'
+    }
+  }
 })
 
 export default router
