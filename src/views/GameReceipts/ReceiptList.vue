@@ -8,6 +8,63 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
+const mockList = [
+  {
+    date: '08-26 14:26:46',
+    status: 1,
+    id: '8263472890904385029',
+    gameId: 'LOTTO649',
+    slips: [
+      {
+        id: '1',
+        span_id: '1',
+        number: '1',
+        unit: '1',
+        reward_rate: '7.98',
+      },
+      {
+        id: '2',
+        span_id: '1',
+        number: '2',
+        unit: '1',
+        reward_rate: '7.98',
+      },
+    ],
+    amount: 7500,
+    retain_amount: 1000,
+    winable: 2500,
+    result: 1,
+    return: 1000,
+  },
+  {
+    date: '08-26 14:26:46',
+    status: 1,
+    id: '8263472890904385029',
+    gameId: 'LOTTO649',
+    slips: [
+      {
+        id: '1',
+        span_id: '1',
+        number: '1',
+        unit: '1',
+        reward_rate: '7.98',
+      },
+      {
+        id: '2',
+        span_id: '1',
+        number: '2',
+        unit: '1',
+        reward_rate: '7.98',
+      },
+    ],
+    amount: 7500,
+    retain_amount: 1000,
+    winable: 2500,
+    result: 1,
+    return: 1000,
+  },
+]
+
 const receiptTabs = [
   t('gameReceipts.recentReceipts'),
   t('gameReceipts.categorizedReceipts'),
@@ -64,7 +121,7 @@ const changePageSize = (size: number) => {
           </div>
 
           <div
-            class="receipt-tab tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 gap-[10px] rounded-[3px] bg-bw-100 p-[1px]"
+            class="receipt-tab tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
             role="tablist"
           >
             <button
@@ -110,23 +167,59 @@ const changePageSize = (size: number) => {
         </div>
       </div>
 
-      <div class="card-body bg-white">
-        <!-- Body Section -->
-        <div class="receipt-container">
-          <div class="receipt-header">
-            <span>Date</span>
-            <span>Bet Type</span>
-            <span>Amount</span>
-            <span>Status</span>
-          </div>
+      <!-- Body Section -->
+      <div class="card-body bg-white p-0">
+        <table class="table table-sm">
+          <thead>
+            <tr class="border-none bg-bw-100">
+              <th>
+                <!-- Order -->
+              </th>
+              <th class="text-[13px] font-[500] text-txt-tit">注單訊息</th>
+              <th class="text-[13px] font-[500] text-txt-tit">投注內容</th>
+              <th class="text-[13px] font-[500] text-txt-tit">投注額</th>
+              <th class="text-[13px] font-[500] text-txt-tit">投注後餘額</th>
+              <th class="text-[13px] font-[500] text-txt-tit">可贏</th>
+              <th class="text-[13px] font-[500] text-txt-tit">結果</th>
+              <th class="text-[13px] font-[500] text-txt-tit">返還</th>
+              <th>
+                <!-- Delete button -->
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="(item, index) in mockList"
+              :key="item.id"
+              class="hover:bg-txt-attention-lightest border-bw-100"
+            >
+              <th>{{ index + 1 }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">
+                {{ item.date }} - {{ item.id }}
+                <!-- 投注 -->
+                <!-- 派彩 -->
+                <!-- 單號 -->
+              </th>
+              <th class="text-[13px] font-[500] text-txt-tit">
+                {{ item.gameId }}
 
-          <!-- Body list -->
-          <ul class="receipt-body">
-            <!-- <li v-for="receipt in receiptsStore.receipts" :key="receipt.id"> -->
-            <!-- Add receipt details here -->
-            <!-- </li> -->
-          </ul>
-        </div>
+                <!-- 遊戲名稱 -->
+                <!-- 玩法 -->
+                <!-- Slips -->
+                <!-- Slips 過長展開按鈕 -->
+                <!-- 共幾注 -->
+              </th>
+              <th class="text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ item.retain_amount }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ item.winable }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ item.result }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ item.return }}</th>
+              <th>
+                <div class="delete-icon h-[18px] w-[18px] cursor-pointer"></div>
+              </th>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <!-- TODO: Tune table style -->
@@ -134,7 +227,7 @@ const changePageSize = (size: number) => {
       <div
         class="bg-main-300 flex w-full items-center rounded-b-[var(--rounded-box)] px-[15px] py-[5px]"
       >
-        <table class="table w-full">
+        <table class="table table-sm">
           <tfoot>
             <tr>
               <th>
@@ -166,6 +259,16 @@ const changePageSize = (size: number) => {
   mask-position: center;
   background-color: #848484;
 }
+.delete-icon {
+  mask: url('/src/assets/images/delete-bet-icon.svg');
+  mask-size: cover;
+  mask-position: center;
+  background-color: theme('colors.bw-200');
+
+  &:hover {
+    background-color: theme('colors.bw-800');
+  }
+}
 </style>
 
 <style lang="scss">
@@ -188,11 +291,6 @@ const changePageSize = (size: number) => {
   & > button.tab {
     color: theme('colors.txt-base');
     border-radius: 3px;
-
-    &:hover {
-      color: white;
-      background-color: theme('colors.wave-gray');
-    }
   }
 
   & > button.tab.tab-active {
