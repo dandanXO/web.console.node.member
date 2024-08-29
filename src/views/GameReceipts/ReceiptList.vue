@@ -1,38 +1,116 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 // import { useReceiptsStore } from '@/stores/receipts'
 
 // const receiptsStore = useReceiptsStore()
-const activeTab = ref('all') // Default active tab
 
-function changeTab(tab: string) {
-  activeTab.value = tab
+const { t } = useI18n()
+
+const receiptTabs = [
+  t('gameReceipts.recentReceipts'),
+  t('gameReceipts.categorizedReceipts'),
+  t('gameReceipts.historyReceipts'),
+]
+const statusTabs = [
+  t('gameReceipts.showAll'),
+  t('gameReceipts.settled'),
+  t('gameReceipts.unsettled'),
+]
+
+const activeReceiptTab = ref(t('gameReceipts.recentReceipts'))
+const activeStatusTab = ref(t('gameReceipts.showAll'))
+
+const changeReceiptTab = (tab: string) => {
+  activeReceiptTab.value = tab
+}
+
+const changeStatusTab = (tab: string) => {
+  activeStatusTab.value = tab
+}
+
+const pageSize = ref(20)
+const pageSizeOptions = [20, 30, 50]
+
+const changePageSize = (size: number) => {
+  pageSize.value = size
+
+  const elm = document.activeElement as HTMLElement
+  elm?.blur()
 }
 </script>
 
 <template>
   <div class="w-full flex-1 p-[20px]">
-    <div class="card flex-1 bg-white">
-      <div class="card-body">
-        <!-- Header Section -->
-        <div class="flex items-center">
-          <div class="tabs flex items-center gap-2">
+    <div class="card flex-1">
+      <!-- Header Section -->
+      <!-- NOTE: var(--rounded-box) from daisyUI card border radius -->
+      <div
+        class="bg-bw-800 flex w-full items-center rounded-t-[var(--rounded-box)] px-[15px] py-[8px]"
+      >
+        <div class="flex flex-1 items-center gap-[8px]">
+          <div class="receipt-tab tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
             <button
-              v-for="tab in ['all', 'open', 'settled']"
+              v-for="tab in receiptTabs"
               :key="tab"
-              :class="{ active: activeTab === tab }"
-              @click="changeTab(tab)"
+              role="tab"
+              class="tab text-[13px] font-[700]"
+              :class="{ 'tab-active': activeReceiptTab === tab }"
+              @click="changeReceiptTab(tab)"
             >
-              {{ tab.charAt(0).toUpperCase() + tab.slice(1) }}
+              {{ tab }}
             </button>
           </div>
 
-          <div class="actions">
-            <button>Filter</button>
-            <button>Sort</button>
+          <div
+            class="receipt-tab tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 gap-[10px] rounded-[3px] bg-bw-100 p-[1px]"
+            role="tablist"
+          >
+            <button
+              v-for="tab in statusTabs"
+              :key="tab"
+              role="tab"
+              class="tab h-full min-w-[85px] text-[13px] font-[700]"
+              :class="{ 'tab-active': activeStatusTab === tab }"
+              @click="changeStatusTab(tab)"
+            >
+              {{ tab }}
+            </button>
           </div>
-        </div>
 
+          <div class="dropdown dropdown-end h-[30px]">
+            <label
+              tabindex="0"
+              role="button"
+              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+            >
+              <span class="min-w-[50px] text-left">
+                {{ pageSize }}{{ t('gameReceipts.pageSize') }}
+              </span>
+              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+            </label>
+            <ul
+              tabindex="0"
+              class="menu dropdown-content w-full rounded-[3px] bg-base-100 p-2 shadow"
+            >
+              <li v-for="option in pageSizeOptions" :key="option">
+                <a @click="changePageSize(option)">
+                  {{ option }}{{ t('gameReceipts.pageSize') }}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
+          >
+            {{ t('gameReceipts.filter') }}
+          </button>
+        </div>
+      </div>
+
+      <div class="card-body bg-white">
         <!-- Body Section -->
         <div class="receipt-container">
           <div class="receipt-header">
@@ -62,7 +140,59 @@ function changeTab(tab: string) {
     </div>
   </div>
 </template>
+<style lang="scss" scoped>
+.arrow-down-icon {
+  mask: url('/src/assets/images/arrow-down-icon.svg');
+  mask-size: cover;
+  mask-position: center;
+  background-color: #848484;
+}
+</style>
 
-<style scoped>
-/* Add your styles here */
+<style lang="scss">
+/* Override daisyUI tabs CSS */
+.receipt-tab.tabs-bordered {
+  & > button.tab {
+    border-color: transparent;
+    color: theme('colors.bw-200');
+    border-bottom-width: 2px;
+  }
+
+  & > button.tab.tab-active {
+    color: white;
+    border-color: theme('colors.main-400');
+  }
+}
+
+/* Override daisyUI tabs-boxed CSS */
+.receipt-tab.tabs-boxed {
+  & > button.tab {
+    color: theme('colors.txt-base');
+    border-radius: 3px;
+
+    &:hover {
+      color: white;
+      background-color: theme('colors.wave-gray');
+    }
+  }
+
+  & > button.tab.tab-active {
+    color: white;
+    background-color: theme('colors.main-900');
+
+    &:hover {
+      color: white;
+    }
+  }
+}
+
+/* Add these styles for the dropdown */
+.dropdown .btn {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dropdown-content {
+  font-size: 13px;
+}
 </style>

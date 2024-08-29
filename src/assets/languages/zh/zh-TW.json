@@ -187,5 +187,15 @@
   "modal": {
     "cancel": "取消",
     "confirm": "確認"
+  },
+  "gameReceipts": {
+    "recentReceipts": "即時注單",
+    "categorizedReceipts": "分類項目",
+    "historyReceipts": "歷史帳務",
+    "showAll": "全部顯示",
+    "settled": "已結算",
+    "unsettled": "未結算",
+    "pageSize": "筆",
+    "filter": "篩選"
   }
 }
