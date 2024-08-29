@@ -39,6 +39,14 @@ const router = createRouter({
         requiresAuth: true,
       },
     },
+    {
+      path: '/game/receipts/:gameId/:spanId',
+      name: 'game-receipts',
+      component: () => import('../views/GameReceipts/GameReceiptsView.vue'),
+      meta: {
+        requiresAuth: true,
+      },
+    },
   ],
 })
 
