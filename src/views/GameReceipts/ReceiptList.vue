@@ -1,18 +1,35 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-// import { useReceiptsStore } from '@/stores/receipts'
+import { useGameStore } from '@/stores'
+import { SpanStatus } from '@/types'
 
-// const receiptsStore = useReceiptsStore()
-
+const gameStore = useGameStore()
 const { t } = useI18n()
 
 const activeReceiptTab = ref(t('gameReceipts.recentReceipts'))
-const activeStatusTab = ref(t('gameReceipts.showAll'))
+const activeStatusTab = ref<'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed>('ALL')
 const currentPage = ref(1)
 const pageSize = ref(20)
 const pageSizeOptions = [20, 30, 50]
+
+watch(
+  [currentPage, activeStatusTab, pageSize],
+  ([newCurrentPage, newActiveStatusTab, newPageSize]) => {
+    gameStore.getOrdersFromWs({
+      page: newCurrentPage,
+      size: newPageSize,
+      gameId: gameStore.currentGameId,
+      spanId: gameStore.currentSpanId,
+      ...(newActiveStatusTab !== 'ALL' && { status: newActiveStatusTab }),
+    })
+  },
+  {
+    immediate: true,
+  },
+)
+
 const mockList = [
   {
     date: '08-26 14:26:46',
@@ -75,17 +92,29 @@ const receiptTabs = [
   t('gameReceipts.categorizedReceipts'),
   t('gameReceipts.historyReceipts'),
 ]
-const statusTabs = [
-  t('gameReceipts.showAll'),
-  t('gameReceipts.settled'),
-  t('gameReceipts.unsettled'),
+const statusTabs: {
+  label: string
+  status: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
+}[] = [
+  {
+    label: t('gameReceipts.showAll'),
+    status: 'ALL',
+  },
+  {
+    label: t('gameReceipts.settled'),
+    status: SpanStatus.closedAndRedeemed,
+  },
+  {
+    label: t('gameReceipts.unsettled'),
+    status: SpanStatus.created,
+  },
 ]
 
 const changeReceiptTab = (tab: string) => {
   activeReceiptTab.value = tab
 }
 
-const changeStatusTab = (tab: string) => {
+const changeStatusTab = (tab: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed) => {
   activeStatusTab.value = tab
 }
 
@@ -125,13 +154,13 @@ const changePageSize = (size: number) => {
           >
             <button
               v-for="tab in statusTabs"
-              :key="tab"
+              :key="tab.status"
               role="tab"
               class="tab h-full min-w-[85px] text-[13px] font-[700]"
-              :class="{ 'tab-active': activeStatusTab === tab }"
-              @click="changeStatusTab(tab)"
+              :class="{ 'tab-active': activeStatusTab === tab.status }"
+              @click="changeStatusTab(tab.status)"
             >
-              {{ tab }}
+              {{ tab.label }}
             </button>
           </div>
 

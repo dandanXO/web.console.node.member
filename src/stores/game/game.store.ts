@@ -15,6 +15,7 @@ import {
   type StepData,
   type Slip,
   type Order,
+  type SpanStatus,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
@@ -336,6 +337,37 @@ export const useGameStore = defineStore('game', () => {
   watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
     getGamePlayStep({ gameId: newGameId, playId: newPlayId })
   })
+
+  const getOrdersFromWs = ({
+    page = 1,
+    size = 20,
+    status,
+    gameId,
+    spanId,
+  }: {
+    page?: number
+    size?: number
+    status?: SpanStatus
+    gameId: GameTypeId
+    spanId: string
+  }) => {
+    // WS: 05.01
+    socketStore.emit({
+      action: 'REQ.GET.game.span.orders',
+      data: {
+        route: {
+          game_id: gameId,
+          span_id: spanId,
+        },
+        query: {
+          page,
+          size,
+          status,
+        },
+      },
+    })
+  }
+
   const clearSelectedNumbers = () => {
     selectedNumbersSet.value.clear()
   }
