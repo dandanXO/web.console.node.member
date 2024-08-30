@@ -230,6 +230,16 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const subscribeGamesFromWs = (games: { id: string }[]) => {
+    // WS: 00.02
+    socketStore.emit({
+      action: 'REQ.SUBSCRIBE.games',
+      data: {
+        games,
+      },
+    })
+  }
+
   const getGamesFromWs = () => {
     // WS: 02.03
     socketStore.emit({
@@ -263,33 +273,6 @@ export const useGameStore = defineStore('game', () => {
       immediate: true,
     },
   )
-
-  const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
-    // WS: 04.02
-    socketStore.emit({
-      action: 'REQ.GET.game.span.step.play',
-      data: {
-        route: {
-          game_id: gameId,
-          play_id: playId,
-        },
-      },
-    })
-  }
-
-  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
-    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
-  })
-
-  const subscribeGamesFromWs = (games: { id: string }[]) => {
-    // WS: 00.02
-    socketStore.emit({
-      action: 'REQ.SUBSCRIBE.games',
-      data: {
-        games,
-      },
-    })
-  }
 
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     const slips: Slip[] = []
@@ -337,6 +320,22 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
+    // WS: 04.02
+    socketStore.emit({
+      action: 'REQ.GET.game.span.step.play',
+      data: {
+        route: {
+          game_id: gameId,
+          play_id: playId,
+        },
+      },
+    })
+  }
+
+  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
+    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
+  })
   const clearSelectedNumbers = () => {
     selectedNumbersSet.value.clear()
   }
@@ -463,10 +462,11 @@ export const useGameStore = defineStore('game', () => {
     currentSpanId,
     currentGameNumbersCount,
     bindEvents,
-    getGamesFromWs,
-    getGamePlayStep,
     subscribeGamesFromWs,
+    getGamesFromWs,
     postCurrentBetsToWs,
+    getGamePlayStep,
+    getOrdersFromWs,
     clearSelectedNumbers,
     updateNumberPickerBet,
     incrementNumberPickerBet,

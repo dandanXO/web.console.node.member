@@ -8,6 +8,11 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
+const activeReceiptTab = ref(t('gameReceipts.recentReceipts'))
+const activeStatusTab = ref(t('gameReceipts.showAll'))
+const currentPage = ref(1)
+const pageSize = ref(20)
+const pageSizeOptions = [20, 30, 50]
 const mockList = [
   {
     date: '08-26 14:26:46',
@@ -76,9 +81,6 @@ const statusTabs = [
   t('gameReceipts.unsettled'),
 ]
 
-const activeReceiptTab = ref(t('gameReceipts.recentReceipts'))
-const activeStatusTab = ref(t('gameReceipts.showAll'))
-
 const changeReceiptTab = (tab: string) => {
   activeReceiptTab.value = tab
 }
@@ -86,9 +88,6 @@ const changeReceiptTab = (tab: string) => {
 const changeStatusTab = (tab: string) => {
   activeStatusTab.value = tab
 }
-
-const pageSize = ref(20)
-const pageSizeOptions = [20, 30, 50]
 
 const changePageSize = (size: number) => {
   pageSize.value = size
@@ -104,7 +103,7 @@ const changePageSize = (size: number) => {
       <!-- Header Section -->
       <!-- NOTE: var(--rounded-box) from daisyUI card border radius -->
       <div
-        class="bg-bw-800 flex w-full items-center rounded-t-[var(--rounded-box)] px-[15px] py-[8px]"
+        class="flex w-full items-center rounded-t-[var(--rounded-box)] bg-bw-800 px-[15px] py-[8px]"
       >
         <div class="flex flex-1 items-center gap-[8px]">
           <div class="receipt-tab tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
@@ -191,7 +190,7 @@ const changePageSize = (size: number) => {
             <tr
               v-for="(item, index) in mockList"
               :key="item.id"
-              class="hover:bg-txt-attention-lightest border-bw-100"
+              class="border-bw-100 hover:bg-txt-attention-lightest"
             >
               <th>{{ index + 1 }}</th>
               <th class="text-[13px] font-[500] text-txt-tit">
@@ -225,7 +224,7 @@ const changePageSize = (size: number) => {
       <!-- TODO: Tune table style -->
       <!-- Footer Section -->
       <div
-        class="bg-main-300 flex w-full items-center rounded-b-[var(--rounded-box)] px-[15px] py-[5px]"
+        class="flex w-full items-center rounded-b-[var(--rounded-box)] bg-main-300 px-[15px] py-[5px]"
       >
         <table class="table table-sm">
           <tfoot>
