@@ -224,7 +224,8 @@ const changePageSize = (size: number) => {
               <th>{{ index + 1 }}</th>
 
               <!-- 注單訊息 -->
-              <th class="text-[13px] font-[500] text-txt-tit">
+              <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
+              <th class="w-[1px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-tit">
                 <div>{{ $t('gameReceipts.bet') }}: 08-26 14:26:46</div>
                 <div>
                   {{ $t('gameReceipts.payout') }}:
@@ -247,7 +248,29 @@ const changePageSize = (size: number) => {
 
               <!-- 投注內容 -->
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ item.span_id }}
+                <!-- TODO: Change to game name after Sean update WS -->
+                <div class="font-[700]">{{ item.game_id }}</div>
+
+                <div>{{ item.slips[0].play_id }}</div>
+
+                <!-- TODO: Make into SFC for folding UI -->
+                <div class="flex flex-col">
+                  <div
+                    v-for="slip in item.slips"
+                    :key="slip.id"
+                    class="inline-grid grid-cols-[repeat(4,min-content)] gap-[3px]"
+                  >
+                    <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
+                      {{ slip.data.number }}
+                    </span>
+                    <span class="">@</span>
+                    <!-- TODO: Change to retention or reward rate after Sean update WS -->
+                    <span class="text-[15px] font-[500] text-wave-red">7.98</span>
+                    <span class="text-[14px] font-[500] text-txt-base">
+                      ${{ slip.data.amount }}
+                    </span>
+                  </div>
+                </div>
 
                 <!-- 遊戲名稱 -->
                 <!-- 玩法 -->
