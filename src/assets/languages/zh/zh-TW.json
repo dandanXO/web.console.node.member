@@ -202,6 +202,13 @@
     "orderNumber": "單號",
     "period": "期",
     "total": "共",
-    "bets": "注"
+    "bets": "注",
+    "betInfo": "注單訊息",
+    "betContent": "投注內容",
+    "betAmount": "投注額",
+    "balanceAfterBet": "投注後餘額",
+    "potentialWin": "可贏",
+    "result": "結果",
+    "return": "返還"
   }
 }

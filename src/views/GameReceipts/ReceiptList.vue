@@ -203,13 +203,21 @@ const changePageSize = (size: number) => {
               <th>
                 <!-- Order -->
               </th>
-              <th class="text-[13px] font-[500] text-txt-tit">注單訊息</th>
-              <th class="text-[13px] font-[500] text-txt-tit">投注內容</th>
-              <th class="text-[13px] font-[500] text-txt-tit">投注額</th>
-              <th class="text-[13px] font-[500] text-txt-tit">投注後餘額</th>
-              <th class="text-[13px] font-[500] text-txt-tit">可贏</th>
-              <th class="text-[13px] font-[500] text-txt-tit">結果</th>
-              <th class="text-[13px] font-[500] text-txt-tit">返還</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameReceipts.betInfo') }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">
+                {{ $t('gameReceipts.betContent') }}
+              </th>
+              <th class="text-[13px] font-[500] text-txt-tit">
+                {{ $t('gameReceipts.betAmount') }}
+              </th>
+              <th class="text-[13px] font-[500] text-txt-tit">
+                {{ $t('gameReceipts.balanceAfterBet') }}
+              </th>
+              <th class="text-[13px] font-[500] text-txt-tit">
+                {{ $t('gameReceipts.potentialWin') }}
+              </th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameReceipts.result') }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameReceipts.return') }}</th>
               <th>
                 <!-- Delete button -->
               </th>
