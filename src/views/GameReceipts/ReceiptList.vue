@@ -221,11 +221,11 @@ const changePageSize = (size: number) => {
               :key="item.id"
               class="border-bw-100 hover:bg-txt-attention-lightest"
             >
-              <th>{{ index + 1 }}</th>
+              <th class="w-[60px]">{{ index + 1 }}</th>
 
               <!-- 注單訊息 -->
               <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
-              <th class="w-[1px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-tit">
+              <th class="w-[260px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-tit">
                 <div>{{ $t('gameReceipts.bet') }}: 08-26 14:26:46</div>
                 <div>
                   {{ $t('gameReceipts.payout') }}:
@@ -247,7 +247,7 @@ const changePageSize = (size: number) => {
               </th>
 
               <!-- 投注內容 -->
-              <th class="text-[13px] font-[500] text-txt-tit">
+              <th class="w-[290px] text-[13px] font-[500] text-txt-tit">
                 <!-- TODO: Change to game name after Sean update WS -->
                 <div class="font-[700]">{{ item.game_id }}</div>
 
@@ -278,11 +278,11 @@ const changePageSize = (size: number) => {
                 <!-- Slips 過長展開按鈕 -->
                 <!-- 共幾注 -->
               </th>
-              <th class="text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
-              <th class="text-[13px] font-[500] text-txt-tit">725.38</th>
-              <th class="text-[13px] font-[500] text-txt-tit">4465.00</th>
-              <th class="text-[13px] font-[500] text-txt-tit">0.00</th>
-              <th class="text-[13px] font-[500] text-txt-tit">0.00</th>
+              <th class="w-[150px] text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
+              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">725.38</th>
+              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">4465.00</th>
+              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">0.00</th>
+              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">0.00</th>
               <th>
                 <div class="delete-icon h-[18px] w-[18px] cursor-pointer"></div>
               </th>
@@ -293,24 +293,22 @@ const changePageSize = (size: number) => {
 
       <!-- TODO: Tune table style -->
       <!-- Footer Section -->
-      <div
-        class="flex w-full items-center rounded-b-[var(--rounded-box)] bg-main-300 px-[15px] py-[5px]"
-      >
+      <div class="flex w-full items-center rounded-b-[var(--rounded-box)] bg-main-300 py-[5px]">
         <table class="table table-sm">
           <tfoot>
             <tr>
-              <th>
+              <th class="w-[60px]">
                 <!-- Blank for order -->
               </th>
-              <th>
+              <th class="w-[260px]">
                 <!-- Blank for 注單訊息 -->
               </th>
-              <th class="text-[13px] font-[700] text-txt-tit">合計</th>
-              <th class="text-[13px] font-[700] text-wave-blue">投注額</th>
-              <th class="text-[13px] font-[700] text-txt-base">投注後餘額</th>
-              <th class="text-[13px] font-[700] text-txt-base">可贏</th>
-              <th class="text-[13px] font-[700] text-txt-base">結果</th>
-              <th class="text-[13px] font-[700] text-txt-base">返還</th>
+              <th class="w-[290px] text-right text-[13px] font-[700] text-txt-tit">合計</th>
+              <th class="w-[150px] text-[13px] font-[700] text-wave-blue">35</th>
+              <th class="w-[150px] text-[13px] font-[700] text-txt-base">6757.00</th>
+              <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
+              <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
+              <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
               <th>
                 <!-- Blank for delete button -->
               </th>
