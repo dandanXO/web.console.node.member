@@ -177,7 +177,7 @@ const changePageSize = (size: number) => {
             </label>
             <ul
               tabindex="0"
-              class="menu dropdown-content w-full rounded-[3px] bg-base-100 p-2 shadow"
+              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
             >
               <li v-for="option in pageSizeOptions" :key="option">
                 <a @click="changePageSize(option)">
