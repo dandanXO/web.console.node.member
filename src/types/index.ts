@@ -412,6 +412,7 @@ export type DetailPlayType =
 export interface Slip {
   id?: string
   game_id?: string
+  span_id?: string
   play_id: string
   reward_rate?: string
   amount?: string
@@ -431,8 +432,12 @@ export interface Slip {
 }
 
 export interface Order {
+  id?: string
+  site_id?: string
   game_id: string
   span_id: string
   slips: Slip[]
   amount?: string
+  data?: string
+  status?: SpanStatus
 }

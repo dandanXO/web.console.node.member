@@ -42,6 +42,9 @@ export const useGameStore = defineStore('game', () => {
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
+  // 遊戲下注明細
+  const gameReceipts = ref<Order[]>()
+
   const gameInfoList = ref<GameInfo[]>([])
   const selectedNumbersSet = ref(new Set<number>())
   const warningNumbersSet = ref(new Set<number>())
@@ -111,6 +114,23 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const setGameReceipts = (orders: Order[]) => {
+    gameReceipts.value = orders.map((order) => {
+      try {
+        const parsedData = JSON.parse(order.data || '{}')
+        return {
+          ...order,
+          slips: parsedData.slips || [],
+        }
+      } catch (e) {
+        return {
+          ...order,
+          slips: [],
+        }
+      }
+    })
+  }
+
   const generateTestBetErrors = (orders: Order[]) => {
     const errorMap = new Map<number, string[]>()
 
@@ -168,6 +188,15 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const bindEvents = () => {
+    // WS: 00.02
+    socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
+      /**
+       * TODO:
+       * - 等候 0002 回傳資料完善, 目前資料不足
+       * - 這個 ws action 未來會監聽訂閱之遊戲內容資料更動, 這邊未來加上資料更動的 handler
+       */
+    })
+
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
       if (data.err === ErrorCode.success) {
@@ -221,13 +250,11 @@ export const useGameStore = defineStore('game', () => {
 
     // TODO: Add 04.02 PUSH handling
 
-    // WS: 00.02
-    socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
-      /**
-       * TODO:
-       * - 等候 0002 回傳資料完善, 目前資料不足
-       * - 這個 ws action 未來會監聽訂閱之遊戲內容資料更動, 這邊未來加上資料更動的 handler
-       */
+    // WS: 05.01
+    socketStore.on('RSP.GET.game.span.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
+      if (data.err === ErrorCode.success) {
+        setGameReceipts(data.msg.orders)
+      }
     })
   }
 
@@ -481,6 +508,7 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
     playControlRenderOptionMap,
+    gameReceipts,
     gameInfoList,
     selectedNumbersSet,
     warningNumbersSet,
