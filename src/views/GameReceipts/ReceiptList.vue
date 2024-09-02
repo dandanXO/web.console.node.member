@@ -217,19 +217,37 @@ const changePageSize = (size: number) => {
           </thead>
           <tbody>
             <tr
-              v-for="(item, index) in mockList"
+              v-for="(item, index) in gameStore.gameReceipts"
               :key="item.id"
               class="border-bw-100 hover:bg-txt-attention-lightest"
             >
               <th>{{ index + 1 }}</th>
+
+              <!-- 注單訊息 -->
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ item.date }} - {{ item.id }}
-                <!-- 投注 -->
-                <!-- 派彩 -->
-                <!-- 單號 -->
+                <div>{{ $t('gameReceipts.bet') }}: 08-26 14:26:46</div>
+                <div>
+                  {{ $t('gameReceipts.payout') }}:
+                  <span
+                    :class="
+                      item.status !== SpanStatus.closedAndRedeemed
+                        ? 'text-wave-red'
+                        : 'text-wave-blue'
+                    "
+                  >
+                    {{
+                      item.status !== SpanStatus.closedAndRedeemed
+                        ? $t('gameReceipts.unsettled')
+                        : $t('gameReceipts.settled')
+                    }}
+                  </span>
+                </div>
+                <div>{{ $t('gameReceipts.orderNumber') }}: {{ item.id }}</div>
               </th>
+
+              <!-- 投注內容 -->
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ item.gameId }}
+                {{ item.span_id }}
 
                 <!-- 遊戲名稱 -->
                 <!-- 玩法 -->
@@ -238,10 +256,10 @@ const changePageSize = (size: number) => {
                 <!-- 共幾注 -->
               </th>
               <th class="text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ item.retain_amount }}</th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ item.winable }}</th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ item.result }}</th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ item.return }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">725.38</th>
+              <th class="text-[13px] font-[500] text-txt-tit">4465.00</th>
+              <th class="text-[13px] font-[500] text-txt-tit">0.00</th>
+              <th class="text-[13px] font-[500] text-txt-tit">0.00</th>
               <th>
                 <div class="delete-icon h-[18px] w-[18px] cursor-pointer"></div>
               </th>
@@ -278,6 +296,8 @@ const changePageSize = (size: number) => {
         </table>
       </div>
     </div>
+
+    <!-- TODO: Pagination -->
   </div>
 </template>
 <style lang="scss" scoped>

@@ -196,6 +196,12 @@
     "settled": "已結算",
     "unsettled": "未結算",
     "pageSize": "筆",
-    "filter": "篩選"
+    "filter": "篩選",
+    "bet": "投注",
+    "payout": "派彩",
+    "orderNumber": "單號",
+    "period": "期",
+    "total": "共",
+    "bets": "注"
   }
 }

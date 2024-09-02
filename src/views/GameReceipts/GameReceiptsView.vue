@@ -10,7 +10,5 @@ import ReceiptList from './ReceiptList.vue'
   >
     <GameNav />
     <ReceiptList />
-
-    <!-- TODO: Pagination -->
   </div>
 </template>
