@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
+import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
 const { t } = useI18n()
@@ -261,30 +262,7 @@ const changePageSize = (size: number) => {
 
                 <div>{{ item.slips[0].play_id }}</div>
 
-                <!-- TODO: Make into SFC for folding UI -->
-                <div class="flex flex-col">
-                  <div
-                    v-for="slip in item.slips"
-                    :key="slip.id"
-                    class="inline-grid grid-cols-[repeat(4,min-content)] gap-[3px]"
-                  >
-                    <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
-                      {{ slip.data.number }}
-                    </span>
-                    <span class="">@</span>
-                    <!-- TODO: Change to retention or reward rate after Sean update WS -->
-                    <span class="text-[15px] font-[500] text-wave-red">7.98</span>
-                    <span class="text-[14px] font-[500] text-txt-base">
-                      ${{ slip.data.amount }}
-                    </span>
-                  </div>
-                </div>
-
-                <!-- 遊戲名稱 -->
-                <!-- 玩法 -->
-                <!-- Slips -->
-                <!-- Slips 過長展開按鈕 -->
-                <!-- 共幾注 -->
+                <CollapsibleSlips :order="item" />
               </th>
               <th class="w-[150px] text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
               <th class="w-[150px] text-[13px] font-[500] text-txt-tit">725.38</th>
