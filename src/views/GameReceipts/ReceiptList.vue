@@ -31,63 +31,6 @@ watch(
   },
 )
 
-const mockList = [
-  {
-    date: '08-26 14:26:46',
-    status: 1,
-    id: '8263472890904385029',
-    gameId: 'LOTTO649',
-    slips: [
-      {
-        id: '1',
-        span_id: '1',
-        number: '1',
-        unit: '1',
-        reward_rate: '7.98',
-      },
-      {
-        id: '2',
-        span_id: '1',
-        number: '2',
-        unit: '1',
-        reward_rate: '7.98',
-      },
-    ],
-    amount: 7500,
-    retain_amount: 1000,
-    winable: 2500,
-    result: 1,
-    return: 1000,
-  },
-  {
-    date: '08-26 14:26:46',
-    status: 1,
-    id: '8263472890904385029',
-    gameId: 'LOTTO649',
-    slips: [
-      {
-        id: '1',
-        span_id: '1',
-        number: '1',
-        unit: '1',
-        reward_rate: '7.98',
-      },
-      {
-        id: '2',
-        span_id: '1',
-        number: '2',
-        unit: '1',
-        reward_rate: '7.98',
-      },
-    ],
-    amount: 7500,
-    retain_amount: 1000,
-    winable: 2500,
-    result: 1,
-    return: 1000,
-  },
-]
-
 const receiptTabs = [
   t('gameReceipts.recentReceipts'),
   t('gameReceipts.categorizedReceipts'),
