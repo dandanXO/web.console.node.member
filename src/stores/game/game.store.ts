@@ -5,7 +5,7 @@ import BigNumber from 'bignumber.js'
 
 import {
   ErrorCode,
-  UserCategory,
+  ControlMode,
   type GameInfo,
   type SocketResponseData,
   type MainPlayType,
@@ -61,7 +61,7 @@ export const useGameStore = defineStore('game', () => {
   const authStore = useAuthStore()
   const route = useRoute()
 
-  const isCashGame = computed<boolean>(() => authStore.userInfo?.category === UserCategory.cash)
+  const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
 
   watch(
     () => route.params.gameId,
@@ -304,7 +304,7 @@ export const useGameStore = defineStore('game', () => {
 
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     const slips: Slip[] = []
-    if (isCashGame.value) {
+    if (isOddsGame.value) {
       if (numberPickerBetsMap.value.size === 0) return
 
       numberPickerBetsMap.value.forEach((unit, number) => {
@@ -472,7 +472,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const clearBets = () => {
-    if (isCashGame.value) {
+    if (isOddsGame.value) {
       resetNumberPickers()
     } else {
       betsMap.value.clear()
@@ -515,7 +515,7 @@ export const useGameStore = defineStore('game', () => {
     maxBetCap,
     maxBetUnits,
     minBetUnits,
-    isCashGame,
+    isOddsGame,
     currentGameId,
     currentGameInfo,
     currentPlayId,

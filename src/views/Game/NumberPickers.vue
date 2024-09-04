@@ -38,7 +38,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
         </div>
 
         <div class="ml-[30px] text-[12px] font-[500] text-txt-card-tit">
-          <template v-if="gameStore.isCashGame">
+          <template v-if="gameStore.isOddsGame">
             {{ $t('numberPicker.odds') }}
           </template>
           <template v-else>

@@ -9,15 +9,15 @@ const gameStore = useGameStore()
 </script>
 <template>
   <div class="w-full flex-1 overflow-auto p-[20px]">
-    <!-- 現金版 -->
-    <template v-if="gameStore.isCashGame">
+    <!-- 賠率盤 -->
+    <template v-if="gameStore.isOddsGame">
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
       <CashQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />
       <CashTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
       <CashZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
     </template>
 
-    <!-- 信用版 -->
+    <!-- 成本盤 -->
     <template v-else>
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
       <CreditQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />

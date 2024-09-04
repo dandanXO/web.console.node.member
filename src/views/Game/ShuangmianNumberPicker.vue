@@ -37,7 +37,7 @@ const handleInput = (e: Event) => {
       type="number"
       :value="betUnits"
       @input="handleInput"
-      :placeholder="gameStore.isCashGame ? '0' : '0.00'"
+      :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
       @keydown="preventNonNumberKeyDown"
       :min="gameStore.minBetUnits"
       :max="gameStore.maxBetUnits"

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
       <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
 
-      <template v-if="!gameStore.isCashGame">
+      <template v-if="!gameStore.isOddsGame">
         <button
           class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
         >
@@ -57,7 +57,7 @@ onBeforeUnmount(() => {
         <div
           class="flex flex-1 items-center justify-end gap-2 rounded-br-[20px] bg-white py-[7px] pr-4"
         >
-          <template v-if="!gameStore.isCashGame">
+          <template v-if="!gameStore.isOddsGame">
             <button
               class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
               @click="resetNumberPickers"

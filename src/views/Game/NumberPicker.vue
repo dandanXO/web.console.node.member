@@ -30,7 +30,7 @@ const {
   maxBetCap,
   maxBetUnits,
   minBetUnits,
-  isCashGame,
+  isOddsGame,
   playControlRenderOptionMap,
 } = storeToRefs(gameStore)
 const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
@@ -73,11 +73,11 @@ const retainRate = computed<string>(() => {
 })
 
 const rateDisplayClasses = computed(() => {
-  if ((isCashGame.value && !rewardRateObj.value) || (!isCashGame.value && !retainRateObj.value))
+  if ((isOddsGame.value && !rewardRateObj.value) || (!isOddsGame.value && !retainRateObj.value))
     return ''
 
   const change1 = new BigNumber(
-    isCashGame.value ? rewardRateObj.value?.change1 || '0' : retainRateObj.value?.change1 || '0',
+    isOddsGame.value ? rewardRateObj.value?.change1 || '0' : retainRateObj.value?.change1 || '0',
   )
 
   return change1.isZero()
@@ -195,12 +195,12 @@ const handleInput = (e: Event) => {
       class="flex items-center justify-center p-1 text-[16px] font-[700]"
       :class="rateDisplayClasses"
     >
-      {{ isCashGame ? rewardRate : retainRate }}
+      {{ isOddsGame ? rewardRate : retainRate }}
     </div>
 
     <div class="ml-auto flex flex-col items-end gap-1 p-1">
       <!-- 每注金額 -->
-      <div v-show="!isCashGame" class="text-[12px] font-[400] text-txt-attention">
+      <div v-show="!isOddsGame" class="text-[12px] font-[400] text-txt-attention">
         {{ maxBetCap }}
       </div>
 
@@ -215,7 +215,7 @@ const handleInput = (e: Event) => {
             :value="betUnits"
             @input="handleInput"
             @focus="showChipSelector"
-            :placeholder="isCashGame ? '0' : '0.00'"
+            :placeholder="isOddsGame ? '0' : '0.00'"
             @keydown="preventNonNumberKeyDown"
             :min="minBetUnits"
             :max="maxBetUnits"
@@ -229,7 +229,7 @@ const handleInput = (e: Event) => {
             ref="chipSelectorRef"
           />
         </div>
-        <template v-if="!isCashGame">
+        <template v-if="!isOddsGame">
           {{ $t('numberPicker.creditGameUnit') }}
         </template>
       </div>
