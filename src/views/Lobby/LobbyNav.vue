@@ -2,8 +2,59 @@
 import { ref } from 'vue'
 
 import { useAuthStore } from '@/stores'
-import { NAV_LINKS } from '@/utils/constants'
-import type { NavLink } from '@/types'
+
+import kickOffIconPath from '@/assets/images/kickoff-icon.svg'
+import reportsIconPath from '@/assets/images/reports-icon.svg'
+import ledgerIconPath from '@/assets/images/ledger-icon.svg'
+import rulesIconPath from '@/assets/images/rules-icon.svg'
+import announcementsIconPath from '@/assets/images/announcements-icon.svg'
+import profileIconPath from '@/assets/images/profile-icon.svg'
+
+interface NavLink {
+  id: string
+  url: string
+  iconUrl: string
+  text: string
+}
+
+const NAV_LINKS: NavLink[] = [
+  {
+    id: 'kickOff',
+    url: '/game-1',
+    iconUrl: kickOffIconPath,
+    text: 'kickOffResult',
+  },
+  {
+    id: 'reports',
+    url: '/game-1',
+    iconUrl: reportsIconPath,
+    text: 'reports',
+  },
+  {
+    id: 'ledger',
+    url: '/game-1',
+    iconUrl: ledgerIconPath,
+    text: 'ledger',
+  },
+  {
+    id: 'rules',
+    url: '/game-1',
+    iconUrl: rulesIconPath,
+    text: 'gameRules',
+  },
+  {
+    id: 'announcements',
+    url: '/game-1',
+    iconUrl: announcementsIconPath,
+    text: 'announcements',
+  },
+  {
+    id: 'profile',
+    url: '/game-1',
+    iconUrl: profileIconPath,
+    text: 'personalInfo',
+  },
+]
 
 const authStore = useAuthStore()
 
@@ -38,7 +89,7 @@ const usedGameAllowance = ref(0)
       <div class="flex flex-col items-center p-[5px] text-center">
         <div
           class="lobby-icon h-[40px] w-[40px]"
-          :style="{ mask: 'url(' + link.iconUrl + ') 0% 0% / cover' }"
+          :style="{ mask: `url(${link.iconUrl}) 0% 0% / cover` }"
         ></div>
         <div class="font-noto-sans-tc text-sm font-[500]">
           {{ $t('lobbyNav.' + link.text) }}
@@ -109,7 +160,7 @@ const usedGameAllowance = ref(0)
 
 <style lang="scss" scoped>
 .user-icon {
-  mask: url('/src/assets/images/user-icon.svg');
+  mask: url('@/assets/images/user-icon.svg');
   background-color: theme('colors.main-700');
   mask-size: cover;
 }

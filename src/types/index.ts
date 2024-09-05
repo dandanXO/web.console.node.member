@@ -366,13 +366,6 @@ export enum QuickSelectionType {
   small = 'small',
 }
 
-export interface NavLink {
-  id: string
-  url: string
-  iconUrl: string
-  text: string
-}
-
 export type MainPlayType =
   | 'QUANCHE' // 全車
   | 'TEMA' // 特碼

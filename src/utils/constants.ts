@@ -1,4 +1,4 @@
-import type { NavLink, GameTypeId, DetailPlayType, MainPlayType } from '@/types'
+import type { GameTypeId, DetailPlayType, MainPlayType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -32,45 +32,6 @@ export const ballColorSets = {
   blue: new Set([3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]),
   green: new Set([5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]),
 }
-
-export const NAV_LINKS: NavLink[] = [
-  {
-    id: 'kickOff',
-    url: '/game-1',
-    iconUrl: '/src/assets/images/kickoff-icon.svg',
-    text: 'kickOffResult',
-  },
-  {
-    id: 'reports',
-    url: '/game-1',
-    iconUrl: '/src/assets/images/reports-icon.svg',
-    text: 'reports',
-  },
-  {
-    id: 'ledger',
-    url: '/game-1',
-    iconUrl: '/src/assets/images/ledger-icon.svg',
-    text: 'ledger',
-  },
-  {
-    id: 'rules',
-    url: '/game-1',
-    iconUrl: '/src/assets/images/rules-icon.svg',
-    text: 'gameRules',
-  },
-  {
-    id: 'announcements',
-    url: '/game-1',
-    iconUrl: '/src/assets/images/announcements-icon.svg',
-    text: 'announcements',
-  },
-  {
-    id: 'profile',
-    url: '/game-1',
-    iconUrl: '/src/assets/images/profile-icon.svg',
-    text: 'personalInfo',
-  },
-]
 
 export const gameTypeIdTitleMap: { [key in GameTypeId]: string } = {
   LOTTOSIX: '六合彩',
