@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import chip10Path from '@/assets/images/chip-10.svg'
+import chip100Path from '@/assets/images/chip-100.svg'
+import chip500Path from '@/assets/images/chip-500.svg'
+
 interface Props {
   chips: number[]
   onChipClick: (chip: number) => void
@@ -6,9 +10,13 @@ interface Props {
 
 defineProps<Props>()
 
-const getChipImage = (chip: number) => {
-  return new URL(`../../assets/images/chip-${chip}.svg`, import.meta.url).href
+const CHIP_IMAGE_MAP: Record<number, string> = {
+  10: chip10Path,
+  100: chip100Path,
+  500: chip500Path,
 }
+
+const getChipImage = (chip: number) => CHIP_IMAGE_MAP[chip] || ''
 </script>
 
 <template>
