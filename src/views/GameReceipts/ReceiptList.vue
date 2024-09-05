@@ -233,6 +233,7 @@ const changePageSize = (size: number) => {
                 <!-- Blank for 注單訊息 -->
               </th>
               <th class="w-[290px] text-right text-[13px] font-[700] text-txt-tit">合計</th>
+
               <th class="w-[150px] text-[13px] font-[700] text-wave-blue">35</th>
               <th class="w-[150px] text-[13px] font-[700] text-txt-base">6757.00</th>
               <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
@@ -252,13 +253,13 @@ const changePageSize = (size: number) => {
 </template>
 <style lang="scss" scoped>
 .arrow-down-icon {
-  mask: url('/src/assets/images/arrow-down-icon.svg');
+  mask: url('@/assets/images/arrow-down-icon.svg');
   mask-size: cover;
   mask-position: center;
   background-color: #848484;
 }
 .delete-icon {
-  mask: url('/src/assets/images/delete-bet-icon.svg');
+  mask: url('@/assets/images/delete-bet-icon.svg');
   mask-size: cover;
   mask-position: center;
   background-color: theme('colors.bw-200');
