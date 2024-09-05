@@ -1,4 +1,4 @@
-import type { GameTypeId, DetailPlayType, MainPlayType } from '@/types'
+import type { GameTypeId, DetailPlayType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -63,39 +63,6 @@ export const playTypeTitleMap: { [key in DetailPlayType]?: string } = {
   '11BUZHONG': '十一不中',
   '12BUZHONG': '十二不中',
 }
-
-export const PLAY_NAV_LIST: { id: MainPlayType; title: string }[] = [
-  {
-    id: 'QUANCHE',
-    title: '全車',
-  },
-  {
-    id: 'TEMA',
-    title: '特碼',
-  },
-  {
-    id: 'XINGPENG',
-    title: '二三四五星',
-  },
-  // TODO: 球色
-  {
-    id: 'TAIHAO',
-    title: '台號',
-  },
-  {
-    id: 'TIANPENG',
-    title: '天地碰',
-  },
-  {
-    id: 'TEWEI3',
-    title: '特尾三',
-  },
-  {
-    id: 'BUZHONG',
-    title: '多選不中',
-  },
-  // TODO: 多選中一
-]
 
 export const betErrorMap: { [key: number]: string } = {
   90101: '號碼不存在',
