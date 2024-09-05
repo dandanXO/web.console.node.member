@@ -15,8 +15,6 @@ const CHIP_IMAGE_MAP: Record<number, string> = {
   100: chip100Path,
   500: chip500Path,
 }
-
-const getChipImage = (chip: number) => CHIP_IMAGE_MAP[chip] || ''
 </script>
 
 <template>
@@ -31,7 +29,7 @@ const getChipImage = (chip: number) => CHIP_IMAGE_MAP[chip] || ''
       @click="onChipClick(chip)"
     >
       <img
-        :src="getChipImage(chip)"
+        :src="CHIP_IMAGE_MAP[chip]"
         :alt="chip.toString()"
         class="h-full w-full group-hover:translate-y-[-4px] group-hover:drop-shadow-[0_4px_4px_rgba(0,0,0,0.15)] group-active:translate-y-0 group-active:drop-shadow-none"
       />
