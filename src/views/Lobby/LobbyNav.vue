@@ -2,6 +2,12 @@
 import { ref, type StyleValue } from 'vue'
 
 import { useAuthStore } from '@/stores'
+import kickOffIcon from '@/assets/images/kickoff-icon.svg'
+import reportsIcon from '@/assets/images/reports-icon.svg'
+import ledgerIcon from '@/assets/images/ledger-icon.svg'
+import rulesIcon from '@/assets/images/rules-icon.svg'
+import announcementsIcon from '@/assets/images/announcements-icon.svg'
+import profileIcon from '@/assets/images/profile-icon.svg'
 
 interface NavLink {
   id: string
@@ -14,37 +20,37 @@ const NAV_LINKS: NavLink[] = [
   {
     id: 'kickOff',
     url: '/game-1',
-    iconUrl: '/src/assets/images/kickoff-icon.svg',
+    iconUrl: kickOffIcon,
     text: 'kickOffResult',
   },
   {
     id: 'reports',
     url: '/game-1',
-    iconUrl: '/src/assets/images/reports-icon.svg',
+    iconUrl: reportsIcon,
     text: 'reports',
   },
   {
     id: 'ledger',
     url: '/game-1',
-    iconUrl: '/src/assets/images/ledger-icon.svg',
+    iconUrl: ledgerIcon,
     text: 'ledger',
   },
   {
     id: 'rules',
     url: '/game-1',
-    iconUrl: '/src/assets/images/rules-icon.svg',
+    iconUrl: rulesIcon,
     text: 'gameRules',
   },
   {
     id: 'announcements',
     url: '/game-1',
-    iconUrl: '/src/assets/images/announcements-icon.svg',
+    iconUrl: announcementsIcon,
     text: 'announcements',
   },
   {
     id: 'profile',
     url: '/game-1',
-    iconUrl: '/src/assets/images/profile-icon.svg',
+    iconUrl: profileIcon,
     text: 'personalInfo',
   },
 ]
