@@ -5,6 +5,10 @@ interface Props {
 }
 
 defineProps<Props>()
+
+const getChipImage = (chip: number) => {
+  return new URL(`../../assets/images/chip-${chip}.svg`, import.meta.url).href
+}
 </script>
 
 <template>
@@ -19,7 +23,7 @@ defineProps<Props>()
       @click="onChipClick(chip)"
     >
       <img
-        :src="`/src/assets/images/chip-${chip}.svg`"
+        :src="getChipImage(chip)"
         :alt="chip.toString()"
         class="h-full w-full group-hover:translate-y-[-4px] group-hover:drop-shadow-[0_4px_4px_rgba(0,0,0,0.15)] group-active:translate-y-0 group-active:drop-shadow-none"
       />
