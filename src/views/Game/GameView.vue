@@ -22,7 +22,7 @@ onMounted(() => {
 </script>
 <template>
   <div
-    class="flex flex-1 flex-col items-center bg-[url('/src/assets/images/game-bg.jpeg')] bg-cover bg-center"
+    class="flex flex-1 flex-col items-center bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center"
   >
     <GameNav />
     <PlayNav />

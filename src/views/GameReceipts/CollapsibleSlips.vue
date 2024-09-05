@@ -48,13 +48,13 @@ const showAllSlips = () => {
 
 <style lang="scss" scoped>
 .more-icon {
-  background-image: url('/src/assets/images/more-icon.svg');
+  background-image: url('@/assets/images/more-icon.svg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 
   &:hover {
-    background-image: url('/src/assets/images/more-icon-hover.svg');
+    background-image: url('@/assets/images/more-icon-hover.svg');
   }
 }
 </style>

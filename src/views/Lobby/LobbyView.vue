@@ -18,6 +18,6 @@ import LobbyGameList from './LobbyGameList.vue'
 .lobby-bg {
   background:
     linear-gradient(0deg, rgba(226, 226, 226, 0.75) 0%, rgba(226, 226, 226, 0.75) 100%),
-    url('/src/assets/images/lobby-bg.jpeg') lightgray 50% / cover no-repeat;
+    url('@/assets/images/lobby-bg.jpeg') lightgray 50% / cover no-repeat;
 }
 </style>
