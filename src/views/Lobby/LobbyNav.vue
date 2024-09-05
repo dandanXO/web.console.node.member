@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type StyleValue } from 'vue'
 
 import { useAuthStore } from '@/stores'
 
@@ -68,6 +68,13 @@ const deposit = ref(0)
 const usedDeposit = ref(0)
 const gameAllowance = ref(0)
 const usedGameAllowance = ref(0)
+
+const getIconStyles = (iconUrl: string): StyleValue => {
+  return {
+    maskImage: `url(${iconUrl})`,
+    maskSize: 'cover',
+  }
+}
 </script>
 
 <template>
@@ -87,10 +94,7 @@ const usedGameAllowance = ref(0)
       :to="link.url"
     >
       <div class="flex flex-col items-center p-[5px] text-center">
-        <div
-          class="lobby-icon h-[40px] w-[40px]"
-          :style="{ mask: `url(${link.iconUrl}) 0% 0% / cover` }"
-        ></div>
+        <div class="lobby-icon h-[40px] w-[40px]" :style="getIconStyles(link.iconUrl)"></div>
         <div class="font-noto-sans-tc text-sm font-[500]">
           {{ $t('lobbyNav.' + link.text) }}
         </div>

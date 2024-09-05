@@ -6,6 +6,7 @@ import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { transformDaysToHours } from '@/utils/time'
+import homeIconPath from '@/assets/images/home-icon.svg'
 
 const gameStore = useGameStore()
 
@@ -35,7 +36,7 @@ const countDownTime = computed(() => {
 })
 
 const navItems = [
-  { name: 'lobby', label: 'gameNav.lobby', icon: '/src/assets/images/home-icon.svg' },
+  { name: 'lobby', label: 'gameNav.lobby', icon: homeIconPath },
   { name: 'lobby', label: 'gameNav.announcementsHistory' },
   { name: 'lobby', label: 'gameNav.contactUs' },
   { name: 'lobby', label: 'gameNav.rules' },
