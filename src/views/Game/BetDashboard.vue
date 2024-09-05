@@ -19,7 +19,7 @@ import { useGameStore } from '@/stores'
  */
 const gameStore = useGameStore()
 const { deleteBet, clearBets, postCurrentBetsToWs } = gameStore
-const { betsMap } = storeToRefs(gameStore)
+const { betsMap, isOddsGame } = storeToRefs(gameStore)
 
 const userId = ref('testzzzp01')
 const userName = ref('測試站台直屬會員01')
@@ -46,7 +46,9 @@ const handleSendBets = () => {
 </script>
 <template>
   <!-- TODO: Remove bg at top level container -->
-  <div class="flex min-w-[200px] flex-col whitespace-nowrap rounded-[20px] text-txt-base">
+  <div
+    class="flex min-w-[200px] flex-col whitespace-nowrap rounded-[20px] bg-[#363636] text-txt-base"
+  >
     <!-- 會員資訊 -->
     <div
       class="flex w-full flex-col gap-1 rounded-t-[20px] bg-[#363636] px-[15px] py-[10px] text-[14px] text-white"
@@ -83,8 +85,7 @@ const handleSendBets = () => {
       </div>
     </div>
 
-    <!-- TODO: iterate data from game store -->
-    <div class="flex max-h-[422px] flex-1 flex-col overflow-auto bg-white">
+    <div v-show="!isOddsGame" class="flex max-h-[422px] flex-1 flex-col overflow-auto bg-white">
       <!-- Header -->
       <div class="flex w-full items-center justify-between bg-[#ECECEC] px-2 py-1">
         <div class="flex w-[33%] items-center justify-start text-[13px] font-[500] text-txt-tit">
@@ -125,14 +126,17 @@ const handleSendBets = () => {
     </div>
 
     <!-- TODO: "分組序號"尚未明確功能性 -->
-    <div class="mt-auto bg-[#ECECEC] py-2 text-center text-[13px] font-[500] text-txt-card-tit">
+    <div
+      v-show="!isOddsGame"
+      class="mt-auto bg-[#ECECEC] py-2 text-center text-[13px] font-[500] text-txt-card-tit"
+    >
       {{ $t('betDashboard.groupNumber') }}
       <span class="text-[13px] font-[500] text-txt-card-base">
         ({{ $t('betDashboard.groupNumberHint') }})
       </span>
     </div>
 
-    <div class="flex flex-col gap-2 rounded-b-[20px] bg-[#ECECEC] py-2">
+    <div v-show="!isOddsGame" class="flex flex-col gap-2 rounded-b-[20px] bg-[#ECECEC] py-2">
       <div class="flex items-center justify-center gap-1">
         <div class="text-[13px] font-[500] text-txt-card-base">
           {{ $t('betDashboard.select') }}
