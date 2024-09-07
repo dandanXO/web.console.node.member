@@ -12,6 +12,8 @@ export const playIdMap = {
 
 export const DEFAULT_NUMBERS_COUNT = 49
 
+export const ZHENGMA_BALLS_COUNT = 6
+
 export const zodiacSets = {
   dragon: new Set([1, 13, 25, 37, 49]),
   rabbit: new Set([2, 14, 26, 38]),

@@ -5,10 +5,11 @@ import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
+import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 
 const gameStore = useGameStore()
 const { resetNumberPickers, placeNumberPickerBets } = gameStore
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
 
 const handlePlaceBets = () => {
   placeNumberPickerBets()
@@ -48,7 +49,29 @@ onBeforeUnmount(() => {
 
       <!-- 選號區 -->
       <div class="flex flex-col">
-        <!-- TODO: 正碼 tab component (SL-249) -->
+        <!-- 正碼 tabs -->
+        <div
+          v-if="currentPlayId === 'ZHENGMA'"
+          class="zhengma-tabs tabs-bordered flex items-center justify-center"
+          role="tablist"
+        >
+          <button
+            v-for="ballNumber in ZHENGMA_BALLS_COUNT"
+            :key="ballNumber"
+            role="tab"
+            class="tab flex grow items-center justify-center font-[Montserrat] text-[13px] font-[700]"
+            :class="{ 'tab-active': zhengmaBallIndex === ballNumber }"
+            @click="zhengmaBallIndex = ballNumber"
+          >
+            {{
+              $t('numberPickerDashboard.number') +
+              ' ' +
+              ballNumber +
+              ' ' +
+              $t('numberPickerDashboard.ball')
+            }}
+          </button>
+        </div>
 
         <!-- 選號器組件 -->
         <NumberPickers />
@@ -76,3 +99,21 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
+
+<style lang="scss">
+/* Override daisyUI tabs CSS */
+.zhengma-tabs.tabs-bordered {
+  & > button.tab {
+    border-color: transparent;
+    color: theme('colors.txt-card-base');
+    background-color: #f6f6f6;
+    border-bottom-width: 3px;
+  }
+
+  & > button.tab.tab-active {
+    color: theme('colors.txt-card-tit');
+    background-color: white;
+    border-color: theme('colors.main-700');
+  }
+}
+</style>

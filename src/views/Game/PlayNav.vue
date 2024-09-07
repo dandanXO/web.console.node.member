@@ -16,6 +16,10 @@ const PLAY_NAV_LIST: { id: MainPlayType; title: string }[] = [
     title: '特碼',
   },
   {
+    id: 'ZHENGMA',
+    title: '正碼',
+  },
+  {
     id: 'XINGPENG',
     title: '二三四五星',
   },
