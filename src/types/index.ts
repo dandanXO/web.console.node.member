@@ -371,6 +371,7 @@ export type MainPlayType =
   | 'TEMA' // 特碼
   | 'ZHENGMA' // 正碼
   | 'XINGPENG' // 星碰
+  | 'BALLCOLOR' // 球色
   | 'TAIHAO' // 台號
   | 'TIANPENG' // 天碰
   | 'TEWEI3' // 特尾三

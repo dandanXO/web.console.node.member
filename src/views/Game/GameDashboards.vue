@@ -4,6 +4,7 @@ import OddsQuancheDashboards from './OddsQuancheDashboards.vue'
 import OddsTemaDashboards from './OddsTemaDashboards.vue'
 import OddsZhengmaDashboards from './OddsZhengmaDashboards.vue'
 import CostQuancheDashboards from './CostQuancheDashboards.vue'
+import OddsBallColorDashboards from './OddsBallColorDashboards.vue'
 
 const gameStore = useGameStore()
 </script>
@@ -21,6 +22,7 @@ const gameStore = useGameStore()
     <template v-else>
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
       <CostQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />
+      <OddsBallColorDashboards v-if="gameStore.currentPlayId === 'BALLCOLOR'" />
     </template>
   </div>
 </template>

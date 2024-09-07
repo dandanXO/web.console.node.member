@@ -48,7 +48,8 @@
     "ZHENGMA": "正碼",
     "TEMA": "特碼",
     "PEIBI": "配比",
-    "SHUANGMIAN": "雙面"
+    "SHUANGMIAN": "雙面",
+    "BALLCOLOR": "球色"
   },
   "playNav": {
     "gameResults": "開獎結果",
