@@ -366,6 +366,24 @@ export enum QuickSelectionType {
   small = 'small',
 }
 
+export enum BallColorType {
+  red = QuickSelectionType.red,
+  blue = QuickSelectionType.blue,
+  green = QuickSelectionType.green,
+}
+
+export enum BallColorBetType {
+  single = 'single',
+  big = 'big',
+  small = 'small',
+  odd = 'odd',
+  even = 'even',
+  bigOdd = 'big-odd',
+  bigEven = 'big-even',
+  smallOdd = 'small-odd',
+  smallEven = 'small-even',
+}
+
 export type MainPlayType =
   | 'QUANCHE' // 全車
   | 'TEMA' // 特碼

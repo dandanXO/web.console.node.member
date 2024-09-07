@@ -1,0 +1,147 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { storeToRefs } from 'pinia'
+
+import { preventNonNumberKeyDown } from '@/utils/keyboard'
+
+import { useGameStore } from '@/stores'
+import { useChipSelector } from '@/composables/useChipSelector'
+import ChipSelector from '@/views/Game/ChipSelector.vue'
+
+import { BallColorType, BallColorBetType } from '@/types'
+
+const TEMP_CHIPS = [10, 100, 500]
+
+const props = defineProps<{
+  ballColor: BallColorType
+}>()
+
+const gameStore = useGameStore()
+const { updateBallColorBet, incrementBallColorBet } = gameStore
+const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
+
+const inputRef = ref<HTMLInputElement>()
+const chipSelectorRef = ref<HTMLElement | null>(null)
+const currentBetType = ref<BallColorBetType>(BallColorBetType.single)
+
+const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
+  inputRef,
+  chipSelectorRef,
+  (chip: number) => {
+    incrementBallColorBet({
+      ballColor: props.ballColor,
+      betType: currentBetType.value,
+      incrementUnits: chip,
+    })
+  },
+)
+
+const isLocked = computed<boolean>(
+  () => false, // TODO: 先預設為 false, 後續需改為根據 playControlRenderOptionMap 判斷
+)
+
+const betUnits = computed(() => (betType: BallColorBetType) => {
+  const units = ballColorBetsMap.value.get(`${props.ballColor}-${betType}`)
+
+  // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
+  return units !== 0 ? units : undefined
+})
+
+const borderColorClass = computed(() => `border-wave-${props.ballColor}`)
+
+const textColorClass = computed(() => `text-wave-${props.ballColor}`)
+
+const ballColorText = computed(() => {
+  switch (props.ballColor) {
+    case 'blue':
+      return '藍'
+    case 'red':
+      return '紅'
+    case 'green':
+      return '綠'
+    default:
+      return '藍'
+  }
+})
+
+const groups: Array<
+  Array<{ label: string; placeholder: string; odds: string; betType: BallColorBetType }>
+> = [
+  [{ label: '', placeholder: '0', odds: '5.2', betType: BallColorBetType.single }],
+  [
+    { label: '大', placeholder: '0', odds: '5.2', betType: BallColorBetType.big },
+    { label: '小', placeholder: '0', odds: '6.7', betType: BallColorBetType.small },
+  ],
+  [
+    { label: '單', placeholder: '0', odds: '5.9', betType: BallColorBetType.odd },
+    { label: '雙', placeholder: '0', odds: '5.9', betType: BallColorBetType.even },
+  ],
+  [
+    { label: '大單', placeholder: '0', odds: '9.5', betType: BallColorBetType.bigOdd },
+    { label: '大雙', placeholder: '0', odds: '11.8', betType: BallColorBetType.bigEven },
+    { label: '小單', placeholder: '0', odds: '15.8', betType: BallColorBetType.smallOdd },
+    { label: '小雙', placeholder: '0', odds: '11.8', betType: BallColorBetType.smallEven },
+  ],
+]
+
+const handleInput = (e: Event, betType: BallColorBetType) => {
+  updateBallColorBet({
+    ballColor: props.ballColor,
+    betType,
+    units: +(e.target as HTMLInputElement).value,
+  })
+}
+
+const handleInputFocus = (betType: BallColorBetType) => {
+  currentBetType.value = betType
+  showChipSelector()
+}
+</script>
+
+<template>
+  <div
+    class="flex w-96 flex-col rounded-lg border bg-base-100 px-2.5 py-2.5"
+    :class="borderColorClass"
+  >
+    <template v-for="(group, groupIndex) in groups">
+      <div
+        v-for="(betItem, betIndex) in group"
+        :key="betIndex"
+        class="flex items-center px-2.5 py-2.5"
+      >
+        <span class="mr-2.5 min-w-[55px]" :class="textColorClass">
+          {{ ballColorText }}{{ betItem.label }}
+        </span>
+        <div class="flex items-center font-[500] text-[#666666]">
+          <div class="dropdown dropdown-top">
+            <input
+              class="input input-sm mr-2.5 flex w-[180px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
+              :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+              type="number"
+              ref="inputRef"
+              :value="betUnits(betItem.betType)"
+              @input="(e) => handleInput(e, betItem.betType)"
+              @focus="() => handleInputFocus(betItem.betType)"
+              :placeholder="isOddsGame ? '0' : '0.00'"
+              @keydown="preventNonNumberKeyDown"
+              :min="minBetUnits"
+              :max="maxBetUnits"
+              :step="minBetUnits"
+              :disabled="isLocked"
+            />
+            <ChipSelector
+              v-if="isSelectorOpen"
+              :chips="TEMP_CHIPS"
+              :onChipClick="handleChipClick"
+              ref="chipSelectorRef"
+            />
+          </div>
+        </div>
+        <span class="font-bold text-txt-card-base">{{ betItem.odds }}</span>
+      </div>
+      <hr v-if="groupIndex !== groups.length - 1" :key="groupIndex" class="my-2 border-gray-300" />
+    </template>
+  </div>
+</template>
+
+<style lang="scss" scoped></style>

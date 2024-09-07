@@ -16,6 +16,8 @@ import {
   type Slip,
   type Order,
   type SpanStatus,
+  type BallColorType,
+  type BallColorBetType,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
@@ -38,6 +40,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
+
+  // 選號器(BallColor)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
@@ -521,6 +525,42 @@ export const useGameStore = defineStore('game', () => {
     { deep: true },
   )
 
+  /* BallColor 下注相關 */
+  const ballColorBetsMap = ref(new Map<string, number>())
+  const updateBallColorBet = ({
+    ballColor,
+    betType,
+    units,
+  }: {
+    ballColor: BallColorType
+    betType: BallColorBetType
+    units: number
+  }) => {
+    ballColorBetsMap.value.set(`${ballColor}-${betType}`, units)
+  }
+
+  const incrementBallColorBet = ({
+    ballColor,
+    betType,
+    incrementUnits,
+  }: {
+    ballColor: BallColorType
+    betType: BallColorBetType
+    incrementUnits: number
+  }) => {
+    const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${betType}`) || 0
+    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
+    ballColorBetsMap.value.set(`${ballColor}-${betType}`, newUnits)
+  }
+
+  const clearBallColorBets = () => {
+    ballColorBetsMap.value.clear()
+  }
+
+  const deleteBallColorBet = (ballColor: BallColorType, betType: BallColorBetType) => {
+    ballColorBetsMap.value.delete(`${ballColor}-${betType}`)
+  }
+
   return {
     betsMap,
     testBetErrors,
@@ -560,5 +600,12 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
+
+    /* BallColor 下注相關 */
+    ballColorBetsMap,
+    updateBallColorBet,
+    incrementBallColorBet,
+    clearBallColorBets,
+    deleteBallColorBet,
   }
 })
