@@ -529,36 +529,48 @@ export const useGameStore = defineStore('game', () => {
   const ballColorBetsMap = ref(new Map<string, number>())
   const updateBallColorBet = ({
     ballColor,
+    ballNumber,
     betType,
     units,
   }: {
     ballColor: BallColorType
     betType: BallColorBetType
+    ballNumber: number
     units: number
   }) => {
-    ballColorBetsMap.value.set(`${ballColor}-${betType}`, units)
+    ballColorBetsMap.value.set(`${ballColor}-${ballNumber}-${betType}`, units)
   }
 
   const incrementBallColorBet = ({
     ballColor,
+    ballNumber,
     betType,
     incrementUnits,
   }: {
     ballColor: BallColorType
     betType: BallColorBetType
+    ballNumber: number
     incrementUnits: number
   }) => {
-    const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${betType}`) || 0
+    const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${ballNumber}-${betType}`) || 0
     const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    ballColorBetsMap.value.set(`${ballColor}-${betType}`, newUnits)
+    ballColorBetsMap.value.set(`${ballColor}-${ballNumber}-${betType}`, newUnits)
   }
 
   const clearBallColorBets = () => {
     ballColorBetsMap.value.clear()
   }
 
-  const deleteBallColorBet = (ballColor: BallColorType, betType: BallColorBetType) => {
-    ballColorBetsMap.value.delete(`${ballColor}-${betType}`)
+  const deleteBallColorBet = ({
+    ballColor,
+    ballNumber,
+    betType,
+  }: {
+    ballColor: BallColorType
+    ballNumber: number
+    betType: BallColorBetType
+  }) => {
+    ballColorBetsMap.value.delete(`${ballColor}-${ballNumber}-${betType}`)
   }
 
   return {

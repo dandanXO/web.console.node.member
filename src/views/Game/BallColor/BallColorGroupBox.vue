@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
-
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-
 import { useGameStore } from '@/stores'
 import { useChipSelector } from '@/composables/useChipSelector'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
-
 import { BallColorType, BallColorBetType } from '@/types'
 
 const TEMP_CHIPS = [10, 100, 500]
 
 const props = defineProps<{
   ballColor: BallColorType
+  ballNumber: number
 }>()
 
+const { t } = useI18n()
 const gameStore = useGameStore()
 const { updateBallColorBet, incrementBallColorBet } = gameStore
 const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
@@ -30,6 +30,7 @@ const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
   (chip: number) => {
     incrementBallColorBet({
       ballColor: props.ballColor,
+      ballNumber: props.ballNumber,
       betType: currentBetType.value,
       incrementUnits: chip,
     })
@@ -41,7 +42,8 @@ const isLocked = computed<boolean>(
 )
 
 const betUnits = computed(() => (betType: BallColorBetType) => {
-  const units = ballColorBetsMap.value.get(`${props.ballColor}-${betType}`)
+  console.log('ballColorBetsMap', ballColorBetsMap)
+  const units = ballColorBetsMap.value.get(`${props.ballColor}-${props.ballNumber}-${betType}`)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
@@ -51,42 +53,52 @@ const borderColorClass = computed(() => `border-wave-${props.ballColor}`)
 
 const textColorClass = computed(() => `text-wave-${props.ballColor}`)
 
-const ballColorText = computed(() => {
-  switch (props.ballColor) {
-    case 'blue':
-      return '藍'
-    case 'red':
-      return '紅'
-    case 'green':
-      return '綠'
-    default:
-      return '藍'
-  }
-})
+const ballColorText = computed(() => t(`ballColor.${props.ballColor}`))
 
 const groups: Array<
   Array<{ label: string; placeholder: string; odds: string; betType: BallColorBetType }>
 > = [
   [{ label: '', placeholder: '0', odds: '5.2', betType: BallColorBetType.single }],
   [
-    { label: '大', placeholder: '0', odds: '5.2', betType: BallColorBetType.big },
-    { label: '小', placeholder: '0', odds: '6.7', betType: BallColorBetType.small },
+    { label: t('ballColor.big'), placeholder: '0', odds: '5.2', betType: BallColorBetType.big },
+    { label: t('ballColor.small'), placeholder: '0', odds: '6.7', betType: BallColorBetType.small },
   ],
   [
-    { label: '單', placeholder: '0', odds: '5.9', betType: BallColorBetType.odd },
-    { label: '雙', placeholder: '0', odds: '5.9', betType: BallColorBetType.even },
+    { label: t('ballColor.odd'), placeholder: '0', odds: '5.9', betType: BallColorBetType.odd },
+    { label: t('ballColor.even'), placeholder: '0', odds: '5.9', betType: BallColorBetType.even },
   ],
   [
-    { label: '大單', placeholder: '0', odds: '9.5', betType: BallColorBetType.bigOdd },
-    { label: '大雙', placeholder: '0', odds: '11.8', betType: BallColorBetType.bigEven },
-    { label: '小單', placeholder: '0', odds: '15.8', betType: BallColorBetType.smallOdd },
-    { label: '小雙', placeholder: '0', odds: '11.8', betType: BallColorBetType.smallEven },
+    {
+      label: t('ballColor.bigOdd'),
+      placeholder: '0',
+      odds: '9.5',
+      betType: BallColorBetType.bigOdd,
+    },
+    {
+      label: t('ballColor.bigEven'),
+      placeholder: '0',
+      odds: '11.8',
+      betType: BallColorBetType.bigEven,
+    },
+    {
+      label: t('ballColor.smallOdd'),
+      placeholder: '0',
+      odds: '15.8',
+      betType: BallColorBetType.smallOdd,
+    },
+    {
+      label: t('ballColor.smallEven'),
+      placeholder: '0',
+      odds: '11.8',
+      betType: BallColorBetType.smallEven,
+    },
   ],
 ]
 
 const handleInput = (e: Event, betType: BallColorBetType) => {
   updateBallColorBet({
     ballColor: props.ballColor,
+    ballNumber: props.ballNumber,
     betType,
     units: +(e.target as HTMLInputElement).value,
   })

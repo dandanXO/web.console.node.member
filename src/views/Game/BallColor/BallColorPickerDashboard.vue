@@ -2,28 +2,30 @@
 import { ref, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
+import { BallColorType } from '@/types'
 import BallColorGroupBox from './BallColorGroupBox.vue'
 
-const gameStore = useGameStore()
-const { resetNumberPickers } = gameStore
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
-const activeTab = ref(1)
 const tabs = [
-  { id: 1, name: '特碼' },
-  { id: 2, name: '第 1 球' },
-  { id: 3, name: '第 2 球' },
-  { id: 4, name: '第 3 球' },
-  { id: 5, name: '第 4 球' },
-  { id: 6, name: '第 5 球' },
-  { id: 7, name: '第 6 球' },
+  { id: 1, ballNumber: 0 },
+  { id: 2, ballNumber: 1 },
+  { id: 3, ballNumber: 2 },
+  { id: 4, ballNumber: 3 },
+  { id: 5, ballNumber: 4 },
+  { id: 6, ballNumber: 5 },
+  { id: 7, ballNumber: 6 },
 ]
 
-const handleTabClick = (id: number) => {
-  activeTab.value = id
+const gameStore = useGameStore()
+const { clearBallColorBets } = gameStore
+const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const activeTab = ref(tabs[0])
+
+const handleTabClick = (tab: (typeof tabs)[number]) => {
+  activeTab.value = tab
 }
 
 onBeforeUnmount(() => {
-  resetNumberPickers()
+  clearBallColorBets()
 })
 </script>
 <template>
@@ -36,30 +38,30 @@ onBeforeUnmount(() => {
       <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
     </div>
     <div class="flex">
-      <!-- 快選區 -->
-      <ExpressPicker />
-
-      <!-- 選號區 -->
       <div class="flex flex-col">
         <div role="tablist" class="bg-bw-50 tabs tabs-bordered">
           <a
             v-for="tab in tabs"
+            @click="handleTabClick(tab)"
             :key="tab.id"
-            role="tab"
-            class="custom-tab tab border-b-[5px] font-bold text-txt-card-base"
             :class="{
               'tab-active border-b-[5px] border-main-700 bg-white text-txt-card-tit':
-                activeTab === tab.id,
+                activeTab.id === tab.id,
             }"
-            @click="handleTabClick(tab.id)"
+            role="tab"
+            class="custom-tab tab border-b-[5px] font-bold text-txt-card-base"
           >
-            {{ tab.name }}
+            {{
+              tab.ballNumber === 0
+                ? $t('ballColor.tema')
+                : $t('ballColor.nthBall', { number: tab.ballNumber })
+            }}
           </a>
         </div>
         <div class="flex gap-4 rounded-b-[20px] bg-white px-8 pb-12 pt-8">
-          <BallColorGroupBox ballColor="blue" />
-          <BallColorGroupBox ballColor="red" />
-          <BallColorGroupBox ballColor="green" />
+          <BallColorGroupBox :ballColor="BallColorType.blue" :ballNumber="activeTab.ballNumber" />
+          <BallColorGroupBox :ballColor="BallColorType.red" :ballNumber="activeTab.ballNumber" />
+          <BallColorGroupBox :ballColor="BallColorType.green" :ballNumber="activeTab.ballNumber" />
         </div>
       </div>
     </div>
