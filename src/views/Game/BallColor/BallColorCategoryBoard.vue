@@ -115,7 +115,7 @@ const colorCategories = {
       </span>
     </div>
     <div class="overflow-hidden rounded-b-[20px] bg-bw-100 shadow-md">
-      <div class="base max-h-[605px] overflow-y-auto bg-white p-4">
+      <div class="base max-h-[608px] overflow-y-auto bg-white p-4">
         <div class="space-y-4">
           <div v-for="(color, colorKey) in colorCategories" :key="colorKey">
             <h2 class="mb-2 font-bold" :class="`text-wave-${colorKey}`">

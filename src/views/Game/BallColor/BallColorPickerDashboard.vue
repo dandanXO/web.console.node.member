@@ -4,24 +4,28 @@ import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
 import { BallColorType } from '@/types'
 import BallColorGroupBox from './BallColorGroupBox.vue'
+import BallPickerTab from '@/components/BallPickerTab'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const tabs = [
-  { id: 1, ballNumber: 0 },
-  { id: 2, ballNumber: 1 },
-  { id: 3, ballNumber: 2 },
-  { id: 4, ballNumber: 3 },
-  { id: 5, ballNumber: 4 },
-  { id: 6, ballNumber: 5 },
-  { id: 7, ballNumber: 6 },
+  { id: 1, title: t('ballColor.tema'), value: 0 },
+  { id: 2, title: t('ballColor.nthBall', { number: 1 }), value: 1 },
+  { id: 3, title: t('ballColor.nthBall', { number: 2 }), value: 2 },
+  { id: 4, title: t('ballColor.nthBall', { number: 3 }), value: 3 },
+  { id: 5, title: t('ballColor.nthBall', { number: 4 }), value: 4 },
+  { id: 6, title: t('ballColor.nthBall', { number: 5 }), value: 5 },
+  { id: 7, title: t('ballColor.nthBall', { number: 6 }), value: 6 },
 ]
 
 const gameStore = useGameStore()
 const { clearBallColorBets } = gameStore
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
-const activeTab = ref(tabs[0])
+const ballIndex = ref(1)
 
 const handleTabClick = (tab: (typeof tabs)[number]) => {
-  activeTab.value = tab
+  ballIndex.value = tab.value
 }
 
 onBeforeUnmount(() => {
@@ -39,29 +43,11 @@ onBeforeUnmount(() => {
     </div>
     <div class="flex">
       <div class="flex flex-col">
-        <div role="tablist" class="bg-bw-50 tabs tabs-bordered">
-          <a
-            v-for="tab in tabs"
-            @click="handleTabClick(tab)"
-            :key="tab.id"
-            :class="{
-              'tab-active border-b-[5px] border-main-700 bg-white text-txt-card-tit':
-                activeTab.id === tab.id,
-            }"
-            role="tab"
-            class="custom-tab tab border-b-[5px] font-bold text-txt-card-base"
-          >
-            {{
-              tab.ballNumber === 0
-                ? $t('ballColor.tema')
-                : $t('ballColor.nthBall', { number: tab.ballNumber })
-            }}
-          </a>
-        </div>
+        <BallPickerTab :tabList="tabs" :activeTabIndex="0" :onTabClick="handleTabClick" />
         <div class="flex gap-4 rounded-b-[20px] bg-white px-8 pb-12 pt-8">
-          <BallColorGroupBox :ballColor="BallColorType.blue" :ballNumber="activeTab.ballNumber" />
-          <BallColorGroupBox :ballColor="BallColorType.red" :ballNumber="activeTab.ballNumber" />
-          <BallColorGroupBox :ballColor="BallColorType.green" :ballNumber="activeTab.ballNumber" />
+          <BallColorGroupBox :ballColor="BallColorType.blue" :ballNumber="ballIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.red" :ballNumber="ballIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.green" :ballNumber="ballIndex" />
         </div>
       </div>
     </div>

@@ -10,10 +10,16 @@ import { BallColorType, BallColorBetType } from '@/types'
 
 const TEMP_CHIPS = [10, 100, 500]
 
-const props = defineProps<{
-  ballColor: BallColorType
-  ballNumber: number
-}>()
+const props = defineProps({
+  ballColor: {
+    type: String as () => BallColorType,
+    required: true,
+  },
+  ballNumber: {
+    type: Number,
+    required: true,
+  },
+})
 
 const { t } = useI18n()
 const gameStore = useGameStore()
@@ -42,7 +48,6 @@ const isLocked = computed<boolean>(
 )
 
 const betUnits = computed(() => (betType: BallColorBetType) => {
-  console.log('ballColorBetsMap', ballColorBetsMap)
   const units = ballColorBetsMap.value.get(`${props.ballColor}-${props.ballNumber}-${betType}`)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.

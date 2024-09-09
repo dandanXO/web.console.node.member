@@ -16,13 +16,13 @@ const gameStore = useGameStore()
       <OddsQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />
       <OddsTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
       <OddsZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
+      <OddsBallColorDashboards v-if="gameStore.currentPlayId === 'BALLCOLOR'" />
     </template>
 
     <!-- 成本盤 -->
     <template v-else>
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
       <CostQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />
-      <OddsBallColorDashboards v-if="gameStore.currentPlayId === 'BALLCOLOR'" />
     </template>
   </div>
 </template>
