@@ -42,6 +42,7 @@ npm run lint
 - `/api`: api callers
 - `/assets`: static resources
 - `/components`: reusable vue components
+- `/composables`: composable functions
 - `/helpers`: contextual functions that contains business logics
 - `/utils`: non-contextual functions that can be used anywhere anytime
 - `/router`: app's route configs
@@ -49,6 +50,12 @@ npm run lint
 - `/views`: UI views
 
 ## Development
+
+### Assets Path
+
+Always use `@` alias for assets path, e.g. `@/assets/images/modal-close-icon.svg`, so that the path is recognized by Vite.
+
+In CSS styles, use `@` alias in url() function, e.g. `url(@/assets/images/modal-close-icon.svg)`.
 
 ### Vue-router Navigation Guard
 
