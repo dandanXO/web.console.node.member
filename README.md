@@ -55,7 +55,7 @@ npm run lint
 
 Always use `@` alias for assets path, e.g. `@/assets/images/modal-close-icon.svg`, so that the path is recognized by Vite.
 
-In CSS styles, use `@` alias in url() function, e.g. `url(@/assets/images/modal-close-icon.svg)`.
+In CSS styles, use `@` alias in url() function, e.g. `url('@/assets/images/modal-close-icon.svg')`.
 
 ### Vue-router Navigation Guard
 
