@@ -23,7 +23,7 @@ const handleLogout = () => {
 
     <!-- TODO: Fetch host UTC and transfer from local Date -->
     <div class="flex items-center gap-1">
-      <img src="/src/assets/images/clock-icon.svg" alt="Clock" />
+      <img src="@/assets/images/clock-icon.svg" alt="Clock" />
       <div class="font-[500]">
         {{ currentTime }}
       </div>
@@ -33,23 +33,19 @@ const handleLogout = () => {
     <button>
       <img
         class="border-color-white min-h-[20px] min-w-[20px] rounded-full border border-opacity-70"
-        src="/src/assets/images/tw-icon.svg"
+        src="@/assets/images/tw-icon.svg"
         alt="Taiwan"
       />
     </button>
 
     <!-- TODO: Mobile mode -->
     <button>
-      <img
-        class="min-h-[20px] min-w-[20px]"
-        src="/src/assets/images/mobile-icon.svg"
-        alt="Mobile"
-      />
+      <img class="min-h-[20px] min-w-[20px]" src="@/assets/images/mobile-icon.svg" alt="Mobile" />
     </button>
 
     <!-- TODO: Button CSS -->
     <button class="flex items-center gap-1" @click="handleLogout">
-      <img src="/src/assets/images/logout-icon.svg" alt="Logout" />
+      <img src="@/assets/images/logout-icon.svg" alt="Logout" />
       <div class="font-[500]">
         {{ $t('topNav.logout') }}
       </div>

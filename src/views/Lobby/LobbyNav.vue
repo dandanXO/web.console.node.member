@@ -70,8 +70,9 @@ const usedGameAllowance = ref(0)
 
 const getIconStyles = (iconUrl: string): StyleValue => {
   return {
-    maskImage: `url(${iconUrl})`,
+    mask: `url(${iconUrl})`,
     maskSize: 'cover',
+    maskPosition: 'center',
   }
 }
 </script>
@@ -105,7 +106,7 @@ const getIconStyles = (iconUrl: string): StyleValue => {
         <summary class="relative flex cursor-pointer">
           <div class="user-icon m-[3px] h-[44px] w-[44px]"></div>
           <div class="absolute bottom-0 right-0 rounded-full bg-main-700">
-            <img src="/src/assets/images/arrow-down-icon.svg" />
+            <img src="@/assets/images/arrow-down-icon.svg" />
           </div>
         </summary>
         <div

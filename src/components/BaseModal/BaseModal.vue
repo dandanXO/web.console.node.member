@@ -51,7 +51,7 @@ defineExpose({
         <img
           v-show="showCloseButton"
           class="ml-auto mr-[-15px] h-[40px] w-[40px] cursor-pointer p-[10px]"
-          src="/src/assets/images/modal-close-icon.svg"
+          src="@/assets/images/modal-close-icon.svg"
           alt="close button"
           @click="emit('onCloseModal')"
         />

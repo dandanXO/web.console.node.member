@@ -68,7 +68,7 @@ const mockComboRatios = [
         <div class="flex items-center justify-center font-[900]">
           {{ $t('betComboDashboard.warning') }}
           <div class="mx-1 flex h-[15px] w-[15px] items-center justify-center">
-            <img class="h-full w-full" src="/src/assets/images/warning-icon.svg" alt="Warning" />
+            <img class="h-full w-full" src="@/assets/images/warning-icon.svg" alt="Warning" />
           </div>
           {{ $t('betComboDashboard.ballNumber') }}
         </div>

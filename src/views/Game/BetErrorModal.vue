@@ -34,7 +34,7 @@ defineExpose({
       ></div>
       <div class="flex items-center text-[16px] font-[700]">
         <img
-          src="/src/assets/images/warning-icon.svg"
+          src="@/assets/images/warning-icon.svg"
           alt="Warning"
           class="mr-[8px] h-[20px] w-[20px]"
         />

@@ -185,7 +185,7 @@ const handleInput = (e: Event) => {
           v-show="isWarning"
           class="absolute right-[-10px] top-[-10px] flex h-[15px] w-[15px] items-center justify-center"
         >
-          <img class="h-full w-full" src="/src/assets/images/warning-icon.svg" alt="Warning" />
+          <img class="h-full w-full" src="@/assets/images/warning-icon.svg" alt="Warning" />
         </div>
       </div>
     </div>

@@ -54,7 +54,7 @@ const handleSendBets = () => {
       class="flex w-full flex-col gap-1 rounded-t-[20px] bg-[#363636] px-[15px] py-[10px] text-[14px] text-white"
     >
       <div class="flex items-center gap-1">
-        <img class="min-h-[28px] min-w-[28px]" src="/src/assets/images/user-icon.svg" alt="User" />
+        <img class="min-h-[28px] min-w-[28px]" src="@/assets/images/user-icon.svg" alt="User" />
         <div class="font-[700]">
           {{ userId }}
         </div>
@@ -118,7 +118,7 @@ const handleSendBets = () => {
         >
           <img
             class="min-h-[28px] min-w-[28px]"
-            src="/src/assets/images/delete-bet-icon.svg"
+            src="@/assets/images/delete-bet-icon.svg"
             alt="Delete"
           />
         </div>
