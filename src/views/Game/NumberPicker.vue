@@ -223,7 +223,7 @@ const handleInput = (e: Event) => {
             :disabled="isLocked"
           />
           <ChipSelector
-            v-if="isSelectorOpen"
+            v-show="isSelectorOpen"
             :chips="TEMP_CHIPS"
             :onChipClick="handleChipClick"
             ref="chipSelectorRef"
