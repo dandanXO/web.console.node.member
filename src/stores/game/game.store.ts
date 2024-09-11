@@ -27,6 +27,8 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
+  // 球色下注明細: 用以呼叫"送出注單 API" 的 raw data object
+  const ballColorBetsMap = ref(new Map<string, number>())
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
@@ -525,36 +527,34 @@ export const useGameStore = defineStore('game', () => {
     { deep: true },
   )
 
-  /* BallColor 下注相關 */
-  const ballColorBetsMap = ref(new Map<string, number>())
   const updateBallColorBet = ({
     ballColor,
-    ballNumber,
+    ballIndex,
     betType,
     units,
   }: {
     ballColor: BallColorType
     betType: BallColorBetType
-    ballNumber: number
+    ballIndex: number
     units: number
   }) => {
-    ballColorBetsMap.value.set(`${ballColor}-${ballNumber}-${betType}`, units)
+    ballColorBetsMap.value.set(`${ballColor}-${ballIndex}-${betType}`, units)
   }
 
   const incrementBallColorBet = ({
     ballColor,
-    ballNumber,
+    ballIndex,
     betType,
     incrementUnits,
   }: {
     ballColor: BallColorType
     betType: BallColorBetType
-    ballNumber: number
+    ballIndex: number
     incrementUnits: number
   }) => {
-    const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${ballNumber}-${betType}`) || 0
+    const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${ballIndex}-${betType}`) || 0
     const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    ballColorBetsMap.value.set(`${ballColor}-${ballNumber}-${betType}`, newUnits)
+    ballColorBetsMap.value.set(`${ballColor}-${ballIndex}-${betType}`, newUnits)
   }
 
   const clearBallColorBets = () => {
@@ -563,14 +563,14 @@ export const useGameStore = defineStore('game', () => {
 
   const deleteBallColorBet = ({
     ballColor,
-    ballNumber,
+    ballIndex,
     betType,
   }: {
     ballColor: BallColorType
-    ballNumber: number
+    ballIndex: number
     betType: BallColorBetType
   }) => {
-    ballColorBetsMap.value.delete(`${ballColor}-${ballNumber}-${betType}`)
+    ballColorBetsMap.value.delete(`${ballColor}-${ballIndex}-${betType}`)
   }
 
   return {

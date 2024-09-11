@@ -15,7 +15,7 @@ const props = defineProps({
     type: String as () => BallColorType,
     required: true,
   },
-  ballNumber: {
+  ballIndex: {
     type: Number,
     required: true,
   },
@@ -36,7 +36,7 @@ const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
   (chip: number) => {
     incrementBallColorBet({
       ballColor: props.ballColor,
-      ballNumber: props.ballNumber,
+      ballIndex: props.ballIndex,
       betType: currentBetType.value,
       incrementUnits: chip,
     })
@@ -48,13 +48,13 @@ const isLocked = computed<boolean>(
 )
 
 const betUnits = computed(() => (betType: BallColorBetType) => {
-  const units = ballColorBetsMap.value.get(`${props.ballColor}-${props.ballNumber}-${betType}`)
+  const units = ballColorBetsMap.value.get(`${props.ballColor}-${props.ballIndex}-${betType}`)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 
-const borderColorClass = computed(() => `border-wave-${props.ballColor}`)
+const boxClass = computed(() => `border-wave-${props.ballColor} bg-wave-light-${props.ballColor}`)
 
 const textColorClass = computed(() => `text-wave-${props.ballColor}`)
 
@@ -103,7 +103,7 @@ const groups: Array<
 const handleInput = (e: Event, betType: BallColorBetType) => {
   updateBallColorBet({
     ballColor: props.ballColor,
-    ballNumber: props.ballNumber,
+    ballIndex: props.ballIndex,
     betType,
     units: +(e.target as HTMLInputElement).value,
   })
@@ -117,22 +117,22 @@ const handleInputFocus = (betType: BallColorBetType) => {
 
 <template>
   <div
-    class="flex w-96 flex-col rounded-lg border bg-base-100 px-2.5 py-2.5"
-    :class="borderColorClass"
+    class="flex w-[355px] flex-col rounded-lg border bg-base-100 px-2.5 py-2.5"
+    :class="boxClass"
   >
     <template v-for="(group, groupIndex) in groups">
       <div
         v-for="(betItem, betIndex) in group"
         :key="betIndex"
-        class="flex items-center px-2.5 py-2.5"
+        class="flex items-center justify-between px-2.5 py-2.5"
       >
-        <span class="mr-2.5 min-w-[55px]" :class="textColorClass">
+        <span class="min-w-[56px]" :class="textColorClass">
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
           <div class="dropdown dropdown-top">
             <input
-              class="input input-sm mr-2.5 flex w-[180px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
+              class="input input-sm mr-2.5 flex w-[192px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
               :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
               type="number"
               ref="inputRef"
@@ -154,11 +154,29 @@ const handleInputFocus = (betType: BallColorBetType) => {
             />
           </div>
         </div>
-        <span class="font-bold text-txt-card-base">{{ betItem.odds }}</span>
+        <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>
       <hr v-if="groupIndex !== groups.length - 1" :key="groupIndex" class="my-2 border-gray-300" />
     </template>
   </div>
 </template>
 
-<style lang="scss" scoped></style>
+<style scopedlang="scss">
+input {
+  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box; /* Firefox, other Gecko */
+  box-sizing: border-box; /* Opera/IE 8+ */
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input[type='number'] {
+  -moz-appearance: textfield; /* For Firefox */
+}
+</style>

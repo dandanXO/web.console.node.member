@@ -45,9 +45,9 @@ onBeforeUnmount(() => {
       <div class="flex flex-col">
         <BallPickerTab :tabList="tabs" :activeTabIndex="0" :onTabClick="handleTabClick" />
         <div class="flex gap-4 rounded-b-[20px] bg-white px-8 pb-12 pt-8">
-          <BallColorGroupBox :ballColor="BallColorType.blue" :ballNumber="ballIndex" />
-          <BallColorGroupBox :ballColor="BallColorType.red" :ballNumber="ballIndex" />
-          <BallColorGroupBox :ballColor="BallColorType.green" :ballNumber="ballIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.blue" :ballIndex="ballIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.red" :ballIndex="ballIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.green" :ballIndex="ballIndex" />
         </div>
       </div>
     </div>
