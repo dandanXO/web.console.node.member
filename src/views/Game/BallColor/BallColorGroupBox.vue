@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
+
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 import { useChipSelector } from '@/composables/useChipSelector'
@@ -21,15 +22,14 @@ const props = defineProps({
   },
 })
 
-const { t } = useI18n()
-const gameStore = useGameStore()
-const { updateBallColorBet, incrementBallColorBet } = gameStore
-const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
-
 const inputRef = ref<HTMLInputElement>()
 const chipSelectorRef = ref<HTMLElement | null>(null)
 const currentBetType = ref<BallColorBetType>(BallColorBetType.single)
 
+const { t } = useI18n()
+const gameStore = useGameStore()
+const { updateBallColorBet, incrementBallColorBet } = gameStore
+const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
 const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
   inputRef,
   chipSelectorRef,
@@ -123,7 +123,7 @@ const handleInputFocus = (betType: BallColorBetType) => {
     <template v-for="(group, groupIndex) in groups">
       <div
         v-for="(betItem, betIndex) in group"
-        :key="betIndex"
+        :key="`${betItem.label}-${betIndex}`"
         class="flex items-center justify-between px-2.5 py-2.5"
       >
         <span class="min-w-[56px]" :class="textColorClass">

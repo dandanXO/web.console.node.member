@@ -1,65 +1,88 @@
 <script setup lang="ts">
 import { ballColorSets } from '@/utils/constants'
 import BallColorTypeList from './BallColorTypeList.vue'
+import type { ColorCategory } from './BallColorTypeList.vue'
 
-const colorCategories = {
+const colorCategories: Record<string, ColorCategory> = {
   blue: {
-    all: Array.from(ballColorSets.blue),
+    all: new Set(Array.from(ballColorSets.blue)),
     bigSmall: {
-      big: Array.from(ballColorSets.blue).filter((ball) => ball >= 25),
-      small: Array.from(ballColorSets.blue).filter((ball) => ball < 25),
+      big: new Set(Array.from(ballColorSets.blue).filter((ball) => ball >= 25)),
+      small: new Set(Array.from(ballColorSets.blue).filter((ball) => ball < 25)),
     },
     oddEven: {
-      odd: Array.from(ballColorSets.blue).filter((ball) => ball % 2 !== 0),
-      even: Array.from(ballColorSets.blue).filter((ball) => ball % 2 === 0),
+      odd: new Set(Array.from(ballColorSets.blue).filter((ball) => ball % 2 !== 0)),
+      even: new Set(Array.from(ballColorSets.blue).filter((ball) => ball % 2 === 0)),
     },
     multiple: {
-      bigOdd: Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      bigEven: Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 === 0),
-      smallOdd: Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 !== 0),
-      smallEven: Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 === 0),
+      bigOdd: new Set(
+        Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      ),
+      bigEven: new Set(
+        Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 === 0),
+      ),
+      smallOdd: new Set(
+        Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 !== 0),
+      ),
+      smallEven: new Set(
+        Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 === 0),
+      ),
     },
   },
   red: {
-    all: Array.from(ballColorSets.red),
+    all: new Set(Array.from(ballColorSets.red)),
     bigSmall: {
-      big: Array.from(ballColorSets.red).filter((ball) => ball >= 25),
-      small: Array.from(ballColorSets.red).filter((ball) => ball < 25),
+      big: new Set(Array.from(ballColorSets.red).filter((ball) => ball >= 25)),
+      small: new Set(Array.from(ballColorSets.red).filter((ball) => ball < 25)),
     },
     oddEven: {
-      odd: Array.from(ballColorSets.red).filter((ball) => ball % 2 !== 0),
-      even: Array.from(ballColorSets.red).filter((ball) => ball % 2 === 0),
+      odd: new Set(Array.from(ballColorSets.red).filter((ball) => ball % 2 !== 0)),
+      even: new Set(Array.from(ballColorSets.red).filter((ball) => ball % 2 === 0)),
     },
     multiple: {
-      bigOdd: Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      bigEven: Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 === 0),
-      smallOdd: Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 !== 0),
-      smallEven: Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 === 0),
+      bigOdd: new Set(Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 !== 0)),
+      bigEven: new Set(
+        Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 === 0),
+      ),
+      smallOdd: new Set(
+        Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 !== 0),
+      ),
+      smallEven: new Set(
+        Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 === 0),
+      ),
     },
   },
 
   green: {
-    all: Array.from(ballColorSets.green),
+    all: new Set(Array.from(ballColorSets.green)),
     bigSmall: {
-      big: Array.from(ballColorSets.green).filter((ball) => ball >= 25),
-      small: Array.from(ballColorSets.green).filter((ball) => ball < 25),
+      big: new Set(Array.from(ballColorSets.green).filter((ball) => ball >= 25)),
+      small: new Set(Array.from(ballColorSets.green).filter((ball) => ball < 25)),
     },
     oddEven: {
-      odd: Array.from(ballColorSets.green).filter((ball) => ball % 2 !== 0),
-      even: Array.from(ballColorSets.green).filter((ball) => ball % 2 === 0),
+      odd: new Set(Array.from(ballColorSets.green).filter((ball) => ball % 2 !== 0)),
+      even: new Set(Array.from(ballColorSets.green).filter((ball) => ball % 2 === 0)),
     },
     multiple: {
-      bigOdd: Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      bigEven: Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 === 0),
-      smallOdd: Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 !== 0),
-      smallEven: Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 === 0),
+      bigOdd: new Set(
+        Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      ),
+      bigEven: new Set(
+        Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 === 0),
+      ),
+      smallOdd: new Set(
+        Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 !== 0),
+      ),
+      smallEven: new Set(
+        Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 === 0),
+      ),
     },
   },
 }
 </script>
 <template>
   <div class="font-noto-sans-tc text-txt-base">
-    <div class="flex items-center justify-start rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
+    <div class="flex items-center justify-start rounded-t-[20px] bg-bw-800 px-4 py-[8px]">
       <span class="text-[14px] font-[700] leading-[23px] text-white">
         {{ $t('ballColor.betTypeTitle') }}
       </span>
@@ -94,10 +117,10 @@ const colorCategories = {
         <button
           class="tex-white mr-2 rounded-full bg-bw-300 px-4 py-1 text-sm font-bold text-white"
         >
-          取消
+          {{ $t('global.cancel') }}
         </button>
         <button class="rounded-full bg-main-700 px-4 py-1 text-sm font-bold text-white">
-          送出注單
+          {{ $t('global.submitBet') }}
         </button>
       </div>
     </div>

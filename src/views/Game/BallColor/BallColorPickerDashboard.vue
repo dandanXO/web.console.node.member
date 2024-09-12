@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref, onBeforeUnmount } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
+
 import { useGameStore } from '@/stores'
 import { BallColorType } from '@/types'
 import BallColorGroupBox from './BallColorGroupBox.vue'
 import BallPickerTab from '@/components/BallPickerTab'
-import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
@@ -19,10 +20,11 @@ const tabs = [
   { id: 7, title: t('ballColor.nthBall', { number: 6 }), value: 6 },
 ]
 
-const gameStore = useGameStore()
-const { clearBallColorBets } = gameStore
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const ballIndex = ref(1)
+
+const gameStore = useGameStore()
+const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const { clearBallColorBets } = gameStore
 
 const handleTabClick = (tab: (typeof tabs)[number]) => {
   ballIndex.value = tab.value
@@ -34,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div class="font-noto-sans-tc text-txt-base">
-    <div class="flex items-center justify-start rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
+    <div class="flex items-center justify-start rounded-t-[20px] bg-bw-800 px-4 py-[8px]">
       <span class="text-[14px] font-[700] leading-[23px] text-white">
         {{ $t(`games.${currentGameId}`) }}
       </span>

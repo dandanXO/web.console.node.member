@@ -1,4 +1,8 @@
 {
+  "global": {
+    "cancel": "取消",
+    "submitBet": "送出注單"
+  },
   "login": {
     "title": "Super Lottery",
     "account": "帳號",

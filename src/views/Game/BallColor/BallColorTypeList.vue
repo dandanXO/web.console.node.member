@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { padLeadingZero } from '@/utils/numbers'
-interface ColorCategory {
+
+export interface ColorCategory {
   all: Set<number>
   bigSmall: {
     big: Set<number>
