@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import TablePagination from '@/components/TablePagination'
+
 interface Tab {
   label: string
   value: string
@@ -35,6 +37,9 @@ const { t } = useI18n()
 const currentTab = ref(props.activeTab)
 const currentStatusTab = ref(props.activeStatusTab)
 const pageSize = ref(props.pageSizeOptions[0])
+const currentPage = ref(1)
+const totalPages = ref(10)
+
 const handleClickTab = (tab: Tab) => {
   currentTab.value = tab.value
   props.onTabChange(tab)
@@ -50,6 +55,10 @@ const changePageSize = (size: number) => {
 
   const elm = document.activeElement as HTMLElement
   elm?.blur()
+}
+
+const handlePageChange = (page: number) => {
+  currentPage.value = page
 }
 </script>
 <template>
@@ -123,6 +132,18 @@ const changePageSize = (size: number) => {
           </button>
         </div>
       </div>
+    </div>
+    <div class="card-body bg-white p-0">
+      <slot></slot>
+    </div>
+    <div
+      class="flex w-full items-center justify-center rounded-b-[var(--rounded-box)] bg-bw-800 px-[15px] py-[8px]"
+    >
+      <TablePagination
+        :currentPage="currentPage"
+        :totalPages="totalPages"
+        @page-change="handlePageChange"
+      />
     </div>
   </div>
 </template>

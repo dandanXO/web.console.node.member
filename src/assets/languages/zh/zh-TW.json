@@ -256,13 +256,25 @@
   },
   "gameResults": {
     "results": "開球結果",
-    "span": "期數",
+    "spans": "期數",
+    "span": "期",
     "gameNumbers": "球號",
     "otherInfo": "其他資訊",
     "inputSpan": "請輸入期數",
     "sum": "總和",
     "big": "大",
     "small": "小",
-    "tesan": "特三"
+    "odd": "單",
+    "even": "雙",
+    "tesan": "特三",
+    "taihao": "台號",
+    "games": {
+      "LOTTOSIX": "六合", 
+      "LOTTO649": "大樂",
+      "LOTTO539": "539",
+      "SYUANRD": "迦納彩",
+      "LOTTO638": "威力",
+      "LOTTOCA5": "天天樂"
+    }
   }
 }
