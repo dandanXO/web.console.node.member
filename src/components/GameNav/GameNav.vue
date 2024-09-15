@@ -43,7 +43,11 @@ const navItems = [
   { name: 'lobby', label: 'gameNav.currentRoundBetReceipts' },
   { name: 'lobby', label: 'gameNav.personalInfo' },
   { name: 'lobby', label: 'gameNav.changePassword' },
-  { name: 'lobby', label: 'gameNav.gameResults' },
+  {
+    name: 'game-results',
+    label: 'gameNav.gameResults',
+    params: { gameId: gameStore.currentGameId },
+  },
   {
     name: 'game-receipts',
     label: 'gameNav.betReceipts',
@@ -80,9 +84,7 @@ const navItems = [
           <img class="h-[13px] w-[13px]" :src="item.icon" :alt="$t(item.label)" />
           {{ $t(item.label) }}
         </div>
-        <template v-else>
-          {{ $t(item.label) }}
-        </template>
+        <template v-else> {{ $t(item.label) }} </template>
       </RouterLink>
     </div>
 

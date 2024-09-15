@@ -4,13 +4,14 @@ import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
+import FilterNav from '@/components/FilterNav'
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
 const { t } = useI18n()
 
-const activeReceiptTab = ref(t('gameReceipts.recentReceipts'))
-const activeStatusTab = ref<'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed>('ALL')
+const activeReceiptTab = ref('recentReceipts')
+const activeStatusTab = ref('ALL')
 const currentPage = ref(1)
 const pageSize = ref(20)
 const pageSizeOptions = [20, 30, 50]
@@ -32,34 +33,49 @@ watch(
 )
 
 const receiptTabs = [
-  t('gameReceipts.recentReceipts'),
-  t('gameReceipts.categorizedReceipts'),
-  t('gameReceipts.historyReceipts'),
+  {
+    label: t('gameReceipts.recentReceipts'),
+    value: 'recentReceipts',
+  },
+  {
+    label: t('gameReceipts.categorizedReceipts'),
+    value: 'categorizedReceipts',
+  },
+  {
+    label: t('gameReceipts.historyReceipts'),
+    value: 'historyReceipts',
+  },
 ]
+
 const statusTabs: {
   label: string
-  status: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
+  value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
 }[] = [
   {
     label: t('gameReceipts.showAll'),
-    status: 'ALL',
+    value: 'ALL',
   },
   {
     label: t('gameReceipts.settled'),
-    status: SpanStatus.closedAndRedeemed,
+    value: SpanStatus.closedAndRedeemed,
   },
   {
     label: t('gameReceipts.unsettled'),
-    status: SpanStatus.created,
+    value: SpanStatus.created,
   },
 ]
 
-const changeReceiptTab = (tab: string) => {
-  activeReceiptTab.value = tab
+const changeReceiptTab = (tab: { label: string; value: string }) => {
+  activeReceiptTab.value = tab.value
 }
 
-const changeStatusTab = (tab: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed) => {
-  activeStatusTab.value = tab
+const changeStatusTab = (tab: { label: string; value: string }) => {
+  activeStatusTab.value = tab.value
+}
+
+const handleFilterClick = () => {
+  // TODO: Implement filter
+  console.log('filter')
 }
 
 const changePageSize = (size: number) => {
@@ -75,69 +91,16 @@ const changePageSize = (size: number) => {
     <div class="card flex-1">
       <!-- Header Section -->
       <!-- NOTE: var(--rounded-box) from daisyUI card border radius -->
-      <div
-        class="flex w-full items-center rounded-t-[var(--rounded-box)] bg-bw-800 px-[15px] py-[8px]"
-      >
-        <div class="flex flex-1 items-center gap-[8px]">
-          <div class="receipt-tab tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
-            <button
-              v-for="tab in receiptTabs"
-              :key="tab"
-              role="tab"
-              class="tab text-[13px] font-[700]"
-              :class="{ 'tab-active': activeReceiptTab === tab }"
-              @click="changeReceiptTab(tab)"
-            >
-              {{ tab }}
-            </button>
-          </div>
-
-          <div
-            class="receipt-tab tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
-            role="tablist"
-          >
-            <button
-              v-for="tab in statusTabs"
-              :key="tab.status"
-              role="tab"
-              class="tab h-full min-w-[85px] text-[13px] font-[700]"
-              :class="{ 'tab-active': activeStatusTab === tab.status }"
-              @click="changeStatusTab(tab.status)"
-            >
-              {{ tab.label }}
-            </button>
-          </div>
-
-          <div class="dropdown dropdown-end h-[30px]">
-            <label
-              tabindex="0"
-              role="button"
-              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
-            >
-              <span class="min-w-[50px] text-left">
-                {{ pageSize }}{{ t('gameReceipts.pageSize') }}
-              </span>
-              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
-            </label>
-            <ul
-              tabindex="0"
-              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
-            >
-              <li v-for="option in pageSizeOptions" :key="option">
-                <a @click="changePageSize(option)">
-                  {{ option }}{{ t('gameReceipts.pageSize') }}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <button
-            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
-          >
-            {{ t('gameReceipts.filter') }}
-          </button>
-        </div>
-      </div>
+      <FilterNav
+        :title="t('gameReceipts.betReceipts')"
+        :tabs="receiptTabs"
+        :activeTab="activeReceiptTab"
+        :statusTabs="statusTabs as Array<{ label: string; value: string }>"
+        :activeStatusTab="activeStatusTab"
+        :onTabChange="changeReceiptTab"
+        :onStatusTabChange="changeStatusTab"
+        :onFilterClick="handleFilterClick"
+      />
 
       <!-- Body Section -->
       <div class="card-body bg-white p-0">
