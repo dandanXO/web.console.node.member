@@ -16,7 +16,10 @@ const router = createRouter({
     {
       path: '/',
       name: 'lobby',
-      component: LobbyView,
+      components: {
+        pc: LobbyView,
+        mobile: LobbyView,
+      },
       meta: {
         requiresAuth: true,
       },
@@ -24,7 +27,10 @@ const router = createRouter({
     {
       path: '/login',
       name: 'login',
-      component: LoginView,
+      components: {
+        pc: LoginView,
+        mobile: LoginView,
+      },
       meta: {
         requiresAuth: false,
         hideNavbar: true,
@@ -34,7 +40,10 @@ const router = createRouter({
     {
       path: '/game/:gameId/:spanId?',
       name: 'game',
-      component: () => import('../views/Game/GameView.vue'),
+      components: {
+        pc: () => import('../views/Game/GameView.vue'),
+        mobile: () => import('../views/Game/GameView.vue'),
+      },
       meta: {
         requiresAuth: true,
       },
@@ -42,7 +51,10 @@ const router = createRouter({
     {
       path: '/game/receipts/:gameId/:spanId',
       name: 'game-receipts',
-      component: () => import('../views/GameReceipts/GameReceiptsView.vue'),
+      components: {
+        pc: () => import('../views/GameReceipts/GameReceiptsView.vue'),
+        mobile: () => import('../views/GameReceipts/GameReceiptsView.vue'),
+      },
       meta: {
         requiresAuth: true,
       },
