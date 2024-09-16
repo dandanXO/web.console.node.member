@@ -45,7 +45,7 @@ npm run lint
 - `/composables`: composable functions
 - `/helpers`: contextual functions that contains business logics
 - `/utils`: non-contextual functions that can be used anywhere anytime
-- `/router`: app's route configs
+- `/router`: app's route configs, divided into `pc` and `mobile` named routes
 - `/stores`: Pinia store related
 - `/views`: UI views
 
