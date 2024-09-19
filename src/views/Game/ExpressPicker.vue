@@ -14,6 +14,7 @@ const gameStore = useGameStore()
 const {
   updateNumberPickerBet,
   incrementSelectedNumbersBetUnits,
+  isSameSelectedNumbers,
   clearSelectedNumbers,
   addSelectedNumbers,
 } = gameStore
@@ -66,10 +67,17 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   }
 }
 
-const handleAddTensDigitsQuickSelection = (digit: number) => {
-  clearSelectedNumbers()
+const quickSelect = (arr: number[]) => {
+  if (isSameSelectedNumbers(arr)) {
+    clearSelectedNumbers()
+  } else {
+    clearSelectedNumbers()
+    addSelectedNumbers(arr)
+  }
+}
 
-  const arr = []
+const handleAddTensDigitsQuickSelection = (digit: number) => {
+  const arr: number[] = []
 
   for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
     if (num <= currentGameNumbersCount.value) {
@@ -77,12 +85,10 @@ const handleAddTensDigitsQuickSelection = (digit: number) => {
     }
   }
 
-  addSelectedNumbers(arr)
+  quickSelect(arr)
 }
 
 const handleAddSingleDigitQuickSelection = (digit: number) => {
-  clearSelectedNumbers()
-
   const arr = []
   let num = digit === 0 ? 10 : digit
 
@@ -91,22 +97,18 @@ const handleAddSingleDigitQuickSelection = (digit: number) => {
     num += 10
   }
 
-  addSelectedNumbers(arr)
+  quickSelect(arr)
 }
 
 const handleAddZodiacSelection = (zodiac: ZodiacType) => {
-  clearSelectedNumbers()
-
   const arr = []
   const zodiacArr = [...zodiacSets[zodiac]].filter((num) => num <= currentGameNumbersCount.value)
   arr.push(...zodiacArr)
 
-  addSelectedNumbers(arr)
+  quickSelect(arr)
 }
 
 const handleAddQuickSelection = (selectType: QuickSelectionType) => {
-  clearSelectedNumbers()
-
   const arr = []
 
   switch (selectType) {
@@ -155,12 +157,10 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
     }
   }
 
-  addSelectedNumbers(arr)
+  quickSelect(arr)
 }
 
 const handleAddSumDigitsQuickSelection = (name: string) => {
-  clearSelectedNumbers()
-
   const arr = []
 
   switch (name) {
@@ -198,7 +198,7 @@ const handleAddSumDigitsQuickSelection = (name: string) => {
     }
   }
 
-  addSelectedNumbers(arr)
+  quickSelect(arr)
 }
 
 const handleAddUnitsButtonClick = () => {
