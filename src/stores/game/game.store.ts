@@ -402,12 +402,12 @@ export const useGameStore = defineStore('game', () => {
 
   const isSameSelectedNumbers = (numbers: number[]) => {
     const newNumbersSet = new Set(numbers)
-
     const isSameSize = selectedNumbersSet.value.size === newNumbersSet.size
     if (!isSameSize) return false
 
-    const isSame = Array.from(selectedNumbersSet.value).every((num) => newNumbersSet.has(num))
-    return isSame
+    const selectedNumbers = Array.from(selectedNumbersSet.value)
+    const isSameNumbers = selectedNumbers.every((num) => newNumbersSet.has(num))
+    return isSameNumbers
   }
 
   const clearSelectedNumbers = () => {
