@@ -68,12 +68,9 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
 }
 
 const quickSelect = (arr: number[]) => {
-  if (isSameSelectedNumbers(arr)) {
-    clearSelectedNumbers()
-  } else {
-    clearSelectedNumbers()
-    addSelectedNumbers(arr)
-  }
+  clearSelectedNumbers()
+
+  if (!isSameSelectedNumbers(arr)) addSelectedNumbers(arr)
 }
 
 const handleAddTensDigitsQuickSelection = (digit: number) => {

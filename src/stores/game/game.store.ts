@@ -400,11 +400,13 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const isSameSelectedNumbers = (arr: number[]) => {
-    const isSameSize = selectedNumbersSet.value.size === new Set(arr).size
+  const isSameSelectedNumbers = (numbers: number[]) => {
+    const newNumbersSet = new Set(numbers)
+
+    const isSameSize = selectedNumbersSet.value.size === newNumbersSet.size
     if (!isSameSize) return false
 
-    const isSame = Array.from(selectedNumbersSet.value).every((num) => arr.includes(num))
+    const isSame = Array.from(selectedNumbersSet.value).every((num) => newNumbersSet.has(num))
     return isSame
   }
 
