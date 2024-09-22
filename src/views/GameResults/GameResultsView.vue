@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import GameNav from '@/components/GameNav'
 import ResultList from './ResultList.vue'
+import GameCard from '@/components/GameCard'
 </script>
 <template>
   <div

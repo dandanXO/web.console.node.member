@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-x-auto">
+  <div class="overflow-x-auto bg-white">
     <table class="table">
       <thead class="bg-bw-100">
         <tr class="border-b border-bw-100">
