@@ -612,8 +612,6 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
-
-    /* BallColor 下注相關 */
     ballColorBetsMap,
     updateBallColorBet,
     incrementBallColorBet,

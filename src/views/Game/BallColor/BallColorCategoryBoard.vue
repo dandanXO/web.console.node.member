@@ -1,87 +1,66 @@
 <script setup lang="ts">
 import { ballColorSets } from '@/utils/constants'
+import { padLeadingZero } from '@/utils/numbers'
 import BallColorTypeList from './BallColorTypeList.vue'
 import type { ColorCategory } from './BallColorTypeList.vue'
 
 const colorCategories: Record<string, ColorCategory> = {
   blue: {
-    all: new Set(Array.from(ballColorSets.blue)),
+    all: Array.from(ballColorSets.blue),
     bigSmall: {
-      big: new Set(Array.from(ballColorSets.blue).filter((ball) => ball >= 25)),
-      small: new Set(Array.from(ballColorSets.blue).filter((ball) => ball < 25)),
+      big: Array.from(ballColorSets.blue).filter((ball) => ball >= 25),
+      small: Array.from(ballColorSets.blue).filter((ball) => ball < 25),
     },
     oddEven: {
-      odd: new Set(Array.from(ballColorSets.blue).filter((ball) => ball % 2 !== 0)),
-      even: new Set(Array.from(ballColorSets.blue).filter((ball) => ball % 2 === 0)),
+      odd: Array.from(ballColorSets.blue).filter((ball) => ball % 2 !== 0),
+      even: Array.from(ballColorSets.blue).filter((ball) => ball % 2 === 0),
     },
     multiple: {
-      bigOdd: new Set(
-        Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      ),
-      bigEven: new Set(
-        Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 === 0),
-      ),
-      smallOdd: new Set(
-        Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 !== 0),
-      ),
-      smallEven: new Set(
-        Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 === 0),
-      ),
+      bigOdd: Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      bigEven: Array.from(ballColorSets.blue).filter((ball) => ball >= 25 && ball % 2 === 0),
+      smallOdd: Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 !== 0),
+      smallEven: Array.from(ballColorSets.blue).filter((ball) => ball < 25 && ball % 2 === 0),
     },
   },
   red: {
-    all: new Set(Array.from(ballColorSets.red)),
+    all: Array.from(ballColorSets.red),
     bigSmall: {
-      big: new Set(Array.from(ballColorSets.red).filter((ball) => ball >= 25)),
-      small: new Set(Array.from(ballColorSets.red).filter((ball) => ball < 25)),
+      big: Array.from(ballColorSets.red).filter((ball) => ball >= 25),
+      small: Array.from(ballColorSets.red).filter((ball) => ball < 25),
     },
     oddEven: {
-      odd: new Set(Array.from(ballColorSets.red).filter((ball) => ball % 2 !== 0)),
-      even: new Set(Array.from(ballColorSets.red).filter((ball) => ball % 2 === 0)),
+      odd: Array.from(ballColorSets.red).filter((ball) => ball % 2 !== 0),
+      even: Array.from(ballColorSets.red).filter((ball) => ball % 2 === 0),
     },
     multiple: {
-      bigOdd: new Set(Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 !== 0)),
-      bigEven: new Set(
-        Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 === 0),
-      ),
-      smallOdd: new Set(
-        Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 !== 0),
-      ),
-      smallEven: new Set(
-        Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 === 0),
-      ),
+      bigOdd: Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      bigEven: Array.from(ballColorSets.red).filter((ball) => ball >= 25 && ball % 2 === 0),
+      smallOdd: Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 !== 0),
+      smallEven: Array.from(ballColorSets.red).filter((ball) => ball < 25 && ball % 2 === 0),
     },
   },
 
   green: {
-    all: new Set(Array.from(ballColorSets.green)),
+    all: Array.from(ballColorSets.green),
     bigSmall: {
-      big: new Set(Array.from(ballColorSets.green).filter((ball) => ball >= 25)),
-      small: new Set(Array.from(ballColorSets.green).filter((ball) => ball < 25)),
+      big: Array.from(ballColorSets.green).filter((ball) => ball >= 25),
+      small: Array.from(ballColorSets.green).filter((ball) => ball < 25),
     },
     oddEven: {
-      odd: new Set(Array.from(ballColorSets.green).filter((ball) => ball % 2 !== 0)),
-      even: new Set(Array.from(ballColorSets.green).filter((ball) => ball % 2 === 0)),
+      odd: Array.from(ballColorSets.green).filter((ball) => ball % 2 !== 0),
+      even: Array.from(ballColorSets.green).filter((ball) => ball % 2 === 0),
     },
     multiple: {
-      bigOdd: new Set(
-        Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      ),
-      bigEven: new Set(
-        Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 === 0),
-      ),
-      smallOdd: new Set(
-        Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 !== 0),
-      ),
-      smallEven: new Set(
-        Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 === 0),
-      ),
+      bigOdd: Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      bigEven: Array.from(ballColorSets.green).filter((ball) => ball >= 25 && ball % 2 === 0),
+      smallOdd: Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 !== 0),
+      smallEven: Array.from(ballColorSets.green).filter((ball) => ball < 25 && ball % 2 === 0),
     },
   },
 }
 </script>
 <template>
-  <div class="font-noto-sans-tc text-txt-base">
+  <div class="min-w-[250px] font-noto-sans-tc text-txt-base">
     <div class="flex items-center justify-start rounded-t-[20px] bg-bw-800 px-4 py-[8px]">
       <span class="text-[14px] font-[700] leading-[23px] text-white">
         {{ $t('ballColor.betTypeTitle') }}
@@ -94,14 +73,14 @@ const colorCategories: Record<string, ColorCategory> = {
             <h2 class="mb-2 font-bold" :class="`text-wave-${colorKey}`">
               {{ $t(`ballColor.${colorKey}`) }}
             </h2>
-            <div class="mb-8 grid grid-cols-8 gap-2">
+            <div class="mb-8 grid grid-cols-8 gap-[10px]">
               <div
                 v-for="ball in color.all"
                 :key="ball"
                 :class="`bg-wave-${colorKey}`"
-                class="flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold text-white"
+                class="flex h-[24px] w-[24px] items-center justify-center rounded-full p-[3px] pb-[6px] text-sm font-bold text-white"
               >
-                {{ ball }}
+                {{ padLeadingZero(ball, 2) }}
               </div>
             </div>
           </div>

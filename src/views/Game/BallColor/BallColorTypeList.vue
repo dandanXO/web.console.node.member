@@ -2,20 +2,20 @@
 import { padLeadingZero } from '@/utils/numbers'
 
 export interface ColorCategory {
-  all: Set<number>
+  all: number[]
   bigSmall: {
-    big: Set<number>
-    small: Set<number>
+    big: number[]
+    small: number[]
   }
   oddEven: {
-    odd: Set<number>
-    even: Set<number>
+    odd: number[]
+    even: number[]
   }
   multiple: {
-    bigOdd: Set<number>
-    bigEven: Set<number>
-    smallOdd: Set<number>
-    smallEven: Set<number>
+    bigOdd: number[]
+    bigEven: number[]
+    smallOdd: number[]
+    smallEven: number[]
   }
 }
 
@@ -36,12 +36,12 @@ const props = defineProps<Props>()
       <h2 class="mb-2 font-bold" :class="`text-wave-${colorKey}`">
         {{ $t(`ballColor.${colorKey}`) }}{{ $t(`ballColor.${bigSmallCategoryKey}`) }}
       </h2>
-      <div class="mb-8 grid grid-cols-8 gap-2">
+      <div class="mb-8 grid grid-cols-8 gap-[10px]">
         <div
           v-for="ball in bigSmallCategory"
           :class="`bg-wave-${colorKey}`"
           :key="ball"
-          class="flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold text-white"
+          class="flex h-[24px] w-[24px] items-center justify-center rounded-full p-[3px] pb-[6px] text-sm font-bold text-white"
         >
           {{ padLeadingZero(ball, 2) }}
         </div>

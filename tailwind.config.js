@@ -42,6 +42,7 @@ export default {
         'bw-100': '#ECECEC',
         'bw-200': '#D7D7D7',
         'bw-300': '#ACACAC',
+        'bw-600': '#929292',
         'bw-800': '#363636',
       },
       fontFamily: {

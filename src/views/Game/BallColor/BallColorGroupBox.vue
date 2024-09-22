@@ -132,19 +132,19 @@ const handleInputFocus = (betType: BallColorBetType) => {
         <div class="flex items-center font-[500] text-[#666666]">
           <div class="dropdown dropdown-top">
             <input
-              class="input input-sm mr-2.5 flex w-[192px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
-              :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
-              type="number"
-              ref="inputRef"
-              :value="betUnits(betItem.betType)"
               @input="(e) => handleInput(e, betItem.betType)"
               @focus="() => handleInputFocus(betItem.betType)"
-              :placeholder="isOddsGame ? '0' : '0.00'"
               @keydown="preventNonNumberKeyDown"
+              :value="betUnits(betItem.betType)"
+              :placeholder="isOddsGame ? '0' : '0.00'"
               :min="minBetUnits"
               :max="maxBetUnits"
               :step="minBetUnits"
               :disabled="isLocked"
+              :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+              type="number"
+              ref="inputRef"
+              class="focus:bg-bw-600 input input-sm mr-2.5 flex w-[192px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
             />
             <ChipSelector
               v-if="isSelectorOpen"
