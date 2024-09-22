@@ -5,8 +5,11 @@ import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
+import BallPickerTab, { type TabItem } from '@/components/BallPickerTab/BallPickerTab.vue'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
 const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
@@ -17,6 +20,15 @@ const handleClearNumberPickers = () => {
 
 const handleTestConfirmBet = () => {
   postCurrentBetsToWs({ isTest: true })
+const tabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
+  id: index,
+  title:
+    t(`numberPickerDashboard.number`) + ' ' + (index + 1) + ' ' + t(`numberPickerDashboard.ball`),
+  value: index + 1,
+}))
+
+const handleTabClick = (tab: TabItem) => {
+  zhengmaBallIndex.value = tab.value
 }
 
 onBeforeUnmount(() => {
@@ -54,33 +66,13 @@ onBeforeUnmount(() => {
       <!-- 選號區 -->
       <div class="flex flex-col overflow-hidden rounded-br-[20px]">
         <!-- 正碼 tabs -->
-        <div
-          v-if="currentPlayId === 'ZHENGMA'"
-          class="zhengma-tabs tabs-bordered flex items-center justify-center"
-          role="tablist"
-        >
-          <button
-            v-for="ballNumber in ZHENGMA_BALLS_COUNT"
-            :key="ballNumber"
-            role="tab"
-            class="tab flex grow items-center justify-center font-[Montserrat] text-[13px] font-[700]"
-            :class="{ 'tab-active': zhengmaBallIndex === ballNumber }"
-            @click="zhengmaBallIndex = ballNumber"
-          >
-            {{
-              $t('numberPickerDashboard.number') +
-              ' ' +
-              ballNumber +
-              ' ' +
-              $t('numberPickerDashboard.ball')
-            }}
-          </button>
-        </div>
-
-        <div class="flex-1 bg-white">
-          <!-- 選號器組件 -->
-          <NumberPickers />
-        </div>
+        <BallPickerTab
+          :tabList="tabs"
+          :activeTabIndex="zhengmaBallIndex"
+          :onTabClick="handleTabClick"
+        />
+        <!-- 選號器組件 -->
+        <NumberPickers />
 
         <!-- Buttons -->
         <div class="flex items-center justify-end gap-[5px] bg-bw-100 px-[15px] py-[8px]">
