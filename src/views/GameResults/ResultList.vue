@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, h } from 'vue'
+import { h } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Table from '@/components/Table'
@@ -13,22 +13,9 @@ import OtherInfo from './GameDetail/OtherInfo.vue'
 
 const { t } = useI18n()
 
-const {
-  currentPage,
-  pageSize,
-  pageCount,
-  total,
-  setTotal,
-  goToPage,
-  nextPage,
-  prevPage,
-  changePageSize,
-} = usePagination(1, 20)
+const { currentPage, pageSize, total, setTotal, changePageSize } = usePagination(1, 20)
 
 setTotal(50)
-// const pageSize = ref(20)
-// const currentPage = ref(1)
-// const totalPages = ref(10)
 
 const handleClickFilter = () => {
   const filterValue = {
@@ -114,7 +101,7 @@ const columns = [
 </script>
 
 <template>
-  <GameCard>
+  <GameCard class="pt-[20px]">
     <template #headerContent>
       <div class="font-[Montserrat] text-[14px] text-white">
         {{ t('gameResults.results') }}

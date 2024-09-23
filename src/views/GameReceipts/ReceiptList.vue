@@ -12,7 +12,6 @@ import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
 const { t } = useI18n()
-
 const { currentPage, pageSize, total, setTotal, changePageSize } = usePagination(1, 20)
 
 const activeReceiptTab = ref('recentReceipts')
