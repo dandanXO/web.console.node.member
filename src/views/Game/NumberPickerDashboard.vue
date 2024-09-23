@@ -15,6 +15,14 @@ const handlePlaceBets = () => {
   placeNumberPickerBets()
 }
 
+const handleClearNumberPickers = () => {
+  gameStore.resetNumberPickers()
+}
+
+const handleTestConfirmBet = () => {
+  gameStore.postCurrentBetsToWs({ isTest: true })
+}
+
 onBeforeUnmount(() => {
   resetNumberPickers()
 })
@@ -48,7 +56,7 @@ onBeforeUnmount(() => {
       <ExpressPicker />
 
       <!-- 選號區 -->
-      <div class="flex flex-col">
+      <div class="flex flex-col overflow-hidden rounded-br-[20px]">
         <!-- 正碼 tabs -->
         <div
           v-if="currentPlayId === 'ZHENGMA'"
@@ -77,9 +85,7 @@ onBeforeUnmount(() => {
         <NumberPickers />
 
         <!-- Bet Buttons -->
-        <div
-          class="flex flex-1 items-center justify-end gap-2 rounded-br-[20px] bg-white py-[7px] pr-4"
-        >
+        <div class="flex flex-1 items-center justify-end gap-2 bg-white py-[7px] pr-4">
           <template v-if="!gameStore.isOddsGame">
             <button
               class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
@@ -94,6 +100,23 @@ onBeforeUnmount(() => {
               {{ $t('numberPickerDashboard.placeBet') }}
             </button>
           </template>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex items-center justify-end gap-[5px] bg-bw-100 px-[15px] py-[8px]">
+          <button
+            class="btn h-6 min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
+            @click="handleClearNumberPickers"
+          >
+            {{ $t('shuangmianDashboard.clearAll') }}
+          </button>
+
+          <button
+            class="btn btn-primary h-6 min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+            @click="handleTestConfirmBet"
+          >
+            {{ $t('shuangmianDashboard.sendBets') }}
+          </button>
         </div>
       </div>
     </div>
