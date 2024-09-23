@@ -400,6 +400,16 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const isSameSelectedNumbers = (numbers: number[]) => {
+    const newNumbersSet = new Set(numbers)
+    const isSameSize = selectedNumbersSet.value.size === newNumbersSet.size
+    if (!isSameSize) return false
+
+    const selectedNumbers = Array.from(selectedNumbersSet.value)
+    const isSameNumbers = selectedNumbers.every((num) => newNumbersSet.has(num))
+    return isSameNumbers
+  }
+
   const clearSelectedNumbers = () => {
     selectedNumbersSet.value.clear()
   }
@@ -533,6 +543,7 @@ export const useGameStore = defineStore('game', () => {
     postCurrentBetsToWs,
     getGamePlayStep,
     getOrdersFromWs,
+    isSameSelectedNumbers,
     clearSelectedNumbers,
     updateNumberPickerBet,
     incrementNumberPickerBet,
