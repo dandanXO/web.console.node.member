@@ -44,6 +44,7 @@ npm run lint
 - `/components`: reusable vue components
 - `/composables`: composable functions
 - `/helpers`: contextual functions that contains business logics
+- `/layouts`: layout components (e.g., PCLayout, MobileLayout)
 - `/utils`: non-contextual functions that can be used anywhere anytime
 - `/router`: app's route configs, divided into `pc` and `mobile` named routes
 - `/stores`: Pinia store related
