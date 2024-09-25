@@ -67,6 +67,7 @@ input::-webkit-inner-spin-button {
 
 /** 隱藏 input tag type=number 瀏覽器預設 style */
 input[type='number'] {
-  -moz-appearance: textfield; /* For Firefox */
+  appearance: textfield; /* For Firefox */
+  -moz-appearance: textfield; /* For older versions of Firefox */
 }
 </style>
