@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
 
 import BaseModal from '@/components/BaseModal'
 import { useGameStore } from '@/stores'
 import { betErrorMap } from '@/utils/constants'
 
-const { t } = useI18n()
 const gameStore = useGameStore()
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
@@ -23,7 +21,7 @@ defineExpose({
 <template>
   <BaseModal
     ref="modal"
-    :title="t('betErrorModal.title')"
+    :title="$t('shuangmianDashboard.betFailed')"
     :show-cancel-button="false"
     @onConfirmModal="modal?.close()"
     show-close-button
