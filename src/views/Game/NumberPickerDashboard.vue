@@ -8,19 +8,15 @@ import NumberPickers from './NumberPickers.vue'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 
 const gameStore = useGameStore()
-const { resetNumberPickers, placeNumberPickerBets } = gameStore
+const { resetNumberPickers, postCurrentBetsToWs } = gameStore
 const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
 
-const handlePlaceBets = () => {
-  placeNumberPickerBets()
-}
-
 const handleClearNumberPickers = () => {
-  gameStore.resetNumberPickers()
+  resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  postCurrentBetsToWs({ isTest: true })
 }
 
 onBeforeUnmount(() => {

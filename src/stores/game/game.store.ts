@@ -465,6 +465,7 @@ export const useGameStore = defineStore('game', () => {
     selectedNumbersSet.value.clear()
   }
 
+  // FIXME: 舊版信用版有購物車概念時的下注 function, 實作信用版時需要判別是否仍需要此 function
   // 將選號器輸入狀態加入注單, 並且清空選號器狀態
   const placeNumberPickerBets = () => {
     numberPickerBetsMap.value.forEach((units, num) => {
