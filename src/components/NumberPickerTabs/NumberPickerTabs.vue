@@ -1,36 +1,28 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-
-export interface TabItem {
-  id: number
-  title: string
-  value: any
-}
+import type { TabItem } from '@/types'
 
 interface Props {
   tabList: TabItem[]
-  activeTabIndex?: number
-  onTabClick?: (tab: TabItem) => void
 }
 
-const props = defineProps<Props>()
-const activeTab = ref(props.tabList[0])
+const activeTabIndex = defineModel<number>()
+defineProps<Props>()
 
-const handleTabClick = (tab: TabItem) => {
-  activeTab.value = tab
-  props.onTabClick?.(tab)
+const handleTabClick = (currentIndex: number) => {
+  activeTabIndex.value = currentIndex
 }
 </script>
 
 <template>
   <div role="tablist" class="bg-bw-50 tabs tabs-bordered flex items-center justify-center">
     <button
-      v-for="tab in tabList"
-      @click="() => handleTabClick(tab)"
+      v-for="(tab, index) in tabList"
+      @click="() => handleTabClick(index)"
       :key="tab.id"
       :class="{
         'text-card-tit tab flex grow  font-[Montserrat] text-[13px] font-[700]': true,
-        'tab-active': activeTab.id === tab.id,
+        'tab-active': activeTabIndex === index,
       }"
       role="tab"
     >

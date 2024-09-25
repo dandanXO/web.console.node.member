@@ -1,8 +1,4 @@
 {
-  "global": {
-    "cancel": "取消",
-    "submitBet": "送出注單"
-  },
   "login": {
     "title": "Super Lottery",
     "account": "帳號",
@@ -87,7 +83,9 @@
     "smallEven": "小雙",
     "nthBall": "第 {number} 球",
     "tema": "特碼",
-    "betTypeTitle": "球色號碼 / 種類對照"
+    "betTypeTitle": "球色號碼 / 種類對照",
+    "cancel": "取消",
+    "submitBet": "送出注單"
   },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
@@ -136,7 +134,8 @@
     "clearAll": "清除全部",
     "placeBet": "送出注單",
     "number": "第",
-    "ball": "球"
+    "ball": "球",
+    "nthBall": "第 {number} 球"
   },
   "expressPicker": {
     "fullUnit": "全車累計",

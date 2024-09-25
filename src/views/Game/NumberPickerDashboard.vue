@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { onBeforeUnmount } from 'vue'
+import { ref, watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
-import BallPickerTab, { type TabItem } from '@/components/BallPickerTab/BallPickerTab.vue'
+import NumberPickerTabs, { type TabItem } from '@/components/NumberPickerTabs'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { useI18n } from 'vue-i18n'
 
@@ -14,22 +14,25 @@ const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
 const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
 
+const tabIndex = ref(0)
+
 const handleClearNumberPickers = () => {
   resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {
   postCurrentBetsToWs({ isTest: true })
-const tabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
+}
+
+const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
   id: index,
-  title:
-    t(`numberPickerDashboard.number`) + ' ' + (index + 1) + ' ' + t(`numberPickerDashboard.ball`),
+  title: t('numberPickerDashboard.nthBall', { number: index + 1 }),
   value: index + 1,
 }))
 
-const handleTabClick = (tab: TabItem) => {
-  zhengmaBallIndex.value = tab.value
-}
+watch(tabIndex, (newTabIndex) => {
+  zhengmaBallIndex.value = zhengmaTabs[newTabIndex].value
+})
 
 onBeforeUnmount(() => {
   resetNumberPickers()
@@ -66,10 +69,10 @@ onBeforeUnmount(() => {
       <!-- 選號區 -->
       <div class="flex flex-col overflow-hidden rounded-br-[20px]">
         <!-- 正碼 tabs -->
-        <BallPickerTab
-          :tabList="tabs"
-          :activeTabIndex="zhengmaBallIndex"
-          :onTabClick="handleTabClick"
+        <NumberPickerTabs
+          v-if="currentPlayId === 'ZHENGMA'"
+          v-model="tabIndex"
+          :tabList="zhengmaTabs"
         />
         <!-- 選號器組件 -->
         <NumberPickers />

@@ -1,23 +1,6 @@
 <script setup lang="ts">
 import { padLeadingZero } from '@/utils/numbers'
-
-export interface ColorCategory {
-  all: number[]
-  bigSmall: {
-    big: number[]
-    small: number[]
-  }
-  oddEven: {
-    odd: number[]
-    even: number[]
-  }
-  multiple: {
-    bigOdd: number[]
-    bigEven: number[]
-    smallOdd: number[]
-    smallEven: number[]
-  }
-}
+import type { ColorCategory } from '@/types'
 
 interface Props {
   colorCategories: Record<string, ColorCategory>

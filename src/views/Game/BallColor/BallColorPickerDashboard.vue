@@ -6,7 +6,7 @@ import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
 import { BallColorType } from '@/types'
 import BallColorGroupBox from './BallColorGroupBox.vue'
-import BallPickerTab from '@/components/BallPickerTab'
+import NumberPickerTabs from '@/components/NumberPickerTabs'
 
 const { t } = useI18n()
 
@@ -20,15 +20,11 @@ const tabs = [
   { id: 7, title: t('ballColor.nthBall', { number: 6 }), value: 6 },
 ]
 
-const ballIndex = ref(1)
+const tabIndex = ref(0)
 
 const gameStore = useGameStore()
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const { clearBallColorBets } = gameStore
-
-const handleTabClick = (tab: (typeof tabs)[number]) => {
-  ballIndex.value = tab.value
-}
 
 onBeforeUnmount(() => {
   clearBallColorBets()
@@ -45,11 +41,12 @@ onBeforeUnmount(() => {
     </div>
     <div class="flex">
       <div class="flex flex-col">
-        <BallPickerTab :tabList="tabs" :activeTabIndex="0" :onTabClick="handleTabClick" />
+        <!-- <NumberPickerTabs :tabList="tabs" :activeTabIndex="0" :onTabClick="handleTabClick" /> -->
+        <NumberPickerTabs v-model="tabIndex" :tabList="tabs" />
         <div class="flex gap-4 rounded-b-[20px] bg-white px-8 pb-12 pt-8">
-          <BallColorGroupBox :ballColor="BallColorType.blue" :ballIndex="ballIndex" />
-          <BallColorGroupBox :ballColor="BallColorType.red" :ballIndex="ballIndex" />
-          <BallColorGroupBox :ballColor="BallColorType.green" :ballIndex="ballIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.blue" :ballIndex="tabIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.red" :ballIndex="tabIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.green" :ballIndex="tabIndex" />
         </div>
       </div>
     </div>

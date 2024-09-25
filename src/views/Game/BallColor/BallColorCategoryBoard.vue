@@ -2,7 +2,7 @@
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import BallColorTypeList from './BallColorTypeList.vue'
-import type { ColorCategory } from './BallColorTypeList.vue'
+import type { ColorCategory } from '@/types'
 
 const colorCategories: Record<string, ColorCategory> = {
   blue: {
@@ -96,10 +96,10 @@ const colorCategories: Record<string, ColorCategory> = {
         <button
           class="tex-white mr-2 rounded-full bg-bw-300 px-4 py-1 text-sm font-bold text-white"
         >
-          {{ $t('global.cancel') }}
+          {{ $t('ballColor.cancel') }}
         </button>
         <button class="rounded-full bg-main-700 px-4 py-1 text-sm font-bold text-white">
-          {{ $t('global.submitBet') }}
+          {{ $t('ballColor.submitBet') }}
         </button>
       </div>
     </div>
