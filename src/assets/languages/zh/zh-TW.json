@@ -112,8 +112,8 @@
   "numberPickerDashboard": {
     "regularBet": "一般下注",
     "expressBet": "快速下注",
-    "clear": "清除",
-    "placeBet": "加入注單",
+    "clearAll": "清除全部",
+    "placeBet": "送出注單",
     "number": "第",
     "ball": "球"
   },

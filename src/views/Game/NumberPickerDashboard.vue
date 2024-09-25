@@ -81,25 +81,9 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <!-- 選號器組件 -->
-        <NumberPickers />
-
-        <!-- Bet Buttons -->
-        <div class="flex flex-1 items-center justify-end gap-2 bg-white py-[7px] pr-4">
-          <template v-if="!gameStore.isOddsGame">
-            <button
-              class="btn h-fit min-h-fit rounded-[100px] border-none bg-[#ACACAC] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-gray-500"
-              @click="resetNumberPickers"
-            >
-              {{ $t('numberPickerDashboard.clear') }}
-            </button>
-            <button
-              class="btn btn-primary h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
-              @click="handlePlaceBets"
-            >
-              {{ $t('numberPickerDashboard.placeBet') }}
-            </button>
-          </template>
+        <div class="flex-1 bg-white">
+          <!-- 選號器組件 -->
+          <NumberPickers />
         </div>
 
         <!-- Buttons -->
@@ -108,14 +92,14 @@ onBeforeUnmount(() => {
             class="btn h-6 min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
             @click="handleClearNumberPickers"
           >
-            {{ $t('shuangmianDashboard.clearAll') }}
+            {{ $t('numberPickerDashboard.clearAll') }}
           </button>
 
           <button
             class="btn btn-primary h-6 min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
             @click="handleTestConfirmBet"
           >
-            {{ $t('shuangmianDashboard.sendBets') }}
+            {{ $t('numberPickerDashboard.placeBet') }}
           </button>
         </div>
       </div>
