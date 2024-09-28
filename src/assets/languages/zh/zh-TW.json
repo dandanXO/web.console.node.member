@@ -267,14 +267,6 @@
     "odd": "單",
     "even": "雙",
     "tesan": "特三",
-    "taihao": "台號",
-    "games": {
-      "LOTTOSIX": "六合", 
-      "LOTTO649": "大樂",
-      "LOTTO539": "539",
-      "SYUANRD": "迦納彩",
-      "LOTTO638": "威力",
-      "LOTTOCA5": "天天樂"
-    }
+    "taihao": "台號"
   }
 }

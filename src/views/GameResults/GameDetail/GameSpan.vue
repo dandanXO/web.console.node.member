@@ -17,7 +17,7 @@ const gameStore = useGameStore()
   <!-- translations of games are different from the figma, so create a new translation sets for the game names -->
   <div class="flex">
     <div class="font-[arial] font-bold text-txt-card-tit">
-      {{ t(`gameResults.games.${gameStore.currentGameId}`) }}
+      {{ t(`games.${gameStore.currentGameId}`) }}
     </div>
     <div class="px-1 font-[arial] font-bold text-main-900">{{ spanInfo.span }}</div>
     {{ t('gameResults.span') }}

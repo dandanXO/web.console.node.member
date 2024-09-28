@@ -5,16 +5,16 @@
       <div
         class="flex w-full items-center justify-between rounded-t-[var(--rounded-box)] bg-bw-800 px-[15px] py-[8px]"
       >
-        <slot name="headerContent"></slot>
+        <slot name="header"></slot>
       </div>
     </div>
     <div class="flex">
-      <slot name="bodyContent"></slot>
+      <slot></slot>
     </div>
     <div
       class="flex w-full items-center justify-center rounded-b-[var(--rounded-box)] bg-bw-800 px-[15px] py-[8px]"
     >
-      <slot name="footerContent"></slot>
+      <slot name="footer"></slot>
     </div>
   </div>
 </template>

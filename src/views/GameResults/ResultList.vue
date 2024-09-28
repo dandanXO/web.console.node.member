@@ -3,7 +3,7 @@ import { h } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Table from '@/components/Table'
-import GameCard from '@/components/GameCard'
+import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 import { usePagination } from '@/composables'
 
@@ -101,8 +101,8 @@ const columns = [
 </script>
 
 <template>
-  <GameCard class="pt-[20px]">
-    <template #headerContent>
+  <BoundedContentCard class="pt-[20px]">
+    <template #header>
       <div class="font-[Montserrat] text-[14px] text-white">
         {{ t('gameResults.results') }}
       </div>
@@ -138,10 +138,10 @@ const columns = [
         </button>
       </div>
     </template>
-    <template #bodyContent>
-      <Table :columns="columns" :dataSource="dataSource" :rowKey="'name'" />
-    </template>
-    <template #footerContent>
+
+    <Table :columns="columns" :dataSource="dataSource" :rowKey="'name'" class="min-w-[1400px]" />
+
+    <template #footer>
       <TablePagination
         :currentPage="currentPage"
         :totalCount="total"
@@ -149,5 +149,5 @@ const columns = [
         :onPageChange="handlePageChange"
       />
     </template>
-  </GameCard>
+  </BoundedContentCard>
 </template>

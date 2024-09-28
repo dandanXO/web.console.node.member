@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
-import GameCard from '@/components/GameCard'
+import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 import { usePagination } from '@/composables/usePagination'
 
@@ -98,7 +98,7 @@ const handlePageChange = (page: number) => {
 </script>
 
 <template>
-  <GameCard class="pt-[20px]">
+  <BoundedContentCard class="pt-[20px]">
     <template #headerContent>
       <div class="font-[Montserrat] text-[14px] text-white">
         {{ t('gameReceipts.betReceipts') }}
@@ -127,7 +127,7 @@ const handlePageChange = (page: number) => {
             v-for="tab in statusTabs"
             :key="tab.value"
             role="tab"
-            class="tab h-full min-w-[85px] text-[13px] font-[700]"
+            class="tab h-full min-w-[85px] text-[13px] font-[400]"
             :class="{ 'tab-active': activeStatusTab === tab.value }"
             @click="() => handleClickStatusTab(tab)"
           >
@@ -285,7 +285,7 @@ const handlePageChange = (page: number) => {
         @page-change="handlePageChange"
       />
     </template>
-  </GameCard>
+  </BoundedContentCard>
 </template>
 <style lang="scss" scoped>
 .arrow-down-icon {
@@ -307,16 +307,19 @@ const handlePageChange = (page: number) => {
 </style>
 
 <style lang="scss">
-.result-tabs.tabs-bordered {
-  & > button.tab {
-    border-color: transparent;
-    color: theme('colors.bw-200');
-    border-bottom-width: 2px;
+.result-tabs {
+  &.tabs-bordered {
+    & > button.tab {
+      border-color: transparent;
+      color: theme('colors.bw-200');
+      border-bottom-width: 2px;
+    }
   }
 
   & > button.tab.tab-active {
-    color: white;
+    color: white !important;
     border-color: theme('colors.main-400');
+    border-radius: 0;
   }
 }
 </style>
