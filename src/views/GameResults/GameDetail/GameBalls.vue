@@ -66,4 +66,3 @@ defineProps<Props>()
   margin-right: 10px;
 }
 </style>
-ㄌ

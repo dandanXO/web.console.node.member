@@ -26,16 +26,16 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
 <template>
   <!-- translations of games are different from the figma, so create a new translation sets for the game names -->
   <div class="flex items-center font-[noto-sans-tc] text-[12px] font-medium">
-    <div class="flex border-r border-bw-300 px-2">
+    <div class="flex min-w-[105px] border-r border-bw-300 px-2">
       <div class="mr-1 text-txt-base">
         {{ t('gameResults.sum') }} {{ getSumByNumbers(props.spanInfo.result.general) }}
       </div>
       /
-      <div class="mr-1 text-[#166EC0]">{{ t(`gameResults.${isBig ? 'big' : 'small'}`) }}</div>
+      <div class="ml-1 mr-1 text-[#166EC0]">{{ t(`gameResults.${isBig ? 'big' : 'small'}`) }}</div>
       /
-      <div class="text-txt-attention">{{ t(`gameResults.${isOdd ? 'odd' : 'even'}`) }}</div>
+      <div class="ml-1 text-txt-attention">{{ t(`gameResults.${isOdd ? 'odd' : 'even'}`) }}</div>
     </div>
-    <div class="mr-2 flex border-r border-bw-300 px-2">
+    <div class="mr-2 flex min-w-[105px] border-r border-bw-300 px-2">
       <div class="mr-1 text-txt-base">
         {{ t('gameResults.taihao') }}
         <span class="text-txt-attention">{{
@@ -43,7 +43,7 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
         }}</span>
       </div>
     </div>
-    <div class="flex">
+    <div class="flex min-w-[105px]">
       <div class="mr-1 text-txt-base">
         {{ t('gameResults.tesan') }} {{ props.spanInfo.result.tesan }}
       </div>

@@ -1,21 +1,15 @@
 <script setup lang="ts">
-import { h } from 'vue'
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-
-import Table from '@/components/Table'
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
-import { usePagination } from '@/composables'
-
-import GameSpan from './GameDetail/GameSpan.vue'
-import GameBalls from './GameDetail/GameBalls.vue'
-import OtherInfo from './GameDetail/OtherInfo.vue'
+import GameResult, { type GameResultProps } from './GameResult.vue'
 
 const { t } = useI18n()
 
-const { currentPage, pageSize, total, setTotal, changePageSize } = usePagination(1, 20)
-
-setTotal(50)
+const currentPage = ref(1) // 之後要串接WS
+const pageSize = ref(20) // 之後要串接WS
+const total = ref(50) // 之後要串接WS
 
 const handleClickFilter = () => {
   const filterValue = {
@@ -26,24 +20,35 @@ const handleClickFilter = () => {
 }
 
 const handleChangePageSize = (size: number) => {
-  changePageSize(size)
-
+  pageSize.value = size
+  currentPage.value = 1 // 換頁後回到第一頁
+  console.log('pageSize changed to:', pageSize.value)
   const elm = document.activeElement as HTMLElement
   elm?.blur()
 }
 
 const handlePageChange = (page: number) => {
+  // 處理換頁事件, 串接 WS 取得資料
+  console.log('page changed to:', page)
   currentPage.value = page
 }
 
-const dataSource = [
+watch(currentPage, (newVal: number) => {
+  handlePageChange(newVal)
+})
+
+watch(pageSize, (newVal: number) => {
+  handleChangePageSize(newVal)
+})
+
+const dataSource: GameResultProps[] = [
   {
     span: 'A24045',
     result: {
       general: [1, 2, 3, 4, 20, 31],
       special: [15],
       taihao: [1, 2, 4, 6],
-      tesan: '718',
+      tesan: [718],
     },
   },
   {
@@ -53,7 +58,7 @@ const dataSource = [
       general: [12, 17, 23, 34, 45, 48],
       special: [20],
       taihao: [1, 2, 4, 6],
-      tesan: '718',
+      tesan: [718],
     },
   },
   {
@@ -63,41 +68,12 @@ const dataSource = [
       general: [5, 6, 7, 18, 29, 35],
       special: [6],
       taihao: [1, 2, 4, 6],
-      tesan: '718',
+      tesan: [718],
     },
   },
 ]
 
 const pageSizeOptions = [20, 30, 50]
-const columns = [
-  {
-    title: t('gameResults.spans'),
-    dataIndex: 'span',
-    sortable: true,
-    width: '15%',
-    render: (data: any) => {
-      return () => h(GameSpan, { spanInfo: data })
-    },
-  },
-  {
-    title: t('gameResults.gameNumbers'),
-    dataIndex: 'gameNumbers',
-    headerClass: 'flex justify-center',
-    columnClass: 'flex justify-center',
-    width: '25%',
-    render: (data: any) => {
-      return () => h(GameBalls, { result: data.result })
-    },
-  },
-  {
-    title: t('gameResults.otherInfo'),
-    dataIndex: 'otherInfo',
-    width: 'auto',
-    render: (data: any) => {
-      return () => h(OtherInfo, { spanInfo: data })
-    },
-  },
-]
 </script>
 
 <template>
@@ -139,14 +115,38 @@ const columns = [
       </div>
     </template>
 
-    <Table :columns="columns" :dataSource="dataSource" :rowKey="'name'" class="min-w-[1400px]" />
+    <div class="min-w-[1400px] overflow-x-auto bg-white">
+      <table class="table">
+        <thead class="bg-bw-100">
+          <tr>
+            <th style="width: 15%">
+              <div>
+                {{ t('gameResults.spans') }}
+              </div>
+            </th>
+            <th style="width: 25%">
+              <div class="flex justify-center">
+                {{ t('gameResults.results') }}
+              </div>
+            </th>
+            <th style="width: auto">
+              <div>
+                {{ t('gameResults.otherInfo') }}
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <GameResult v-for="data in dataSource" :key="data.span" :spanInfo="data" />
+        </tbody>
+      </table>
+    </div>
 
     <template #footer>
       <TablePagination
-        :currentPage="currentPage"
+        v-model:currentPage="currentPage"
+        v-model:pageSize="pageSize"
         :totalCount="total"
-        :pageSize="pageSize"
-        :onPageChange="handlePageChange"
       />
     </template>
   </BoundedContentCard>

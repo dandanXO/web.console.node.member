@@ -3,12 +3,11 @@ import { ref, watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
-import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
-import GameCard from '@/components/GameCard/GameCard.vue'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import { useI18n } from 'vue-i18n'
+import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 
 const { t } = useI18n()
 const gameStore = useGameStore()
@@ -40,31 +39,30 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <GameCard>
-    <template #headerContent>
-      <div class="flex items-center justify-start rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
-        <span class="text-[14px] font-[700] leading-[23px] text-white">
-          {{ $t(`games.${currentGameId}`) }}
-        </span>
-        <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-        <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
+  <div class="font-noto-sans-tc text-txt-base">
+    <!-- Title bar -->
+    <div class="flex items-center justify-start rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
+      <span class="text-[14px] font-[700] leading-[23px] text-white">
+        {{ $t(`games.${currentGameId}`) }}
+      </span>
+      <span class="mx-1 text-[14px] font-[700] text-white">-</span>
+      <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
 
-        <template v-if="!gameStore.isOddsGame">
-          <button
-            class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
-          >
-            {{ $t('numberPickerDashboard.regularBet') }}
-          </button>
-          <button
-            class="btn btn-ghost h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
-          >
-            {{ $t('numberPickerDashboard.expressBet') }}
-          </button>
-        </template>
-      </div>
-    </template>
+      <template v-if="!gameStore.isOddsGame">
+        <button
+          class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
+        >
+          {{ $t('numberPickerDashboard.regularBet') }}
+        </button>
+        <button
+          class="btn btn-ghost h-fit min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+        >
+          {{ $t('numberPickerDashboard.expressBet') }}
+        </button>
+      </template>
+    </div>
 
-    <template #bodyContent>
+    <div class="flex">
       <!-- 快選區 -->
       <ExpressPicker />
 
@@ -101,8 +99,8 @@ onBeforeUnmount(() => {
           </button>
         </div>
       </div>
-    </template>
-  </GameCard>
+    </div>
+  </div>
 </template>
 
 <style lang="scss">

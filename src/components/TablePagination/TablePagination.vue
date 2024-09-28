@@ -2,31 +2,28 @@
 import { computed } from 'vue'
 
 interface Props {
-  currentPage: number
   totalCount: number
-  pageSize: number
 }
 
 const props = defineProps<Props>()
-const emit = defineEmits<{
-  (e: 'page-change', page: number): void
-}>()
+const currentPage = defineModel<number>('currentPage', { default: 1 })
+const pageSize = defineModel<number>('pageSize', { default: 20 })
 
-const totalPages = computed(() => Math.ceil(props.totalCount / props.pageSize))
+const totalPages = computed(() => Math.ceil(props.totalCount / pageSize.value))
 
 const visiblePages = computed(() => {
   const delta = 2
   let range: (number | string)[] = []
   for (
-    let i = Math.max(2, props.currentPage - delta);
-    i <= Math.min(totalPages.value - 1, props.currentPage + delta);
+    let i = Math.max(2, currentPage.value - delta);
+    i <= Math.min(totalPages.value - 1, currentPage.value + delta);
     i++
   ) {
     range.push(i)
   }
 
-  if (props.currentPage - delta > 2) range.unshift('...')
-  if (props.currentPage + delta < totalPages.value - 1) range.push('...')
+  if (currentPage.value - delta > 2) range.unshift('...')
+  if (currentPage.value + delta < totalPages.value - 1) range.push('...')
 
   range.unshift(1)
   if (totalPages.value > 1) range.push(totalPages.value)
@@ -35,16 +32,16 @@ const visiblePages = computed(() => {
 })
 
 const goToPrevious = () => {
-  emit('page-change', props.currentPage - 1)
+  currentPage.value = currentPage.value - 1
 }
 
 const goToNext = () => {
-  emit('page-change', props.currentPage + 1)
+  currentPage.value = currentPage.value + 1
 }
 
 const goToPage = (page: number | string) => {
   if (typeof page === 'number') {
-    emit('page-change', page)
+    currentPage.value = page
   }
 }
 </script>
