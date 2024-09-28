@@ -253,7 +253,12 @@ export const useGameStore = defineStore('game', () => {
       }
     })
 
-    // TODO: Add 04.02 PUSH handling
+    // WS: 04.02
+    socketStore.on('PUSH.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
+      if (data.err === ErrorCode.success) {
+        setPlayControlRenderOptionMap(data.msg.step.data)
+      }
+    })
 
     // WS: 05.01
     socketStore.on('RSP.GET.game.span.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
