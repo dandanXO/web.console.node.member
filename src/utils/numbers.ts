@@ -1,3 +1,5 @@
+import BigNumber from 'bignumber.js'
+
 /**
  * 填補 0 開頭字串
  *
@@ -23,3 +25,33 @@ export const getDigitsSum = (num: number) =>
     .split('')
     .map((s) => +s)
     .reduce((acc, curr) => (acc += curr), 0)
+
+/**
+ * 此函數將數字轉換為字串，保留 `digits` 位小數，並移除尾部的 '0'
+ *
+ * Examples:
+ *
+ * When digits = 2
+ * - 10.00 => "10"
+ * - 10.10 => "10.1"
+ * - 10.12 => "10.12"
+ * - 10.120 => "10.12"
+ * - Invalid input => "0"
+ */
+export const toFixedWithoutTrailingZero = (num: number | string, digits: number): string => {
+  if (typeof num !== 'number' && typeof num !== 'string') {
+    return ''
+  }
+
+  const bn = new BigNumber(num)
+
+  if (bn.isNaN()) {
+    return ''
+  }
+
+  // Regular expression explanation:
+  // \.?    - Matches an optional decimal point
+  // 0+     - Matches one or more zeros
+  // $      - Ensures the match is at the end of the string
+  return bn.toFixed(digits).replace(/\.?0+$/, '')
+}

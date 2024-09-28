@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { ballColorSets } from '@/utils/constants'
-import { padLeadingZero } from '@/utils/numbers'
+import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 import { useChipSelector } from '@/composables/useChipSelector'
@@ -192,10 +192,10 @@ const handleInput = (e: Event) => {
 
     <!-- 本金 (信用版) or 賠率 (現金版) -->
     <div
-      class="flex items-center justify-center p-1 text-[16px] font-[700]"
+      class="flex min-w-[45px] items-center justify-center p-1 text-[16px] font-[700]"
       :class="rateDisplayClasses"
     >
-      {{ isOddsGame ? rewardRate : retainRate }}
+      {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
     </div>
 
     <div class="ml-auto flex flex-col items-end gap-1 p-1">
