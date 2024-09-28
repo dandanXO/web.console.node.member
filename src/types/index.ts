@@ -379,7 +379,7 @@ export type MainPlayType =
   | 'EXPRESS_INPUT' // 快速輸入
 
 /** 星碰下注類型 */
-export type XingpengBetType =
+export type XingpengPengType =
   | 'LIANPENG' // 連碰
   | 'ZHUPENG' // 柱碰
   | 'LIANZHUPENG' // 連柱碰
