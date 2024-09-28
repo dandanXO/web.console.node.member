@@ -36,11 +36,22 @@ export const getDigitsSum = (num: number) =>
  * - 10.10 => "10.1"
  * - 10.12 => "10.12"
  * - 10.120 => "10.12"
+ * - Invalid input => "0"
  */
 export const toFixedWithoutTrailingZero = (num: number | string, digits: number): string => {
+  if (typeof num !== 'number' && typeof num !== 'string') {
+    return ''
+  }
+
+  const bn = new BigNumber(num)
+
+  if (bn.isNaN()) {
+    return ''
+  }
+
   // Regular expression explanation:
   // \.?    - Matches an optional decimal point
   // 0+     - Matches one or more zeros
   // $      - Ensures the match is at the end of the string
-  return new BigNumber(num).toFixed(digits).replace(/\.?0+$/, '')
+  return bn.toFixed(digits).replace(/\.?0+$/, '')
 }
