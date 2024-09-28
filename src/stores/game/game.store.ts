@@ -16,6 +16,7 @@ import {
   type Slip,
   type Order,
   type SpanStatus,
+  type XingpengBetType,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
@@ -54,6 +55,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>('QUANCHE')
+  const currentXingpengBetId = ref<XingpengBetType>('LIANPENG')
   const zhengmaBallIndex = ref<number>(1)
   const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
@@ -535,6 +537,7 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentGameInfo,
     currentPlayId,
+    currentXingpengBetId,
     zhengmaBallIndex,
     currentSpanId,
     currentGameNumbersCount,

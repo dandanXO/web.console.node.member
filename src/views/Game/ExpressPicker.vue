@@ -9,6 +9,16 @@ import { ballColorSets, zodiacSets } from '@/utils/constants'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
+withDefaults(
+  defineProps<{
+    /** 可以加注金額/車數 */
+    addable: boolean
+  }>(),
+  {
+    addable: true,
+  },
+)
+
 const { t } = useI18n()
 const gameStore = useGameStore()
 const {
@@ -339,10 +349,10 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr class="my-2 mt-auto border-txt-base" />
+    <hr v-if="addable" class="my-2 mt-auto border-txt-base" />
 
     <!-- 加注按鈕 -->
-    <div class="flex flex-col gap-3">
+    <div v-if="addable" class="flex flex-col gap-3">
       <div class="flex items-center justify-between">
         <div class="text-[13px] font-[700] text-white">
           {{ isOddsGame ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}

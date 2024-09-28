@@ -1,0 +1,156 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useToast } from 'vue-toastification'
+import { useI18n } from 'vue-i18n'
+
+import { useGameStore, useSocketStore } from '@/stores'
+import { type SocketResponseData, type Order, ErrorCode, type XingpengPlayType } from '@/types'
+import { padLeadingZero } from '@/utils/numbers'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import { useIsComponentActive } from '@/composables'
+import BetConfirmModal from '../BetConfirmModal.vue'
+import BetErrorModal from '../BetErrorModal.vue'
+
+const toast = useToast()
+const { t } = useI18n()
+const { isComponentActive } = useIsComponentActive()
+const gameStore = useGameStore()
+const socketStore = useSocketStore()
+
+const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+
+const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
+  { title: '二星', id: '2XING' },
+  { title: '三星', id: '3XING' },
+  { title: '四星', id: '4XING' },
+  { title: '五星', id: '5XING' },
+]
+
+const handleClearNumberPickers = () => {
+  gameStore.resetNumberPickers()
+}
+
+const handleTestConfirmBet = () => {
+  gameStore.postCurrentBetsToWs({ isTest: true })
+}
+
+const handleConfirmBet = () => {
+  gameStore.postCurrentBetsToWs()
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
+}
+
+onMounted(() => {
+  bindEvents()
+})
+</script>
+<template>
+  <div class="flex min-w-[200px] flex-col font-noto-sans-tc text-txt-base">
+    <!-- Title bar -->
+    <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
+      <div class="text-[14px] font-[700] leading-[23px] text-white">
+        <template v-if="gameStore.currentXingpengBetId === 'LIANPENG'">
+          {{ $t('xingpengBetDashboard.lianpengExpress') }}
+        </template>
+        <template v-else-if="gameStore.currentXingpengBetId === 'ZHUPENG'">
+          {{ $t('xingpengBetDashboard.zhupeng') }}
+        </template>
+        <template v-else-if="gameStore.currentXingpengBetId === 'LIANZHUPENG'">
+          {{ $t('xingpengBetDashboard.lianzhupeng') }}
+        </template>
+      </div>
+    </div>
+
+    <div class="flex-1 border-b bg-white py-[3px] text-lg font-bold text-wave-blue">
+      <div class="flex flex-wrap px-[10px] py-[5px]">
+        <div v-for="(number, index) in gameStore.selectedNumbersSet" :key="number">
+          <span>{{ padLeadingZero(number, 2) }}</span>
+          <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white py-[10px]">
+      <div
+        class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
+        v-for="play in xingpengPlays"
+        :key="play.id"
+      >
+        <div class="flex w-[90px] gap-[5px]">
+          <span class="text-txt-card-tit">{{ play.title }}</span>
+          <span class="flex-1 text-right font-bold text-wave-blue">
+            <!-- TODO: 現在的碰數 -->10
+          </span>
+          <span class="text-txt-card-base">碰</span>
+        </div>
+
+        <span class="text-txt-card-tit">每碰金額</span>
+
+        <input
+          class="input h-6 w-[68px] rounded-[3px] bg-bw-200 px-2 py-[5px] text-right text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          value="0"
+        />
+      </div>
+    </div>
+
+    <div
+      class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] font-bold text-white"
+    >
+      <span>
+        球數
+        <span class="mx-1 text-txt-base">|</span>
+        <span class="text-purple-400">{{ gameStore.selectedNumbersSet.size }}</span>
+        球
+      </span>
+    </div>
+
+    <!-- Buttons -->
+    <div
+      class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
+    >
+      <button
+        class="btn h-fit min-h-6 w-[102px] rounded-full border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
+        @click="handleClearNumberPickers"
+      >
+        {{ $t('shuangmianDashboard.clearAll') }}
+      </button>
+
+      <button
+        class="btn btn-primary h-6 min-h-fit w-[102px] rounded-full px-[12px] py-[4px] text-[13px] font-[700] text-white"
+        @click="handleTestConfirmBet"
+      >
+        {{ $t('shuangmianDashboard.sendBets') }}
+      </button>
+    </div>
+
+    <BetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+
+    <BetErrorModal ref="betErrorModal" />
+  </div>
+</template>
