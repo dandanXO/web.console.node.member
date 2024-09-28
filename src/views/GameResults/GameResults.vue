@@ -37,10 +37,6 @@ watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
 })
 
-watch(pageSize, (newVal: number) => {
-  handleChangePageSize(newVal)
-})
-
 const dataSource: GameResultProps[] = [
   {
     span: 'A24045',
@@ -143,11 +139,7 @@ const pageSizeOptions = [20, 30, 50]
     </div>
 
     <template #footer>
-      <TablePagination
-        v-model:currentPage="currentPage"
-        v-model:pageSize="pageSize"
-        :totalCount="total"
-      />
+      <TablePagination v-model:currentPage="currentPage" :pageSize="pageSize" :totalCount="total" />
     </template>
   </BoundedContentCard>
 </template>

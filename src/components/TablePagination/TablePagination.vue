@@ -3,13 +3,13 @@ import { computed } from 'vue'
 
 interface Props {
   totalCount: number
+  pageSize: number
 }
 
 const props = defineProps<Props>()
 const currentPage = defineModel<number>('currentPage', { default: 1 })
-const pageSize = defineModel<number>('pageSize', { default: 20 })
 
-const totalPages = computed(() => Math.ceil(props.totalCount / pageSize.value))
+const totalPages = computed(() => Math.ceil(props.totalCount / props.pageSize))
 
 const visiblePages = computed(() => {
   const delta = 2
@@ -32,11 +32,15 @@ const visiblePages = computed(() => {
 })
 
 const goToPrevious = () => {
-  currentPage.value = currentPage.value - 1
+  if (currentPage.value > 1) {
+    currentPage.value = currentPage.value - 1
+  }
 }
 
 const goToNext = () => {
-  currentPage.value = currentPage.value + 1
+  if (currentPage.value < totalPages.value) {
+    currentPage.value = currentPage.value + 1
+  }
 }
 
 const goToPage = (page: number | string) => {
@@ -48,7 +52,9 @@ const goToPage = (page: number | string) => {
 
 <template>
   <div class="flex items-center">
-    <button @click="goToPrevious" :disabled="currentPage === 1" class="btn join-item">&lt;</button>
+    <button @click="goToPrevious" :class="['btn join-item', currentPage === 1 ? 'disabled' : '']">
+      &lt;
+    </button>
     <button
       v-for="page in visiblePages"
       @click="goToPage(page)"
@@ -58,7 +64,10 @@ const goToPage = (page: number | string) => {
     >
       {{ page }}
     </button>
-    <button class="btn join-item" :disabled="currentPage === totalPages" @click="goToNext">
+    <button
+      @click="goToNext"
+      :class="['btn join-item', currentPage === totalPages ? 'disabled' : '']"
+    >
       &gt;
     </button>
     <div class="ml-[10px] font-[Roboto]">
@@ -82,6 +91,14 @@ const goToPage = (page: number | string) => {
     background-color: theme('colors.main-700');
     color: white;
     border-color: theme('colors.main-700');
+  }
+
+  &.disabled {
+    background-color: theme('colors.bw-200');
+    color: theme('colors.bw-100');
+    border-color: theme('colors.bw-200');
+    cursor: not-allowed !important;
+    z-index: 0;
   }
 }
 </style>

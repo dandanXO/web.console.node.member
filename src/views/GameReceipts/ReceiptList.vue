@@ -104,10 +104,6 @@ const handlePageChange = (page: number) => {
 watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
 })
-
-watch(pageSize, (newVal: number) => {
-  handleChangePageSize(newVal)
-})
 </script>
 
 <template>
@@ -291,11 +287,7 @@ watch(pageSize, (newVal: number) => {
     </div>
 
     <template #footer>
-      <TablePagination
-        v-model:currentPage="currentPage"
-        v-model:pageSize="pageSize"
-        :totalCount="total"
-      />
+      <TablePagination v-model:currentPage="currentPage" :pageSize="pageSize" :totalCount="total" />
     </template>
   </BoundedContentCard>
 </template>
