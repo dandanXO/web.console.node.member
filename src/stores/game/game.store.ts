@@ -17,6 +17,7 @@ import {
   type Order,
   type SpanStatus,
   type XingpengPengType,
+  type XingpengPlayType,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
@@ -39,6 +40,9 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
+
+  // 星碰二三四五星下注狀態，TODO: 加入 betsMap 或是另外拆 xingpengStore
+  const xingpengAmountBetsMap = ref(new Map<XingpengPlayType, number>())
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
@@ -490,6 +494,32 @@ export const useGameStore = defineStore('game', () => {
     resetNumberPickers()
   }
 
+  // 覆蓋星碰 XingpengBetAmountInput 下注金額
+  const updateXingpengBetAmount = ({
+    play,
+    amount,
+  }: {
+    play: XingpengPlayType
+    amount: number
+  }) => {
+    // TODO: Need to validate both number & units (SL-100)
+    xingpengAmountBetsMap.value.set(play, amount)
+  }
+
+  // 增加星碰 XingpengBetAmountInput 下注金額
+  const incrementXingpengBetAmount = ({
+    play,
+    incrementAmount,
+  }: {
+    play: XingpengPlayType
+    incrementAmount: number
+  }) => {
+    const currentAmount = xingpengAmountBetsMap.value.get(play) || 0
+    const newAmount = new BigNumber(currentAmount).plus(incrementAmount).toNumber()
+    // TODO: Need to validate both number & newUnits (SL-100)
+    xingpengAmountBetsMap.value.set(play, newAmount)
+  }
+
   const deleteBet = (betNumber: number) => {
     betsMap.value.delete(betNumber)
   }
@@ -530,6 +560,7 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
+    xingpengAmountBetsMap,
     playControlRenderOptionMap,
     gameReceipts,
     gameInfoList,
@@ -561,6 +592,8 @@ export const useGameStore = defineStore('game', () => {
     addSelectedNumbers,
     resetNumberPickers,
     placeNumberPickerBets,
+    updateXingpengBetAmount,
+    incrementXingpengBetAmount,
     deleteBet,
     clearBets,
   }

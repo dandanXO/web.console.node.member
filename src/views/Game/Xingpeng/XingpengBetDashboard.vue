@@ -10,15 +10,16 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
+import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
+
+const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
-
-const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
 const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
   { title: '二星', id: '2XING' },
@@ -92,7 +93,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="bg-white py-[10px]">
+    <div class="relative bg-white py-[10px]">
       <div
         class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
         v-for="play in xingpengPlays"
@@ -108,10 +109,7 @@ onMounted(() => {
 
         <span class="text-txt-card-tit">每碰金額</span>
 
-        <input
-          class="input h-6 w-[68px] rounded-[3px] bg-bw-200 px-2 py-[5px] text-right text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
-          value="0"
-        />
+        <XingpengBetAmountInput :play="play.id" />
       </div>
     </div>
 
