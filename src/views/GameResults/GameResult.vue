@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
-import {
-  getBallColorByNumber,
-  getZodiacByNumber,
-  getSumByNumbers,
-  isBigNumbers,
-  isOddNumbers,
-} from '@/utils/game'
+import { getBallColorByNumber, getZodiacByNumber, getSumByNumbers } from '@/utils/game'
 
 import { padLeadingZero } from '@/utils/numbers'
 
@@ -20,12 +13,11 @@ export interface GameResultProps {
     special: number[]
     taihao: number[]
     tesan: number[]
+    isBig: boolean
+    isOdd: boolean
   }
 }
 const props = defineProps<{ spanInfo: GameResultProps }>()
-
-const isBig = computed(() => isBigNumbers(getSumByNumbers(props.spanInfo.result.general)))
-const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.general)))
 
 const { t } = useI18n()
 const gameStore = useGameStore()
@@ -92,11 +84,11 @@ const gameStore = useGameStore()
           </div>
           /
           <div class="ml-1 mr-1 text-[#166EC0]">
-            {{ t(`gameResults.${isBig ? 'big' : 'small'}`) }}
+            {{ t(`gameResults.${spanInfo.result.isBig ? 'big' : 'small'}`) }}
           </div>
           /
           <div class="ml-1 text-txt-attention">
-            {{ t(`gameResults.${isOdd ? 'odd' : 'even'}`) }}
+            {{ t(`gameResults.${spanInfo.result.isOdd ? 'odd' : 'even'}`) }}
           </div>
         </div>
         <div class="mr-2 flex min-w-[105px] border-r border-bw-300 px-2">

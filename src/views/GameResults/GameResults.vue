@@ -45,6 +45,8 @@ const dataSource: GameResultProps[] = [
       special: [15],
       taihao: [1, 2, 4, 6],
       tesan: [718],
+      isBig: true,
+      isOdd: true,
     },
   },
   {
@@ -55,6 +57,8 @@ const dataSource: GameResultProps[] = [
       special: [20],
       taihao: [1, 2, 4, 6],
       tesan: [718],
+      isBig: true,
+      isOdd: true,
     },
   },
   {
@@ -65,6 +69,8 @@ const dataSource: GameResultProps[] = [
       special: [6],
       taihao: [1, 2, 4, 6],
       tesan: [718],
+      isBig: true,
+      isOdd: true,
     },
   },
 ]
