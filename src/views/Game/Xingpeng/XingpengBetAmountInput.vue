@@ -47,7 +47,8 @@ const handleInput = (e: Event) => {
   <div>
     <input
       ref="inputRef"
-      class="focus:border-1 input h-6 w-[68px] rounded-[3px] bg-bw-200 px-2 py-[5px] text-right text-[12px] text-txt-placeholder focus:-translate-x-1 focus:scale-110 focus:border-main-400 focus:bg-main-900 focus:text-white focus:outline-none focus:placeholder:text-transparent"
+      type="number"
+      class="focus:border-1 input h-6 w-[68px] rounded-[3px] bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:-translate-x-1 focus:scale-110 focus:border-main-400 focus:bg-main-900 focus:text-white focus:outline-none focus:placeholder:text-transparent"
       :value="betAmount"
       :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
       @input="handleInput"

@@ -78,10 +78,10 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="flex-1 border-b bg-white py-[3px] text-lg font-bold text-wave-blue">
+    <div class="flex-1 border-b bg-white py-[3px] text-lg text-wave-blue">
       <div class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.selectedNumbersSet" :key="number">
-          <span>{{ padLeadingZero(number, 2) }}</span>
+          <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
@@ -108,14 +108,12 @@ onMounted(() => {
     </div>
 
     <div
-      class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] font-bold text-white"
+      class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] text-white"
     >
-      <span>
-        球數
-        <span class="mx-1 text-txt-base">|</span>
-        <span class="text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
-        球
-      </span>
+      <span class="font-bold">球數</span>
+      <span class="mx-1 text-txt-base">|</span>
+      <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+      <span class="font-bold">球</span>
     </div>
 
     <!-- Buttons -->
