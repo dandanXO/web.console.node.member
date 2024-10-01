@@ -52,6 +52,15 @@ npm run lint
 
 ## Development
 
+### Login Flow
+
+登入流程分為兩種:
+
+1. 一般登入 (於 Login Page 透過 Username / Password 進行登入)
+2. API 登入 (直接透過 URL 參數傳遞 token, 跳過 Login Page)
+
+Ref: [會員端登陸流程 Wiki](https://gitlab.wincore.io/super-lottery/web.console.node.member/-/wikis/%E6%9C%83%E5%93%A1%E7%AB%AF%E7%99%BB%E5%85%A5%E6%B5%81%E7%A8%8B)
+
 ### Assets Path
 
 Always use `@` alias for assets path, e.g. `@/assets/images/modal-close-icon.svg`, so that the path is recognized by Vite.
