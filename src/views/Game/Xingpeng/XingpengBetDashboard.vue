@@ -4,8 +4,9 @@ import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import { type SocketResponseData, type Order, ErrorCode, type XingpengPlayType } from '@/types'
+import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
+import { xingpengPlays } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetConfirmModal from '../BetConfirmModal.vue'
@@ -20,13 +21,6 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
-
-const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
-  { title: '二星', id: '2XING' },
-  { title: '三星', id: '3XING' },
-  { title: '四星', id: '4XING' },
-  { title: '五星', id: '5XING' },
-]
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
@@ -119,7 +113,7 @@ onMounted(() => {
       <span>
         球數
         <span class="mx-1 text-txt-base">|</span>
-        <span class="text-purple-400">{{ gameStore.selectedNumbersSet.size }}</span>
+        <span class="text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
         球
       </span>
     </div>

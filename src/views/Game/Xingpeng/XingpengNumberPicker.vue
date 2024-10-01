@@ -2,7 +2,8 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import { ballColorSets } from '@/utils/constants'
+import starSvg from '@/assets/images/star.svg'
+import { ballColorSets, xingpengPlays } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
@@ -56,12 +57,12 @@ const handleToggleNumber = (idx: number) => {
 </script>
 <template>
   <div
-    class="flex min-h-[48px] w-full items-center justify-start gap-3 border-b-[1px] border-r-[1px] border-[#ECECEC]"
+    class="group dropdown dropdown-hover flex min-h-[48px] w-full items-center justify-start gap-3 border-b-[1px] border-r-[1px] border-[#ECECEC]"
     :class="`${containerBgColor}`"
   >
     <!-- 球號 -->
     <div
-      class="flex w-full cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
+      class="flex w-full cursor-pointer items-center justify-center self-stretch p-1 group-hover:bg-txt-attention-normal"
       :class="isLocked ? 'pointer-events-none' : ''"
       @click="handleToggleNumber(number)"
     >
@@ -79,5 +80,24 @@ const handleToggleNumber = (idx: number) => {
         </div>
       </div>
     </div>
+
+    <ul
+      tabindex="0"
+      class="dropdown-content left-1/2 top-1/2 z-[1] flex w-max translate-x-1/3 flex-col gap-[2px] rounded bg-bw-100 px-[15px] py-[10px] text-[13px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
+    >
+      <div class="mb-[5px] flex items-center">
+        <span class="font-bold text-txt-card-tit">六合彩</span>
+        <span class="mx-1 font-bold text-txt-attention-disable">|</span>
+        <span class="mr-1 font-bold text-txt-attention">{{ padLeadingZero(number, 2) }}</span>
+        <span class="font-bold text-txt-card-tit">號</span>
+      </div>
+
+      <div class="item-center flex gap-2" v-for="play in xingpengPlays" :key="play.id">
+        <img :src="starSvg" :alt="starSvg.toString()" />
+        <span class="text-txt-card-base">{{ play.title }}</span>
+        <span class="text-txt-card-base">本金調漲</span>
+        <span class="font-roboto font-bold text-txt-card-base">+8.4</span>
+      </div>
+    </ul>
   </div>
 </template>
