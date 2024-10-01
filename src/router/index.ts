@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import LobbyView from '@/views/Lobby/LobbyView.vue'
 import LoginView from '@/views/Login/LoginView.vue'
+import ApiLoginView from '@/views/ApiLogin/ApiLoginView.vue'
 import { useAuthStore, useSocketStore, useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 /**
@@ -22,6 +23,19 @@ const router = createRouter({
       },
       meta: {
         requiresAuth: true,
+      },
+    },
+    {
+      path: '/start',
+      name: 'start',
+      components: {
+        pc: ApiLoginView,
+        mobile: ApiLoginView,
+      },
+      meta: {
+        requiresAuth: false,
+        hideNavbar: true,
+        hideFooter: true,
       },
     },
     {
@@ -59,6 +73,13 @@ const router = createRouter({
         requiresAuth: true,
       },
     },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      redirect: {
+        name: 'login',
+      },
+    },
   ],
 })
 
@@ -77,6 +98,18 @@ router.beforeEach(async (to) => {
      * 再進行跳轉，以確保每個頁面在 mounted 時都是 WebSocket 已連線狀態。
      */
     await socketStore.waitForWsConnection()
+  }
+
+  /**
+   * API 模式登入流程
+   */
+  if (to.name === 'start') {
+    const token = to.query.token
+    if (token) {
+      await authStore.apiModeLogin(token as string)
+    } else {
+      return '/login'
+    }
   }
 
   if (to.name === 'game') {
