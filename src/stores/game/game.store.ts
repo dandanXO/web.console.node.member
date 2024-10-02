@@ -16,6 +16,8 @@ import {
   type Slip,
   type Order,
   type SpanStatus,
+  type BallColorType,
+  type BallColorBetType,
 } from '@/types'
 import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
@@ -25,6 +27,8 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
+  // 球色下注明細: 用以呼叫"送出注單 API" 的 raw data object
+  const ballColorBetsMap = ref(new Map<string, number>())
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
@@ -38,6 +42,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
+
+  // 選號器(BallColor)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
@@ -521,6 +527,52 @@ export const useGameStore = defineStore('game', () => {
     { deep: true },
   )
 
+  const updateBallColorBet = ({
+    ballColor,
+    ballIndex,
+    betType,
+    units,
+  }: {
+    ballColor: BallColorType
+    betType: BallColorBetType
+    ballIndex: number
+    units: number
+  }) => {
+    ballColorBetsMap.value.set(`${ballColor}-${ballIndex}-${betType}`, units)
+  }
+
+  const incrementBallColorBet = ({
+    ballColor,
+    ballIndex,
+    betType,
+    incrementUnits,
+  }: {
+    ballColor: BallColorType
+    betType: BallColorBetType
+    ballIndex: number
+    incrementUnits: number
+  }) => {
+    const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${ballIndex}-${betType}`) || 0
+    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
+    ballColorBetsMap.value.set(`${ballColor}-${ballIndex}-${betType}`, newUnits)
+  }
+
+  const clearBallColorBets = () => {
+    ballColorBetsMap.value.clear()
+  }
+
+  const deleteBallColorBet = ({
+    ballColor,
+    ballIndex,
+    betType,
+  }: {
+    ballColor: BallColorType
+    ballIndex: number
+    betType: BallColorBetType
+  }) => {
+    ballColorBetsMap.value.delete(`${ballColor}-${ballIndex}-${betType}`)
+  }
+
   return {
     betsMap,
     testBetErrors,
@@ -560,5 +612,10 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
+    ballColorBetsMap,
+    updateBallColorBet,
+    incrementBallColorBet,
+    clearBallColorBets,
+    deleteBallColorBet,
   }
 })
