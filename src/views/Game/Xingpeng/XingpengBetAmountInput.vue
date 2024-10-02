@@ -44,11 +44,11 @@ const handleInput = (e: Event) => {
 </script>
 
 <template>
-  <div>
+  <div class="relative">
     <input
       ref="inputRef"
       type="number"
-      class="focus:border-1 input h-6 w-[68px] rounded-[3px] bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:-translate-x-1 focus:scale-110 focus:border-main-400 focus:bg-main-900 focus:text-white focus:outline-none focus:placeholder:text-transparent"
+      class="focus:border-1 input h-6 w-[68px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
       :value="betAmount"
       :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
       @input="handleInput"
@@ -57,7 +57,7 @@ const handleInput = (e: Event) => {
     />
     <ChipSelector
       ref="chipSelectorRef"
-      class="absolute -top-9 right-2"
+      class="absolute -top-1 right-0 -translate-y-full"
       v-show="isSelectorOpen"
       :chips="CHIP_AMOUNTS"
       :onChipClick="handleChipClick"

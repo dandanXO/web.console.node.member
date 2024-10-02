@@ -87,7 +87,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="relative bg-white py-[10px]">
+    <div class="bg-white py-[10px]">
       <div
         class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
         v-for="play in xingpengPlays"
