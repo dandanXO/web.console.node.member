@@ -41,7 +41,6 @@ onBeforeUnmount(() => {
     </div>
     <div class="flex">
       <div class="flex flex-col">
-        <!-- <NumberPickerTabs :tabList="tabs" :activeTabIndex="0" :onTabClick="handleTabClick" /> -->
         <NumberPickerTabs v-model="tabIndex" :tabList="tabs" />
         <div class="flex gap-4 rounded-b-[20px] bg-white px-8 pb-12 pt-8">
           <BallColorGroupBox :ballColor="BallColorType.blue" :ballIndex="tabIndex" />

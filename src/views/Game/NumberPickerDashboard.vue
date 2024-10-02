@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
-import NumberPickerTabs, { type TabItem } from '@/components/NumberPickerTabs'
+import NumberPickerTabs from '@/components/NumberPickerTabs'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { useI18n } from 'vue-i18n'
 
@@ -69,13 +69,16 @@ onBeforeUnmount(() => {
       <!-- 選號區 -->
       <div class="flex flex-col overflow-hidden rounded-br-[20px]">
         <!-- 正碼 tabs -->
+
         <NumberPickerTabs
           v-if="currentPlayId === 'ZHENGMA'"
           v-model="tabIndex"
           :tabList="zhengmaTabs"
         />
-        <!-- 選號器組件 -->
-        <NumberPickers />
+        <div class="flex-1 bg-white">
+          <!-- 選號器組件 -->
+          <NumberPickers />
+        </div>
 
         <!-- Buttons -->
         <div class="flex items-center justify-end gap-[5px] bg-bw-100 px-[15px] py-[8px]">
