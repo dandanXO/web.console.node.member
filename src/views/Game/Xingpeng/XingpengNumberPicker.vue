@@ -89,13 +89,13 @@ const handleToggleNumber = (idx: number) => {
         <span class="font-bold text-txt-card-tit">{{ gameStore.currentGameInfo?.name }}</span>
         <span class="mx-1 font-bold text-txt-attention-disable">|</span>
         <span class="mr-1 font-bold text-txt-attention">{{ padLeadingZero(number, 2) }}</span>
-        <span class="font-bold text-txt-card-tit">號</span>
+        <span class="font-bold text-txt-card-tit">{{ $t('xingpengNumberPicker.number') }}</span>
       </div>
 
       <div class="item-center flex gap-2" v-for="play in xingpengPlays" :key="play.id">
         <img :src="starSvg" :alt="starSvg.toString()" />
         <span class="text-txt-card-base">{{ play.title }}</span>
-        <span class="text-txt-card-base">本金調漲</span>
+        <span class="text-txt-card-base">{{ $t('xingpengNumberPicker.baseAdjust') }}</span>
         <span class="font-roboto font-bold text-txt-card-base">+8.4</span>
       </div>
     </ul>

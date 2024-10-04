@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <div class="font-noto-sans-tc text-txt-base">
+  <div class="flex-1 font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex h-10 items-center justify-between rounded-t-[20px] bg-[#363636] px-4">
       <div>
@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker :addable="false" />
+      <ExpressPicker :show-add-bets-feature="false" />
 
       <!-- 選號區 -->
       <div class="flex flex-1 flex-col">

@@ -6,11 +6,7 @@ import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useChipSelector } from '@/composables/useChipSelector'
 import ChipSelector from '../ChipSelector.vue'
 
-interface XingpengBetAmountInput {
-  play: XingpengPlayType
-}
-
-const props = defineProps<XingpengBetAmountInput>()
+const props = defineProps<{ play: XingpengPlayType }>()
 
 const gameStore = useGameStore()
 const { xingpengAmountBetsMap, updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore
@@ -38,7 +34,6 @@ const betAmount = computed(() => {
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  console.log(amount)
   updateXingpengBetAmount({ play: props.play, amount })
 }
 </script>

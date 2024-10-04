@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeMount } from 'vue'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
@@ -57,12 +57,16 @@ const bindEvents = () => {
   })
 }
 
+onBeforeMount(() => {
+  gameStore.resetXingpengAmountBets()
+})
+
 onMounted(() => {
   bindEvents()
 })
 </script>
 <template>
-  <div class="flex min-w-[200px] flex-col font-noto-sans-tc text-txt-base">
+  <div class="flex w-[250px] flex-col font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
@@ -80,7 +84,7 @@ onMounted(() => {
 
     <div class="flex-1 border-b bg-white py-[3px] text-lg text-wave-blue">
       <div class="flex flex-wrap px-[10px] py-[5px]">
-        <div v-for="(number, index) in gameStore.selectedNumbersSet" :key="number">
+        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
@@ -98,10 +102,10 @@ onMounted(() => {
           <span class="flex-1 text-right font-bold text-wave-blue">
             <!-- TODO: 現在的碰數 -->10
           </span>
-          <span class="text-txt-card-base">碰</span>
+          <span class="text-txt-card-base">{{ $t('xingpengBetDashboard.peng') }}</span>
         </div>
 
-        <span class="text-txt-card-tit">每碰金額</span>
+        <span class="text-txt-card-tit">{{ $t('xingpengBetDashboard.amountPerPeng') }}</span>
 
         <XingpengBetAmountInput :play="play.id" />
       </div>
@@ -110,10 +114,10 @@ onMounted(() => {
     <div
       class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] text-white"
     >
-      <span class="font-bold">球數</span>
+      <span class="font-bold">{{ $t('xingpengBetDashboard.ballCount') }}</span>
       <span class="mx-1 text-txt-base">|</span>
       <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
-      <span class="font-bold">球</span>
+      <span class="font-bold">{{ $t('xingpengBetDashboard.ball') }}</span>
     </div>
 
     <!-- Buttons -->

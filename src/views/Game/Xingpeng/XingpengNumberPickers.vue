@@ -14,19 +14,14 @@ const gridCellsStyle = computed<StyleValue>(() => {
     gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))`,
   }
 })
-
-/**
- * TODO: NumberPicker 的 v-for 來源是一個完整的 array, array item 中有單個 NumberPicker
- * 所需的所有資料 (array from game store)
- */
 </script>
 <template>
   <div class="flex flex-col">
     <!-- headers -->
     <div class="flex h-[30px] items-center bg-[#7E7E7E] p-[15px] font-noto-sans-tc text-white">
-      <span class="text-sm font-bold">連碰</span>
+      <span class="text-sm font-bold">{{ $t('xingpengNumberPickers.lianpeng') }}</span>
       <div class="flex-1"></div>
-      <span class="text-xs">請點選號碼</span>
+      <span class="text-xs">{{ $t('xingpengNumberPickers.pleaseSelectNumbers') }}</span>
     </div>
 
     <!-- grid cells -->

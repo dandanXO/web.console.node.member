@@ -409,7 +409,7 @@ export type XingpengPlayType =
   | '4XING' // 四星
   | '5XING' // 五星
 
-export type TianpengPLayType =
+export type TianpengPlayType =
   | 'TIANPENG2' // 天碰二
   | 'TIANPENG3' // 天碰三
   | 'TIANPENG4' // 天碰四
@@ -433,7 +433,7 @@ export type DetailPlayType =
   | 'TEMA_PEIBI' // 特碼配比包牌
   | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
   | XingpengPlayType
-  | TianpengPLayType
+  | TianpengPlayType
   | BuzhongPlayType
 
 export interface Slip {

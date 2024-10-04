@@ -5,9 +5,9 @@ import XingpengBetDashboard from './XingpengBetDashboard.vue'
 <template>
   <div class="flex flex-1 justify-start gap-2 2xl:justify-center">
     <!-- 選號模組 -->
-    <XingpengNumberPickerDashboard class="flex-1" />
+    <XingpengNumberPickerDashboard />
 
     <!-- 送單模組 -->
-    <XingpengBetDashboard class="w-[250px]" />
+    <XingpengBetDashboard />
   </div>
 </template>
