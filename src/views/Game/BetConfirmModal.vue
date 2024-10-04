@@ -78,7 +78,7 @@ defineExpose({ showModal, close })
 
     <!-- 底部總覽 -->
     <div
-      class="font-arial mx-[-20px] flex items-center justify-center bg-bw-100 px-4 py-2 text-[15px] font-[700]"
+      class="mx-[-20px] flex items-center justify-center bg-bw-100 px-4 py-2 font-arial text-[15px] font-[700]"
     >
       <div class="text-txt-card-title font-[700]">
         {{ $t('shuangmianDashboard.slipsCount') }}
