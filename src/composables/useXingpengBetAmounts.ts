@@ -2,7 +2,7 @@ import { ref } from 'vue'
 import type { XingpengPlayType } from '@/types'
 import BigNumber from 'bignumber.js'
 
-export const useXingpengAmountBets = () => {
+export const useXingpengBetAmounts = () => {
   // 星碰二三四五星下注狀態，TODO: 加入 betsMap 或是另外拆 xingpengStore
   const xingpengAmountBetsMap = ref(new Map<XingpengPlayType, number>())
 

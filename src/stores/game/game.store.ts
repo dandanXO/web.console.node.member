@@ -24,7 +24,7 @@ import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useXingpengAmountBets } from '@/composables'
+import { useXingpengBetAmounts } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
@@ -82,7 +82,7 @@ export const useGameStore = defineStore('game', () => {
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
-  } = useXingpengAmountBets()
+  } = useXingpengBetAmounts()
 
   watch(
     () => route.params.gameId,
