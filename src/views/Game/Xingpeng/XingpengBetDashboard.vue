@@ -58,7 +58,7 @@ const bindEvents = () => {
 }
 
 onBeforeMount(() => {
-  gameStore.resetXingpengAmountBets()
+  gameStore.resetXingpengBetAmounts()
 })
 
 onMounted(() => {

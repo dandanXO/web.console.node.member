@@ -81,7 +81,7 @@ export const useGameStore = defineStore('game', () => {
     xingpengAmountBetsMap,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
-    resetXingpengAmountBets,
+    resetXingpengBetAmounts,
   } = useXingpengAmountBets()
 
   watch(
@@ -629,7 +629,7 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
-    resetXingpengAmountBets,
+    resetXingpengBetAmounts,
     deleteBet,
     clearBets,
     ballColorBetsMap,

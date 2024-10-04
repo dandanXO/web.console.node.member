@@ -32,7 +32,7 @@ export const useXingpengAmountBets = () => {
     xingpengAmountBetsMap.value.set(play, newAmount)
   }
 
-  const resetXingpengAmountBets = () => {
+  const resetXingpengBetAmounts = () => {
     xingpengAmountBetsMap.value.clear()
   }
 
@@ -40,6 +40,6 @@ export const useXingpengAmountBets = () => {
     xingpengAmountBetsMap,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
-    resetXingpengAmountBets,
+    resetXingpengBetAmounts,
   }
 }
