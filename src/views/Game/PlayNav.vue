@@ -23,7 +23,10 @@ const PLAY_NAV_LIST: { id: MainPlayType; title: string }[] = [
     id: 'XINGPENG',
     title: '二三四五星',
   },
-  // TODO: 球色
+  {
+    id: 'BALLCOLOR',
+    title: '球色',
+  },
   {
     id: 'TAIHAO',
     title: '台號',

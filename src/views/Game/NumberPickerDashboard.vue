@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { onBeforeUnmount } from 'vue'
+import { ref, watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
+import NumberPickerTabs from '@/components/NumberPickerTabs'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
 const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
+
+const tabIndex = ref(0)
 
 const handleClearNumberPickers = () => {
   resetNumberPickers()
@@ -18,6 +23,16 @@ const handleClearNumberPickers = () => {
 const handleTestConfirmBet = () => {
   postCurrentBetsToWs({ isTest: true })
 }
+
+const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
+  id: index,
+  title: t('numberPickerDashboard.nthBall', { number: index + 1 }),
+  value: index + 1,
+}))
+
+watch(tabIndex, (newTabIndex) => {
+  zhengmaBallIndex.value = zhengmaTabs[newTabIndex].value
+})
 
 onBeforeUnmount(() => {
   resetNumberPickers()
@@ -54,29 +69,12 @@ onBeforeUnmount(() => {
       <!-- 選號區 -->
       <div class="flex flex-col">
         <!-- 正碼 tabs -->
-        <div
-          v-if="currentPlayId === 'ZHENGMA'"
-          class="zhengma-tabs tabs-bordered flex items-center justify-center"
-          role="tablist"
-        >
-          <button
-            v-for="ballNumber in ZHENGMA_BALLS_COUNT"
-            :key="ballNumber"
-            role="tab"
-            class="tab flex grow items-center justify-center font-[Montserrat] text-[13px] font-[700]"
-            :class="{ 'tab-active': zhengmaBallIndex === ballNumber }"
-            @click="zhengmaBallIndex = ballNumber"
-          >
-            {{
-              $t('numberPickerDashboard.number') +
-              ' ' +
-              ballNumber +
-              ' ' +
-              $t('numberPickerDashboard.ball')
-            }}
-          </button>
-        </div>
 
+        <NumberPickerTabs
+          v-if="currentPlayId === 'ZHENGMA'"
+          v-model="tabIndex"
+          :tabList="zhengmaTabs"
+        />
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->
           <NumberPickers />

@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import { authenticate } from '@/api'
+import { authenticate, getUserInfo } from '@/api'
 import {
   ControlMode,
   ControlType,
@@ -19,10 +19,10 @@ export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
     JSON.parse(localStorage.getItem(localStorageKeys.userInfo) ?? '{}'),
   )
-  const authToken = ref<string | null>(localStorage.getItem(localStorageKeys.authToken) ?? '')
-  const isLogin = computed<Boolean>(
-    () => !!(Object.keys((userInfo.value as Object) || {}).length && authToken.value),
-  )
+  const authToken = ref<string>(localStorage.getItem(localStorageKeys.authToken) ?? '')
+  const isLogin = computed<boolean>(() => {
+    return !!(userInfo.value && Object.keys(userInfo.value).length && authToken.value)
+  })
   const userControlMode = computed<ControlMode | undefined>(() => userInfo.value?.cf)
   const userControlType = computed<ControlType | undefined>(() => userInfo.value?.ct)
   const userControlGroup = computed<ControlUserGroup | undefined>(() => userInfo.value?.cg)
@@ -40,6 +40,11 @@ export const useAuthStore = defineStore('auth', () => {
     authToken.value && initSocket(authToken.value)
   })
 
+  const handleLoginError = (errorMessage?: string) => {
+    router.push({ name: 'login' })
+    toast.error(errorMessage || t('login.loginFailedToast'))
+  }
+
   const login = async ({ password, username }: UserCredentials) => {
     try {
       const authenticateRes = await authenticate({
@@ -55,26 +60,65 @@ export const useAuthStore = defineStore('auth', () => {
       }
 
       const token = authenticateRes.msg?.token
-      const user = authenticateRes.msg?.user
+      authToken.value = token
+      localStorage.setItem(localStorageKeys.authToken, token)
+
+      const userInfoRes = await getUserInfo()
+
+      if (userInfoRes.err !== 0) {
+        throw new Error(userInfoRes.msg.code.toString())
+      }
+
+      const user = userInfoRes.msg?.user
       const uid = user?.id
 
       if (token && uid) {
         userInfo.value = user
-        authToken.value = token
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
-        localStorage.setItem(localStorageKeys.authToken, token)
 
         initSocket(authToken.value)
         router.push({ name: 'lobby' })
+      } else {
+        handleLoginError()
       }
     } catch (err) {
-      toast.error(t('login.loginFailedToast'))
+      handleLoginError()
+    }
+  }
+
+  const apiModeLogin = async (token: string) => {
+    try {
+      if (token) {
+        authToken.value = token
+        localStorage.setItem(localStorageKeys.authToken, token)
+
+        const userInfoRes = await getUserInfo()
+
+        if (userInfoRes.err !== 0) {
+          throw new Error(userInfoRes.msg.code.toString())
+        }
+
+        const user = userInfoRes.msg?.user
+        const uid = user?.id
+
+        if (uid) {
+          userInfo.value = user
+          localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
+
+          initSocket(authToken.value)
+          router.push({ name: 'lobby' })
+        }
+      } else {
+        handleLoginError()
+      }
+    } catch (err) {
+      handleLoginError()
     }
   }
 
   const logout = () => {
     userInfo.value = null
-    authToken.value = null
+    authToken.value = ''
     localStorage.removeItem(localStorageKeys.userInfo)
     localStorage.removeItem(localStorageKeys.authToken)
     router.push({ name: 'login' })
@@ -89,6 +133,7 @@ export const useAuthStore = defineStore('auth', () => {
     userControlGroup,
     returnUrl,
     login,
+    apiModeLogin,
     logout,
   }
 })

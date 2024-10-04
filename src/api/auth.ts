@@ -11,7 +11,12 @@ interface AuthResponseMsg {
   token: string
 }
 
+interface UserInfoResponseMsg {
+  user: UserInfo
+}
+
 type AuthResponse = BaseResponse<AuthResponseMsg>
+type UserInfoResponse = BaseResponse<UserInfoResponseMsg>
 
 // 01.01 用戶驗證
 export const authenticate = async ({ user, agent }: AuthRequest) => {
@@ -21,4 +26,9 @@ export const authenticate = async ({ user, agent }: AuthRequest) => {
       agent,
     })
   ).data
+}
+
+// 01.02 取得用戶資料
+export const getUserInfo = async () => {
+  return (await http.get<UserInfoResponse>('/api/v1/user/me')).data
 }

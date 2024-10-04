@@ -9,6 +9,9 @@ export default {
     {
       pattern: /bg-+/, // For enabling dynamic bg (Ref: https://stackoverflow.com/a/75907974)
     },
+    {
+      pattern: /border-(wave-blue|wave-red|wave-green)/, // 用于波浪边框颜色
+    },
   ],
   theme: {
     extend: {
@@ -21,6 +24,9 @@ export default {
         'wave-red': '#FE314D',
         'wave-green': '#3EA887',
         'wave-gray': '#9E9E9E',
+        'wave-light-blue': '#F7FAFF',
+        'wave-light-red': '#FFF7F7',
+        'wave-light-green': '#F7FFFB',
         'txt-base': '#666',
         'txt-base-dark': '#DDD', // TODO: Add to Tailwind dark mode config, so there's only text-base keyword left (SL-82)
         'txt-tit': '#333',
@@ -32,9 +38,11 @@ export default {
         'txt-attention-light': '#FFBDC1',
         'txt-attention-lightest': '#FFECEC',
         'txt-attention-disable': '#A2A2A2',
+        'bw-50': '#F6F6F6',
         'bw-100': '#ECECEC',
         'bw-200': '#D7D7D7',
         'bw-300': '#ACACAC',
+        'bw-600': '#929292',
         'bw-800': '#363636',
       },
       fontFamily: {

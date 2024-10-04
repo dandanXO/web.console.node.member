@@ -30,9 +30,9 @@ const baseConfig: AxiosRequestConfig = {
 const injectToken = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
   try {
     const authStore = useAuthStore()
-    const isApiUrl = config.url?.startsWith(import.meta.env.VITE_HTTP_HOST)
+    const isApiUrl = config.url?.startsWith('/api')
 
-    if (authStore.isLogin && isApiUrl) {
+    if (authStore.authToken && isApiUrl) {
       config.headers.Authorization = `Bearer ${authStore.authToken}`
     }
 

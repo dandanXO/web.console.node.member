@@ -366,11 +366,30 @@ export enum QuickSelectionType {
   small = 'small',
 }
 
+export enum BallColorType {
+  red = QuickSelectionType.red,
+  blue = QuickSelectionType.blue,
+  green = QuickSelectionType.green,
+}
+
+export enum BallColorBetType {
+  single = 'single',
+  big = 'big',
+  small = 'small',
+  odd = 'odd',
+  even = 'even',
+  bigOdd = 'big-odd',
+  bigEven = 'big-even',
+  smallOdd = 'small-odd',
+  smallEven = 'small-even',
+}
+
 export type MainPlayType =
   | 'QUANCHE' // 全車
   | 'TEMA' // 特碼
   | 'ZHENGMA' // 正碼
   | 'XINGPENG' // 星碰
+  | 'BALLCOLOR' // 球色
   | 'TAIHAO' // 台號
   | 'TIANPENG' // 天碰
   | 'TEWEI3' // 特尾三
@@ -448,4 +467,28 @@ export interface Order {
   amount?: string
   data?: string
   status?: SpanStatus
+}
+
+export interface TabItem {
+  id: number
+  title: string
+  value: any
+}
+
+export interface ColorCategory {
+  all: number[]
+  bigSmall: {
+    big: number[]
+    small: number[]
+  }
+  oddEven: {
+    odd: number[]
+    even: number[]
+  }
+  multiple: {
+    bigOdd: number[]
+    bigEven: number[]
+    smallOdd: number[]
+    smallEven: number[]
+  }
 }
