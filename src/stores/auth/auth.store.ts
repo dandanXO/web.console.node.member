@@ -13,7 +13,7 @@ import {
   type UserInfo,
 } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
-import { useSocketStore } from '@/stores'
+import { useGameStore, useSocketStore } from '@/stores'
 
 export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
@@ -76,6 +76,9 @@ export const useAuthStore = defineStore('auth', () => {
         userInfo.value = user
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
+        const gameStore = useGameStore()
+        gameStore.resetPlayId()
+
         initSocket(authToken.value)
         router.push({ name: 'lobby' })
       } else {
@@ -104,6 +107,9 @@ export const useAuthStore = defineStore('auth', () => {
         if (uid) {
           userInfo.value = user
           localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
+
+          const gameStore = useGameStore()
+          gameStore.resetPlayId()
 
           initSocket(authToken.value)
           router.push({ name: 'lobby' })
