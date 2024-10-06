@@ -25,7 +25,7 @@ app.use(router)
  */
 const toastOptions: PluginOptions = {
   position: POSITION.TOP_CENTER, // global default position
-  timeout: 5000, // global default timeout
+  timeout: 2000, // global default timeout
   hideProgressBar: true,
   closeButton: false,
   icon: false,
