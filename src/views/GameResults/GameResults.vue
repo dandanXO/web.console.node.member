@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
-import GameResult, { type GameResultProps } from './GameResult.vue'
+import GameResult, { type Props } from './GameResult.vue'
 
 const { t } = useI18n()
 
@@ -30,14 +31,13 @@ const handleChangePageSize = (size: number) => {
 const handlePageChange = (page: number) => {
   // 處理換頁事件, 串接 WS 取得資料
   console.log('page changed to:', page)
-  currentPage.value = page
 }
 
 watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
 })
 
-const dataSource: GameResultProps[] = [
+const dataSource: Props[] = [
   {
     span: 'A24045',
     result: {
@@ -120,18 +120,18 @@ const pageSizeOptions = [20, 30, 50]
     <div class="min-w-[1400px] overflow-x-auto bg-white">
       <table class="table">
         <thead class="bg-bw-100">
-          <tr>
-            <th style="width: 15%">
+          <tr class="border-none">
+            <th class="w-[15%] px-[10px] py-[4px]">
               <div>
                 {{ t('gameResults.spans') }}
               </div>
             </th>
-            <th style="width: 25%">
+            <th class="w-[25%] px-[10px] py-[3px]">
               <div class="flex justify-center">
                 {{ t('gameResults.results') }}
               </div>
             </th>
-            <th style="width: auto">
+            <th class="w-[auto] px-[10px] py-[3px]">
               <div>
                 {{ t('gameResults.otherInfo') }}
               </div>

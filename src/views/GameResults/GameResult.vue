@@ -3,10 +3,9 @@ import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
 import { getBallColorByNumber, getZodiacByNumber, getSumByNumbers } from '@/utils/game'
-
 import { padLeadingZero } from '@/utils/numbers'
 
-export interface GameResultProps {
+export interface Props {
   span: string
   result: {
     general: number[]
@@ -17,7 +16,7 @@ export interface GameResultProps {
     isOdd: boolean
   }
 }
-const props = defineProps<{ spanInfo: GameResultProps }>()
+const props = defineProps<{ spanInfo: Props }>()
 
 const { t } = useI18n()
 const gameStore = useGameStore()
@@ -78,7 +77,7 @@ const gameStore = useGameStore()
     </td>
     <td class="py-4">
       <div class="flex items-center font-[noto-sans-tc] text-[12px] font-medium">
-        <div class="flex min-w-[105px] border-r border-bw-300 px-2">
+        <div class="flex w-[110px] border-r border-bw-300 px-2">
           <div class="mr-1 text-txt-base">
             {{ t('gameResults.sum') }} {{ getSumByNumbers(props.spanInfo.result.general) }}
           </div>
@@ -91,7 +90,7 @@ const gameStore = useGameStore()
             {{ t(`gameResults.${spanInfo.result.isOdd ? 'odd' : 'even'}`) }}
           </div>
         </div>
-        <div class="mr-2 flex min-w-[105px] border-r border-bw-300 px-2">
+        <div class="mr-2 flex w-[105px] border-r border-bw-300 px-2">
           <div class="mr-1 text-txt-base">
             {{ t('gameResults.taihao') }}
             <span class="text-txt-attention">{{
@@ -99,7 +98,7 @@ const gameStore = useGameStore()
             }}</span>
           </div>
         </div>
-        <div class="flex min-w-[105px]">
+        <div class="flex w-[105px]">
           <div class="mr-1 text-txt-base">
             {{ t('gameResults.tesan') }} {{ props.spanInfo.result.tesan }}
           </div>
