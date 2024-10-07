@@ -79,73 +79,79 @@ const pageSizeOptions = [20, 30, 50]
 </script>
 
 <template>
-  <BoundedContentCard class="pt-[20px]">
-    <template #header>
-      <div class="font-[Montserrat] text-[14px] text-white">
-        {{ t('gameResults.results') }}
-      </div>
-      <div class="flex items-center gap-[8px]">
-        <div class="dropdown dropdown-end h-[30px]">
-          <label
-            tabindex="0"
-            role="button"
-            class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
-          >
-            <span class="min-w-[50px] text-left">
-              {{ pageSize }}{{ t('gameReceipts.pageSize') }}
-            </span>
-            <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
-          </label>
-          <ul
-            tabindex="0"
-            class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
-          >
-            <li v-for="option in pageSizeOptions" :key="option">
-              <a @click="handleChangePageSize(option)">
-                {{ option }}{{ t('gameReceipts.pageSize') }}
-              </a>
-            </li>
-          </ul>
+  <div class="w-full flex-1 overflow-auto p-[20px]">
+    <BoundedContentCard class="min-w-[1400px]">
+      <template #header>
+        <div class="font-[Montserrat] text-[14px] text-white">
+          {{ t('gameResults.results') }}
         </div>
+        <div class="flex items-center gap-[8px]">
+          <div class="dropdown dropdown-end h-[30px]">
+            <label
+              tabindex="0"
+              role="button"
+              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+            >
+              <span class="min-w-[50px] text-left">
+                {{ pageSize }}{{ t('gameReceipts.pageSize') }}
+              </span>
+              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+            </label>
+            <ul
+              tabindex="0"
+              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+            >
+              <li v-for="option in pageSizeOptions" :key="option">
+                <a @click="handleChangePageSize(option)">
+                  {{ option }}{{ t('gameReceipts.pageSize') }}
+                </a>
+              </li>
+            </ul>
+          </div>
 
-        <button
-          @click="handleClickFilter"
-          class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
-        >
-          {{ t('gameReceipts.filter') }}
-        </button>
+          <button
+            @click="handleClickFilter"
+            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
+          >
+            {{ t('gameReceipts.filter') }}
+          </button>
+        </div>
+      </template>
+
+      <div class="bg-white">
+        <table class="table">
+          <thead class="bg-bw-100">
+            <tr class="border-none">
+              <th class="w-[15%] px-[10px] py-[4px]">
+                <div>
+                  {{ t('gameResults.spans') }}
+                </div>
+              </th>
+              <th class="w-[25%] px-[10px] py-[3px]">
+                <div class="flex justify-center">
+                  {{ t('gameResults.results') }}
+                </div>
+              </th>
+              <th class="w-auto px-[10px] py-[3px]">
+                <div>
+                  {{ t('gameResults.otherInfo') }}
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <GameResult v-for="data in dataSource" :key="data.span" :spanInfo="data" />
+          </tbody>
+        </table>
       </div>
-    </template>
 
-    <div class="min-w-[1400px] overflow-x-auto bg-white">
-      <table class="table">
-        <thead class="bg-bw-100">
-          <tr class="border-none">
-            <th class="w-[15%] px-[10px] py-[4px]">
-              <div>
-                {{ t('gameResults.spans') }}
-              </div>
-            </th>
-            <th class="w-[25%] px-[10px] py-[3px]">
-              <div class="flex justify-center">
-                {{ t('gameResults.results') }}
-              </div>
-            </th>
-            <th class="w-[auto] px-[10px] py-[3px]">
-              <div>
-                {{ t('gameResults.otherInfo') }}
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <GameResult v-for="data in dataSource" :key="data.span" :spanInfo="data" />
-        </tbody>
-      </table>
-    </div>
-
-    <template #footer>
-      <TablePagination v-model:currentPage="currentPage" :pageSize="pageSize" :totalCount="total" />
-    </template>
-  </BoundedContentCard>
+      <template #footer>
+        <TablePagination
+          v-model:currentPage="currentPage"
+          :pageSize="pageSize"
+          :totalCount="total"
+        />
+      </template>
+    </BoundedContentCard>
+  </div>
 </template>

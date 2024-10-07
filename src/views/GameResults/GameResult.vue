@@ -77,7 +77,7 @@ const gameStore = useGameStore()
     </td>
     <td class="py-4">
       <div class="flex items-center font-[noto-sans-tc] text-[12px] font-medium">
-        <div class="flex w-[110px] border-r border-bw-300 px-2">
+        <div class="flex min-w-[130px] justify-center px-2">
           <div class="mr-1 text-txt-base">
             {{ t('gameResults.sum') }} {{ getSumByNumbers(props.spanInfo.result.general) }}
           </div>
@@ -90,7 +90,10 @@ const gameStore = useGameStore()
             {{ t(`gameResults.${spanInfo.result.isOdd ? 'odd' : 'even'}`) }}
           </div>
         </div>
-        <div class="mr-2 flex w-[105px] border-r border-bw-300 px-2">
+        <div
+          class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-bw-200 after:w-[1px] after:bg-bw-200"
+        />
+        <div class="flex min-w-[130px] justify-center px-2">
           <div class="mr-1 text-txt-base">
             {{ t('gameResults.taihao') }}
             <span class="text-txt-attention">{{
@@ -98,7 +101,10 @@ const gameStore = useGameStore()
             }}</span>
           </div>
         </div>
-        <div class="flex w-[105px]">
+        <div
+          class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-bw-200 after:w-[1px] after:bg-bw-200"
+        />
+        <div class="flex min-w-[130px] justify-center">
           <div class="mr-1 text-txt-base">
             {{ t('gameResults.tesan') }} {{ props.spanInfo.result.tesan }}
           </div>

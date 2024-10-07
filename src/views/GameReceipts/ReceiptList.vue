@@ -322,7 +322,7 @@ watch(currentPage, (newVal: number) => {
 
   & > button.tab.tab-active {
     color: white !important;
-    border-color: theme('colors.main-400');
+    border-color: theme('colors.main-400') !important;
     border-radius: 0;
   }
 }

@@ -8,9 +8,7 @@
         <slot name="header"></slot>
       </div>
     </div>
-    <div class="flex">
-      <slot></slot>
-    </div>
+    <slot></slot>
     <div
       class="flex w-full items-center justify-center rounded-b-[var(--rounded-box)] bg-bw-800 px-[15px] py-[8px]"
     >
