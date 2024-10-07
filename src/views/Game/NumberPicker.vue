@@ -3,11 +3,10 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
+import { useGameStore } from '@/stores'
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useGameStore } from '@/stores'
-import { useChipSelector } from '@/composables/useChipSelector'
 import ChipSelector from './ChipSelector.vue'
 
 const TEMP_CHIPS = [10, 100, 500]
@@ -19,7 +18,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
-const chipSelectorRef = ref<HTMLElement | null>(null)
+const chipSelectorRef = ref<InstanceType<typeof ChipSelector>>()
 
 const gameStore = useGameStore()
 const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
@@ -33,16 +32,6 @@ const {
   isOddsGame,
   playControlRenderOptionMap,
 } = storeToRefs(gameStore)
-const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
-  inputRef,
-  chipSelectorRef,
-  (chip: number) => {
-    incrementNumberPickerBet({
-      number: props.number,
-      incrementUnits: chip,
-    })
-  },
-)
 
 const rewardRateObj = computed(
   () => playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.reward_rate,
@@ -163,6 +152,17 @@ const handleInput = (e: Event) => {
     units: +(e.target as HTMLInputElement).value,
   })
 }
+
+const handleInputFocus = () => {
+  chipSelectorRef.value?.open()
+}
+
+const handleChipClick = (chip: number) => {
+  incrementNumberPickerBet({
+    number: props.number,
+    incrementUnits: chip,
+  })
+}
 </script>
 <template>
   <div
@@ -214,7 +214,7 @@ const handleInput = (e: Event) => {
             ref="inputRef"
             :value="betUnits"
             @input="handleInput"
-            @focus="showChipSelector"
+            @focus="handleInputFocus"
             :placeholder="isOddsGame ? '0' : '0.00'"
             @keydown="preventNonNumberKeyDown"
             :min="minBetUnits"
@@ -223,8 +223,8 @@ const handleInput = (e: Event) => {
             :disabled="isLocked"
           />
           <ChipSelector
-            v-show="isSelectorOpen"
             :chips="TEMP_CHIPS"
+            :inputRef="inputRef"
             :onChipClick="handleChipClick"
             ref="chipSelectorRef"
           />

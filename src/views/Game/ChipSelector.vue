@@ -1,25 +1,58 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
 import chip10Path from '@/assets/images/chip-10.svg'
 import chip100Path from '@/assets/images/chip-100.svg'
 import chip500Path from '@/assets/images/chip-500.svg'
 
 interface Props {
   chips: number[]
+  inputRef: HTMLInputElement | undefined
   onChipClick: (chip: number) => void
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 
 const CHIP_IMAGE_MAP: Record<number, string> = {
   10: chip10Path,
   100: chip100Path,
   500: chip500Path,
 }
+
+const selectorRef = ref<HTMLElement>()
+
+const showing = ref(false)
+
+const open = () => {
+  showing.value = true
+}
+
+const handleClickOutside = (event: MouseEvent) => {
+  const target = event.target as Node
+  const isInputClicked = props.inputRef === target || props.inputRef?.contains(target)
+  const isDropdownClicked =
+    selectorRef.value instanceof HTMLElement && selectorRef.value.contains(target)
+
+  if (!isInputClicked && !isDropdownClicked) {
+    showing.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
+
+defineExpose({ open })
 </script>
 
 <template>
   <div
+    v-show="showing"
     tabindex="0"
+    ref="selectorRef"
     class="container dropdown-content z-[1] mb-[5px] flex min-h-[47px] w-[186px] gap-[8px] rounded-[8px] px-[10px] py-[8px]"
   >
     <div
