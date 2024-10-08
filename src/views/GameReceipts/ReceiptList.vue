@@ -98,7 +98,6 @@ const handleChangePageSize = (size: number) => {
 const handlePageChange = (page: number) => {
   // 處理換頁事件, 串接 WS 取得資料
   console.log('page changed to:', page)
-  currentPage.value = page
 }
 
 watch(currentPage, (newVal: number) => {
