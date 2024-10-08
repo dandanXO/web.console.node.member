@@ -200,12 +200,14 @@ const changePageSize = (size: number) => {
 
               <!-- 投注內容 -->
               <th class="w-[290px] text-[13px] font-[500] text-txt-tit">
-                <!-- TODO: Change to game name after Sean update WS -->
-                <div class="font-[700]">{{ item.game_id }}</div>
+                <template v-if="item.slips.length > 0">
+                  <!-- TODO: Change to game name after Sean update WS -->
+                  <div class="font-[700]">{{ item.game_id }}</div>
 
-                <div>{{ item.slips[0].play_id }}</div>
+                  <div>{{ item.slips[0].play_id }}</div>
 
-                <CollapsibleSlips :order="item" />
+                  <CollapsibleSlips :order="item" />
+                </template>
               </th>
               <th class="w-[150px] text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
               <th class="w-[150px] text-[13px] font-[500] text-txt-tit">725.38</th>

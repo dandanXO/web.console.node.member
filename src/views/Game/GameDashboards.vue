@@ -3,19 +3,21 @@ import { useGameStore } from '@/stores'
 import OddsQuancheDashboards from './OddsQuancheDashboards.vue'
 import OddsTemaDashboards from './OddsTemaDashboards.vue'
 import OddsZhengmaDashboards from './OddsZhengmaDashboards.vue'
+import OddsXingpengDashboards from './Xingpeng/OddsXingpengDashboards.vue'
 import OddsBallColorDashboards from './OddsBallColorDashboards.vue'
 import CostQuancheDashboards from './CostQuancheDashboards.vue'
 
 const gameStore = useGameStore()
 </script>
 <template>
-  <div class="w-full flex-1 overflow-auto p-[20px]">
+  <div class="w-full flex-1 overflow-auto px-[20px] pb-[20px]">
     <!-- 賠率盤 -->
     <template v-if="gameStore.isOddsGame">
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
       <OddsQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />
       <OddsTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
       <OddsZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
+      <OddsXingpengDashboards v-if="gameStore.currentPlayId === 'XINGPENG'" />
       <OddsBallColorDashboards v-if="gameStore.currentPlayId === 'BALLCOLOR'" />
     </template>
 

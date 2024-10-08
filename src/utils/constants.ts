@@ -1,4 +1,4 @@
-import type { GameTypeId, DetailPlayType } from '@/types'
+import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -73,3 +73,10 @@ export const betErrorMap: { [key: number]: string } = {
   90104: '號碼已超出會員單號限額',
   90105: '號碼下注金額超出系統限額範圍',
 }
+
+export const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
+  { title: '二星', id: '2XING' },
+  { title: '三星', id: '3XING' },
+  { title: '四星', id: '4XING' },
+  { title: '五星', id: '5XING' },
+]

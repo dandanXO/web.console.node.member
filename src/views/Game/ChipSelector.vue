@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import chip1Path from '@/assets/images/chip-1.svg'
 import chip10Path from '@/assets/images/chip-10.svg'
 import chip100Path from '@/assets/images/chip-100.svg'
 import chip500Path from '@/assets/images/chip-500.svg'
+import chip1000Path from '@/assets/images/chip-1000.svg'
+// import chipCustomPath from '@/assets/images/chip-custom.svg'
 
 interface Props {
   chips: number[]
@@ -13,9 +16,11 @@ interface Props {
 const props = defineProps<Props>()
 
 const CHIP_IMAGE_MAP: Record<number, string> = {
+  1: chip1Path,
   10: chip10Path,
   100: chip100Path,
   500: chip500Path,
+  1000: chip1000Path,
 }
 
 const selectorRef = ref<HTMLElement>()
@@ -53,7 +58,7 @@ defineExpose({ open })
     v-show="showing"
     tabindex="0"
     ref="selectorRef"
-    class="container dropdown-content z-[1] mb-[5px] flex min-h-[47px] w-[186px] gap-[8px] rounded-[8px] px-[10px] py-[8px]"
+    class="container dropdown-content fixed z-[1] mb-[5px] flex min-h-[47px] w-fit gap-[8px] rounded-[8px] px-[10px] py-[8px]"
   >
     <div
       v-for="chip in chips"
