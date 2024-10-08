@@ -6,8 +6,8 @@ import { useGameStore } from '@/stores'
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
-import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { useI18n } from 'vue-i18n'
+import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 
 const { t } = useI18n()
 const gameStore = useGameStore()
