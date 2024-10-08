@@ -397,21 +397,24 @@ export type MainPlayType =
   | 'BUZHONG' // 自選不中
   | 'EXPRESS_INPUT' // 快速輸入
 
-export type DetailPlayType =
-  | Partial<MainPlayType>
-  | 'QUANCHE_PEIBI' // 全車配比包牌
-  | 'QUANCHE_SHUANGMIAN' // 全車雙面包牌
-  | 'ZHENGMA_PEIBI' // 正碼配比包牌
-  | 'ZHENGMA_SHUANGMIAN' // 正碼雙面包牌
-  | 'TEMA_PEIBI' // 特碼配比包牌
-  | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
+/** 星碰下注類型 */
+export type XingpengPengType =
+  | 'LIANPENG' // 連碰
+  | 'ZHUPENG' // 柱碰
+  | 'LIANZHUPENG' // 連柱碰
+
+export type XingpengPlayType =
   | '2XING' // 二星
   | '3XING' // 三星
   | '4XING' // 四星
   | '5XING' // 五星
+
+export type TianpengPlayType =
   | 'TIANPENG2' // 天碰二
   | 'TIANPENG3' // 天碰三
   | 'TIANPENG4' // 天碰四
+
+export type BuzhongPlayType =
   | '5BUZHONG' // 五不中
   | '6BUZHONG' // 六不中
   | '7BUZHONG' // 七不中
@@ -420,6 +423,18 @@ export type DetailPlayType =
   | '10BUZHONG' // 十不中
   | '11BUZHONG' // 十一不中
   | '12BUZHONG' // 十二不中
+
+export type DetailPlayType =
+  | Partial<MainPlayType>
+  | 'QUANCHE_PEIBI' // 全車配比包牌
+  | 'QUANCHE_SHUANGMIAN' // 全車雙面包牌
+  | 'ZHENGMA_PEIBI' // 正碼配比包牌
+  | 'ZHENGMA_SHUANGMIAN' // 正碼雙面包牌
+  | 'TEMA_PEIBI' // 特碼配比包牌
+  | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
+  | XingpengPlayType
+  | TianpengPlayType
+  | BuzhongPlayType
 
 export interface Slip {
   id?: string

@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
       <ExpressPicker />
 
       <!-- 選號區 -->
-      <div class="flex flex-col overflow-hidden rounded-br-[20px]">
+      <div class="flex flex-col">
         <!-- 正碼 tabs -->
 
         <NumberPickerTabs
@@ -81,7 +81,9 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Buttons -->
-        <div class="flex items-center justify-end gap-[5px] bg-bw-100 px-[15px] py-[8px]">
+        <div
+          class="flex items-center justify-end gap-[5px] rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]"
+        >
           <button
             class="btn h-6 min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
             @click="handleClearNumberPickers"

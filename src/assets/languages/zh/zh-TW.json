@@ -49,6 +49,7 @@
     "TEMA": "特碼",
     "PEIBI": "配比",
     "SHUANGMIAN": "雙面",
+    "XINGPENG": "二三四五星",
     "BALLCOLOR": "球色"
   },
   "playNav": {
@@ -207,6 +208,23 @@
     "betSuccess": "下注成功",
     "number": "第",
     "zhengmaTitle": "球 - 雙面"
+  },
+  "xingpengNumberPicker": {
+    "number": "號",
+    "baseAdjust": "本金調漲"
+  },
+  "xingpengNumberPickers": {
+    "lianpeng": "連碰",
+    "pleaseSelectNumbers": "請點選號碼"
+  },
+  "xingpengBetDashboard": {
+    "peng": "碰",
+    "amountPerPeng": "每碰金額",
+    "ballCount": "球數",
+    "ball": "球",
+    "lianpengExpress": "連碰快速",
+    "zhupeng": "柱碰",
+    "lianzhupeng": "連柱碰"
   },
   "modal": {
     "cancel": "取消",
