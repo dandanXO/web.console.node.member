@@ -58,7 +58,7 @@ defineExpose({ open })
     v-show="showing"
     tabindex="0"
     ref="selectorRef"
-    class="container dropdown-content fixed z-[1] mb-[5px] flex min-h-[47px] w-fit gap-[8px] rounded-[8px] px-[10px] py-[8px]"
+    class="container dropdown-content z-[1] mb-[5px] flex min-h-[47px] w-fit gap-[8px] rounded-[8px] px-[10px] py-[8px]"
   >
     <div
       v-for="chip in chips"
