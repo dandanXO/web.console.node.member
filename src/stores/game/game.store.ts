@@ -548,8 +548,8 @@ export const useGameStore = defineStore('game', () => {
     units,
   }: {
     ballColor: BallColorType
-    betType: BallColorBetType
     ballIndex: number
+    betType: BallColorBetType
     units: number
   }) => {
     ballColorBetsMap.value.set(`${ballColor}-${ballIndex}-${betType}`, units)
@@ -562,8 +562,8 @@ export const useGameStore = defineStore('game', () => {
     incrementUnits,
   }: {
     ballColor: BallColorType
-    betType: BallColorBetType
     ballIndex: number
+    betType: BallColorBetType
     incrementUnits: number
   }) => {
     const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${ballIndex}-${betType}`) || 0
@@ -589,22 +589,20 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     betsMap,
+    ballColorBetsMap,
     testBetErrors,
     testBetConfirmSlips,
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
-    xingpengAmountBetsMap,
     playControlRenderOptionMap,
     gameReceipts,
     gameInfoList,
     selectedNumbersSet,
-    sortedSelectedNumbers,
     warningNumbersSet,
     maxBetCap,
     maxBetUnits,
     minBetUnits,
-    isOddsGame,
     currentGameId,
     currentGameInfo,
     currentPlayId,
@@ -612,6 +610,9 @@ export const useGameStore = defineStore('game', () => {
     zhengmaBallIndex,
     currentSpanId,
     currentGameNumbersCount,
+    isOddsGame,
+    sortedSelectedNumbers,
+    xingpengAmountBetsMap,
     bindEvents,
     subscribeGamesFromWs,
     getGamesFromWs,
@@ -627,15 +628,14 @@ export const useGameStore = defineStore('game', () => {
     addSelectedNumbers,
     resetNumberPickers,
     placeNumberPickerBets,
-    updateXingpengBetAmount,
-    incrementXingpengBetAmount,
-    resetXingpengBetAmounts,
     deleteBet,
     clearBets,
-    ballColorBetsMap,
     updateBallColorBet,
     incrementBallColorBet,
     clearBallColorBets,
     deleteBallColorBet,
+    updateXingpengBetAmount,
+    incrementXingpengBetAmount,
+    resetXingpengBetAmounts,
   }
 })
