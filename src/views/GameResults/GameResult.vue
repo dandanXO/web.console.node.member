@@ -6,17 +6,19 @@ import { getBallColorByNumber, getZodiacByNumber, getSumByNumbers } from '@/util
 import { padLeadingZero } from '@/utils/numbers'
 
 export interface Props {
-  span: string
-  result: {
-    general: number[]
-    special: number[]
-    taihao: number[]
-    tesan: number[]
-    isBig: boolean
-    isOdd: boolean
+  spanInfo: {
+    span: string
+    result: {
+      general: number[]
+      special: number[]
+      taihao: number[]
+      tesan: number[]
+      isBig: boolean
+      isOdd: boolean
+    }
   }
 }
-const props = defineProps<{ spanInfo: Props }>()
+const props = defineProps<Props>()
 
 const { t } = useI18n()
 const gameStore = useGameStore()
