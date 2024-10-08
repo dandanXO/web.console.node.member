@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import NumberPickerDashboard from './NumberPickerDashboard.vue'
-import ShuangmianDashboard from './ShuangmianDashboard.vue'
+import BallColorPickerDashboard from './BallColorPickerDashboard.vue'
+import BallColorCategoryBoard from './BallColorCategoryBoard.vue'
 </script>
 <template>
   <div class="flex flex-1 justify-start gap-2 2xl:justify-center">
     <!-- 選號模組 -->
-    <NumberPickerDashboard />
+    <BallColorPickerDashboard />
 
-    <!-- 包牌區 -->
-    <ShuangmianDashboard />
+    <!-- 下注模組 -->
+    <BallColorCategoryBoard />
 
     <!-- Placeholder element, 用以補足 overflow: scroll padding-right 空間 -->
     <div class="after:content=[' '] divider h-full min-w-[15px]"></div>
