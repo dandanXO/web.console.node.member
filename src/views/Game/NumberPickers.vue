@@ -18,11 +18,6 @@ const gridCellsStyle = computed<StyleValue>(() => {
     gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))`,
   }
 })
-
-/**
- * TODO: NumberPicker 的 v-for 來源是一個完整的 array, array item 中有單個 NumberPicker
- * 所需的所有資料 (array from game store)
- */
 </script>
 <template>
   <div class="flex flex-col">

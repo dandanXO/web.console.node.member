@@ -18,11 +18,13 @@ import {
   type SpanStatus,
   type BallColorType,
   type BallColorBetType,
+  type XingpengPengType,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
+import { useXingpengBetAmounts } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -65,11 +67,23 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
+  const currentXingpengBetId = ref<XingpengPengType>('LIANPENG')
   const zhengmaBallIndex = ref<number>(1)
   const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
 
   const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
+
+  const sortedSelectedNumbers = computed(() =>
+    Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
+  )
+
+  const {
+    xingpengAmountBetsMap,
+    updateXingpengBetAmount,
+    incrementXingpengBetAmount,
+    resetXingpengBetAmounts,
+  } = useXingpengBetAmounts()
 
   watch(
     () => route.params.gameId,
@@ -585,10 +599,12 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
+    xingpengAmountBetsMap,
     playControlRenderOptionMap,
     gameReceipts,
     gameInfoList,
     selectedNumbersSet,
+    sortedSelectedNumbers,
     warningNumbersSet,
     maxBetCap,
     maxBetUnits,
@@ -597,6 +613,7 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentGameInfo,
     currentPlayId,
+    currentXingpengBetId,
     zhengmaBallIndex,
     currentSpanId,
     currentGameNumbersCount,
@@ -616,6 +633,9 @@ export const useGameStore = defineStore('game', () => {
     addSelectedNumbers,
     resetNumberPickers,
     placeNumberPickerBets,
+    updateXingpengBetAmount,
+    incrementXingpengBetAmount,
+    resetXingpengBetAmounts,
     deleteBet,
     clearBets,
     ballColorBetsMap,
