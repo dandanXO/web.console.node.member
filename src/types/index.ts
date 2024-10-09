@@ -180,6 +180,11 @@ export interface PlayControlRewardOption {
   change1: string
 }
 
+export interface PlayControlSummaryOption {
+  amount: string
+  retain_amount: string
+}
+
 // 此 interface 為前端渲染用介面
 export interface PlayControlRenderOption extends PlayControlCommonOption {
   number: string // 球號
@@ -264,6 +269,62 @@ export interface StepData {
             }
           }
         }
+      }
+    }
+  }
+}
+
+export interface ZhengmaStepPlaySerialData<T> {
+  serial: {
+    [key in string]: {
+      number: {
+        [key: string]: T
+      }
+    }
+  }
+}
+
+export interface ZhengmaStepPlayData {
+  CF0: {
+    serial: ZhengmaStepPlaySerialData<{ amount: string }>
+  }
+  CF1: {
+    CTA: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+    CTB: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+  }
+  CF2: {
+    CTA: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+    CTB: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
       }
     }
   }
