@@ -6,25 +6,18 @@ import { BallColorBetType, BallColorType } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
-const props = defineProps({
-  ballIndex: {
-    type: Number,
-    required: true,
-  },
-  ballColor: {
-    type: String as () => BallColorType,
-    required: true,
-  },
+interface Props {
+  ballIndex: number
+  ballColor: BallColorType
   betItem: {
-    type: Object as () => {
-      label: string
-      placeholder: string
-      odds: string
-      betType: BallColorBetType
-    },
-    required: true,
-  },
-})
+    label: string
+    placeholder: string
+    odds: string
+    betType: BallColorBetType
+  }
+}
+
+const props = defineProps<Props>()
 
 const TEMP_CHIPS = [10, 100, 500]
 
