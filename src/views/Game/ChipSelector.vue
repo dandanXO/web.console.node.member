@@ -28,10 +28,10 @@ const selectorRef = ref<HTMLElement>()
 const handleClickOutside = (event: MouseEvent) => {
   const target = event.target as Node
   const isInputClicked = props.inputRef === target || props.inputRef?.contains(target)
-  const isDropdownClicked =
+  const isSelectorClicked =
     selectorRef.value instanceof HTMLElement && selectorRef.value.contains(target)
 
-  if (!isInputClicked && !isDropdownClicked) {
+  if (!isInputClicked && !isSelectorClicked) {
     isVisible.value = false
   }
 }
