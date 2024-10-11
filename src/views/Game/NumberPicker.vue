@@ -18,7 +18,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
-const chipSelectorRef = ref<InstanceType<typeof ChipSelector>>()
+const isChipSelectorVisible = ref(false)
 
 const gameStore = useGameStore()
 const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
@@ -154,7 +154,7 @@ const handleInput = (e: Event) => {
 }
 
 const handleInputFocus = () => {
-  chipSelectorRef.value?.open()
+  isChipSelectorVisible.value = true
 }
 
 const handleChipClick = (chip: number) => {
@@ -226,7 +226,7 @@ const handleChipClick = (chip: number) => {
             :chips="TEMP_CHIPS"
             :inputRef="inputRef"
             :onChipClick="handleChipClick"
-            ref="chipSelectorRef"
+            v-model:isVisible="isChipSelectorVisible"
           />
         </div>
         <template v-if="!isOddsGame">

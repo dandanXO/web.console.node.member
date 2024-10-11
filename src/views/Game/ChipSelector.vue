@@ -7,14 +7,6 @@ import chip500Path from '@/assets/images/chip-500.svg'
 import chip1000Path from '@/assets/images/chip-1000.svg'
 // import chipCustomPath from '@/assets/images/chip-custom.svg'
 
-interface Props {
-  chips: number[]
-  inputRef: HTMLInputElement | undefined
-  onChipClick: (chip: number) => void
-}
-
-const props = defineProps<Props>()
-
 const CHIP_IMAGE_MAP: Record<number, string> = {
   1: chip1Path,
   10: chip10Path,
@@ -23,13 +15,15 @@ const CHIP_IMAGE_MAP: Record<number, string> = {
   1000: chip1000Path,
 }
 
-const selectorRef = ref<HTMLElement>()
-
-const showing = ref(false)
-
-const open = () => {
-  showing.value = true
+interface Props {
+  chips: number[]
+  inputRef: HTMLInputElement | undefined
+  onChipClick: (chip: number) => void
 }
+
+const props = defineProps<Props>()
+const isVisible = defineModel<boolean>('isVisible', { required: true })
+const selectorRef = ref<HTMLElement>()
 
 const handleClickOutside = (event: MouseEvent) => {
   const target = event.target as Node
@@ -38,7 +32,7 @@ const handleClickOutside = (event: MouseEvent) => {
     selectorRef.value instanceof HTMLElement && selectorRef.value.contains(target)
 
   if (!isInputClicked && !isDropdownClicked) {
-    showing.value = false
+    isVisible.value = false
   }
 }
 
@@ -49,13 +43,11 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside)
 })
-
-defineExpose({ open })
 </script>
 
 <template>
   <div
-    v-show="showing"
+    v-show="isVisible"
     tabindex="0"
     ref="selectorRef"
     class="container dropdown-content z-[1] mb-[5px] flex min-h-[47px] w-fit gap-[8px] rounded-[8px] px-[10px] py-[8px]"

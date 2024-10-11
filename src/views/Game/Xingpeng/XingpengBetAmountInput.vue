@@ -11,7 +11,7 @@ const gameStore = useGameStore()
 const { xingpengAmountBetsMap, updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore
 
 const inputRef = ref<HTMLInputElement>()
-const chipSelectorRef = ref<InstanceType<typeof ChipSelector>>()
+const isChipSelectorVisible = ref(false)
 
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
@@ -26,7 +26,7 @@ const handleInput = (e: Event) => {
 }
 
 const handleInputFocus = () => {
-  chipSelectorRef.value?.open()
+  isChipSelectorVisible.value = true
 }
 
 const handleChipClick = (chip: number) => {
@@ -54,7 +54,7 @@ const handleChipClick = (chip: number) => {
       :chips="CHIP_AMOUNTS"
       :inputRef="inputRef"
       :onChipClick="handleChipClick"
-      ref="chipSelectorRef"
+      v-model:isVisible="isChipSelectorVisible"
     />
   </div>
 </template>

@@ -29,12 +29,11 @@ const props = defineProps({
 const TEMP_CHIPS = [10, 100, 500]
 
 const gameStore = useGameStore()
-
-const chipSelectorRef = ref<InstanceType<typeof ChipSelector>>()
-const currentBetType = ref<BallColorBetType>(BallColorBetType.single)
 const { updateBallColorBet, incrementBallColorBet } = gameStore
 const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
+const currentBetType = ref<BallColorBetType>(BallColorBetType.single)
 const inputRef = ref<HTMLInputElement>()
+const isChipSelectorVisible = ref(false)
 
 const isLocked = computed<boolean>(
   () => false, // TODO: 先預設為 false, 後續需改為根據 playControlRenderOptionMap 判斷
@@ -58,7 +57,7 @@ const handleInput = (e: Event, betType: BallColorBetType) => {
 
 const handleInputFocus = (betType: BallColorBetType) => {
   currentBetType.value = betType
-  chipSelectorRef.value?.open()
+  isChipSelectorVisible.value = true
 }
 
 const handleChipClick = (chip: number) => {
@@ -92,7 +91,7 @@ const handleChipClick = (chip: number) => {
       :chips="TEMP_CHIPS"
       :inputRef="inputRef"
       :onChipClick="handleChipClick"
-      ref="chipSelectorRef"
+      v-model:isVisible="isChipSelectorVisible"
     />
   </div>
 </template>
