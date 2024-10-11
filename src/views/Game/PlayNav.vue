@@ -51,7 +51,7 @@ const getPlayButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
     <div class="flex items-center justify-between self-stretch rounded-[100px] bg-[#363636]">
       <div class="flex items-center gap-[15px] p-[8px]">
         <div
-          v-for="playType in appStore.PLAY_NAV_LIST"
+          v-for="playType in appStore.playNavList"
           :key="playType.id"
           class="cursor-pointer rounded-[20px] border px-[12px] py-[4px] text-txt-base-dark hover:bg-[#5E5E5E] hover:text-white"
           :class="getPlayButtonClass(playType.id, gameStore.currentPlayId)"

@@ -4,7 +4,7 @@ import type { MainPlayType } from '@/types'
 
 export const useAppStore = defineStore('app', () => {
   /** TODO: 根據設定顯示不同的遊戲 */
-  const PLAY_NAV_LIST = ref<Array<{ id: MainPlayType; title: string }>>([
+  const playNavList = ref<Array<{ id: MainPlayType; title: string }>>([
     {
       id: 'QUANCHE',
       title: '全車',
@@ -46,11 +46,11 @@ export const useAppStore = defineStore('app', () => {
 
   /** 取得預設遊戲: 現為第一個玩法 */
   const getDefaultPlayId = () => {
-    return PLAY_NAV_LIST.value[0].id
+    return playNavList.value[0].id
   }
 
   return {
-    PLAY_NAV_LIST,
+    playNavList,
     getDefaultPlayId,
   }
 })
