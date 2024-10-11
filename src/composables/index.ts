@@ -1,5 +1,2 @@
-import { useIsComponentActive } from './useIsComponentActive'
-import { useChipSelector } from './useChipSelector'
-
+export * from './useIsComponentActive'
 export * from './useXingpengBetAmounts'
-export { useIsComponentActive, useChipSelector }
