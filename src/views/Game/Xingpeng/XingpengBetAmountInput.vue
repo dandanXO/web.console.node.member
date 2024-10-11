@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores'
 import type { XingpengPlayType } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useChipSelector } from '@/composables/useChipSelector'
 import ChipSelector from '../ChipSelector.vue'
 
 const props = defineProps<{ play: XingpengPlayType }>()
@@ -12,20 +11,9 @@ const gameStore = useGameStore()
 const { xingpengAmountBetsMap, updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore
 
 const inputRef = ref<HTMLInputElement>()
-const chipSelectorRef = ref<HTMLElement | null>(null)
+const chipSelectorRef = ref<InstanceType<typeof ChipSelector>>()
 
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
-
-const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
-  inputRef,
-  chipSelectorRef,
-  (chip: number) => {
-    incrementXingpengBetAmount({
-      play: props.play,
-      incrementAmount: chip,
-    })
-  },
-)
 
 const betAmount = computed(() => {
   const amount = xingpengAmountBetsMap.get(props.play)
@@ -35,6 +23,17 @@ const betAmount = computed(() => {
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
   updateXingpengBetAmount({ play: props.play, amount })
+}
+
+const handleInputFocus = () => {
+  chipSelectorRef.value?.open()
+}
+
+const handleChipClick = (chip: number) => {
+  incrementXingpengBetAmount({
+    play: props.play,
+    incrementAmount: chip,
+  })
 }
 </script>
 
@@ -48,14 +47,14 @@ const handleInput = (e: Event) => {
       :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
       @input="handleInput"
       @keydown="preventNonNumberKeyDown"
-      @focus="showChipSelector"
+      @focus="handleInputFocus"
     />
     <ChipSelector
-      ref="chipSelectorRef"
       class="absolute -top-1 right-0 -translate-y-full"
-      v-show="isSelectorOpen"
       :chips="CHIP_AMOUNTS"
+      :inputRef="inputRef"
       :onChipClick="handleChipClick"
+      ref="chipSelectorRef"
     />
   </div>
 </template>

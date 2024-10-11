@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { storeToRefs } from 'pinia'
-
-import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useGameStore } from '@/stores'
-import { useChipSelector } from '@/composables/useChipSelector'
-import ChipSelector from '@/views/Game/ChipSelector.vue'
 import { BallColorType, BallColorBetType } from '@/types'
-
-const TEMP_CHIPS = [10, 100, 500]
+import BallColorInput from './BallColorInput.vue'
 
 const props = defineProps({
   ballColor: {
@@ -22,37 +15,7 @@ const props = defineProps({
   },
 })
 
-const inputRef = ref<HTMLInputElement>()
-const chipSelectorRef = ref<HTMLElement | null>(null)
-const currentBetType = ref<BallColorBetType>(BallColorBetType.single)
-
 const { t } = useI18n()
-const gameStore = useGameStore()
-const { updateBallColorBet, incrementBallColorBet } = gameStore
-const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
-const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
-  inputRef,
-  chipSelectorRef,
-  (chip: number) => {
-    incrementBallColorBet({
-      ballColor: props.ballColor,
-      ballIndex: props.ballIndex,
-      betType: currentBetType.value,
-      incrementUnits: chip,
-    })
-  },
-)
-
-const isLocked = computed<boolean>(
-  () => false, // TODO: 先預設為 false, 後續需改為根據 playControlRenderOptionMap 判斷
-)
-
-const betUnits = computed(() => (betType: BallColorBetType) => {
-  const units = ballColorBetsMap.value.get(`${props.ballColor}-${props.ballIndex}-${betType}`)
-
-  // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
-  return units !== 0 ? units : undefined
-})
 
 const boxClass = computed(() => `border-wave-${props.ballColor} bg-wave-light-${props.ballColor}`)
 
@@ -99,20 +62,6 @@ const groups: Array<
     },
   ],
 ]
-
-const handleInput = (e: Event, betType: BallColorBetType) => {
-  updateBallColorBet({
-    ballColor: props.ballColor,
-    ballIndex: props.ballIndex,
-    betType,
-    units: +(e.target as HTMLInputElement).value,
-  })
-}
-
-const handleInputFocus = (betType: BallColorBetType) => {
-  currentBetType.value = betType
-  showChipSelector()
-}
 </script>
 
 <template>
@@ -130,29 +79,7 @@ const handleInputFocus = (betType: BallColorBetType) => {
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <div class="dropdown dropdown-top">
-            <input
-              @input="(e) => handleInput(e, betItem.betType)"
-              @focus="() => handleInputFocus(betItem.betType)"
-              @keydown="preventNonNumberKeyDown"
-              :value="betUnits(betItem.betType)"
-              :placeholder="isOddsGame ? '0' : '0.00'"
-              :min="minBetUnits"
-              :max="maxBetUnits"
-              :step="minBetUnits"
-              :disabled="isLocked"
-              :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
-              type="number"
-              ref="inputRef"
-              class="focus:bg-bw-600 input input-sm mr-2.5 flex w-[192px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
-            />
-            <ChipSelector
-              v-if="isSelectorOpen"
-              :chips="TEMP_CHIPS"
-              :onChipClick="handleChipClick"
-              ref="chipSelectorRef"
-            />
-          </div>
+          <BallColorInput :betItem="betItem" :ballColor="ballColor" :ballIndex="ballIndex" />
         </div>
         <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>
