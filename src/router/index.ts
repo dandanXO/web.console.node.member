@@ -80,6 +80,17 @@ const router = createRouter({
         name: 'login',
       },
     },
+    {
+      path: '/game/results/:gameId/:spanId', // GameNav 需要 spanId
+      name: 'game-results',
+      components: {
+        pc: () => import('../views/GameResults/GameResultsView.vue'),
+        mobile: () => import('../views/GameResults/GameResultsView.vue'),
+      },
+      meta: {
+        requiresAuth: true,
+      },
+    },
   ],
 })
 

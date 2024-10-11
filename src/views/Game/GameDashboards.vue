@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
-import OddsQuancheDashboards from './OddsQuancheDashboards.vue'
-import OddsTemaDashboards from './OddsTemaDashboards.vue'
-import OddsZhengmaDashboards from './OddsZhengmaDashboards.vue'
+import OddsQuancheDashboards from './Quanche/OddsQuancheDashboards.vue'
+import CostQuancheDashboards from './Quanche/CostQuancheDashboards.vue'
+import OddsTemaDashboards from './Tema/OddsTemaDashboards.vue'
+import OddsZhengmaDashboards from './Zhengma/OddsZhengmaDashboards.vue'
 import OddsXingpengDashboards from './Xingpeng/OddsXingpengDashboards.vue'
-import OddsBallColorDashboards from './OddsBallColorDashboards.vue'
-import CostQuancheDashboards from './CostQuancheDashboards.vue'
+import OddsBallColorDashboards from './BallColor/OddsBallColorDashboards.vue'
 
 const gameStore = useGameStore()
 </script>

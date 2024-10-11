@@ -4,15 +4,19 @@ import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
+import BoundedContentCard from '@/components/BoundedContentCard'
+import TablePagination from '@/components/TablePagination'
+
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
 const { t } = useI18n()
 
-const activeReceiptTab = ref(t('gameReceipts.recentReceipts'))
-const activeStatusTab = ref<'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed>('ALL')
-const currentPage = ref(1)
-const pageSize = ref(20)
+const currentPage = ref(1) // 之後要串接WS
+const pageSize = ref(20) // 之後要串接WS
+const total = ref(50) // 之後要串接WS
+const activeReceiptTab = ref('recentReceipts')
+const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 
 watch(
@@ -32,122 +36,155 @@ watch(
 )
 
 const receiptTabs = [
-  t('gameReceipts.recentReceipts'),
-  t('gameReceipts.categorizedReceipts'),
-  t('gameReceipts.historyReceipts'),
+  {
+    label: t('gameReceipts.recentReceipts'),
+    value: 'recentReceipts',
+  },
+  {
+    label: t('gameReceipts.categorizedReceipts'),
+    value: 'categorizedReceipts',
+  },
+  {
+    label: t('gameReceipts.historyReceipts'),
+    value: 'historyReceipts',
+  },
 ]
+
 const statusTabs: {
   label: string
-  status: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
+  value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
 }[] = [
   {
     label: t('gameReceipts.showAll'),
-    status: 'ALL',
+    value: 'ALL',
   },
   {
     label: t('gameReceipts.settled'),
-    status: SpanStatus.closedAndRedeemed,
+    value: SpanStatus.closedAndRedeemed,
   },
   {
     label: t('gameReceipts.unsettled'),
-    status: SpanStatus.created,
+    value: SpanStatus.created,
   },
 ]
 
-const changeReceiptTab = (tab: string) => {
-  activeReceiptTab.value = tab
+const handleClickTab = (tab: { value: string; label: string }) => {
+  activeReceiptTab.value = tab.value
 }
 
-const changeStatusTab = (tab: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed) => {
-  activeStatusTab.value = tab
+const handleClickStatusTab = (tab: {
+  label: string
+  value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
+}) => {
+  activeStatusTab.value = tab.value
 }
 
-const changePageSize = (size: number) => {
+const handleClickFilter = () => {
+  const filterValue = {
+    pageSize: pageSize.value,
+    currentPage: currentPage.value,
+  }
+  console.log('filter event here...', filterValue)
+}
+
+const handleChangePageSize = (size: number) => {
   pageSize.value = size
-
+  currentPage.value = 1 // 換頁後回到第一頁
+  console.log('pageSize changed to:', pageSize.value)
   const elm = document.activeElement as HTMLElement
   elm?.blur()
 }
+
+const handlePageChange = (page: number) => {
+  // 處理換頁事件, 串接 WS 取得資料
+  console.log('page changed to:', page)
+}
+
+watch(currentPage, (newVal: number) => {
+  handlePageChange(newVal)
+})
 </script>
 
 <template>
-  <div class="w-full flex-1 p-[20px]">
-    <div class="card flex-1">
-      <!-- Header Section -->
-      <!-- NOTE: var(--rounded-box) from daisyUI card border radius -->
-      <div
-        class="flex w-full items-center rounded-t-[var(--rounded-box)] bg-bw-800 px-[15px] py-[8px]"
-      >
-        <div class="flex flex-1 items-center gap-[8px]">
-          <div class="receipt-tab tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
-            <button
-              v-for="tab in receiptTabs"
-              :key="tab"
-              role="tab"
-              class="tab text-[13px] font-[700]"
-              :class="{ 'tab-active': activeReceiptTab === tab }"
-              @click="changeReceiptTab(tab)"
-            >
-              {{ tab }}
-            </button>
-          </div>
-
-          <div
-            class="receipt-tab tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
-            role="tablist"
-          >
-            <button
-              v-for="tab in statusTabs"
-              :key="tab.status"
-              role="tab"
-              class="tab h-full min-w-[85px] text-[13px] font-[700]"
-              :class="{ 'tab-active': activeStatusTab === tab.status }"
-              @click="changeStatusTab(tab.status)"
-            >
-              {{ tab.label }}
-            </button>
-          </div>
-
-          <div class="dropdown dropdown-end h-[30px]">
-            <label
-              tabindex="0"
-              role="button"
-              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
-            >
-              <span class="min-w-[50px] text-left">
-                {{ pageSize }}{{ t('gameReceipts.pageSize') }}
-              </span>
-              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
-            </label>
-            <ul
-              tabindex="0"
-              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
-            >
-              <li v-for="option in pageSizeOptions" :key="option">
-                <a @click="changePageSize(option)">
-                  {{ option }}{{ t('gameReceipts.pageSize') }}
-                </a>
-              </li>
-            </ul>
-          </div>
-
+  <BoundedContentCard class="pt-[20px]">
+    <template #header>
+      <div class="font-[Montserrat] text-[14px] text-white">
+        {{ t('gameReceipts.betReceipts') }}
+      </div>
+      <div class="flex items-center gap-[8px]">
+        <div class="result-tabs tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
           <button
-            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
+            v-for="tab in receiptTabs"
+            :key="tab.value"
+            role="tab"
+            class="tab text-[13px] font-[700]"
+            :class="{ 'tab-active': activeReceiptTab === tab.value }"
+            @click="() => handleClickTab(tab)"
           >
-            {{ t('gameReceipts.filter') }}
+            {{ tab.label }}
           </button>
         </div>
       </div>
+      <div class="flex items-center gap-[8px]">
+        <div
+          v-if="statusTabs && statusTabs.length > 0"
+          class="result-tabs tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
+          role="tablist"
+        >
+          <button
+            v-for="tab in statusTabs"
+            :key="tab.value"
+            role="tab"
+            class="tab h-full min-w-[85px] text-[13px] font-[400]"
+            :class="{ 'tab-active': activeStatusTab === tab.value }"
+            @click="() => handleClickStatusTab(tab)"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
+        <div class="dropdown dropdown-end h-[30px]">
+          <label
+            tabindex="0"
+            role="button"
+            class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+          >
+            <span class="min-w-[50px] text-left">
+              {{ pageSize }}{{ t('gameReceipts.pageSize') }}
+            </span>
+            <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+          </label>
+          <ul
+            tabindex="0"
+            class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+          >
+            <li v-for="option in pageSizeOptions" :key="option">
+              <a @click="handleChangePageSize(option)">
+                {{ option }}{{ t('gameReceipts.pageSize') }}
+              </a>
+            </li>
+          </ul>
+        </div>
 
-      <!-- Body Section -->
-      <div class="card-body bg-white p-0">
+        <button
+          @click="handleClickFilter"
+          class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
+        >
+          {{ t('gameReceipts.filter') }}
+        </button>
+      </div>
+    </template>
+
+    <div class="flex-col">
+      <div class="bg-white p-0">
         <table class="table table-sm">
           <thead>
             <tr class="border-none bg-bw-100">
               <th>
                 <!-- Order -->
               </th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameReceipts.betInfo') }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">
+                {{ $t('gameReceipts.betInfo') }}
+              </th>
               <th class="text-[13px] font-[500] text-txt-tit">
                 {{ $t('gameReceipts.betContent') }}
               </th>
@@ -224,7 +261,7 @@ const changePageSize = (size: number) => {
 
       <!-- TODO: Tune table style -->
       <!-- Footer Section -->
-      <div class="flex w-full items-center rounded-b-[var(--rounded-box)] bg-main-300 py-[5px]">
+      <div class="flex w-full items-center bg-main-300 py-[5px]">
         <table class="table table-sm">
           <tfoot>
             <tr>
@@ -250,8 +287,10 @@ const changePageSize = (size: number) => {
       </div>
     </div>
 
-    <!-- TODO: Pagination -->
-  </div>
+    <template #footer>
+      <TablePagination v-model:currentPage="currentPage" :pageSize="pageSize" :totalCount="total" />
+    </template>
+  </BoundedContentCard>
 </template>
 <style lang="scss" scoped>
 .arrow-down-icon {
@@ -273,44 +312,19 @@ const changePageSize = (size: number) => {
 </style>
 
 <style lang="scss">
-/* Override daisyUI tabs CSS */
-.receipt-tab.tabs-bordered {
-  & > button.tab {
-    border-color: transparent;
-    color: theme('colors.bw-200');
-    border-bottom-width: 2px;
-  }
-
-  & > button.tab.tab-active {
-    color: white;
-    border-color: theme('colors.main-400');
-  }
-}
-
-/* Override daisyUI tabs-boxed CSS */
-.receipt-tab.tabs-boxed {
-  & > button.tab {
-    color: theme('colors.txt-base');
-    border-radius: 3px;
-  }
-
-  & > button.tab.tab-active {
-    color: white;
-    background-color: theme('colors.main-900');
-
-    &:hover {
-      color: white;
+.result-tabs {
+  &.tabs-bordered {
+    & > button.tab {
+      border-color: transparent;
+      color: theme('colors.bw-200');
+      border-bottom-width: 2px;
     }
   }
-}
 
-/* Add these styles for the dropdown */
-.dropdown .btn {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.dropdown-content {
-  font-size: 13px;
+  & > button.tab.tab-active {
+    color: white !important;
+    border-color: theme('colors.main-400') !important;
+    border-radius: 0;
+  }
 }
 </style>

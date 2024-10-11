@@ -12,7 +12,7 @@ import { getDigitsSum } from '@/utils/numbers'
 withDefaults(
   defineProps<{
     /** 可以加注金額/車數 */
-    showAddBetsFeature: boolean
+    showAddBetsFeature?: boolean
   }>(),
   {
     showAddBetsFeature: true,
