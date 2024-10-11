@@ -1,51 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, type StyleValue } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useAppStore, useGameStore } from '@/stores'
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { type GameInfo, type MainPlayType } from '@/types'
 
-const PLAY_NAV_LIST: { id: MainPlayType; title: string }[] = [
-  {
-    id: 'QUANCHE',
-    title: '全車',
-  },
-  {
-    id: 'TEMA',
-    title: '特碼',
-  },
-  {
-    id: 'ZHENGMA',
-    title: '正碼',
-  },
-  {
-    id: 'XINGPENG',
-    title: '二三四五星',
-  },
-  {
-    id: 'BALLCOLOR',
-    title: '球色',
-  },
-  {
-    id: 'TAIHAO',
-    title: '台號',
-  },
-  {
-    id: 'TIANPENG',
-    title: '天地碰',
-  },
-  {
-    id: 'TEWEI3',
-    title: '特尾三',
-  },
-  {
-    id: 'BUZHONG',
-    title: '多選不中',
-  },
-  // TODO: 多選中一
-]
-
+const appStore = useAppStore()
 const gameStore = useGameStore()
 const gameInfo = computed<GameInfo | undefined>(() => {
   return gameStore.gameInfoList.find((game) => game.id === gameStore.currentGameId)
@@ -90,7 +51,7 @@ const getPlayButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
     <div class="flex items-center justify-between self-stretch rounded-[100px] bg-[#363636]">
       <div class="flex items-center gap-[15px] p-[8px]">
         <div
-          v-for="playType in PLAY_NAV_LIST"
+          v-for="playType in appStore.PLAY_NAV_LIST"
           :key="playType.id"
           class="cursor-pointer rounded-[20px] border px-[12px] py-[4px] text-txt-base-dark hover:bg-[#5E5E5E] hover:text-white"
           :class="getPlayButtonClass(playType.id, gameStore.currentPlayId)"

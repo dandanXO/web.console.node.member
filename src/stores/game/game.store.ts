@@ -20,13 +20,18 @@ import {
   type BallColorBetType,
   type XingpengPengType,
 } from '@/types'
-import { useSocketStore, useAuthStore } from '@/stores'
+import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useXingpengBetAmounts } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
+  const route = useRoute()
+  const appStore = useAppStore()
+  const authStore = useAuthStore()
+  const socketStore = useSocketStore()
+
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
   // 球色下注明細: 用以呼叫"送出注單 API" 的 raw data object
@@ -61,15 +66,11 @@ export const useGameStore = defineStore('game', () => {
   const minBetUnits = ref<number>(0.01)
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
-  const currentPlayId = ref<MainPlayType>('QUANCHE')
+  const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
   const currentXingpengBetId = ref<XingpengPengType>('LIANPENG')
   const zhengmaBallIndex = ref<number>(1)
   const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
-
-  const socketStore = useSocketStore()
-  const authStore = useAuthStore()
-  const route = useRoute()
 
   const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
 
@@ -104,6 +105,10 @@ export const useGameStore = defineStore('game', () => {
 
   const updateGameInfoList = (games: GameInfo[]) => {
     gameInfoList.value = games
+  }
+
+  const resetPlayId = () => {
+    currentPlayId.value = appStore.getDefaultPlayId()
   }
 
   const setPlayControlRenderOptionMap = (data: StepData) => {
@@ -613,6 +618,7 @@ export const useGameStore = defineStore('game', () => {
     isOddsGame,
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
+    resetPlayId,
     bindEvents,
     subscribeGamesFromWs,
     getGamesFromWs,
