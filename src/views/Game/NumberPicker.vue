@@ -22,8 +22,14 @@ const inputRef = ref<HTMLInputElement>()
 const chipSelectorRef = ref<HTMLElement | null>(null)
 
 const gameStore = useGameStore()
-const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
 const {
+  updateNumberPickerBet,
+  incrementNumberPickerBet,
+  toggleSelectedNumber,
+  isZhengmaNumberEnabled,
+} = gameStore
+const {
+  currentPlayId,
   numberPickerBetsMap,
   selectedNumbersSet,
   warningNumbersSet,
@@ -33,6 +39,7 @@ const {
   isOddsGame,
   playControlRenderOptionMap,
 } = storeToRefs(gameStore)
+
 const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
   inputRef,
   chipSelectorRef,
@@ -44,9 +51,11 @@ const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
   },
 )
 
-const rewardRateObj = computed(
-  () => playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.reward_rate,
-)
+const rewardRateObj = computed(() => {
+  const number = padLeadingZero(props.number, 2)
+  if (currentPlayId.value === 'ZHENGMA') return isZhengmaNumberEnabled(number)
+  return playControlRenderOptionMap.value.get(number)?.reward_rate
+})
 
 const retainRateObj = computed(
   () => playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.retain_rate,
@@ -95,9 +104,13 @@ const betUnits = computed(() => {
 })
 
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
-const isLocked = computed<boolean>(
-  () => !playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.enabled,
-)
+
+const isLocked = computed<boolean>(() => {
+  const number = padLeadingZero(props.number, 2)
+  if (currentPlayId.value === 'ZHENGMA') return isZhengmaNumberEnabled(number)
+  return !playControlRenderOptionMap.value.get(number)?.enabled
+})
+
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
 const ballColor = computed<string>(() => {

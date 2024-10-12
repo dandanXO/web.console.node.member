@@ -192,10 +192,66 @@ export interface PlayControlRenderOption extends PlayControlCommonOption {
   reward_rate?: PlayControlRewardOption
 }
 
+export interface ZhengmaStepPlaySerialData<T> {
+  [key: string]: {
+    number: {
+      [key: string]: T
+    }
+  }
+}
+
+export interface ZhengmaStepPlayData {
+  CF0: {
+    serial: ZhengmaStepPlaySerialData<{ enabled: boolean }>
+  }
+  CF1: {
+    CTA: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+    CTB: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+  }
+  CF2: {
+    CTA: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+    CTB: {
+      amount: string
+      CGM: {
+        serial: ZhengmaStepPlaySerialData<{
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+  }
+}
+
 export interface StepData {
   option: {
     play: {
-      [key in DetailPlayType]?: {
+      ZHENGMA?: ZhengmaStepPlayData
+    } & {
+      [key in Exclude<DetailPlayType, 'ZHENGMA'>]?: {
         CF0: {
           number: {
             [key: string]: PlayControlCommonOption
@@ -269,62 +325,6 @@ export interface StepData {
             }
           }
         }
-      }
-    }
-  }
-}
-
-export interface ZhengmaStepPlaySerialData<T> {
-  serial: {
-    [key in string]: {
-      number: {
-        [key: string]: T
-      }
-    }
-  }
-}
-
-export interface ZhengmaStepPlayData {
-  CF0: {
-    serial: ZhengmaStepPlaySerialData<{ amount: string }>
-  }
-  CF1: {
-    CTA: {
-      amount: string
-      CGM: {
-        serial: ZhengmaStepPlaySerialData<{
-          retain_rate: PlayControlRetainOption
-          summary: PlayControlSummaryOption
-        }>
-      }
-    }
-    CTB: {
-      amount: string
-      CGM: {
-        serial: ZhengmaStepPlaySerialData<{
-          retain_rate: PlayControlRetainOption
-          summary: PlayControlSummaryOption
-        }>
-      }
-    }
-  }
-  CF2: {
-    CTA: {
-      amount: string
-      CGM: {
-        serial: ZhengmaStepPlaySerialData<{
-          retain_rate: PlayControlRetainOption
-          summary: PlayControlSummaryOption
-        }>
-      }
-    }
-    CTB: {
-      amount: string
-      CGM: {
-        serial: ZhengmaStepPlaySerialData<{
-          retain_rate: PlayControlRetainOption
-          summary: PlayControlSummaryOption
-        }>
       }
     }
   }

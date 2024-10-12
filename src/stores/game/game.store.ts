@@ -24,7 +24,7 @@ import { useSocketStore, useAuthStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useXingpengBetAmounts } from '@/composables'
+import { useXingpengBetAmounts, useZhengmaStepPlayData } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
@@ -77,6 +77,8 @@ export const useGameStore = defineStore('game', () => {
     Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
   )
 
+  const { zhengmaStepPlayData, isZhengmaNumberEnabled } = useZhengmaStepPlayData()
+
   const {
     xingpengAmountBetsMap,
     updateXingpengBetAmount,
@@ -110,7 +112,7 @@ export const useGameStore = defineStore('game', () => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
-    const playData = data.option.play[currentPlayId.value]
+    const playData = data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA'>]
     if (!playData) return
 
     playControlRenderOptionMap.value.clear()
@@ -269,7 +271,11 @@ export const useGameStore = defineStore('game', () => {
     // WS: 04.02
     socketStore.on('RSP.GET.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        setPlayControlRenderOptionMap(data.msg.step.data)
+        const stepData = data.msg.step.data
+        setPlayControlRenderOptionMap(stepData)
+
+        if ('ZHENGMA' in stepData.option.play)
+          zhengmaStepPlayData.value = stepData.option.play.ZHENGMA
       }
     })
 
@@ -595,6 +601,7 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
+    zhengmaStepPlayData,
     playControlRenderOptionMap,
     gameReceipts,
     gameInfoList,
@@ -634,6 +641,7 @@ export const useGameStore = defineStore('game', () => {
     incrementBallColorBet,
     clearBallColorBets,
     deleteBallColorBet,
+    isZhengmaNumberEnabled,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
