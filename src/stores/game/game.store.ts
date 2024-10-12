@@ -355,27 +355,43 @@ export const useGameStore = defineStore('game', () => {
       if (numberPickerBetsMap.value.size === 0) return
 
       numberPickerBetsMap.value.forEach((unit, number) => {
-        BigNumber(unit).gt(0) &&
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            number: padLeadingZero(number, 2),
+            amount: String(unit),
+          }
+
+          const slipData =
+            currentPlayId.value === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+              : slipBaseData
+
           slips.push({
             play_id: currentPlayId.value,
-            data: {
-              number: padLeadingZero(number, 2),
-              amount: String(unit),
-            },
+            data: slipData,
           })
+        }
       })
     } else {
       if (betsMap.value.size === 0) return
 
       betsMap.value.forEach((unit, number) => {
-        BigNumber(unit).gt(0) &&
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            number: padLeadingZero(number, 2),
+            unit: String(unit),
+          }
+
+          const slipData =
+            currentPlayId.value === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+              : slipBaseData
+
           slips.push({
             play_id: currentPlayId.value,
-            data: {
-              number: padLeadingZero(number, 2),
-              unit: String(unit),
-            },
+            data: slipData,
           })
+        }
       })
     }
 

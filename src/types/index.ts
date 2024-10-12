@@ -484,6 +484,7 @@ export interface Slip {
     unit?: string // 信用版 Credit game
     data?: {
       number: string
+      serial?: string
       amount?: string
     }
   }
