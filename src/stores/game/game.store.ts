@@ -78,7 +78,12 @@ export const useGameStore = defineStore('game', () => {
     Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
   )
 
-  const { zhengmaStepPlayData, isZhengmaNumberEnabled } = useZhengmaStepPlayData()
+  const {
+    setZhengmaStepPlayData,
+    isZhengmaNumberEnabled,
+    getZhengmaNumberRetainRateObject,
+    getZhengmaNumberRewardRateObject,
+  } = useZhengmaStepPlayData()
 
   const {
     xingpengAmountBetsMap,
@@ -276,11 +281,12 @@ export const useGameStore = defineStore('game', () => {
     // WS: 04.02
     socketStore.on('RSP.GET.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        const stepData = data.msg.step.data
-        setPlayControlRenderOptionMap(stepData)
-
-        if ('ZHENGMA' in stepData.option.play)
-          zhengmaStepPlayData.value = stepData.option.play.ZHENGMA
+        const step = data.msg.step
+        if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
+          setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else {
+          setPlayControlRenderOptionMap(step.data)
+        }
       }
     })
 
@@ -606,7 +612,6 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
-    zhengmaStepPlayData,
     playControlRenderOptionMap,
     gameReceipts,
     gameInfoList,
@@ -648,6 +653,8 @@ export const useGameStore = defineStore('game', () => {
     clearBallColorBets,
     deleteBallColorBet,
     isZhengmaNumberEnabled,
+    getZhengmaNumberRetainRateObject,
+    getZhengmaNumberRewardRateObject,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,

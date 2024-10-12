@@ -19,6 +19,7 @@ const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const gameStore = useGameStore()
 const {
@@ -26,9 +27,12 @@ const {
   incrementNumberPickerBet,
   toggleSelectedNumber,
   isZhengmaNumberEnabled,
+  getZhengmaNumberRetainRateObject,
+  getZhengmaNumberRewardRateObject,
 } = gameStore
 const {
   currentPlayId,
+  zhengmaBallIndex,
   numberPickerBetsMap,
   selectedNumbersSet,
   warningNumbersSet,
@@ -40,14 +44,16 @@ const {
 } = storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
-  const number = padLeadingZero(props.number, 2)
-  if (currentPlayId.value === 'ZHENGMA') return isZhengmaNumberEnabled(number)
-  return playControlRenderOptionMap.value.get(number)?.reward_rate
+  if (currentPlayId.value === 'ZHENGMA')
+    return getZhengmaNumberRewardRateObject(zhengmaBallIndex.value, paddedNumber.value)
+  return playControlRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
 })
 
-const retainRateObj = computed(
-  () => playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.retain_rate,
-)
+const retainRateObj = computed(() => {
+  if (currentPlayId.value === 'ZHENGMA')
+    return getZhengmaNumberRetainRateObject(zhengmaBallIndex.value, paddedNumber.value)
+  return playControlRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+})
 
 const rewardRate = computed<string>(() => {
   if (!rewardRateObj.value) return ''
@@ -94,9 +100,9 @@ const betUnits = computed(() => {
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
 
 const isLocked = computed<boolean>(() => {
-  const number = padLeadingZero(props.number, 2)
-  if (currentPlayId.value === 'ZHENGMA') return isZhengmaNumberEnabled(number)
-  return !playControlRenderOptionMap.value.get(number)?.enabled
+  if (currentPlayId.value === 'ZHENGMA')
+    return !isZhengmaNumberEnabled(zhengmaBallIndex.value, paddedNumber.value)
+  return !playControlRenderOptionMap.value.get(paddedNumber.value)?.enabled
 })
 
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
@@ -163,7 +169,7 @@ const handleChipClick = (chip: number) => {
         class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
         :class="`bg-${ballColor}`"
       >
-        {{ padLeadingZero(number, 2) }}
+        {{ paddedNumber }}
 
         <div
           v-show="isWarning"

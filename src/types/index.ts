@@ -200,44 +200,18 @@ export interface ZhengmaStepPlaySerialData<T> {
   }
 }
 
-export interface ZhengmaStepPlayData {
+export type ZhengmaStepPlayData = {
   CF0: {
     serial: ZhengmaStepPlaySerialData<{ enabled: boolean }>
   }
-  CF1: {
-    CTA: {
+} & {
+  [key in ControlMode]: {
+    [key in ControlType]: {
       amount: string
-      CGM: {
+    } & {
+      [key in ControlUserGroup]: {
         serial: ZhengmaStepPlaySerialData<{
-          retain_rate: PlayControlRetainOption
-          summary: PlayControlSummaryOption
-        }>
-      }
-    }
-    CTB: {
-      amount: string
-      CGM: {
-        serial: ZhengmaStepPlaySerialData<{
-          retain_rate: PlayControlRetainOption
-          summary: PlayControlSummaryOption
-        }>
-      }
-    }
-  }
-  CF2: {
-    CTA: {
-      amount: string
-      CGM: {
-        serial: ZhengmaStepPlaySerialData<{
-          retain_rate: PlayControlRetainOption
-          summary: PlayControlSummaryOption
-        }>
-      }
-    }
-    CTB: {
-      amount: string
-      CGM: {
-        serial: ZhengmaStepPlaySerialData<{
+          reward_rate: PlayControlRewardOption // TODO: 後端尚未回傳
           retain_rate: PlayControlRetainOption
           summary: PlayControlSummaryOption
         }>
