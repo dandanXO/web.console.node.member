@@ -100,34 +100,6 @@ const isLocked = computed<boolean>(
 )
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
-// TODO: onBlur event callback for input tag formatting, remove later if not in use
-const formatUnits = () => {
-  if (!betUnits.value) return
-
-  // Enforce max units
-  if (betUnits.value > maxBetUnits.value) {
-    updateNumberPickerBet({
-      number: props.number,
-      units: maxBetUnits.value,
-    })
-  }
-  // Enforce min units
-  else if (betUnits.value < minBetUnits.value) {
-    updateNumberPickerBet({
-      number: props.number,
-      units: minBetUnits.value,
-    })
-  }
-  // Enforce min increment step
-  else if (betUnits.value % minBetUnits.value !== 0) {
-    const times = Math.floor(betUnits.value / minBetUnits.value)
-    updateNumberPickerBet({
-      number: props.number,
-      units: minBetUnits.value * times,
-    })
-  }
-}
-
 const ballColor = computed<string>(() => {
   if (ballColorSets.red.has(props.number)) {
     return 'wave-red'
