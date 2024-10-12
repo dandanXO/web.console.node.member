@@ -3,11 +3,10 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
+import { useGameStore } from '@/stores'
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useGameStore } from '@/stores'
-import { useChipSelector } from '@/composables/useChipSelector'
 import ChipSelector from './ChipSelector.vue'
 
 const TEMP_CHIPS = [10, 100, 500]
@@ -19,7 +18,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
-const chipSelectorRef = ref<HTMLElement | null>(null)
+const isChipSelectorVisible = ref(false)
 
 const gameStore = useGameStore()
 const {
@@ -39,17 +38,6 @@ const {
   isOddsGame,
   playControlRenderOptionMap,
 } = storeToRefs(gameStore)
-
-const { isSelectorOpen, showChipSelector, handleChipClick } = useChipSelector(
-  inputRef,
-  chipSelectorRef,
-  (chip: number) => {
-    incrementNumberPickerBet({
-      number: props.number,
-      incrementUnits: chip,
-    })
-  },
-)
 
 const rewardRateObj = computed(() => {
   const number = padLeadingZero(props.number, 2)
@@ -148,6 +136,17 @@ const handleInput = (e: Event) => {
     units: +(e.target as HTMLInputElement).value,
   })
 }
+
+const handleInputFocus = () => {
+  isChipSelectorVisible.value = true
+}
+
+const handleChipClick = (chip: number) => {
+  incrementNumberPickerBet({
+    number: props.number,
+    incrementUnits: chip,
+  })
+}
 </script>
 <template>
   <div
@@ -199,7 +198,7 @@ const handleInput = (e: Event) => {
             ref="inputRef"
             :value="betUnits"
             @input="handleInput"
-            @focus="showChipSelector"
+            @focus="handleInputFocus"
             :placeholder="isOddsGame ? '0' : '0.00'"
             @keydown="preventNonNumberKeyDown"
             :min="minBetUnits"
@@ -208,10 +207,10 @@ const handleInput = (e: Event) => {
             :disabled="isLocked"
           />
           <ChipSelector
-            v-show="isSelectorOpen"
             :chips="TEMP_CHIPS"
+            :inputRef="inputRef"
             :onChipClick="handleChipClick"
-            ref="chipSelectorRef"
+            v-model:isVisible="isChipSelectorVisible"
           />
         </div>
         <template v-if="!isOddsGame">

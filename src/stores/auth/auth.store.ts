@@ -13,7 +13,7 @@ import {
   type UserInfo,
 } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
-import { useSocketStore } from '@/stores'
+import { useGameStore, useSocketStore } from '@/stores'
 
 export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
@@ -34,6 +34,7 @@ export const useAuthStore = defineStore('auth', () => {
   const toast = useToast()
   const { t } = useI18n()
   const { initSocket } = useSocketStore()
+  const gameStore = useGameStore()
 
   onMounted(() => {
     // 若本地已有 authToken 直接初始化 ws
@@ -76,6 +77,7 @@ export const useAuthStore = defineStore('auth', () => {
         userInfo.value = user
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
+        gameStore.resetPlayId()
         initSocket(authToken.value)
         router.push({ name: 'lobby' })
       } else {
@@ -105,6 +107,7 @@ export const useAuthStore = defineStore('auth', () => {
           userInfo.value = user
           localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
+          gameStore.resetPlayId()
           initSocket(authToken.value)
           router.push({ name: 'lobby' })
         }
