@@ -110,70 +110,20 @@ body {
 
 /* Toast global styles overrides start */
 .Vue-Toastification__toast {
-  border: 1px solid white;
-  text-align: center;
-  border-radius: 20px;
-}
-
-@media only screen and (min-width: 600px) {
-  .Vue-Toastification__container .top-center {
-    top: 2em;
-  }
-}
-
-.customized-toast {
   border-radius: 10px !important;
   background-color: theme('colors.wave-red') !important;
   border: 1px solid theme('colors.wave-red') !important;
   max-width: 326px !important;
-  margin: 0 auto !important;
-  margin-bottom: 50vh !important;
-  z-index: 9999 !important;
+  margin: 2rem auto !important;
   box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5) !important;
 }
 
-.customized-toast.customized-success-toast {
-  /*todo: add customized success color;*/
-}
-
-.customized-toast.customized-info-toast {
-  /*todo: add customized info color;*/
-}
-
-.customized-toast.customized-warning-toast {
-  /*todo: add customized warning color;*/
-}
-
-.customized-toast-body {
-  color: white;
-}
-
-.customized-toast-body.customized-success-toast-body {
-  /*todo: add customized success color;*/
-}
-
-.customized-toast-body.customized-info-toast-body {
-  /*todo: add customized info color;*/
-}
-
-.customized-toast-body.customized-warning-toast-body {
-  /*todo: add customized warning color;*/
-}
-
-.Vue-Toastification__container::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 9998;
+.Vue-Toastification__toast-icon {
   display: none;
 }
 
-.Vue-Toastification__container.show-overlay::before {
-  display: block;
+.Vue-Toastification__toast-body {
+  text-align: center;
 }
 
 /* Toast global styles overrides end */

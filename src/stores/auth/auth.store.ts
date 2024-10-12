@@ -2,7 +2,7 @@ import { computed, ref, onMounted } from 'vue'
 import { defineStore } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import useToast from '@/composables/useToast'
+import { useToast } from 'vue-toastification'
 
 import { authenticate, getUserInfo } from '@/api'
 import {

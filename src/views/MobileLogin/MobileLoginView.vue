@@ -81,7 +81,7 @@ const handleLogin = handleSubmit(
       />
 
       <button
-        class="btn btn-primary text-[18px] font-[700] text-white hover:border-main-700 hover:bg-main-700"
+        class="btn btn-primary text-[1rem] font-[700] text-white hover:border-main-700 hover:bg-main-700"
         type="submit"
       >
         {{ $t('login.loginBtn') }}
