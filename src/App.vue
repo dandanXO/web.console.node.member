@@ -8,6 +8,7 @@ import {
 import { useIsMobile } from '@/composables/useIsMobile'
 import { PCLayout } from '@/layouts'
 import { setRootFontSize } from '@/utils/viewport'
+import { MobileLayout } from '@/layouts'
 
 const gameStore = useGameStore()
 // const { initSiteSettings } = useSiteSettingsStore()
@@ -38,7 +39,7 @@ onMounted(() => {
 
     <template v-else>
       <!-- TODO: 實作 mobile 版 layout -->
-      <RouterView name="mobile" class="mobile-layout" />
+      <MobileLayout />
     </template>
   </div>
 </template>
