@@ -1,4 +1,10 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Vue3Marquee } from 'vue3-marquee'
+const announcementText = ref(
+  '樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元',
+)
+</script>
 
 <template>
   <div>
@@ -15,7 +21,13 @@
         />
       </label>
     </div>
-    <div>跑馬燈</div>
+    <Vue3Marquee>
+      <div
+        class="mr-auto flex w-full items-center justify-end gap-4 bg-main-900 px-6 py-1 text-[14px] font-[500] text-white"
+      >
+        {{ $t('topNav.announcements') }} ｜ {{ announcementText }}
+      </div>
+    </Vue3Marquee>
   </div>
 </template>
 

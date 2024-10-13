@@ -22,7 +22,9 @@
     "usedAllowanceShort": "已用",
     "packageAllowance": "套餐額度",
     "deposit": "押金",
-    "gameAllowance": "遊戲額度"
+    "gameAllowance": "遊戲額度",
+    "switchLanguage": "語系切換",
+    "switchMobile": "切換手機版"
   },
   "gameNav": {
     "lobby": "遊戲大廳",
