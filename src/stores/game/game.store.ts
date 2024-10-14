@@ -68,7 +68,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
   const currentXingpengBetId = ref<XingpengPengType>('LIANPENG')
-  const zhengmaBallIndex = ref<number>(1)
+  const zhengmaBallIndex = ref<string>('1')
   const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
 
@@ -107,7 +107,7 @@ export const useGameStore = defineStore('game', () => {
   )
 
   watch(currentPlayId, () => {
-    zhengmaBallIndex.value = 1
+    zhengmaBallIndex.value = '1'
   })
 
   const updateGameInfoList = (games: GameInfo[]) => {

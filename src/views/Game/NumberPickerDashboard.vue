@@ -27,7 +27,7 @@ const handleTestConfirmBet = () => {
 const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
   id: index,
   title: t('numberPickerDashboard.nthBall', { number: index + 1 }),
-  value: index + 1,
+  value: (index + 1).toString(),
 }))
 
 watch(tabIndex, (newTabIndex) => {
