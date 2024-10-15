@@ -241,7 +241,7 @@ watch(currentPage, (newVal: number) => {
                   <!-- TODO: Change to game name after Sean update WS -->
                   <div class="font-[700]">{{ item.game_id }}</div>
 
-                  <div>{{ item.slips[0].play_id }}</div>
+                  <div>{{ $t(`play.${item.slips[0].play_id}`) }}</div>
 
                   <CollapsibleSlips :order="item" />
                 </template>
