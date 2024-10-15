@@ -32,7 +32,7 @@ export const useZhengmaStepPlayData = () => {
   }
 
   const getZhengmaNumberRetainRateObject = (serial: string, number: string) => {
-    return zhengmaControlModeData.value?.serial[serial].number[number].reward_rate
+    return zhengmaControlModeData.value?.serial[serial].number[number].retain_rate
   }
 
   return {
