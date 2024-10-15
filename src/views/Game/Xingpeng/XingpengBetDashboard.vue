@@ -22,7 +22,7 @@ const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
-const handleClearNumberPickers = () => {
+const handleClearBetAmounts = () => {
   gameStore.resetXingpengBetAmounts()
 }
 
@@ -126,7 +126,7 @@ onMounted(() => {
     >
       <button
         class="btn h-fit min-h-6 w-[102px] rounded-full border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
-        @click="handleClearNumberPickers"
+        @click="handleClearBetAmounts"
       >
         {{ $t('shuangmianDashboard.clearAll') }}
       </button>
