@@ -48,16 +48,80 @@ body {
   min-height: 100vh;
 }
 
-/* Toast global styles overrides start */
-.Vue-Toastification__toast {
-  border: 1px solid white;
-  text-align: center;
-  border-radius: 20px;
+.mobile-layout {
+  font-size: 1rem;
 }
 
-@media only screen and (min-width: 600px) {
-  .Vue-Toastification__container .top-center {
-    top: 2em;
-  }
+.mobile-layout h1 {
+  font-size: 3rem;
+}
+
+.mobile-layout h2 {
+  font-size: 2.5rem;
+}
+
+.mobile-layout h3 {
+  font-size: 2rem;
+}
+
+.mobile-layout h4 {
+  font-size: 1.5rem;
+}
+
+.mobile-layout h5 {
+  font-size: 1.25rem;
+}
+
+.mobile-layout h6 {
+  font-size: 1rem;
+}
+
+.mobile-layout .text-xs {
+  font-size: 0.75rem;
+}
+
+.mobile-layout .text-sm {
+  font-size: 0.875rem;
+}
+
+.mobile-layout .text-md {
+  font-size: 1rem;
+}
+
+.mobile-layout .text-lg {
+  font-size: 1.5rem;
+}
+
+.mobile-layout .text-xl {
+  font-size: 2rem;
+}
+
+.mobile-layout .text-2xl {
+  font-size: 2.5rem;
+}
+
+.mobile-layout .text-3xl {
+  font-size: 3rem;
+}
+
+.mobile-layout .text-4xl {
+  font-size: 4rem;
+}
+
+/* Toast global styles overrides start */
+.Vue-Toastification__toast {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5) !important;
+  max-width: 326px !important;
+}
+
+.Vue-Toastification__toast.Vue-Toastification__toast--error {
+  background-color: theme('colors.wave-red') !important;
+  border: 1px solid theme('colors.wave-red') !important;
+  margin: 50vh auto 0 auto !important;
+}
+
+.Vue-Toastification__toast-body {
+  text-align: center;
 }
 /* Toast global styles overrides end */

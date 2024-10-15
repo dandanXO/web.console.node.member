@@ -3,7 +3,7 @@
     "title": "Super Lottery",
     "account": "帳號",
     "password": "密碼",
-    "loginBtn": "Login",
+    "loginBtn": "登入",
     "loginFailedToast": "登入失敗"
   },
   "topNav": {

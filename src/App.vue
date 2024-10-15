@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 
 import {
   useGameStore,
@@ -7,11 +7,20 @@ import {
 } from '@/stores'
 import { useIsMobile } from '@/composables/useIsMobile'
 import { PCLayout } from '@/layouts'
+import { setRootFontSize } from '@/utils/viewport'
 
 const gameStore = useGameStore()
 // const { initSiteSettings } = useSiteSettingsStore()
 
 const { isMobile } = useIsMobile()
+
+watch(isMobile, (newValue) => {
+  if (newValue) {
+    setRootFontSize()
+  } else {
+    document.documentElement.style.fontSize = ''
+  }
+})
 
 onMounted(() => {
   gameStore.bindEvents()
@@ -29,7 +38,9 @@ onMounted(() => {
 
     <template v-else>
       <!-- TODO: 實作 mobile 版 layout -->
-      <RouterView name="mobile" />
+      <RouterView name="mobile" class="mobile-layout" />
     </template>
   </div>
 </template>
+
+<style lang="scss" scoped></style>

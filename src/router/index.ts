@@ -1,8 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import LobbyView from '@/views/Lobby/LobbyView.vue'
-import LoginView from '@/views/Login/LoginView.vue'
 import ApiLoginView from '@/views/ApiLogin/ApiLoginView.vue'
+import LoginView from '@/views/Login/LoginView.vue'
+import MobileLoginView from '@/views/MobileLogin/MobileLoginView.vue'
+
 import { useAuthStore, useSocketStore, useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 /**
@@ -43,7 +45,7 @@ const router = createRouter({
       name: 'login',
       components: {
         pc: LoginView,
-        mobile: LoginView,
+        mobile: MobileLoginView,
       },
       meta: {
         requiresAuth: false,
