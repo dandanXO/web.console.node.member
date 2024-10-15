@@ -8,6 +8,7 @@ import {
 import { useIsMobile } from '@/composables/useIsMobile'
 import { PCLayout } from '@/layouts'
 import { setRootFontSize } from '@/utils/viewport'
+
 const gameStore = useGameStore()
 // const { initSiteSettings } = useSiteSettingsStore()
 
