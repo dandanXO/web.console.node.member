@@ -109,14 +109,16 @@ body {
 }
 
 /* Toast global styles overrides start */
-.Vue-Toastification__toast.Vue-Toastification__toast--error {
+.Vue-Toastification__toast {
   border-radius: 10px !important;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5) !important;
+  max-width: 326px !important;
+}
+
+.Vue-Toastification__toast.Vue-Toastification__toast--error {
   background-color: theme('colors.wave-red') !important;
   border: 1px solid theme('colors.wave-red') !important;
-  max-width: 326px !important;
-  margin: 0 auto !important;
-  margin-top: 50vh !important;
-  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5) !important;
+  margin: 50vh auto 0 auto !important;
 }
 
 .Vue-Toastification__toast-body {
