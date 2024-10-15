@@ -93,7 +93,7 @@ const pageSizeOptions = [20, 30, 50]
               class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
             >
               <span class="min-w-[50px] text-left">
-                {{ pageSize }}{{ t('gameReceipts.pageSize') }}
+                {{ pageSize }}{{ t('gameOrders.pageSize') }}
               </span>
               <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
             </label>
@@ -103,7 +103,7 @@ const pageSizeOptions = [20, 30, 50]
             >
               <li v-for="option in pageSizeOptions" :key="option">
                 <a @click="handleChangePageSize(option)">
-                  {{ option }}{{ t('gameReceipts.pageSize') }}
+                  {{ option }}{{ t('gameOrders.pageSize') }}
                 </a>
               </li>
             </ul>
@@ -113,7 +113,7 @@ const pageSizeOptions = [20, 30, 50]
             @click="handleClickFilter"
             class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
           >
-            {{ t('gameReceipts.filter') }}
+            {{ t('gameOrders.filter') }}
           </button>
         </div>
       </template>

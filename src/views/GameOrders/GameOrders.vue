@@ -15,7 +15,7 @@ const { t } = useI18n()
 const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
 const total = ref(50) // 之後要串接WS
-const activeReceiptTab = ref('recentReceipts')
+const activeOrderTab = ref('instantOrders')
 const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 
@@ -35,18 +35,18 @@ watch(
   },
 )
 
-const receiptTabs = [
+const ordersTabs = [
   {
-    label: t('gameReceipts.recentReceipts'),
-    value: 'recentReceipts',
+    label: t('gameOrders.instantOrders'),
+    value: 'instantOrders',
   },
   {
-    label: t('gameReceipts.categorizedReceipts'),
-    value: 'categorizedReceipts',
+    label: t('gameOrders.categorizedOrders'),
+    value: 'categorizedOrders',
   },
   {
-    label: t('gameReceipts.historyReceipts'),
-    value: 'historyReceipts',
+    label: t('gameOrders.historyOrders'),
+    value: 'historyOrders',
   },
 ]
 
@@ -55,21 +55,21 @@ const statusTabs: {
   value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
 }[] = [
   {
-    label: t('gameReceipts.showAll'),
+    label: t('gameOrders.showAll'),
     value: 'ALL',
   },
   {
-    label: t('gameReceipts.settled'),
+    label: t('gameOrders.settled'),
     value: SpanStatus.closedAndRedeemed,
   },
   {
-    label: t('gameReceipts.unsettled'),
+    label: t('gameOrders.unsettled'),
     value: SpanStatus.created,
   },
 ]
 
 const handleClickTab = (tab: { value: string; label: string }) => {
-  activeReceiptTab.value = tab.value
+  activeOrderTab.value = tab.value
 }
 
 const handleClickStatusTab = (tab: {
@@ -109,16 +109,16 @@ watch(currentPage, (newVal: number) => {
   <BoundedContentCard class="pt-[20px]">
     <template #header>
       <div class="font-[Montserrat] text-[14px] text-white">
-        {{ t('gameReceipts.betReceipts') }}
+        {{ t('gameOrders.title') }}
       </div>
       <div class="flex items-center gap-[8px]">
         <div class="result-tabs tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
           <button
-            v-for="tab in receiptTabs"
+            v-for="tab in ordersTabs"
             :key="tab.value"
             role="tab"
             class="tab text-[13px] font-[700]"
-            :class="{ 'tab-active': activeReceiptTab === tab.value }"
+            :class="{ 'tab-active': activeOrderTab === tab.value }"
             @click="() => handleClickTab(tab)"
           >
             {{ tab.label }}
@@ -149,7 +149,7 @@ watch(currentPage, (newVal: number) => {
             class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
           >
             <span class="min-w-[50px] text-left">
-              {{ pageSize }}{{ t('gameReceipts.pageSize') }}
+              {{ pageSize }}{{ t('gameOrders.pageSize') }}
             </span>
             <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
           </label>
@@ -159,7 +159,7 @@ watch(currentPage, (newVal: number) => {
           >
             <li v-for="option in pageSizeOptions" :key="option">
               <a @click="handleChangePageSize(option)">
-                {{ option }}{{ t('gameReceipts.pageSize') }}
+                {{ option }}{{ t('gameOrders.pageSize') }}
               </a>
             </li>
           </ul>
@@ -169,7 +169,7 @@ watch(currentPage, (newVal: number) => {
           @click="handleClickFilter"
           class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
         >
-          {{ t('gameReceipts.filter') }}
+          {{ t('gameOrders.filter') }}
         </button>
       </div>
     </template>
@@ -183,22 +183,22 @@ watch(currentPage, (newVal: number) => {
                 <!-- Order -->
               </th>
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameReceipts.betInfo') }}
+                {{ $t('gameOrders.betInfo') }}
               </th>
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameReceipts.betContent') }}
+                {{ $t('gameOrders.betContent') }}
               </th>
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameReceipts.betAmount') }}
+                {{ $t('gameOrders.betAmount') }}
               </th>
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameReceipts.balanceAfterBet') }}
+                {{ $t('gameOrders.balanceAfterBet') }}
               </th>
               <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameReceipts.potentialWin') }}
+                {{ $t('gameOrders.potentialWin') }}
               </th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameReceipts.result') }}</th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameReceipts.return') }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameOrders.result') }}</th>
+              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameOrders.return') }}</th>
               <th>
                 <!-- Delete button -->
               </th>
@@ -206,7 +206,7 @@ watch(currentPage, (newVal: number) => {
           </thead>
           <tbody>
             <tr
-              v-for="(item, index) in gameStore.gameReceipts"
+              v-for="(item, index) in gameStore.gameOrders"
               :key="item.id"
               class="border-bw-100 hover:bg-txt-attention-lightest"
             >
@@ -215,9 +215,9 @@ watch(currentPage, (newVal: number) => {
               <!-- 注單訊息 -->
               <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
               <th class="w-[260px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-tit">
-                <div>{{ $t('gameReceipts.bet') }}: 08-26 14:26:46</div>
+                <div>{{ $t('gameOrders.bet') }}: 08-26 14:26:46</div>
                 <div>
-                  {{ $t('gameReceipts.payout') }}:
+                  {{ $t('gameOrders.payout') }}:
                   <span
                     :class="
                       item.status !== SpanStatus.closedAndRedeemed
@@ -227,12 +227,12 @@ watch(currentPage, (newVal: number) => {
                   >
                     {{
                       item.status !== SpanStatus.closedAndRedeemed
-                        ? $t('gameReceipts.unsettled')
-                        : $t('gameReceipts.settled')
+                        ? $t('gameOrders.unsettled')
+                        : $t('gameOrders.settled')
                     }}
                   </span>
                 </div>
-                <div>{{ $t('gameReceipts.orderNumber') }}: {{ item.id }}</div>
+                <div>{{ $t('gameOrders.orderNumber') }}: {{ item.id }}</div>
               </th>
 
               <!-- 投注內容 -->

@@ -40,7 +40,7 @@ const navItems = [
   { name: 'lobby', label: 'gameNav.announcementsHistory' },
   { name: 'lobby', label: 'gameNav.contactUs' },
   { name: 'lobby', label: 'gameNav.rules' },
-  { name: 'lobby', label: 'gameNav.currentRoundBetReceipts' },
+  { name: 'lobby', label: 'gameNav.currentSpanOrders' },
   { name: 'lobby', label: 'gameNav.personalInfo' },
   { name: 'lobby', label: 'gameNav.changePassword' },
   {
@@ -49,8 +49,8 @@ const navItems = [
     params: { gameId: gameStore.currentGameId },
   },
   {
-    name: 'game-receipts',
-    label: 'gameNav.betReceipts',
+    name: 'game-orders',
+    label: 'gameNav.gameOrders',
     params: { gameId: gameStore.currentGameId, spanId: gameStore.currentSpanId },
   },
   { name: 'lobby', label: 'gameNav.ledger' },

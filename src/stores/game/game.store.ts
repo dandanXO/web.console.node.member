@@ -56,7 +56,7 @@ export const useGameStore = defineStore('game', () => {
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
-  const gameReceipts = ref<Order[]>()
+  const gameOrders = ref<Order[]>()
 
   const gameInfoList = ref<GameInfo[]>([])
   const selectedNumbersSet = ref(new Set<number>())
@@ -151,8 +151,8 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const setGameReceipts = (orders: Order[]) => {
-    gameReceipts.value = orders.map((order) => {
+  const setGameOrders = (orders: Order[]) => {
+    gameOrders.value = orders.map((order) => {
       try {
         const parsedData = JSON.parse(order.data || '{}')
         return {
@@ -300,7 +300,7 @@ export const useGameStore = defineStore('game', () => {
     // WS: 05.01
     socketStore.on('RSP.GET.game.span.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
       if (data.err === ErrorCode.success) {
-        setGameReceipts(data.msg.orders)
+        setGameOrders(data.msg.orders)
       }
     })
   }
@@ -629,7 +629,7 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
     playControlRenderOptionMap,
-    gameReceipts,
+    gameOrders,
     gameInfoList,
     selectedNumbersSet,
     warningNumbersSet,

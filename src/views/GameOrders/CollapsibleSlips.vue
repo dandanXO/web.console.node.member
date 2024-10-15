@@ -41,7 +41,7 @@ const showAllSlips = () => {
       class="more-icon mt-[5px] h-[14px] w-[28px] bg-white"
     ></button>
     <div class="mt-[15px] text-[13px] font-[700] text-wave-blue">
-      {{ $t('gameReceipts.total') }} {{ order.slips.length }} {{ $t('gameReceipts.bets') }}
+      {{ $t('gameOrders.total') }} {{ order.slips.length }} {{ $t('gameOrders.bets') }}
     </div>
   </div>
 </template>

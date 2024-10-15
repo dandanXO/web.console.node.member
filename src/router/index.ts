@@ -65,11 +65,11 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/receipts/:gameId/:spanId',
-      name: 'game-receipts',
+      path: '/game/orders/:gameId/:spanId',
+      name: 'game-orders',
       components: {
-        pc: () => import('../views/GameReceipts/GameReceiptsView.vue'),
-        mobile: () => import('../views/GameReceipts/GameReceiptsView.vue'),
+        pc: () => import('../views/GameOrders/GameOrdersView.vue'),
+        mobile: () => import('../views/GameOrders/GameOrdersView.vue'),
       },
       meta: {
         requiresAuth: true,
