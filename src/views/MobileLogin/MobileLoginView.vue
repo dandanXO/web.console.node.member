@@ -3,8 +3,8 @@ import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useForm } from 'vee-validate'
 import { object, string } from 'yup'
-
 import { toTypedSchema } from '@vee-validate/yup'
+
 import { useAuthStore } from '@/stores'
 
 const validationSchema = toTypedSchema(

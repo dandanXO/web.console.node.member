@@ -23,6 +23,7 @@ const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
 const handleClearBetAmounts = () => {
+  gameStore.resetNumberPickers()
   gameStore.resetXingpengBetAmounts()
 }
 

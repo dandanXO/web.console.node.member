@@ -8,11 +8,12 @@ import XingpengNav from './XingpengNav.vue'
 import XingpengNumberPickers from './XingpengNumberPickers.vue'
 
 const gameStore = useGameStore()
-const { resetNumberPickers, postCurrentBetsToWs } = gameStore
+const { resetNumberPickers, resetXingpengBetAmounts, postCurrentBetsToWs } = gameStore
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 
 const handleClearNumberPickers = () => {
   resetNumberPickers()
+  resetXingpengBetAmounts()
 }
 
 const handleTestConfirmBet = () => {
