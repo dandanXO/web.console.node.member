@@ -109,16 +109,23 @@ body {
 }
 
 /* Toast global styles overrides start */
+@media only screen and (min-width: 600px) {
+  .Vue-Toastification__toast {
+    border-radius: 10px !important;
+  }
+
+  .Vue-Toastification__container .top-center {
+    top: 2em;
+  }
+}
+
 .Vue-Toastification__toast {
-  border-radius: 10px !important;
   box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5) !important;
-  max-width: 326px !important;
 }
 
 .Vue-Toastification__toast.Vue-Toastification__toast--error {
   background-color: theme('colors.wave-red') !important;
   border: 1px solid theme('colors.wave-red') !important;
-  margin: 50vh auto 0 auto !important;
 }
 
 .Vue-Toastification__toast-body {
