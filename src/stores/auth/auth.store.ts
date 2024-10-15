@@ -131,8 +131,11 @@ export const useAuthStore = defineStore('auth', () => {
     userInfo,
     authToken,
     isLogin,
+    /** CF1: 成本盤 | CF2: 賠率盤 */
     userControlMode,
+    /** CTA: A盤 | CTB: B盤 */
     userControlType,
+    /** CGM: 主盤 | CGS: 分盤 */
     userControlGroup,
     returnUrl,
     login,

@@ -24,7 +24,7 @@ import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useXingpengBetAmounts } from '@/composables'
+import { useXingpengBetAmounts, useZhengmaStepPlayData } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -68,7 +68,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
   const currentXingpengBetId = ref<XingpengPengType>('LIANPENG')
-  const zhengmaBallIndex = ref<number>(1)
+  const zhengmaBallIndex = ref<string>('1')
   const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
 
@@ -77,6 +77,13 @@ export const useGameStore = defineStore('game', () => {
   const sortedSelectedNumbers = computed(() =>
     Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
   )
+
+  const {
+    setZhengmaStepPlayData,
+    isZhengmaNumberEnabled,
+    getZhengmaNumberRetainRateObject,
+    getZhengmaNumberRewardRateObject,
+  } = useZhengmaStepPlayData()
 
   const {
     xingpengAmountBetsMap,
@@ -100,7 +107,7 @@ export const useGameStore = defineStore('game', () => {
   )
 
   watch(currentPlayId, () => {
-    zhengmaBallIndex.value = 1
+    zhengmaBallIndex.value = '1'
   })
 
   const updateGameInfoList = (games: GameInfo[]) => {
@@ -115,7 +122,7 @@ export const useGameStore = defineStore('game', () => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
-    const playData = data.option.play[currentPlayId.value]
+    const playData = data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA'>]
     if (!playData) return
 
     playControlRenderOptionMap.value.clear()
@@ -274,7 +281,12 @@ export const useGameStore = defineStore('game', () => {
     // WS: 04.02
     socketStore.on('RSP.GET.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        setPlayControlRenderOptionMap(data.msg.step.data)
+        const step = data.msg.step
+        if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
+          setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else {
+          setPlayControlRenderOptionMap(step.data)
+        }
       }
     })
 
@@ -343,27 +355,43 @@ export const useGameStore = defineStore('game', () => {
       if (numberPickerBetsMap.value.size === 0) return
 
       numberPickerBetsMap.value.forEach((unit, number) => {
-        BigNumber(unit).gt(0) &&
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            number: padLeadingZero(number, 2),
+            amount: String(unit),
+          }
+
+          const slipData =
+            currentPlayId.value === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+              : slipBaseData
+
           slips.push({
             play_id: currentPlayId.value,
-            data: {
-              number: padLeadingZero(number, 2),
-              amount: String(unit),
-            },
+            data: slipData,
           })
+        }
       })
     } else {
       if (betsMap.value.size === 0) return
 
       betsMap.value.forEach((unit, number) => {
-        BigNumber(unit).gt(0) &&
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            number: padLeadingZero(number, 2),
+            unit: String(unit),
+          }
+
+          const slipData =
+            currentPlayId.value === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+              : slipBaseData
+
           slips.push({
             play_id: currentPlayId.value,
-            data: {
-              number: padLeadingZero(number, 2),
-              unit: String(unit),
-            },
+            data: slipData,
           })
+        }
       })
     }
 
@@ -640,6 +668,9 @@ export const useGameStore = defineStore('game', () => {
     incrementBallColorBet,
     clearBallColorBets,
     deleteBallColorBet,
+    isZhengmaNumberEnabled,
+    getZhengmaNumberRetainRateObject,
+    getZhengmaNumberRewardRateObject,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,

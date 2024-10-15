@@ -27,7 +27,7 @@ const handleTestConfirmBet = () => {
 const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
   id: index,
   title: t('numberPickerDashboard.nthBall', { number: index + 1 }),
-  value: index + 1,
+  value: (index + 1).toString(),
 }))
 
 watch(tabIndex, (newTabIndex) => {
@@ -102,21 +102,3 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
-
-<style lang="scss">
-/* Override daisyUI tabs CSS */
-.zhengma-tabs.tabs-bordered {
-  & > button.tab {
-    border-color: transparent;
-    color: theme('colors.txt-card-base');
-    background-color: #f6f6f6;
-    border-bottom-width: 3px;
-  }
-
-  & > button.tab.tab-active {
-    color: theme('colors.txt-card-tit');
-    background-color: white;
-    border-color: theme('colors.main-700');
-  }
-}
-</style>

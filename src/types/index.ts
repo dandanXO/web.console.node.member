@@ -180,6 +180,11 @@ export interface PlayControlRewardOption {
   change1: string
 }
 
+export interface PlayControlSummaryOption {
+  amount: string
+  retain_amount: string
+}
+
 // 此 interface 為前端渲染用介面
 export interface PlayControlRenderOption extends PlayControlCommonOption {
   number: string // 球號
@@ -187,10 +192,40 @@ export interface PlayControlRenderOption extends PlayControlCommonOption {
   reward_rate?: PlayControlRewardOption
 }
 
+export interface ZhengmaStepPlaySerialData<T> {
+  [key: string]: {
+    number: {
+      [key: string]: T
+    }
+  }
+}
+
+export type ZhengmaStepPlayData = {
+  CF0: {
+    serial: ZhengmaStepPlaySerialData<{ enabled: boolean }>
+  }
+} & {
+  [key in ControlMode]: {
+    [key in ControlType]: {
+      amount: string
+    } & {
+      [key in ControlUserGroup]: {
+        serial: ZhengmaStepPlaySerialData<{
+          reward_rate: PlayControlRewardOption // TODO: 後端尚未回傳
+          retain_rate: PlayControlRetainOption
+          summary: PlayControlSummaryOption
+        }>
+      }
+    }
+  }
+}
+
 export interface StepData {
   option: {
     play: {
-      [key in DetailPlayType]?: {
+      ZHENGMA?: ZhengmaStepPlayData
+    } & {
+      [key in Exclude<DetailPlayType, 'ZHENGMA'>]?: {
         CF0: {
           number: {
             [key: string]: PlayControlCommonOption
@@ -449,6 +484,7 @@ export interface Slip {
     unit?: string // 信用版 Credit game
     data?: {
       number: string
+      serial?: string
       amount?: string
     }
   }
