@@ -10,7 +10,7 @@ import OddsBallColorDashboards from './BallColor/OddsBallColorDashboards.vue'
 const gameStore = useGameStore()
 </script>
 <template>
-  <div class="w-full flex-1 overflow-auto px-[20px] pb-[20px]">
+  <div class="min-h-[658px] w-full flex-1 overflow-auto px-[20px] pb-[20px]">
     <!-- 賠率盤 -->
     <template v-if="gameStore.isOddsGame">
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
