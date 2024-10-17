@@ -22,11 +22,13 @@ const pageSizeOptions = [20, 30, 50]
 watch(
   [currentPage, activeStatusTab, pageSize],
   ([newCurrentPage, newActiveStatusTab, newPageSize]) => {
+    if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
+
     gameStore.getOrdersFromWs({
       page: newCurrentPage,
       size: newPageSize,
       gameId: gameStore.currentGameId,
-      spanId: gameStore.currentSpanId,
+      spanId: gameStore.currentSpanInfo.id,
       ...(newActiveStatusTab !== 'ALL' && { status: newActiveStatusTab }),
     })
   },

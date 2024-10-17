@@ -1,6 +1,6 @@
 import { ref, watch, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import BigNumber from 'bignumber.js'
 
 import {
@@ -19,15 +19,17 @@ import {
   type BallColorType,
   type BallColorBetType,
   type XingpengPengType,
+  type SpanInfo,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
-import { DEFAULT_NUMBERS_COUNT } from '@/utils/constants'
+import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useXingpengBetAmounts, useZhengmaStepPlayData } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
+  const router = useRouter()
   const appStore = useAppStore()
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
@@ -69,8 +71,9 @@ export const useGameStore = defineStore('game', () => {
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
   const currentXingpengBetId = ref<XingpengPengType>('LIANPENG')
   const zhengmaBallIndex = ref<string>('1')
-  const currentSpanId = ref()
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
+
+  const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
   const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
 
@@ -92,17 +95,15 @@ export const useGameStore = defineStore('game', () => {
     resetXingpengBetAmounts,
   } = useXingpengBetAmounts()
 
+  // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
     () => route.params.gameId,
     (newGameId) => {
-      currentGameId.value = newGameId
-    },
-  )
-
-  watch(
-    () => route.params.spanId,
-    (newSpanId) => {
-      currentSpanId.value = newSpanId
+      if (Object.keys(gameTypeIdTitleMap).includes(newGameId as GameTypeId)) {
+        currentGameId.value = newGameId as GameTypeId
+      } else {
+        router.push({ name: 'lobby' })
+      }
     },
   )
 
@@ -258,6 +259,16 @@ export const useGameStore = defineStore('game', () => {
       }
     })
 
+    // WS: 02.04
+    socketStore.on('PUSH.game', (data: SocketResponseData<{ game: GameInfo }>) => {
+      if (data.err === ErrorCode.success) {
+        if (data.msg.game.data?.numbers.length) {
+          currentGameInfo.value = data.msg.game
+          currentGameNumbersCount.value = data.msg.game.data?.numbers.length
+        }
+      }
+    })
+
     // WS: 03.99
     socketStore.on(
       'RSP.POST.bet',
@@ -350,6 +361,8 @@ export const useGameStore = defineStore('game', () => {
   )
 
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
     const slips: Slip[] = []
     if (isOddsGame.value) {
       if (numberPickerBetsMap.value.size === 0) return
@@ -397,7 +410,7 @@ export const useGameStore = defineStore('game', () => {
 
     const order: Order = {
       game_id: currentGameId.value,
-      span_id: currentSpanId.value,
+      span_id: currentGameInfo.value.span.id,
       slips,
     }
 
@@ -641,8 +654,8 @@ export const useGameStore = defineStore('game', () => {
     currentPlayId,
     currentXingpengBetId,
     zhengmaBallIndex,
-    currentSpanId,
     currentGameNumbersCount,
+    currentSpanInfo,
     isOddsGame,
     sortedSelectedNumbers,
     xingpengAmountBetsMap,

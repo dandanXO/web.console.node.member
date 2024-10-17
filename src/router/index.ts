@@ -5,8 +5,8 @@ import ApiLoginView from '@/views/ApiLogin/ApiLoginView.vue'
 import LoginView from '@/views/Login/LoginView.vue'
 import MobileLoginView from '@/views/MobileLogin/MobileLoginView.vue'
 
-import { useAuthStore, useSocketStore, useGameStore } from '@/stores'
-import { SpanStatus } from '@/types'
+import { useAuthStore, useSocketStore } from '@/stores'
+
 /**
  * Use route level code-splitting when a route is not necessary visited.
  *
@@ -54,7 +54,7 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/:gameId/:spanId?',
+      path: '/game/:gameId',
       name: 'game',
       components: {
         pc: () => import('../views/Game/GameView.vue'),
@@ -65,7 +65,7 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/orders/:gameId/:spanId',
+      path: '/game/orders/:gameId',
       name: 'game-orders',
       components: {
         pc: () => import('../views/GameOrders/GameOrdersView.vue'),
@@ -83,7 +83,7 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/results/:gameId/:spanId', // GameNav 需要 spanId
+      path: '/game/results/:gameId',
       name: 'game-results',
       components: {
         pc: () => import('../views/GameResults/GameResultsView.vue'),
@@ -100,7 +100,6 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
-  const gameStore = useGameStore()
 
   if (to.meta.requiresAuth && !authStore.isLogin) {
     authStore.returnUrl = to.fullPath
@@ -122,21 +121,6 @@ router.beforeEach(async (to) => {
       await authStore.apiModeLogin(token as string)
     } else {
       return '/login'
-    }
-  }
-
-  if (to.name === 'game') {
-    const gameInfo = gameStore.gameInfoList.find(({ id }) => id === to.params.gameId)
-    if (!gameInfo) {
-      return '/'
-    }
-
-    const isSpanClosed = gameInfo.span?.status !== SpanStatus.opened
-    const isSpanExpired =
-      !gameInfo.span?.closed_at || Date.now() > Date.parse(gameInfo.span.closed_at)
-
-    if (isSpanClosed && isSpanExpired) {
-      return '/'
     }
   }
 })

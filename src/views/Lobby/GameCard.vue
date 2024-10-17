@@ -105,7 +105,6 @@ const countDownTime = computed<number>(() => {
           name: 'game',
           params: {
             gameId: gameInfo.id,
-            spanId: gameInfo.span?.id,
           },
         }"
       >
