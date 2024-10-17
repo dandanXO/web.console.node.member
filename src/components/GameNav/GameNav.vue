@@ -109,7 +109,7 @@ const countDownTime = computed(() => {
 
     <div class="ml-auto flex flex-col gap-[5px] font-noto-sans-tc text-white">
       <div
-        class="flex flex-row items-center gap-1"
+        class="flex flex-row items-center gap-[10px]"
         :class="showSpanCode ? 'justify-between' : 'justify-center'"
       >
         <div class="text-[20px] font-[700] leading-[29px] tracking-[1px]">
@@ -129,7 +129,9 @@ const countDownTime = computed(() => {
         >
           {{ isSpanOpen ? $t('gameNav.opened') : $t('gameNav.closed') }}
         </div>
-        <div class="rounded-r-[20px] bg-[#555] px-[15px] py-0.5 text-[14px] tracking-[0.7px]">
+        <div
+          class="flex flex-1 items-center justify-center gap-[5px] rounded-r-[20px] bg-[#555] px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
+        >
           {{ isSpanOpen ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
           <VueCountdown
             :time="countDownTime"
