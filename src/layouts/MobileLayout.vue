@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { MobileTopNav, MobileDrawer } from '@/components/MobileLayout'
+import MobileTopNav from '@/components/MobileTopNav'
+import MobileDrawer from '@/components/MobileDrawer'
 import LoadingBlock from '@/components/LoadingBlock'
 import { useSocketStore } from '@/stores'
 
