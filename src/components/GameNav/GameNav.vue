@@ -1,14 +1,56 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
+import { useRoute } from 'vue-router'
 
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { transformDaysToHours } from '@/utils/time'
+
 import homeIconPath from '@/assets/images/home-icon.svg'
+import backToGameIconPath from '@/assets/images/back-to-game-icon.svg'
 
 const gameStore = useGameStore()
+const route = useRoute()
+
+interface NavItem {
+  name: string
+  label: string
+  icon?: string
+  params?: Record<string, string>
+}
+
+const navItems = computed<NavItem[]>(() => {
+  const baseItems: NavItem[] = [
+    { name: 'lobby', label: 'gameNav.lobby', icon: homeIconPath },
+    { name: 'lobby', label: 'gameNav.announcementsHistory' },
+    { name: 'lobby', label: 'gameNav.contactUs' },
+    { name: 'lobby', label: 'gameNav.rules' },
+    { name: 'lobby', label: 'gameNav.currentSpanOrders' },
+    { name: 'lobby', label: 'gameNav.personalInfo' },
+    { name: 'lobby', label: 'gameNav.changePassword' },
+    {
+      name: 'game-results',
+      label: 'gameNav.gameResults',
+      params: { gameId: gameStore.currentGameId },
+    },
+    {
+      name: 'game-orders',
+      label: 'gameNav.gameOrders',
+      params: { gameId: gameStore.currentGameId },
+    },
+    { name: 'lobby', label: 'gameNav.ledger' },
+    { name: 'lobby', label: 'gameNav.reports' },
+  ]
+
+  const conditionalItems: NavItem[] =
+    route.name !== 'game'
+      ? [{ name: 'game', label: 'gameNav.backToGame', icon: backToGameIconPath }]
+      : []
+
+  return baseItems.concat(conditionalItems)
+})
 
 const isSpanOpen = computed(() => gameStore.currentGameInfo?.span?.status === SpanStatus.opened)
 
@@ -34,29 +76,6 @@ const countDownTime = computed(() => {
     return timeDiff
   }
 })
-
-const navItems = [
-  { name: 'lobby', label: 'gameNav.lobby', icon: homeIconPath },
-  { name: 'lobby', label: 'gameNav.announcementsHistory' },
-  { name: 'lobby', label: 'gameNav.contactUs' },
-  { name: 'lobby', label: 'gameNav.rules' },
-  { name: 'lobby', label: 'gameNav.currentSpanOrders' },
-  { name: 'lobby', label: 'gameNav.personalInfo' },
-  { name: 'lobby', label: 'gameNav.changePassword' },
-  {
-    name: 'game-results',
-    label: 'gameNav.gameResults',
-    params: { gameId: gameStore.currentGameId },
-  },
-  {
-    name: 'game-orders',
-    label: 'gameNav.gameOrders',
-    params: { gameId: gameStore.currentGameId, spanId: gameStore.currentSpanId },
-  },
-  { name: 'lobby', label: 'gameNav.ledger' },
-  { name: 'lobby', label: 'gameNav.reports' },
-  { name: 'lobby', label: 'gameNav.interconnectGameReports' },
-]
 </script>
 
 <template>
@@ -78,13 +97,13 @@ const navItems = [
         :key="item.label"
         class="px-2 hover:text-white"
         :to="{ name: item.name, params: item.params }"
-        active-class="text-main-400 hover:text-main-400"
+        active-class="text-main-400 hover:!text-main-400"
       >
         <div v-if="item.icon" class="flex items-center justify-center gap-1">
           <img class="h-[13px] w-[13px]" :src="item.icon" :alt="$t(item.label)" />
           {{ $t(item.label) }}
         </div>
-        <template v-else> {{ $t(item.label) }} </template>
+        <template v-else>{{ $t(item.label) }}</template>
       </RouterLink>
     </div>
 
