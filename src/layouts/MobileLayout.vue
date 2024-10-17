@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MobileTopBar, MobileSideBar } from '@/components/MobileLayout'
+import { MobileTopNav, MobileDrawer } from '@/components/MobileLayout'
 import LoadingBlock from '@/components/LoadingBlock'
 import { useSocketStore } from '@/stores'
 
@@ -8,7 +8,7 @@ const socketStore = useSocketStore()
 
 <template>
   <div class="drawer drawer-end flex w-[100vw] flex-col">
-    <MobileTopBar v-show="!$route.meta.hideNavbar" />
+    <MobileTopNav v-show="!$route.meta.hideNavbar" />
 
     <div class="drawer-content">
       <!-- NOTE: 這個Drawer Id是要控制Sidebar的開啟與關閉 -->
@@ -18,7 +18,7 @@ const socketStore = useSocketStore()
       </template>
       <template v-else>
         <RouterView name="mobile" />
-        <MobileSideBar />
+        <MobileDrawer />
       </template>
     </div>
   </div>

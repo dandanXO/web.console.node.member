@@ -14,7 +14,7 @@ import MobileGameList from './MobileGameList.vue'
 <style scoped>
 .lobby-bg {
   position: relative;
-  background-image: url('@/assets/images/mobile-lobby/mobile-lobby-bg.jpeg');
+  background-image: url('@/assets/images/mobile/mobile-lobby-bg.jpeg');
   background-size: cover;
   background-position: center;
 }

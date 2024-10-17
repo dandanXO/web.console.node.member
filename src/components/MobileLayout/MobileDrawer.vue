@@ -33,16 +33,17 @@ onUnmounted(() => {
     <label for="super-lottery-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
     <div class="menu min-h-full w-[70%] min-w-[250px] bg-[#494949] p-0 text-base-content">
       <div class="flex items-center justify-center py-[10px] text-[#D2D2D2]">
-        <img src="@/assets/images/mobile-layout/clock.svg" class="mr-2 h-4 w-4" />
+        <img src="@/assets/images/mobile/clock.svg" class="mr-2 h-4 w-4" />
         <span class="text-[14px] text-[#D2D2D2]">{{ currentTime }}</span>
       </div>
 
       <div
+        v-if="authStore.userInfo"
         class="flex flex-col items-center border-b border-b-[#646464] bg-bw-800 px-[15px] py-[10px]"
       >
         <div class="avatar placeholder">
           <div class="bg-neutral-focus w-24 rounded-full text-neutral-content">
-            <img src="@/assets/images/mobile-layout/avatar.svg" class="h-[60px] w-[60px]" />
+            <img src="@/assets/images/mobile/avatar.svg" class="h-[60px] w-[60px]" />
           </div>
         </div>
         <div class="mt-2 text-xl font-bold text-main-400">{{ authStore.userInfo.username }}</div>
@@ -58,7 +59,9 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <ul class="menu-list text-[1rem] text-white">
+      <ul
+        class="text-[1rem] text-white [&>li]:mt-0 [&>li]:flex [&>li]:flex-row [&>li]:items-center [&>li]:justify-start [&>li]:border-b [&>li]:border-b-[#383838] [&>li]:px-5 [&>li]:py-2 [&>li]:font-semibold"
+      >
         <li>{{ $t('gameNav.gameResults') }}</li>
         <li>{{ $t('lobbyNav.reports') }}</li>
         <li>{{ $t('lobbyNav.ledger') }}</li>
@@ -66,20 +69,20 @@ onUnmounted(() => {
         <li>{{ $t('lobbyNav.announcements') }}</li>
         <li>{{ $t('lobbyNav.personalInfo') }}</li>
         <li>
-          <label for="super-lottery-drawer" aria-label="close sidebar">
-            <img src="@/assets/images/mobile-layout/switch-lang.svg" class="h-5 w-5" />
+          <label for="super-lottery-drawer" aria-label="close sidebar" class="w-full p-0">
+            <img src="@/assets/images/mobile/switch-lang.svg" class="mr-2 h-5 w-5 p-0" />
             {{ $t('lobbyNav.switchLanguage') }}
           </label>
         </li>
         <li>
-          <label for="super-lottery-drawer" aria-label="close sidebar">
-            <img src="@/assets/images/mobile-layout/switch-mobile.svg" class="h-5 w-5" />
+          <label for="super-lottery-drawer" aria-label="close sidebar" class="w-full p-0">
+            <img src="@/assets/images/mobile/switch-mobile.svg" class="mr-2 h-5 w-5 p-0" />
             {{ $t('lobbyNav.switchMobile') }}
           </label>
         </li>
         <li @click="handleLogout">
-          <label for="super-lottery-drawer" aria-label="close sidebar">
-            <img src="@/assets/images/mobile-layout/mobile-logout.svg" class="h-5 w-5" />
+          <label for="super-lottery-drawer" aria-label="close sidebar" class="w-full p-0">
+            <img src="@/assets/images/mobile/mobile-logout.svg" class="mr-2 h-5 w-5 p-0" />
             {{ $t('topNav.logout') }}
           </label>
         </li>
@@ -87,26 +90,3 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
-
-<style lang="scss" scoped>
-.menu-list {
-  li {
-    border-bottom: 1px solid #383838;
-    padding: 8px 20px;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    font-weight: 600;
-    margin-top: 0px !important;
-    label {
-      width: 100%;
-      padding: 0;
-    }
-    img {
-      padding: 0;
-      margin-right: 8px;
-    }
-  }
-}
-</style>

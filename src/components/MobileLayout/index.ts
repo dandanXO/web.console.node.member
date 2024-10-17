@@ -1,4 +1,4 @@
-import MobileSideBar from './MobileSideBar.vue'
-import MobileTopBar from './MobileTopBar.vue'
+import MobileDrawer from './MobileDrawer.vue'
+import MobileTopNav from './MobileTopNav.vue'
 
-export { MobileSideBar, MobileTopBar }
+export { MobileDrawer, MobileTopNav }
