@@ -18,7 +18,7 @@ const announcementText = ref(
 
       <label for="super-lottery-drawer" class="flex-1">
         <img
-          src="@/assets/images/mobile-menu.svg"
+          src="@/assets/images/mobile/mobile-menu.svg"
           class="label drawer-button ml-auto cursor-pointer"
         />
       </label>
