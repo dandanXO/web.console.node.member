@@ -58,7 +58,7 @@ const router = createRouter({
       name: 'game',
       components: {
         pc: () => import('../views/Game/GameView.vue'),
-        mobile: () => import('../views/Game/GameView.vue'),
+        mobile: () => import('../views/MobileGame/MobileGameView.vue'),
       },
       meta: {
         requiresAuth: true,
