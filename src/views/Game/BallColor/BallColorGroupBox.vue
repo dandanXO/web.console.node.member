@@ -9,10 +9,6 @@ const props = defineProps({
     type: String as () => BallColorType,
     required: true,
   },
-  ballIndex: {
-    type: Number,
-    required: true,
-  },
 })
 
 const { t } = useI18n()
@@ -79,7 +75,7 @@ const groups: Array<
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <BallColorInput :betItem="betItem" :ballColor="ballColor" :ballIndex="ballIndex" />
+          <BallColorInput :betItem="betItem" :ballColor="ballColor" />
         </div>
         <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>

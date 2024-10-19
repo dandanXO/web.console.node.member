@@ -43,9 +43,9 @@ onBeforeUnmount(() => {
       <div class="flex flex-col">
         <NumberPickerTabs v-model="tabIndex" :tabList="tabs" />
         <div class="flex gap-4 rounded-b-[20px] bg-white px-8 pb-12 pt-8">
-          <BallColorGroupBox :ballColor="BallColorType.blue" :ballIndex="tabIndex" />
-          <BallColorGroupBox :ballColor="BallColorType.red" :ballIndex="tabIndex" />
-          <BallColorGroupBox :ballColor="BallColorType.green" :ballIndex="tabIndex" />
+          <BallColorGroupBox :ballColor="BallColorType.blue" />
+          <BallColorGroupBox :ballColor="BallColorType.red" />
+          <BallColorGroupBox :ballColor="BallColorType.green" />
         </div>
       </div>
     </div>

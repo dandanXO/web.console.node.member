@@ -7,7 +7,6 @@ import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
 interface Props {
-  ballIndex: number
   ballColor: BallColorType
   betItem: {
     label: string
@@ -33,7 +32,7 @@ const isLocked = computed<boolean>(
 )
 
 const betUnits = computed(() => (betType: BallColorBetType) => {
-  const units = ballColorBetsMap.value.get(`${props.ballColor}-${props.ballIndex}-${betType}`)
+  const units = ballColorBetsMap.value.get(`${props.ballColor}-${betType}`)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
@@ -42,7 +41,6 @@ const betUnits = computed(() => (betType: BallColorBetType) => {
 const handleInput = (e: Event, betType: BallColorBetType) => {
   updateBallColorBet({
     ballColor: props.ballColor,
-    ballIndex: props.ballIndex,
     betType,
     units: +(e.target as HTMLInputElement).value,
   })
@@ -56,7 +54,6 @@ const handleInputFocus = (betType: BallColorBetType) => {
 const handleChipClick = (chip: number) => {
   incrementBallColorBet({
     ballColor: props.ballColor,
-    ballIndex: props.ballIndex,
     betType: currentBetType.value,
     incrementUnits: chip,
   })
