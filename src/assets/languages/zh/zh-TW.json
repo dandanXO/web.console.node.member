@@ -100,7 +100,7 @@
     "nthBall": "第 {number} 球",
     "tema": "特碼",
     "betTypeTitle": "球色號碼 / 種類對照",
-    "cancel": "取消",
+    "clearAll": "清除全部",
     "submitBet": "送出注單"
   },
   "footer": {
