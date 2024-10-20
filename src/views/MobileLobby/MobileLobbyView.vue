@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import MobileLobbyBanner from './MobileLobbyBanner.vue'
 import MobileGameList from './MobileGameList.vue'
+import MobileTopNav from '@/components/MobileTopNav/MobileTopNav.vue'
 </script>
 
 <template>
-  <div class="lobby-bg flex w-full flex-1 flex-col items-center pb-[100px]">
-    <div class="overlay"></div>
+  <div class="lobby-bg flex h-[100vh] w-full flex-1 flex-col items-center pb-[100px]">
+    <div class="overlay" />
+    <MobileTopNav v-show="!$route.meta.hideNavbar" />
     <MobileLobbyBanner />
     <MobileGameList />
   </div>
