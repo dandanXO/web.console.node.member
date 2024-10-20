@@ -41,7 +41,12 @@ const handleGoAward = () => {
 
 watch(selectedGameIndex, (newIndex) => {
   console.log(newIndex)
-  // TODO: 取得 gameId 並跳轉至相關遊戲頁面
+  router.push({
+    name: 'game',
+    params: {
+      gameId: gameOptions.value[newIndex].value,
+    },
+  })
 })
 
 watch(
