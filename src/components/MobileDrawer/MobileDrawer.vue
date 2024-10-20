@@ -86,7 +86,6 @@ watch(
 onMounted(() => {
   updateTime()
   timer = setInterval(updateTime, 1000)
-  console.log(route.name)
 })
 
 onUnmounted(() => {
