@@ -51,7 +51,8 @@
     "opened": "已開盤",
     "closed": "已關盤",
     "tillOpen": "距開盤",
-    "tillClose": "距關盤"
+    "tillClose": "距關盤",
+    "gameReportConnect": "介接遊戲報表"
   },
   "play": {
     "QUANCHE": "全車",

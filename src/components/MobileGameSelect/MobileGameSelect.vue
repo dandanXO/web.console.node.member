@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+
+const props = defineProps<{
+  options: { label: string; value: string }[]
+}>()
+
+const selectedIndex = defineModel<number>('selectedIndex', { default: 0 })
+
+const isOpen = ref(false)
+
+// 计算当前选中的选项
+const selectedOption = computed(() => props.options[selectedIndex.value])
+
+const toggleDropdown = () => {
+  isOpen.value = !isOpen.value
+}
+
+const selectOption = (index: number) => {
+  selectedIndex.value = index
+  isOpen.value = false
+}
+</script>
+
+<template>
+  <div class="relative">
+    <div
+      @click="toggleDropdown"
+      class="select-bg text-md border-1 select-bordered flex w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[4px] pl-[12px]"
+    >
+      {{ selectedOption?.label || '請選擇' }}
+      <div
+        class="z-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E] text-[#83B4FF]"
+      >
+        <img
+          src="@/assets/images/mobile/arrow-down.svg"
+          class="h-[14px] w-[14px] transform transition-transform duration-300"
+          :class="{ 'rotate-180': isOpen }"
+        />
+      </div>
+    </div>
+    <transition name="dropdown">
+      <div
+        v-if="isOpen"
+        class="absolute left-0 top-full z-10 mt-1 w-full rounded-lg bg-[#2e2e2e] shadow-lg"
+      >
+        <div
+          v-for="(option, index) in options"
+          :key="option.value"
+          @click="selectOption(index)"
+          class="cursor-pointer p-2 hover:bg-[#3e3e3e]"
+        >
+          {{ option.label }}
+        </div>
+      </div>
+    </transition>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.select-bg {
+  background-color: rgba(0, 0, 0, 0.19);
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition: all 0.3s ease;
+}
+
+.dropdown-enter-from,
+.dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+</style>
