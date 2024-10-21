@@ -20,6 +20,7 @@ const tabs = [
   { id: 7, title: t('ballColor.nthBall', { number: 6 }), value: 6 },
 ]
 
+// TODO: This ref will be moved to BallColor store in the future
 const tabIndex = ref(0)
 
 const gameStore = useGameStore()
