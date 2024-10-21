@@ -76,7 +76,7 @@ const isLocked = computed<boolean>(() => {
 })
 
 // TODO: 從後端取得被特殊標記的球號
-const isTagged = computed(() => props.number === 2)
+const isMarked = computed(() => props.number === 2)
 
 const ballBgColor = computed<string>(() => {
   if (ballColorSets.red.has(props.number)) {
@@ -119,7 +119,7 @@ const handleToggleNumber = (idx: number) => {
   <MobileNumberPicker
     :rate="rate"
     :locked="isLocked"
-    :tagged="isTagged"
+    :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"
     :ball-class="ballClass"

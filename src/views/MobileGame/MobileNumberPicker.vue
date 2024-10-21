@@ -3,7 +3,7 @@ interface Props {
   rate: string
   number: string
   locked?: boolean
-  tagged?: boolean
+  marked?: boolean
   selected?: boolean
   ballClass?: string | Record<string, boolean> | Array<string | Record<string, boolean>>
   rateClass?: string | Record<string, boolean> | Array<string | Record<string, boolean>>
@@ -22,7 +22,7 @@ defineProps<Props>()
       {{ number }}
 
       <div
-        v-if="tagged"
+        v-if="marked"
         class="absolute bottom-0 left-1/2 h-[7px] w-[7px] -translate-x-1/2 translate-y-1 rounded-full bg-[#FBCC2D]"
       ></div>
     </div>
