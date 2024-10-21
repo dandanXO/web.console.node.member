@@ -5,6 +5,7 @@ import { useGameStore } from '@/stores'
 import MobileGameNavbar from './MobileGameNavbar.vue'
 import MobileGameMarquee from './MobileGameMarquee.vue'
 import MobileSpanResultsSwitcher from './MobileSpanResultsSwitcher.vue'
+import MobilePlayNavbar from './MobilePlayNavbar.vue'
 import MobileGameDashboard from './MobileGameDashboard.vue'
 
 const gameStore = useGameStore()
@@ -28,6 +29,10 @@ onMounted(() => {
     <MobileGameNavbar />
     <MobileGameMarquee />
     <MobileSpanResultsSwitcher />
-    <MobileGameDashboard />
+
+    <div class="w-full flex-1 overflow-y-auto">
+      <MobilePlayNavbar />
+      <MobileGameDashboard />
+    </div>
   </div>
 </template>
