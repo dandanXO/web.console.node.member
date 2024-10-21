@@ -60,6 +60,11 @@
     "gameResults": "開獎結果",
     "span": "期"
   },
+  "quancheNav": {
+    "numbers": "號碼",
+    "shuangmian": "雙面",
+    "express": "快選"
+  },
   "zodiac": {
     "dragon": "龍",
     "rabbit": "兔",

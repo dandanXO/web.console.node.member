@@ -10,7 +10,7 @@ const navId = defineModel()
       :class="{ 'tab-active': navId === 'numbers' }"
       @click="navId = 'numbers'"
     >
-      號碼
+      {{ $t('quancheNav.numbers') }}
     </a>
     <a
       role="tab"
@@ -18,7 +18,7 @@ const navId = defineModel()
       :class="{ 'tab-active': navId === 'shuangmian' }"
       @click="navId = 'shuangmian'"
     >
-      雙面
+      {{ $t('quancheNav.shuangmian') }}
     </a>
     <a
       role="tab"
@@ -26,7 +26,7 @@ const navId = defineModel()
       :class="{ 'tab-active': navId === 'express' }"
       @click="navId = 'express'"
     >
-      快選
+      {{ $t('quancheNav.express') }}
     </a>
   </div>
 </template>
