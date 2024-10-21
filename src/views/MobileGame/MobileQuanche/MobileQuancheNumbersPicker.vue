@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import MobileNumberPicker from '../MobileNumberPicker.vue'
+import MobileQuancheNumberPicker from './MobileQuancheNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
@@ -22,7 +22,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :key="index"
       class="flex items-center justify-center text-white"
     >
-      <MobileNumberPicker :number="index" />
+      <MobileQuancheNumberPicker :number="index" />
     </div>
   </div>
 </template>
