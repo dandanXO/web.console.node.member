@@ -99,7 +99,7 @@ onUnmounted(() => {
     <div class="menu min-h-full w-[70%] min-w-[250px] bg-[#494949] p-0 text-base-content">
       <div class="flex items-center justify-center py-[10px] text-[#D2D2D2]">
         <img src="@/assets/images/mobile/clock.svg" class="mr-2 h-4 w-4" />
-        <span class="text-[14px] text-[#D2D2D2]">{{ currentTime }}</span>
+        <span class="text-[14px] font-semibold text-[#D2D2D2]">{{ currentTime }}</span>
       </div>
 
       <div

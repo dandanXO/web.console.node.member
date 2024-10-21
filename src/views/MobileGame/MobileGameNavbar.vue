@@ -17,6 +17,8 @@ const gameOptions = computed(() =>
   })),
 )
 
+console.log(gameStore.gameInfoList)
+
 const selectedGameIndex = ref(0)
 
 const handleGoHome = () => {
@@ -40,7 +42,8 @@ const handleGoAward = () => {
 }
 
 watch(selectedGameIndex, (newIndex) => {
-  console.log(newIndex)
+  if (!gameOptions.value[newIndex]) return
+
   router.push({
     name: 'game',
     params: {

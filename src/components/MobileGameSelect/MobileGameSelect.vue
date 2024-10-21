@@ -26,7 +26,7 @@ const selectOption = (index: number) => {
   <div class="relative">
     <div
       @click="toggleDropdown"
-      class="select-bg text-md border-1 select-bordered flex w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[4px] pl-[12px]"
+      class="select-bg text-md border-1 select-bordered flex w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[4px] pl-[12px] font-bold"
     >
       {{ selectedOption?.label || '' }}
       <div
