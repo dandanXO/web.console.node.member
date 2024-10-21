@@ -1,7 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+
+import MobileQuancheNavbar from './MobileQuancheNavbar.vue'
+
+const quancheNavId = ref('numbers') // TODO: add enum
+</script>
 
 <template>
-  <div>
-    <div v-for="i in 100" :key="i">全車</div>
-  </div>
+  <MobileQuancheNavbar v-model="quancheNavId" />
 </template>
