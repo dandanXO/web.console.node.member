@@ -7,6 +7,14 @@
     "loginFailedToast": "登入失敗"
   },
   "topNav": {
+    "betAmount": "下注金額",
+    "remainAllowance": "剩餘額度",
+    "maxBet": "單筆上限",
+    "minBet": "單筆下限",
+    "totalAllowance": "總額度",
+    "packageAllowance": "套餐額度",
+    "gameAllowance": "遊戲額度",
+    "deposit": "押金",
     "logout": "登出",
     "announcements": "最新公告"
   },
@@ -20,8 +28,6 @@
     "totalAllowance": "總額度",
     "usedAllowance": "已使用",
     "usedAllowanceShort": "已用",
-    "packageAllowance": "套餐額度",
-    "deposit": "押金",
     "gameAllowance": "遊戲額度",
     "switchLanguage": "語系切換",
     "switchMobile": "切換手機版",
