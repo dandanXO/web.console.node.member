@@ -13,7 +13,7 @@ const tabIds = [QuancheNavId.numbers, QuancheNavId.shuangmian, QuancheNavId.expr
   >
     <a
       role="tab"
-      class="tab h-[29px] font-noto-sans-tc text-[15px] font-medium text-bw-200"
+      class="tab h-[29px] gap-[3px] font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           navId === tabId,
@@ -22,7 +22,12 @@ const tabIds = [QuancheNavId.numbers, QuancheNavId.shuangmian, QuancheNavId.expr
       v-for="tabId in tabIds"
       :key="tabId"
     >
-      {{ $t(`quancheNav.${tabId}`) }}
+      <span>{{ $t(`quancheNav.${tabId}`) }}</span>
+      <img
+        v-if="tabId === QuancheNavId.express"
+        class="mt-px"
+        src="@/assets/images/expand-icon.svg"
+      />
     </a>
   </div>
 </template>
