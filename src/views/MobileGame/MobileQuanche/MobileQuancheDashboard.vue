@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import { QuancheNavId } from '@/types'
 import MobileQuancheNavbar from './MobileQuancheNavbar.vue'
 import MobileQuancheNumberPickers from './MobileQuancheNumberPickers.vue'
 
-const quancheNavId = ref('numbers') // TODO: add enum
+const quancheNavId = ref(QuancheNavId.numbers)
 </script>
 
 <template>

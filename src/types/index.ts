@@ -528,3 +528,9 @@ export interface ColorCategory {
     smallEven: number[]
   }
 }
+
+export enum QuancheNavId {
+  numbers = 'numbers',
+  shuangmian = 'shuangmian',
+  express = 'express',
+}
