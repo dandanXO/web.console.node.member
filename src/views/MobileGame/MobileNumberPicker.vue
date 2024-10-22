@@ -5,8 +5,8 @@ interface Props {
   locked?: boolean
   marked?: boolean
   selected?: boolean
-  ballClass?: string | Record<string, boolean> | Array<string | Record<string, boolean>>
-  rateClass?: string | Record<string, boolean> | Array<string | Record<string, boolean>>
+  ballClass?: ClassValue
+  rateClass?: ClassValue
 }
 
 defineProps<Props>()
