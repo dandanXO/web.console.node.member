@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps<{
   options: { label: string; value: string }[]
@@ -9,7 +9,6 @@ const selectedIndex = defineModel<number>('selectedIndex', { default: 0 })
 
 const isOpen = ref(false)
 
-// 计算当前选中的选项
 const selectedOption = computed(() => props.options[selectedIndex.value])
 
 const toggleDropdown = () => {
@@ -20,17 +19,33 @@ const selectOption = (index: number) => {
   selectedIndex.value = index
   isOpen.value = false
 }
+
+const dropdownRef = ref<HTMLElement | null>(null)
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
+    isOpen.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <template>
-  <div class="relative">
+  <div class="relative" ref="dropdownRef">
     <div
       @click="toggleDropdown"
-      class="select-bg text-md border-1 select-bordered flex w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[4px] pl-[12px] font-bold"
+      class="select-bg text-md border-1 select-bordered flex min-w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[2px] pl-[12px] font-bold"
     >
-      {{ selectedOption?.label || '' }}
+      {{ selectedOption?.label || '---' }}
       <div
-        class="z-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E] text-[#83B4FF]"
+        class="z-1 ml-[10px] mr-[5px] flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E] text-[#83B4FF]"
       >
         <img
           src="@/assets/images/mobile/arrow-down.svg"

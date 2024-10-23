@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
@@ -7,19 +7,16 @@ import MobileGameSelect from '@/components/MobileGameSelect'
 import { useGameStore } from '@/stores'
 
 const gameStore = useGameStore()
-const { currentGameId } = storeToRefs(gameStore)
+const { currentGameId, gameInfoList } = storeToRefs(gameStore)
 const router = useRouter()
+const selectedGameIndex = ref(0)
 
 const gameOptions = computed(() =>
-  gameStore.gameInfoList.map((game) => ({
+  gameInfoList.value.map((game) => ({
     label: game.name,
     value: game.id,
   })),
 )
-
-console.log(gameStore.gameInfoList)
-
-const selectedGameIndex = ref(0)
 
 const handleGoHome = () => {
   router.push({
@@ -41,9 +38,20 @@ const handleGoAward = () => {
   })
 }
 
-watch(selectedGameIndex, (newIndex) => {
-  if (!gameOptions.value[newIndex]) return
+watch(
+  () => [currentGameId, gameOptions],
+  ([newGameId, newGameOptions]) => {
+    selectedGameIndex.value = newGameOptions.value.findIndex(
+      (option: { value: string }) => option.value === (newGameId.value as string),
+    )
+  },
+  {
+    immediate: true,
+    deep: true,
+  },
+)
 
+watch(selectedGameIndex, (newIndex) => {
   router.push({
     name: 'game',
     params: {
@@ -52,17 +60,9 @@ watch(selectedGameIndex, (newIndex) => {
   })
 })
 
-watch(
-  () => currentGameId,
-  (newGameId) => {
-    selectedGameIndex.value = gameOptions.value.findIndex(
-      (option) => option.value === (newGameId.value as string),
-    )
-  },
-  {
-    immediate: true,
-  },
-)
+onMounted(() => {
+  gameStore.getGamesFromWs()
+})
 </script>
 
 <template>
