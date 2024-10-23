@@ -7,6 +7,7 @@ import { useGameStore } from '@/stores'
 import { BallColorType } from '@/types'
 import BallColorGroupBox from './BallColorGroupBox.vue'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
+import BetActions from '@/components/BetActions'
 
 const { t } = useI18n()
 
@@ -27,6 +28,14 @@ const gameStore = useGameStore()
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const { clearBallColorBets } = gameStore
 
+const handleClearBallColorBets = () => {
+  clearBallColorBets()
+}
+
+const handleTestConfirmBet = () => {
+  console.log('handleTestConfirmBet')
+}
+
 onBeforeUnmount(() => {
   clearBallColorBets()
 })
@@ -43,10 +52,18 @@ onBeforeUnmount(() => {
     <div class="flex">
       <div class="flex flex-col">
         <NumberPickerTabs v-model="tabIndex" :tabList="tabs" />
-        <div class="flex gap-4 rounded-b-[20px] bg-white px-8 pb-12 pt-8">
-          <BallColorGroupBox :ballColor="BallColorType.blue" />
-          <BallColorGroupBox :ballColor="BallColorType.red" />
-          <BallColorGroupBox :ballColor="BallColorType.green" />
+
+        <div class="flex flex-col rounded-b-[20px] bg-white">
+          <div class="flex gap-4 px-[20px] py-[22px]">
+            <BallColorGroupBox :ballColor="BallColorType.blue" />
+            <BallColorGroupBox :ballColor="BallColorType.red" />
+            <BallColorGroupBox :ballColor="BallColorType.green" />
+          </div>
+          <div
+            class="flex h-[40px] items-center justify-end rounded-b-[20px] bg-bw-100 px-[15px] py-[8px]"
+          >
+            <BetActions @clearAll="handleClearBallColorBets" @placeBet="handleTestConfirmBet" />
+          </div>
         </div>
       </div>
     </div>
