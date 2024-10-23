@@ -62,14 +62,14 @@ const groups: Array<
 
 <template>
   <div
-    class="flex w-[355px] flex-col rounded-lg border bg-base-100 px-2.5 py-2.5"
+    class="flex w-[355px] flex-col rounded-lg border bg-base-100 px-[10px] pt-[10px]"
     :class="boxClass"
   >
     <template v-for="(group, groupIndex) in groups">
       <div
         v-for="(betItem, betIndex) in group"
         :key="`${betItem.label}-${betIndex}`"
-        class="flex items-center justify-between px-2.5 py-2.5"
+        class="my-[10px] flex items-center justify-between px-[15px] pb-[10px]"
       >
         <span class="min-w-[56px]" :class="textColorClass">
           {{ ballColorText }}{{ betItem.label }}
@@ -79,7 +79,11 @@ const groups: Array<
         </div>
         <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>
-      <hr v-if="groupIndex !== groups.length - 1" :key="groupIndex" class="my-2 border-gray-300" />
+      <div
+        v-if="groupIndex !== groups.length - 1"
+        :key="groupIndex"
+        class="mb-[10px] h-[1px] bg-gray-300"
+      />
     </template>
   </div>
 </template>

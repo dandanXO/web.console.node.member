@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { ballColorSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
-import BallColorTypeList from './BallColorTypeList.vue'
 import type { ColorCategory } from '@/types'
+import BetActions from '@/components/BetActions'
+import { useGameStore } from '@/stores'
+import BallColorTypeList from './BallColorTypeList.vue'
+
+const gameStore = useGameStore()
+const { clearBallColorBets } = gameStore
 
 const colorCategories: Record<string, ColorCategory> = {
   blue: {
@@ -58,6 +63,14 @@ const colorCategories: Record<string, ColorCategory> = {
     },
   },
 }
+
+const handleClearBallColorBets = () => {
+  clearBallColorBets()
+}
+
+const handleTestConfirmBet = () => {
+  console.log('handleTestConfirmBet')
+}
 </script>
 <template>
   <div class="min-w-[250px] font-noto-sans-tc text-txt-base">
@@ -67,7 +80,7 @@ const colorCategories: Record<string, ColorCategory> = {
       </span>
     </div>
     <div class="overflow-hidden rounded-b-[20px] bg-bw-100 shadow-md">
-      <div class="base max-h-[608px] overflow-y-auto bg-white p-4">
+      <div class="base max-h-[607px] overflow-y-auto bg-white p-4">
         <div class="space-y-4">
           <div v-for="(color, colorKey) in colorCategories" :key="colorKey">
             <h2 class="mb-2 font-bold" :class="`text-wave-${colorKey}`">
@@ -92,15 +105,13 @@ const colorCategories: Record<string, ColorCategory> = {
       </div>
 
       <!-- 按钮 -->
-      <div class="flex items-center justify-center bg-bw-100 p-2">
-        <button
-          class="tex-white mr-2 rounded-full bg-bw-300 px-4 py-1 text-sm font-bold text-white"
-        >
-          {{ $t('ballColor.cancel') }}
-        </button>
-        <button class="rounded-full bg-main-700 px-4 py-1 text-sm font-bold text-white">
-          {{ $t('ballColor.submitBet') }}
-        </button>
+      <div class="flex items-center justify-center bg-bw-100 px-[10px] py-[8px]">
+        <BetActions
+          @clearAll="handleClearBallColorBets"
+          @placeBet="handleTestConfirmBet"
+          clearAllClass="w-[102px]"
+          placeBetClass="w-[102px]"
+        />
       </div>
     </div>
   </div>
