@@ -29,7 +29,10 @@ onMounted(() => {
     <MobileGameNavbar />
     <MobileGameMarquee />
     <MobileSpanResultsSwitcher />
-    <MobilePlayNavbar />
-    <MobileGameDashboard />
+
+    <div class="w-full flex-1 overflow-y-auto">
+      <MobilePlayNavbar />
+      <MobileGameDashboard />
+    </div>
   </div>
 </template>

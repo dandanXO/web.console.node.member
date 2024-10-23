@@ -1,7 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+
+import { QuancheNavId } from '@/types'
+import MobileQuancheNavbar from './MobileQuancheNavbar.vue'
+import MobileQuancheNumberPickers from './MobileQuancheNumberPickers.vue'
+
+const quancheNavId = ref(QuancheNavId.numbers)
+</script>
 
 <template>
-  <div>
-    <div v-for="i in 100" :key="i">全車</div>
-  </div>
+  <MobileQuancheNavbar v-model="quancheNavId" />
+  <MobileQuancheNumberPickers />
 </template>
