@@ -7,7 +7,7 @@ const socketStore = useSocketStore()
 </script>
 
 <template>
-  <div class="drawer drawer-end flex w-[100vw] flex-col">
+  <div class="mobile-layout drawer drawer-end flex w-[100vw] flex-col">
     <div class="drawer-content">
       <!-- NOTE: 這個Drawer Id是要控制Sidebar的開啟與關閉 -->
       <input id="super-lottery-drawer" type="checkbox" class="drawer-toggle" />

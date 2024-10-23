@@ -7,7 +7,7 @@ import MobileTopNav from '@/components/MobileTopNav/MobileTopNav.vue'
 <template>
   <div class="lobby-bg flex min-h-screen w-full flex-1 flex-col items-center pb-[100px]">
     <div class="overlay" />
-    <MobileTopNav v-show="!$route.meta.hideNavbar" />
+    <MobileTopNav />
     <MobileLobbyBanner />
     <MobileGameList />
   </div>

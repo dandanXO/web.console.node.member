@@ -94,9 +94,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="drawer-side z-20">
+  <div class="drawer-side z-20 font-noto-sans-tc">
     <label for="super-lottery-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
-    <div class="menu min-h-full w-[70%] min-w-[250px] bg-[#494949] p-0 text-base-content">
+    <div class="menu min-h-full w-[67%] min-w-[250px] bg-[#494949] p-0 text-base-content">
       <div class="flex items-center justify-center py-[10px] text-[#D2D2D2]">
         <img src="@/assets/images/mobile/clock.svg" class="mr-2 h-4 w-4" />
         <span class="text-[14px] font-semibold text-[#D2D2D2]">{{ currentTime }}</span>
@@ -106,26 +106,30 @@ onUnmounted(() => {
         v-if="authStore.userInfo"
         class="flex flex-col items-center border-b border-b-[#646464] bg-bw-800 px-[15px] py-[10px]"
       >
-        <div class="avatar placeholder">
-          <div class="bg-neutral-focus w-24 rounded-full text-neutral-content">
-            <img src="@/assets/images/mobile/avatar.svg" class="h-[60px] w-[60px]" />
-          </div>
+        <div class="mb-[8px] flex w-full items-center justify-center">
+          <img
+            src="@/assets/images/mobile/avatar.svg"
+            class="bg-neutral-focus h-[60px] w-[60px] rounded-full text-neutral-content"
+          />
         </div>
-        <div class="mt-2 text-xl font-bold text-main-400">{{ authStore.userInfo.username }}</div>
-        <div class="text-sm text-[#D2D2D2]">[{{ authStore.userInfo.name }}]</div>
+        <div class="mb-[10px] h-[40px]">
+          <div class="mt-2 text-sm font-bold text-main-400">{{ authStore.userInfo.username }}</div>
+          <div class="text-sm text-[#D2D2D2]">[{{ authStore.userInfo.name }}]</div>
+        </div>
+
         <div class="mt-2 flex w-full text-sm">
           <span class="text-[#D2D2D2]">{{ $t('lobbyNav.gameAllowance') }}</span>
 
           <div class="ml-auto">
-            <span class="text-main-400">{{ usedTotalAllowance }}</span>
+            <span class="font-semibold text-main-400">{{ usedTotalAllowance }}</span>
             <span class="mx-2 text-[#83B4FF]">/</span>
-            <span class="mr-auto text-[#83B4FF]">{{ totalAllowance }}</span>
+            <span class="mr-auto font-semibold text-[#83B4FF]">{{ totalAllowance }}</span>
           </div>
         </div>
       </div>
 
       <ul
-        class="text-[1rem] text-white [&>li]:mt-0 [&>li]:flex [&>li]:flex-row [&>li]:items-center [&>li]:justify-start [&>li]:border-b [&>li]:border-b-[#383838] [&>li]:px-5 [&>li]:py-2 [&>li]:font-semibold"
+        class="text-md text-white [&>li]:mt-0 [&>li]:flex [&>li]:flex-row [&>li]:items-center [&>li]:justify-start [&>li]:border-b [&>li]:border-b-[#383838] [&>li]:px-[8px] [&>li]:pl-[20px] [&>li]:font-semibold"
       >
         <template v-if="currentRouteName === 'lobby'">
           <li
