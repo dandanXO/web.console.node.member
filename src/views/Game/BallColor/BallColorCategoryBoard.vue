@@ -105,8 +105,13 @@ const handleTestConfirmBet = () => {
       </div>
 
       <!-- 按钮 -->
-      <div class="flex h-[40px] items-center justify-center bg-bw-100 px-[10px] py-[8px]">
-        <BetActions @clearAll="handleClearBallColorBets" @placeBet="handleTestConfirmBet" />
+      <div class="flex items-center justify-center bg-bw-100 px-[10px] py-[8px]">
+        <BetActions
+          @clearAll="handleClearBallColorBets"
+          @placeBet="handleTestConfirmBet"
+          clearAllClass="w-[102px]"
+          placeBetClass="w-[102px]"
+        />
       </div>
     </div>
   </div>

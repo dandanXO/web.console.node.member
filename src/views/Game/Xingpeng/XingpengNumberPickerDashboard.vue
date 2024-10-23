@@ -3,6 +3,7 @@ import { onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
+import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
 import XingpengNav from './XingpengNav.vue'
 import XingpengNumberPickers from './XingpengNumberPickers.vue'
@@ -53,22 +54,8 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Buttons -->
-        <div
-          class="flex items-center justify-end gap-[5px] rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]"
-        >
-          <button
-            class="btn h-6 min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
-            @click="handleClearNumberPickers"
-          >
-            {{ $t('numberPickerDashboard.clearAll') }}
-          </button>
-
-          <button
-            class="btn btn-primary h-6 min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
-            @click="handleTestConfirmBet"
-          >
-            {{ $t('numberPickerDashboard.placeBet') }}
-          </button>
+        <div class="flex items-center justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
+          <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
         </div>
       </div>
     </div>

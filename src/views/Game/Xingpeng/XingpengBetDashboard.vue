@@ -9,6 +9,7 @@ import { padLeadingZero } from '@/utils/numbers'
 import { xingpengPlays } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
+import BetActions from '@/components/BetActions/'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
 import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
@@ -125,19 +126,12 @@ onMounted(() => {
     <div
       class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
-      <button
-        class="btn h-fit min-h-6 w-[102px] rounded-full border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
-        @click="handleClearBetAmounts"
-      >
-        {{ $t('shuangmianDashboard.clearAll') }}
-      </button>
-
-      <button
-        class="btn btn-primary h-6 min-h-fit w-[102px] rounded-full px-[12px] py-[4px] text-[13px] font-[700] text-white"
-        @click="handleTestConfirmBet"
-      >
-        {{ $t('shuangmianDashboard.sendBets') }}
-      </button>
+      <BetActions
+        @clearAll="handleClearBetAmounts"
+        @placeBet="handleTestConfirmBet"
+        clearAllClass="w-[102px]"
+        placeBetClass="w-[102px]"
+      />
     </div>
 
     <BetConfirmModal

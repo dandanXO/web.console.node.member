@@ -1,29 +1,33 @@
 <script setup lang="ts">
-const props = defineProps<{
-  onClearAll: () => void
-  onPlaceBet: () => void
+defineProps<{
+  clearAllClass?: ClassValue
+  placeBetClass?: ClassValue
 }>()
 
+const emit = defineEmits(['clearAll', 'placeBet'])
+
 const handleClearAll = () => {
-  props.onClearAll()
+  emit('clearAll')
 }
 
 const handlePlaceBet = () => {
-  props.onPlaceBet()
+  emit('placeBet')
 }
 </script>
 
 <template>
-  <div class="flex items-center justify-center gap-[5px]">
+  <div class="flex items-center justify-center gap-[5px]" :class="clearAllClass">
     <button
-      class="btn h-6 min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] text-white hover:bg-txt-card-tit"
+      class="btn h-6 min-h-fit rounded-[100px] border-none bg-[#666] px-[12px] py-[4px] text-[13px] font-[700] leading-tight text-white hover:bg-txt-card-tit"
+      :class="clearAllClass"
       @click="handleClearAll"
     >
       {{ $t('numberPickerDashboard.clearAll') }}
     </button>
 
     <button
-      class="btn btn-primary h-6 min-h-fit rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
+      class="btn btn-primary h-6 min-h-fit rounded-[100px] border-none px-[12px] py-[4px] text-[13px] font-[700] leading-tight text-white"
+      :class="placeBetClass"
       @click="handlePlaceBet"
     >
       {{ $t('numberPickerDashboard.placeBet') }}
