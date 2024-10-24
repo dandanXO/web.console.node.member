@@ -48,66 +48,6 @@ body {
   min-height: 100vh;
 }
 
-.mobile-layout {
-  font-size: 1rem;
-}
-
-.mobile-layout h1 {
-  font-size: 3rem;
-}
-
-.mobile-layout h2 {
-  font-size: 2.5rem;
-}
-
-.mobile-layout h3 {
-  font-size: 2rem;
-}
-
-.mobile-layout h4 {
-  font-size: 1.5rem;
-}
-
-.mobile-layout h5 {
-  font-size: 1.25rem;
-}
-
-.mobile-layout h6 {
-  font-size: 1rem;
-}
-
-.mobile-layout .text-xs {
-  font-size: 0.75rem;
-}
-
-.mobile-layout .text-sm {
-  font-size: 0.875rem;
-}
-
-.mobile-layout .text-md {
-  font-size: 1rem;
-}
-
-.mobile-layout .text-lg {
-  font-size: 1.5rem;
-}
-
-.mobile-layout .text-xl {
-  font-size: 2rem;
-}
-
-.mobile-layout .text-2xl {
-  font-size: 2.5rem;
-}
-
-.mobile-layout .text-3xl {
-  font-size: 3rem;
-}
-
-.mobile-layout .text-4xl {
-  font-size: 4rem;
-}
-
 /* Toast global styles overrides start */
 @media only screen and (min-width: 600px) {
   .Vue-Toastification__toast {

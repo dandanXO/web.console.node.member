@@ -3,9 +3,10 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { type GameInfo } from '@/types'
-const gameStore = useGameStore()
 
+const gameStore = useGameStore()
 const isOpen = ref(false)
+const dropdownRef = ref<HTMLElement | null>(null)
 
 const selectedOption = computed(() =>
   gameStore.gameInfoList.find((option) => option.id === gameStore.currentGameId),
@@ -19,8 +20,6 @@ const selectOption = (option: GameInfo) => {
   gameStore.currentGameId = option.id
   isOpen.value = false
 }
-
-const dropdownRef = ref<HTMLElement | null>(null)
 
 const handleClickOutside = (event: MouseEvent) => {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
