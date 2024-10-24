@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
@@ -7,16 +7,8 @@ import MobileGameSelect from '@/components/MobileGameSelect'
 import { useGameStore } from '@/stores'
 
 const gameStore = useGameStore()
-const { currentGameId, gameInfoList } = storeToRefs(gameStore)
+const { currentGameId } = storeToRefs(gameStore)
 const router = useRouter()
-const selectedGameIndex = ref(0)
-
-const gameOptions = computed(() =>
-  gameInfoList.value.map((game) => ({
-    label: game.name,
-    value: game.id,
-  })),
-)
 
 const handleGoHome = () => {
   router.push({
@@ -38,24 +30,11 @@ const handleGoAward = () => {
   })
 }
 
-watch(
-  () => [currentGameId, gameOptions],
-  ([newGameId, newGameOptions]) => {
-    selectedGameIndex.value = newGameOptions.value.findIndex(
-      (option: { value: string }) => option.value === (newGameId.value as string),
-    )
-  },
-  {
-    immediate: true,
-    deep: true,
-  },
-)
-
-watch(selectedGameIndex, (newIndex) => {
+watch(currentGameId, (newGameId) => {
   router.push({
     name: 'game',
     params: {
-      gameId: gameOptions.value[newIndex].value,
+      gameId: newGameId,
     },
   })
 })
@@ -82,7 +61,7 @@ onMounted(() => {
       />
     </div>
     <div class="flex justify-center">
-      <MobileGameSelect :options="gameOptions" v-model:selectedIndex="selectedGameIndex" />
+      <MobileGameSelect />
     </div>
     <div class="flex items-center">
       <img

@@ -1,22 +1,22 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
-const props = defineProps<{
-  options: { label: string; value: string }[]
-}>()
-
-const selectedIndex = defineModel<number>('selectedIndex', { default: 0 })
+import { useGameStore } from '@/stores'
+import { type GameInfo } from '@/types'
+const gameStore = useGameStore()
 
 const isOpen = ref(false)
 
-const selectedOption = computed(() => props.options[selectedIndex.value])
+const selectedOption = computed(() =>
+  gameStore.gameInfoList.find((option) => option.id === gameStore.currentGameId),
+)
 
 const toggleDropdown = () => {
   isOpen.value = !isOpen.value
 }
 
-const selectOption = (index: number) => {
-  selectedIndex.value = index
+const selectOption = (option: GameInfo) => {
+  gameStore.currentGameId = option.id
   isOpen.value = false
 }
 
@@ -43,7 +43,7 @@ onUnmounted(() => {
       @click="toggleDropdown"
       class="select-bg text-md border-1 select-bordered flex min-w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[2px] pl-[12px] font-bold"
     >
-      {{ selectedOption?.label || '---' }}
+      {{ selectedOption?.name || '---' }}
       <div
         class="z-1 ml-[10px] mr-[5px] flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E] text-[#83B4FF]"
       >
@@ -60,12 +60,12 @@ onUnmounted(() => {
         class="absolute left-0 top-full z-10 mt-1 w-full rounded-lg bg-[#2e2e2e] shadow-lg"
       >
         <div
-          v-for="(option, index) in options"
-          :key="option.value"
-          @click="selectOption(index)"
+          v-for="option in gameStore.gameInfoList"
+          :key="option.id"
+          @click="selectOption(option)"
           class="cursor-pointer p-2 hover:bg-[#3e3e3e]"
         >
-          {{ option.label }}
+          {{ option.name }}
         </div>
       </div>
     </transition>
