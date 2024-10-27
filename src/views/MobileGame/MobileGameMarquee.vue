@@ -1,6 +1,23 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Vue3Marquee } from 'vue3-marquee'
+
+const announcementTitle = ref('A24044 期')
+const announcementText = ref(
+  '樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元',
+)
+</script>
 
 <template>
-  <!-- TODO: 替換成 Vue3-Marquee -->
-  <marquee class="h-[25px] w-full bg-main-900 text-white">A24044 期｜2024-04-18 21:30:00</marquee>
+  <Vue3Marquee>
+    <div class="flex w-full items-center justify-start bg-main-900 px-6 py-1 text-[13px]">
+      <div class="font-arial text-[13px] font-bold text-[#FDFFAB]">
+        {{ announcementTitle }}
+      </div>
+
+      <div class="border-[#FFEC87 mx-[10px] h-[15px] border-r"></div>
+
+      <div class="font-arial text-[13px] font-bold text-white">{{ announcementText }}</div>
+    </div>
+  </Vue3Marquee>
 </template>
