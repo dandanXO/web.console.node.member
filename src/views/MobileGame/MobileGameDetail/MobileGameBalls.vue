@@ -29,9 +29,14 @@ defineProps<Props>()
       >
         <div
           :class="[
-            'flex items-center justify-center rounded-full border font-[arial]  font-bold text-white',
-            `bg-wave-${getBallColorByNumber(ball)} border-${getBallColorByNumber(ball)}`,
+            'flex items-center justify-center rounded-full border font-[arial] font-bold text-white',
+            `bg-wave-${getBallColorByNumber(ball)}`,
             !isDetailOpen ? 'h-[18px] w-[19px] text-[12px]' : ' h-[33px] w-[35px] text-[20px]',
+            {
+              'border-[#60b39f]': getBallColorByNumber(ball) === 'green',
+              'border-[#ff7171]': getBallColorByNumber(ball) === 'red',
+              'border-[#4a9bf9]': getBallColorByNumber(ball) === 'blue',
+            },
           ]"
         >
           {{ padLeadingZero(ball, 2) }}
@@ -42,7 +47,7 @@ defineProps<Props>()
       </div>
     </div>
     <div
-      class="mr-[10px] mt-[2px] w-[1px] bg-[#E8E8E8]"
+      class="mr-[10px] mt-[2px] w-[1px] bg-[#E8E8E8] opacity-30"
       :class="isDetailOpen ? 'h-[54px]' : 'mt-[1px] h-[18px]'"
     ></div>
     <div
@@ -53,8 +58,13 @@ defineProps<Props>()
         <div
           :class="[
             'flex items-center justify-center rounded-full border font-[arial] font-bold text-white',
-            `bg-wave-${getBallColorByNumber(ball)} border-${getBallColorByNumber(ball)}`,
+            `bg-wave-${getBallColorByNumber(ball)}`,
             !isDetailOpen ? 'h-[18px] w-[19px] text-[12px]' : ' h-[33px] w-[35px] text-[20px]',
+            {
+              'border-[#60b39f]': getBallColorByNumber(ball) === 'green',
+              'border-[#ff7171]': getBallColorByNumber(ball) === 'red',
+              'border-[#4a9bf9]': getBallColorByNumber(ball) === 'blue',
+            },
           ]"
         >
           {{ padLeadingZero(ball, 2) }}
@@ -66,17 +76,3 @@ defineProps<Props>()
     </div>
   </div>
 </template>
-
-<style lang="scss" scoped>
-.border-green {
-  border-color: #60b39f;
-}
-
-.border-red {
-  border-color: #ff7171;
-}
-
-.border-blue {
-  border-color: #4a9bf9;
-}
-</style>

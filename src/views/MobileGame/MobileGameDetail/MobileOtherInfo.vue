@@ -26,8 +26,8 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
   <div class="flex w-full items-center justify-center font-[noto-sans-tc] text-[12px] font-medium">
     <div class="flex w-full max-w-[315px]">
       <div class="flex px-2 text-[#707070]">
-        <div class="mr-1 text-white">
-          <span class="mr-1 font-bold">
+        <div class="mr-1">
+          <span class="mr-1 font-bold text-bw-200">
             {{ t('gameResults.sum') }}
           </span>
           <span>
@@ -43,10 +43,10 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
           {{ t(`gameResults.${isOdd ? 'odd' : 'even'}`) }}
         </div>
       </div>
-      <div class="mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8]"></div>
+      <div class="mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
       <div class="flex">
-        <div class="mr-1 text-white">
-          <span class="mr-1 font-bold">
+        <div class="mr-1">
+          <span class="mr-1 font-bold text-bw-200">
             {{ t('gameResults.taihao') }}
           </span>
           <span class="text-txt-attention-normal">{{
@@ -54,11 +54,11 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
           }}</span>
         </div>
       </div>
-      <div class="ml-[10px] mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8]"></div>
+      <div class="ml-[10px] mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
 
       <div class="flex">
         <div class="mr-1">
-          <span class="mr-1 font-bold text-white">{{ t('gameResults.tesan') }}</span>
+          <span class="mr-1 font-bold text-bw-200">{{ t('gameResults.tesan') }}</span>
           <span class="text-txt-attention-normal">{{
             props.spanInfo.result.tesan.map((item) => padLeadingZero(item, 2)).join(',')
           }}</span>

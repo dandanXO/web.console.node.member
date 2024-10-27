@@ -77,7 +77,7 @@ const currentResult = computed(() => dataSource[currentIndex.value])
 <template>
   <div class="flex w-full flex-col items-center justify-center font-[noto-sans-tc]">
     <div
-      v-if="isDetailOpen"
+      v-show="isDetailOpen"
       class="flex h-[35px] w-full items-center justify-between bg-gradient-to-b from-[#282828] to-[#191919] px-[10px]"
     >
       <img
@@ -86,9 +86,9 @@ const currentResult = computed(() => dataSource[currentIndex.value])
         src="@/assets/images/mobile/arrow-left-active-icon.svg"
       />
       <img v-else src="@/assets/images/mobile/arrow-left-icon.svg" />
-      <div class="text-sm font-bold">
-        <span class="mr-1 text-[#FDFFAB]">{{ currentResult.span }}</span>
-        <span class="text-white">{{ $t('gameResults.span') }}</span>
+      <div class="font-arial text-sm">
+        <span class="mr-1 font-bold text-[#FDFFAB]">{{ currentResult.span }}</span>
+        <span class="font-bold text-white">{{ $t('gameResults.span') }}</span>
       </div>
       <img
         v-if="currentIndex < dataSource.length - 1"
@@ -98,32 +98,25 @@ const currentResult = computed(() => dataSource[currentIndex.value])
       <img v-else src="@/assets/images/mobile/arrow-right-icon.svg" />
     </div>
     <div
-      class="relative flex w-full items-center justify-center bg-[#282828] duration-500 ease-in-out"
+      class="relative flex w-full items-center justify-center bg-[#282828] transition-all duration-500 ease-in-out"
       :class="isDetailOpen ? 'min-h-[102px] pb-[5px] pt-[10px]' : 'min-h-[35px]'"
     >
       <div class="flex w-full flex-col items-center justify-center">
         <MobileGameBalls :result="currentResult.result" :is-detail-open="isDetailOpen" />
 
         <div
-          class="absolute right-[10px] flex h-[14px] w-[14px] items-center justify-center rounded-full bg-[#6e6e6e] transition-all duration-500 ease-in-out"
-          :style="{ bottom: isDetailOpen ? '7px' : 'auto', top: isDetailOpen ? 'auto' : '25%' }"
+          class="absolute right-[10px] flex h-[14px] w-[14px] items-center justify-center rounded-full bg-[#6e6e6e]"
+          :class="isDetailOpen ? 'bottom-[7px]' : 'top-1/4'"
           @click="isDetailOpen = !isDetailOpen"
         >
           <img
             src="@/assets/images/mobile/arrow-close.svg"
             :class="{ 'rotate-180': isDetailOpen }"
-            class="transition-transform duration-500 ease-in-out"
           />
         </div>
-        <transition
-          name="fade-slide"
-          enter-active-class="transition-all duration-500 ease-in-out"
-          leave-active-class="transition-all duration-500 ease-in-out"
-        >
-          <div v-if="isDetailOpen" class="mt-[10px] flex w-full items-center justify-center">
-            <MobileOtherInfo :span-info="currentResult" class="w-full" />
-          </div>
-        </transition>
+        <div v-show="isDetailOpen" class="mt-[10px] flex w-full items-center justify-center">
+          <MobileOtherInfo :span-info="currentResult" class="w-full" />
+        </div>
       </div>
     </div>
   </div>
