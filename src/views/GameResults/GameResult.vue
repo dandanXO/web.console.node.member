@@ -80,15 +80,15 @@ const gameStore = useGameStore()
     <td class="py-4">
       <div class="flex items-center font-[noto-sans-tc] text-[12px] font-medium">
         <div class="flex min-w-[130px] justify-center px-2">
-          <div class="mr-1 text-txt-base">
+          <div class="mr-1 font-normal text-txt-base">
             {{ t('gameResults.sum') }} {{ getSumByNumbers(props.spanInfo.result.general) }}
           </div>
           /
-          <div class="ml-1 mr-1 text-[#166EC0]">
+          <div class="ml-1 mr-1 font-normal text-[#166EC0]">
             {{ t(`gameResults.${spanInfo.result.isBig ? 'big' : 'small'}`) }}
           </div>
           /
-          <div class="ml-1 text-txt-attention">
+          <div class="ml-1 font-normal text-txt-attention">
             {{ t(`gameResults.${spanInfo.result.isOdd ? 'odd' : 'even'}`) }}
           </div>
         </div>
@@ -96,9 +96,9 @@ const gameStore = useGameStore()
           class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-bw-200 after:w-[1px] after:bg-bw-200"
         />
         <div class="flex min-w-[130px] justify-center px-2">
-          <div class="mr-1 text-txt-base">
+          <div class="mr-1 font-normal text-txt-base">
             {{ t('gameResults.taihao') }}
-            <span class="text-txt-attention">{{
+            <span class="font-normal text-txt-attention">{{
               props.spanInfo.result.taihao.map((item) => padLeadingZero(item, 2)).join(',')
             }}</span>
           </div>
@@ -107,7 +107,7 @@ const gameStore = useGameStore()
           class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-bw-200 after:w-[1px] after:bg-bw-200"
         />
         <div class="flex min-w-[130px] justify-center">
-          <div class="mr-1 text-txt-base">
+          <div class="mr-1 font-normal text-txt-base">
             {{ t('gameResults.tesan') }} {{ props.spanInfo.result.tesan }}
           </div>
         </div>

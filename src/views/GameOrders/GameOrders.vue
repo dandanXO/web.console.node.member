@@ -150,7 +150,7 @@ watch(currentPage, (newVal: number) => {
             role="button"
             class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
           >
-            <span class="min-w-[50px] text-left">
+            <span class="min-w-[50px] text-left font-normal">
               {{ pageSize }}{{ t('gameOrders.pageSize') }}
             </span>
             <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>

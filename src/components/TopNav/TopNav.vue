@@ -82,13 +82,13 @@ const handleLogout = () => {
 
     <div class="flex items-center gap-[5px] font-medium">
       <img src="@/assets/images/topbar-user-icon.svg" />
-      <span>{{ authStore.userInfo?.username }}</span>
+      <span class="font-normal">{{ authStore.userInfo?.username }}</span>
     </div>
 
     <div class="dropdown dropdown-bottom">
       <div tabindex="0" class="flex cursor-pointer items-center gap-[5px] font-medium">
         <img src="@/assets/images/topbar-dollar-icon.svg" />
-        <span>45338</span>
+        <span class="font-normal">45338</span>
       </div>
 
       <div
