@@ -15,7 +15,7 @@ const announcementText = ref(
         {{ announcementTitle }}
       </div>
 
-      <div class="border-[#FFEC87 mx-[10px] h-[15px] border-r"></div>
+      <div class="mx-[10px] h-[15px] border-r border-[#FFEC87]"></div>
 
       <div class="font-arial text-[13px] font-bold text-white">{{ announcementText }}</div>
     </div>
