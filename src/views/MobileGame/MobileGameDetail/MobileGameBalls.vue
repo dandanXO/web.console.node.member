@@ -13,6 +13,22 @@ interface Props {
 const { t } = useI18n()
 
 defineProps<Props>()
+
+const getBallClasses = (ball: number, isDetailOpen: boolean) => {
+  const baseClasses = [
+    'flex items-center justify-center rounded-full border font-[arial] font-bold text-white',
+    `bg-wave-${getBallColorByNumber(ball)}`,
+    !isDetailOpen ? 'h-[18px] w-[19px] text-[12px]' : ' h-[33px] w-[35px] text-[20px]',
+  ]
+
+  const borderClasses = {
+    'border-[#60b39f]': getBallColorByNumber(ball) === 'green',
+    'border-[#ff7171]': getBallColorByNumber(ball) === 'red',
+    'border-[#4a9bf9]': getBallColorByNumber(ball) === 'blue',
+  }
+
+  return [...baseClasses, borderClasses]
+}
 </script>
 
 <template>
@@ -27,18 +43,7 @@ defineProps<Props>()
         class="flex flex-col items-center"
         :class="isDetailOpen ? 'mr-[10px] justify-start' : 'mr-[15px] justify-center'"
       >
-        <div
-          :class="[
-            'flex items-center justify-center rounded-full border font-[arial] font-bold text-white',
-            `bg-wave-${getBallColorByNumber(ball)}`,
-            !isDetailOpen ? 'h-[18px] w-[19px] text-[12px]' : ' h-[33px] w-[35px] text-[20px]',
-            {
-              'border-[#60b39f]': getBallColorByNumber(ball) === 'green',
-              'border-[#ff7171]': getBallColorByNumber(ball) === 'red',
-              'border-[#4a9bf9]': getBallColorByNumber(ball) === 'blue',
-            },
-          ]"
-        >
+        <div :class="getBallClasses(ball, isDetailOpen)">
           {{ padLeadingZero(ball, 2) }}
         </div>
         <div v-if="isDetailOpen" class="zodiac mt-[7px] text-[12px] text-white">
@@ -55,18 +60,7 @@ defineProps<Props>()
       :class="isDetailOpen ? 'mr-[10px] justify-start' : 'mr-[15px] justify-center'"
     >
       <div v-for="ball in result.special" :key="ball" class="flex flex-col items-center">
-        <div
-          :class="[
-            'flex items-center justify-center rounded-full border font-[arial] font-bold text-white',
-            `bg-wave-${getBallColorByNumber(ball)}`,
-            !isDetailOpen ? 'h-[18px] w-[19px] text-[12px]' : ' h-[33px] w-[35px] text-[20px]',
-            {
-              'border-[#60b39f]': getBallColorByNumber(ball) === 'green',
-              'border-[#ff7171]': getBallColorByNumber(ball) === 'red',
-              'border-[#4a9bf9]': getBallColorByNumber(ball) === 'blue',
-            },
-          ]"
-        >
+        <div :class="getBallClasses(ball, isDetailOpen)">
           {{ padLeadingZero(ball, 2) }}
         </div>
         <div v-if="isDetailOpen" class="zodiac mt-[7px] text-[12px] text-txt-attention-normal">
