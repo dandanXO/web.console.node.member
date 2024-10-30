@@ -10,12 +10,12 @@ export const useAppStore = defineStore('app', () => {
       title: '全車',
     },
     {
-      id: 'TEMA',
-      title: '特碼',
-    },
-    {
       id: 'ZHENGMA',
       title: '正碼',
+    },
+    {
+      id: 'TEMA',
+      title: '特碼',
     },
     {
       id: 'XINGPENG',
