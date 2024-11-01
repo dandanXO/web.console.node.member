@@ -304,7 +304,12 @@ export const useGameStore = defineStore('game', () => {
     // WS: 04.02
     socketStore.on('PUSH.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        setPlayControlRenderOptionMap(data.msg.step.data)
+        const step = data.msg.step
+        if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
+          setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else {
+          setPlayControlRenderOptionMap(step.data)
+        }
       }
     })
 
