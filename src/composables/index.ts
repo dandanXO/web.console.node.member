@@ -1,5 +1,6 @@
 export { useIsComponentActive } from './useIsComponentActive'
 export * from './useZhengmaStepPlayData'
+export * from './useQiuseStepPlayData'
 export * from './useIsComponentActive'
 export * from './useXingpengBetAmounts'
 export * from './useNumberRateObject'

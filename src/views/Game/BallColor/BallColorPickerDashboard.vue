@@ -1,24 +1,59 @@
 <script setup lang="ts">
-import { ref, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
-import { BallColorType } from '@/types'
+import { BallColorType, BallColorPickType } from '@/types'
 import BallColorGroupBox from './BallColorGroupBox.vue'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
 
 const { t } = useI18n()
 
-const tabs = [
-  { id: 1, title: t('ballColor.tema'), value: 0 },
-  { id: 2, title: t('ballColor.nthBall', { number: 1 }), value: 1 },
-  { id: 3, title: t('ballColor.nthBall', { number: 2 }), value: 2 },
-  { id: 4, title: t('ballColor.nthBall', { number: 3 }), value: 3 },
-  { id: 5, title: t('ballColor.nthBall', { number: 4 }), value: 4 },
-  { id: 6, title: t('ballColor.nthBall', { number: 5 }), value: 5 },
-  { id: 7, title: t('ballColor.nthBall', { number: 6 }), value: 6 },
+const tabs: {
+  id: number
+  title: string
+  value: number
+  pickType: BallColorPickType
+}[] = [
+  { id: 1, title: t('ballColor.tema'), value: 0, pickType: BallColorPickType.special },
+  {
+    id: 2,
+    title: t('ballColor.nthBall', { number: 1 }),
+    value: 1,
+    pickType: BallColorPickType.general,
+  },
+  {
+    id: 3,
+    title: t('ballColor.nthBall', { number: 2 }),
+    value: 2,
+    pickType: BallColorPickType.general,
+  },
+  {
+    id: 4,
+    title: t('ballColor.nthBall', { number: 3 }),
+    value: 3,
+    pickType: BallColorPickType.general,
+  },
+  {
+    id: 5,
+    title: t('ballColor.nthBall', { number: 4 }),
+    value: 4,
+    pickType: BallColorPickType.general,
+  },
+  {
+    id: 6,
+    title: t('ballColor.nthBall', { number: 5 }),
+    value: 5,
+    pickType: BallColorPickType.general,
+  },
+  {
+    id: 7,
+    title: t('ballColor.nthBall', { number: 6 }),
+    value: 6,
+    pickType: BallColorPickType.general,
+  },
 ]
 
 // TODO: Reference zhengmaBallIndex implementation of updating WS formatting back to ball color store
@@ -35,6 +70,8 @@ const handleClearBallColorBets = () => {
 const handleTestConfirmBet = () => {
   console.log('handleTestConfirmBet')
 }
+
+const currentBallTab = computed(() => tabs[tabIndex.value])
 
 onBeforeUnmount(() => {
   clearBallColorBets()
@@ -55,9 +92,21 @@ onBeforeUnmount(() => {
 
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">
-            <BallColorGroupBox :ballColor="BallColorType.blue" />
-            <BallColorGroupBox :ballColor="BallColorType.red" />
-            <BallColorGroupBox :ballColor="BallColorType.green" />
+            <BallColorGroupBox
+              :ballColor="BallColorType.blue"
+              :ballIndex="currentBallTab.value"
+              :pickType="currentBallTab.pickType"
+            />
+            <BallColorGroupBox
+              :ballColor="BallColorType.red"
+              :ballIndex="currentBallTab.value"
+              :pickType="currentBallTab.pickType"
+            />
+            <BallColorGroupBox
+              :ballColor="BallColorType.green"
+              :ballIndex="currentBallTab.value"
+              :pickType="currentBallTab.pickType"
+            />
           </div>
           <div
             class="flex h-[40px] items-center justify-end rounded-b-[20px] bg-bw-100 px-[15px] py-[8px]"

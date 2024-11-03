@@ -25,7 +25,7 @@ import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useXingpengBetAmounts, useZhengmaStepPlayData } from '@/composables'
+import { useXingpengBetAmounts, useZhengmaStepPlayData, useQiuseStepPlayData } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -94,6 +94,14 @@ export const useGameStore = defineStore('game', () => {
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
   } = useZhengmaStepPlayData()
+
+  const {
+    setQiuseStepPlayData,
+    getQiuseNumberGeneralRetainRateObject,
+    getQiuseNumberGeneralRewardRateObject,
+    getQiuseNumberSpecialRetainRateObject,
+    getQiuseNumberSpecialRewardRateObject,
+  } = useQiuseStepPlayData()
 
   const {
     xingpengAmountBetsMap,
@@ -302,6 +310,8 @@ export const useGameStore = defineStore('game', () => {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
+          setQiuseStepPlayData(step.data.option.play.QIUSE)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -314,6 +324,8 @@ export const useGameStore = defineStore('game', () => {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
+          setQiuseStepPlayData(step.data.option.play.QIUSE)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -675,6 +687,10 @@ export const useGameStore = defineStore('game', () => {
     isZhengmaNumberEnabled,
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
+    getQiuseNumberGeneralRetainRateObject,
+    getQiuseNumberGeneralRewardRateObject,
+    getQiuseNumberSpecialRetainRateObject,
+    getQiuseNumberSpecialRewardRateObject,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,

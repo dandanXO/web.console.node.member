@@ -18,7 +18,7 @@ const gameStore = useGameStore()
       <OddsTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
       <OddsZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
       <OddsXingpengDashboards v-if="gameStore.currentPlayId === 'XINGPENG'" />
-      <OddsBallColorDashboards v-if="gameStore.currentPlayId === 'BALLCOLOR'" />
+      <OddsBallColorDashboards v-if="gameStore.currentPlayId === 'QIUSE'" />
     </template>
 
     <!-- 成本盤 -->

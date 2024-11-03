@@ -22,7 +22,7 @@ export const useAppStore = defineStore('app', () => {
       title: '二三四五星',
     },
     {
-      id: 'BALLCOLOR',
+      id: 'QIUSE',
       title: '球色',
     },
     {

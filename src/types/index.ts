@@ -168,6 +168,16 @@ export interface PlayControlCommonOption {
   amount: string // 風險限額
 }
 
+export interface PlayControlQiuseOption {
+  amount: string // 風險限額
+  set: Array<{
+    symbol: string // R, R_B ...etc
+    enabled: boolean
+    reward_rate?: PlayControlRewardOption
+    retain_rate?: PlayControlRetainOption
+  }>
+}
+
 export interface PlayControlRetainOption {
   base: string
   change0: string
@@ -200,6 +210,14 @@ export interface ZhengmaStepPlaySerialData<T> {
   }
 }
 
+export interface QiuseStepPlaySerialData<T> {
+  [key: string]: {
+    number: {
+      [key: string]: T
+    }
+  }
+}
+
 export type ZhengmaStepPlayData = {
   CF0: {
     serial: ZhengmaStepPlaySerialData<{ enabled: boolean }>
@@ -220,12 +238,28 @@ export type ZhengmaStepPlayData = {
   }
 }
 
+export type QiuseStepPlayData = {
+  [key in ControlMode]: {
+    [key in ControlType]: {
+      [key in ControlUserGroup]: {
+        general: {
+          [key: string]: PlayControlQiuseOption
+        }
+        special: {
+          '1': PlayControlQiuseOption
+        }
+      }
+    }
+  }
+}
+
 export interface StepData {
   option: {
     play: {
       ZHENGMA?: ZhengmaStepPlayData
+      QIUSE?: QiuseStepPlayData
     } & {
-      [key in Exclude<DetailPlayType, 'ZHENGMA'>]?: {
+      [key in Exclude<DetailPlayType, 'ZHENGMA' | 'QIUSE'>]?: {
         CF0: {
           number: {
             [key: string]: PlayControlCommonOption
@@ -407,8 +441,13 @@ export enum BallColorType {
   green = QuickSelectionType.green,
 }
 
+export enum BallColorPickType {
+  general = 'general',
+  special = 'special',
+}
+
 export enum BallColorBetType {
-  single = 'single',
+  single = 'single', // 單色, 無大小單雙
   big = 'big',
   small = 'small',
   odd = 'odd',
@@ -424,7 +463,7 @@ export type MainPlayType =
   | 'TEMA' // 特碼
   | 'ZHENGMA' // 正碼
   | 'XINGPENG' // 星碰
-  | 'BALLCOLOR' // 球色
+  | 'QIUSE' // 球色
   | 'TAIHAO' // 台號
   | 'TIANPENG' // 天碰
   | 'TEWEI3' // 特尾三

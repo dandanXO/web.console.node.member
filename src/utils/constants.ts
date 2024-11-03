@@ -1,4 +1,5 @@
 import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
+import { BallColorType, BallColorBetType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -80,3 +81,15 @@ export const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
   { title: '四星', id: '4XING' },
   { title: '五星', id: '5XING' },
 ]
+
+export const ballColorBetTypeToSymbolMap: Record<BallColorBetType, string> = {
+  [BallColorBetType.single]: '', // 颜色使用 R/G/B
+  [BallColorBetType.big]: '_B',
+  [BallColorBetType.small]: '_S',
+  [BallColorBetType.odd]: '_O',
+  [BallColorBetType.even]: '_E',
+  [BallColorBetType.bigOdd]: '_B_O',
+  [BallColorBetType.bigEven]: '_B_E',
+  [BallColorBetType.smallOdd]: '_S_O',
+  [BallColorBetType.smallEven]: '_S_E',
+}
