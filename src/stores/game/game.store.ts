@@ -52,6 +52,13 @@ export const useGameStore = defineStore('game', () => {
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
 
+  const numberPickerTotalBetUnits = computed(() => {
+    return Array.from(numberPickerBetsMap.value.values()).reduce(
+      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
+      '0',
+    )
+  })
+
   // 選號器(BallColor)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
@@ -536,8 +543,12 @@ export const useGameStore = defineStore('game', () => {
     selectedNumbers.forEach((num) => selectedNumbersSet.value.add(num))
   }
 
-  const resetNumberPickers = () => {
+  const clearNumberPickerBets = () => {
     numberPickerBetsMap.value.clear()
+  }
+
+  const resetNumberPickers = () => {
+    clearNumberPickerBets()
     selectedNumbersSet.value.clear()
   }
 
@@ -640,6 +651,7 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
+    numberPickerTotalBetUnits,
     playControlRenderOptionMap,
     gameOrders,
     gameInfoList,
@@ -672,6 +684,7 @@ export const useGameStore = defineStore('game', () => {
     incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
     addSelectedNumbers,
+    clearNumberPickerBets,
     resetNumberPickers,
     placeNumberPickerBets,
     deleteBet,

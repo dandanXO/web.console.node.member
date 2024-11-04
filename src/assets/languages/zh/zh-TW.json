@@ -246,6 +246,23 @@
     "cancel": "取消",
     "confirm": "確認"
   },
+  "mobileSheet": {
+    "clearSelection": "清除選取",
+    "selectTotally": "共選了",
+    "ball": "球",
+    "confirmToSubmit": "確認送出"
+  },
+  "mobileModal": {
+    "clear": "清除",
+    "cancel": "取消",
+    "confirm": "確認",
+    "confirmToBet": "確認投注",
+    "slipCount": "筆數",
+    "betAmount": "投注",
+    "betWarning": "下注提示",
+    "ballNumber": "球號",
+    "betErrorPlaceholder": "錯誤"
+  },
   "gameOrders": {
     "title": "下注明細",
     "instantOrders": "即時注單",

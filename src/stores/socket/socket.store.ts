@@ -80,7 +80,7 @@ export const useSocketStore = defineStore('socket', () => {
         const { action, data } = msg
 
         // FIXME: Remove after dev phase
-        console.log(`action: ${action}, data: ${JSON.stringify(data)}`)
+        console.log(`action: ${action}, data: ${JSON.stringify(data)}`, data)
 
         if (action === 'CONNECTED') {
           isConnected.value = true
