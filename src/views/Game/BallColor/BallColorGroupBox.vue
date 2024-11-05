@@ -41,38 +41,24 @@ const getOddsForBetType = (betType: BallColorBetType) => {
   const suffix = ballColorBetTypeToSymbolMap[betType] || ''
   const fullSymbol = `${baseSymbol}${suffix}`
 
-  if (props.pickType === BallColorPickType.special) {
-    return getSpecialRateObject(fullSymbol)
-  }
+  const isSpecial = props.pickType === BallColorPickType.special
 
-  return getGeneralRateObject(fullSymbol)
+  return getRateObject(fullSymbol, isSpecial)
 }
 
-const getGeneralRateObject = (symbol: string) => {
-  const generalObject = isOddsGame.value
-    ? getQiuseNumberGeneralRewardRateObject(props.ballIndex.toString(), symbol)
-    : getQiuseNumberGeneralRetainRateObject(props.ballIndex.toString(), symbol)
+const getRateObject = (symbol: string, isSpecial: boolean) => {
+  const rateObject = isSpecial
+    ? isOddsGame.value
+      ? getQiuseNumberSpecialRewardRateObject(symbol)
+      : getQiuseNumberSpecialRetainRateObject(symbol)
+    : isOddsGame.value
+      ? getQiuseNumberGeneralRewardRateObject(props.ballIndex.toString(), symbol)
+      : getQiuseNumberGeneralRetainRateObject(props.ballIndex.toString(), symbol)
 
-  if (!generalObject) return ''
+  if (!rateObject) return ''
 
-  const base = new BigNumber(generalObject.base)
-  const change0 = new BigNumber(generalObject.change0)
-  const change1 = new BigNumber(generalObject.change1)
-
-  return toFixedWithoutTrailingZero(base.plus(change0).plus(change1).toString(), 2)
-}
-
-const getSpecialRateObject = (symbol: string) => {
-  const specialObject = isOddsGame.value
-    ? getQiuseNumberSpecialRewardRateObject(symbol)
-    : getQiuseNumberSpecialRetainRateObject(symbol)
-
-  if (!specialObject) return ''
-  const base = new BigNumber(specialObject.base)
-  const change0 = new BigNumber(specialObject.change0)
-  const change1 = new BigNumber(specialObject.change1)
-
-  return toFixedWithoutTrailingZero(base.plus(change0).plus(change1).toString(), 2)
+  const { base, change0, change1 } = rateObject
+  return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).plus(change1).toString(), 2)
 }
 
 const groups = computed(() => [
@@ -156,7 +142,7 @@ const groups = computed(() => [
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <BallColorInput :betItem="betItem" :ballColor="ballColor" />
+          <BallColorInput :betItem="betItem" :ballColor="ballColor" :ballIndex="ballIndex" />
         </div>
         <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>
@@ -169,7 +155,7 @@ const groups = computed(() => [
   </div>
 </template>
 
-<style scopedlang="scss">
+<style scoped lang="scss">
 input {
   -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
   -moz-box-sizing: border-box; /* Firefox, other Gecko */

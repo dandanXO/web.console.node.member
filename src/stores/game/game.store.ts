@@ -22,7 +22,11 @@ import {
   type SpanInfo,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
-import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
+import {
+  DEFAULT_NUMBERS_COUNT,
+  gameTypeIdTitleMap,
+  ballColorBetTypeToSymbolMap,
+} from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useXingpengBetAmounts, useZhengmaStepPlayData, useQiuseStepPlayData } from '@/composables'
@@ -292,6 +296,7 @@ export const useGameStore = defineStore('game', () => {
           if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
             generateTestBetErrors(data.msg.orders)
           } else if (data.err === ErrorCode.success) {
+            console.log('RSP.POST.bet', data)
             generateTestBetConfirmSlips(data.msg.orders)
             generateTestBetConfirmTotalAmount(data.msg.orders)
             generateTestBetConfirmTotalSlips(data.msg.orders)
@@ -634,6 +639,63 @@ export const useGameStore = defineStore('game', () => {
     ballColorBetsMap.value.delete(`${ballColor}-${betType}`)
   }
 
+  const postCurrentQiuseBetsToWs = ({
+    isTest = false,
+    ballIndex = 0,
+  }: { isTest?: boolean; ballIndex?: number } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    const slips: {
+      play_id: string
+      data: {
+        number: string
+        serial: string
+        amount: string
+        symbol: string
+      }
+    }[] = []
+
+    console.log('ballColorBetsMap', ballColorBetsMap.value)
+
+    if (isOddsGame.value) {
+      if (ballColorBetsMap.value.size === 0) return
+      const number = ballIndex === 0 ? 'special' : 'general'
+      const serial = ballIndex === 0 ? '0' : ballIndex.toString()
+
+      ballColorBetsMap.value.forEach((units, betTypeKey) => {
+        const [ballColor, betType] = betTypeKey.split('-')
+        const baseSymbol = ballColor.toUpperCase()[0]
+        const suffix = ballColorBetTypeToSymbolMap[betType as BallColorBetType] || ''
+        const symbol = `${baseSymbol}${suffix}`
+
+        slips.push({
+          play_id: currentPlayId.value,
+          data: {
+            number,
+            serial,
+            amount: units.toString(),
+            symbol,
+          },
+        })
+      })
+    } else {
+      console.log('ballColorBetsMap', ballColorBetsMap.value)
+    }
+    const order: Order = {
+      game_id: currentGameId.value,
+      span_id: currentGameInfo.value.span.id,
+      slips,
+    }
+
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        test: isTest,
+        orders: [order],
+      },
+    })
+  }
+
   return {
     betsMap,
     ballColorBetsMap,
@@ -666,6 +728,7 @@ export const useGameStore = defineStore('game', () => {
     subscribeGamesFromWs,
     getGamesFromWs,
     postCurrentBetsToWs,
+    postCurrentQiuseBetsToWs,
     getGamePlayStep,
     getOrdersFromWs,
     isSameSelectedNumbers,

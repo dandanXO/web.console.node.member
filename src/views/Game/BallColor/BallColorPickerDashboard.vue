@@ -1,15 +1,34 @@
 <script setup lang="ts">
-import { ref, computed, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
+import { useToast } from 'vue-toastification'
 
-import { useGameStore } from '@/stores'
-import { BallColorType, BallColorPickType } from '@/types'
-import BallColorGroupBox from './BallColorGroupBox.vue'
+import { useGameStore, useSocketStore } from '@/stores'
+import {
+  BallColorType,
+  BallColorPickType,
+  type SocketResponseData,
+  type Order,
+  ErrorCode,
+} from '@/types'
+import { useIsComponentActive } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
+import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
+import BallColorGroupBox from './BallColorGroupBox.vue'
 
+const toast = useToast()
 const { t } = useI18n()
+const { isComponentActive } = useIsComponentActive()
+const gameStore = useGameStore()
+const socketStore = useSocketStore()
+
+const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
+const tabIndex = ref(0)
 
 const tabs: {
   id: number
@@ -18,48 +37,14 @@ const tabs: {
   pickType: BallColorPickType
 }[] = [
   { id: 1, title: t('ballColor.tema'), value: 0, pickType: BallColorPickType.special },
-  {
-    id: 2,
-    title: t('ballColor.nthBall', { number: 1 }),
-    value: 1,
+  ...Array.from({ length: 6 }, (_, i) => ({
+    id: i + 2,
+    title: t('ballColor.nthBall', { number: i + 1 }),
+    value: i + 1,
     pickType: BallColorPickType.general,
-  },
-  {
-    id: 3,
-    title: t('ballColor.nthBall', { number: 2 }),
-    value: 2,
-    pickType: BallColorPickType.general,
-  },
-  {
-    id: 4,
-    title: t('ballColor.nthBall', { number: 3 }),
-    value: 3,
-    pickType: BallColorPickType.general,
-  },
-  {
-    id: 5,
-    title: t('ballColor.nthBall', { number: 4 }),
-    value: 4,
-    pickType: BallColorPickType.general,
-  },
-  {
-    id: 6,
-    title: t('ballColor.nthBall', { number: 5 }),
-    value: 5,
-    pickType: BallColorPickType.general,
-  },
-  {
-    id: 7,
-    title: t('ballColor.nthBall', { number: 6 }),
-    value: 6,
-    pickType: BallColorPickType.general,
-  },
+  })),
 ]
 
-// TODO: Reference zhengmaBallIndex implementation of updating WS formatting back to ball color store
-const tabIndex = ref(0)
-
-const gameStore = useGameStore()
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const { clearBallColorBets } = gameStore
 
@@ -68,13 +53,49 @@ const handleClearBallColorBets = () => {
 }
 
 const handleTestConfirmBet = () => {
+  gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: currentBallTab.value.value })
+
   console.log('handleTestConfirmBet')
 }
 
 const currentBallTab = computed(() => tabs[tabIndex.value])
 
+const handleConfirmBet = () => {
+  gameStore.postCurrentQiuseBetsToWs({})
+
+  console.log('handleConfirmBet')
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+    console.log('RSP.POST.bet', data)
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
+}
+
 onBeforeUnmount(() => {
   clearBallColorBets()
+})
+
+onMounted(() => {
+  bindEvents()
 })
 </script>
 <template>
@@ -116,6 +137,12 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+    <QiuseBetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+    <BetErrorModal ref="betErrorModal" />
   </div>
 </template>
 

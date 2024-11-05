@@ -1,5 +1,5 @@
 import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
-import { BallColorType, BallColorBetType } from '@/types'
+import { BallColorBetType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
