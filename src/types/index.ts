@@ -243,14 +243,10 @@ export type QiuseStepPlayData = {
     [key in ControlType]: {
       [key in ControlUserGroup]: {
         general: {
-          serial: {
-            [key: string]: PlayControlQiuseOption
-          }
+          [key: string]: PlayControlQiuseOption
         }
         special: {
-          serial: {
-            '1': PlayControlQiuseOption
-          }
+          '1': PlayControlQiuseOption
         }
       }
     }
@@ -456,10 +452,10 @@ export enum BallColorBetType {
   small = 'small',
   odd = 'odd',
   even = 'even',
-  bigOdd = 'big-odd',
-  bigEven = 'big-even',
-  smallOdd = 'small-odd',
-  smallEven = 'small-even',
+  bigOdd = 'bigOdd',
+  bigEven = 'bigEven',
+  smallOdd = 'smallOdd',
+  smallEven = 'smallEven',
 }
 
 export type MainPlayType =
@@ -529,6 +525,7 @@ export interface Slip {
       number: string
       serial?: string
       amount?: string
+      symbol?: string
     }
   }
   error?: {

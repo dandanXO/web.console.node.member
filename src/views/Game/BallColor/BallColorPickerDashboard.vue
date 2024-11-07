@@ -54,8 +54,6 @@ const handleClearBallColorBets = () => {
 
 const handleTestConfirmBet = () => {
   gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: currentBallTab.value.value })
-
-  console.log('handleTestConfirmBet')
 }
 
 const currentBallTab = computed(() => tabs[tabIndex.value])
@@ -64,14 +62,11 @@ const handleConfirmBet = () => {
   gameStore.postCurrentQiuseBetsToWs({
     ballIndex: currentBallTab.value.value,
   })
-
-  console.log('handleConfirmBet')
 }
 
 const bindEvents = () => {
   socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
     if (!isComponentActive.value) return
-    console.log('RSP.POST.bet', data)
 
     if (data.msg.test) {
       if (data.err === ErrorCode.success) {
@@ -144,7 +139,7 @@ onMounted(() => {
       :on-confirm="handleConfirmBet"
       :on-cancel="() => betConfirmModal?.close()"
     />
-    <BetErrorModal ref="betErrorModal" />
+    <QiuseBetErrorModal ref="betErrorModal" />
   </div>
 </template>
 

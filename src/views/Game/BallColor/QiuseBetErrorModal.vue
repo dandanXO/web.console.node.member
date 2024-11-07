@@ -24,7 +24,6 @@ defineExpose({
     :title="$t('shuangmianDashboard.betFailed')"
     :show-cancel-button="false"
     @onConfirmModal="modal?.close()"
-    show-close-button
   >
     <template v-slot:title>
       <div
@@ -41,7 +40,7 @@ defineExpose({
     </template>
 
     <div
-      v-for="error in gameStore.testBetErrors"
+      v-for="error in gameStore.testQiuseBetErrors"
       :key="error.code"
       class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
     >
@@ -49,10 +48,22 @@ defineExpose({
         {{ betErrorMap[error.code] || $t('shuangmianDashboard.betErrorPlaceholder') }}
       </div>
 
-      <div class="text-[14px]] flex items-center gap-[5px]">
-        {{ $t('shuangmianDashboard.ballNumber') }}
-        <div v-for="number in error.numbers" :key="number" class="font-[400]">
-          {{ number }}
+      <div v-if="error.errorInfo.length > 0" class="text-[14px]] flex items-center gap-[5px]">
+        <span class="font-[roboto] font-[400]">
+          {{
+            error.errorInfo[0].number === 'special'
+              ? $t('ballColor.tema')
+              : error.errorInfo[0].number
+          }}
+        </span>
+
+        <div
+          v-for="(errorInfo, index) in error.errorInfo"
+          :key="errorInfo.number"
+          class="font-[roboto] font-[500]"
+        >
+          {{ $t(`ballColor.${errorInfo.symbol}`) }}
+          {{ index < error.errorInfo.length - 1 ? '、' : '' }}
         </div>
       </div>
 

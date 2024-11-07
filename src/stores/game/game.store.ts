@@ -45,6 +45,9 @@ export const useGameStore = defineStore('game', () => {
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
+  const testQiuseBetErrors = ref<
+    { code: number; errorInfo: { number: string; symbol: string }[] }[]
+  >([])
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<
@@ -217,8 +220,34 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
+  const generateQiuseTestBetErrors = (orders: Order[]) => {
+    const errorMap = new Map<number, { number: string; symbol: string }[]>()
+
+    orders.forEach((order) => {
+      order.slips.forEach((slip) => {
+        if (slip.error) {
+          const errorCode = slip.error.code
+          const existingErrors = errorMap.get(errorCode) || []
+          slip.data?.data?.number &&
+            errorMap.set(errorCode, [
+              ...existingErrors,
+              { number: slip.data.data.number, symbol: slip.data.data.symbol || '' },
+            ])
+        }
+      })
+    })
+
+    testQiuseBetErrors.value = Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
+      code,
+      errorInfo: errorInfo.sort(),
+    }))
+  }
+
   const generateTestBetConfirmSlips = (orders: Order[]) => {
-    const confirmMap = new Map<string, { number: string; reward_rate: string; amount: string }[]>()
+    const confirmMap = new Map<
+      string,
+      { number: string; reward_rate: string; amount: string; serial?: string; symbol?: string }[]
+    >()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
@@ -240,7 +269,13 @@ export const useGameStore = defineStore('game', () => {
 
     testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
       play_id,
-      slipInfo: slipInfo.sort((a, b) => a.number.localeCompare(b.number)),
+      slipInfo: slipInfo
+        .map((slip) => ({
+          ...slip,
+          serial: slip.serial || '',
+          symbol: slip.symbol || '',
+        }))
+        .sort((a, b) => a.number.localeCompare(b.number)),
     }))
   }
 
@@ -305,7 +340,10 @@ export const useGameStore = defineStore('game', () => {
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
           if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            generateTestBetErrors(data.msg.orders)
+            const isQiuse = currentPlayId.value === 'QIUSE'
+            isQiuse
+              ? generateQiuseTestBetErrors(data.msg.orders)
+              : generateTestBetErrors(data.msg.orders)
           } else if (data.err === ErrorCode.success) {
             console.log('RSP.POST.bet', data)
             generateTestBetConfirmSlips(data.msg.orders)
@@ -711,6 +749,7 @@ export const useGameStore = defineStore('game', () => {
     betsMap,
     ballColorBetsMap,
     testBetErrors,
+    testQiuseBetErrors,
     testBetConfirmSlips,
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
