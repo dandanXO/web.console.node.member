@@ -22,10 +22,14 @@ import {
   type SpanInfo,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
-import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
+import {
+  DEFAULT_NUMBERS_COUNT,
+  gameTypeIdTitleMap,
+  ballColorBetTypeToSymbolMap,
+} from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useXingpengBetAmounts, useZhengmaStepPlayData } from '@/composables'
+import { useXingpengBetAmounts, useZhengmaStepPlayData, useQiuseStepPlayData } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -41,10 +45,22 @@ export const useGameStore = defineStore('game', () => {
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
+  const testQiuseBetErrors = ref<
+    { code: number; errorInfo: { number: string; symbol: string }[] }[]
+  >([])
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<
-    { play_id: string; slipInfo: { number: string; reward_rate: string; amount: string }[] }[]
+    {
+      play_id: string
+      slipInfo: {
+        number: string
+        reward_rate: string
+        amount: string
+        serial: string
+        symbol: string
+      }[]
+    }[]
   >([])
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
@@ -94,6 +110,14 @@ export const useGameStore = defineStore('game', () => {
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
   } = useZhengmaStepPlayData()
+
+  const {
+    setQiuseStepPlayData,
+    getQiuseNumberGeneralRetainRateObject,
+    getQiuseNumberGeneralRewardRateObject,
+    getQiuseNumberSpecialRetainRateObject,
+    getQiuseNumberSpecialRewardRateObject,
+  } = useQiuseStepPlayData()
 
   const {
     xingpengAmountBetsMap,
@@ -196,8 +220,34 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
+  const generateQiuseTestBetErrors = (orders: Order[]) => {
+    const errorMap = new Map<number, { number: string; symbol: string }[]>()
+
+    orders.forEach((order) => {
+      order.slips.forEach((slip) => {
+        if (slip.error) {
+          const errorCode = slip.error.code
+          const existingErrors = errorMap.get(errorCode) || []
+          slip.data?.data?.number &&
+            errorMap.set(errorCode, [
+              ...existingErrors,
+              { number: slip.data.data.number, symbol: slip.data.data.symbol || '' },
+            ])
+        }
+      })
+    })
+
+    testQiuseBetErrors.value = Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
+      code,
+      errorInfo: errorInfo.sort(),
+    }))
+  }
+
   const generateTestBetConfirmSlips = (orders: Order[]) => {
-    const confirmMap = new Map<string, { number: string; reward_rate: string; amount: string }[]>()
+    const confirmMap = new Map<
+      string,
+      { number: string; reward_rate: string; amount: string; serial?: string; symbol?: string }[]
+    >()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
@@ -210,6 +260,8 @@ export const useGameStore = defineStore('game', () => {
             number: slip.data.data.number,
             reward_rate: slip.reward_rate,
             amount: slip.amount,
+            serial: slip.data.data.serial,
+            symbol: slip.data.data.symbol,
           },
         ])
       })
@@ -217,7 +269,13 @@ export const useGameStore = defineStore('game', () => {
 
     testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
       play_id,
-      slipInfo: slipInfo.sort((a, b) => a.number.localeCompare(b.number)),
+      slipInfo: slipInfo
+        .map((slip) => ({
+          ...slip,
+          serial: slip.serial || '',
+          symbol: slip.symbol || '',
+        }))
+        .sort((a, b) => a.number.localeCompare(b.number)),
     }))
   }
 
@@ -282,8 +340,12 @@ export const useGameStore = defineStore('game', () => {
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
           if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            generateTestBetErrors(data.msg.orders)
+            const isQiuse = currentPlayId.value === 'QIUSE'
+            isQiuse
+              ? generateQiuseTestBetErrors(data.msg.orders)
+              : generateTestBetErrors(data.msg.orders)
           } else if (data.err === ErrorCode.success) {
+            console.log('RSP.POST.bet', data)
             generateTestBetConfirmSlips(data.msg.orders)
             generateTestBetConfirmTotalAmount(data.msg.orders)
             generateTestBetConfirmTotalSlips(data.msg.orders)
@@ -302,6 +364,8 @@ export const useGameStore = defineStore('game', () => {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
+          setQiuseStepPlayData(step.data.option.play.QIUSE)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -314,6 +378,8 @@ export const useGameStore = defineStore('game', () => {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
+          setQiuseStepPlayData(step.data.option.play.QIUSE)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -622,10 +688,68 @@ export const useGameStore = defineStore('game', () => {
     ballColorBetsMap.value.delete(`${ballColor}-${betType}`)
   }
 
+  const postCurrentQiuseBetsToWs = ({
+    isTest = false,
+    ballIndex = 0,
+  }: { isTest?: boolean; ballIndex?: number } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    const slips: {
+      play_id: string
+      data: {
+        number: string
+        serial: string
+        amount: string
+        symbol: string
+      }
+    }[] = []
+
+    if (isOddsGame.value) {
+      if (ballColorBetsMap.value.size === 0) return
+      const number = ballIndex === 0 ? 'special' : 'general'
+      const serial = ballIndex === 0 ? '1' : ballIndex.toString()
+
+      ballColorBetsMap.value.forEach((unit, betTypeKey) => {
+        if (!BigNumber(unit).gt(0)) return
+
+        const [ballColor, betType] = betTypeKey.split('-')
+        const baseSymbol = ballColor.toUpperCase()[0]
+        const suffix = ballColorBetTypeToSymbolMap[betType as BallColorBetType] || ''
+        const symbol = `${baseSymbol}${suffix}`
+
+        slips.push({
+          play_id: currentPlayId.value,
+          data: {
+            number,
+            serial,
+            amount: unit.toString(),
+            symbol,
+          },
+        })
+      })
+    } else {
+      // TODO: 信用版下注
+    }
+    const order: Order = {
+      game_id: currentGameId.value,
+      span_id: currentGameInfo.value.span.id,
+      slips,
+    }
+
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        test: isTest,
+        orders: [order],
+      },
+    })
+  }
+
   return {
     betsMap,
     ballColorBetsMap,
     testBetErrors,
+    testQiuseBetErrors,
     testBetConfirmSlips,
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
@@ -654,6 +778,7 @@ export const useGameStore = defineStore('game', () => {
     subscribeGamesFromWs,
     getGamesFromWs,
     postCurrentBetsToWs,
+    postCurrentQiuseBetsToWs,
     getGamePlayStep,
     getOrdersFromWs,
     isSameSelectedNumbers,
@@ -675,6 +800,10 @@ export const useGameStore = defineStore('game', () => {
     isZhengmaNumberEnabled,
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
+    getQiuseNumberGeneralRetainRateObject,
+    getQiuseNumberGeneralRewardRateObject,
+    getQiuseNumberSpecialRetainRateObject,
+    getQiuseNumberSpecialRewardRateObject,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,

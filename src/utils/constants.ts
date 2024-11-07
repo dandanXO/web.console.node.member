@@ -1,4 +1,5 @@
 import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
+import { BallColorBetType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -72,6 +73,10 @@ export const betErrorMap: { [key: number]: string } = {
   90103: '號碼已超出系統單號限額',
   90104: '號碼已超出會員單號限額',
   90105: '號碼下注金額超出系統限額範圍',
+  90701: '球色: 下注球號不存在',
+  90702: '球色: 玩法不存在',
+  90703: '球色: 玩法已停用',
+  90705: '球色: 玩法下注金額超出系統限額範圍',
 }
 
 export const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
@@ -80,3 +85,15 @@ export const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
   { title: '四星', id: '4XING' },
   { title: '五星', id: '5XING' },
 ]
+
+export const ballColorBetTypeToSymbolMap: Record<BallColorBetType, string> = {
+  [BallColorBetType.single]: '', // 颜色使用 R/G/B
+  [BallColorBetType.big]: '_B',
+  [BallColorBetType.small]: '_S',
+  [BallColorBetType.odd]: '_O',
+  [BallColorBetType.even]: '_E',
+  [BallColorBetType.bigOdd]: '_B_O',
+  [BallColorBetType.bigEven]: '_B_E',
+  [BallColorBetType.smallOdd]: '_S_O',
+  [BallColorBetType.smallEven]: '_S_E',
+}

@@ -61,7 +61,7 @@
     "PEIBI": "配比",
     "SHUANGMIAN": "雙面",
     "XINGPENG": "二三四五星",
-    "BALLCOLOR": "球色"
+    "QIUSE": "球色"
   },
   "playNav": {
     "gameResults": "開獎結果",
@@ -102,7 +102,34 @@
     "tema": "特碼",
     "betTypeTitle": "球色號碼 / 種類對照",
     "clearAll": "清除全部",
-    "submitBet": "送出注單"
+    "submitBet": "送出注單",
+    "R": "紅",
+    "B": "藍",
+    "G": "綠",
+    "R_B": "紅大",
+    "R_S": "紅小",
+    "R_O": "紅單",
+    "R_E": "紅雙",
+    "B_B": "藍大",
+    "B_S": "藍小",
+    "B_O": "藍單",
+    "B_E": "藍雙",
+    "G_B": "綠大",
+    "G_S": "綠小",
+    "G_O": "綠單",
+    "G_E": "綠雙",
+    "R_B_O": "紅大單",
+    "R_B_E": "紅大雙",
+    "R_S_O": "紅小單",
+    "R_S_E": "紅小雙",
+    "B_B_O": "藍大單",
+    "B_B_E": "藍大雙",
+    "B_S_O": "藍小單",
+    "B_S_E": "藍小雙",
+    "G_B_O": "綠大單",
+    "G_B_E": "綠大雙",
+    "G_S_O": "綠小單",
+    "G_S_E": "綠小雙"
   },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."

@@ -1,30 +1,50 @@
 <script setup lang="ts">
-import { ref, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
+import { useToast } from 'vue-toastification'
 
-import { useGameStore } from '@/stores'
-import { BallColorType } from '@/types'
-import BallColorGroupBox from './BallColorGroupBox.vue'
+import { useGameStore, useSocketStore } from '@/stores'
+import {
+  BallColorType,
+  BallColorPickType,
+  type SocketResponseData,
+  type Order,
+  ErrorCode,
+} from '@/types'
+import { useIsComponentActive } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
+import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
+import BallColorGroupBox from './BallColorGroupBox.vue'
 
+const toast = useToast()
 const { t } = useI18n()
+const { isComponentActive } = useIsComponentActive()
+const gameStore = useGameStore()
+const socketStore = useSocketStore()
 
-const tabs = [
-  { id: 1, title: t('ballColor.tema'), value: 0 },
-  { id: 2, title: t('ballColor.nthBall', { number: 1 }), value: 1 },
-  { id: 3, title: t('ballColor.nthBall', { number: 2 }), value: 2 },
-  { id: 4, title: t('ballColor.nthBall', { number: 3 }), value: 3 },
-  { id: 5, title: t('ballColor.nthBall', { number: 4 }), value: 4 },
-  { id: 6, title: t('ballColor.nthBall', { number: 5 }), value: 5 },
-  { id: 7, title: t('ballColor.nthBall', { number: 6 }), value: 6 },
-]
-
-// TODO: Reference zhengmaBallIndex implementation of updating WS formatting back to ball color store
+const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
 const tabIndex = ref(0)
 
-const gameStore = useGameStore()
+const tabs: {
+  id: number
+  title: string
+  value: number
+  pickType: BallColorPickType
+}[] = [
+  { id: 1, title: t('ballColor.tema'), value: 0, pickType: BallColorPickType.special },
+  ...Array.from({ length: 6 }, (_, i) => ({
+    id: i + 2,
+    title: t('ballColor.nthBall', { number: i + 1 }),
+    value: i + 1,
+    pickType: BallColorPickType.general,
+  })),
+]
+
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const { clearBallColorBets } = gameStore
 
@@ -33,11 +53,46 @@ const handleClearBallColorBets = () => {
 }
 
 const handleTestConfirmBet = () => {
-  console.log('handleTestConfirmBet')
+  gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: currentBallTab.value.value })
+}
+
+const currentBallTab = computed(() => tabs[tabIndex.value])
+
+const handleConfirmBet = () => {
+  gameStore.postCurrentQiuseBetsToWs({
+    ballIndex: currentBallTab.value.value,
+  })
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
 }
 
 onBeforeUnmount(() => {
   clearBallColorBets()
+})
+
+onMounted(() => {
+  bindEvents()
 })
 </script>
 <template>
@@ -55,9 +110,21 @@ onBeforeUnmount(() => {
 
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">
-            <BallColorGroupBox :ballColor="BallColorType.blue" />
-            <BallColorGroupBox :ballColor="BallColorType.red" />
-            <BallColorGroupBox :ballColor="BallColorType.green" />
+            <BallColorGroupBox
+              :ballColor="BallColorType.blue"
+              :ballIndex="currentBallTab.value"
+              :pickType="currentBallTab.pickType"
+            />
+            <BallColorGroupBox
+              :ballColor="BallColorType.red"
+              :ballIndex="currentBallTab.value"
+              :pickType="currentBallTab.pickType"
+            />
+            <BallColorGroupBox
+              :ballColor="BallColorType.green"
+              :ballIndex="currentBallTab.value"
+              :pickType="currentBallTab.pickType"
+            />
           </div>
           <div
             class="flex h-[40px] items-center justify-end rounded-b-[20px] bg-bw-100 px-[15px] py-[8px]"
@@ -67,6 +134,12 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+    <QiuseBetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+    <QiuseBetErrorModal ref="betErrorModal" />
   </div>
 </template>
 
