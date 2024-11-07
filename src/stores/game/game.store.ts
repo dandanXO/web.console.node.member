@@ -57,8 +57,8 @@ export const useGameStore = defineStore('game', () => {
         number: string
         reward_rate: string
         amount: string
-        serial: string
-        symbol: string
+        serial?: string // 對應 Qiuse 的 serial
+        symbol?: string // 對應 Qiuse 的 symbol
       }[]
     }[]
   >([])
@@ -269,13 +269,7 @@ export const useGameStore = defineStore('game', () => {
 
     testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
       play_id,
-      slipInfo: slipInfo
-        .map((slip) => ({
-          ...slip,
-          serial: slip.serial || '',
-          symbol: slip.symbol || '',
-        }))
-        .sort((a, b) => a.number.localeCompare(b.number)),
+      slipInfo: slipInfo.sort((a, b) => a.number.localeCompare(b.number)),
     }))
   }
 
@@ -340,12 +334,12 @@ export const useGameStore = defineStore('game', () => {
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
           if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            const isQiuse = currentPlayId.value === 'QIUSE'
-            isQiuse
-              ? generateQiuseTestBetErrors(data.msg.orders)
-              : generateTestBetErrors(data.msg.orders)
+            if (currentPlayId.value === 'QIUSE') {
+              generateQiuseTestBetErrors(data.msg.orders)
+            } else {
+              generateTestBetErrors(data.msg.orders)
+            }
           } else if (data.err === ErrorCode.success) {
-            console.log('RSP.POST.bet', data)
             generateTestBetConfirmSlips(data.msg.orders)
             generateTestBetConfirmTotalAmount(data.msg.orders)
             generateTestBetConfirmTotalSlips(data.msg.orders)

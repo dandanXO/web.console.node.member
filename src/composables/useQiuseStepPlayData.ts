@@ -30,7 +30,6 @@ export const useQiuseStepPlayData = () => {
 
   const getQiuseNumberSpecialRewardRateObject = (symbol: string) => {
     // special only has "1" set
-    console.log('qiuseControlModeData', qiuseControlModeData.value)
     return qiuseControlModeData.value?.special['1'].set.find((item) => item.symbol === symbol)
       ?.reward_rate
   }
