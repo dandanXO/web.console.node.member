@@ -24,24 +24,29 @@ export const useQiuseStepPlayData = () => {
   }
 
   const getQiuseNumberGeneralRewardRateObject = (number: string, symbol: string) => {
-    return qiuseControlModeData.value?.general[number].set.find((item) => item.symbol === symbol)
-      ?.reward_rate
+    return qiuseControlModeData.value?.general.serial[number].set.find(
+      (item) => item.symbol === symbol,
+    )?.reward_rate
   }
 
   const getQiuseNumberSpecialRewardRateObject = (symbol: string) => {
     // special only has "1" set
-    return qiuseControlModeData.value?.special['1'].set.find((item) => item.symbol === symbol)
-      ?.reward_rate
+    console.log('qiuseControlModeData', qiuseControlModeData.value)
+    return qiuseControlModeData.value?.special.serial['1'].set.find(
+      (item) => item.symbol === symbol,
+    )?.reward_rate
   }
 
   const getQiuseNumberGeneralRetainRateObject = (number: string, symbol: string) => {
-    return qiuseControlModeData.value?.general[number].set.find((item) => item.symbol === symbol)
-      ?.retain_rate
+    return qiuseControlModeData.value?.general.serial[number].set.find(
+      (item) => item.symbol === symbol,
+    )?.retain_rate
   }
 
   const getQiuseNumberSpecialRetainRateObject = (symbol: string) => {
-    return qiuseControlModeData.value?.special['1'].set.find((item) => item.symbol === symbol)
-      ?.retain_rate
+    return qiuseControlModeData.value?.special.serial['1'].set.find(
+      (item) => item.symbol === symbol,
+    )?.retain_rate
   }
 
   return {

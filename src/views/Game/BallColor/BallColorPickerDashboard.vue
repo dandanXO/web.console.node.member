@@ -61,7 +61,9 @@ const handleTestConfirmBet = () => {
 const currentBallTab = computed(() => tabs[tabIndex.value])
 
 const handleConfirmBet = () => {
-  gameStore.postCurrentQiuseBetsToWs({})
+  gameStore.postCurrentQiuseBetsToWs({
+    ballIndex: currentBallTab.value.value,
+  })
 
   console.log('handleConfirmBet')
 }

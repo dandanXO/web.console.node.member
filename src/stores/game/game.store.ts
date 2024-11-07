@@ -48,7 +48,16 @@ export const useGameStore = defineStore('game', () => {
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<
-    { play_id: string; slipInfo: { number: string; reward_rate: string; amount: string }[] }[]
+    {
+      play_id: string
+      slipInfo: {
+        number: string
+        reward_rate: string
+        amount: string
+        serial: string
+        symbol: string
+      }[]
+    }[]
   >([])
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
@@ -222,6 +231,8 @@ export const useGameStore = defineStore('game', () => {
             number: slip.data.data.number,
             reward_rate: slip.reward_rate,
             amount: slip.amount,
+            serial: slip.data.data.serial,
+            symbol: slip.data.data.symbol,
           },
         ])
       })
@@ -654,14 +665,14 @@ export const useGameStore = defineStore('game', () => {
       }
     }[] = []
 
-    console.log('ballColorBetsMap', ballColorBetsMap.value)
-
     if (isOddsGame.value) {
       if (ballColorBetsMap.value.size === 0) return
       const number = ballIndex === 0 ? 'special' : 'general'
-      const serial = ballIndex === 0 ? '0' : ballIndex.toString()
+      const serial = ballIndex === 0 ? '1' : ballIndex.toString()
 
-      ballColorBetsMap.value.forEach((units, betTypeKey) => {
+      ballColorBetsMap.value.forEach((unit, betTypeKey) => {
+        if (!BigNumber(unit).gt(0)) return
+
         const [ballColor, betType] = betTypeKey.split('-')
         const baseSymbol = ballColor.toUpperCase()[0]
         const suffix = ballColorBetTypeToSymbolMap[betType as BallColorBetType] || ''
@@ -672,13 +683,13 @@ export const useGameStore = defineStore('game', () => {
           data: {
             number,
             serial,
-            amount: units.toString(),
+            amount: unit.toString(),
             symbol,
           },
         })
       })
     } else {
-      console.log('ballColorBetsMap', ballColorBetsMap.value)
+      // TODO: 信用版下注
     }
     const order: Order = {
       game_id: currentGameId.value,

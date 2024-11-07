@@ -243,10 +243,14 @@ export type QiuseStepPlayData = {
     [key in ControlType]: {
       [key in ControlUserGroup]: {
         general: {
-          [key: string]: PlayControlQiuseOption
+          serial: {
+            [key: string]: PlayControlQiuseOption
+          }
         }
         special: {
-          '1': PlayControlQiuseOption
+          serial: {
+            '1': PlayControlQiuseOption
+          }
         }
       }
     }

@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   onConfirm: () => void
@@ -51,7 +52,12 @@ defineExpose({ showModal, close })
       class="mb-[15px] mt-[30px] flex flex-col"
     >
       <div class="text-txt-card-title text-[14px] font-[700]">
-        {{ $t(`play.${slip.play_id}`) }}
+        {{ $t(`play.${slip.play_id}`) }} -
+        {{
+          slip.slipInfo[0].number === 'special'
+            ? $t('ballColor.tema')
+            : $t('ballColor.nthBall', { number: slip.slipInfo[0].serial })
+        }}
       </div>
 
       <div class="grid w-full grid-cols-2 content-between items-center justify-between">
@@ -60,9 +66,13 @@ defineExpose({ showModal, close })
           :key="info.number"
           class="flex items-center gap-[5px] p-[5px]"
         >
-          <span class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
+          <span class="text-[15px] font-[700] text-wave-blue">{{
+            $t(`ballColor.${info.symbol}`)
+          }}</span>
           <span>@</span>
-          <span class="text-[15px] font-[400] text-wave-red">{{ info.reward_rate }}</span>
+          <span class="text-[15px] font-[400] text-wave-red">{{
+            toFixedWithoutTrailingZero(info.reward_rate, 2)
+          }}</span>
           <span class="text-[14px] font-[700] text-txt-base">${{ info.amount }}</span>
         </div>
       </div>
