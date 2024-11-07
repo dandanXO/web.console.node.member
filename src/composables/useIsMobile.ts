@@ -4,9 +4,12 @@ export function useIsMobile(breakpoint: number = 768) {
   const isMobile = ref(false)
 
   const checkMobile = () => {
+    const isIPad = /iPad|Macintosh.*Touch/i.test(navigator.userAgent)
+
     isMobile.value =
       window.innerWidth < breakpoint ||
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+      isIPad ||
+      /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
   }
 
   onMounted(() => {
