@@ -40,7 +40,7 @@ defineExpose({
     </template>
 
     <div
-      v-for="error in gameStore.testQiuseBetErrors"
+      v-for="error in gameStore.qiuseTestBetErrors"
       :key="error.code"
       class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
     >

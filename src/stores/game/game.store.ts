@@ -45,7 +45,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
-  const testQiuseBetErrors = ref<
+  const qiuseTestBetErrors = ref<
     { code: number; errorInfo: { number: string; symbol: string }[] }[]
   >([])
 
@@ -237,7 +237,7 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    testQiuseBetErrors.value = Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
+    qiuseTestBetErrors.value = Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
       code,
       errorInfo: errorInfo.sort(),
     }))
@@ -749,7 +749,7 @@ export const useGameStore = defineStore('game', () => {
     betsMap,
     ballColorBetsMap,
     testBetErrors,
-    testQiuseBetErrors,
+    qiuseTestBetErrors,
     testBetConfirmSlips,
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
