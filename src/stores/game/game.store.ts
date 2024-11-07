@@ -582,27 +582,6 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  // FIXME: Remove after test phase
-  watch(
-    numberPickerBetsMap,
-    (newMap) => {
-      console.log(
-        '[Game Store] New NumberPicker Bets (當前選號器狀態):',
-        Object.fromEntries([...newMap]),
-      )
-    },
-    { deep: true },
-  )
-
-  // FIXME: Remove after test phase
-  watch(
-    betsMap,
-    (newBetsMap) => {
-      console.log('[Game Store] New Bets (當前注單明細):', Object.fromEntries([...newBetsMap]))
-    },
-    { deep: true },
-  )
-
   const updateBallColorBet = ({
     ballColor,
     betType,

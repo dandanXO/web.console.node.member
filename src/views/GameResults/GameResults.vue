@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
-import GameResult, { type Props } from './GameResult.vue'
+import GameResult from './GameResult.vue'
 
 const { t } = useI18n()
 
@@ -37,7 +37,7 @@ watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
 })
 
-const dataSource: Props[] = [
+const dataSource = [
   {
     span: 'A24045',
     result: {

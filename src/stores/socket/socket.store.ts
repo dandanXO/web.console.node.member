@@ -79,9 +79,6 @@ export const useSocketStore = defineStore('socket', () => {
         const msg = JSON.parse(e.data) as SocketResponseMsg
         const { action, data } = msg
 
-        // FIXME: Remove after dev phase
-        console.log(`action: ${action}, data: ${JSON.stringify(data)}`, data)
-
         if (action === 'CONNECTED') {
           isConnected.value = true
           setupPingInterval()
