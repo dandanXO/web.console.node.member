@@ -155,7 +155,7 @@ export const useGameStore = defineStore('game', () => {
       return
 
     const playData = data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA'>]
-    if (!playData) return
+    if (!playData || !('CF0' in playData)) return
 
     playControlRenderOptionMap.value.clear()
 
