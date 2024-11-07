@@ -5,7 +5,7 @@ import MobileLobbyView from '@/views/MobileLobby/MobileLobbyView.vue'
 import LoginView from '@/views/Login/LoginView.vue'
 import ApiLoginView from '@/views/ApiLogin/ApiLoginView.vue'
 import MobileLoginView from '@/views/MobileLogin/MobileLoginView.vue'
-
+import { createTimeoutPromise } from '@/utils/time'
 import { useAuthStore, useSocketStore } from '@/stores'
 
 /**
@@ -109,8 +109,17 @@ router.beforeEach(async (to) => {
     /**
      * 若導向之頁面 requiresAuth 且當前 WebSocket 處於斷線狀態，等候 WebSocket CONNECTED
      * 再進行跳轉，以確保每個頁面在 mounted 時都是 WebSocket 已連線狀態。
+     *
+     * 若等候逾時，則登出，並導向登入頁面。
      */
-    await socketStore.waitForWsConnection()
+    try {
+      await Promise.race([
+        socketStore.waitForWsConnection(),
+        createTimeoutPromise(5000, 'WebSocket connection timeout'),
+      ])
+    } catch (error) {
+      authStore.logout()
+    }
   }
 
   /**

@@ -28,3 +28,12 @@ export const transformDaysToHours = ({
     seconds: totalDuration.seconds(),
   }
 }
+
+export const createTimeoutPromise = (
+  ms: number,
+  message = 'Operation timed out',
+): Promise<never> => {
+  return new Promise((_, reject) => {
+    setTimeout(() => reject(new Error(message)), ms)
+  })
+}
