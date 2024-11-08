@@ -48,39 +48,51 @@ body {
 }
 
 /* Toast global styles overrides start */
+.Vue-Toastification__toast {
+  font-weight: 500;
+  align-items: center;
+  font-family: Noto Sans TC !important;
+}
+
+.Vue-Toastification__toast.Vue-Toastification__toast--success {
+  background-color: theme('colors.wave-green') !important;
+  border: 1px solid theme('colors.wave-green') !important;
+}
+
+.Vue-Toastification__toast.Vue-Toastification__toast--error {
+  background-color: theme('colors.wave-red') !important;
+  border: 1px solid theme('colors.wave-red') !important;
+}
+
 @media only screen and (min-width: 600px) {
   .Vue-Toastification__container .top-center {
     top: 2em;
   }
 
   .Vue-Toastification__toast {
+    padding: 0 !important;
+    min-width: 272px !important;
+    min-height: 56px !important;
     border-radius: 10px !important;
     box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5) !important;
   }
 
-  .Vue-Toastification__toast.Vue-Toastification__toast--error {
-    background-color: theme('colors.wave-red') !important;
-    border: 1px solid theme('colors.wave-red') !important;
-  }
-
   .Vue-Toastification__toast-body {
     text-align: center;
+    font-size: 18px !important;
   }
 }
 
 @media only screen and (max-width: 600px) {
   .Vue-Toastification__container:has(.Vue-Toastification__toast).top-center {
-    background: #00000066 !important; 
+    background: #00000066; /** 遮罩层 **/
+    pointer-events: all; /** 避免按到遮罩層下的元素 **/
   }
 
   .Vue-Toastification__toast {
+    font-size: 14px;
     padding: 0 15px !important;
     min-height: 50px !important;
-    align-items: center !important;
-    font-size: 14px !important;
-    font-weight: 500 !important;
-    font-family: Noto Sans TC !important;
-    background-color: theme('colors.wave-green') !important;
   }
 
   .Vue-Toastification__close-button{
