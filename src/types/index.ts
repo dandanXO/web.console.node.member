@@ -574,3 +574,9 @@ export enum QuancheNavId {
   shuangmian = 'shuangmian',
   express = 'express',
 }
+
+export enum TemaNavId {
+  numbers = 'numbers',
+  shuangmian = 'shuangmian',
+  express = 'express',
+}
