@@ -46,10 +46,10 @@ const tabs: {
 ]
 
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
-const { clearBallColorBets } = gameStore
+const { clearQiuseBets } = gameStore
 
-const handleClearBallColorBets = () => {
-  clearBallColorBets()
+const handleClearQiuseBets = () => {
+  clearQiuseBets()
 }
 
 const handleTestConfirmBet = () => {
@@ -88,7 +88,7 @@ const bindEvents = () => {
 }
 
 onBeforeUnmount(() => {
-  clearBallColorBets()
+  clearQiuseBets()
 })
 
 onMounted(() => {
@@ -129,7 +129,7 @@ onMounted(() => {
           <div
             class="flex h-[40px] items-center justify-end rounded-b-[20px] bg-bw-100 px-[15px] py-[8px]"
           >
-            <BetActions @clearAll="handleClearBallColorBets" @placeBet="handleTestConfirmBet" />
+            <BetActions @clearAll="handleClearQiuseBets" @placeBet="handleTestConfirmBet" />
           </div>
         </div>
       </div>
