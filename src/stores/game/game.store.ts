@@ -347,6 +347,7 @@ export const useGameStore = defineStore('game', () => {
         } else {
           if (data.err === ErrorCode.success) {
             clearBets()
+            clearQiuseBets()
           }
         }
       },
@@ -668,7 +669,7 @@ export const useGameStore = defineStore('game', () => {
     ballColorBetsMap.value.set(`${ballColor}-${betType}`, newUnits)
   }
 
-  const clearBallColorBets = () => {
+  const clearQiuseBets = () => {
     ballColorBetsMap.value.clear()
   }
 
@@ -789,7 +790,7 @@ export const useGameStore = defineStore('game', () => {
     clearBets,
     updateBallColorBet,
     incrementBallColorBet,
-    clearBallColorBets,
+    clearQiuseBets,
     deleteBallColorBet,
     isZhengmaNumberEnabled,
     getZhengmaNumberRetainRateObject,

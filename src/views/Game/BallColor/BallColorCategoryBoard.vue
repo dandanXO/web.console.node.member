@@ -7,7 +7,7 @@ import { useGameStore } from '@/stores'
 import BallColorTypeList from './BallColorTypeList.vue'
 
 const gameStore = useGameStore()
-const { clearBallColorBets } = gameStore
+const { clearQiuseBets } = gameStore
 
 const colorCategories: Record<string, ColorCategory> = {
   blue: {
@@ -64,8 +64,8 @@ const colorCategories: Record<string, ColorCategory> = {
   },
 }
 
-const handleClearBallColorBets = () => {
-  clearBallColorBets()
+const handleClearQiuseBets = () => {
+  clearQiuseBets()
 }
 
 const handleTestConfirmBet = () => {
@@ -107,7 +107,7 @@ const handleTestConfirmBet = () => {
       <!-- 按钮 -->
       <div class="flex items-center justify-center bg-bw-100 px-[10px] py-[8px]">
         <BetActions
-          @clearAll="handleClearBallColorBets"
+          @clearAll="handleClearQiuseBets"
           @placeBet="handleTestConfirmBet"
           clearAllClass="w-[102px]"
           placeBetClass="w-[102px]"
