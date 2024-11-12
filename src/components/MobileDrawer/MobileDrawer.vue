@@ -21,6 +21,10 @@ const updateTime = () => {
 }
 
 const handleLogout = () => {
+  const drawerCheckbox = document.getElementById('super-lottery-drawer') as HTMLInputElement
+  if (drawerCheckbox) {
+    drawerCheckbox.checked = false
+  }
   authStore.logout()
 }
 
@@ -71,6 +75,7 @@ const gameMenuItems: MenuItem[] = [
   { text: 'gameNav.reports', onClick: handleClickMenu },
   { text: 'gameNav.ledger', onClick: handleClickMenu },
   { text: 'gameNav.gameReportConnect', onClick: handleClickMenu },
+  { text: 'gameNav.logout', onClick: handleLogout },
 ]
 
 watch(
