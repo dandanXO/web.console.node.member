@@ -25,7 +25,7 @@ const tabIds = [QuancheNavId.numbers, QuancheNavId.shuangmian, QuancheNavId.expr
       <span>{{ $t(`quancheNav.${tabId}`) }}</span>
       <img
         v-if="tabId === QuancheNavId.express"
-        class="mt-px"
+        class="mt-px h-4 w-4"
         src="@/assets/images/expand-icon.svg"
       />
     </a>

@@ -3,8 +3,8 @@ import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { ballColorSets } from '@/utils/constants'
-import MobileNumberPicker from '../MobileNumberPicker.vue'
 import { useNumberRateObject } from '@/composables'
+import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
   number: number
