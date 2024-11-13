@@ -5,7 +5,7 @@ import CostQuancheDashboards from './Quanche/CostQuancheDashboards.vue'
 import OddsTemaDashboards from './Tema/OddsTemaDashboards.vue'
 import OddsZhengmaDashboards from './Zhengma/OddsZhengmaDashboards.vue'
 import OddsXingpengDashboards from './Xingpeng/OddsXingpengDashboards.vue'
-import OddsBallColorDashboards from './BallColor/OddsBallColorDashboards.vue'
+import OddsQiuSeDashboards from './QiuSe/OddsQiuSeDashboards.vue'
 
 const gameStore = useGameStore()
 </script>
@@ -18,7 +18,7 @@ const gameStore = useGameStore()
       <OddsTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
       <OddsZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
       <OddsXingpengDashboards v-if="gameStore.currentPlayId === 'XINGPENG'" />
-      <OddsBallColorDashboards v-if="gameStore.currentPlayId === 'QIUSE'" />
+      <OddsQiuSeDashboards v-if="gameStore.currentPlayId === 'QIUSE'" />
     </template>
 
     <!-- 成本盤 -->
