@@ -33,7 +33,7 @@ const boxClass = computed(() => `border-wave-${props.ballColor} bg-wave-light-${
 
 const textColorClass = computed(() => `text-wave-${props.ballColor}`)
 
-const ballColorText = computed(() => t(`qiuSe.${props.ballColor}`))
+const ballColorText = computed(() => t(`qiuse.${props.ballColor}`))
 
 const getOddsForBetType = (betType: BallColorBetType) => {
   // 建立完整的symbol，例如: 'R_B_O' 代表 red big odd
@@ -72,13 +72,13 @@ const groups = computed(() => [
   ],
   [
     {
-      label: t('qiuSe.big'),
+      label: t('qiuse.big'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.big),
       betType: BallColorBetType.big,
     },
     {
-      label: t('qiuSe.small'),
+      label: t('qiuse.small'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.small),
       betType: BallColorBetType.small,
@@ -86,13 +86,13 @@ const groups = computed(() => [
   ],
   [
     {
-      label: t('qiuSe.odd'),
+      label: t('qiuse.odd'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.odd),
       betType: BallColorBetType.odd,
     },
     {
-      label: t('qiuSe.even'),
+      label: t('qiuse.even'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.even),
       betType: BallColorBetType.even,
@@ -100,25 +100,25 @@ const groups = computed(() => [
   ],
   [
     {
-      label: t('qiuSe.bigOdd'),
+      label: t('qiuse.bigOdd'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.bigOdd),
       betType: BallColorBetType.bigOdd,
     },
     {
-      label: t('qiuSe.bigEven'),
+      label: t('qiuse.bigEven'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.bigEven),
       betType: BallColorBetType.bigEven,
     },
     {
-      label: t('qiuSe.smallOdd'),
+      label: t('qiuse.smallOdd'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.smallOdd),
       betType: BallColorBetType.smallOdd,
     },
     {
-      label: t('qiuSe.smallEven'),
+      label: t('qiuse.smallEven'),
       placeholder: '0',
       odds: getOddsForBetType(BallColorBetType.smallEven),
       betType: BallColorBetType.smallEven,

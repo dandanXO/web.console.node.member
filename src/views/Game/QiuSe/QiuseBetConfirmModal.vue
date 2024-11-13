@@ -55,8 +55,8 @@ defineExpose({ showModal, close })
         {{ $t(`play.${slip.play_id}`) }} -
         {{
           slip.slipInfo[0].number === 'special'
-            ? $t('qiuSe.tema')
-            : $t('qiuSe.nthBall', { number: slip.slipInfo[0].serial })
+            ? $t('qiuse.tema')
+            : $t('qiuse.nthBall', { number: slip.slipInfo[0].serial })
         }}
       </div>
 
@@ -67,7 +67,7 @@ defineExpose({ showModal, close })
           class="flex items-center gap-[5px] p-[5px]"
         >
           <span class="text-[15px] font-[700] text-wave-blue">{{
-            $t(`qiuSe.${info.symbol}`)
+            $t(`qiuse.${info.symbol}`)
           }}</span>
           <span>@</span>
           <span class="text-[15px] font-[400] text-wave-red">{{

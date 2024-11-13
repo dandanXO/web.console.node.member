@@ -36,10 +36,10 @@ const tabs: {
   value: number
   pickType: BallColorPickType
 }[] = [
-  { id: 1, title: t('qiuSe.tema'), value: 0, pickType: BallColorPickType.special },
+  { id: 1, title: t('qiuse.tema'), value: 0, pickType: BallColorPickType.special },
   ...Array.from({ length: 6 }, (_, i) => ({
     id: i + 2,
-    title: t('qiuSe.nthBall', { number: i + 1 }),
+    title: t('qiuse.nthBall', { number: i + 1 }),
     value: i + 1,
     pickType: BallColorPickType.general,
   })),
