@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import starSvg from '@/assets/images/star.svg'
-import { ballColorSets, xingpengPlays } from '@/utils/constants'
+import { qiuseSets, xingpengPlays } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
@@ -27,9 +27,9 @@ const isLocked = computed<boolean>(
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
 const ballColor = computed<string>(() => {
-  if (ballColorSets.red.has(props.number)) {
+  if (qiuseSets.red.has(props.number)) {
     return 'wave-red'
-  } else if (ballColorSets.blue.has(props.number)) {
+  } else if (qiuseSets.blue.has(props.number)) {
     return 'wave-blue'
   } else {
     return 'wave-green'

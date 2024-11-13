@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { ballColorSets } from '@/utils/constants'
+import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
@@ -26,9 +26,9 @@ const isLocked = computed<boolean>(() => {
 const isMarked = computed(() => props.number === 2)
 
 const ballBgColor = computed<string>(() => {
-  if (ballColorSets.red.has(props.number)) {
+  if (qiuseSets.red.has(props.number)) {
     return 'bg-wave-red'
-  } else if (ballColorSets.blue.has(props.number)) {
+  } else if (qiuseSets.blue.has(props.number)) {
     return 'bg-wave-blue'
   } else {
     return 'bg-wave-green'
@@ -36,9 +36,9 @@ const ballBgColor = computed<string>(() => {
 })
 
 const ballBdColor = computed<string>(() => {
-  if (ballColorSets.red.has(props.number)) {
+  if (qiuseSets.red.has(props.number)) {
     return 'border border-[#FF7171]'
-  } else if (ballColorSets.blue.has(props.number)) {
+  } else if (qiuseSets.blue.has(props.number)) {
     return 'border border-[#4A9BF9]'
   } else {
     return 'border border-[#60B39F]'

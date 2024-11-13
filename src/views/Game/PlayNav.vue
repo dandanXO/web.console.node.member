@@ -2,7 +2,7 @@
 import { computed, ref, type StyleValue } from 'vue'
 
 import { useAppStore, useGameStore } from '@/stores'
-import { ballColorSets } from '@/utils/constants'
+import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { type GameInfo, type MainPlayType } from '@/types'
 
@@ -20,10 +20,10 @@ const gameTypeShort = ref('六和')
 const getBallStyles = (number: number): StyleValue => {
   let borderColor, backgroundColor
 
-  if (ballColorSets.red.has(number)) {
+  if (qiuseSets.red.has(number)) {
     backgroundColor = '#FE314D'
     borderColor = '#FF7171'
-  } else if (ballColorSets.blue.has(number)) {
+  } else if (qiuseSets.blue.has(number)) {
     backgroundColor = '#3F78CE'
     borderColor = '#4A9BF9'
   } else {

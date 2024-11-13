@@ -6,6 +6,7 @@ import BigNumber from 'bignumber.js'
 import {
   ErrorCode,
   ControlMode,
+  QiuseTypes,
   type GameInfo,
   type SocketResponseData,
   type MainPlayType,
@@ -16,8 +17,7 @@ import {
   type Slip,
   type Order,
   type SpanStatus,
-  type BallColorType,
-  type BallColorBetType,
+  type QiuseColors,
   type XingpengPengType,
   type SpanInfo,
 } from '@/types'
@@ -25,7 +25,7 @@ import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
   gameTypeIdTitleMap,
-  ballColorBetTypeToSymbolMap,
+  qiuseBetTypeToSymbolMap,
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -648,8 +648,8 @@ export const useGameStore = defineStore('game', () => {
     betType,
     units,
   }: {
-    ballColor: BallColorType
-    betType: BallColorBetType
+    ballColor: QiuseColors
+    betType: QiuseTypes
     units: number
   }) => {
     ballColorBetsMap.value.set(`${ballColor}-${betType}`, units)
@@ -660,8 +660,8 @@ export const useGameStore = defineStore('game', () => {
     betType,
     incrementUnits,
   }: {
-    ballColor: BallColorType
-    betType: BallColorBetType
+    ballColor: QiuseColors
+    betType: QiuseTypes
     incrementUnits: number
   }) => {
     const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${betType}`) || 0
@@ -677,8 +677,8 @@ export const useGameStore = defineStore('game', () => {
     ballColor,
     betType,
   }: {
-    ballColor: BallColorType
-    betType: BallColorBetType
+    ballColor: QiuseColors
+    betType: QiuseTypes
   }) => {
     ballColorBetsMap.value.delete(`${ballColor}-${betType}`)
   }
@@ -708,7 +708,7 @@ export const useGameStore = defineStore('game', () => {
 
         const [ballColor, betType] = betTypeKey.split('-')
         const baseSymbol = ballColor.toUpperCase()[0]
-        const suffix = ballColorBetTypeToSymbolMap[betType as BallColorBetType] || ''
+        const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
         const symbol = `${baseSymbol}${suffix}`
 
         slips.push({

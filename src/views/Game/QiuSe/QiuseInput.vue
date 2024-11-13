@@ -2,17 +2,17 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
-import { BallColorBetType, BallColorType } from '@/types'
+import { QiuseTypes, QiuseColors } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
 interface Props {
-  ballColor: BallColorType
+  ballColor: QiuseColors
   betItem: {
     label: string
     placeholder: string
     odds: string
-    betType: BallColorBetType
+    betType: QiuseTypes
   }
 }
 
@@ -23,7 +23,7 @@ const TEMP_CHIPS = [10, 100, 500]
 const gameStore = useGameStore()
 const { updateBallColorBet, incrementBallColorBet } = gameStore
 const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
-const currentBetType = ref<BallColorBetType>(BallColorBetType.single)
+const currentBetType = ref<QiuseTypes>(QiuseTypes.single)
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 
@@ -31,14 +31,14 @@ const isLocked = computed<boolean>(
   () => false, // TODO: 先預設為 false, 後續需改為根據 playControlRenderOptionMap 判斷
 )
 
-const betUnits = computed(() => (betType: BallColorBetType) => {
+const betUnits = computed(() => (betType: QiuseTypes) => {
   const units = ballColorBetsMap.value.get(`${props.ballColor}-${betType}`)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 
-const handleInput = (e: Event, betType: BallColorBetType) => {
+const handleInput = (e: Event, betType: QiuseTypes) => {
   updateBallColorBet({
     ballColor: props.ballColor,
     betType,
@@ -46,7 +46,7 @@ const handleInput = (e: Event, betType: BallColorBetType) => {
   })
 }
 
-const handleInputFocus = (betType: BallColorBetType) => {
+const handleInputFocus = (betType: QiuseTypes) => {
   currentBetType.value = betType
   isChipSelectorVisible.value = true
 }

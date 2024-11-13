@@ -435,18 +435,18 @@ export enum QuickSelectionType {
   small = 'small',
 }
 
-export enum BallColorType {
+export enum QiuseColors {
   red = QuickSelectionType.red,
   blue = QuickSelectionType.blue,
   green = QuickSelectionType.green,
 }
 
-export enum BallColorPickType {
+export enum QiusePickType {
   general = 'general',
   special = 'special',
 }
 
-export enum BallColorBetType {
+export enum QiuseTypes {
   single = 'single', // 單色, 無大小單雙
   big = 'big',
   small = 'small',

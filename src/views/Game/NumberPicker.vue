@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
-import { ballColorSets } from '@/utils/constants'
+import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from './ChipSelector.vue'
@@ -108,9 +108,9 @@ const isLocked = computed<boolean>(() => {
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
 const ballColor = computed<string>(() => {
-  if (ballColorSets.red.has(props.number)) {
+  if (qiuseSets.red.has(props.number)) {
     return 'wave-red'
-  } else if (ballColorSets.blue.has(props.number)) {
+  } else if (qiuseSets.blue.has(props.number)) {
     return 'wave-blue'
   } else {
     return 'wave-green'
