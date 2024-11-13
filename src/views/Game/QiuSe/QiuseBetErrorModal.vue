@@ -50,9 +50,7 @@ defineExpose({
 
       <div v-if="error.errorInfo.length > 0" class="text-[14px]] flex items-center gap-[5px]">
         <span class="font-[roboto] font-[400]">
-          {{
-            error.errorInfo[0].number === 'special' ? $t('qiuse.tema') : error.errorInfo[0].number
-          }}
+          {{ $t('qiuse.number') }}
         </span>
 
         <div

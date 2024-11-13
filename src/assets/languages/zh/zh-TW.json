@@ -105,6 +105,7 @@
     "smallEven": "小雙",
     "nthBall": "第 {number} 球",
     "tema": "特碼",
+    "number": "球號",
     "betTypeTitle": "球色號碼 / 種類對照",
     "clearAll": "清除全部",
     "submitBet": "送出注單",
