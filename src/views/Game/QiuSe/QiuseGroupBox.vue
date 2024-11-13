@@ -20,8 +20,8 @@ const {
 const { isOddsGame } = storeToRefs(gameStore)
 
 interface Props {
-  ballColor: QiuseColors
-  ballIndex: number
+  color: QiuseColors
+  tabIndex: number
   pickType: QiusePickType
 }
 
@@ -29,15 +29,15 @@ const props = defineProps<Props>()
 
 const { t } = useI18n()
 
-const boxClass = computed(() => `border-wave-${props.ballColor} bg-wave-light-${props.ballColor}`)
+const boxClass = computed(() => `border-wave-${props.color} bg-wave-light-${props.color}`)
 
-const textColorClass = computed(() => `text-wave-${props.ballColor}`)
+const textColorClass = computed(() => `text-wave-${props.color}`)
 
-const ballColorText = computed(() => t(`qiuse.${props.ballColor}`))
+const ballColorText = computed(() => t(`qiuse.${props.color}`))
 
 const getOddsForBetType = (betType: QiuseTypes) => {
   // 建立完整的symbol，例如: 'R_B_O' 代表 red big odd
-  const baseSymbol = props.ballColor.toUpperCase()[0]
+  const baseSymbol = props.color.toUpperCase()[0]
   const suffix = qiuseBetTypeToSymbolMap[betType] || ''
   const fullSymbol = `${baseSymbol}${suffix}`
 
@@ -52,8 +52,8 @@ const getRateObject = (symbol: string, isSpecial: boolean) => {
       ? getQiuseNumberSpecialRewardRateObject(symbol)
       : getQiuseNumberSpecialRetainRateObject(symbol)
     : isOddsGame.value
-      ? getQiuseNumberGeneralRewardRateObject(props.ballIndex.toString(), symbol)
-      : getQiuseNumberGeneralRetainRateObject(props.ballIndex.toString(), symbol)
+      ? getQiuseNumberGeneralRewardRateObject(props.tabIndex.toString(), symbol)
+      : getQiuseNumberGeneralRetainRateObject(props.tabIndex.toString(), symbol)
 
   if (!rateObject) return ''
 
@@ -142,7 +142,7 @@ const groups = computed(() => [
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <QiuseInput :betItem="betItem" :ballColor="ballColor" :ballIndex="ballIndex" />
+          <QiuseInput :betItem="betItem" :color="color" />
         </div>
         <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>

@@ -7,7 +7,7 @@ import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
 interface Props {
-  ballColor: QiuseColors
+  color: QiuseColors
   betItem: {
     label: string
     placeholder: string
@@ -21,8 +21,8 @@ const props = defineProps<Props>()
 const TEMP_CHIPS = [10, 100, 500]
 
 const gameStore = useGameStore()
-const { updateBallColorBet, incrementBallColorBet } = gameStore
-const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
+const { updateQiuseBet, incrementQiuseBet } = gameStore
+const { qiuseBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
 const currentBetType = ref<QiuseTypes>(QiuseTypes.single)
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -32,15 +32,15 @@ const isLocked = computed<boolean>(
 )
 
 const betUnits = computed(() => (betType: QiuseTypes) => {
-  const units = ballColorBetsMap.value.get(`${props.ballColor}-${betType}`)
+  const units = qiuseBetsMap.value.get(`${props.color}-${betType}`)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 
 const handleInput = (e: Event, betType: QiuseTypes) => {
-  updateBallColorBet({
-    ballColor: props.ballColor,
+  updateQiuseBet({
+    color: props.color,
     betType,
     units: +(e.target as HTMLInputElement).value,
   })
@@ -52,8 +52,8 @@ const handleInputFocus = (betType: QiuseTypes) => {
 }
 
 const handleChipClick = (chip: number) => {
-  incrementBallColorBet({
-    ballColor: props.ballColor,
+  incrementQiuseBet({
+    color: props.color,
     betType: currentBetType.value,
     incrementUnits: chip,
   })

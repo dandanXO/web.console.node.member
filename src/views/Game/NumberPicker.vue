@@ -107,7 +107,7 @@ const isLocked = computed<boolean>(() => {
 
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
-const ballColor = computed<string>(() => {
+const color = computed<string>(() => {
   if (qiuseSets.red.has(props.number)) {
     return 'wave-red'
   } else if (qiuseSets.blue.has(props.number)) {
@@ -167,7 +167,7 @@ const handleChipClick = (chip: number) => {
     >
       <div
         class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
-        :class="`bg-${ballColor}`"
+        :class="`bg-${color}`"
       >
         {{ paddedNumber }}
 

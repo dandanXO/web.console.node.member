@@ -105,18 +105,18 @@ onMounted(() => {
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">
             <QiuseGroupBox
-              :ballColor="QiuseColors.blue"
-              :ballIndex="currentBallTab.value"
+              :color="QiuseColors.blue"
+              :tabIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
             <QiuseGroupBox
-              :ballColor="QiuseColors.red"
-              :ballIndex="currentBallTab.value"
+              :color="QiuseColors.red"
+              :tabIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
             <QiuseGroupBox
-              :ballColor="QiuseColors.green"
-              :ballIndex="currentBallTab.value"
+              :color="QiuseColors.green"
+              :tabIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
           </div>
