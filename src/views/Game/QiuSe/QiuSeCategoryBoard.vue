@@ -4,7 +4,7 @@ import { padLeadingZero } from '@/utils/numbers'
 import type { ColorCategory } from '@/types'
 import BetActions from '@/components/BetActions'
 import { useGameStore } from '@/stores'
-import BallColorTypeList from './BallColorTypeList.vue'
+import QiuseTypeList from './QiuseTypeList.vue'
 
 const gameStore = useGameStore()
 const { clearQiuseBets } = gameStore
@@ -98,9 +98,9 @@ const handleTestConfirmBet = () => {
             </div>
           </div>
 
-          <BallColorTypeList :colorCategories="colorCategories" :betType="'bigSmall'" />
-          <BallColorTypeList :colorCategories="colorCategories" :betType="'oddEven'" />
-          <BallColorTypeList :colorCategories="colorCategories" :betType="'multiple'" />
+          <QiuseTypeList :colorCategories="colorCategories" :betType="'bigSmall'" />
+          <QiuseTypeList :colorCategories="colorCategories" :betType="'oddEven'" />
+          <QiuseTypeList :colorCategories="colorCategories" :betType="'multiple'" />
         </div>
       </div>
 

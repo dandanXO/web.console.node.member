@@ -8,7 +8,7 @@ import { BallColorType, BallColorBetType, BallColorPickType } from '@/types'
 import { useGameStore } from '@/stores'
 import { ballColorBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import BallColorInput from './BallColorInput.vue'
+import QiuseInput from './QiuseInput.vue'
 
 const gameStore = useGameStore()
 const {
@@ -142,7 +142,7 @@ const groups = computed(() => [
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <BallColorInput :betItem="betItem" :ballColor="ballColor" :ballIndex="ballIndex" />
+          <QiuseInput :betItem="betItem" :ballColor="ballColor" :ballIndex="ballIndex" />
         </div>
         <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>

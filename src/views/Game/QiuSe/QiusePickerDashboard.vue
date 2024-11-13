@@ -18,7 +18,7 @@ import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
 import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
-import BallColorGroupBox from './BallColorGroupBox.vue'
+import QiuseGroupBox from './QiuseGroupBox.vue'
 
 const toast = useToast()
 const { t } = useI18n()
@@ -110,17 +110,17 @@ onMounted(() => {
 
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">
-            <BallColorGroupBox
+            <QiuseGroupBox
               :ballColor="BallColorType.blue"
               :ballIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
-            <BallColorGroupBox
+            <QiuseGroupBox
               :ballColor="BallColorType.red"
               :ballIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
-            <BallColorGroupBox
+            <QiuseGroupBox
               :ballColor="BallColorType.green"
               :ballIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
