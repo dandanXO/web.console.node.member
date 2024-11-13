@@ -51,9 +51,7 @@ defineExpose({
       <div v-if="error.errorInfo.length > 0" class="text-[14px]] flex items-center gap-[5px]">
         <span class="font-[roboto] font-[400]">
           {{
-            error.errorInfo[0].number === 'special'
-              ? $t('ballColor.tema')
-              : error.errorInfo[0].number
+            error.errorInfo[0].number === 'special' ? $t('qiuSe.tema') : error.errorInfo[0].number
           }}
         </span>
 
@@ -62,7 +60,7 @@ defineExpose({
           :key="errorInfo.number"
           class="font-[roboto] font-[500]"
         >
-          {{ $t(`ballColor.${errorInfo.symbol}`) }}
+          {{ $t(`qiuSe.${errorInfo.symbol}`) }}
           {{ index < error.errorInfo.length - 1 ? '、' : '' }}
         </div>
       </div>

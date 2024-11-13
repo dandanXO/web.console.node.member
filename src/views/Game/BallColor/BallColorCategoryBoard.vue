@@ -76,7 +76,7 @@ const handleTestConfirmBet = () => {
   <div class="min-w-[250px] font-noto-sans-tc text-txt-base">
     <div class="flex items-center justify-start rounded-t-[20px] bg-bw-800 px-4 py-[8px]">
       <span class="text-[14px] font-[700] leading-[23px] text-white">
-        {{ $t('ballColor.betTypeTitle') }}
+        {{ $t('qiuSe.betTypeTitle') }}
       </span>
     </div>
     <div class="overflow-hidden rounded-b-[20px] bg-bw-100 shadow-md">
@@ -84,7 +84,7 @@ const handleTestConfirmBet = () => {
         <div class="space-y-4">
           <div v-for="(color, colorKey) in colorCategories" :key="colorKey">
             <h2 class="mb-2 font-bold" :class="`text-wave-${colorKey}`">
-              {{ $t(`ballColor.${colorKey}`) }}
+              {{ $t(`qiuSe.${colorKey}`) }}
             </h2>
             <div class="mb-8 grid grid-cols-8 gap-[10px]">
               <div

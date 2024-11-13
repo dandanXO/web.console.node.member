@@ -17,7 +17,7 @@ const props = defineProps<Props>()
       :key="bigSmallCategoryKey"
     >
       <h2 class="mb-2 font-bold" :class="`text-wave-${colorKey}`">
-        {{ $t(`ballColor.${colorKey}`) }}{{ $t(`ballColor.${bigSmallCategoryKey}`) }}
+        {{ $t(`qiuSe.${colorKey}`) }}{{ $t(`qiuSe.${bigSmallCategoryKey}`) }}
       </h2>
       <div class="mb-8 grid grid-cols-8 gap-[10px]">
         <div
