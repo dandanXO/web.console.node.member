@@ -3,23 +3,14 @@ import { onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
-import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
 import XingpengNav from './XingpengNav.vue'
-import XingpengNumberPickers from './XingpengNumberPickers.vue'
+import LianpengNumberPickers from './LianpengNumberPickers.vue'
+import ZhupengNumberPickers from './ZhupengNumberPickers.vue'
 
 const gameStore = useGameStore()
-const { resetNumberPickers, resetXingpengBetAmounts, postCurrentBetsToWs } = gameStore
+const { resetNumberPickers } = gameStore
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
-
-const handleClearNumberPickers = () => {
-  resetNumberPickers()
-  resetXingpengBetAmounts()
-}
-
-const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
-}
 
 onBeforeUnmount(() => {
   resetNumberPickers()
@@ -47,17 +38,8 @@ onBeforeUnmount(() => {
       <ExpressPicker :show-add-bets-feature="false" />
 
       <!-- 選號區 -->
-      <div class="flex flex-1 flex-col">
-        <div class="flex-1 bg-white">
-          <!-- 選號器組件 -->
-          <XingpengNumberPickers />
-        </div>
-
-        <!-- Buttons -->
-        <div class="flex items-center justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
-          <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
-        </div>
-      </div>
+      <LianpengNumberPickers v-if="gameStore.currentXingpengBetId === 'LIANPENG'" />
+      <ZhupengNumberPickers v-else-if="gameStore.currentXingpengBetId === 'ZHUPENG'" />
     </div>
   </div>
 </template>

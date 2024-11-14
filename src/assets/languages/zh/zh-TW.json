@@ -264,7 +264,9 @@
   },
   "xingpengNumberPickers": {
     "lianpeng": "連碰",
-    "pleaseSelectNumbers": "請點選號碼"
+    "pleaseSelectNumbers": "請點選號碼",
+    "zhupeng": "柱碰",
+    "selectZhuAndThenNumbers": "先選柱再選號碼"
   },
   "xingpengBetDashboard": {
     "peng": "碰",
