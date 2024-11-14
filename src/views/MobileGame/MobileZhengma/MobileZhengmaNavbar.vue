@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { ZhengmaNavId } from '@/types'
@@ -15,6 +15,14 @@ const tabIds = [ZhengmaNavId.ballPicker, ZhengmaNavId.shuangmian, ZhengmaNavId.e
 const shouldDisplayDropdownIcon = computed(
   () => (navId: ZhengmaNavId) => [ZhengmaNavId.ballPicker, ZhengmaNavId.express].includes(navId),
 )
+
+const handleClickNavButton = (item: number) => {
+  zhengmaBallIndex.value = item.toString()
+}
+
+onMounted(() => {
+  navId.value = ZhengmaNavId.ballPicker
+})
 </script>
 
 <template>
@@ -54,7 +62,7 @@ const shouldDisplayDropdownIcon = computed(
       :class="{
         'bg-main-700 text-white': zhengmaBallIndex === item.toString(),
       }"
-      @click="zhengmaBallIndex = item.toString()"
+      @click="() => handleClickNavButton(item)"
     >
       {{ $t('zhengmaNav.nthBall', { number: item }) }}
     </button>

@@ -6,14 +6,19 @@ import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useNumberRateObject = (number: Ref<number>) => {
   const gameStore = useGameStore()
+  const { getZhengmaNumberRetainRateObject, getZhengmaNumberRewardRateObject } = gameStore
 
   const paddedNumber = computed(() => padLeadingZero(number.value, 2))
 
   const rewardRateObj = computed(() => {
+    if (gameStore.currentPlayId === 'ZHENGMA')
+      return getZhengmaNumberRewardRateObject(gameStore.zhengmaBallIndex, paddedNumber.value)
     return gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.reward_rate
   })
 
   const retainRateObj = computed(() => {
+    if (gameStore.currentPlayId === 'ZHENGMA')
+      return getZhengmaNumberRetainRateObject(gameStore.zhengmaBallIndex, paddedNumber.value)
     return gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.retain_rate
   })
 
