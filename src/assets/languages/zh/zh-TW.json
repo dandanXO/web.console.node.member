@@ -74,7 +74,10 @@
     "express": "快選"
   },
   "temaNav": {
-    "numbers": "號碼",
+    "numbers": "號碼"
+  },
+  "zhengmaNav": {
+    "ballPicker": "第{nthBall}球",
     "shuangmian": "雙面",
     "express": "快選"
   },

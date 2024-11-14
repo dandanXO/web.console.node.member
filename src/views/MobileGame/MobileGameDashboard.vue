@@ -4,6 +4,7 @@ import { watch } from 'vue'
 import { useGameStore } from '@/stores'
 import MobileQuancheDashboard from './MobileQuanche/MobileQuancheDashboard.vue'
 import MobileTemaDashboard from './MobileTema/MobileTemaDashboard.vue'
+import MobileZhengmaDashboard from './MobileZhengma/MobileZhengmaDashboard.vue'
 
 const gameStore = useGameStore()
 
@@ -19,5 +20,6 @@ watch(
 <template>
   <MobileQuancheDashboard v-if="gameStore.currentPlayId === 'QUANCHE'" />
   <MobileTemaDashboard v-else-if="gameStore.currentPlayId === 'TEMA'" />
+  <MobileZhengmaDashboard v-else-if="gameStore.currentPlayId === 'ZHENGMA'" />
   <span v-else class="text-white">Coming soon</span>
 </template>
