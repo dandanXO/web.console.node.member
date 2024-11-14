@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+
 import { ZhengmaNavId } from '@/types'
+import { useGameStore } from '@/stores'
 
 const navId = defineModel<ZhengmaNavId>()
+const gameStore = useGameStore()
+
+const { zhengmaBallIndex } = storeToRefs(gameStore)
 
 const tabIds = [ZhengmaNavId.ballPicker, ZhengmaNavId.shuangmian, ZhengmaNavId.express]
+
 const shouldDisplayDropdownIcon = computed(
   () => (navId: ZhengmaNavId) => [ZhengmaNavId.ballPicker, ZhengmaNavId.express].includes(navId),
 )
@@ -27,7 +34,7 @@ const shouldDisplayDropdownIcon = computed(
       :key="tabId"
     >
       <span v-if="tabId !== ZhengmaNavId.ballPicker">{{ $t(`zhengmaNav.${tabId}`) }}</span>
-      <span v-else>{{ $t('zhengmaNav.ballPicker', { nthBall: 1 }) }} </span>
+      <span v-else>{{ $t('zhengmaNav.nthBall', { number: zhengmaBallIndex }) }} </span>
       <img
         v-if="shouldDisplayDropdownIcon(tabId)"
         class="mt-px"
@@ -44,8 +51,12 @@ const shouldDisplayDropdownIcon = computed(
       v-for="item in 6"
       :key="item"
       class="flex-1 rounded-[8px] bg-bw-200 p-[8px] font-noto-sans-tc text-[14px] text-txt-card-base"
+      :class="{
+        'bg-main-700 text-white': zhengmaBallIndex === item.toString(),
+      }"
+      @click="zhengmaBallIndex = item.toString()"
     >
-      {{ $t('zhengmaNav.ballPicker', { nthBall: item }) }}
+      {{ $t('zhengmaNav.nthBall', { number: item }) }}
     </button>
   </div>
 </template>

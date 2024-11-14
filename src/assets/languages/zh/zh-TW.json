@@ -77,7 +77,7 @@
     "numbers": "號碼"
   },
   "zhengmaNav": {
-    "ballPicker": "第{nthBall}球",
+    "nthBall": "第{number}球",
     "shuangmian": "雙面",
     "express": "快選"
   },
