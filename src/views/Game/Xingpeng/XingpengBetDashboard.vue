@@ -68,7 +68,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="flex w-[250px] flex-col font-noto-sans-tc text-txt-base">
+  <div class="flex h-[678px] w-[250px] flex-col font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
@@ -84,7 +84,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="flex-1 border-b bg-white py-[3px] text-lg text-wave-blue">
+    <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
       <div v-if="gameStore.isLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
@@ -92,13 +92,26 @@ onMounted(() => {
         </div>
       </div>
 
-      <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px] py-[5px]">
-        <div class="flex flex-wrap px-[10px] py-[5px]">
-          <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
-            <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
-            <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+      <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
+        <template v-for="n in 10" :key="n">
+          <div
+            v-if="gameStore.getPillarNumbers(n - 1).length"
+            class="flex items-center gap-[10px] border-b border-bw-100 py-[5px]"
+          >
+            <div
+              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#727272] font-arial text-[11px] font-bold text-white"
+            >
+              {{ n }}
+            </div>
+
+            <div class="flex flex-wrap">
+              <div v-for="(number, index) in gameStore.getPillarNumbers(n - 1)" :key="number">
+                <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
+                <span v-if="index < gameStore.getPillarNumbers(n - 1).length - 1">,</span>
+              </div>
+            </div>
           </div>
-        </div>
+        </template>
       </div>
     </div>
 
