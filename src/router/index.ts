@@ -77,13 +77,6 @@ const router = createRouter({
       },
     },
     {
-      path: '/:pathMatch(.*)*',
-      name: 'NotFound',
-      redirect: {
-        name: 'login',
-      },
-    },
-    {
       path: '/game/results/:gameId',
       name: 'game-results',
       components: {
@@ -92,6 +85,13 @@ const router = createRouter({
       },
       meta: {
         requiresAuth: true,
+      },
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      redirect: {
+        name: 'login',
       },
     },
   ],
