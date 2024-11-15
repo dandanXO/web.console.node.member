@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount } from 'vue'
+import { watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
@@ -9,12 +9,17 @@ import LianpengNumberPickers from './LianpengNumberPickers.vue'
 import ZhupengNumberPickers from './ZhupengNumberPickers.vue'
 
 const gameStore = useGameStore()
-const { resetNumberPickers } = gameStore
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const { resetNumberPickers, clearAllPillarsNumbers } = gameStore
+const { currentGameId, currentPlayId, currentXingpengBetId } = storeToRefs(gameStore)
 
-onBeforeUnmount(() => {
+const resetPickers = () => {
   resetNumberPickers()
-})
+  clearAllPillarsNumbers()
+}
+
+watch(currentXingpengBetId, resetPickers)
+
+onBeforeUnmount(resetPickers)
 </script>
 <template>
   <div class="flex-1 font-noto-sans-tc text-txt-base">
@@ -38,8 +43,8 @@ onBeforeUnmount(() => {
       <ExpressPicker :show-add-bets-feature="false" />
 
       <!-- 選號區 -->
-      <LianpengNumberPickers v-if="gameStore.currentXingpengBetId === 'LIANPENG'" />
-      <ZhupengNumberPickers v-else-if="gameStore.currentXingpengBetId === 'ZHUPENG'" />
+      <LianpengNumberPickers v-if="currentXingpengBetId === 'LIANPENG'" />
+      <ZhupengNumberPickers v-else-if="currentXingpengBetId === 'ZHUPENG'" />
     </div>
   </div>
 </template>
