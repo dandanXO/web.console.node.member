@@ -72,23 +72,32 @@ onMounted(() => {
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
-        <template v-if="gameStore.currentXingpengBetId === 'LIANPENG'">
+        <template v-if="gameStore.isLianpeng">
           {{ $t('xingpengBetDashboard.lianpengExpress') }}
         </template>
-        <template v-else-if="gameStore.currentXingpengBetId === 'ZHUPENG'">
+        <template v-else-if="gameStore.isZhupeng">
           {{ $t('xingpengBetDashboard.zhupeng') }}
         </template>
-        <template v-else-if="gameStore.currentXingpengBetId === 'LIANZHUPENG'">
+        <template v-else-if="gameStore.isLianzhupeng">
           {{ $t('xingpengBetDashboard.lianzhupeng') }}
         </template>
       </div>
     </div>
 
     <div class="flex-1 border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="gameStore.isLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+        </div>
+      </div>
+
+      <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px] py-[5px]">
+        <div class="flex flex-wrap px-[10px] py-[5px]">
+          <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+            <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
+            <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+          </div>
         </div>
       </div>
     </div>

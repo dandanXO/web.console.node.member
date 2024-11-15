@@ -12,6 +12,22 @@ export const useZhupengPicker = () => {
     return Array.from(selectedNumbers).sort((a, b) => a - b)
   }
 
+  const checkAnyEmptyPrevPillar = (pillarIndex: number) => {
+    if (pillarIndex === 0) return false
+
+    for (let i = 0; i < pillarIndex; i++) {
+      if (getPillarNumbers(i).length === 0) return true
+    }
+
+    return false
+  }
+
+  const setCurrentPillarIndex = (pillarIndex: number) => {
+    // 若前面有球柱為空則無法切換
+    if (checkAnyEmptyPrevPillar(pillarIndex)) return
+    currentPillarIndex.value = pillarIndex
+  }
+
   const togglePillarNumber = (number: number, pillarIndex = currentPillarIndex.value) => {
     // 如果球號沒有柱號就新增
     if (numberPillarMap.value[number] === undefined) numberPillarMap.value[number] = pillarIndex
@@ -33,6 +49,8 @@ export const useZhupengPicker = () => {
     currentPillarIndex,
     numberPillarMap,
     getPillarNumbers,
+    checkAnyEmptyPrevPillar,
+    setCurrentPillarIndex,
     togglePillarNumber,
     clearPillarNumbers,
     clearAllPillarsNumbers,

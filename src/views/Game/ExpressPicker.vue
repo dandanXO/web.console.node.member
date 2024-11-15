@@ -36,7 +36,7 @@ const {
   isOddsGame,
   currentGameNumbersCount,
   currentPlayId,
-  currentXingpengBetId,
+  isZhupeng,
 } = storeToRefs(gameStore)
 
 const expressEnterNumber = ref()
@@ -92,7 +92,7 @@ const zhupengQuickSelect = (arr: number[]) => {
 }
 
 const quickSelect = (arr: number[]) => {
-  if (currentPlayId.value === 'XINGPENG' && currentXingpengBetId.value === 'ZHUPENG') {
+  if (currentPlayId.value === 'XINGPENG' && isZhupeng.value) {
     zhupengQuickSelect(arr)
     return
   }

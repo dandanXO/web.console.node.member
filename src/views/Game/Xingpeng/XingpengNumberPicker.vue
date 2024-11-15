@@ -17,18 +17,11 @@ const inputRef = ref<HTMLInputElement>()
 
 const gameStore = useGameStore()
 const { toggleSelectedNumber, togglePillarNumber } = gameStore
-const {
-  selectedNumbersSet,
-  warningNumbersSet,
-  currentXingpengBetId,
-  currentPillarIndex,
-  numberPillarMap,
-} = storeToRefs(gameStore)
-
-const isZhuPeng = computed(() => currentXingpengBetId.value === 'ZHUPENG')
+const { isZhupeng, selectedNumbersSet, warningNumbersSet, currentPillarIndex, numberPillarMap } =
+  storeToRefs(gameStore)
 
 const isSelected = computed<boolean>(() => {
-  if (isZhuPeng.value) {
+  if (isZhupeng.value) {
     return numberPillarMap.value[props.number] === currentPillarIndex.value
   } else {
     return selectedNumbersSet.value.has(props.number)
@@ -41,7 +34,7 @@ const isLocked = computed<boolean>(() => {
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (isZhuPeng.value) {
+  if (isZhupeng.value) {
     const hasPillarIndex = numberPillarMap.value[props.number] !== undefined
     return hasPillarIndex && numberPillarMap.value[props.number] !== currentPillarIndex.value
   }
@@ -74,7 +67,7 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (isZhuPeng.value) {
+  if (isZhupeng.value) {
     togglePillarNumber(idx)
   } else {
     toggleSelectedNumber(idx)

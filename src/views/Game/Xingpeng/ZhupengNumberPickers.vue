@@ -69,7 +69,7 @@ const handleClearNumberPickers = () => {
         v-for="n in 10"
         :key="n"
         :pillar-index="n - 1"
-        @click="gameStore.currentPillarIndex = n - 1"
+        @click="gameStore.setCurrentPillarIndex(n - 1)"
       />
     </div>
   </div>

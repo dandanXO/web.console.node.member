@@ -9,10 +9,27 @@ const props = defineProps<{ pillarIndex: number }>()
 const gameStore = useGameStore()
 
 const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.pillarIndex))
+
+const pillarContentClass = computed(() => {
+  const isCurrentPillar = gameStore.currentPillarIndex === props.pillarIndex
+  const hasEmptyPrevPillar = gameStore.checkAnyEmptyPrevPillar(props.pillarIndex)
+  const isHoverable = !isCurrentPillar && !hasEmptyPrevPillar
+
+  return {
+    'bg-bw-100': !isCurrentPillar,
+    'cursor-pointer bg-txt-attention-light': isCurrentPillar,
+    'cursor-pointer hover:bg-txt-attention-lightest': isHoverable,
+  }
+})
+
+const clearNumbers = () => {
+  if (gameStore.checkAnyEmptyPrevPillar(props.pillarIndex)) return
+  gameStore.clearPillarNumbers(props.pillarIndex)
+}
 </script>
 
 <template>
-  <div class="flex h-[638px] min-w-[55px] cursor-pointer flex-col gap-px">
+  <div class="flex h-[638px] min-w-[55px] flex-col gap-px">
     <div
       class="flex min-h-7 items-center justify-center bg-bw-200 font-roboto font-bold text-txt-card-base"
     >
@@ -21,10 +38,7 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.pillarIn
 
     <div
       class="scrollbar flex flex-1 flex-col items-center gap-[5px] overflow-y-auto py-[3px]"
-      :class="{
-        'bg-bw-100 hover:bg-txt-attention-lightest': gameStore.currentPillarIndex !== pillarIndex,
-        'bg-txt-attention-light': gameStore.currentPillarIndex === pillarIndex,
-      }"
+      :class="pillarContentClass"
     >
       <div
         class="flex min-h-[26px] min-w-[26px] items-center justify-center rounded-full bg-bw-600 font-[Montserrat] text-[15px] font-bold text-white"
@@ -44,7 +58,8 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.pillarIn
 
       <div
         class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-bw-300 font-roboto text-xs font-bold"
-        @click="gameStore.clearPillarNumbers(props.pillarIndex)"
+        :class="{ 'cursor-pointer': !gameStore.checkAnyEmptyPrevPillar(props.pillarIndex) }"
+        @click="clearNumbers"
       >
         <img src="@/assets/images/pillar-clear-icon.svg" alt="clear" />
       </div>

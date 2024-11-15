@@ -109,6 +109,10 @@ export const useGameStore = defineStore('game', () => {
     Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
   )
 
+  const isLianpeng = computed(() => currentXingpengBetId.value === 'LIANPENG')
+  const isZhupeng = computed(() => currentXingpengBetId.value === 'ZHUPENG')
+  const isLianzhupeng = computed(() => currentXingpengBetId.value === 'LIANZHUPENG')
+
   const {
     setZhengmaStepPlayData,
     isZhengmaNumberEnabled,
@@ -135,6 +139,8 @@ export const useGameStore = defineStore('game', () => {
     currentPillarIndex,
     numberPillarMap,
     getPillarNumbers,
+    checkAnyEmptyPrevPillar,
+    setCurrentPillarIndex,
     togglePillarNumber,
     clearPillarNumbers,
     clearAllPillarsNumbers,
@@ -776,6 +782,9 @@ export const useGameStore = defineStore('game', () => {
     currentGameInfo,
     currentPlayId,
     currentXingpengBetId,
+    isLianpeng,
+    isZhupeng,
+    isLianzhupeng,
     zhengmaBallIndex,
     currentGameNumbersCount,
     currentSpanInfo,
@@ -819,6 +828,8 @@ export const useGameStore = defineStore('game', () => {
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
     getPillarNumbers,
+    checkAnyEmptyPrevPillar,
+    setCurrentPillarIndex,
     togglePillarNumber,
     clearPillarNumbers,
     clearAllPillarsNumbers,
