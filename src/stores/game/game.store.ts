@@ -29,7 +29,12 @@ import {
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useXingpengBetAmounts, useZhengmaStepPlayData, useQiuseStepPlayData } from '@/composables'
+import {
+  useXingpengBetAmounts,
+  useZhengmaStepPlayData,
+  useQiuseStepPlayData,
+  useZhupengPicker,
+} from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -125,6 +130,15 @@ export const useGameStore = defineStore('game', () => {
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
   } = useXingpengBetAmounts()
+
+  const {
+    currentPillarIndex,
+    numberPillarMap,
+    getPillarNumbers,
+    togglePillarNumber,
+    clearPillarNumbers,
+    clearAllPillarsNumbers,
+  } = useZhupengPicker()
 
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
@@ -768,6 +782,8 @@ export const useGameStore = defineStore('game', () => {
     isOddsGame,
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
+    currentPillarIndex,
+    numberPillarMap,
     resetPlayId,
     bindEvents,
     subscribeGamesFromWs,
@@ -802,5 +818,9 @@ export const useGameStore = defineStore('game', () => {
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
+    getPillarNumbers,
+    togglePillarNumber,
+    clearPillarNumbers,
+    clearAllPillarsNumbers,
   }
 })

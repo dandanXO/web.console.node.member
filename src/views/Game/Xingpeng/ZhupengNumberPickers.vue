@@ -7,7 +7,7 @@ import XingpengNumberPicker from './XingpengNumberPicker.vue'
 import XingpengPillarPicker from './XingpengPillarPicker.vue'
 
 const gameStore = useGameStore()
-const { resetNumberPickers, resetXingpengBetAmounts } = gameStore
+const { resetXingpengBetAmounts, clearAllPillarsNumbers } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
 
@@ -19,7 +19,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
 })
 
 const handleClearNumberPickers = () => {
-  resetNumberPickers()
+  clearAllPillarsNumbers()
   resetXingpengBetAmounts()
 }
 </script>
@@ -64,7 +64,13 @@ const handleClearNumberPickers = () => {
     <div class="w-px bg-[#E8E8E8]"></div>
 
     <div class="flex gap-[5px]">
-      <XingpengPillarPicker v-for="n in 10" :key="n" :pillar="n" />
+      <!-- 固定 10 柱 -->
+      <XingpengPillarPicker
+        v-for="n in 10"
+        :key="n"
+        :pillar-index="n - 1"
+        @click="gameStore.currentPillarIndex = n - 1"
+      />
     </div>
   </div>
 </template>
