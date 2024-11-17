@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeMount, watch } from 'vue'
-import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
+import { useToast } from 'vue-toastification'
+import { ref, onMounted, onBeforeMount, watch, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
@@ -22,6 +22,13 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+
+const selectedNumberCount = computed(() => {
+  if (gameStore.isZhupeng)
+    return Object.values(gameStore.numberPillarMap).filter((p) => p !== undefined).length
+
+  return gameStore.selectedNumbersSet.size
+})
 
 const handleClearBetAmounts = () => {
   gameStore.resetNumberPickers()
@@ -152,7 +159,7 @@ onMounted(() => {
     >
       <span class="font-bold">{{ $t('xingpengBetDashboard.ballCount') }}</span>
       <span class="mx-1 text-txt-base">|</span>
-      <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+      <span class="mr-1 font-bold text-[#83B4FF]">{{ selectedNumberCount }}</span>
       <span class="font-bold">{{ $t('xingpengBetDashboard.ball') }}</span>
     </div>
 
