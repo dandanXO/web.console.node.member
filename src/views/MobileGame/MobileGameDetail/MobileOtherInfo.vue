@@ -30,7 +30,7 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
           <span class="mr-1 font-bold text-bw-200">
             {{ t('gameResults.sum') }}
           </span>
-          <span>
+          <span class="text-white">
             {{ getSumByNumbers(props.spanInfo.result.general) }}
           </span>
         </div>
