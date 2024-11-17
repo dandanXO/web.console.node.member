@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeMount } from 'vue'
+import { ref, onMounted, onBeforeMount, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
@@ -25,6 +25,8 @@ const socketStore = useSocketStore()
 
 const handleClearBetAmounts = () => {
   gameStore.resetNumberPickers()
+  gameStore.clearAllPillarsNumbers()
+  gameStore.setCurrentPillarIndex(0)
   gameStore.resetXingpengBetAmounts()
 }
 
@@ -58,6 +60,13 @@ const bindEvents = () => {
     }
   })
 }
+
+watch(
+  () => gameStore.isPillarsContinuous,
+  () => {
+    gameStore.resetXingpengBetAmounts()
+  },
+)
 
 onBeforeMount(() => {
   gameStore.resetXingpengBetAmounts()
@@ -131,7 +140,10 @@ onMounted(() => {
 
         <span class="text-txt-card-tit">{{ $t('xingpengBetDashboard.amountPerPeng') }}</span>
 
-        <XingpengBetAmountInput :play="play.id" />
+        <XingpengBetAmountInput
+          :play="play.id"
+          :class="{ 'pointer-events-none': gameStore.isPillarsContinuous }"
+        />
       </div>
     </div>
 

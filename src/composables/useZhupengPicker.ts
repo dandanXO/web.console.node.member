@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 export const useZhupengPicker = () => {
   const currentPillarIndex = ref(0)
@@ -21,6 +21,12 @@ export const useZhupengPicker = () => {
 
     return false
   }
+
+  // 目前球柱是否連續有球號
+  const isPillarsContinuous = computed(() => {
+    const biggestPillarIndex = Math.max(...Object.values(numberPillarMap.value))
+    return checkAnyEmptyPrevPillar(biggestPillarIndex)
+  })
 
   const setCurrentPillarIndex = (pillarIndex: number) => {
     // 若前面有球柱為空則無法切換
@@ -48,6 +54,7 @@ export const useZhupengPicker = () => {
   return {
     currentPillarIndex,
     numberPillarMap,
+    isPillarsContinuous,
     getPillarNumbers,
     checkAnyEmptyPrevPillar,
     setCurrentPillarIndex,

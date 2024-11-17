@@ -138,6 +138,7 @@ export const useGameStore = defineStore('game', () => {
   const {
     currentPillarIndex,
     numberPillarMap,
+    isPillarsContinuous,
     getPillarNumbers,
     checkAnyEmptyPrevPillar,
     setCurrentPillarIndex,
@@ -793,6 +794,7 @@ export const useGameStore = defineStore('game', () => {
     xingpengAmountBetsMap,
     currentPillarIndex,
     numberPillarMap,
+    isPillarsContinuous,
     resetPlayId,
     bindEvents,
     subscribeGamesFromWs,

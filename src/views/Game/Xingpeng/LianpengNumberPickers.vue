@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
 import BetActions from '@/components/BetActions'

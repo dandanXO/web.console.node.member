@@ -57,8 +57,7 @@ const clearNumbers = () => {
       </div>
 
       <div
-        class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-bw-300 font-roboto text-xs font-bold"
-        :class="{ 'cursor-pointer': !gameStore.checkAnyEmptyPrevPillar(props.pillarIndex) }"
+        class="flex h-[18px] w-[18px] cursor-pointer items-center justify-center rounded-full bg-bw-300 font-roboto text-xs font-bold"
         @click="clearNumbers"
       >
         <img src="@/assets/images/pillar-clear-icon.svg" alt="clear" />
