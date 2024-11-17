@@ -577,6 +577,8 @@ export enum QuancheNavId {
 
 export enum TemaNavId {
   numbers = 'numbers',
+  shuangmian = 'shuangmian',
+  express = 'express',
 }
 
 export enum ZhengmaNavId {

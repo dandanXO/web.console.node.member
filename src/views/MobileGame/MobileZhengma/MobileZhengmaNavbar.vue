@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { ZhengmaNavId } from '@/types'
@@ -12,9 +12,8 @@ const { zhengmaBallIndex } = storeToRefs(gameStore)
 
 const tabIds = [ZhengmaNavId.ballPicker, ZhengmaNavId.shuangmian, ZhengmaNavId.express]
 
-const shouldDisplayDropdownIcon = computed(
-  () => (navId: ZhengmaNavId) => [ZhengmaNavId.ballPicker, ZhengmaNavId.express].includes(navId),
-)
+const hasDropdownArrow = (navId: ZhengmaNavId) =>
+  [ZhengmaNavId.ballPicker, ZhengmaNavId.express].includes(navId)
 
 const handleClickNavButton = (item: number) => {
   zhengmaBallIndex.value = item.toString()
@@ -41,13 +40,13 @@ onMounted(() => {
       v-for="tabId in tabIds"
       :key="tabId"
     >
-      <span v-if="tabId !== ZhengmaNavId.ballPicker">{{ $t(`zhengmaNav.${tabId}`) }}</span>
-      <span v-else>{{ $t('zhengmaNav.nthBall', { number: zhengmaBallIndex }) }} </span>
-      <img
-        v-if="shouldDisplayDropdownIcon(tabId)"
-        class="mt-px"
-        src="@/assets/images/expand-icon.svg"
-      />
+      <span>{{
+        tabId !== ZhengmaNavId.ballPicker
+          ? $t(`zhengmaNav.${tabId}`)
+          : $t('zhengmaNav.nthBall', { number: zhengmaBallIndex })
+      }}</span>
+
+      <img v-if="hasDropdownArrow(tabId)" class="mt-px" src="@/assets/images/expand-icon.svg" />
     </a>
   </div>
 
