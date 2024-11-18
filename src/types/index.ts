@@ -580,3 +580,9 @@ export enum TemaNavId {
   shuangmian = 'shuangmian',
   express = 'express',
 }
+
+export enum ZhengmaNavId {
+  ballPicker = 'ballPicker',
+  shuangmian = 'shuangmian',
+  express = 'express',
+}
