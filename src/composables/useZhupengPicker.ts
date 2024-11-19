@@ -25,7 +25,8 @@ export const useZhupengPicker = () => {
   // 目前球柱是否連續有球號
   const isPillarsContinuous = computed(() => {
     const biggestPillarIndex = Math.max(...Object.values(numberPillarMap.value))
-    return checkAnyEmptyPrevPillar(biggestPillarIndex)
+    console.log(biggestPillarIndex, !checkAnyEmptyPrevPillar(biggestPillarIndex))
+    return !checkAnyEmptyPrevPillar(biggestPillarIndex)
   })
 
   const setCurrentPillarIndex = (pillarIndex: number) => {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { ref, onMounted, onBeforeMount, watch, computed } from 'vue'
+import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
@@ -67,13 +67,6 @@ const bindEvents = () => {
     }
   })
 }
-
-watch(
-  () => gameStore.isPillarsContinuous,
-  () => {
-    gameStore.resetXingpengBetAmounts()
-  },
-)
 
 onBeforeMount(() => {
   gameStore.resetXingpengBetAmounts()
@@ -149,7 +142,7 @@ onMounted(() => {
 
         <XingpengBetAmountInput
           :play="play.id"
-          :class="{ 'pointer-events-none': gameStore.isPillarsContinuous }"
+          :class="{ 'pointer-events-none': !gameStore.isPillarsContinuous }"
         />
       </div>
     </div>
