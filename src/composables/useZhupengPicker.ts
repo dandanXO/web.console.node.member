@@ -12,7 +12,7 @@ export const useZhupengPicker = () => {
     return Array.from(selectedNumbers).sort((a, b) => a - b)
   }
 
-  const checkAnyEmptyPrevPillar = (pillarIndex: number) => {
+  const hasEmptyPillarInRange = (pillarIndex: number) => {
     if (pillarIndex === 0) return false
 
     for (let i = 0; i < pillarIndex; i++) {
@@ -25,13 +25,12 @@ export const useZhupengPicker = () => {
   // 目前球柱是否連續有球號
   const isPillarsContinuous = computed(() => {
     const biggestPillarIndex = Math.max(...Object.values(numberPillarMap.value))
-    console.log(biggestPillarIndex, !checkAnyEmptyPrevPillar(biggestPillarIndex))
-    return !checkAnyEmptyPrevPillar(biggestPillarIndex)
+    return !hasEmptyPillarInRange(biggestPillarIndex)
   })
 
   const setCurrentPillarIndex = (pillarIndex: number) => {
     // 若前面有球柱為空則無法切換
-    if (checkAnyEmptyPrevPillar(pillarIndex)) return
+    if (hasEmptyPillarInRange(pillarIndex)) return
     currentPillarIndex.value = pillarIndex
   }
 
@@ -57,7 +56,7 @@ export const useZhupengPicker = () => {
     numberPillarMap,
     isPillarsContinuous,
     getPillarNumbers,
-    checkAnyEmptyPrevPillar,
+    hasEmptyPillarInRange,
     setCurrentPillarIndex,
     togglePillarNumber,
     clearPillarNumbers,

@@ -12,7 +12,7 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.pillarIn
 
 const pillarContentClass = computed(() => {
   const isCurrentPillar = gameStore.currentPillarIndex === props.pillarIndex
-  const hasEmptyPrevPillar = gameStore.checkAnyEmptyPrevPillar(props.pillarIndex)
+  const hasEmptyPrevPillar = gameStore.hasEmptyPillarInRange(props.pillarIndex)
   const isHoverable = !isCurrentPillar && !hasEmptyPrevPillar
 
   return {
@@ -23,7 +23,7 @@ const pillarContentClass = computed(() => {
 })
 
 const clearNumbers = () => {
-  if (gameStore.checkAnyEmptyPrevPillar(props.pillarIndex)) return
+  if (gameStore.hasEmptyPillarInRange(props.pillarIndex)) return
   gameStore.clearPillarNumbers(props.pillarIndex)
 }
 </script>
