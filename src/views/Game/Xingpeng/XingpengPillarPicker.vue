@@ -29,7 +29,7 @@ const clearNumbers = () => {
 </script>
 
 <template>
-  <div class="flex h-[638px] min-w-[55px] flex-col gap-px">
+  <div class="flex min-w-[55px] flex-col gap-px">
     <div
       class="flex min-h-7 items-center justify-center bg-bw-200 font-roboto font-bold text-txt-card-base"
     >

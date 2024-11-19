@@ -40,7 +40,7 @@ onBeforeUnmount(resetPickers)
       <div></div>
     </div>
 
-    <div class="flex">
+    <div class="flex h-[640px]">
       <!-- 快選區 -->
       <ExpressPicker :show-add-bets-feature="false" />
 
