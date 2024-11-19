@@ -77,7 +77,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="flex h-[678px] w-[250px] flex-col font-noto-sans-tc text-txt-base">
+  <div class="flex h-[680px] w-[250px] flex-col font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
