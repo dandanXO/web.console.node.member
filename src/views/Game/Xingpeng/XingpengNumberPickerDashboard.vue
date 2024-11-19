@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
+import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
 
 import { useGameStore } from '@/stores'
 import ExpressPicker from '../ExpressPicker.vue'
@@ -20,6 +20,10 @@ const resetPickers = () => {
 }
 
 watch(currentXingpengBetId, resetPickers)
+
+onBeforeMount(() => {
+  gameStore.currentXingpengBetId = 'LIANPENG'
+})
 
 onBeforeUnmount(resetPickers)
 </script>
