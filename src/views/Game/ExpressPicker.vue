@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia'
 
 import { QuickSelectionType, ZodiacType } from '@/types'
 import { useGameStore } from '@/stores'
-import { ballColorSets, zodiacSets } from '@/utils/constants'
+import { qiuseSets, zodiacSets } from '@/utils/constants'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { getDigitsSum } from '@/utils/numbers'
 
@@ -144,7 +144,7 @@ const handleAddQuickSelection = (selectType: QuickSelectionType) => {
     case QuickSelectionType.red:
     case QuickSelectionType.blue:
     case QuickSelectionType.green: {
-      const colorArr = [...ballColorSets[selectType]].filter(
+      const colorArr = [...qiuseSets[selectType]].filter(
         (num) => num <= currentGameNumbersCount.value,
       )
       arr.push(...colorArr)

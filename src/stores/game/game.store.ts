@@ -6,6 +6,7 @@ import BigNumber from 'bignumber.js'
 import {
   ErrorCode,
   ControlMode,
+  QiuseTypes,
   type GameInfo,
   type SocketResponseData,
   type MainPlayType,
@@ -16,8 +17,7 @@ import {
   type Slip,
   type Order,
   type SpanStatus,
-  type BallColorType,
-  type BallColorBetType,
+  type QiuseColors,
   type XingpengPengType,
   type SpanInfo,
 } from '@/types'
@@ -25,7 +25,7 @@ import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
   gameTypeIdTitleMap,
-  ballColorBetTypeToSymbolMap,
+  qiuseBetTypeToSymbolMap,
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -46,7 +46,7 @@ export const useGameStore = defineStore('game', () => {
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
   // 球色下注明細: 用以呼叫"送出注單 API" 的 raw data object
-  const ballColorBetsMap = ref(new Map<string, number>())
+  const qiuseBetsMap = ref(new Map<string, number>())
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
@@ -79,8 +79,6 @@ export const useGameStore = defineStore('game', () => {
       '0',
     )
   })
-
-  // 選號器(BallColor)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
@@ -664,44 +662,38 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const updateBallColorBet = ({
-    ballColor,
+  const updateQiuseBet = ({
+    color,
     betType,
     units,
   }: {
-    ballColor: BallColorType
-    betType: BallColorBetType
+    color: QiuseColors
+    betType: QiuseTypes
     units: number
   }) => {
-    ballColorBetsMap.value.set(`${ballColor}-${betType}`, units)
+    qiuseBetsMap.value.set(`${color}-${betType}`, units)
   }
 
-  const incrementBallColorBet = ({
-    ballColor,
+  const incrementQiuseBet = ({
+    color,
     betType,
     incrementUnits,
   }: {
-    ballColor: BallColorType
-    betType: BallColorBetType
+    color: QiuseColors
+    betType: QiuseTypes
     incrementUnits: number
   }) => {
-    const currentUnits = ballColorBetsMap.value.get(`${ballColor}-${betType}`) || 0
+    const currentUnits = qiuseBetsMap.value.get(`${color}-${betType}`) || 0
     const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    ballColorBetsMap.value.set(`${ballColor}-${betType}`, newUnits)
+    qiuseBetsMap.value.set(`${color}-${betType}`, newUnits)
   }
 
   const clearQiuseBets = () => {
-    ballColorBetsMap.value.clear()
+    qiuseBetsMap.value.clear()
   }
 
-  const deleteBallColorBet = ({
-    ballColor,
-    betType,
-  }: {
-    ballColor: BallColorType
-    betType: BallColorBetType
-  }) => {
-    ballColorBetsMap.value.delete(`${ballColor}-${betType}`)
+  const deleteQiuseBet = ({ color, betType }: { color: QiuseColors; betType: QiuseTypes }) => {
+    qiuseBetsMap.value.delete(`${color}-${betType}`)
   }
 
   const postCurrentQiuseBetsToWs = ({
@@ -720,16 +712,16 @@ export const useGameStore = defineStore('game', () => {
     }[] = []
 
     if (isOddsGame.value) {
-      if (ballColorBetsMap.value.size === 0) return
+      if (qiuseBetsMap.value.size === 0) return
       const number = ballIndex === 0 ? 'special' : 'general'
       const serial = ballIndex === 0 ? '1' : ballIndex.toString()
 
-      ballColorBetsMap.value.forEach((unit, betTypeKey) => {
+      qiuseBetsMap.value.forEach((unit, betTypeKey) => {
         if (!BigNumber(unit).gt(0)) return
 
-        const [ballColor, betType] = betTypeKey.split('-')
-        const baseSymbol = ballColor.toUpperCase()[0]
-        const suffix = ballColorBetTypeToSymbolMap[betType as BallColorBetType] || ''
+        const [color, betType] = betTypeKey.split('-')
+        const baseSymbol = color.toUpperCase()[0]
+        const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
         const symbol = `${baseSymbol}${suffix}`
 
         slips.push({
@@ -763,7 +755,7 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     betsMap,
-    ballColorBetsMap,
+    qiuseBetsMap,
     testBetErrors,
     qiuseTestBetErrors,
     testBetConfirmSlips,
@@ -815,10 +807,10 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
-    updateBallColorBet,
-    incrementBallColorBet,
+    updateQiuseBet,
+    incrementQiuseBet,
     clearQiuseBets,
-    deleteBallColorBet,
+    deleteQiuseBet,
     isZhengmaNumberEnabled,
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,

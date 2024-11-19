@@ -2,17 +2,17 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useGameStore } from '@/stores'
-import { BallColorBetType, BallColorType } from '@/types'
+import { QiuseTypes, QiuseColors } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
 interface Props {
-  ballColor: BallColorType
+  color: QiuseColors
   betItem: {
     label: string
     placeholder: string
     odds: string
-    betType: BallColorBetType
+    betType: QiuseTypes
   }
 }
 
@@ -21,9 +21,9 @@ const props = defineProps<Props>()
 const TEMP_CHIPS = [10, 100, 500]
 
 const gameStore = useGameStore()
-const { updateBallColorBet, incrementBallColorBet } = gameStore
-const { ballColorBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
-const currentBetType = ref<BallColorBetType>(BallColorBetType.single)
+const { updateQiuseBet, incrementQiuseBet } = gameStore
+const { qiuseBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
+const currentBetType = ref<QiuseTypes>(QiuseTypes.single)
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 
@@ -31,29 +31,29 @@ const isLocked = computed<boolean>(
   () => false, // TODO: 先預設為 false, 後續需改為根據 playControlRenderOptionMap 判斷
 )
 
-const betUnits = computed(() => (betType: BallColorBetType) => {
-  const units = ballColorBetsMap.value.get(`${props.ballColor}-${betType}`)
+const betUnits = computed(() => (betType: QiuseTypes) => {
+  const units = qiuseBetsMap.value.get(`${props.color}-${betType}`)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 
-const handleInput = (e: Event, betType: BallColorBetType) => {
-  updateBallColorBet({
-    ballColor: props.ballColor,
+const handleInput = (e: Event, betType: QiuseTypes) => {
+  updateQiuseBet({
+    color: props.color,
     betType,
     units: +(e.target as HTMLInputElement).value,
   })
 }
 
-const handleInputFocus = (betType: BallColorBetType) => {
+const handleInputFocus = (betType: QiuseTypes) => {
   currentBetType.value = betType
   isChipSelectorVisible.value = true
 }
 
 const handleChipClick = (chip: number) => {
-  incrementBallColorBet({
-    ballColor: props.ballColor,
+  incrementQiuseBet({
+    color: props.color,
     betType: currentBetType.value,
     incrementUnits: chip,
   })

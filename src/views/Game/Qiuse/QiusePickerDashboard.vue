@@ -5,20 +5,14 @@ import { storeToRefs } from 'pinia'
 import { useToast } from 'vue-toastification'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import {
-  BallColorType,
-  BallColorPickType,
-  type SocketResponseData,
-  type Order,
-  ErrorCode,
-} from '@/types'
+import { QiuseColors, QiusePickType, ErrorCode, type SocketResponseData, type Order } from '@/types'
 import { useIsComponentActive } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
 import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
-import BallColorGroupBox from './BallColorGroupBox.vue'
+import QiuseGroupBox from './QiuseGroupBox.vue'
 
 const toast = useToast()
 const { t } = useI18n()
@@ -34,14 +28,14 @@ const tabs: {
   id: number
   title: string
   value: number
-  pickType: BallColorPickType
+  pickType: QiusePickType
 }[] = [
-  { id: 1, title: t('ballColor.tema'), value: 0, pickType: BallColorPickType.special },
+  { id: 1, title: t('qiuse.tema'), value: 0, pickType: QiusePickType.special },
   ...Array.from({ length: 6 }, (_, i) => ({
     id: i + 2,
-    title: t('ballColor.nthBall', { number: i + 1 }),
+    title: t('qiuse.nthBall', { number: i + 1 }),
     value: i + 1,
-    pickType: BallColorPickType.general,
+    pickType: QiusePickType.general,
   })),
 ]
 
@@ -110,19 +104,19 @@ onMounted(() => {
 
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">
-            <BallColorGroupBox
-              :ballColor="BallColorType.blue"
-              :ballIndex="currentBallTab.value"
+            <QiuseGroupBox
+              :color="QiuseColors.blue"
+              :tabIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
-            <BallColorGroupBox
-              :ballColor="BallColorType.red"
-              :ballIndex="currentBallTab.value"
+            <QiuseGroupBox
+              :color="QiuseColors.red"
+              :tabIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
-            <BallColorGroupBox
-              :ballColor="BallColorType.green"
-              :ballIndex="currentBallTab.value"
+            <QiuseGroupBox
+              :color="QiuseColors.green"
+              :tabIndex="currentBallTab.value"
               :pickType="currentBallTab.pickType"
             />
           </div>

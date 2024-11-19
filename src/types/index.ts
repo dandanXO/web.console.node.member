@@ -435,18 +435,18 @@ export enum QuickSelectionType {
   small = 'small',
 }
 
-export enum BallColorType {
+export enum QiuseColors {
   red = QuickSelectionType.red,
   blue = QuickSelectionType.blue,
   green = QuickSelectionType.green,
 }
 
-export enum BallColorPickType {
+export enum QiusePickType {
   general = 'general',
   special = 'special',
 }
 
-export enum BallColorBetType {
+export enum QiuseTypes {
   single = 'single', // 單色, 無大小單雙
   big = 'big',
   small = 'small',
@@ -577,6 +577,12 @@ export enum QuancheNavId {
 
 export enum TemaNavId {
   numbers = 'numbers',
+  shuangmian = 'shuangmian',
+  express = 'express',
+}
+
+export enum ZhengmaNavId {
+  ballPicker = 'ballPicker',
   shuangmian = 'shuangmian',
   express = 'express',
 }

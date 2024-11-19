@@ -1,5 +1,5 @@
 import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
-import { BallColorBetType } from '@/types'
+import { QiuseTypes } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -30,7 +30,7 @@ export const zodiacSets = {
   snake: new Set([12, 24, 36, 48]),
 }
 
-export const ballColorSets = {
+export const qiuseSets = {
   red: new Set([1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]),
   blue: new Set([3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]),
   green: new Set([5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]),
@@ -86,14 +86,14 @@ export const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
   { title: '五星', id: '5XING' },
 ]
 
-export const ballColorBetTypeToSymbolMap: Record<BallColorBetType, string> = {
-  [BallColorBetType.single]: '', // 颜色使用 R/G/B
-  [BallColorBetType.big]: '_B',
-  [BallColorBetType.small]: '_S',
-  [BallColorBetType.odd]: '_O',
-  [BallColorBetType.even]: '_E',
-  [BallColorBetType.bigOdd]: '_B_O',
-  [BallColorBetType.bigEven]: '_B_E',
-  [BallColorBetType.smallOdd]: '_S_O',
-  [BallColorBetType.smallEven]: '_S_E',
+export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
+  [QiuseTypes.single]: '', // 颜色使用 R/G/B
+  [QiuseTypes.big]: '_B',
+  [QiuseTypes.small]: '_S',
+  [QiuseTypes.odd]: '_O',
+  [QiuseTypes.even]: '_E',
+  [QiuseTypes.bigOdd]: '_B_O',
+  [QiuseTypes.bigEven]: '_B_E',
+  [QiuseTypes.smallOdd]: '_S_O',
+  [QiuseTypes.smallEven]: '_S_E',
 }

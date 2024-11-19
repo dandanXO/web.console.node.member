@@ -4,11 +4,11 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { BallColorType, BallColorBetType, BallColorPickType } from '@/types'
+import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
 import { useGameStore } from '@/stores'
-import { ballColorBetTypeToSymbolMap } from '@/utils/constants'
+import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import BallColorInput from './BallColorInput.vue'
+import QiuseInput from './QiuseInput.vue'
 
 const gameStore = useGameStore()
 const {
@@ -20,28 +20,28 @@ const {
 const { isOddsGame } = storeToRefs(gameStore)
 
 interface Props {
-  ballColor: BallColorType
-  ballIndex: number
-  pickType: BallColorPickType
+  color: QiuseColors
+  tabIndex: number
+  pickType: QiusePickType
 }
 
 const props = defineProps<Props>()
 
 const { t } = useI18n()
 
-const boxClass = computed(() => `border-wave-${props.ballColor} bg-wave-light-${props.ballColor}`)
+const boxClass = computed(() => `border-wave-${props.color} bg-wave-light-${props.color}`)
 
-const textColorClass = computed(() => `text-wave-${props.ballColor}`)
+const textColorClass = computed(() => `text-wave-${props.color}`)
 
-const ballColorText = computed(() => t(`ballColor.${props.ballColor}`))
+const ballColorText = computed(() => t(`qiuse.${props.color}`))
 
-const getOddsForBetType = (betType: BallColorBetType) => {
+const getOddsForBetType = (betType: QiuseTypes) => {
   // 建立完整的symbol，例如: 'R_B_O' 代表 red big odd
-  const baseSymbol = props.ballColor.toUpperCase()[0]
-  const suffix = ballColorBetTypeToSymbolMap[betType] || ''
+  const baseSymbol = props.color.toUpperCase()[0]
+  const suffix = qiuseBetTypeToSymbolMap[betType] || ''
   const fullSymbol = `${baseSymbol}${suffix}`
 
-  const isSpecial = props.pickType === BallColorPickType.special
+  const isSpecial = props.pickType === QiusePickType.special
 
   return getRateObject(fullSymbol, isSpecial)
 }
@@ -52,8 +52,8 @@ const getRateObject = (symbol: string, isSpecial: boolean) => {
       ? getQiuseNumberSpecialRewardRateObject(symbol)
       : getQiuseNumberSpecialRetainRateObject(symbol)
     : isOddsGame.value
-      ? getQiuseNumberGeneralRewardRateObject(props.ballIndex.toString(), symbol)
-      : getQiuseNumberGeneralRetainRateObject(props.ballIndex.toString(), symbol)
+      ? getQiuseNumberGeneralRewardRateObject(props.tabIndex.toString(), symbol)
+      : getQiuseNumberGeneralRetainRateObject(props.tabIndex.toString(), symbol)
 
   if (!rateObject) return ''
 
@@ -66,62 +66,62 @@ const groups = computed(() => [
     {
       label: '',
       placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.single),
-      betType: BallColorBetType.single,
+      odds: getOddsForBetType(QiuseTypes.single),
+      betType: QiuseTypes.single,
     },
   ],
   [
     {
-      label: t('ballColor.big'),
+      label: t('qiuse.big'),
       placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.big),
-      betType: BallColorBetType.big,
+      odds: getOddsForBetType(QiuseTypes.big),
+      betType: QiuseTypes.big,
     },
     {
-      label: t('ballColor.small'),
+      label: t('qiuse.small'),
       placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.small),
-      betType: BallColorBetType.small,
-    },
-  ],
-  [
-    {
-      label: t('ballColor.odd'),
-      placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.odd),
-      betType: BallColorBetType.odd,
-    },
-    {
-      label: t('ballColor.even'),
-      placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.even),
-      betType: BallColorBetType.even,
+      odds: getOddsForBetType(QiuseTypes.small),
+      betType: QiuseTypes.small,
     },
   ],
   [
     {
-      label: t('ballColor.bigOdd'),
+      label: t('qiuse.odd'),
       placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.bigOdd),
-      betType: BallColorBetType.bigOdd,
+      odds: getOddsForBetType(QiuseTypes.odd),
+      betType: QiuseTypes.odd,
     },
     {
-      label: t('ballColor.bigEven'),
+      label: t('qiuse.even'),
       placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.bigEven),
-      betType: BallColorBetType.bigEven,
+      odds: getOddsForBetType(QiuseTypes.even),
+      betType: QiuseTypes.even,
+    },
+  ],
+  [
+    {
+      label: t('qiuse.bigOdd'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.bigOdd),
+      betType: QiuseTypes.bigOdd,
     },
     {
-      label: t('ballColor.smallOdd'),
+      label: t('qiuse.bigEven'),
       placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.smallOdd),
-      betType: BallColorBetType.smallOdd,
+      odds: getOddsForBetType(QiuseTypes.bigEven),
+      betType: QiuseTypes.bigEven,
     },
     {
-      label: t('ballColor.smallEven'),
+      label: t('qiuse.smallOdd'),
       placeholder: '0',
-      odds: getOddsForBetType(BallColorBetType.smallEven),
-      betType: BallColorBetType.smallEven,
+      odds: getOddsForBetType(QiuseTypes.smallOdd),
+      betType: QiuseTypes.smallOdd,
+    },
+    {
+      label: t('qiuse.smallEven'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.smallEven),
+      betType: QiuseTypes.smallEven,
     },
   ],
 ])
@@ -142,7 +142,7 @@ const groups = computed(() => [
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <BallColorInput :betItem="betItem" :ballColor="ballColor" :ballIndex="ballIndex" />
+          <QiuseInput :betItem="betItem" :color="color" />
         </div>
         <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
       </div>

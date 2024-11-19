@@ -74,7 +74,10 @@
     "express": "快選"
   },
   "temaNav": {
-    "numbers": "號碼",
+    "numbers": "號碼"
+  },
+  "zhengmaNav": {
+    "nthBall": "第{number}球",
     "shuangmian": "雙面",
     "express": "快選"
   },
@@ -92,7 +95,7 @@
     "horse": "馬",
     "snake": "蛇"
   },
-  "ballColor": {
+  "qiuse": {
     "blue": "藍",
     "red": "紅",
     "green": "綠",
@@ -106,6 +109,7 @@
     "smallEven": "小雙",
     "nthBall": "第 {number} 球",
     "tema": "特碼",
+    "number": "球號",
     "betTypeTitle": "球色號碼 / 種類對照",
     "clearAll": "清除全部",
     "submitBet": "送出注單",
