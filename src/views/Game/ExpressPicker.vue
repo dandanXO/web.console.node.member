@@ -27,7 +27,9 @@ const {
   isSameSelectedNumbers,
   clearSelectedNumbers,
   addSelectedNumbers,
-  togglePillarNumber,
+  isSamePillarNumbers,
+  addPillarNumbers,
+  clearPillarNumbers,
 } = gameStore
 const {
   numberPickerBetsMap,
@@ -86,22 +88,28 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
 }
 
 const zhupengQuickSelect = (arr: number[]) => {
-  for (const number of arr) {
-    togglePillarNumber(number)
+  if (isSamePillarNumbers(arr)) {
+    clearPillarNumbers()
+  } else {
+    clearPillarNumbers()
+    addPillarNumbers(arr)
+  }
+}
+
+const commonQuickSelect = (arr: number[]) => {
+  if (isSameSelectedNumbers(arr)) {
+    clearSelectedNumbers()
+  } else {
+    clearSelectedNumbers()
+    addSelectedNumbers(arr)
   }
 }
 
 const quickSelect = (arr: number[]) => {
   if (currentPlayId.value === 'XINGPENG' && isZhupeng.value) {
     zhupengQuickSelect(arr)
-    return
-  }
-
-  if (isSameSelectedNumbers(arr)) {
-    clearSelectedNumbers()
   } else {
-    clearSelectedNumbers()
-    addSelectedNumbers(arr)
+    commonQuickSelect(arr)
   }
 }
 

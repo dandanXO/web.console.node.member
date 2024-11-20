@@ -34,6 +34,16 @@ export const useZhupengPicker = () => {
     currentPillarIndex.value = pillarIndex
   }
 
+  const isSamePillarNumbers = (numbers: number[], pillarIndex = currentPillarIndex.value) => {
+    const newNumbersSet = new Set(numbers)
+    const currentNumbers = getPillarNumbers(pillarIndex)
+    const currentNumbersSet = new Set(currentNumbers)
+    if (newNumbersSet.size !== currentNumbersSet.size) return false
+
+    const isSameNumbers = currentNumbers.every((num) => newNumbersSet.has(num))
+    return isSameNumbers
+  }
+
   const togglePillarNumber = (number: number, pillarIndex = currentPillarIndex.value) => {
     // 如果球號沒有柱號就新增
     if (numberPillarMap.value[number] === undefined) numberPillarMap.value[number] = pillarIndex
@@ -42,7 +52,11 @@ export const useZhupengPicker = () => {
     // 有其他柱號則忽略
   }
 
-  const clearPillarNumbers = (pillarIndex: number) => {
+  const addPillarNumbers = (numbers: number[], pillarIndex = currentPillarIndex.value) => {
+    numbers.forEach((num) => (numberPillarMap.value[num] = pillarIndex))
+  }
+
+  const clearPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
     const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
     pillarEntries.forEach(([n]) => delete numberPillarMap.value[n])
   }
@@ -58,7 +72,9 @@ export const useZhupengPicker = () => {
     getPillarNumbers,
     hasEmptyPillarInRange,
     setCurrentPillarIndex,
+    isSamePillarNumbers,
     togglePillarNumber,
+    addPillarNumbers,
     clearPillarNumbers,
     clearAllPillarsNumbers,
   }

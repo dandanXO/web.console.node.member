@@ -140,7 +140,9 @@ export const useGameStore = defineStore('game', () => {
     getPillarNumbers,
     hasEmptyPillarInRange,
     setCurrentPillarIndex,
+    isSamePillarNumbers,
     togglePillarNumber,
+    addPillarNumbers,
     clearPillarNumbers,
     clearAllPillarsNumbers,
   } = useZhupengPicker()
@@ -824,7 +826,9 @@ export const useGameStore = defineStore('game', () => {
     getPillarNumbers,
     hasEmptyPillarInRange,
     setCurrentPillarIndex,
+    isSamePillarNumbers,
     togglePillarNumber,
+    addPillarNumbers,
     clearPillarNumbers,
     clearAllPillarsNumbers,
   }
