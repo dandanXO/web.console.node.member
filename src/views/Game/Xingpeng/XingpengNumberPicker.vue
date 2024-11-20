@@ -16,14 +16,32 @@ const props = defineProps<Props>()
 const inputRef = ref<HTMLInputElement>()
 
 const gameStore = useGameStore()
-const { toggleSelectedNumber } = gameStore
-const { selectedNumbersSet, warningNumbersSet, playControlRenderOptionMap } = storeToRefs(gameStore)
+const { toggleSelectedNumber, togglePillarNumber } = gameStore
+const { isZhupeng, selectedNumbersSet, warningNumbersSet, currentPillarIndex, numberPillarMap } =
+  storeToRefs(gameStore)
 
-const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
-const isLocked = computed<boolean>(
-  () => false,
-  // () => !playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.enabled,
-)
+const isSelected = computed<boolean>(() => {
+  if (isZhupeng.value) {
+    return numberPillarMap.value[props.number] === currentPillarIndex.value
+  } else {
+    return selectedNumbersSet.value.has(props.number)
+  }
+})
+
+const isLocked = computed<boolean>(() => {
+  return false
+  // !playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.enabled
+})
+
+const isDisabled = computed<boolean>(() => {
+  if (isZhupeng.value) {
+    const hasPillarIndex = numberPillarMap.value[props.number] !== undefined
+    return hasPillarIndex && numberPillarMap.value[props.number] !== currentPillarIndex.value
+  }
+
+  return false
+})
+
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
 const color = computed<string>(() => {
@@ -39,6 +57,8 @@ const color = computed<string>(() => {
 const containerBgColor = computed(() => {
   if (isLocked.value) {
     return 'bg-txt-attention-disable'
+  } else if (isDisabled.value) {
+    return 'bg-[#5F5F5F4D]'
   } else if (isSelected.value) {
     return 'bg-txt-attention-light'
   } else {
@@ -47,7 +67,11 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  toggleSelectedNumber(idx)
+  if (isZhupeng.value) {
+    togglePillarNumber(idx)
+  } else {
+    toggleSelectedNumber(idx)
+  }
 
   // Auto focus on selection
   if (isSelected.value) {
@@ -62,13 +86,16 @@ const handleToggleNumber = (idx: number) => {
   >
     <!-- 球號 -->
     <div
-      class="flex w-full cursor-pointer items-center justify-center self-stretch p-1 group-hover:bg-txt-attention-normal"
-      :class="isLocked ? 'pointer-events-none' : ''"
+      class="flex w-full cursor-pointer items-center justify-center self-stretch p-1"
+      :class="{
+        'pointer-events-none': isLocked || isDisabled,
+        'group-hover:bg-txt-attention-normal': !isLocked && !isDisabled,
+      }"
       @click="handleToggleNumber(number)"
     >
       <div
         class="relative flex h-[30px] w-[30px] items-center justify-center rounded-full text-[20px] font-[700]"
-        :class="`bg-${color}`"
+        :class="[`bg-${color}`, { 'text-[#CFCFCF]': isDisabled }]"
       >
         {{ padLeadingZero(number, 2) }}
 

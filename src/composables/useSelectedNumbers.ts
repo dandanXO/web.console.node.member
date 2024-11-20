@@ -1,0 +1,44 @@
+import { computed, ref } from 'vue'
+
+export const useSelectedNumbers = () => {
+  const selectedNumbersSet = ref(new Set<number>())
+
+  const sortedSelectedNumbers = computed(() =>
+    Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
+  )
+
+  const isSameSelectedNumbers = (numbers: number[]) => {
+    const newNumbersSet = new Set(numbers)
+    const isSameSize = selectedNumbersSet.value.size === newNumbersSet.size
+    if (!isSameSize) return false
+
+    const selectedNumbers = Array.from(selectedNumbersSet.value)
+    const isSameNumbers = selectedNumbers.every((num) => newNumbersSet.has(num))
+    return isSameNumbers
+  }
+
+  const toggleSelectedNumber = (num: number) => {
+    if (selectedNumbersSet.value.has(num)) {
+      selectedNumbersSet.value.delete(num)
+    } else {
+      selectedNumbersSet.value.add(num)
+    }
+  }
+
+  const addSelectedNumbers = (selectedNumbers: number[]) => {
+    selectedNumbers.forEach((num) => selectedNumbersSet.value.add(num))
+  }
+
+  const clearSelectedNumbers = () => {
+    selectedNumbersSet.value.clear()
+  }
+
+  return {
+    selectedNumbersSet,
+    sortedSelectedNumbers,
+    isSameSelectedNumbers,
+    clearSelectedNumbers,
+    toggleSelectedNumber,
+    addSelectedNumbers,
+  }
+}

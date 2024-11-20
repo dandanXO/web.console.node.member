@@ -27,9 +27,19 @@ const {
   isSameSelectedNumbers,
   clearSelectedNumbers,
   addSelectedNumbers,
+  isSamePillarNumbers,
+  addPillarNumbers,
+  clearPillarNumbers,
 } = gameStore
-const { numberPickerBetsMap, minBetUnits, maxBetUnits, isOddsGame, currentGameNumbersCount } =
-  storeToRefs(gameStore)
+const {
+  numberPickerBetsMap,
+  minBetUnits,
+  maxBetUnits,
+  isOddsGame,
+  currentGameNumbersCount,
+  currentPlayId,
+  isZhupeng,
+} = storeToRefs(gameStore)
 
 const expressEnterNumber = ref()
 const expressEnterUnits = ref()
@@ -77,12 +87,29 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   }
 }
 
-const quickSelect = (arr: number[]) => {
+const zhupengQuickSelect = (arr: number[]) => {
+  if (isSamePillarNumbers(arr)) {
+    clearPillarNumbers()
+  } else {
+    clearPillarNumbers()
+    addPillarNumbers(arr)
+  }
+}
+
+const commonQuickSelect = (arr: number[]) => {
   if (isSameSelectedNumbers(arr)) {
     clearSelectedNumbers()
   } else {
     clearSelectedNumbers()
     addSelectedNumbers(arr)
+  }
+}
+
+const quickSelect = (arr: number[]) => {
+  if (currentPlayId.value === 'XINGPENG' && isZhupeng.value) {
+    zhupengQuickSelect(arr)
+  } else {
+    commonQuickSelect(arr)
   }
 }
 

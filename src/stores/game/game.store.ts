@@ -29,7 +29,13 @@ import {
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useXingpengBetAmounts, useZhengmaStepPlayData, useQiuseStepPlayData } from '@/composables'
+import {
+  useXingpengBetAmounts,
+  useZhengmaStepPlayData,
+  useQiuseStepPlayData,
+  useZhupengPicker,
+  useSelectedNumbers,
+} from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -82,7 +88,6 @@ export const useGameStore = defineStore('game', () => {
   const gameOrders = ref<Order[]>()
 
   const gameInfoList = ref<GameInfo[]>([])
-  const selectedNumbersSet = ref(new Set<number>())
   const warningNumbersSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
   const maxBetUnits = ref<number>(10)
@@ -93,14 +98,21 @@ export const useGameStore = defineStore('game', () => {
   const currentXingpengBetId = ref<XingpengPengType>('LIANPENG')
   const zhengmaBallIndex = ref<string>('1')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
-
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
   const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
+  const isLianpeng = computed(() => currentXingpengBetId.value === 'LIANPENG')
+  const isZhupeng = computed(() => currentXingpengBetId.value === 'ZHUPENG')
+  const isLianzhupeng = computed(() => currentXingpengBetId.value === 'LIANZHUPENG')
 
-  const sortedSelectedNumbers = computed(() =>
-    Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
-  )
+  const {
+    selectedNumbersSet,
+    sortedSelectedNumbers,
+    isSameSelectedNumbers,
+    clearSelectedNumbers,
+    toggleSelectedNumber,
+    addSelectedNumbers,
+  } = useSelectedNumbers()
 
   const {
     setZhengmaStepPlayData,
@@ -123,6 +135,20 @@ export const useGameStore = defineStore('game', () => {
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
   } = useXingpengBetAmounts()
+
+  const {
+    currentPillarIndex,
+    numberPillarMap,
+    isPillarsContinuous,
+    getPillarNumbers,
+    hasEmptyPillarInRange,
+    setCurrentPillarIndex,
+    isSamePillarNumbers,
+    togglePillarNumber,
+    addPillarNumbers,
+    clearPillarNumbers,
+    clearAllPillarsNumbers,
+  } = useZhupengPicker()
 
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
@@ -542,20 +568,6 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const isSameSelectedNumbers = (numbers: number[]) => {
-    const newNumbersSet = new Set(numbers)
-    const isSameSize = selectedNumbersSet.value.size === newNumbersSet.size
-    if (!isSameSize) return false
-
-    const selectedNumbers = Array.from(selectedNumbersSet.value)
-    const isSameNumbers = selectedNumbers.every((num) => newNumbersSet.has(num))
-    return isSameNumbers
-  }
-
-  const clearSelectedNumbers = () => {
-    selectedNumbersSet.value.clear()
-  }
-
   // 覆蓋更新單一選號器 NumberPicker 下注單位
   const updateNumberPickerBet = ({ number, units }: { number: number; units: number }) => {
     // TODO: Need to validate both number & units (SL-100)
@@ -588,18 +600,6 @@ export const useGameStore = defineStore('game', () => {
         numberPickerBetsMap.value.set(num, incrementUnits)
       }
     })
-  }
-
-  const toggleSelectedNumber = (num: number) => {
-    if (selectedNumbersSet.value.has(num)) {
-      selectedNumbersSet.value.delete(num)
-    } else {
-      selectedNumbersSet.value.add(num)
-    }
-  }
-
-  const addSelectedNumbers = (selectedNumbers: number[]) => {
-    selectedNumbers.forEach((num) => selectedNumbersSet.value.add(num))
   }
 
   const clearNumberPickerBets = () => {
@@ -754,12 +754,18 @@ export const useGameStore = defineStore('game', () => {
     currentGameInfo,
     currentPlayId,
     currentXingpengBetId,
+    isLianpeng,
+    isZhupeng,
+    isLianzhupeng,
     zhengmaBallIndex,
     currentGameNumbersCount,
     currentSpanInfo,
     isOddsGame,
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
+    currentPillarIndex,
+    numberPillarMap,
+    isPillarsContinuous,
     resetPlayId,
     bindEvents,
     subscribeGamesFromWs,
@@ -794,5 +800,13 @@ export const useGameStore = defineStore('game', () => {
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
+    getPillarNumbers,
+    hasEmptyPillarInRange,
+    setCurrentPillarIndex,
+    isSamePillarNumbers,
+    togglePillarNumber,
+    addPillarNumbers,
+    clearPillarNumbers,
+    clearAllPillarsNumbers,
   }
 })

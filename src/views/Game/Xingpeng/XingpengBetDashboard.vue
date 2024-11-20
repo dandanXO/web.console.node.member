@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeMount } from 'vue'
-import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
+import { useToast } from 'vue-toastification'
+import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
@@ -23,8 +23,17 @@ const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
+const selectedNumberCount = computed(() => {
+  if (gameStore.isZhupeng)
+    return Object.values(gameStore.numberPillarMap).filter((p) => p !== undefined).length
+
+  return gameStore.selectedNumbersSet.size
+})
+
 const handleClearBetAmounts = () => {
   gameStore.resetNumberPickers()
+  gameStore.clearAllPillarsNumbers()
+  gameStore.setCurrentPillarIndex(0)
   gameStore.resetXingpengBetAmounts()
 }
 
@@ -68,28 +77,50 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="flex w-[250px] flex-col font-noto-sans-tc text-txt-base">
+  <div class="flex h-[680px] w-[250px] flex-col font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
-        <template v-if="gameStore.currentXingpengBetId === 'LIANPENG'">
+        <template v-if="gameStore.isLianpeng">
           {{ $t('xingpengBetDashboard.lianpengExpress') }}
         </template>
-        <template v-else-if="gameStore.currentXingpengBetId === 'ZHUPENG'">
+        <template v-else-if="gameStore.isZhupeng">
           {{ $t('xingpengBetDashboard.zhupeng') }}
         </template>
-        <template v-else-if="gameStore.currentXingpengBetId === 'LIANZHUPENG'">
+        <template v-else-if="gameStore.isLianzhupeng">
           {{ $t('xingpengBetDashboard.lianzhupeng') }}
         </template>
       </div>
     </div>
 
-    <div class="flex-1 border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div class="flex flex-wrap px-[10px] py-[5px]">
+    <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
+      <div v-if="gameStore.isLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
+      </div>
+
+      <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
+        <template v-for="n in 10" :key="n">
+          <div
+            v-if="gameStore.getPillarNumbers(n - 1).length"
+            class="flex items-center gap-[10px] border-b border-bw-100 py-[5px]"
+          >
+            <div
+              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#727272] font-arial text-[11px] font-bold text-white"
+            >
+              {{ n }}
+            </div>
+
+            <div class="flex flex-wrap">
+              <div v-for="(number, index) in gameStore.getPillarNumbers(n - 1)" :key="number">
+                <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
+                <span v-if="index < gameStore.getPillarNumbers(n - 1).length - 1">,</span>
+              </div>
+            </div>
+          </div>
+        </template>
       </div>
     </div>
 
@@ -109,7 +140,10 @@ onMounted(() => {
 
         <span class="text-txt-card-tit">{{ $t('xingpengBetDashboard.amountPerPeng') }}</span>
 
-        <XingpengBetAmountInput :play="play.id" />
+        <XingpengBetAmountInput
+          :play="play.id"
+          :class="{ 'pointer-events-none': !gameStore.isPillarsContinuous }"
+        />
       </div>
     </div>
 
@@ -118,7 +152,7 @@ onMounted(() => {
     >
       <span class="font-bold">{{ $t('xingpengBetDashboard.ballCount') }}</span>
       <span class="mx-1 text-txt-base">|</span>
-      <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+      <span class="mr-1 font-bold text-[#83B4FF]">{{ selectedNumberCount }}</span>
       <span class="font-bold">{{ $t('xingpengBetDashboard.ball') }}</span>
     </div>
 
