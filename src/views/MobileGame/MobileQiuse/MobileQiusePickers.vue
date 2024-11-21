@@ -58,6 +58,10 @@ const getRateObject = (symbol: string, isSpecial: boolean) => {
   return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).plus(change1).toString(), 2)
 }
 
+const handleToggleQiuseBetType = (betType: QiuseTypes) => {
+  gameStore.toggleQiuseSelectedBetType(props.color, betType)
+}
+
 const groups = computed(() => [
   [
     {
@@ -122,21 +126,39 @@ const groups = computed(() => [
     },
   ],
 ])
+
+const isSelected = (betType: QiuseTypes) => {
+  return gameStore.qiuseSelectedBetTypesSet.has(`${props.color}-${betType}`)
+}
 </script>
 
 <template>
   <div class="grid grid-cols-2 gap-[10px] p-[10px] font-noto-sans-tc">
     <template v-for="(group, groupIndex) in groups" :key="`group-${groupIndex}`">
-      <!-- 第一行單元素 -->
-
       <div
         v-if="groupIndex === 0"
-        :class="`col-span-2 flex h-[44px] items-center justify-start rounded-[8px] border border-wave-${color} bg-[#FFEAEA] px-[10px] text-white`"
+        @click="handleToggleQiuseBetType(QiuseTypes.single)"
+        :class="[
+          'border-wave-${color} col-span-2 flex h-[44px] items-center justify-start rounded-[8px] border px-[10px]',
+          isSelected(QiuseTypes.single)
+            ? `bg-wave-${color} text-white border-wave-${color}`
+            : 'bg-[#FFEAEA]',
+        ]"
       >
-        <span class="mr-[10px] w-[60px] text-[15px] font-[700] text-wave-red">
+        <span
+          :class="[
+            'mr-[10px] w-[60px] text-[15px] font-[700]',
+            isSelected(QiuseTypes.single) ? 'text-white' : `text-wave-${color}`,
+          ]"
+        >
           {{ colorText }}
         </span>
-        <span class="font-arial text-[15px] font-[700] text-txt-card-base">
+        <span
+          :class="[
+            'font-arial text-[15px] font-[700]',
+            isSelected(QiuseTypes.single) ? 'text-white' : 'text-txt-card-base',
+          ]"
+        >
           {{ groups[0][0].odds }}
         </span>
       </div>
@@ -145,13 +167,31 @@ const groups = computed(() => [
       <div
         v-else
         v-for="(betItem, betIndex) in group"
+        @click="handleToggleQiuseBetType(betItem.betType)"
         :key="`${betItem.label}-${betIndex}`"
-        class="flex h-[44px] items-center justify-start rounded-[8px] border border-wave-red bg-[#FFEAEA] px-[10px] text-white"
+        :class="[
+          'border-wave-${color} flex h-[44px] items-center justify-start rounded-[8px] border px-[10px]',
+          isSelected(betItem.betType)
+            ? `bg-wave-${color} text-white border-wave-${color}`
+            : 'bg-[#FFEAEA]',
+        ]"
       >
-        <span class="mr-[10px] w-[60px] text-[15px] font-[700] text-wave-red">
+        <span
+          :class="[
+            'mr-[10px] w-[60px] text-[15px] font-[700]',
+            isSelected(betItem.betType) ? 'text-white' : `text-wave-${color}`,
+          ]"
+        >
           {{ colorText }}{{ betItem.label }}
         </span>
-        <span class="font-arial text-[15px] font-[700] text-txt-card-base">{{ betItem.odds }}</span>
+        <span
+          :class="[
+            'font-arial text-[15px] font-[700]',
+            isSelected(betItem.betType) ? 'text-white' : 'text-txt-card-base',
+          ]"
+        >
+          {{ betItem.odds }}
+        </span>
       </div>
     </template>
   </div>

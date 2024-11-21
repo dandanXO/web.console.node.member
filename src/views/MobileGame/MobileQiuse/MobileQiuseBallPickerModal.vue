@@ -7,10 +7,14 @@ const open = defineModel<boolean>('open', { required: true })
 const selectedBall = defineModel<string>('selectedBall', { required: true })
 
 const ballList = ref(['tema', '1', '2', '3', '4', '5', '6'])
+
+const handleAfterClose = () => {
+  open.value = false
+}
 </script>
 
 <template>
-  <MobileModal v-model="open">
+  <MobileModal v-model="open" @after-close="handleAfterClose">
     <template #title> {{ $t('play.QIUSE') }} - {{ $t('qiuse.haoma') }} </template>
     <template #subtitle>
       <div class="bg-white"></div>

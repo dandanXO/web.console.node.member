@@ -10,6 +10,7 @@ import {
   QiusePickType,
   type Order,
   type SocketResponseData,
+  type QiuseTypes,
 } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -18,12 +19,12 @@ import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileBetErrorModal.vue'
-import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
-import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileQiuseNavbar from './MobileQiuseNavbar.vue'
 import MobileQiusePickers from './MobileQiusePickers.vue'
-import MobileTemaBetInput from './MobileTemaBetInput.vue'
+import MobileQiuseBetInput from './MobileQiuseBetInput.vue'
 import MobileQiuseBallPickerModal from './MobileQiuseBallPickerModal.vue'
+import MobileQiuseBetBottomSheet from './MobileQiuseBetBottomSheet.vue'
+import MobileBetBottomModal from './MobileQiuseBetBottomModal.vue'
 
 const { t } = useI18n()
 
@@ -51,42 +52,43 @@ const ballPickerModalOpen = ref(false)
 
 const selectedBall = ref('tema')
 
-const focusedNumber = ref<number>()
+const focusedQiuseBeType = ref<string>()
 
-const focusedValue = computed(() => {
-  if (focusedNumber.value === undefined) return ''
-  return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+const currentColor = computed(() => {
+  if (!qiuseNavId.value) return QiuseColors.red
+  return QiuseColors[qiuseNavId.value as keyof typeof QiuseColors]
 })
 
-const focusNumber = (number?: number) => {
-  focusedNumber.value = number
+const focusedValue = computed(() => {
+  if (focusedQiuseBeType.value === undefined) return ''
+  return gameStore.qiuseBetsMap.get(focusedQiuseBeType.value)?.toString() || ''
+})
+
+const focusQiuse = (fullBetType?: string) => {
+  focusedQiuseBeType.value = fullBetType
 }
 
 const handleBetNumpadUpdate = (value: string) => {
-  if (focusedNumber.value !== undefined) {
-    gameStore.updateNumberPickerBet({
-      number: focusedNumber.value,
+  if (focusedQiuseBeType.value !== undefined) {
+    const [color, betType] = focusedQiuseBeType.value.split('-')
+    gameStore.updateQiuseBet({
+      color: color as QiuseColors,
+      betType: betType as QiuseTypes,
       units: Number(value),
     })
-  } else {
-    gameStore.sortedSelectedNumbers.forEach((number) =>
-      gameStore.updateNumberPickerBet({
-        number,
-        units: Number(value),
-      }),
-    )
   }
 }
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
-  focusNumber(gameStore.sortedSelectedNumbers[0])
+  const firstBetType = Array.from(gameStore.qiuseSelectedBetTypesSet)[0]
+  focusQiuse(firstBetType)
 }
 
 const clearBetBottomModal = () => {
   gameStore.clearNumberPickerBets()
   numpadRef.value?.clear()
-  focusNumber()
+  focusQiuse()
 }
 
 const confirmBetBottomModal = () => {
@@ -176,16 +178,23 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileQiuseNavbar v-model="qiuseNavId" @open-ball-picker-modal="ballPickerModalOpen = true" />
+  <MobileQiuseNavbar
+    v-model="qiuseNavId"
+    :selected-ball="selectedBall"
+    @open-ball-picker-modal="ballPickerModalOpen = true"
+  />
 
-  <MobileQiusePickers :color="QiuseColors.red" :tab-index="1" :pick-type="QiusePickType.general" />
+  <MobileQiusePickers :color="currentColor" :tab-index="1" :pick-type="QiusePickType.general" />
 
-  <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
+  <MobileQiuseBetBottomSheet
+    :open="betBottomSheetOpen && !!gameStore.qiuseSelectedBetTypesSet.size"
     @confirm="openBetBottomModal()"
   />
 
-  <MobileQiuseBallPickerModal v-model:selectedBall="selectedBall" :open="ballPickerModalOpen" />
+  <MobileQiuseBallPickerModal
+    v-model:selectedBall="selectedBall"
+    v-model:open="ballPickerModalOpen"
+  />
 
   <MobileBetBottomModal
     :open="betBottomModalOpen"
@@ -196,18 +205,23 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`qiuse.${qiuseNavId}`) }}
+      {{
+        selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })
+      }}
     </template>
 
     <template #bet-input-list>
       <div class="grid grid-cols-2 gap-2.5 p-2.5">
-        <MobileTemaBetInput
-          :number="number"
-          :focused="focusedNumber === number"
-          @input-focus="focusNumber(number)"
-          @input-click="focusNumber(number)"
-          v-for="number in gameStore.sortedSelectedNumbers"
-          :key="number"
+        <MobileQiuseBetInput
+          :fullBetType="fullBetType"
+          :focused="focusedQiuseBeType === fullBetType"
+          :color="fullBetType.split('-')[0] as QiuseColors"
+          :betType="fullBetType.split('-')[1] as QiuseTypes"
+          :selectedBall="selectedBall"
+          @input-focus="focusQiuse(fullBetType)"
+          @input-click="focusQiuse(fullBetType)"
+          v-for="fullBetType in gameStore.qiuseSelectedBetTypesSet.values()"
+          :key="fullBetType"
         />
       </div>
     </template>
@@ -216,10 +230,10 @@ onMounted(() => {
       <MobileBetNumpad
         ref="numpadRef"
         :external-value="focusedValue"
-        :focused="focusedNumber === undefined"
+        :focused="focusedQiuseBeType === undefined"
         @update="handleBetNumpadUpdate"
-        @input-focus="focusNumber()"
-        @input-click="focusNumber()"
+        @input-focus="focusQiuse()"
+        @input-click="focusQiuse()"
       />
     </template>
   </MobileBetBottomModal>
@@ -238,7 +252,9 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`qiuse.${qiuseNavId}`) }}
+      {{
+        selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })
+      }}
     </template>
   </MobileBetConfirmModal>
 
