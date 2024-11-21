@@ -17,14 +17,14 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
-import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../MobileBetErrorModal.vue'
 import MobileQiuseNavbar from './MobileQiuseNavbar.vue'
 import MobileQiusePickers from './MobileQiusePickers.vue'
 import MobileQiuseBetInput from './MobileQiuseBetInput.vue'
 import MobileQiuseBallPickerModal from './MobileQiuseBallPickerModal.vue'
 import MobileQiuseBetBottomSheet from './MobileQiuseBetBottomSheet.vue'
 import MobileBetBottomModal from './MobileQiuseBetBottomModal.vue'
+import MobileBetConfirmModal from './MobileQiuseBetConfirmModal.vue'
+import MobileBetErrorModal from './MobileQiuseBetErrorModal.vue'
 
 const { t } = useI18n()
 
@@ -76,6 +76,14 @@ const handleBetNumpadUpdate = (value: string) => {
       betType: betType as QiuseTypes,
       units: Number(value),
     })
+  } else {
+    gameStore.qiuseSelectedBetTypesSet.forEach((fullBetType) =>
+      gameStore.updateQiuseBet({
+        color: fullBetType.split('-')[0] as QiuseColors,
+        betType: fullBetType.split('-')[1] as QiuseTypes,
+        units: Number(value),
+      }),
+    )
   }
 }
 
@@ -86,13 +94,13 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.clearNumberPickerBets()
+  gameStore.clearQiuseBets()
   numpadRef.value?.clear()
   focusQiuse()
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  gameStore.postCurrentQiuseBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -119,7 +127,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentQiuseBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
@@ -163,7 +171,7 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toastSuccess()
         toggleBetBottomModal(false)
-        gameStore.clearSelectedNumbers()
+        gameStore.clearQiuseSelectedBetTypes()
         closeConfirmModal()
       } else {
         toastError()

@@ -43,7 +43,7 @@ const gameStore = useGameStore()
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ gameStore.numberPickerTotalBetUnits }}</span>
+        <span class="font-bold text-main-400">{{ gameStore.qiuseNumberPickerTotalBetUnits }}</span>
       </div>
     </div>
 

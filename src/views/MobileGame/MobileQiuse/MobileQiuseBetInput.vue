@@ -60,8 +60,8 @@ const betUnits = computed(() => {
 
       <span class="text-txt-card-base">@</span>
 
-      <span class="text-wave-red">
-        {{ getRateObject('R_B_O') }}
+      <span :class="`text-wave-${color} w-[30px]`">
+        {{ getRateObject(props.color.toUpperCase()[0] + qiuseBetTypeToSymbolMap[props.betType]) }}
       </span>
     </div>
 
@@ -69,7 +69,7 @@ const betUnits = computed(() => {
       readonly
       type="number"
       placeholder="0"
-      class="input input-sm min-w-0 flex-1 rounded-[3px] border-bw-200 px-2.5 py-2 font-arial text-sm text-txt-base placeholder:text-txt-base/70 focus:border-bw-200 focus:outline-none disabled:border-none disabled:bg-bw-300"
+      class="input input-sm ml-[5px] min-w-0 flex-1 rounded-[3px] border-bw-200 px-2.5 py-2 font-arial text-sm text-txt-base placeholder:text-txt-base/70 focus:border-bw-200 focus:outline-none disabled:border-none disabled:bg-bw-300"
       :class="{ 'font-bold': !!betUnits, '!border-wave-blue': focused }"
       :value="betUnits"
       @focus="$emit('input-focus')"
