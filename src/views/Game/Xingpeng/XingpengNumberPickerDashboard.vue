@@ -10,7 +10,7 @@ import ZhupengNumberPickers from './ZhupengNumberPickers.vue'
 
 const gameStore = useGameStore()
 const { resetNumberPickers, clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
-const { currentGameId, currentPlayId, currentXingpengBetId, isLianpeng, isZhupeng } =
+const { currentGameId, currentPlayId, currentXingpengNavId, isLianpeng, isZhupeng } =
   storeToRefs(gameStore)
 
 const resetPickers = () => {
@@ -19,10 +19,10 @@ const resetPickers = () => {
   setCurrentPillarIndex(0)
 }
 
-watch(currentXingpengBetId, resetPickers)
+watch(currentXingpengNavId, resetPickers)
 
 onBeforeMount(() => {
-  gameStore.currentXingpengBetId = 'LIANPENG'
+  gameStore.currentXingpengNavId = 'LIANPENG'
 })
 
 onBeforeUnmount(resetPickers)

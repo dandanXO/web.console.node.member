@@ -87,8 +87,8 @@ onMounted(() => {
         <template v-else-if="gameStore.isZhupeng">
           {{ $t('xingpengBetDashboard.zhupeng') }}
         </template>
-        <template v-else-if="gameStore.isLianzhupeng">
-          {{ $t('xingpengBetDashboard.lianzhupeng') }}
+        <template v-else-if="gameStore.isShuangXingLianZhupeng">
+          {{ $t('xingpengBetDashboard.shuangxinglianzhupeng') }}
         </template>
       </div>
     </div>

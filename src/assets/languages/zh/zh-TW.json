@@ -262,6 +262,11 @@
     "number": "第",
     "zhengmaTitle": "球 - 雙面"
   },
+  "xingpengNav": {
+    "lianpeng": "連碰",
+    "zhupeng": "柱碰",
+    "shuangxinglianzhupeng": "雙星連柱碰"
+  },
   "xingpengNumberPicker": {
     "number": "號",
     "baseAdjust": "本金調漲"
@@ -279,7 +284,7 @@
     "ball": "球",
     "lianpengExpress": "連碰快速",
     "zhupeng": "柱碰",
-    "lianzhupeng": "連柱碰"
+    "shuangxinglianzhupeng": "雙星連柱碰"
   },
   "modal": {
     "cancel": "取消",
