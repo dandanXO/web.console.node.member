@@ -7,11 +7,18 @@ import ExpressPicker from '../ExpressPicker.vue'
 import XingpengNav from './XingpengNav.vue'
 import LianpengNumberPickers from './LianpengNumberPickers.vue'
 import ZhupengNumberPickers from './ZhupengNumberPickers.vue'
+import ShuangxingLianzhupengPickers from './ShuangxingLianzhupengPickers.vue'
 
 const gameStore = useGameStore()
 const { resetNumberPickers, clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
-const { currentGameId, currentPlayId, currentXingpengNavId, isLianpeng, isZhupeng } =
-  storeToRefs(gameStore)
+const {
+  currentGameId,
+  currentPlayId,
+  currentXingpengNavId,
+  isLianpeng,
+  isZhupeng,
+  isShuangxingLianzhupeng,
+} = storeToRefs(gameStore)
 
 const resetPickers = () => {
   resetNumberPickers()
@@ -51,6 +58,7 @@ onBeforeUnmount(resetPickers)
       <!-- 選號區 -->
       <LianpengNumberPickers v-if="isLianpeng" />
       <ZhupengNumberPickers v-else-if="isZhupeng" />
+      <ShuangxingLianzhupengPickers v-else-if="isShuangxingLianzhupeng" />
     </div>
   </div>
 </template>

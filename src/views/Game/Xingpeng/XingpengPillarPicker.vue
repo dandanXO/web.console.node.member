@@ -4,15 +4,15 @@ import { computed } from 'vue'
 import { useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
-const props = defineProps<{ pillarIndex: number }>()
+const props = defineProps<{ index: number; title?: string }>()
 
 const gameStore = useGameStore()
 
-const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.pillarIndex))
+const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
 
 const pillarContentClass = computed(() => {
-  const isCurrentPillar = gameStore.currentPillarIndex === props.pillarIndex
-  const hasEmptyPrevPillar = gameStore.hasEmptyPillarInRange(props.pillarIndex)
+  const isCurrentPillar = gameStore.currentPillarIndex === props.index
+  const hasEmptyPrevPillar = gameStore.hasEmptyPillarInRange(props.index)
   const isHoverable = !isCurrentPillar && !hasEmptyPrevPillar
 
   return {
@@ -23,17 +23,16 @@ const pillarContentClass = computed(() => {
 })
 
 const clearNumbers = () => {
-  if (gameStore.hasEmptyPillarInRange(props.pillarIndex)) return
-  gameStore.clearPillarNumbers(props.pillarIndex)
+  gameStore.clearPillarNumbers(props.index)
 }
 </script>
 
 <template>
-  <div class="flex min-w-[55px] flex-col gap-px">
+  <div class="flex flex-col gap-px">
     <div
-      class="flex min-h-7 items-center justify-center bg-bw-200 font-roboto font-bold text-txt-card-base"
+      class="flex min-h-7 items-center justify-center bg-bw-200 font-roboto text-sm font-bold text-txt-card-base"
     >
-      {{ pillarIndex + 1 }}
+      {{ title ?? index + 1 }}
     </div>
 
     <div

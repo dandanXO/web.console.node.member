@@ -101,8 +101,14 @@ export const useGameStore = defineStore('game', () => {
 
   const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
 
-  const { currentXingpengNavId, isLianpeng, isZhupeng, isLianzhupeng, isShuangXingLianZhupeng } =
-    useXingpengNavId()
+  const {
+    currentXingpengNavId,
+    isLianpeng,
+    isZhupeng,
+    isLianzhupeng,
+    isShuangxingLianzhupeng,
+    isZhupengLike,
+  } = useXingpengNavId()
 
   const {
     selectedNumbersSet,
@@ -756,7 +762,8 @@ export const useGameStore = defineStore('game', () => {
     isLianpeng,
     isZhupeng,
     isLianzhupeng,
-    isShuangXingLianZhupeng,
+    isShuangxingLianzhupeng,
+    isZhupengLike,
     zhengmaBallIndex,
     currentGameNumbersCount,
     currentSpanInfo,

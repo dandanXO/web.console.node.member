@@ -10,8 +10,13 @@ export const useXingpengNavId = () => {
 
   const isLianzhupeng = computed(() => currentXingpengNavId.value === 'LIANZHUPENG')
 
-  const isShuangXingLianZhupeng = computed(
+  const isShuangxingLianzhupeng = computed(
     () => currentXingpengNavId.value === 'SHUANGXINGLIANZHUPENG',
+  )
+
+  // 如同柱碰一樣需要選柱的類型
+  const isZhupengLike = computed(
+    () => isZhupeng.value || isLianzhupeng.value || isShuangxingLianzhupeng.value,
   )
 
   return {
@@ -19,6 +24,7 @@ export const useXingpengNavId = () => {
     isLianpeng,
     isZhupeng,
     isLianzhupeng,
-    isShuangXingLianZhupeng,
+    isShuangxingLianzhupeng,
+    isZhupengLike,
   }
 }

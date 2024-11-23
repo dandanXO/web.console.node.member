@@ -63,12 +63,13 @@ const handleClearNumberPickers = () => {
 
     <div class="w-px bg-[#E8E8E8]"></div>
 
-    <div class="flex gap-[5px]">
+    <div class="flex min-w-[595px] gap-[5px]">
       <!-- 固定 10 柱 -->
       <XingpengPillarPicker
         v-for="n in 10"
         :key="n"
-        :pillar-index="n - 1"
+        :index="n - 1"
+        class="min-w-[55px]"
         @click="gameStore.setCurrentPillarIndex(n - 1)"
       />
     </div>
