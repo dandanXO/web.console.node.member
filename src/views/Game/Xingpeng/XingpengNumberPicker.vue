@@ -77,8 +77,8 @@ const activeBetCountTypes = computed(() => {
 
   if (gameStore.isShuanglianpeng) return xingpengBetCountTypes.filter((p) => p.id === '4XING')
 
-  if (gameStore.isThreeHitTwo)
-    return xingpengBetCountTypes.filter((p) => ['3HIT2', '3HIT3'].includes(p.id))
+  if (gameStore.isThreeZhongTwo)
+    return xingpengBetCountTypes.filter((p) => ['3ZHONG2', '3ZHONG3'].includes(p.id))
 
   if (gameStore.isTwoHitTe)
     return xingpengBetCountTypes.filter((p) => ['2HIT_TE', '2HIT2'].includes(p.id))
