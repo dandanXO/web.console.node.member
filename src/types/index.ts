@@ -472,6 +472,13 @@ export type MainPlayType =
   | 'EXPRESS_INPUT' // 快速輸入
 
 /** 星碰玩法類型 */
+export type XingpengPlayType =
+  | '2XING' // 二星
+  | '3XING' // 三星
+  | '4XING' // 四星
+  | '5XING' // 五星
+
+/** 星碰子玩法類型 */
 export type XingpengSubPlayType =
   | 'LIANPENG' // 連碰
   | 'ZHUPENG' // 柱碰
