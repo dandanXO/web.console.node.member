@@ -29,6 +29,7 @@ const title = computed(() => {
   if (gameStore.isZhupeng) return t('xingpengBetDashboard.zhupeng')
   if (gameStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
   if (gameStore.isShuanglianpeng) return t('xingpengBetDashboard.shuanglianpeng')
+  if (gameStore.isThreeHitTwo) return t('xingpengBetDashboard.threeHitTwo')
   return ''
 })
 

@@ -25,6 +25,8 @@ export const useXingpengNavId = () => {
       isShuanglianpeng.value,
   )
 
+  const isThreeHitTwo = computed(() => currentXingpengNavId.value === 'THREE_HIT_TWO')
+
   return {
     currentXingpengNavId,
     isLianpeng,
@@ -33,5 +35,6 @@ export const useXingpengNavId = () => {
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
+    isThreeHitTwo,
   }
 }
