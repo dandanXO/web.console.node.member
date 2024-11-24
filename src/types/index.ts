@@ -486,7 +486,7 @@ export type XingpengSubPlayType =
   | 'SHUANGXINGLIANZHUPENG' // 雙星連柱碰
   | 'SHUANGLIANPENG' // 雙連碰
   | 'THREE_ZHONG_TWO' // 三中二
-  | 'TWO_HIT_TE' // 二中特
+  | 'TWO_ZHONG_TE' // 二中特
 
 /** 星碰碰數計算類型 */
 export type XingpengBetCountType =
@@ -496,8 +496,8 @@ export type XingpengBetCountType =
   | '5XING' // 五星
   | '3ZHONG2' // 三中二
   | '3ZHONG3' // 三中三
-  | '2HIT_TE' // 二中特
-  | '2HIT2' // 二中二
+  | '2ZHONG_TE' // 二中特
+  | '2ZHONG2' // 二中二
 
 export type TianpengPlayType =
   | 'TIANPENG2' // 天碰二

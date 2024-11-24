@@ -8,11 +8,11 @@ export const useXingpengNavId = () => {
 
   const isThreeZhongTwo = computed(() => currentXingpengNavId.value === 'THREE_ZHONG_TWO')
 
-  const isTwoHitTe = computed(() => currentXingpengNavId.value === 'TWO_HIT_TE')
+  const isTwoZhongTe = computed(() => currentXingpengNavId.value === 'TWO_ZHONG_TE')
 
   // 如同連碰一樣需要只選球的類型
   const isLianpengLike = computed(
-    () => isLianpeng.value || isThreeZhongTwo.value || isTwoHitTe.value,
+    () => isLianpeng.value || isThreeZhongTwo.value || isTwoZhongTe.value,
   )
 
   const isZhupeng = computed(() => currentXingpengNavId.value === 'ZHUPENG')
@@ -38,7 +38,7 @@ export const useXingpengNavId = () => {
     currentXingpengNavId,
     isLianpeng,
     isThreeZhongTwo,
-    isTwoHitTe,
+    isTwoZhongTe,
     isLianpengLike,
     isZhupeng,
     isLianzhupeng,

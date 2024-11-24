@@ -13,7 +13,7 @@ const XINGPENG_PENG_LIST: { id: XingpengSubPlayType; title: string }[] = [
   { title: t('xingpengNav.shuangxinglianzhupeng'), id: 'SHUANGXINGLIANZHUPENG' },
   { title: t('xingpengNav.shuanglianpeng'), id: 'SHUANGLIANPENG' },
   { title: t('xingpengNav.threeZhongTwo'), id: 'THREE_ZHONG_TWO' },
-  { title: t('xingpengNav.twoHitTe'), id: 'TWO_HIT_TE' },
+  { title: t('xingpengNav.twoZhongTe'), id: 'TWO_ZHONG_TE' },
 ]
 </script>
 
