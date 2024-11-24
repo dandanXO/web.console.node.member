@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import starSvg from '@/assets/images/star.svg'
-import { qiuseSets, xingpengPlays } from '@/utils/constants'
+import { qiuseSets, xingpengBetCountTypes } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
@@ -71,6 +71,14 @@ const containerBgColor = computed(() => {
   }
 })
 
+const activeBetCountTypes = computed(() => {
+  if (gameStore.isShuangxingLianzhupeng)
+    return xingpengBetCountTypes.filter((p) => p.id === '3XING')
+  if (gameStore.isShuanglianpeng) return xingpengBetCountTypes.filter((p) => p.id === '4XING')
+  if (gameStore.isThreeHitTwo) return xingpengBetCountTypes.filter((p) => p.id === '3HIT2')
+  return xingpengBetCountTypes.filter((p) => ['2XING', '3XING', '4XING'].includes(p.id))
+})
+
 const handleToggleNumber = (idx: number) => {
   if (isZhupengLike.value) {
     togglePillarNumber(idx)
@@ -124,7 +132,7 @@ const handleToggleNumber = (idx: number) => {
         <span class="font-bold text-txt-card-tit">{{ $t('xingpengNumberPicker.number') }}</span>
       </div>
 
-      <div class="item-center flex gap-2" v-for="play in xingpengPlays" :key="play.id">
+      <div class="item-center flex gap-2" v-for="play in activeBetCountTypes" :key="play.id">
         <img :src="starSvg" :alt="starSvg.toString()" />
         <span class="text-txt-card-base">{{ play.title }}</span>
         <span class="text-txt-card-base">{{ $t('xingpengNumberPicker.baseAdjust') }}</span>

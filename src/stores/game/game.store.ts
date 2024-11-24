@@ -104,12 +104,13 @@ export const useGameStore = defineStore('game', () => {
   const {
     currentXingpengNavId,
     isLianpeng,
+    isThreeHitTwo,
+    isLianpengLike,
     isZhupeng,
     isLianzhupeng,
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
-    isThreeHitTwo,
   } = useXingpengNavId()
 
   const {
@@ -762,12 +763,13 @@ export const useGameStore = defineStore('game', () => {
     currentPlayId,
     currentXingpengNavId,
     isLianpeng,
+    isThreeHitTwo,
+    isLianpengLike,
     isZhupeng,
     isLianzhupeng,
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
-    isThreeHitTwo,
     zhengmaBallIndex,
     currentGameNumbersCount,
     currentSpanInfo,

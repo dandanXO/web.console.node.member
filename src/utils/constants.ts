@@ -1,4 +1,4 @@
-import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
+import type { GameTypeId, DetailPlayType, XingpengBetCountType } from '@/types'
 import { QiuseTypes } from '@/types'
 
 export const localStorageKeys = {
@@ -79,11 +79,12 @@ export const betErrorMap: { [key: number]: string } = {
   90705: '球色: 玩法下注金額超出系統限額範圍',
 }
 
-export const xingpengPlays: { title: string; id: XingpengPlayType }[] = [
+export const xingpengBetCountTypes: { title: string; id: XingpengBetCountType }[] = [
   { title: '二星', id: '2XING' },
   { title: '三星', id: '3XING' },
   { title: '四星', id: '4XING' },
   { title: '五星', id: '5XING' },
+  { title: '三中二', id: '3HIT2' },
 ]
 
 export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
