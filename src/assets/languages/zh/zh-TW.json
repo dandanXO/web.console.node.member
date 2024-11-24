@@ -61,8 +61,12 @@
     "TEMA": "特碼",
     "PEIBI": "配比",
     "SHUANGMIAN": "雙面",
-    "XINGPENG": "二三四五星",
-    "QIUSE": "球色"
+    "XINGPENG": "星碰",
+    "QIUSE": "球色",
+    "TAIHAO": "台號",
+    "TIANPENG": "天地碰",
+    "TEWEI3": "特尾三",
+    "BUZHONG": "多選不中"
   },
   "playNav": {
     "gameResults": "開獎結果",
