@@ -16,6 +16,7 @@ const DEFAULT_COLS_COUNT = 5
 const title = computed(() => {
   if (gameStore.isZhupeng) return t('xingpengNumberPickers.zhupeng')
   if (gameStore.isShuangxingLianzhupeng) return t('xingpengNumberPickers.shuangxinglianzhupeng')
+  if (gameStore.isShuanglianpeng) return t('xingpengNumberPickers.shuanglianpeng')
   return ''
 })
 
