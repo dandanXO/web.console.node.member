@@ -104,7 +104,7 @@ export const useGameStore = defineStore('game', () => {
   const {
     currentXingpengNavId,
     isLianpeng,
-    isThreeHitTwo,
+    isThreeZhongTwo,
     isLianpengLike,
     isZhupeng,
     isLianzhupeng,
@@ -763,7 +763,7 @@ export const useGameStore = defineStore('game', () => {
     currentPlayId,
     currentXingpengNavId,
     isLianpeng,
-    isThreeHitTwo,
+    isThreeZhongTwo,
     isLianpengLike,
     isZhupeng,
     isLianzhupeng,

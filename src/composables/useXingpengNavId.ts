@@ -6,10 +6,10 @@ export const useXingpengNavId = () => {
 
   const isLianpeng = computed(() => currentXingpengNavId.value === 'LIANPENG')
 
-  const isThreeHitTwo = computed(() => currentXingpengNavId.value === 'THREE_HIT_TWO')
+  const isThreeZhongTwo = computed(() => currentXingpengNavId.value === 'THREE_ZHONG_TWO')
 
   // 如同連碰一樣需要只選球的類型
-  const isLianpengLike = computed(() => isLianpeng.value || isThreeHitTwo.value)
+  const isLianpengLike = computed(() => isLianpeng.value || isThreeZhongTwo.value)
 
   const isZhupeng = computed(() => currentXingpengNavId.value === 'ZHUPENG')
 
@@ -33,7 +33,7 @@ export const useXingpengNavId = () => {
   return {
     currentXingpengNavId,
     isLianpeng,
-    isThreeHitTwo,
+    isThreeZhongTwo,
     isLianpengLike,
     isZhupeng,
     isLianzhupeng,

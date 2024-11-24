@@ -26,7 +26,7 @@ const socketStore = useSocketStore()
 
 const title = computed(() => {
   if (gameStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
-  if (gameStore.isThreeHitTwo) return t('xingpengBetDashboard.threeHitTwo')
+  if (gameStore.isThreeZhongTwo) return t('xingpengBetDashboard.threeZhongTwo')
   if (gameStore.isZhupeng) return t('xingpengBetDashboard.zhupeng')
   if (gameStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
   if (gameStore.isShuanglianpeng) return t('xingpengBetDashboard.shuanglianpeng')
@@ -37,7 +37,7 @@ const activeBetCountTypes = computed(() => {
   if (gameStore.isShuangxingLianzhupeng)
     return xingpengBetCountTypes.filter((p) => p.id === '3XING')
   if (gameStore.isShuanglianpeng) return xingpengBetCountTypes.filter((p) => p.id === '4XING')
-  if (gameStore.isThreeHitTwo) return xingpengBetCountTypes.filter((p) => p.id === '3HIT2')
+  if (gameStore.isThreeZhongTwo) return xingpengBetCountTypes.filter((p) => p.id === '3ZHONG2')
   return xingpengBetCountTypes.filter((p) => ['2XING', '3XING', '4XING'].includes(p.id))
 })
 
