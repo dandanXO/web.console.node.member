@@ -74,8 +74,12 @@ const containerBgColor = computed(() => {
 const activeBetCountTypes = computed(() => {
   if (gameStore.isShuangxingLianzhupeng)
     return xingpengBetCountTypes.filter((p) => p.id === '3XING')
+
   if (gameStore.isShuanglianpeng) return xingpengBetCountTypes.filter((p) => p.id === '4XING')
-  if (gameStore.isThreeHitTwo) return xingpengBetCountTypes.filter((p) => p.id === '3HIT2')
+
+  if (gameStore.isThreeHitTwo)
+    return xingpengBetCountTypes.filter((p) => ['3HIT2', '3HIT3'].includes(p.id))
+
   return xingpengBetCountTypes.filter((p) => ['2XING', '3XING', '4XING'].includes(p.id))
 })
 

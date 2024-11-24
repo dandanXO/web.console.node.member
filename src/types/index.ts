@@ -487,6 +487,7 @@ export type XingpengBetCountType =
   | '4XING' // 四星
   | '5XING' // 五星
   | '3HIT2' // 三中二
+  | '3HIT3' // 三中三
 
 export type TianpengPlayType =
   | 'TIANPENG2' // 天碰二

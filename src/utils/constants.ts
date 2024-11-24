@@ -85,6 +85,7 @@ export const xingpengBetCountTypes: { title: string; id: XingpengBetCountType }[
   { title: '四星', id: '4XING' },
   { title: '五星', id: '5XING' },
   { title: '三中二', id: '3HIT2' },
+  { title: '三中三', id: '3HIT3' },
 ]
 
 export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
