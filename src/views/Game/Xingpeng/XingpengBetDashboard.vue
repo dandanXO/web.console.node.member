@@ -28,12 +28,13 @@ const title = computed(() => {
   if (gameStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
   if (gameStore.isZhupeng) return t('xingpengBetDashboard.zhupeng')
   if (gameStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
+  if (gameStore.isShuanglianpeng) return t('xingpengBetDashboard.shuanglianpeng')
   return ''
 })
 
 const activeXingpengPlays = computed(() => {
   if (gameStore.isShuangxingLianzhupeng) return xingpengPlays.filter((p) => p.id === '3XING')
-
+  if (gameStore.isShuanglianpeng) return xingpengPlays.filter((p) => p.id === '4XING')
   return xingpengPlays
 })
 
@@ -114,6 +115,11 @@ onMounted(() => {
       <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
         <ZhupengSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
         <ZhupengSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.zhu3xing')" />
+      </div>
+
+      <div v-if="gameStore.isShuanglianpeng" class="flex flex-col px-[10px]">
+        <ZhupengSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
+        <ZhupengSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.lian2xing')" />
       </div>
     </div>
 

@@ -89,6 +89,21 @@ const handleClearNumberPickers = () => {
           @click="gameStore.setCurrentPillarIndex(1)"
         />
       </template>
+      <template v-else-if="gameStore.isShuanglianpeng">
+        <!-- 固定 2 柱 -->
+        <XingpengPillarPicker
+          :index="0"
+          class="min-w-[150px]"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          @click="gameStore.setCurrentPillarIndex(0)"
+        />
+        <XingpengPillarPicker
+          :index="1"
+          class="min-w-[150px]"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          @click="gameStore.setCurrentPillarIndex(1)"
+        />
+      </template>
     </div>
   </div>
 </template>

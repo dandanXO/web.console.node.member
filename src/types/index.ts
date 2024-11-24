@@ -477,6 +477,7 @@ export type XingpengPengType =
   | 'ZHUPENG' // 柱碰
   | 'LIANZHUPENG' // 連柱碰
   | 'SHUANGXINGLIANZHUPENG' // 雙星連柱碰
+  | 'SHUANGLIANPENG' // 雙連碰
 
 export type XingpengPlayType =
   | '2XING' // 二星

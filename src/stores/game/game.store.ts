@@ -107,6 +107,7 @@ export const useGameStore = defineStore('game', () => {
     isZhupeng,
     isLianzhupeng,
     isShuangxingLianzhupeng,
+    isShuanglianpeng,
     isZhupengLike,
   } = useXingpengNavId()
 
@@ -763,6 +764,7 @@ export const useGameStore = defineStore('game', () => {
     isZhupeng,
     isLianzhupeng,
     isShuangxingLianzhupeng,
+    isShuanglianpeng,
     isZhupengLike,
     zhengmaBallIndex,
     currentGameNumbersCount,
