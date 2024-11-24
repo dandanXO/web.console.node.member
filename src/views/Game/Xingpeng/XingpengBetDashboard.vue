@@ -104,7 +104,7 @@ onMounted(() => {
     </div>
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div v-if="gameStore.isLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="gameStore.isLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
