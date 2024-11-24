@@ -64,14 +64,31 @@ const handleClearNumberPickers = () => {
     <div class="w-px bg-[#E8E8E8]"></div>
 
     <div class="flex min-w-[595px] gap-[5px]">
-      <!-- 固定 10 柱 -->
-      <XingpengPillarPicker
-        v-for="n in 10"
-        :key="n"
-        :index="n - 1"
-        class="min-w-[55px]"
-        @click="gameStore.setCurrentPillarIndex(n - 1)"
-      />
+      <template v-if="gameStore.isZhupeng">
+        <!-- 固定 10 柱 -->
+        <XingpengPillarPicker
+          v-for="n in 10"
+          :key="n"
+          :index="n - 1"
+          class="min-w-[55px]"
+          @click="gameStore.setCurrentPillarIndex(n - 1)"
+        />
+      </template>
+      <template v-else-if="gameStore.isShuangxingLianzhupeng">
+        <!-- 固定 2 柱 -->
+        <XingpengPillarPicker
+          :index="0"
+          class="min-w-[150px]"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          @click="gameStore.setCurrentPillarIndex(0)"
+        />
+        <XingpengPillarPicker
+          :index="1"
+          class="min-w-[150px]"
+          :title="$t('xingpengPillarPicker.zhu3xing')"
+          @click="gameStore.setCurrentPillarIndex(1)"
+        />
+      </template>
     </div>
   </div>
 </template>
