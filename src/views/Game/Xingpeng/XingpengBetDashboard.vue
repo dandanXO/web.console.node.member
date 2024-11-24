@@ -12,6 +12,7 @@ import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions/'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
+import ZhupengSelectedNumberList from './ZhupengSelectedNumberList.vue'
 import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
@@ -37,7 +38,7 @@ const activeXingpengPlays = computed(() => {
 })
 
 const selectedNumberCount = computed(() => {
-  if (gameStore.isZhupeng)
+  if (gameStore.isZhupengLike)
     return Object.values(gameStore.numberPillarMap).filter((p) => p !== undefined).length
 
   return gameStore.selectedNumbersSet.size
@@ -107,62 +108,12 @@ onMounted(() => {
       </div>
 
       <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
-        <template v-for="n in 10" :key="n">
-          <div
-            v-if="gameStore.getPillarNumbers(n - 1).length"
-            class="flex items-center gap-[10px] border-b border-bw-100 py-[5px]"
-          >
-            <div
-              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#727272] font-arial text-[11px] font-bold text-white"
-            >
-              {{ n }}
-            </div>
-
-            <div class="flex flex-1 flex-wrap">
-              <div v-for="(number, index) in gameStore.getPillarNumbers(n - 1)" :key="number">
-                <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
-                <span v-if="index < gameStore.getPillarNumbers(n - 1).length - 1">,</span>
-              </div>
-            </div>
-          </div>
-        </template>
+        <ZhupengSelectedNumberList v-for="n in 10" :key="n" :index="n - 1" />
       </div>
 
       <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
-        <div
-          v-if="gameStore.getPillarNumbers(0).length"
-          class="flex items-center gap-[10px] border-b border-bw-100 py-[5px]"
-        >
-          <div
-            class="flex h-[18px] items-center justify-center rounded-full bg-[#727272] px-[9px] font-arial text-[11px] font-bold text-white"
-          >
-            {{ $t('xingpengBetDashboard.lian2xing') }}
-          </div>
-
-          <div class="flex flex-1 flex-wrap">
-            <div v-for="(number, index) in gameStore.getPillarNumbers(0)" :key="number">
-              <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
-              <span v-if="index < gameStore.getPillarNumbers(0).length - 1">,</span>
-            </div>
-          </div>
-        </div>
-        <div
-          v-if="gameStore.getPillarNumbers(1).length"
-          class="flex items-center gap-[10px] border-b border-bw-100 py-[5px]"
-        >
-          <div
-            class="flex h-[18px] items-center justify-center rounded-full bg-[#727272] px-[9px] font-arial text-[11px] font-bold text-white"
-          >
-            {{ $t('xingpengBetDashboard.zhu3xing') }}
-          </div>
-
-          <div class="flex flex-1 flex-wrap">
-            <div v-for="(number, index) in gameStore.getPillarNumbers(1)" :key="number">
-              <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
-              <span v-if="index < gameStore.getPillarNumbers(1).length - 1">,</span>
-            </div>
-          </div>
-        </div>
+        <ZhupengSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
+        <ZhupengSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.zhu3xing')" />
       </div>
     </div>
 
