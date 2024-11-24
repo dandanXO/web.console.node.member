@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
@@ -6,10 +7,17 @@ import BetActions from '@/components/BetActions'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 import XingpengPillarPicker from './XingpengPillarPicker.vue'
 
+const { t } = useI18n()
 const gameStore = useGameStore()
 const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
+
+const title = computed(() => {
+  if (gameStore.isZhupeng) return t('xingpengNumberPickers.zhupeng')
+  if (gameStore.isShuangxingLianzhupeng) return t('xingpengNumberPickers.shuangxinglianzhupeng')
+  return ''
+})
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -34,7 +42,7 @@ const handleClearNumberPickers = () => {
           <div
             class="flex h-[30px] items-center bg-[#7E7E7E] p-[15px] font-noto-sans-tc text-white"
           >
-            <span class="text-sm font-bold">{{ $t('xingpengNumberPickers.zhupeng') }}</span>
+            <span class="text-sm font-bold">{{ title }}</span>
             <div class="flex-1"></div>
             <span class="text-xs">{{ $t('xingpengNumberPickers.selectZhuAndThenNumbers') }}</span>
           </div>

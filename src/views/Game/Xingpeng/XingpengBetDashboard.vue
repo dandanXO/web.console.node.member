@@ -12,7 +12,7 @@ import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions/'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
-import ZhupengSelectedNumberList from './ZhupengSelectedNumberList.vue'
+import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
 import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
@@ -108,12 +108,12 @@ onMounted(() => {
       </div>
 
       <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
-        <ZhupengSelectedNumberList v-for="n in 10" :key="n" :index="n - 1" />
+        <ZhupengLikeSelectedNumberList v-for="n in 10" :key="n" :index="n - 1" />
       </div>
 
       <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
-        <ZhupengSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
-        <ZhupengSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.zhu3xing')" />
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
+        <ZhupengLikeSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.zhu3xing')" />
       </div>
     </div>
 
