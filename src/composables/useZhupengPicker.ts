@@ -53,7 +53,10 @@ export const useZhupengPicker = () => {
   }
 
   const addPillarNumbers = (numbers: number[], pillarIndex = currentPillarIndex.value) => {
-    numbers.forEach((num) => (numberPillarMap.value[num] = pillarIndex))
+    numbers.forEach((num) => {
+      // 如果球號沒有柱號就新增
+      if (numberPillarMap.value[num] === undefined) numberPillarMap.value[num] = pillarIndex
+    })
   }
 
   const clearPillarNumbers = (pillarIndex = currentPillarIndex.value) => {

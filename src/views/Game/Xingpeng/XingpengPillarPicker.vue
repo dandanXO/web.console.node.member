@@ -48,7 +48,7 @@ const clearNumbers = () => {
       </div>
     </div>
 
-    <div class="flex min-h-9 items-center justify-around bg-bw-200">
+    <div class="flex min-h-9 items-center justify-between bg-bw-200 px-[5px]">
       <div
         class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-bw-100 font-roboto text-xs font-bold text-wave-blue"
       >

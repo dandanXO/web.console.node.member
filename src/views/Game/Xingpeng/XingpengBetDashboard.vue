@@ -23,6 +23,19 @@ const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
+const title = computed(() => {
+  if (gameStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
+  if (gameStore.isZhupeng) return t('xingpengBetDashboard.zhupeng')
+  if (gameStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
+  return ''
+})
+
+const activeXingpengPlays = computed(() => {
+  if (gameStore.isShuangxingLianzhupeng) return xingpengPlays.filter((p) => p.id === '3XING')
+
+  return xingpengPlays
+})
+
 const selectedNumberCount = computed(() => {
   if (gameStore.isZhupeng)
     return Object.values(gameStore.numberPillarMap).filter((p) => p !== undefined).length
@@ -81,15 +94,7 @@ onMounted(() => {
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
-        <template v-if="gameStore.isLianpeng">
-          {{ $t('xingpengBetDashboard.lianpengExpress') }}
-        </template>
-        <template v-else-if="gameStore.isZhupeng">
-          {{ $t('xingpengBetDashboard.zhupeng') }}
-        </template>
-        <template v-else-if="gameStore.isShuangxingLianzhupeng">
-          {{ $t('xingpengBetDashboard.shuangxinglianzhupeng') }}
-        </template>
+        {{ title }}
       </div>
     </div>
 
@@ -113,7 +118,7 @@ onMounted(() => {
               {{ n }}
             </div>
 
-            <div class="flex flex-wrap">
+            <div class="flex flex-1 flex-wrap">
               <div v-for="(number, index) in gameStore.getPillarNumbers(n - 1)" :key="number">
                 <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
                 <span v-if="index < gameStore.getPillarNumbers(n - 1).length - 1">,</span>
@@ -122,12 +127,49 @@ onMounted(() => {
           </div>
         </template>
       </div>
+
+      <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
+        <div
+          v-if="gameStore.getPillarNumbers(0).length"
+          class="flex items-center gap-[10px] border-b border-bw-100 py-[5px]"
+        >
+          <div
+            class="flex h-[18px] items-center justify-center rounded-full bg-[#727272] px-[9px] font-arial text-[11px] font-bold text-white"
+          >
+            {{ $t('xingpengBetDashboard.lian2xing') }}
+          </div>
+
+          <div class="flex flex-1 flex-wrap">
+            <div v-for="(number, index) in gameStore.getPillarNumbers(0)" :key="number">
+              <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
+              <span v-if="index < gameStore.getPillarNumbers(0).length - 1">,</span>
+            </div>
+          </div>
+        </div>
+        <div
+          v-if="gameStore.getPillarNumbers(1).length"
+          class="flex items-center gap-[10px] border-b border-bw-100 py-[5px]"
+        >
+          <div
+            class="flex h-[18px] items-center justify-center rounded-full bg-[#727272] px-[9px] font-arial text-[11px] font-bold text-white"
+          >
+            {{ $t('xingpengBetDashboard.zhu3xing') }}
+          </div>
+
+          <div class="flex flex-1 flex-wrap">
+            <div v-for="(number, index) in gameStore.getPillarNumbers(1)" :key="number">
+              <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
+              <span v-if="index < gameStore.getPillarNumbers(1).length - 1">,</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="bg-white py-[10px]">
       <div
         class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
-        v-for="play in xingpengPlays"
+        v-for="play in activeXingpengPlays"
         :key="play.id"
       >
         <div class="flex w-[90px] gap-[5px]">

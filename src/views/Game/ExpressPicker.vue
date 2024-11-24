@@ -38,7 +38,7 @@ const {
   isOddsGame,
   currentGameNumbersCount,
   currentPlayId,
-  isZhupeng,
+  isZhupengLike,
 } = storeToRefs(gameStore)
 
 const expressEnterNumber = ref()
@@ -87,7 +87,7 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   }
 }
 
-const zhupengQuickSelect = (arr: number[]) => {
+const zhupengLikeQuickSelect = (arr: number[]) => {
   if (isSamePillarNumbers(arr)) {
     clearPillarNumbers()
   } else {
@@ -106,8 +106,8 @@ const commonQuickSelect = (arr: number[]) => {
 }
 
 const quickSelect = (arr: number[]) => {
-  if (currentPlayId.value === 'XINGPENG' && isZhupeng.value) {
-    zhupengQuickSelect(arr)
+  if (currentPlayId.value === 'XINGPENG' && isZhupengLike.value) {
+    zhupengLikeQuickSelect(arr)
   } else {
     commonQuickSelect(arr)
   }

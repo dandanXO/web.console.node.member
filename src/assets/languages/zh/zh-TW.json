@@ -289,7 +289,9 @@
     "ball": "球",
     "lianpengExpress": "連碰快速",
     "zhupeng": "柱碰",
-    "shuangxinglianzhupeng": "雙星連柱碰"
+    "shuangxinglianzhupeng": "雙星連柱碰",
+    "lian2xing": "連二星",
+    "zhu3xing": "組三星"
   },
   "modal": {
     "cancel": "取消",
