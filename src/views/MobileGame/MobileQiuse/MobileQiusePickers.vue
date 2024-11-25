@@ -2,16 +2,13 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
-import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
-import { qiuseSets, qiuseBetTypeToSymbolMap } from '@/utils/constants'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { useNumberRateObject } from '@/composables'
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
+import { useQiuseStepPlayData } from '@/composables'
 
 interface Props {
-  color: QiuseColors
+  color: string
   tabIndex: number
   pickType: QiusePickType
 }
@@ -21,45 +18,21 @@ const props = defineProps<Props>()
 const { t } = useI18n()
 
 const gameStore = useGameStore()
+const { getQiuseOdds } = useQiuseStepPlayData()
 
-const {
-  getQiuseNumberGeneralRewardRateObject,
-  getQiuseNumberSpecialRewardRateObject,
-  getQiuseNumberGeneralRetainRateObject,
-  getQiuseNumberSpecialRetainRateObject,
-} = gameStore
 const { isOddsGame } = storeToRefs(gameStore)
 
-const getOddsForBetType = (betType: QiuseTypes) => {
-  // 建立完整的symbol，例如: 'R_B_O' 代表 red big odd
-  const baseSymbol = props.color.toUpperCase()[0]
-  const suffix = qiuseBetTypeToSymbolMap[betType] || ''
-  const fullSymbol = `${baseSymbol}${suffix}`
-
-  const isSpecial = props.pickType === QiusePickType.special
-
-  return getRateObject(fullSymbol, isSpecial)
-}
-
-const colorText = computed(() => t(`qiuse.${props.color}`))
-
-const getRateObject = (symbol: string, isSpecial: boolean) => {
-  const rateObject = isSpecial
-    ? isOddsGame.value
-      ? getQiuseNumberSpecialRewardRateObject(symbol)
-      : getQiuseNumberSpecialRetainRateObject(symbol)
-    : isOddsGame.value
-      ? getQiuseNumberGeneralRewardRateObject(props.tabIndex.toString(), symbol)
-      : getQiuseNumberGeneralRetainRateObject(props.tabIndex.toString(), symbol)
-
-  if (!rateObject) return ''
-
-  const { base, change0, change1 } = rateObject
-  return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).plus(change1).toString(), 2)
-}
+const getOddsForBetType = (betType: QiuseTypes) =>
+  getQiuseOdds({
+    betType,
+    isOddsGame: isOddsGame.value,
+    color: props.color as QiuseColors,
+    tabIndex: props.tabIndex,
+    pickType: props.pickType,
+  })
 
 const handleToggleQiuseBetType = (betType: QiuseTypes) => {
-  gameStore.toggleQiuseSelectedBetType(props.color, betType)
+  gameStore.toggleQiuseSelectedBetType(props.color as QiuseColors, betType)
 }
 
 const groups = computed(() => [
@@ -151,7 +124,7 @@ const isSelected = (betType: QiuseTypes) => {
             isSelected(QiuseTypes.single) ? 'text-white' : `text-wave-${color}`,
           ]"
         >
-          {{ colorText }}
+          {{ t(`qiuse.${color}`) }}
         </span>
         <span
           :class="[
@@ -182,7 +155,7 @@ const isSelected = (betType: QiuseTypes) => {
             isSelected(betItem.betType) ? 'text-white' : `text-wave-${color}`,
           ]"
         >
-          {{ colorText }}{{ betItem.label }}
+          {{ t(`qiuse.${color}`) }}{{ betItem.label }}
         </span>
         <span
           :class="[

@@ -2,21 +2,14 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
-import BigNumber from 'bignumber.js'
 
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
 import { useGameStore } from '@/stores'
-import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { useQiuseStepPlayData } from '@/composables'
 import QiuseInput from './QiuseInput.vue'
 
 const gameStore = useGameStore()
-const {
-  getQiuseNumberGeneralRewardRateObject,
-  getQiuseNumberSpecialRewardRateObject,
-  getQiuseNumberGeneralRetainRateObject,
-  getQiuseNumberSpecialRetainRateObject,
-} = gameStore
+const { getQiuseOdds } = useQiuseStepPlayData()
 const { isOddsGame } = storeToRefs(gameStore)
 
 interface Props {
@@ -35,31 +28,14 @@ const textColorClass = computed(() => `text-wave-${props.color}`)
 
 const ballColorText = computed(() => t(`qiuse.${props.color}`))
 
-const getOddsForBetType = (betType: QiuseTypes) => {
-  // 建立完整的symbol，例如: 'R_B_O' 代表 red big odd
-  const baseSymbol = props.color.toUpperCase()[0]
-  const suffix = qiuseBetTypeToSymbolMap[betType] || ''
-  const fullSymbol = `${baseSymbol}${suffix}`
-
-  const isSpecial = props.pickType === QiusePickType.special
-
-  return getRateObject(fullSymbol, isSpecial)
-}
-
-const getRateObject = (symbol: string, isSpecial: boolean) => {
-  const rateObject = isSpecial
-    ? isOddsGame.value
-      ? getQiuseNumberSpecialRewardRateObject(symbol)
-      : getQiuseNumberSpecialRetainRateObject(symbol)
-    : isOddsGame.value
-      ? getQiuseNumberGeneralRewardRateObject(props.tabIndex.toString(), symbol)
-      : getQiuseNumberGeneralRetainRateObject(props.tabIndex.toString(), symbol)
-
-  if (!rateObject) return ''
-
-  const { base, change0, change1 } = rateObject
-  return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).plus(change1).toString(), 2)
-}
+const getOddsForBetType = (betType: QiuseTypes) =>
+  getQiuseOdds({
+    betType,
+    isOddsGame: isOddsGame.value,
+    color: props.color,
+    tabIndex: props.tabIndex,
+    pickType: props.pickType,
+  })
 
 const groups = computed(() => [
   [

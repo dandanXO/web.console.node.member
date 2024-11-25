@@ -19,6 +19,22 @@ const close = () => {
   open.value = false
 }
 
+const getSlipTextColor = (slip: {
+  number: string
+  reward_rate: string
+  amount: string
+  serial?: string
+  symbol?: string
+}) => {
+  const colorSymbol = slip.symbol?.split('_')[0] || 'R'
+  const colorMap = {
+    ['R']: 'text-wave-red',
+    ['B']: 'text-wave-blue',
+    ['G']: 'text-wave-green',
+  }
+  return colorMap[colorSymbol as keyof typeof colorMap]
+}
+
 defineExpose({ showModal, close })
 </script>
 
@@ -50,7 +66,7 @@ defineExpose({ showModal, close })
           :key="info.number"
           class="flex items-center gap-[5px] p-[5px]"
         >
-          <span class="text-[15px] font-[700] text-wave-blue">{{
+          <span :class="[getSlipTextColor(info), 'text-[15px] font-[700]']">{{
             $t(`qiuse.${info.symbol}`)
           }}</span>
           <span>@</span>
