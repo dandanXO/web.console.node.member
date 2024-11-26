@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { type QiuseColors, QiuseTypes } from '@/types'
+import { QiuseTypes } from '@/types'
 import { useGameStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
@@ -11,7 +11,7 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 const props = defineProps<{
   fullBetType: string
   focused: boolean
-  color: QiuseColors
+  color: string
   betType: QiuseTypes
   selectedBall: string
 }>()

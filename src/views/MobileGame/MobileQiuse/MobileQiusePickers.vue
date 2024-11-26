@@ -5,7 +5,6 @@ import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
-import { useQiuseStepPlayData } from '@/composables'
 
 interface Props {
   color: string
@@ -18,12 +17,11 @@ const props = defineProps<Props>()
 const { t } = useI18n()
 
 const gameStore = useGameStore()
-const { getQiuseOdds } = useQiuseStepPlayData()
 
 const { isOddsGame } = storeToRefs(gameStore)
 
 const getOddsForBetType = (betType: QiuseTypes) =>
-  getQiuseOdds({
+  gameStore.getQiuseOdds({
     betType,
     isOddsGame: isOddsGame.value,
     color: props.color as QiuseColors,
@@ -124,7 +122,7 @@ const isSelected = (betType: QiuseTypes) => {
             isSelected(QiuseTypes.single) ? 'text-white' : `text-wave-${color}`,
           ]"
         >
-          {{ t(`qiuse.${color}`) }}
+          {{ $t(`qiuse.${color}`) }}
         </span>
         <span
           :class="[
@@ -155,7 +153,7 @@ const isSelected = (betType: QiuseTypes) => {
             isSelected(betItem.betType) ? 'text-white' : `text-wave-${color}`,
           ]"
         >
-          {{ t(`qiuse.${color}`) }}{{ betItem.label }}
+          {{ $t(`qiuse.${color}`) }}{{ betItem.label }}
         </span>
         <span
           :class="[

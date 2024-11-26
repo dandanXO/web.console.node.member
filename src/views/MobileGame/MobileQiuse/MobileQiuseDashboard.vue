@@ -52,7 +52,7 @@ const ballPickerModalOpen = ref(false)
 
 const selectedBall = ref('tema')
 
-const focusedQiusetBeType = ref<string>()
+const focusedQiuseBetType = ref<string>()
 
 const currentColor = computed(() => {
   if (!qiuseNavId.value) return QiuseColors.red
@@ -60,8 +60,8 @@ const currentColor = computed(() => {
 })
 
 const focusedValue = computed(() => {
-  if (focusedQiusetBeType.value === undefined) return ''
-  return gameStore.qiuseBetsMap.get(focusedQiusetBeType.value)?.toString() || ''
+  if (focusedQiuseBetType.value === undefined) return ''
+  return gameStore.qiuseBetsMap.get(focusedQiuseBetType.value)?.toString() || ''
 })
 
 const selectedPickType = computed(() => {
@@ -75,12 +75,12 @@ const tabIndex = computed(() => {
 })
 
 const focusQiuse = (fullBetType?: string) => {
-  focusedQiusetBeType.value = fullBetType
+  focusedQiuseBetType.value = fullBetType
 }
 
 const handleBetNumpadUpdate = (value: string) => {
-  if (focusedQiusetBeType.value !== undefined) {
-    const [color, betType] = focusedQiusetBeType.value.split('-')
+  if (focusedQiuseBetType.value !== undefined) {
+    const [color, betType] = focusedQiuseBetType.value.split('-')
     gameStore.updateQiuseBet({
       color: color as QiuseColors,
       betType: betType as QiuseTypes,
@@ -239,7 +239,7 @@ onMounted(() => {
           v-for="fullBetType in gameStore.qiuseSelectedBetTypesSet.values()"
           :key="fullBetType"
           :fullBetType="fullBetType"
-          :focused="focusedQiusetBeType === fullBetType"
+          :focused="focusedQiuseBetType === fullBetType"
           :color="parseBetType(fullBetType).color"
           :betType="parseBetType(fullBetType).betType"
           :selectedBall="selectedBall"
@@ -253,7 +253,7 @@ onMounted(() => {
       <MobileBetNumpad
         ref="numpadRef"
         :external-value="focusedValue"
-        :focused="focusedQiusetBeType === undefined"
+        :focused="focusedQiuseBetType === undefined"
         @update="handleBetNumpadUpdate"
         @input-focus="focusQiuse()"
         @input-click="focusQiuse()"

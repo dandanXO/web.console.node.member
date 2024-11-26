@@ -5,11 +5,9 @@ import { storeToRefs } from 'pinia'
 
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
 import { useGameStore } from '@/stores'
-import { useQiuseStepPlayData } from '@/composables'
 import QiuseInput from './QiuseInput.vue'
 
 const gameStore = useGameStore()
-const { getQiuseOdds } = useQiuseStepPlayData()
 const { isOddsGame } = storeToRefs(gameStore)
 
 interface Props {
@@ -29,7 +27,7 @@ const textColorClass = computed(() => `text-wave-${props.color}`)
 const ballColorText = computed(() => t(`qiuse.${props.color}`))
 
 const getOddsForBetType = (betType: QiuseTypes) =>
-  getQiuseOdds({
+  gameStore.getQiuseOdds({
     betType,
     isOddsGame: isOddsGame.value,
     color: props.color,
