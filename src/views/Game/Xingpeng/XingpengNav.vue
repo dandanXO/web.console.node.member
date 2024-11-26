@@ -11,6 +11,7 @@ const XINGPENG_PENG_LIST: { id: XingpengPengType; title: string }[] = [
   { title: t('xingpengNav.lianpeng'), id: 'LIANPENG' },
   { title: t('xingpengNav.zhupeng'), id: 'ZHUPENG' },
   { title: t('xingpengNav.shuangxinglianzhupeng'), id: 'SHUANGXINGLIANZHUPENG' },
+  { title: t('xingpengNav.shuanglianpeng'), id: 'SHUANGLIANPENG' },
 ]
 </script>
 

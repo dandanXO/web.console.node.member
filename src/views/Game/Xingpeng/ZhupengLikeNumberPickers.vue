@@ -16,6 +16,7 @@ const DEFAULT_COLS_COUNT = 5
 const title = computed(() => {
   if (gameStore.isZhupeng) return t('xingpengNumberPickers.zhupeng')
   if (gameStore.isShuangxingLianzhupeng) return t('xingpengNumberPickers.shuangxinglianzhupeng')
+  if (gameStore.isShuanglianpeng) return t('xingpengNumberPickers.shuanglianpeng')
   return ''
 })
 
@@ -94,6 +95,21 @@ const handleClearNumberPickers = () => {
           :index="1"
           class="min-w-[150px]"
           :title="$t('xingpengPillarPicker.zhu3xing')"
+          @click="gameStore.setCurrentPillarIndex(1)"
+        />
+      </template>
+      <template v-else-if="gameStore.isShuanglianpeng">
+        <!-- 固定 2 柱 -->
+        <XingpengPillarPicker
+          :index="0"
+          class="min-w-[150px]"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          @click="gameStore.setCurrentPillarIndex(0)"
+        />
+        <XingpengPillarPicker
+          :index="1"
+          class="min-w-[150px]"
+          :title="$t('xingpengPillarPicker.lian2xing')"
           @click="gameStore.setCurrentPillarIndex(1)"
         />
       </template>
