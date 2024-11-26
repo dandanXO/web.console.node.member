@@ -271,7 +271,8 @@
     "zhupeng": "柱碰",
     "shuangxinglianzhupeng": "雙星連柱碰",
     "shuanglianpeng": "雙連碰",
-    "threeZhongTwo": "三中二"
+    "threeZhongTwo": "三中二",
+    "twoZhongTe": "二中特"
   },
   "xingpengNumberPicker": {
     "number": "號",
@@ -284,7 +285,8 @@
     "selectZhuAndThenNumbers": "先選柱再選號碼",
     "shuangxinglianzhupeng": "雙星連柱碰",
     "shuanglianpeng": "雙連碰",
-    "threeZhongTwo": "三中二"
+    "threeZhongTwo": "三中二",
+    "twoZhongTe": "二中特"
   },
   "xingpengPillarPicker": {
     "lian2xing": "連二星",
@@ -301,7 +303,8 @@
     "shuanglianpeng": "雙連碰",
     "lian2xing": "連二星",
     "zhu3xing": "組三星",
-    "threeZhongTwo": "三中二"
+    "threeZhongTwo": "三中二",
+    "twoZhongTe": "二中特"
   },
   "modal": {
     "cancel": "取消",
