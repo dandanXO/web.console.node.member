@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores'
-import type { XingpengPlayType } from '@/types'
+import type { XingpengBetCountType } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
-const props = defineProps<{ play: XingpengPlayType }>()
+const props = defineProps<{ play: XingpengBetCountType }>()
 
 const gameStore = useGameStore()
 const { xingpengAmountBetsMap, updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore

@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useGameStore } from '@/stores'
-import type { XingpengPengType } from '@/types'
+import type { XingpengSubPlayType } from '@/types'
 
 const { t } = useI18n()
 
 const gameStore = useGameStore()
 
-const XINGPENG_PENG_LIST: { id: XingpengPengType; title: string }[] = [
+const XINGPENG_PENG_LIST: { id: XingpengSubPlayType; title: string }[] = [
   { title: t('xingpengNav.lianpeng'), id: 'LIANPENG' },
   { title: t('xingpengNav.zhupeng'), id: 'ZHUPENG' },
   { title: t('xingpengNav.shuangxinglianzhupeng'), id: 'SHUANGXINGLIANZHUPENG' },
   { title: t('xingpengNav.shuanglianpeng'), id: 'SHUANGLIANPENG' },
+  { title: t('xingpengNav.threeZhongTwo'), id: 'THREE_ZHONG_TWO' },
 ]
 </script>
 

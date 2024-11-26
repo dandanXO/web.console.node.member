@@ -1,10 +1,15 @@
 import { computed, ref } from 'vue'
-import type { XingpengPengType } from '@/types'
+import type { XingpengSubPlayType } from '@/types'
 
 export const useXingpengNavId = () => {
-  const currentXingpengNavId = ref<XingpengPengType>('LIANPENG')
+  const currentXingpengNavId = ref<XingpengSubPlayType>('LIANPENG')
 
   const isLianpeng = computed(() => currentXingpengNavId.value === 'LIANPENG')
+
+  const isThreeZhongTwo = computed(() => currentXingpengNavId.value === 'THREE_ZHONG_TWO')
+
+  // 如同連碰一樣需要只選球的類型
+  const isLianpengLike = computed(() => isLianpeng.value || isThreeZhongTwo.value)
 
   const isZhupeng = computed(() => currentXingpengNavId.value === 'ZHUPENG')
 
@@ -28,6 +33,8 @@ export const useXingpengNavId = () => {
   return {
     currentXingpengNavId,
     isLianpeng,
+    isThreeZhongTwo,
+    isLianpengLike,
     isZhupeng,
     isLianzhupeng,
     isShuangxingLianzhupeng,

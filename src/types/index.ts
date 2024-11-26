@@ -471,19 +471,23 @@ export type MainPlayType =
   | 'BUZHONG' // 自選不中
   | 'EXPRESS_INPUT' // 快速輸入
 
-/** 星碰下注類型 */
-export type XingpengPengType =
+/** 星碰玩法類型 */
+export type XingpengSubPlayType =
   | 'LIANPENG' // 連碰
   | 'ZHUPENG' // 柱碰
   | 'LIANZHUPENG' // 連柱碰
   | 'SHUANGXINGLIANZHUPENG' // 雙星連柱碰
   | 'SHUANGLIANPENG' // 雙連碰
+  | 'THREE_ZHONG_TWO' // 三中二
 
-export type XingpengPlayType =
+/** 星碰碰數計算類型 */
+export type XingpengBetCountType =
   | '2XING' // 二星
   | '3XING' // 三星
   | '4XING' // 四星
   | '5XING' // 五星
+  | '3ZHONG2' // 三中二
+  | '3ZHONG3' // 三中三
 
 export type TianpengPlayType =
   | 'TIANPENG2' // 天碰二

@@ -1,17 +1,17 @@
 import { ref } from 'vue'
-import type { XingpengPlayType } from '@/types'
+import type { XingpengBetCountType } from '@/types'
 import BigNumber from 'bignumber.js'
 
 export const useXingpengBetAmounts = () => {
   // 星碰二三四五星下注狀態，TODO: 加入 betsMap 或是另外拆 xingpengStore
-  const xingpengAmountBetsMap = ref(new Map<XingpengPlayType, number>())
+  const xingpengAmountBetsMap = ref(new Map<XingpengBetCountType, number>())
 
   // 覆蓋星碰 XingpengBetAmountInput 下注金額
   const updateXingpengBetAmount = ({
     play,
     amount,
   }: {
-    play: XingpengPlayType
+    play: XingpengBetCountType
     amount: number
   }) => {
     // TODO: Need to validate both number & units (SL-100)
@@ -23,7 +23,7 @@ export const useXingpengBetAmounts = () => {
     play,
     incrementAmount,
   }: {
-    play: XingpengPlayType
+    play: XingpengBetCountType
     incrementAmount: number
   }) => {
     const currentAmount = xingpengAmountBetsMap.value.get(play) || 0

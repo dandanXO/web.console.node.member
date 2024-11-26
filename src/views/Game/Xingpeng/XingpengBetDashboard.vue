@@ -6,7 +6,7 @@ import { ref, onMounted, onBeforeMount, computed } from 'vue'
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { xingpengPlays } from '@/utils/constants'
+import { xingpengBetCountTypes } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions/'
@@ -26,16 +26,19 @@ const socketStore = useSocketStore()
 
 const title = computed(() => {
   if (gameStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
+  if (gameStore.isThreeZhongTwo) return t('xingpengBetDashboard.threeZhongTwo')
   if (gameStore.isZhupeng) return t('xingpengBetDashboard.zhupeng')
   if (gameStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
   if (gameStore.isShuanglianpeng) return t('xingpengBetDashboard.shuanglianpeng')
   return ''
 })
 
-const activeXingpengPlays = computed(() => {
-  if (gameStore.isShuangxingLianzhupeng) return xingpengPlays.filter((p) => p.id === '3XING')
-  if (gameStore.isShuanglianpeng) return xingpengPlays.filter((p) => p.id === '4XING')
-  return xingpengPlays
+const activeBetCountTypes = computed(() => {
+  if (gameStore.isShuangxingLianzhupeng)
+    return xingpengBetCountTypes.filter((p) => p.id === '3XING')
+  if (gameStore.isShuanglianpeng) return xingpengBetCountTypes.filter((p) => p.id === '4XING')
+  if (gameStore.isThreeZhongTwo) return xingpengBetCountTypes.filter((p) => p.id === '3ZHONG2')
+  return xingpengBetCountTypes.filter((p) => ['2XING', '3XING', '4XING'].includes(p.id))
 })
 
 const selectedNumberCount = computed(() => {
@@ -101,7 +104,7 @@ onMounted(() => {
     </div>
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div v-if="gameStore.isLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="gameStore.isLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
@@ -126,7 +129,7 @@ onMounted(() => {
     <div class="bg-white py-[10px]">
       <div
         class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
-        v-for="play in activeXingpengPlays"
+        v-for="play in activeBetCountTypes"
         :key="play.id"
       >
         <div class="flex w-[90px] gap-[5px]">
