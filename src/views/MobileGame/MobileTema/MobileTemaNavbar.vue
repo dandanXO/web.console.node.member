@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { TemaNavId } from '@/types'
 
-const navId = defineModel<QuancheNavId>()
+const navId = defineModel<TemaNavId>()
 
 const tabIds = [TemaNavId.numbers, TemaNavId.shuangmian, TemaNavId.express]
 </script>
