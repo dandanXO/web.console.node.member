@@ -81,6 +81,13 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
+  const qiuseNumberPickerTotalBetUnits = computed(() => {
+    return Array.from(qiuseBetsMap.value.values()).reduce(
+      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
+      '0',
+    )
+  })
+
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
@@ -88,6 +95,7 @@ export const useGameStore = defineStore('game', () => {
   const gameOrders = ref<Order[]>()
 
   const gameInfoList = ref<GameInfo[]>([])
+  const qiuseSelectedBetTypesSet = ref(new Set<string>())
   const warningNumbersSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
   const maxBetUnits = ref<number>(10)
@@ -131,6 +139,7 @@ export const useGameStore = defineStore('game', () => {
   } = useZhengmaStepPlayData()
 
   const {
+    getQiuseOdds,
     setQiuseStepPlayData,
     getQiuseNumberGeneralRetainRateObject,
     getQiuseNumberGeneralRewardRateObject,
@@ -577,6 +586,10 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const clearQiuseSelectedBetTypes = () => {
+    qiuseSelectedBetTypesSet.value.clear()
+  }
+
   // 覆蓋更新單一選號器 NumberPicker 下注單位
   const updateNumberPickerBet = ({ number, units }: { number: number; units: number }) => {
     // TODO: Need to validate both number & units (SL-100)
@@ -609,6 +622,14 @@ export const useGameStore = defineStore('game', () => {
         numberPickerBetsMap.value.set(num, incrementUnits)
       }
     })
+  }
+
+  const toggleQiuseSelectedBetType = (qiuseColor: QiuseColors, qiuseType: QiuseTypes) => {
+    if (qiuseSelectedBetTypesSet.value.has(`${qiuseColor}-${qiuseType}`)) {
+      qiuseSelectedBetTypesSet.value.delete(`${qiuseColor}-${qiuseType}`)
+    } else {
+      qiuseSelectedBetTypesSet.value.add(`${qiuseColor}-${qiuseType}`)
+    }
   }
 
   const clearNumberPickerBets = () => {
@@ -751,10 +772,12 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
     numberPickerTotalBetUnits,
+    qiuseNumberPickerTotalBetUnits,
     playControlRenderOptionMap,
     gameOrders,
     gameInfoList,
     selectedNumbersSet,
+    qiuseSelectedBetTypesSet,
     warningNumbersSet,
     maxBetCap,
     maxBetUnits,
@@ -791,16 +814,19 @@ export const useGameStore = defineStore('game', () => {
     getOrdersFromWs,
     isSameSelectedNumbers,
     clearSelectedNumbers,
+    clearQiuseSelectedBetTypes,
     updateNumberPickerBet,
     incrementNumberPickerBet,
     incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
+    toggleQiuseSelectedBetType,
     addSelectedNumbers,
     clearNumberPickerBets,
     resetNumberPickers,
     placeNumberPickerBets,
     deleteBet,
     clearBets,
+    getQiuseOdds,
     updateQiuseBet,
     incrementQiuseBet,
     clearQiuseBets,

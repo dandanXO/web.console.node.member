@@ -1,0 +1,169 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { storeToRefs } from 'pinia'
+
+import { useGameStore } from '@/stores'
+import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
+
+interface Props {
+  color: string
+  tabIndex: number
+  pickType: QiusePickType
+}
+
+const props = defineProps<Props>()
+
+const { t } = useI18n()
+
+const gameStore = useGameStore()
+
+const { isOddsGame } = storeToRefs(gameStore)
+
+const getOddsForBetType = (betType: QiuseTypes) =>
+  gameStore.getQiuseOdds({
+    betType,
+    isOddsGame: isOddsGame.value,
+    color: props.color as QiuseColors,
+    tabIndex: props.tabIndex,
+    pickType: props.pickType,
+  })
+
+const handleToggleQiuseBetType = (betType: QiuseTypes) => {
+  gameStore.toggleQiuseSelectedBetType(props.color as QiuseColors, betType)
+}
+
+const groups = computed(() => [
+  [
+    {
+      label: '',
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.single),
+      betType: QiuseTypes.single,
+    },
+  ],
+  [
+    {
+      label: t('qiuse.big'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.big),
+      betType: QiuseTypes.big,
+    },
+    {
+      label: t('qiuse.small'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.small),
+      betType: QiuseTypes.small,
+    },
+  ],
+  [
+    {
+      label: t('qiuse.odd'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.odd),
+      betType: QiuseTypes.odd,
+    },
+    {
+      label: t('qiuse.even'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.even),
+      betType: QiuseTypes.even,
+    },
+  ],
+  [
+    {
+      label: t('qiuse.bigOdd'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.bigOdd),
+      betType: QiuseTypes.bigOdd,
+    },
+    {
+      label: t('qiuse.bigEven'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.bigEven),
+      betType: QiuseTypes.bigEven,
+    },
+    {
+      label: t('qiuse.smallOdd'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.smallOdd),
+      betType: QiuseTypes.smallOdd,
+    },
+    {
+      label: t('qiuse.smallEven'),
+      placeholder: '0',
+      odds: getOddsForBetType(QiuseTypes.smallEven),
+      betType: QiuseTypes.smallEven,
+    },
+  ],
+])
+
+const isSelected = (betType: QiuseTypes) => {
+  return gameStore.qiuseSelectedBetTypesSet.has(`${props.color}-${betType}`)
+}
+</script>
+
+<template>
+  <div class="grid grid-cols-2 gap-[10px] p-[10px] font-noto-sans-tc">
+    <template v-for="(group, groupIndex) in groups" :key="`group-${groupIndex}`">
+      <div
+        v-if="groupIndex === 0"
+        @click="handleToggleQiuseBetType(QiuseTypes.single)"
+        :class="[
+          'border-wave-${color} col-span-2 flex h-[44px] items-center justify-start rounded-[8px] border px-[10px]',
+          isSelected(QiuseTypes.single)
+            ? `bg-wave-${color} text-white border-wave-${color}`
+            : 'bg-[#FFEAEA]',
+        ]"
+      >
+        <span
+          :class="[
+            'mr-[10px] w-[60px] text-[15px] font-[700]',
+            isSelected(QiuseTypes.single) ? 'text-white' : `text-wave-${color}`,
+          ]"
+        >
+          {{ $t(`qiuse.${color}`) }}
+        </span>
+        <span
+          :class="[
+            'font-arial text-[15px] font-[700]',
+            isSelected(QiuseTypes.single) ? 'text-white' : 'text-txt-card-base',
+          ]"
+        >
+          {{ groups[0][0].odds }}
+        </span>
+      </div>
+
+      <!-- 其他元素 -->
+      <div
+        v-else
+        v-for="(betItem, betIndex) in group"
+        @click="handleToggleQiuseBetType(betItem.betType)"
+        :key="`${betItem.label}-${betIndex}`"
+        :class="[
+          'border-wave-${color} flex h-[44px] items-center justify-start rounded-[8px] border px-[10px]',
+          isSelected(betItem.betType)
+            ? `bg-wave-${color} text-white border-wave-${color}`
+            : 'bg-[#FFEAEA]',
+        ]"
+      >
+        <span
+          :class="[
+            'mr-[10px] w-[60px] text-[15px] font-[700]',
+            isSelected(betItem.betType) ? 'text-white' : `text-wave-${color}`,
+          ]"
+        >
+          {{ $t(`qiuse.${color}`) }}{{ betItem.label }}
+        </span>
+        <span
+          :class="[
+            'font-arial text-[15px] font-[700]',
+            isSelected(betItem.betType) ? 'text-white' : 'text-txt-card-base',
+          ]"
+        >
+          {{ betItem.odds }}
+        </span>
+      </div>
+    </template>
+  </div>
+</template>

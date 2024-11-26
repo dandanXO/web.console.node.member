@@ -602,3 +602,10 @@ export enum ZhengmaNavId {
   shuangmian = 'shuangmian',
   express = 'express',
 }
+
+export enum QiuseNavId {
+  ballPicker = 'ballPicker',
+  red = QiuseColors.red,
+  blue = QiuseColors.blue,
+  green = QiuseColors.green,
+}

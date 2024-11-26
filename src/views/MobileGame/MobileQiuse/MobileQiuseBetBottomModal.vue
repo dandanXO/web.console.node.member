@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { useGameStore } from '@/stores'
+import { MobileModal } from '@/components/MobileModal'
+
+defineEmits(['clear', 'confirm'])
+
+const open = defineModel<boolean>('open', { required: true })
+
+const gameStore = useGameStore()
+</script>
+
+<template>
+  <MobileModal type="bottom" class="bet-bottom-modal" v-model="open">
+    <template #title>
+      {{ gameStore.currentGameInfo?.name }}
+      <span class="mx-1 font-bold text-wave-blue">{{ gameStore.currentGameInfo?.span?.code }}</span>
+      {{ $t('gameNav.span') }}
+    </template>
+
+    <template #subtitle>
+      <!-- 每個玩法顯示不同的標題 -->
+      <slot name="subtitle" />
+    </template>
+
+    <div class="flex-1 overflow-y-auto bg-white">
+      <!-- 每個玩法呈現不同的下注輸入 -->
+      <slot name="bet-input-list" />
+    </div>
+
+    <div class="border-t-bw-200 bg-bw-100 p-1">
+      <slot name="bet-numpad" />
+    </div>
+
+    <div class="flex min-h-8 items-center bg-[#494949] p-1.5 font-arial text-sm">
+      <div class="flex items-center gap-1">
+        <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
+        <span class="font-bold text-[#888]">|</span>
+        <span class="font-bold text-[#83B4FF]">{{ gameStore.qiuseSelectedBetTypesSet.size }}</span>
+      </div>
+
+      <div class="flex-1"></div>
+
+      <div class="flex items-center gap-1">
+        <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
+        <span class="font-bold text-[#888]">|</span>
+        <span class="font-bold text-main-400">{{ gameStore.qiuseNumberPickerTotalBetUnits }}</span>
+      </div>
+    </div>
+
+    <template #footer>
+      <div class="align-center flex gap-1.5 p-1.5">
+        <button
+          class="btn h-10 rounded-lg border-none bg-bw-300 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
+          @click="$emit('clear')"
+        >
+          {{ $t('mobileModal.clear') }}
+        </button>
+
+        <button
+          class="btn h-10 flex-1 rounded-lg border-none bg-main-700 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
+          @click="$emit('confirm')"
+        >
+          {{ $t('mobileModal.confirmToBet') }}
+        </button>
+      </div>
+    </template>
+  </MobileModal>
+</template>

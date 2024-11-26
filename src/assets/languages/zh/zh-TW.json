@@ -114,6 +114,7 @@
     "nthBall": "第 {number} 球",
     "tema": "特碼",
     "number": "球號",
+    "haoma": "號碼",
     "betTypeTitle": "球色號碼 / 種類對照",
     "clearAll": "清除全部",
     "submitBet": "送出注單",
@@ -314,6 +315,7 @@
     "clearSelection": "清除選取",
     "selectTotally": "共選了",
     "ball": "球",
+    "bet": "注",
     "confirmToSubmit": "確認送出"
   },
   "mobileModal": {
