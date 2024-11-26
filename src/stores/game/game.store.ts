@@ -18,7 +18,6 @@ import {
   type Order,
   type SpanStatus,
   type QiuseColors,
-  type XingpengPengType,
   type SpanInfo,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
@@ -35,6 +34,7 @@ import {
   useQiuseStepPlayData,
   useZhupengPicker,
   useSelectedNumbers,
+  useXingpengNavId,
 } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
@@ -95,15 +95,20 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
-  const currentXingpengBetId = ref<XingpengPengType>('LIANPENG')
   const zhengmaBallIndex = ref<string>('1')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
   const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
-  const isLianpeng = computed(() => currentXingpengBetId.value === 'LIANPENG')
-  const isZhupeng = computed(() => currentXingpengBetId.value === 'ZHUPENG')
-  const isLianzhupeng = computed(() => currentXingpengBetId.value === 'LIANZHUPENG')
+
+  const {
+    currentXingpengNavId,
+    isLianpeng,
+    isZhupeng,
+    isLianzhupeng,
+    isShuangxingLianzhupeng,
+    isZhupengLike,
+  } = useXingpengNavId()
 
   const {
     selectedNumbersSet,
@@ -753,10 +758,12 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentGameInfo,
     currentPlayId,
-    currentXingpengBetId,
+    currentXingpengNavId,
     isLianpeng,
     isZhupeng,
     isLianzhupeng,
+    isShuangxingLianzhupeng,
+    isZhupengLike,
     zhengmaBallIndex,
     currentGameNumbersCount,
     currentSpanInfo,

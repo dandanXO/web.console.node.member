@@ -61,8 +61,12 @@
     "TEMA": "特碼",
     "PEIBI": "配比",
     "SHUANGMIAN": "雙面",
-    "XINGPENG": "二三四五星",
-    "QIUSE": "球色"
+    "XINGPENG": "星碰",
+    "QIUSE": "球色",
+    "TAIHAO": "台號",
+    "TIANPENG": "天地碰",
+    "TEWEI3": "特尾三",
+    "BUZHONG": "多選不中"
   },
   "playNav": {
     "gameResults": "開獎結果",
@@ -262,6 +266,11 @@
     "number": "第",
     "zhengmaTitle": "球 - 雙面"
   },
+  "xingpengNav": {
+    "lianpeng": "連碰",
+    "zhupeng": "柱碰",
+    "shuangxinglianzhupeng": "雙星連柱碰"
+  },
   "xingpengNumberPicker": {
     "number": "號",
     "baseAdjust": "本金調漲"
@@ -270,7 +279,12 @@
     "lianpeng": "連碰",
     "pleaseSelectNumbers": "請點選號碼",
     "zhupeng": "柱碰",
-    "selectZhuAndThenNumbers": "先選柱再選號碼"
+    "selectZhuAndThenNumbers": "先選柱再選號碼",
+    "shuangxinglianzhupeng": "雙星連柱碰"
+  },
+  "xingpengPillarPicker": {
+    "lian2xing": "連二星",
+    "zhu3xing": "組三星"
   },
   "xingpengBetDashboard": {
     "peng": "碰",
@@ -279,7 +293,9 @@
     "ball": "球",
     "lianpengExpress": "連碰快速",
     "zhupeng": "柱碰",
-    "lianzhupeng": "連柱碰"
+    "shuangxinglianzhupeng": "雙星連柱碰",
+    "lian2xing": "連二星",
+    "zhu3xing": "組三星"
   },
   "modal": {
     "cancel": "取消",

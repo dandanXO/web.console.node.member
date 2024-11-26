@@ -1,13 +1,16 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { useGameStore } from '@/stores'
 import type { XingpengPengType } from '@/types'
+
+const { t } = useI18n()
 
 const gameStore = useGameStore()
 
 const XINGPENG_PENG_LIST: { id: XingpengPengType; title: string }[] = [
-  { title: '連碰', id: 'LIANPENG' },
-  { title: '柱碰', id: 'ZHUPENG' },
-  { title: '連柱碰', id: 'LIANZHUPENG' },
+  { title: t('xingpengNav.lianpeng'), id: 'LIANPENG' },
+  { title: t('xingpengNav.zhupeng'), id: 'ZHUPENG' },
+  { title: t('xingpengNav.shuangxinglianzhupeng'), id: 'SHUANGXINGLIANZHUPENG' },
 ]
 </script>
 
@@ -17,9 +20,9 @@ const XINGPENG_PENG_LIST: { id: XingpengPengType; title: string }[] = [
       role="tab"
       class="tab h-6 px-2 text-[13px] font-bold text-white"
       :class="{
-        'border-b-2 border-main-400': gameStore.currentXingpengBetId === item.id,
+        'border-b-2 border-main-400': gameStore.currentXingpengNavId === item.id,
       }"
-      @click="gameStore.currentXingpengBetId = item.id"
+      @click="gameStore.currentXingpengNavId = item.id"
       v-for="item in XINGPENG_PENG_LIST"
       :key="item.id"
     >
