@@ -1,20 +1,28 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
 import BetActions from '@/components/BetActions'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 
+const DEFAULT_COLS_COUNT = 5
+
+const { t } = useI18n()
 const gameStore = useGameStore()
 const { resetNumberPickers, resetXingpengBetAmounts, postCurrentBetsToWs } = gameStore
-
-const DEFAULT_COLS_COUNT = 5
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
   return {
     gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))`,
   }
+})
+
+const headerTitle = computed(() => {
+  if (gameStore.isThreeZhongTwo) return t('xingpengNumberPickers.threeZhongTwo')
+  if (gameStore.isTwoZhongTe) return t('xingpengNumberPickers.twoZhongTe')
+  return t('xingpengNumberPickers.lianpeng')
 })
 
 const handleClearNumberPickers = () => {
@@ -34,7 +42,7 @@ const handleTestConfirmBet = () => {
       <div class="flex flex-col">
         <!-- headers -->
         <div class="flex h-[30px] items-center bg-[#7E7E7E] p-[15px] font-noto-sans-tc text-white">
-          <span class="text-sm font-bold">{{ $t('xingpengNumberPickers.lianpeng') }}</span>
+          <span class="text-sm font-bold">{{ headerTitle }}</span>
           <div class="flex-1"></div>
           <span class="text-xs">{{ $t('xingpengNumberPickers.pleaseSelectNumbers') }}</span>
         </div>
