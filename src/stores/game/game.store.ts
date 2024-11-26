@@ -7,7 +7,6 @@ import {
   ErrorCode,
   ControlMode,
   QiuseTypes,
-  QiusePickType,
   type GameInfo,
   type SocketResponseData,
   type MainPlayType,
@@ -37,7 +36,6 @@ import {
   useZhupengPicker,
   useSelectedNumbers,
 } from '@/composables'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -132,7 +130,7 @@ export const useGameStore = defineStore('game', () => {
   } = useZhengmaStepPlayData()
 
   const {
-    qiuseControlModeData,
+    getQiuseOdds,
     setQiuseStepPlayData,
     getQiuseNumberGeneralRetainRateObject,
     getQiuseNumberGeneralRewardRateObject,
@@ -662,37 +660,6 @@ export const useGameStore = defineStore('game', () => {
     } else {
       betsMap.value.clear()
     }
-  }
-
-  const getQiuseOdds = (params: {
-    color: QiuseColors
-    betType: QiuseTypes
-    tabIndex: string | number
-    pickType: QiusePickType
-    isOddsGame: boolean
-  }) => {
-    const { color, betType, tabIndex, pickType, isOddsGame } = params
-
-    if (!qiuseControlModeData.value) return ''
-
-    const baseSymbol = color.toUpperCase()[0]
-    const suffix = qiuseBetTypeToSymbolMap[betType] || ''
-    const fullSymbol = `${baseSymbol}${suffix}`
-
-    const isSpecial = pickType === QiusePickType.special
-
-    const rateObject = isSpecial
-      ? isOddsGame
-        ? getQiuseNumberSpecialRewardRateObject(fullSymbol)
-        : getQiuseNumberSpecialRetainRateObject(fullSymbol)
-      : isOddsGame
-        ? getQiuseNumberGeneralRewardRateObject(tabIndex.toString(), fullSymbol)
-        : getQiuseNumberGeneralRetainRateObject(tabIndex.toString(), fullSymbol)
-
-    if (!rateObject) return ''
-
-    const { base, change0, change1 } = rateObject
-    return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).plus(change1).toString(), 2)
   }
 
   const updateQiuseBet = ({
