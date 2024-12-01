@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
@@ -68,9 +68,7 @@ const featureFlags = computed(() => ({
   sumSelect: !isOddsGame.value && currentPlayId.value !== 'TAIHAO',
 }))
 
-const handleEnterKeydown = (e: KeyboardEvent) => {
-  if (e.key !== 'Enter') return
-
+const handleEnterKeydown = () => {
   // TODO: Format validation
   if (expressEnterNumber.value && expressEnterUnits.value) {
     const prevUnits = numberPickerBetsMap.value.get(expressEnterNumber.value) || 0
@@ -80,14 +78,6 @@ const handleEnterKeydown = (e: KeyboardEvent) => {
     })
   }
 }
-
-onMounted(() => {
-  document.addEventListener('keydown', handleEnterKeydown)
-})
-
-onUnmounted(() => {
-  document.removeEventListener('keydown', handleEnterKeydown)
-})
 
 const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   if (selectType === QuickSelectionType.red) {
@@ -264,7 +254,7 @@ const handleAddUnitsButtonClick = () => {
   <div
     class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
   >
-    <!-- 全車累計 Enter 選取 -->
+    <!-- 快速輸入 -->
     <div v-show="featureFlags.quickInput" class="flex flex-col gap-2">
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">
@@ -282,11 +272,12 @@ const handleAddUnitsButtonClick = () => {
       <div class="flex items-center justify-between">
         <div class="text-[13px]">{{ $t('expressPicker.number') }}</div>
         <input
-          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressEnterNumber"
           type="number"
           placeholder="0"
           @keydown="preventNonNumberKeyDown"
+          @keypress.enter="handleEnterKeydown"
           min="1"
           :max="currentGameNumbersCount"
           step="1"
@@ -298,6 +289,7 @@ const handleAddUnitsButtonClick = () => {
           v-model="expressEnterUnits"
           placeholder="0"
           @keydown="preventNonNumberKeyDown"
+          @keydown.enter="handleEnterKeydown"
           :min="minBetUnits"
           :max="maxBetUnits"
           :step="minBetUnits"
