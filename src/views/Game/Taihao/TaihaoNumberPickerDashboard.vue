@@ -7,7 +7,7 @@ import { useGameStore } from '@/stores'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
-import NumberPickers from '../NumberPickers.vue'
+import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
 
 const { t } = useI18n()
 const gameStore = useGameStore()
@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
       <div class="flex flex-col">
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->
-          <NumberPickers />
+          <TaihaoNumberPickers />
         </div>
 
         <!-- Buttons -->

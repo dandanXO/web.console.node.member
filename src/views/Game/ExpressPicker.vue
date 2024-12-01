@@ -283,9 +283,11 @@ const handleAddUnitsButtonClick = () => {
           step="1"
         />
 
-        <div class="text-[13px]">{{ $t('expressPicker.units') }}</div>
+        <div class="text-[13px]">
+          {{ currentPlayId === 'TAIHAO' ? $t('expressPicker.amount') : $t('expressPicker.units') }}
+        </div>
         <input
-          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressEnterUnits"
           placeholder="0"
           @keydown="preventNonNumberKeyDown"
