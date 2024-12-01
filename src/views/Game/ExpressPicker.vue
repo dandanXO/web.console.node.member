@@ -145,7 +145,7 @@ const handleAddLineNumberQuickSelection = (digit: number) => {
     arr.push(num)
     if (num % 10 === 9) {
       num += 1
-      arr.push(num)
+      num <= 99 && arr.push(num)
     }
   }
 

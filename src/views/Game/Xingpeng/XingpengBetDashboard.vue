@@ -123,8 +123,8 @@ onMounted(() => {
       </div>
 
       <div v-if="gameStore.isShuanglianpeng" class="flex flex-col px-[10px]">
-        <ZhupengSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
-        <ZhupengSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.lian2xing')" />
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
+        <ZhupengLikeSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.lian2xing')" />
       </div>
     </div>
 

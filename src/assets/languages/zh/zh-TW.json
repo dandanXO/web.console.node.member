@@ -309,6 +309,11 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
+  "taihaoBetDashboard": {
+    "expressOrder": "快速下單",
+    "number": "號碼",
+    "count": "碼"
+  },
   "modal": {
     "cancel": "取消",
     "confirm": "確認"
