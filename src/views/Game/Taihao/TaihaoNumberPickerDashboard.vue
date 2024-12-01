@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker :show-add-bets-feature="false" />
+      <ExpressPicker />
 
       <!-- 選號區 -->
       <div class="flex flex-col">
