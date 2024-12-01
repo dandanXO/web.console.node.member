@@ -168,6 +168,8 @@ export const useGameStore = defineStore('game', () => {
     clearAllPillarsNumbers,
   } = useZhupengPicker()
 
+  const taihaoBetAmount = ref<number>()
+
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
     () => route.params.gameId,
@@ -638,6 +640,7 @@ export const useGameStore = defineStore('game', () => {
 
   const resetNumberPickers = () => {
     clearNumberPickerBets()
+    taihaoBetAmount.value = undefined
     selectedNumbersSet.value.clear()
   }
 
@@ -796,6 +799,7 @@ export const useGameStore = defineStore('game', () => {
     isShuanglianpeng,
     isZhupengLike,
     zhengmaBallIndex,
+    taihaoBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
     isOddsGame,

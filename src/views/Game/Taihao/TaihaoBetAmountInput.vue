@@ -11,12 +11,9 @@ const isChipSelectorVisible = ref(false)
 
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
-// DEFER: useTaihaoBetAmount or gameStore.taihaoBetAmount
-const betAmount = ref()
-
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  betAmount.value = amount
+  gameStore.taihaoBetAmount = amount
 }
 
 const handleInputFocus = () => {
@@ -24,7 +21,7 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  betAmount.value = chip
+  gameStore.taihaoBetAmount = chip
 }
 </script>
 
@@ -39,7 +36,7 @@ const handleChipClick = (chip: number) => {
         ref="inputRef"
         type="number"
         class="focus:border-1 input h-6 w-[168px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
-        :value="betAmount"
+        :value="gameStore.taihaoBetAmount"
         :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
         @input="handleInput"
         @keydown="preventNonNumberKeyDown"

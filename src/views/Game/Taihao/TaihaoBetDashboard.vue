@@ -24,6 +24,7 @@ const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
+  gameStore.taihaoBetAmount = undefined
 }
 
 const handleTestConfirmBet = () => {
