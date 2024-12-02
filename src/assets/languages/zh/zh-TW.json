@@ -21,9 +21,10 @@
   "lobbyNav": {
     "kickOffResult": "開球結果",
     "reports": "報表",
+    "gameOrders": "投注記錄",
     "ledger": "總帳",
     "gameRules": "玩法規則",
-    "announcements": "平台公告",
+    "announcements": "歷史公告",
     "personalInfo": "個人資料",
     "totalAllowance": "總額度",
     "usedAllowance": "已使用",
@@ -415,7 +416,7 @@
     "betErrorPlaceholder": "錯誤"
   },
   "gameOrders": {
-    "title": "下注明細",
+    "title": "投注記錄",
     "instantOrders": "即時注單",
     "categorizedOrders": "分類項目",
     "historyOrders": "歷史帳務",

@@ -28,6 +28,20 @@
   font-family: 'Roboto', sans-serif;
 }
 
+@font-face {
+  font-weight: 100 900;
+  font-style: normal;
+  font-family: 'Poppins', sans-serif;
+  font-optical-sizing: auto;
+}
+
+@font-face {
+  font-weight: 100 900;
+  font-style: italic;
+  font-family: 'Poppins', sans-serif;
+  font-optical-sizing: auto;
+}
+
 *,
 *::before,
 *::after {
