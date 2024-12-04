@@ -20,7 +20,12 @@ const isChipSelectorVisible = ref(false)
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const gameStore = useGameStore()
-const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
+const {
+  updateNumberPickerBet,
+  incrementNumberPickerBet,
+  toggleSelectedNumber,
+  addSelectedNumbers,
+} = gameStore
 
 const {
   numberPickerBetsMap,
@@ -72,6 +77,8 @@ const handleToggleNumber = (idx: number) => {
 }
 
 const handleInput = (e: Event) => {
+  addSelectedNumbers([props.number])
+
   updateNumberPickerBet({
     number: props.number,
     units: +(e.target as HTMLInputElement).value,

@@ -35,6 +35,7 @@ const gameStore = useGameStore()
 const {
   updateNumberPickerBet,
   incrementSelectedNumbersBetUnits,
+  hasSelectedNumbers,
   isSameSelectedNumbers,
   clearSelectedNumbers,
   addSelectedNumbers,
@@ -86,6 +87,9 @@ const handleEnterKeydown = () => {
     expressEnterUnits.value
   ) {
     const prevUnits = numberPickerBetsMap.value.get(expressEnterNumber.value) || 0
+
+    if (currentPlayId.value === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
+
     updateNumberPickerBet({
       number: expressEnterNumber.value,
       units: Number(prevUnits) + Number(expressEnterUnits.value),
@@ -114,6 +118,14 @@ const zhupengLikeQuickSelect = (arr: number[]) => {
   }
 }
 
+const taihaoQuickSelect = (arr: number[]) => {
+  if (hasSelectedNumbers(arr)) {
+    clearSelectedNumbers(arr)
+  } else {
+    addSelectedNumbers(arr)
+  }
+}
+
 const commonQuickSelect = (arr: number[]) => {
   if (isSameSelectedNumbers(arr)) {
     clearSelectedNumbers()
@@ -126,6 +138,8 @@ const commonQuickSelect = (arr: number[]) => {
 const quickSelect = (arr: number[]) => {
   if (currentPlayId.value === 'XINGPENG' && isZhupengLike.value) {
     zhupengLikeQuickSelect(arr)
+  } else if (currentPlayId.value === 'TAIHAO') {
+    taihaoQuickSelect(arr)
   } else {
     commonQuickSelect(arr)
   }

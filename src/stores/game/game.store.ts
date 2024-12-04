@@ -125,6 +125,7 @@ export const useGameStore = defineStore('game', () => {
   const {
     selectedNumbersSet,
     sortedSelectedNumbers,
+    hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
     toggleSelectedNumber,
@@ -816,6 +817,7 @@ export const useGameStore = defineStore('game', () => {
     postCurrentQiuseBetsToWs,
     getGamePlayStep,
     getOrdersFromWs,
+    hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
     clearQiuseSelectedBetTypes,

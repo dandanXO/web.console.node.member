@@ -14,6 +14,10 @@ const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
   gameStore.taihaoBetAmount = amount
+
+  for (const number of gameStore.selectedNumbersSet) {
+    gameStore.updateNumberPickerBet({ number, units: amount })
+  }
 }
 
 const handleInputFocus = () => {
