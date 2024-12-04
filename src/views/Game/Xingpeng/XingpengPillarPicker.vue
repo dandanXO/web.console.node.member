@@ -22,6 +22,13 @@ const pillarContentClass = computed(() => {
   }
 })
 
+const ballClass = computed(() => {
+  return {
+    'min-h-[26px] min-w-[26px]': gameStore.isZhupeng,
+    'min-h-[32px] min-w-[32px]': !gameStore.isZhupeng,
+  }
+})
+
 const clearNumbers = () => {
   gameStore.clearPillarNumbers(props.index)
 }
@@ -40,7 +47,8 @@ const clearNumbers = () => {
       :class="pillarContentClass"
     >
       <div
-        class="flex min-h-[26px] min-w-[26px] items-center justify-center rounded-full bg-bw-600 font-[Montserrat] text-[15px] font-bold text-white"
+        class="flex items-center justify-center rounded-full bg-bw-600 font-[Montserrat] text-[15px] font-bold text-white"
+        :class="ballClass"
         v-for="number in selectedNumbers"
         :key="number"
       >
