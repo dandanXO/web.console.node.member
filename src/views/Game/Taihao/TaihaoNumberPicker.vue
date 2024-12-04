@@ -123,7 +123,7 @@ const handleChipClick = (chip: number) => {
 
     <div class="flex w-7/12 flex-col gap-[3px] p-1">
       <!-- 本金 (信用版) or 賠率 (現金版) -->
-      <div class="flex items-center justify-end text-[16px] font-[700] text-txt-attention">
+      <div class="flex h-5 items-center justify-end text-[16px] font-[700] text-txt-attention">
         {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
       </div>
 
