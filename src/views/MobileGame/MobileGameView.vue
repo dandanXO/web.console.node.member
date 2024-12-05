@@ -7,7 +7,7 @@ import MobileGameMarquee from './MobileGameMarquee.vue'
 import MobileSpanResultsSwitcher from './MobileSpanResultsSwitcher.vue'
 import MobilePlayNavbar from './MobilePlayNavbar.vue'
 import MobileGameDashboard from './MobileGameDashboard.vue'
-import MobileMorePlayModal from './MobileMorePlayModal.vue'
+import MobileMorePlayModal from './MobileOtherPlayModal.vue'
 
 const gameStore = useGameStore()
 

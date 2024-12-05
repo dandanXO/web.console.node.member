@@ -22,20 +22,24 @@ const handleClickGameButton = (playTypeId: string) => {
 <template>
   <MobileModal v-model="open" :show-subtitle="false" :show-cancel="false" :show-confirm="false">
     <template #title>
-      {{ $t('playNav.mainMenu') }}
+      {{ $t('playNav.other') }}
     </template>
-    <div class="flex-1 overflow-y-auto bg-bw-100 p-4">
-      <div class="grid grid-cols-3 gap-[10px]">
+    <div class="flex-1 overflow-y-auto bg-white p-[20px]">
+      <div class="grid grid-cols-2 gap-[10px]">
         <button
           v-for="playType in appStore.playNavList"
           :key="playType.id"
           :class="getActivePlayId(playType.id)"
           @click="handleClickGameButton(playType.id)"
-          class="rounded-[8px] border p-2"
+          class="h-[44px] rounded-[8px] border p-[10px] font-noto-sans-tc text-[15px]"
         >
           {{ playType.title }}
         </button>
       </div>
     </div>
+    <template #footer>
+      <!-- hide footer for background color -->
+      <div />
+    </template>
   </MobileModal>
 </template>

@@ -37,9 +37,10 @@ const handleToggleMorePlayModal = () => {
     </div>
     <div
       @click="handleToggleMorePlayModal"
-      class="absolute right-[6px] top-[6px] flex justify-center rounded-lg bg-bw-300 px-3 text-[14px] text-white"
+      class="absolute right-0 top-0 flex h-[100%] items-center justify-center bg-[#6E6E6E] px-[10px] font-noto-sans-tc text-[15px] text-white"
     >
-      {{ $t('playNav.more') }}
+      {{ $t('playNav.other') }}
+      <img class="ml-[3px] h-[14px] w-[14px]" src="@/assets/images/expand-icon.svg" />
     </div>
   </div>
 </template>
