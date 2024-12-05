@@ -78,7 +78,9 @@
   },
   "playNav": {
     "gameResults": "開獎結果",
-    "span": "期"
+    "span": "期",
+    "more": "更多",
+    "mainMenu": "主選單"
   },
   "quancheNav": {
     "numbers": "號碼",

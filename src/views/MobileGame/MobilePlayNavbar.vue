@@ -9,12 +9,19 @@ const getTabClass = (playTypeId: string) => {
     ? 'border-b-[3px] border-main-400 pt-[3px]'
     : 'border-0'
 }
+
+const emit = defineEmits(['toggle-more-play-modal'])
+
+const handleToggleMorePlayModal = () => {
+  console.log('toggle more play modal')
+  emit('toggle-more-play-modal')
+}
 </script>
 
 <template>
   <div
     role="tablist"
-    class="mobile-play-navbar tabs w-full overflow-x-auto whitespace-nowrap text-white"
+    class="mobile-play-navbar tabs relative w-full overflow-x-auto whitespace-nowrap text-white"
   >
     <button
       v-for="playType in appStore.playNavList"
@@ -26,6 +33,12 @@ const getTabClass = (playTypeId: string) => {
     >
       {{ playType.title }}
     </button>
+    <div
+      @click="handleToggleMorePlayModal"
+      class="absolute right-[6px] top-[6px] flex h-[20px] items-center justify-center rounded-lg bg-bw-300 px-4 py-2 text-[14px]"
+    >
+      {{ $t('playNav.more') }}
+    </div>
   </div>
 </template>
 
