@@ -19,23 +19,25 @@ const handleToggleMorePlayModal = () => {
 </script>
 
 <template>
-  <div
-    role="tablist"
-    class="mobile-play-navbar tabs relative w-full overflow-x-auto whitespace-nowrap text-white"
-  >
-    <button
-      v-for="playType in appStore.playNavList"
-      :key="playType.id"
-      role="tab"
-      class="tab w-[25vw] bg-gradient-to-b from-[#1010101a] to-[#ffec875e]"
-      :class="getTabClass(playType.id)"
-      @click="gameStore.currentPlayId = playType.id"
+  <div class="relative">
+    <div
+      role="tablist"
+      class="mobile-play-navbar tabs relative w-full overflow-x-auto whitespace-nowrap text-white"
     >
-      {{ playType.title }}
-    </button>
+      <button
+        v-for="playType in appStore.playNavList"
+        :key="playType.id"
+        role="tab"
+        class="tab w-[25vw] bg-gradient-to-b from-[#1010101a] to-[#ffec875e]"
+        :class="getTabClass(playType.id)"
+        @click="gameStore.currentPlayId = playType.id"
+      >
+        {{ playType.title }}
+      </button>
+    </div>
     <div
       @click="handleToggleMorePlayModal"
-      class="absolute right-[6px] top-[6px] flex h-[20px] items-center justify-center rounded-lg bg-bw-300 px-4 py-2 text-[14px]"
+      class="absolute right-[6px] top-[6px] flex justify-center rounded-lg bg-bw-300 px-3 text-[14px] text-white"
     >
       {{ $t('playNav.more') }}
     </div>
