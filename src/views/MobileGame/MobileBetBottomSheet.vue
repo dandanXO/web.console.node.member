@@ -10,8 +10,11 @@ const gameStore = useGameStore()
 </script>
 
 <template>
-  <MobileBottomSheet :open="open">
-    <div class="align-center flex gap-1.5 p-1.5">
+  <MobileBottomSheet open>
+    <!-- 固定顯示的內容：如星碰的賠率切換 -->
+    <slot name="prepend-show" />
+
+    <div v-show="open" class="align-center flex gap-1.5 bg-bw-200 p-1.5">
       <button
         class="btn h-10 rounded-lg border-none bg-bw-300 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
         @click="gameStore.clearSelectedNumbers()"

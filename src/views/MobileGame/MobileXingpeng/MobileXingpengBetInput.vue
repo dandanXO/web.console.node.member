@@ -3,15 +3,12 @@ import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
 import type { XingpengBetCountType } from '@/types'
-import { xingpengBetCountTypes } from '@/utils/constants'
 
 const props = defineProps<{ betType: XingpengBetCountType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
 const gameStore = useGameStore()
-
-const title = computed(() => xingpengBetCountTypes.find((p) => p.id === props.betType)?.title)
 
 const betUnits = computed(() => {
   const v = gameStore.xingpengAmountBetsMap.get(props.betType)
@@ -22,7 +19,7 @@ const betUnits = computed(() => {
 <template>
   <div class="flex h-9 items-center gap-[5px] p-[5px] font-arial text-[15px]">
     <div class="flex items-center gap-[3px] p-[5px] font-arial">
-      {{ title }}
+      {{ $t(`xingpengBetCountType.${betType}`) }}
       <!-- TODO: 碰數算法 -->
       <span class="font-bold text-wave-blue">6</span>
       碰

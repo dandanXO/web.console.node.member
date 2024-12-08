@@ -14,6 +14,7 @@ const props = defineProps<Props>()
 
 const gameStore = useGameStore()
 
+// TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() => props.number))
 
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))

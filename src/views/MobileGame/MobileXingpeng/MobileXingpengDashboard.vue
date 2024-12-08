@@ -5,6 +5,7 @@ import { computed, h, onMounted, ref } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
+import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -17,7 +18,6 @@ import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
 import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal.vue'
 import MobileXingpengNumberPickers from './MobileXingpengNumberPickers.vue'
 import MobileXingpengBetInput from './MobileXingpengBetInput.vue'
-import { padLeadingZero } from '@/utils/numbers'
 
 const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
 
@@ -42,6 +42,8 @@ const subPlayPickerModalOpen = ref(false)
 const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
+
+const activeOdds = ref<XingpengBetCountType>('2XING')
 
 const focusedBetType = ref<XingpengBetCountType>()
 
@@ -76,12 +78,13 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.clearNumberPickerBets()
+  gameStore.xingpengAmountBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
+  // TODO: 星碰串接
   gameStore.postCurrentBetsToWs({ isTest: true })
 }
 
@@ -177,7 +180,21 @@ onMounted(() => {
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
-  />
+  >
+    <template #prepend-show>
+      <div class="flex items-center justify-between bg-[#494949] p-1.5">
+        <button
+          class="btn h-6 min-h-fit rounded-[100px] border-none px-[10px] py-[4px] text-[13px] font-[700] text-white"
+          :class="{ 'btn-primary': activeOdds === betType }"
+          @click="activeOdds = betType"
+          v-for="betType in activeBetTypes"
+          :key="betType"
+        >
+          {{ $t(`xingpengBetCountType.${betType}`) + $t('numberPicker.odds') }}
+        </button>
+      </div>
+    </template>
+  </MobileBetBottomSheet>
 
   <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal

@@ -4,9 +4,8 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { type SocketResponseData, type Order, ErrorCode, type XingpengBetCountType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { xingpengBetCountTypes } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions/'
@@ -34,13 +33,12 @@ const title = computed(() => {
   return ''
 })
 
-const activeBetCountTypes = computed(() => {
-  if (gameStore.isShuangxingLianzhupeng)
-    return xingpengBetCountTypes.filter((p) => p.id === '3XING')
-  if (gameStore.isShuanglianpeng) return xingpengBetCountTypes.filter((p) => p.id === '4XING')
-  if (gameStore.isThreeZhongTwo) return xingpengBetCountTypes.filter((p) => p.id === '3ZHONG2')
-  if (gameStore.isTwoZhongTe) return xingpengBetCountTypes.filter((p) => p.id === '2ZHONG_TE')
-  return xingpengBetCountTypes.filter((p) => ['2XING', '3XING', '4XING'].includes(p.id))
+const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
+  if (gameStore.isShuangxingLianzhupeng) return ['3XING']
+  if (gameStore.isShuanglianpeng) return ['4XING']
+  if (gameStore.isThreeZhongTwo) return ['3ZHONG2']
+  if (gameStore.isTwoZhongTe) return ['2ZHONG_TE']
+  return ['2XING', '3XING', '4XING']
 })
 
 const selectedNumberCount = computed(() => {
@@ -132,10 +130,10 @@ onMounted(() => {
       <div
         class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
         v-for="play in activeBetCountTypes"
-        :key="play.id"
+        :key="play"
       >
         <div class="flex w-[90px] gap-[5px]">
-          <span class="text-txt-card-tit">{{ play.title }}</span>
+          <span class="text-txt-card-tit">{{ $t(`xingpengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
             <!-- TODO: 現在的碰數 -->10
           </span>
@@ -145,7 +143,7 @@ onMounted(() => {
         <span class="text-txt-card-tit">{{ $t('xingpengBetDashboard.amountPerPeng') }}</span>
 
         <XingpengBetAmountInput
-          :play="play.id"
+          :play="play"
           :class="{ 'pointer-events-none': !gameStore.isPillarsContinuous }"
         />
       </div>

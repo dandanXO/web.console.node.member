@@ -6,7 +6,7 @@ defineProps<{ open?: boolean }>()
   <Teleport to="body">
     <div
       v-show="open"
-      class="overflow:hidden fixed bottom-0 w-full rounded-t-lg bg-bw-200 shadow-[-2px_4px_0_#00000040]"
+      class="fixed bottom-0 w-full overflow-hidden rounded-t-lg shadow-[-2px_4px_0_#00000040]"
     >
       <slot />
     </div>

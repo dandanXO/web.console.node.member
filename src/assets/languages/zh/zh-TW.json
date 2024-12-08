@@ -310,6 +310,16 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
+  "xingpengBetCountType": {
+    "2XING": "二星",
+    "3XING": "三星",
+    "4XING": "四星",
+    "5XING": "五星",
+    "3ZHONG2": "三中二",
+    "3ZHONG3": "三中三",
+    "2ZHONG_TE": "二中特",
+    "2ZHONG2": "二中二"
+  },
   "modal": {
     "cancel": "取消",
     "confirm": "確認"
