@@ -15,7 +15,7 @@ const props = defineProps<Props>()
 const gameStore = useGameStore()
 
 // TODO: 根據狀態二三四五星之一賠率顯示
-const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() => props.number))
+const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 
@@ -55,7 +55,8 @@ const ballClass = computed(() => {
 })
 
 const rateClass = computed(() => {
-  return [rateTextColor.value, { '!bg-txt-attention-disable ': isLocked.value }]
+  return ['text-wave-blue']
+  // return [rateTextColor.value, { '!bg-txt-attention-disable ': isLocked.value }]
 })
 
 const handleToggleNumber = (idx: number) => {
@@ -65,7 +66,7 @@ const handleToggleNumber = (idx: number) => {
 
 <template>
   <MobileNumberPicker
-    :rate="rate"
+    :rate="'76.4'"
     :locked="isLocked"
     :marked="isMarked"
     :number="paddedNumber"

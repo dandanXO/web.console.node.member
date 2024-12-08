@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
 
-defineEmits(['openSubPlayPickerModal'])
+defineEmits(['openSubPlayPickerModal', 'openExpressPickerPanel'])
 
 const gameStore = useGameStore()
 </script>

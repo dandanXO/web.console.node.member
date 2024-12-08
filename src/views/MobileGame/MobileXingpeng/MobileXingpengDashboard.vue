@@ -39,6 +39,8 @@ const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
 const subPlayPickerModalOpen = ref(false)
 
+const expressPickerPanelOpen = ref(false)
+
 const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
@@ -171,11 +173,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileXingpengNavbar @open-sub-play-picker-modal="subPlayPickerModalOpen = true" />
-
-  <MobileXingpengNumberPickers />
+  <MobileXingpengNavbar
+    @open-sub-play-picker-modal="subPlayPickerModalOpen = true"
+    @open-express-picker-panel="expressPickerPanelOpen = true"
+  />
 
   <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
+
+  <MobileXingpengNumberPickers />
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
