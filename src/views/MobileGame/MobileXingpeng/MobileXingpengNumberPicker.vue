@@ -19,7 +19,7 @@ const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() =>
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 
 const isLocked = computed<boolean>(() => {
-  return !gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
+  return false // !gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
 })
 
 // TODO: 從後端取得被特殊標記的球號

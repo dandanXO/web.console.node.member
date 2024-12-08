@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData } from '@/types'
+import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -17,6 +17,9 @@ import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
 import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal.vue'
 import MobileXingpengNumberPickers from './MobileXingpengNumberPickers.vue'
 import MobileXingpengBetInput from './MobileXingpengBetInput.vue'
+import { padLeadingZero } from '@/utils/numbers'
+
+const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
 
 const { t } = useI18n()
 
@@ -40,28 +43,28 @@ const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
 
-const focusedNumber = ref<number>()
+const focusedBetType = ref<XingpengBetCountType>()
 
 const focusedValue = computed(() => {
-  if (focusedNumber.value === undefined) return ''
-  return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+  if (focusedBetType.value === undefined) return ''
+  return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
-const focusNumber = (number?: number) => {
-  focusedNumber.value = number
+const focusBetType = (betType?: XingpengBetCountType) => {
+  focusedBetType.value = betType
 }
 
 const handleBetNumpadUpdate = (value: string) => {
-  if (focusedNumber.value !== undefined) {
-    gameStore.updateNumberPickerBet({
-      number: focusedNumber.value,
-      units: Number(value),
+  if (focusedBetType.value !== undefined) {
+    gameStore.updateXingpengBetAmount({
+      play: focusedBetType.value,
+      amount: Number(value),
     })
   } else {
-    gameStore.sortedSelectedNumbers.forEach((number) =>
-      gameStore.updateNumberPickerBet({
-        number,
-        units: Number(value),
+    activeBetTypes.forEach((betType) =>
+      gameStore.updateXingpengBetAmount({
+        play: betType,
+        amount: Number(value),
       }),
     )
   }
@@ -69,13 +72,13 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
-  focusNumber(gameStore.sortedSelectedNumbers[0])
+  focusBetType(activeBetTypes[0])
 }
 
 const clearBetBottomModal = () => {
   gameStore.clearNumberPickerBets()
   numpadRef.value?.clear()
-  focusNumber()
+  focusBetType()
 }
 
 const confirmBetBottomModal = () => {
@@ -176,8 +179,11 @@ onMounted(() => {
     @confirm="openBetBottomModal()"
   />
 
+  <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal
+    :amount="0"
     :open="betBottomModalOpen"
+    :count="activeBetTypes.length"
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"
@@ -188,15 +194,28 @@ onMounted(() => {
       {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
     </template>
 
-    <template #bet-input-list>
-      <div class="grid grid-cols-2 gap-2.5 p-2.5">
-        <MobileXingpengBetInput
-          :number="number"
-          :focused="focusedNumber === number"
-          @input-focus="focusNumber(number)"
-          @input-click="focusNumber(number)"
-          v-for="number in gameStore.sortedSelectedNumbers"
+    <template #bet-number-list>
+      <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
+        <span
+          v-for="(number, index) in gameStore.sortedSelectedNumbers"
           :key="number"
+          class="text-[#FFEC87]"
+        >
+          <span>{{ padLeadingZero(number, 2) }}</span>
+          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
+        </span>
+      </div>
+    </template>
+
+    <template #bet-input-list>
+      <div class="grid gap-2.5 p-2.5">
+        <MobileXingpengBetInput
+          :bet-type="betType"
+          :focused="focusedBetType === betType"
+          @input-focus="focusBetType(betType)"
+          @input-click="focusBetType(betType)"
+          v-for="betType in activeBetTypes"
+          :key="betType"
         />
       </div>
     </template>
@@ -205,10 +224,10 @@ onMounted(() => {
       <MobileBetNumpad
         ref="numpadRef"
         :external-value="focusedValue"
-        :focused="focusedNumber === undefined"
+        :focused="focusedBetType === undefined"
         @update="handleBetNumpadUpdate"
-        @input-focus="focusNumber()"
-        @input-click="focusNumber()"
+        @input-focus="focusBetType()"
+        @input-click="focusBetType()"
       />
     </template>
   </MobileBetBottomModal>
