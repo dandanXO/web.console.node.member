@@ -68,6 +68,14 @@
     "TEWEI3": "特尾三",
     "BUZHONG": "多選不中"
   },
+  "xingpengSubPlay": {
+    "LIANPENG": "連碰",
+    "ZHUPENG": "柱碰",
+    "SHUANGXINGLIANZHUPENG": "雙星連柱碰",
+    "SHUANGLIANPENG": "雙連碰",
+    "THREE_ZHONG_TWO": "三中二",
+    "TWO_ZHONG_TE": "二中特"
+  },
   "playNav": {
     "gameResults": "開獎結果",
     "span": "期"
@@ -268,12 +276,6 @@
     "zhengmaTitle": "球 - 雙面"
   },
   "xingpengNav": {
-    "lianpeng": "連碰",
-    "zhupeng": "柱碰",
-    "shuangxinglianzhupeng": "雙星連柱碰",
-    "shuanglianpeng": "雙連碰",
-    "threeZhongTwo": "三中二",
-    "twoZhongTe": "二中特",
     "express": "快選"
   },
   "xingpengNumberPicker": {

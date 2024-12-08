@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData, type XingpengSubPlayType } from '@/types'
+import { ErrorCode, type Order, type SocketResponseData } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -14,6 +14,7 @@ import MobileBetErrorModal from '../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
+import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal.vue'
 import MobileXingpengNumberPickers from './MobileXingpengNumberPickers.vue'
 import MobileXingpengBetInput from './MobileXingpengBetInput.vue'
 
@@ -32,6 +33,8 @@ const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
 
 const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
+
+const subPlayPickerModalOpen = ref(false)
 
 const betBottomSheetOpen = ref(true)
 
@@ -162,9 +165,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileXingpengNavbar />
+  <MobileXingpengNavbar @open-sub-play-picker-modal="subPlayPickerModalOpen = true" />
 
   <MobileXingpengNumberPickers />
+
+  <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
@@ -180,7 +185,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`xingpengNav.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
     </template>
 
     <template #bet-input-list>
@@ -222,7 +227,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`xingpengNav.${xingpengNavId}`) }}
+      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
     </template>
   </MobileBetConfirmModal>
 
