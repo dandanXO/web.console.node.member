@@ -52,6 +52,54 @@ const mockOrders = [
             odds: '0.95',
           },
         },
+        {
+          play_id: 'ZHENGMA',
+          data: {
+            number: '45',
+            amount: '1000',
+            odds: '0.95',
+          },
+        },
+        {
+          play_id: 'ZHENGMA',
+          data: {
+            number: '45',
+            amount: '1000',
+            odds: '0.95',
+          },
+        },
+        {
+          play_id: 'ZHENGMA',
+          data: {
+            number: '45',
+            amount: '1000',
+            odds: '0.95',
+          },
+        },
+        {
+          play_id: 'ZHENGMA',
+          data: {
+            number: '45',
+            amount: '1000',
+            odds: '0.95',
+          },
+        },
+        {
+          play_id: 'ZHENGMA',
+          data: {
+            number: '45',
+            amount: '1000',
+            odds: '0.95',
+          },
+        },
+        {
+          play_id: 'ZHENGMA',
+          data: {
+            number: '45',
+            amount: '1000',
+            odds: '0.95',
+          },
+        },
       ],
     }),
   },
@@ -117,20 +165,20 @@ const getOrderStatusText = (status: number) => {
       <table>
         <thead>
           <tr class="border-b border-[#FFEC87] bg-[#646464] font-noto-sans-tc">
-            <th class="w-[24px] px-[5px] py-[6px] text-left text-[12px] text-white"></th>
-            <th class="w-[176px]text-left text-[12px] text-white">
-              <div class="flex justify-between px-[5px] py-[6px]">
+            <th class="text-left text-[12px] text-white"></th>
+            <th class="w-[176px] py-[6px] text-left text-[12px] text-white">
+              <div class="flex justify-between px-[5px]">
                 <span>{{ $t('gameOrders.betAmount') }}</span>
                 <span>{{ $t('gameOrders.balanceAfterBet') }}</span>
               </div>
             </th>
-            <th class="min-w-[96px] px-[5px] py-[6px] text-right text-[12px] text-white">
+            <th class="min-w-[96px] px-[5px] text-right text-[12px] text-white">
               {{ $t('gameOrders.potentialWin') }}
             </th>
-            <th class="min-w-[96px] px-[5px] py-[6px] text-right text-[12px] text-white">
+            <th class="min-w-[96px] px-[5px] text-right text-[12px] text-white">
               {{ $t('gameOrders.return') }}
             </th>
-            <th class="min-w-[96px] px-[5px] py-[6px] text-right text-[12px] text-white">
+            <th class="min-w-[96px] px-[5px] text-right text-[12px] text-white">
               {{ $t('gameOrders.result') }}
             </th>
           </tr>
@@ -143,7 +191,9 @@ const getOrderStatusText = (status: number) => {
               class="border-b border-[#646464] bg-black/20"
               @click="handleRowClick(order.id)"
             >
-              <td class="px-[5px] py-[8px] text-bw-300">{{ index + 1 }}</td>
+              <td class="min-w-[24px] py-[8px] text-center text-bw-300">
+                {{ index + 1 }}
+              </td>
               <td class="min-w-[176px] px-[5px] py-[8px]">
                 <div class="flex items-center">
                   <div class="font-roboto font-bold">
@@ -176,7 +226,7 @@ const getOrderStatusText = (status: number) => {
 
             <!-- 展開的詳細資訊行 -->
             <tr v-show="activeRowId === order?.id">
-              <td class="bg-[#262626]" colspan="6">
+              <td class="bg-[#262626] font-noto-sans-tc text-[12px]" colspan="6">
                 <div class="py-[8px] pl-[27px] pr-[8px]">
                   <div class="flex flex-col">
                     <div class="flex justify-between py-[5px]">
@@ -194,17 +244,26 @@ const getOrderStatusText = (status: number) => {
                       <div class="flex justify-start">
                         {{ $t(`play.${parseOrderData(order.data)?.slips[0]?.play_id}`) }}
                       </div>
-                      <div
-                        v-for="(slip, slipIndex) in parseOrderData(order.data)?.slips"
-                        :key="slipIndex"
-                        class="flex items-center justify-between"
-                      >
-                        <div class="font-roboto text-[12px] font-semibold">
-                          <span class="text-txt-plateB">{{ slip.data?.number }}</span>
-                          @ <span class="text-wave-red">{{ slip.data?.odds || '0.78' }}</span>
-                          <span class="text-txt-plateB">${{ slip.data?.amount }}</span>
+                      <div class="inline-grid w-full grid-cols-3 py-[5px]">
+                        <div
+                          v-for="(slip, slipIndex) in parseOrderData(order.data)?.slips"
+                          :key="slipIndex"
+                          class="flex items-center"
+                        >
+                          <div class="whitespace-nowrap font-roboto text-[12px] font-semibold">
+                            <span class="text-txt-plateB">{{ slip.data?.number }}</span>
+                            @ <span class="text-wave-red">{{ slip.data?.odds || '' }}</span>
+                            <span class="text-white"> ${{ slip.data?.amount }}</span>
+                          </div>
                         </div>
                       </div>
+                    </div>
+                    <div class="pt-[5px] font-[700] text-[#E4D37B]">
+                      {{
+                        $t('gameOrders.totalBetsCount', {
+                          count: parseOrderData(order.data)?.slips.length,
+                        })
+                      }}
                     </div>
                   </div>
                 </div>

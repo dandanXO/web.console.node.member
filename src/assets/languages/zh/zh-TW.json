@@ -451,7 +451,8 @@
     "weekDay6": "星期六",
     "weekDay7": "星期日",
     "refresh": "更新",
-    "goBack": "返回"
+    "goBack": "返回",
+    "totalBetsCount": "共 {count} 注"
   },
   "gameResults": {
     "results": "開球結果",
