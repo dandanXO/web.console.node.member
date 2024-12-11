@@ -1,12 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import { useGameStore } from '@/stores'
 import { MobileModal } from '@/components/MobileModal'
+
+const props = defineProps<{ count?: number; amount?: number }>()
 
 defineEmits(['clear', 'confirm'])
 
 const open = defineModel<boolean>('open', { required: true })
 
 const gameStore = useGameStore()
+
+const slipCount = computed(() => props.count ?? gameStore.selectedNumbersSet.size) // 預設筆數為選球數
+
+const betAmount = computed(() => props.amount ?? gameStore.numberPickerTotalBetUnits) // 預設下注金額為選球器總額
 </script>
 
 <template>
@@ -18,9 +26,11 @@ const gameStore = useGameStore()
     </template>
 
     <template #subtitle>
-      <!-- 每個玩法顯示不同的標題 -->
+      <!-- 每個玩法顯示不同的副標題 -->
       <slot name="subtitle" />
     </template>
+
+    <slot name="bet-number-list" />
 
     <div class="flex-1 overflow-y-auto bg-white">
       <!-- 每個玩法呈現不同的下注輸入 -->
@@ -35,7 +45,7 @@ const gameStore = useGameStore()
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+        <span class="font-bold text-[#83B4FF]">{{ slipCount }}</span>
       </div>
 
       <div class="flex-1"></div>
@@ -43,7 +53,7 @@ const gameStore = useGameStore()
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ gameStore.numberPickerTotalBetUnits }}</span>
+        <span class="font-bold text-main-400">{{ betAmount }}</span>
       </div>
     </div>
 

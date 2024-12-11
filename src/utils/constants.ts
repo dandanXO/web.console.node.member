@@ -79,17 +79,6 @@ export const betErrorMap: { [key: number]: string } = {
   90705: '球色: 玩法下注金額超出系統限額範圍',
 }
 
-export const xingpengBetCountTypes: { title: string; id: XingpengBetCountType }[] = [
-  { title: '二星', id: '2XING' },
-  { title: '三星', id: '3XING' },
-  { title: '四星', id: '4XING' },
-  { title: '五星', id: '5XING' },
-  { title: '三中二', id: '3ZHONG2' },
-  { title: '三中三', id: '3ZHONG3' },
-  { title: '二中特', id: '2ZHONG_TE' },
-  { title: '二中二', id: '2ZHONG2' },
-]
-
 export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
   [QiuseTypes.single]: '', // 颜色使用 R/G/B
   [QiuseTypes.big]: '_B',
