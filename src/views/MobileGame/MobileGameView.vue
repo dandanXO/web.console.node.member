@@ -30,7 +30,10 @@ onMounted(() => {
     <MobileGameMarquee />
     <MobileSpanResultsSwitcher />
 
-    <div class="w-full flex-1 overflow-y-auto pb-16">
+    <div
+      class="w-full flex-1 overflow-y-auto pb-16"
+      :class="{ '!pb-24': gameStore.currentPlayId === 'XINGPENG' }"
+    >
       <MobilePlayNavbar />
       <MobileGameDashboard />
     </div>

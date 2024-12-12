@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import starSvg from '@/assets/images/star.svg'
-import { qiuseSets, xingpengBetCountTypes } from '@/utils/constants'
+import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
@@ -72,18 +72,11 @@ const containerBgColor = computed(() => {
 })
 
 const activeBetCountTypes = computed(() => {
-  if (gameStore.isShuangxingLianzhupeng)
-    return xingpengBetCountTypes.filter((p) => p.id === '3XING')
-
-  if (gameStore.isShuanglianpeng) return xingpengBetCountTypes.filter((p) => p.id === '4XING')
-
-  if (gameStore.isThreeZhongTwo)
-    return xingpengBetCountTypes.filter((p) => ['3ZHONG2', '3ZHONG3'].includes(p.id))
-
-  if (gameStore.isTwoZhongTe)
-    return xingpengBetCountTypes.filter((p) => ['2ZHONG_TE', '2ZHONG2'].includes(p.id))
-
-  return xingpengBetCountTypes.filter((p) => ['2XING', '3XING', '4XING'].includes(p.id))
+  if (gameStore.isShuangxingLianzhupeng) return ['3XING']
+  if (gameStore.isShuanglianpeng) return ['4XING']
+  if (gameStore.isThreeZhongTwo) return ['3ZHONG2', '3ZHONG3']
+  if (gameStore.isTwoZhongTe) return ['2ZHONG_TE', '2ZHONG2']
+  return ['2XING', '3XING', '4XING']
 })
 
 const handleToggleNumber = (idx: number) => {
@@ -139,9 +132,9 @@ const handleToggleNumber = (idx: number) => {
         <span class="font-bold text-txt-card-tit">{{ $t('xingpengNumberPicker.number') }}</span>
       </div>
 
-      <div class="item-center flex gap-2" v-for="play in activeBetCountTypes" :key="play.id">
+      <div class="item-center flex gap-2" v-for="play in activeBetCountTypes" :key="play">
         <img :src="starSvg" :alt="starSvg.toString()" />
-        <span class="text-txt-card-base">{{ play.title }}</span>
+        <span class="text-txt-card-base">{{ $t(`xingpengBetCountType.${play}`) }}</span>
         <span class="text-txt-card-base">{{ $t('xingpengNumberPicker.baseAdjust') }}</span>
         <span class="font-roboto font-bold text-txt-card-base">+8.4</span>
       </div>

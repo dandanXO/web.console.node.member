@@ -11,7 +11,7 @@ const gameStore = useGameStore()
 
 <template>
   <MobileBottomSheet :open="open">
-    <div class="align-center flex gap-1.5 p-1.5">
+    <div class="align-center flex gap-1.5 bg-bw-200 p-1.5">
       <button
         class="btn h-10 rounded-lg border-none bg-bw-300 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
         @click="gameStore.clearQiuseSelectedBetTypes()"

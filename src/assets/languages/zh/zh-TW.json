@@ -68,6 +68,14 @@
     "TEWEI3": "特尾三",
     "BUZHONG": "多選不中"
   },
+  "xingpengSubPlay": {
+    "LIANPENG": "連碰",
+    "ZHUPENG": "柱碰",
+    "SHUANGXINGLIANZHUPENG": "雙星連柱碰",
+    "SHUANGLIANPENG": "雙連碰",
+    "THREE_ZHONG_TWO": "三中二",
+    "TWO_ZHONG_TE": "二中特"
+  },
   "playNav": {
     "gameResults": "開獎結果",
     "span": "期"
@@ -270,12 +278,7 @@
     "zhengmaTitle": "球 - 雙面"
   },
   "xingpengNav": {
-    "lianpeng": "連碰",
-    "zhupeng": "柱碰",
-    "shuangxinglianzhupeng": "雙星連柱碰",
-    "shuanglianpeng": "雙連碰",
-    "threeZhongTwo": "三中二",
-    "twoZhongTe": "二中特"
+    "express": "快選"
   },
   "xingpengNumberPicker": {
     "number": "號",
@@ -308,6 +311,16 @@
     "zhu3xing": "組三星",
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
+  },
+  "xingpengBetCountType": {
+    "2XING": "二星",
+    "3XING": "三星",
+    "4XING": "四星",
+    "5XING": "五星",
+    "3ZHONG2": "三中二",
+    "3ZHONG3": "三中三",
+    "2ZHONG_TE": "二中特",
+    "2ZHONG2": "二中二"
   },
   "taihaoBetDashboard": {
     "expressOrder": "快速下單",
