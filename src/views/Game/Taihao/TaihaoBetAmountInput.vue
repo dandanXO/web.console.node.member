@@ -31,7 +31,7 @@ const handleChipClick = (chip: number) => {
 
 <template>
   <div class="flex items-center gap-2.5">
-    <div class="text-[13px] font-medium text-txt-card-tit">
+    <div class="text-nowrap text-[13px] font-medium text-txt-card-tit">
       {{ $t('betDashboard.betAmount') }}
     </div>
 
