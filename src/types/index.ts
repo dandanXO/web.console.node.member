@@ -101,25 +101,47 @@ export enum SpanStatus {
 }
 
 export interface SpanInfo {
-  id: string
-  code: string
-  status: SpanStatus
-  opened_at: string // time format: 2024-05-18T01:00:00
-  opened_by: SpanEditorInfo
-  closed_at: string // time format: 2024-05-18T01:00:00
-  closed_by: SpanEditorInfo
-  claimed_at?: string // time format: 2024-05-18T01:00:00
-  claimed_by?: SpanEditorInfo
-  started_at?: string // time format: 2024-05-18T01:00:00
+  id: string // 期別代碼
+  site_id?: string // 站台代碼
+  game_id: string // 遊戲代碼
+  code: string // 期別編號
+  data?: any // 期別設定 // TODO: Need to confirm data structure with Sean
+  result?: any // 開獎結果 // TODO: Need to confirm data structure with Sean
+  status_1: SpanStatus // 成本盤期別狀態
+  status_2: SpanStatus // 賠率盤期別狀態
+  opened_at_1: string
+  opened_at_2: string
+  opened_by_1?: SpanEditorInfo
+  opened_by_2?: SpanEditorInfo
+  closed_at_1: string
+  closed_at_2: string
+  closed_by_1?: SpanEditorInfo
+  closed_by_2?: SpanEditorInfo
+  claimed_at_1?: string
+  claimed_at_2?: string
+  claimed_by_1?: SpanEditorInfo
+  claimed_by_2?: SpanEditorInfo
+  redeem_started_at_1?: string
+  redeem_started_at_2?: string
+  redeem_started_by_1?: SpanEditorInfo
+  redeem_stopped_at_1?: string
+  redeem_stopped_by_1: SpanEditorInfo
+  redeem_started_by_2?: SpanEditorInfo
+  redeem_stopped_at_2?: string
+  redeem_stopped_by_2: SpanEditorInfo
+  backup_started_at?: string // timestamp
+  backup_started_by?: SpanEditorInfo
+  backup_stopped_at?: string // timestamp
+  backup_stopped_by?: SpanEditorInfo
+  created_at?: string // timestamp
+  created_by?: SpanEditorInfo
+  started_at?: string // timestamp
   started_by?: SpanEditorInfo
-  stopped_at?: string // time format: 2024-05-18T01:00:00
+  stopped_at?: string // timestamp
   stopped_by?: SpanEditorInfo
-  shifted_at?: string // time format: 2024-05-18T01:00:00
+  shifted_at?: string // timestamp
   shifted_by?: SpanEditorInfo
-  created_at: string // time format: 2024-05-18T01:00:00
-  created_by: SpanEditorInfo
 }
-
 export type GameTypeId =
   | 'LOTTOSIX' // 六合彩
   | 'LOTTO649' // 大樂透

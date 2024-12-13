@@ -52,27 +52,46 @@ const navItems = computed<NavItem[]>(() => {
   return baseItems.concat(conditionalItems)
 })
 
-const isSpanOpen = computed(() => gameStore.currentGameInfo?.span?.status === SpanStatus.opened)
+const spanStatus = computed(() => {
+  if (!gameStore.currentGameInfo?.span) return SpanStatus.closed
+  return gameStore.isOddsGame
+    ? gameStore.currentGameInfo.span.status_2
+    : gameStore.currentGameInfo.span.status_1
+})
 
-const showSpanCode = computed(() => !!gameStore.currentGameInfo?.span?.status)
+const spanOpenedAt = computed(() => {
+  if (!gameStore.currentGameInfo?.span) return null
+  return gameStore.isOddsGame
+    ? gameStore.currentGameInfo.span.opened_at_2
+    : gameStore.currentGameInfo.span.opened_at_1
+})
+
+const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
+
+const showSpanCode = computed(() => !!spanStatus.value)
 
 const showCountDown = computed(() => {
-  if (!gameStore.currentGameInfo?.span || gameStore.currentGameInfo.span.status === null) {
+  if (!gameStore.currentGameInfo?.span || spanStatus.value === null) {
     return false
   }
-  if (gameStore.currentGameInfo.span.status === SpanStatus.opened) {
+  if (spanStatus.value === SpanStatus.opened) {
     return true
   }
-  return Date.now() < Date.parse(gameStore.currentGameInfo.span.opened_at)
+  return Date.now() < Date.parse(spanOpenedAt.value || '')
 })
 
 const countDownTime = computed(() => {
-  if (!gameStore.currentGameInfo?.span || gameStore.currentGameInfo.span.status === null) return 0
-  if (gameStore.currentGameInfo.span.status === SpanStatus.opened) {
-    const timeDiff = Date.parse(gameStore.currentGameInfo.span.closed_at) - Date.now()
+  if (!gameStore.currentGameInfo?.span || spanStatus.value === null) return 0
+
+  const closedAt = gameStore.isOddsGame
+    ? gameStore.currentGameInfo.span.closed_at_2
+    : gameStore.currentGameInfo.span.closed_at_1
+
+  if (spanStatus.value === SpanStatus.opened) {
+    const timeDiff = Date.parse(closedAt) - Date.now()
     return timeDiff
   } else {
-    const timeDiff = Date.parse(gameStore.currentGameInfo.span.opened_at) - Date.now()
+    const timeDiff = Date.parse(spanOpenedAt.value || '') - Date.now()
     return timeDiff
   }
 })

@@ -4,6 +4,7 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GameInfo, SpanStatus, type GameTypeId } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
+import { useGameStore } from '@/stores'
 
 import lottoSixPath from '@/assets/images/lobby-lottosix.png'
 import lotto649Path from '@/assets/images/lobby-lotto649.png'
@@ -28,17 +29,33 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const gameStore = useGameStore()
+
 const bgStyle = computed(() => ({
   backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[props.gameInfo.id]})`,
 }))
 
+const spanStatus = computed(() => {
+  if (!props.gameInfo.span) return SpanStatus.closed
+  return gameStore.isOddsGame ? props.gameInfo.span.status_2 : props.gameInfo.span.status_1
+})
+
 const countDownTime = computed<number>(() => {
   if (!props.gameInfo.span) return 0
 
+  const closedAt = gameStore.isOddsGame
+    ? props.gameInfo.span.closed_at_2
+    : props.gameInfo.span.closed_at_1
+
+  // TODO: need to confirm data structure with Sean wether there's started_at_2 & started_at_1
+  // const startedAt = gameStore.isOddsGame
+  //   ? props.gameInfo.span.started_at_2
+  //   : props.gameInfo.span.started_at_1
+
   let timeDiff
-  if (props.gameInfo.span.status === SpanStatus.opened) {
-    if (!props.gameInfo.span.closed_at) return 0
-    timeDiff = Date.parse(props.gameInfo.span.closed_at) - Date.now()
+  if (spanStatus.value === SpanStatus.opened) {
+    if (!closedAt) return 0
+    timeDiff = Date.parse(closedAt) - Date.now()
   } else {
     if (!props.gameInfo.span.started_at) return 0
     timeDiff = Date.parse(props.gameInfo.span.started_at) - Date.now()
@@ -52,23 +69,21 @@ const countDownTime = computed<number>(() => {
       class="relative mx-[-10px] mb-[10px] mt-[-10px] flex min-h-[256px] min-w-[256px] flex-col justify-between bg-cover bg-center px-[10px] pt-[10px]"
       :style="bgStyle"
     >
-      <!-- 開/關盤指示條 -->
+      <!-- 開/關��指示條 -->
       <div
         class="relative z-20 flex items-center justify-center rounded-[20px] p-[5px] text-[14px] font-[700] text-white"
-        :class="gameInfo.span?.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
+        :class="spanStatus === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
-        {{ gameInfo.span?.status === SpanStatus.opened ? $t('lobby.opening') : $t('lobby.closed') }}
+        {{ spanStatus === SpanStatus.opened ? $t('lobby.opening') : $t('lobby.closed') }}
       </div>
 
       <!-- 開/收盤倒數計時器 -->
       <div
         v-show="countDownTime > 0"
         class="relative z-20 mx-[-10px] flex items-center justify-center gap-1 bg-opacity-90 py-[4px] font-[900] text-white"
-        :class="gameInfo.span?.status === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
+        :class="spanStatus === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
       >
-        {{
-          gameInfo.span?.status === SpanStatus.opened ? $t('lobby.tillClose') : $t('lobby.tillOpen')
-        }}
+        {{ spanStatus === SpanStatus.opened ? $t('lobby.tillClose') : $t('lobby.tillOpen') }}
         <VueCountdown
           class="flex min-w-[75px] items-center justify-start font-[900]"
           :time="countDownTime"
@@ -83,7 +98,7 @@ const countDownTime = computed<number>(() => {
       <!-- 開/關盤背景圖 Mask -->
       <div
         class="absolute bottom-0 left-0 right-0 top-0 z-10 bg-gradient-to-r from-black/30 to-black/10"
-        v-show="gameInfo.span?.status !== SpanStatus.opened"
+        v-show="spanStatus !== SpanStatus.opened"
       ></div>
     </div>
 
@@ -97,7 +112,7 @@ const countDownTime = computed<number>(() => {
       <RouterLink
         class="btn btn-primary w-full rounded-[100px] text-[16px] font-[700] text-white"
         :class="
-          gameInfo.span?.status === SpanStatus.opened
+          spanStatus === SpanStatus.opened
             ? ''
             : 'btn-ghost cursor-not-allowed bg-wave-gray hover:bg-wave-gray'
         "
