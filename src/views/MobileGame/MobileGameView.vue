@@ -7,11 +7,11 @@ import MobileGameMarquee from './MobileGameMarquee.vue'
 import MobileSpanResultsSwitcher from './MobileSpanResultsSwitcher.vue'
 import MobilePlayNavbar from './MobilePlayNavbar.vue'
 import MobileGameDashboard from './MobileGameDashboard.vue'
-import MobileMorePlayModal from './MobileOtherPlayModal.vue'
+import MobilePlaysModal from './MobilePlaysModal.vue'
 
 const gameStore = useGameStore()
 
-const morePlayModalOpen = ref(false)
+const showPlaysModal = ref(false)
 
 const updateGameData = () => {
   if (gameStore.currentGameId) {
@@ -37,9 +37,9 @@ onMounted(() => {
       class="w-full flex-1 overflow-y-auto pb-16"
       :class="{ '!pb-24': gameStore.currentPlayId === 'XINGPENG' }"
     >
-      <MobilePlayNavbar @toggle-more-play-modal="morePlayModalOpen = !morePlayModalOpen" />
+      <MobilePlayNavbar @toggle-plays-modal="showPlaysModal = !showPlaysModal" />
       <MobileGameDashboard />
     </div>
   </div>
-  <MobileMorePlayModal v-model:open="morePlayModalOpen" />
+  <MobilePlaysModal v-model:open="showPlaysModal" />
 </template>

@@ -10,11 +10,11 @@ const getTabClass = (playTypeId: string) => {
     : 'border-0'
 }
 
-const emit = defineEmits(['toggle-more-play-modal'])
+const emit = defineEmits(['toggle-plays-modal'])
 
-const handleToggleMorePlayModal = () => {
+const handleTogglePlaysModal = () => {
   console.log('toggle more play modal')
-  emit('toggle-more-play-modal')
+  emit('toggle-plays-modal')
 }
 </script>
 
@@ -22,7 +22,7 @@ const handleToggleMorePlayModal = () => {
   <div class="relative">
     <div
       role="tablist"
-      class="mobile-play-navbar tabs relative w-full overflow-x-auto whitespace-nowrap text-white"
+      class="mobile-play-navbar tabs relative w-full overflow-x-auto whitespace-nowrap pr-[67px] text-white"
     >
       <button
         v-for="playType in appStore.playNavList"
@@ -36,7 +36,7 @@ const handleToggleMorePlayModal = () => {
       </button>
     </div>
     <div
-      @click="handleToggleMorePlayModal"
+      @click="handleTogglePlaysModal"
       class="absolute right-0 top-0 flex h-[100%] items-center justify-center bg-[#6E6E6E] px-[10px] font-noto-sans-tc text-[15px] text-white"
     >
       {{ $t('playNav.other') }}
