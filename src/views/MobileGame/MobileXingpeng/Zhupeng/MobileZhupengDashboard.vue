@@ -5,17 +5,15 @@ import { computed, h, onMounted, ref } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
-import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
+import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileZhupengPillarBetBottomSheet from './MobileZhupengPillarBetBottomSheet.vue'
-import MobileZhupengNumberBetBottomSheet from './MobileZhupengNumberBetBottomSheet.vue'
 import MobileZhupengPillarNumberList from './MobileZhupengPillarNumberList.vue'
 import MobileZhupengNumberPickers from './MobileZhupengNumberPickers.vue'
 
@@ -159,23 +157,35 @@ const bindEvents = () => {
 
 onMounted(() => {
   bindEvents()
+  gameStore.clearAllPillarsNumbers()
+  gameStore.xingpengAmountBetsMap.clear()
 })
 </script>
 
 <template>
   <MobileZhupengNumberPickers />
 
-  <MobileZhupengPillarBetBottomSheet
+  <MobileBetBottomSheet
     :open="!gameStore.hasCurrentPillar"
+    :number-count="gameStore.selectedPillarNumbers.length"
+    :disable-clear="gameStore.selectedPillarNumbers.length === 0"
+    :show-confirm="gameStore.selectedPillarNumbers.length > 0"
+    @clear="gameStore.clearAllPillarsNumbers()"
     @confirm="openBetBottomModal()"
   />
 
-  <MobileZhupengNumberBetBottomSheet
+  <MobileBetBottomSheet
     :open="gameStore.hasCurrentPillar"
+    :number-count="gameStore.getPillarNumbers().length"
+    :confirm-text="$t('mobileSheet.confirmToAddPillar')"
+    @clear="gameStore.clearPillarNumbers()"
     @confirm="gameStore.resetCurrentPillarIndex()"
   >
     <template #prepend-show>
-      <div class="flex items-center justify-between bg-[#494949] p-1.5">
+      <div
+        v-show="gameStore.hasCurrentPillar"
+        class="flex items-center justify-between bg-[#494949] p-1.5"
+      >
         <button
           class="btn h-6 min-h-fit rounded-[100px] border-none px-[10px] py-[4px] text-[13px] font-[700] text-white"
           :class="{ 'btn-primary': activeOdds === betType }"
@@ -187,7 +197,7 @@ onMounted(() => {
         </button>
       </div>
     </template>
-  </MobileZhupengNumberBetBottomSheet>
+  </MobileBetBottomSheet>
 
   <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal

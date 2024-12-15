@@ -163,6 +163,8 @@ const bindEvents = () => {
 
 onMounted(() => {
   bindEvents()
+  gameStore.clearSelectedNumbers()
+  gameStore.xingpengAmountBetsMap.clear()
 })
 </script>
 

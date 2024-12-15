@@ -2,9 +2,18 @@
 import { useGameStore } from '@/stores'
 import { MobileBottomSheet } from '@/components/MobileBottomSheet'
 
-defineProps<{ open: boolean }>()
+withDefaults(
+  defineProps<{
+    open: boolean
+    numberCount?: number
+    disableClear?: boolean
+    showConfirm?: boolean
+    confirmText?: string
+  }>(),
+  { showConfirm: true },
+)
 
-defineEmits(['confirm'])
+defineEmits(['clear', 'confirm'])
 
 const gameStore = useGameStore()
 </script>
@@ -16,25 +25,32 @@ const gameStore = useGameStore()
 
     <div v-show="open" class="align-center flex gap-1.5 bg-bw-200 p-1.5">
       <button
-        class="btn h-10 rounded-lg border-none bg-bw-300 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
-        @click="gameStore.clearSelectedNumbers()"
+        class="btn h-10 min-h-0 rounded-lg border-none px-[15px] py-[10px] font-noto-sans-tc font-bold"
+        :class="{
+          'bg-bw-300 text-white': !disableClear,
+          'bg-txt-attention-disable text-[#CCCCCC]': disableClear,
+        }"
+        @click="gameStore.clearSelectedNumbers(), $emit('clear')"
       >
         {{ $t('mobileSheet.clearSelection') }}
       </button>
 
       <button
-        class="btn h-10 flex-1 rounded-lg border-none bg-main-700 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
+        v-if="showConfirm"
+        class="btn h-10 min-h-0 flex-1 rounded-lg border-none bg-main-700 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
         @click="$emit('confirm')"
       >
         <div class="flex w-full justify-between">
           <div class="font-bold">
             {{ $t('mobileSheet.selectTotally') }}
-            <span class="font-bold text-wave-blue">{{ gameStore.selectedNumbersSet.size }}</span>
+            <span class="font-bold text-wave-blue">{{
+              numberCount ?? gameStore.selectedNumbersSet.size
+            }}</span>
             {{ $t('mobileSheet.ball') }}
           </div>
 
           <div class="font-bold">
-            {{ $t('mobileSheet.confirmToSubmit') }}
+            {{ confirmText ?? $t('mobileSheet.confirmToSubmit') }}
           </div>
         </div>
       </button>
