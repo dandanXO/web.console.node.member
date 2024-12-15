@@ -65,7 +65,7 @@ defineExpose({
 <template>
   <div class="flex flex-col gap-2.5 px-2.5 py-1">
     <div class="flex h-11 items-center gap-[5px]">
-      <div class="w-[70px] font-arial text-base text-txt-card-tit">
+      <div class="font-arial font-arial text-[15px] text-txt-card-tit">
         {{ $t('numberPicker.betAmount') }}
       </div>
 

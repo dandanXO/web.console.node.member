@@ -220,14 +220,14 @@ onMounted(() => {
 
     <template #bet-number-list>
       <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
-        <span
+        <div
           v-for="(number, index) in gameStore.sortedSelectedNumbers"
           :key="number"
-          class="text-[#FFEC87]"
+          class="font-arial text-[16px] font-bold text-[#FFEC87]"
         >
           <span>{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
-        </span>
+        </div>
       </div>
     </template>
 
@@ -236,9 +236,10 @@ onMounted(() => {
         <MobileXingpengBetInput
           :bet-type="betType"
           :focused="focusedBetType === betType"
+          :class="{ 'border-b border-[#ECECEC]': idx < activeBetTypes.length - 1 }"
           @input-focus="focusBetType(betType)"
           @input-click="focusBetType(betType)"
-          v-for="betType in activeBetTypes"
+          v-for="(betType, idx) in activeBetTypes"
           :key="betType"
         />
       </div>
