@@ -13,29 +13,33 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
 
 <template>
   <div
-    class="flex h-[42px] items-center overflow-hidden rounded-lg border border-[#686868] bg-[#3F3F3F] pr-2 shadow-[0_4px_4px_#00000040]"
+    class="flex min-h-[44px] items-center overflow-hidden rounded-lg border border-[#686868] bg-[#3F3F3F] pr-2 shadow-[0_4px_4px_#00000040]"
   >
     <div
-      class="flex h-full min-w-[34px] items-center justify-center bg-[#242424] font-noto-sans-tc text-sm font-bold text-[#D1D1D1]"
+      class="flex min-w-[34px] items-center justify-center self-stretch bg-[#242424] font-noto-sans-tc text-sm font-bold text-[#D1D1D1]"
     >
       {{ title ?? index + 1 }}
     </div>
 
-    <div v-if="selectedNumbers.length" class="flex flex-1 flex-wrap">
-      <div
-        v-for="(number, idx) in selectedNumbers"
-        :key="number"
-        class="font-arial text-base font-bold"
-      >
+    <div
+      v-if="selectedNumbers.length"
+      class="flex flex-1 flex-wrap gap-y-3 p-3 font-arial text-[16px] font-bold leading-4 text-white"
+    >
+      <div v-for="(number, idx) in selectedNumbers" :key="number">
         <span>{{ padLeadingZero(number, 2) }}</span>
         <span v-if="idx < selectedNumbers.length - 1" class="mr-1">,</span>
       </div>
     </div>
 
-    <div class="flex flex-1 items-center justify-center">
+    <div v-else class="flex flex-1 items-center justify-center">
       <img class="block h-4 w-4" src="@/assets/images/mobile/pillar-add-numbers.svg" alt="add" />
     </div>
 
-    <img class="block h-6 w-6" src="@/assets/images/mobile/pillar-clear.svg" alt="clear" />
+    <img
+      class="block h-6 w-6"
+      src="@/assets/images/mobile/pillar-clear.svg"
+      alt="clear"
+      @click.stop="gameStore.clearPillarNumbers(props.index)"
+    />
   </div>
 </template>

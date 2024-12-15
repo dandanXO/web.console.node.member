@@ -12,9 +12,9 @@ import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
-import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
+import MobileZhupengBetBottomSheet from './MobileZhupengBetBottomSheet.vue'
 import MobileZhupengNumberPickers from './MobileZhupengNumberPickers.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
@@ -169,9 +169,9 @@ onMounted(() => {
 <template>
   <MobileZhupengNumberPickers />
 
-  <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
-    @confirm="openBetBottomModal()"
+  <MobileZhupengBetBottomSheet
+    :open="gameStore.hasCurrentPillar"
+    @confirm="gameStore.resetCurrentPillarIndex()"
   >
     <template #prepend-show>
       <div class="flex items-center justify-between bg-[#494949] p-1.5">
@@ -186,7 +186,7 @@ onMounted(() => {
         </button>
       </div>
     </template>
-  </MobileBetBottomSheet>
+  </MobileZhupengBetBottomSheet>
 
   <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal

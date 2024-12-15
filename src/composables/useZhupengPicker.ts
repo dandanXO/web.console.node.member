@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 export const useZhupengPicker = () => {
   const currentPillarIndex = ref<number>()
 
+  const hasCurrentPillar = computed(() => currentPillarIndex.value !== undefined)
+
   // 以球號為 key，標記其柱號 (使用 map 快速 toggle)
   const numberPillarMap = ref<Record<string, number>>({})
 
@@ -10,6 +12,12 @@ export const useZhupengPicker = () => {
     const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
     const selectedNumbers = pillarEntries.map(([n]) => Number(n))
     return Array.from(selectedNumbers).sort((a, b) => a - b)
+  }
+
+  const getFirstEmptyPillarIndex = (maxPillarIndex: number) => {
+    for (let i = 0; i < maxPillarIndex; i++) {
+      if (getPillarNumbers(i).length === 0) return i
+    }
   }
 
   const hasEmptyPillarInRange = (pillarIndex: number) => {
@@ -28,10 +36,16 @@ export const useZhupengPicker = () => {
     return !hasEmptyPillarInRange(biggestPillarIndex)
   })
 
+  const resetCurrentPillarIndex = () => {
+    currentPillarIndex.value = undefined
+  }
+
+  /** 選擇球柱，並回傳是否成功 */
   const setCurrentPillarIndex = (pillarIndex: number) => {
     // 若前面有球柱為空則無法切換
-    if (hasEmptyPillarInRange(pillarIndex)) return
+    if (hasEmptyPillarInRange(pillarIndex)) return false
     currentPillarIndex.value = pillarIndex
+    return true
   }
 
   const isSamePillarNumbers = (numbers: number[], pillarIndex = currentPillarIndex.value) => {
@@ -78,10 +92,13 @@ export const useZhupengPicker = () => {
 
   return {
     currentPillarIndex,
+    hasCurrentPillar,
     numberPillarMap,
     isPillarsContinuous,
     getPillarNumbers,
+    getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,
+    resetCurrentPillarIndex,
     setCurrentPillarIndex,
     isSamePillarNumbers,
     togglePillarNumber,
