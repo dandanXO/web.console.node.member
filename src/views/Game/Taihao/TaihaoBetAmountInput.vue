@@ -25,7 +25,12 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  gameStore.taihaoBetAmount = chip
+  gameStore.taihaoBetAmount += chip
+
+  for (const number of gameStore.selectedNumbersSet) {
+    // 跟著 `gameStore.taihaoBetAmount` 更新，所以不使用 `incrementNumberPickerBet`
+    gameStore.updateNumberPickerBet({ number, units: gameStore.taihaoBetAmount })
+  }
 }
 </script>
 

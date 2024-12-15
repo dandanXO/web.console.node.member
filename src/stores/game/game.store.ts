@@ -169,7 +169,7 @@ export const useGameStore = defineStore('game', () => {
     clearAllPillarsNumbers,
   } = useZhupengPicker()
 
-  const taihaoBetAmount = ref<number>()
+  const taihaoBetAmount = ref(0)
 
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
@@ -609,6 +609,7 @@ export const useGameStore = defineStore('game', () => {
   }) => {
     const currentUnits = numberPickerBetsMap.value.get(number) || 0
     const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
+    console.log(incrementUnits, currentUnits, newUnits)
     // TODO: Need to validate both number & newUnits (SL-100)
     numberPickerBetsMap.value.set(number, newUnits)
   }
@@ -641,7 +642,7 @@ export const useGameStore = defineStore('game', () => {
 
   const resetNumberPickers = () => {
     clearNumberPickerBets()
-    taihaoBetAmount.value = undefined
+    taihaoBetAmount.value = 0
     selectedNumbersSet.value.clear()
   }
 
