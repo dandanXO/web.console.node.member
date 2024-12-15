@@ -16,7 +16,8 @@ import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
 import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal.vue'
-import MobileXingpengNumberPickers from './MobileXingpengNumberPickers.vue'
+import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
+import MobileZhupengNumberPickers from './MobileZhupengNumberPickers.vue'
 import MobileXingpengBetInput from './MobileXingpengBetInput.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
@@ -180,7 +181,8 @@ onMounted(() => {
 
   <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
-  <MobileXingpengNumberPickers />
+  <MobileLianpengNumberPickers v-if="gameStore.isLianpeng" />
+  <MobileZhupengNumberPickers v-else-if="gameStore.isZhupeng" />
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
