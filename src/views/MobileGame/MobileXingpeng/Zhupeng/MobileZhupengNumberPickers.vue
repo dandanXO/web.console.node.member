@@ -2,7 +2,8 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import MobileXingpengNumberPicker from './MobileXingpengNumberPicker.vue'
+import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
+import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
@@ -16,7 +17,22 @@ const gridCellsStyle = computed<StyleValue>(() => {
 })
 </script>
 <template>
-  <div class="grid grid-flow-col gap-2.5 p-2.5" :style="gridCellsStyle">
+  <!-- 先選好柱 -->
+  <div v-show="gameStore.currentPillarIndex === undefined" class="flex flex-col gap-4 p-2.5">
+    <MobileXingpengPillarPicker
+      v-for="n in 8"
+      :key="n"
+      :index="n - 1"
+      @click="gameStore.setCurrentPillarIndex(n - 1)"
+    />
+  </div>
+
+  <!-- 再選球 -->
+  <div
+    v-show="gameStore.currentPillarIndex !== undefined"
+    class="grid grid-flow-col gap-2.5 p-2.5"
+    :style="gridCellsStyle"
+  >
     <div
       v-for="index in gameStore.currentGameNumbersCount"
       :key="index"

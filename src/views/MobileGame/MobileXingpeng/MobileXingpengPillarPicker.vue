@@ -21,7 +21,7 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
       {{ title ?? index + 1 }}
     </div>
 
-    <div class="flex-1 flex-wrap">
+    <div v-if="selectedNumbers.length" class="flex flex-1 flex-wrap">
       <div
         v-for="(number, idx) in selectedNumbers"
         :key="number"
@@ -30,6 +30,10 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
         <span>{{ padLeadingZero(number, 2) }}</span>
         <span v-if="idx < selectedNumbers.length - 1" class="mr-1">,</span>
       </div>
+    </div>
+
+    <div class="flex flex-1 items-center justify-center">
+      <img class="block h-4 w-4" src="@/assets/images/mobile/pillar-add-numbers.svg" alt="add" />
     </div>
 
     <img class="block h-6 w-6" src="@/assets/images/mobile/pillar-clear.svg" alt="clear" />
