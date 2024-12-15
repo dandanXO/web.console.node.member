@@ -14,7 +14,9 @@ import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileZhupengBetBottomSheet from './MobileZhupengBetBottomSheet.vue'
+import MobileZhupengPillarBetBottomSheet from './MobileZhupengPillarBetBottomSheet.vue'
+import MobileZhupengNumberBetBottomSheet from './MobileZhupengNumberBetBottomSheet.vue'
+import MobileZhupengPillarNumberList from './MobileZhupengPillarNumberList.vue'
 import MobileZhupengNumberPickers from './MobileZhupengNumberPickers.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
@@ -34,8 +36,6 @@ const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
 
 const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
-
-const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
 
@@ -102,7 +102,6 @@ const toastError = () => {
 }
 
 const showBetConfirmModal = () => {
-  betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
   betConfirmModalRef.value?.showModal()
 }
@@ -113,7 +112,6 @@ const confirmBetConfirmModal = () => {
 
 const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
-  betBottomSheetOpen.value = true
   betConfirmModalRef.value?.close()
 }
 
@@ -123,13 +121,11 @@ const closeConfirmModal = () => {
 }
 
 const showBetErrorModal = () => {
-  betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
   betErrorModalRef.value?.showModal()
 }
 
 const closeBetErrorModal = () => {
-  betBottomSheetOpen.value = true
   betBottomModalOpen.value = true
   betErrorModalRef.value?.close()
 }
@@ -169,7 +165,12 @@ onMounted(() => {
 <template>
   <MobileZhupengNumberPickers />
 
-  <MobileZhupengBetBottomSheet
+  <MobileZhupengPillarBetBottomSheet
+    :open="!gameStore.hasCurrentPillar"
+    @confirm="openBetBottomModal()"
+  />
+
+  <MobileZhupengNumberBetBottomSheet
     :open="gameStore.hasCurrentPillar"
     @confirm="gameStore.resetCurrentPillarIndex()"
   >
@@ -186,7 +187,7 @@ onMounted(() => {
         </button>
       </div>
     </template>
-  </MobileZhupengBetBottomSheet>
+  </MobileZhupengNumberBetBottomSheet>
 
   <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal
@@ -204,15 +205,8 @@ onMounted(() => {
     </template>
 
     <template #bet-number-list>
-      <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
-        <div
-          v-for="(number, index) in gameStore.sortedSelectedNumbers"
-          :key="number"
-          class="font-arial text-[16px] font-bold text-[#FFEC87]"
-        >
-          <span>{{ padLeadingZero(number, 2) }}</span>
-          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
-        </div>
+      <div class="bg-[#494949] p-2">
+        <MobileZhupengPillarNumberList v-for="n in 8" :key="n" :index="n - 1" />
       </div>
     </template>
 

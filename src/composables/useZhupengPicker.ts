@@ -8,6 +8,10 @@ export const useZhupengPicker = () => {
   // 以球號為 key，標記其柱號 (使用 map 快速 toggle)
   const numberPillarMap = ref<Record<string, number>>({})
 
+  const selectedPillarNumbers = computed(() =>
+    Object.values(numberPillarMap.value).filter((p) => p !== undefined),
+  )
+
   const getPillarNumbers = (pillarIndex: number) => {
     const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
     const selectedNumbers = pillarEntries.map(([n]) => Number(n))
@@ -94,6 +98,7 @@ export const useZhupengPicker = () => {
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
+    selectedPillarNumbers,
     isPillarsContinuous,
     getPillarNumbers,
     getFirstEmptyPillarIndex,

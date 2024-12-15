@@ -8,8 +8,6 @@ import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
-const PILLAR_COUNT = 8
-
 const DEFAULT_COLS_COUNT = 5
 
 const { t } = useI18n()
@@ -28,7 +26,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
 const pickPillar = (index: number) => {
   const success = gameStore.setCurrentPillarIndex(index)
   if (!success) {
-    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(PILLAR_COUNT) + 1
+    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(8) + 1
     toast.error(
       t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${firstEmptyPillar}`) }),
       { closeButton: h('img', { src: toastCloseIcon }) },
@@ -39,12 +37,7 @@ const pickPillar = (index: number) => {
 <template>
   <!-- 先選好柱 -->
   <div v-show="!gameStore.hasCurrentPillar" class="flex flex-col gap-4 p-2.5">
-    <MobileXingpengPillarPicker
-      v-for="n in PILLAR_COUNT"
-      :key="n"
-      :index="n - 1"
-      @click="pickPillar(n - 1)"
-    />
+    <MobileXingpengPillarPicker v-for="n in 8" :key="n" :index="n - 1" @click="pickPillar(n - 1)" />
   </div>
 
   <!-- 再選球 -->
