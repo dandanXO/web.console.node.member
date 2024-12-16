@@ -47,19 +47,13 @@ const countDownTime = computed<number>(() => {
     ? props.gameInfo.span.closed_at_2
     : props.gameInfo.span.closed_at_1
 
-  // TODO: need to confirm data structure with Sean wether there's started_at_2 & started_at_1
-  // const startedAt = gameStore.isOddsGame
-  //   ? props.gameInfo.span.started_at_2
-  //   : props.gameInfo.span.started_at_1
+  const openedAt = gameStore.isOddsGame
+    ? props.gameInfo.span.opened_at_2
+    : props.gameInfo.span.opened_at_1
 
-  let timeDiff
-  if (spanStatus.value === SpanStatus.opened) {
-    if (!closedAt) return 0
-    timeDiff = Date.parse(closedAt) - Date.now()
-  } else {
-    if (!props.gameInfo.span.started_at) return 0
-    timeDiff = Date.parse(props.gameInfo.span.started_at) - Date.now()
-  }
+  const targetTime = spanStatus.value === SpanStatus.opened ? closedAt : openedAt
+  if (!targetTime) return 0
+  const timeDiff = Date.parse(targetTime) - Date.now()
   return timeDiff > 0 ? timeDiff : 0
 })
 </script>
@@ -69,7 +63,7 @@ const countDownTime = computed<number>(() => {
       class="relative mx-[-10px] mb-[10px] mt-[-10px] flex min-h-[256px] min-w-[256px] flex-col justify-between bg-cover bg-center px-[10px] pt-[10px]"
       :style="bgStyle"
     >
-      <!-- 開/關��指示條 -->
+      <!-- 開/關盤狀態指示條 -->
       <div
         class="relative z-20 flex items-center justify-center rounded-[20px] p-[5px] text-[14px] font-[700] text-white"
         :class="spanStatus === SpanStatus.opened ? `bg-wave-red` : `bg-wave-blue`"
@@ -77,7 +71,7 @@ const countDownTime = computed<number>(() => {
         {{ spanStatus === SpanStatus.opened ? $t('lobby.opening') : $t('lobby.closed') }}
       </div>
 
-      <!-- 開/收盤倒數計時器 -->
+      <!-- 開/關盤倒數計時器 -->
       <div
         v-show="countDownTime > 0"
         class="relative z-20 mx-[-10px] flex items-center justify-center gap-1 bg-opacity-90 py-[4px] font-[900] text-white"
