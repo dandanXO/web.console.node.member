@@ -66,34 +66,25 @@ const spanOpenedAt = computed(() => {
     : gameStore.currentGameInfo.span.opened_at_1
 })
 
+const spanClosedAt = computed(() => {
+  if (!gameStore.currentGameInfo?.span) return null
+  return gameStore.isOddsGame
+    ? gameStore.currentGameInfo.span.closed_at_2
+    : gameStore.currentGameInfo.span.closed_at_1
+})
+
 const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
 
 const showSpanCode = computed(() => !!spanStatus.value)
 
-const showCountDown = computed(() => {
-  if (!gameStore.currentGameInfo?.span || spanStatus.value === null) {
-    return false
-  }
-  if (spanStatus.value === SpanStatus.opened) {
-    return true
-  }
-  return Date.now() < Date.parse(spanOpenedAt.value || '')
-})
-
 const countDownTime = computed(() => {
   if (!gameStore.currentGameInfo?.span || spanStatus.value === null) return 0
 
-  const closedAt = gameStore.isOddsGame
-    ? gameStore.currentGameInfo.span.closed_at_2
-    : gameStore.currentGameInfo.span.closed_at_1
-
-  if (spanStatus.value === SpanStatus.opened) {
-    const timeDiff = Date.parse(closedAt) - Date.now()
-    return timeDiff
-  } else {
-    const timeDiff = Date.parse(spanOpenedAt.value || '') - Date.now()
-    return timeDiff
-  }
+  const targetTime =
+    spanStatus.value === SpanStatus.opened ? spanClosedAt.value : spanOpenedAt.value
+  if (!targetTime) return 0
+  const timeDiff = Date.parse(targetTime) - Date.now()
+  return timeDiff > 0 ? timeDiff : 0
 })
 </script>
 
@@ -141,7 +132,7 @@ const countDownTime = computed(() => {
           {{ gameStore.currentGameInfo?.span?.code + $t('gameNav.span') }}
         </div>
       </div>
-      <div v-if="showCountDown" class="flex flex-row">
+      <div v-if="countDownTime > 0" class="flex flex-row">
         <div
           class="rounded-l-[20px] px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
           :class="isSpanOpen ? 'bg-wave-red' : 'bg-wave-blue'"
