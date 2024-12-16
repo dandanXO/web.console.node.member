@@ -58,34 +58,32 @@ const retainRateObj = computed(() => {
 const rewardRate = computed<string>(() => {
   if (!rewardRateObj.value) return ''
 
-  const base = new BigNumber(rewardRateObj.value.base)
-  const change0 = new BigNumber(rewardRateObj.value.change0)
-  const change1 = new BigNumber(rewardRateObj.value.change1)
+  const baseBn = new BigNumber(rewardRateObj.value.base)
+  const changeBn = new BigNumber(rewardRateObj.value.change)
 
-  return base.plus(change0).plus(change1).toString()
+  return baseBn.plus(changeBn).toString()
 })
 
 const retainRate = computed<string>(() => {
   if (!retainRateObj.value) return ''
 
-  const base = new BigNumber(retainRateObj.value.base)
-  const change0 = new BigNumber(retainRateObj.value.change0)
-  const change1 = new BigNumber(retainRateObj.value.change1)
+  const baseBn = new BigNumber(retainRateObj.value.base)
+  const changeBn = new BigNumber(retainRateObj.value.change)
 
-  return base.plus(change0).plus(change1).toString()
+  return baseBn.plus(changeBn).toString()
 })
 
 const rateDisplayClasses = computed(() => {
   if ((isOddsGame.value && !rewardRateObj.value) || (!isOddsGame.value && !retainRateObj.value))
     return ''
 
-  const change1 = new BigNumber(
-    isOddsGame.value ? rewardRateObj.value?.change1 || '0' : retainRateObj.value?.change1 || '0',
+  const changeBn = new BigNumber(
+    isOddsGame.value ? rewardRateObj.value?.change || '0' : retainRateObj.value?.change || '0',
   )
 
-  return change1.isZero()
+  return changeBn.isZero()
     ? 'text-wave-blue'
-    : change1.isPositive()
+    : changeBn.isPositive()
       ? 'text-wave-red'
       : 'text-wave-green'
 })

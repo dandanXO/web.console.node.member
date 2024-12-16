@@ -202,14 +202,12 @@ export interface PlayControlQiuseOption {
 
 export interface PlayControlRetainOption {
   base: string
-  change0: string
-  change1: string
+  change: string
 }
 
 export interface PlayControlRewardOption {
   base: string
-  change0: string
-  change1: string
+  change: string
 }
 
 export interface PlayControlSummaryOption {

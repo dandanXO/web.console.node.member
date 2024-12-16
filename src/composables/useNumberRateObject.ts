@@ -25,21 +25,19 @@ export const useNumberRateObject = (number: Ref<number>) => {
   const rewardRate = computed<string>(() => {
     if (!rewardRateObj.value) return ''
 
-    const base = new BigNumber(rewardRateObj.value.base)
-    const change0 = new BigNumber(rewardRateObj.value.change0)
-    const change1 = new BigNumber(rewardRateObj.value.change1)
+    const baseBn = new BigNumber(rewardRateObj.value.base)
+    const changeBn = new BigNumber(rewardRateObj.value.change)
 
-    return base.plus(change0).plus(change1).toString()
+    return baseBn.plus(changeBn).toString()
   })
 
   const retainRate = computed<string>(() => {
     if (!retainRateObj.value) return ''
 
-    const base = new BigNumber(retainRateObj.value.base)
-    const change0 = new BigNumber(retainRateObj.value.change0)
-    const change1 = new BigNumber(retainRateObj.value.change1)
+    const baseBn = new BigNumber(retainRateObj.value.base)
+    const changeBn = new BigNumber(retainRateObj.value.change)
 
-    return base.plus(change0).plus(change1).toString()
+    return baseBn.plus(changeBn).toString()
   })
 
   const rate = computed(() =>
@@ -53,15 +51,15 @@ export const useNumberRateObject = (number: Ref<number>) => {
     )
       return ''
 
-    const change1 = new BigNumber(
+    const changeBn = new BigNumber(
       gameStore.isOddsGame
-        ? rewardRateObj.value?.change1 || '0'
-        : retainRateObj.value?.change1 || '0',
+        ? rewardRateObj.value?.change || '0'
+        : retainRateObj.value?.change || '0',
     )
 
-    return change1.isZero()
+    return changeBn.isZero()
       ? 'text-wave-blue'
-      : change1.isPositive()
+      : changeBn.isPositive()
         ? 'text-wave-red'
         : 'text-wave-green'
   })
