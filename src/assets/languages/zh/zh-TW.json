@@ -78,7 +78,8 @@
   },
   "playNav": {
     "gameResults": "開獎結果",
-    "span": "期"
+    "span": "期",
+    "other": "其他"
   },
   "quancheNav": {
     "numbers": "號碼",
