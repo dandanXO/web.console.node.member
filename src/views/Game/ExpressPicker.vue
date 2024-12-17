@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
@@ -20,10 +20,22 @@ withDefaults(
 )
 
 const { t } = useI18n()
+
+const quickSelectionList = Object.keys(QuickSelectionType)
+const zodiacList = Object.keys(ZodiacType)
+const sumSelectionList = [
+  t('expressPicker.sumOdd'),
+  t('expressPicker.sumEven'),
+  t('expressPicker.sumBig'),
+  t('expressPicker.sumSmall'),
+]
+
 const gameStore = useGameStore()
+
 const {
   updateNumberPickerBet,
   incrementSelectedNumbersBetUnits,
+  hasSelectedNumbers,
   isSameSelectedNumbers,
   clearSelectedNumbers,
   addSelectedNumbers,
@@ -31,6 +43,7 @@ const {
   addPillarNumbers,
   clearPillarNumbers,
 } = gameStore
+
 const {
   numberPickerBetsMap,
   minBetUnits,
@@ -45,35 +58,44 @@ const expressEnterNumber = ref()
 const expressEnterUnits = ref()
 const expressAddUnits = ref()
 
-const handleEnterKeydown = (e: KeyboardEvent) => {
-  if (e.key !== 'Enter') return
+const featureFlags = computed(() => ({
+  quickInput: !isOddsGame.value || currentPlayId.value === 'TAIHAO',
+  lineSelect: currentPlayId.value === 'TAIHAO',
+  tensSelect: true,
+  onesSelect: true,
+  onesSelectHr: currentPlayId.value !== 'TAIHAO',
+  zodiacSelect: currentPlayId.value !== 'TAIHAO',
+  quickSelect: currentPlayId.value !== 'TAIHAO',
+  quickSelectHr: !isOddsGame.value && currentPlayId.value !== 'TAIHAO',
+  sumSelect: !isOddsGame.value && currentPlayId.value !== 'TAIHAO',
+}))
 
-  // TODO: Format validation
-  if (expressEnterNumber.value && expressEnterUnits.value) {
+const tensCount = computed(() => {
+  return currentPlayId.value === 'TAIHAO' ? 10 : 5
+})
+
+const validateEnterNumber = (num: number) => {
+  const min = currentPlayId.value === 'TAIHAO' ? 0 : 1
+  const max = currentPlayId.value === 'TAIHAO' ? 99 : currentGameNumbersCount.value
+  return num >= min && num <= max
+}
+
+const handleEnterKeydown = () => {
+  if (
+    expressEnterNumber.value &&
+    validateEnterNumber(parseInt(expressEnterNumber.value)) &&
+    expressEnterUnits.value
+  ) {
     const prevUnits = numberPickerBetsMap.value.get(expressEnterNumber.value) || 0
+
+    if (currentPlayId.value === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
+
     updateNumberPickerBet({
       number: expressEnterNumber.value,
       units: Number(prevUnits) + Number(expressEnterUnits.value),
     })
   }
 }
-
-onMounted(() => {
-  document.addEventListener('keydown', handleEnterKeydown)
-})
-
-onUnmounted(() => {
-  document.removeEventListener('keydown', handleEnterKeydown)
-})
-
-const quickSelectionList = Object.keys(QuickSelectionType)
-const zodiacList = Object.keys(ZodiacType)
-const sumSelectionList = [
-  t('expressPicker.sumOdd'),
-  t('expressPicker.sumEven'),
-  t('expressPicker.sumBig'),
-  t('expressPicker.sumSmall'),
-]
 
 const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   if (selectType === QuickSelectionType.red) {
@@ -96,6 +118,14 @@ const zhupengLikeQuickSelect = (arr: number[]) => {
   }
 }
 
+const taihaoQuickSelect = (arr: number[]) => {
+  if (hasSelectedNumbers(arr)) {
+    clearSelectedNumbers(arr)
+  } else {
+    addSelectedNumbers(arr)
+  }
+}
+
 const commonQuickSelect = (arr: number[]) => {
   if (isSameSelectedNumbers(arr)) {
     clearSelectedNumbers()
@@ -108,16 +138,41 @@ const commonQuickSelect = (arr: number[]) => {
 const quickSelect = (arr: number[]) => {
   if (currentPlayId.value === 'XINGPENG' && isZhupengLike.value) {
     zhupengLikeQuickSelect(arr)
+  } else if (currentPlayId.value === 'TAIHAO') {
+    taihaoQuickSelect(arr)
   } else {
     commonQuickSelect(arr)
   }
 }
 
-const handleAddTensDigitsQuickSelection = (digit: number) => {
-  const arr: number[] = []
+const handleAddLineNumberQuickSelection = (digit: number) => {
+  // digit = 0 => arr = [00, 11, 22, ..., 77, 88, 99]
+  // digit = 1 => arr = [01, 12, 23, ..., 78, 89, 90]
+  // digit = 2 => arr = [02, 13, 24, ..., 79, 80, 91]
+  // ...
+  // digit = 9 => arr = [09, 10, 21, ..., 76, 87, 98]
+  // 按規律得知：從 digit 開始疊加 11*n，遇到尾數 9 則進位乙次，再繼續疊加 11*n
 
-  for (let num = digit === 0 ? 1 : digit * 10; num < digit * 10 + 10; num++) {
-    if (num <= currentGameNumbersCount.value) {
+  const arr = []
+
+  for (let num = digit; num <= 99; num += 11) {
+    arr.push(num)
+    if (num % 10 === 9) {
+      num += 1
+      num <= 99 && arr.push(num)
+    }
+  }
+
+  quickSelect(arr)
+}
+
+const handleAddTensDigitQuickSelection = (digit: number) => {
+  const arr: number[] = []
+  const numbersCount = currentPlayId.value === 'TAIHAO' ? 99 : currentGameNumbersCount.value
+  const initNumber = currentPlayId.value === 'TAIHAO' ? 0 : 1
+
+  for (let num = digit === 0 ? initNumber : digit * 10; num < digit * 10 + 10; num++) {
+    if (num <= numbersCount) {
       arr.push(num)
     }
   }
@@ -125,11 +180,13 @@ const handleAddTensDigitsQuickSelection = (digit: number) => {
   quickSelect(arr)
 }
 
-const handleAddSingleDigitQuickSelection = (digit: number) => {
+const handleAddOnesDigitQuickSelection = (digit: number) => {
   const arr = []
-  let num = digit === 0 ? 10 : digit
+  const numbersCount = currentPlayId.value === 'TAIHAO' ? 99 : currentGameNumbersCount.value
+  const initNumber = currentPlayId.value === 'TAIHAO' ? 0 : 10
+  let num = digit === 0 ? initNumber : digit
 
-  while (num <= currentGameNumbersCount.value) {
+  while (num <= numbersCount) {
     arr.push(num)
     num += 10
   }
@@ -250,34 +307,44 @@ const handleAddUnitsButtonClick = () => {
   <div
     class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
   >
-    <!-- 全車累計 Enter 選取 -->
-    <div v-show="!isOddsGame" class="flex flex-col gap-2 border-b border-[#686868]">
+    <!-- 快速輸入 -->
+    <div v-show="featureFlags.quickInput" class="flex flex-col gap-2">
       <div class="flex justify-between">
-        <div class="text-[13px] font-[700]">{{ $t('expressPicker.fullUnit') }}</div>
-        <div class="text-[12px] font-[400] text-[#ffffff80]">
+        <div class="text-[13px] font-[700]">
+          {{
+            currentPlayId === 'TAIHAO'
+              ? $t('expressPicker.quickSelection')
+              : $t('expressPicker.fullUnit')
+          }}
+        </div>
+        <div class="font-noto-sans-tc text-[12px] text-white">
           {{ $t('expressPicker.confirmWithEnter') }}
         </div>
       </div>
 
-      <div class="flex gap-2">
-        <div>{{ $t('expressPicker.number') }}</div>
+      <div class="flex items-center justify-between">
+        <div class="text-[13px]">{{ $t('expressPicker.number') }}</div>
         <input
-          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressEnterNumber"
           type="number"
           placeholder="0"
           @keydown="preventNonNumberKeyDown"
+          @keypress.enter="handleEnterKeydown"
           min="1"
           :max="currentGameNumbersCount"
           step="1"
         />
 
-        <div>{{ $t('expressPicker.units') }}</div>
+        <div class="text-[13px]">
+          {{ currentPlayId === 'TAIHAO' ? $t('expressPicker.amount') : $t('expressPicker.units') }}
+        </div>
         <input
-          class="input input-xs w-[45px] bg-[#D7D7D7] py-[2px] text-end text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
           v-model="expressEnterUnits"
           placeholder="0"
           @keydown="preventNonNumberKeyDown"
+          @keydown.enter="handleEnterKeydown"
           :min="minBetUnits"
           :max="maxBetUnits"
           :step="minBetUnits"
@@ -285,46 +352,64 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr v-show="!isOddsGame" class="my-2 border-txt-base" />
+    <hr v-show="featureFlags.quickInput" class="my-2 border-txt-base" />
 
-    <!-- 十位數 -->
-    <div>
-      <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigits') }}</div>
-
-      <div class="my-2 flex justify-between">
-        <div
-          v-for="item in 5"
-          :key="item"
-          class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
-          @click="handleAddTensDigitsQuickSelection(item - 1)"
-        >
-          {{ item - 1 }}
-        </div>
-      </div>
-    </div>
-
-    <hr class="my-2 border-txt-base" />
-
-    <!-- 個位數 -->
-    <div>
-      <div class="text-[13px] font-[700]">{{ $t('expressPicker.singleDigit') }}</div>
+    <!-- 線數 -->
+    <div v-show="featureFlags.lineSelect">
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.lineNumber') }}</div>
 
       <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
         <div
           v-for="item in 10"
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
-          @click="handleAddSingleDigitQuickSelection(item - 1)"
+          @click="handleAddLineNumberQuickSelection(item - 1)"
         >
           {{ item - 1 }}
         </div>
       </div>
     </div>
 
-    <hr class="my-2 border-txt-base" />
+    <hr v-show="featureFlags.lineSelect" class="my-2 border-txt-base" />
+
+    <!-- 十位數 -->
+    <div v-show="featureFlags.tensSelect">
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.tensDigit') }}</div>
+
+      <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
+        <div
+          v-for="item in tensCount"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
+          @click="handleAddTensDigitQuickSelection(item - 1)"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
+
+    <hr v-show="featureFlags.tensSelect" class="my-2 border-txt-base" />
+
+    <!-- 個位數 -->
+    <div v-show="featureFlags.onesSelect">
+      <div class="text-[13px] font-[700]">{{ $t('expressPicker.onesDigit') }}</div>
+
+      <div class="my-2 grid grid-cols-5 justify-items-center gap-2">
+        <div
+          v-for="item in 10"
+          :key="item"
+          class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
+          @click="handleAddOnesDigitQuickSelection(item - 1)"
+        >
+          {{ item - 1 }}
+        </div>
+      </div>
+    </div>
+
+    <hr v-show="featureFlags.onesSelectHr" class="my-2 border-txt-base" />
 
     <!-- 生肖 -->
-    <div>
+    <div v-show="featureFlags.zodiacSelect">
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.zodiac') }}</div>
 
       <div class="my-2 grid grid-cols-4 content-between justify-items-center gap-2">
@@ -339,10 +424,10 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr class="my-2 border-txt-base" />
+    <hr v-show="featureFlags.zodiacSelect" class="my-2 border-txt-base" />
 
     <!-- 快速選號 -->
-    <div>
+    <div v-show="featureFlags.quickSelect">
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.quickSelection') }}</div>
 
       <div class="my-2 grid grid-cols-4 content-between justify-items-center gap-2">
@@ -358,10 +443,10 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr v-show="!isOddsGame" class="my-2 border-txt-base" />
+    <hr v-show="featureFlags.quickSelectHr" class="my-2 border-txt-base" />
 
     <!-- 十位與個位相加 -->
-    <div v-show="!isOddsGame">
+    <div v-show="featureFlags.sumSelect">
       <div class="text-[13px] font-[700]">{{ $t('expressPicker.sumDigits') }}</div>
 
       <div class="my-2 grid grid-cols-2 justify-items-center gap-2">

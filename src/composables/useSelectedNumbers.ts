@@ -7,6 +7,10 @@ export const useSelectedNumbers = () => {
     Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
   )
 
+  const hasSelectedNumbers = (numbers: number[]) => {
+    return numbers.every((num) => selectedNumbersSet.value.has(num))
+  }
+
   const isSameSelectedNumbers = (numbers: number[]) => {
     const newNumbersSet = new Set(numbers)
     const isSameSize = selectedNumbersSet.value.size === newNumbersSet.size
@@ -29,13 +33,18 @@ export const useSelectedNumbers = () => {
     selectedNumbers.forEach((num) => selectedNumbersSet.value.add(num))
   }
 
-  const clearSelectedNumbers = () => {
-    selectedNumbersSet.value.clear()
+  const clearSelectedNumbers = (numbers?: number[]) => {
+    if (!numbers) {
+      selectedNumbersSet.value.clear()
+    } else {
+      numbers.forEach((num) => selectedNumbersSet.value.delete(num))
+    }
   }
 
   return {
     selectedNumbersSet,
     sortedSelectedNumbers,
+    hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
     toggleSelectedNumber,
