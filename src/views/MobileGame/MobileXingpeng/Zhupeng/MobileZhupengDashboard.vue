@@ -5,6 +5,7 @@ import { computed, h, onMounted, ref } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
+import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -68,7 +69,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!gameStore.isPillarsContinuous) {
-    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(8) + 1
+    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT) + 1
     toast.error(
       t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${firstEmptyPillar}`) }),
       { closeButton: h('img', { src: toastCloseIcon }) },
@@ -225,7 +226,7 @@ onMounted(() => {
 
     <template #bet-number-list>
       <div class="bg-[#494949] p-2">
-        <MobileZhupengPillarNumberList v-for="n in 8" :key="n" :index="n - 1" />
+        <MobileZhupengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
       </div>
     </template>
 

@@ -1,18 +1,12 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
-import { useToast } from 'vue-toastification'
-import { computed, h, type StyleValue } from 'vue'
+import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
+import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
-
-const { t } = useI18n()
-
-const toast = useToast()
 
 const gameStore = useGameStore()
 
@@ -27,7 +21,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
   <!-- 先選好柱 -->
   <div v-show="!gameStore.hasCurrentPillar" class="flex flex-col gap-4 p-2.5">
     <MobileXingpengPillarPicker
-      v-for="n in 8"
+      v-for="n in ZHUPENG_PILLAR_COUNT"
       :key="n"
       :index="n - 1"
       @click="gameStore.setCurrentPillarIndex(n - 1)"

@@ -1,4 +1,4 @@
-import type { GameTypeId, DetailPlayType, XingpengBetCountType } from '@/types'
+import type { GameTypeId, DetailPlayType } from '@/types'
 import { QiuseTypes } from '@/types'
 
 export const localStorageKeys = {
@@ -14,6 +14,8 @@ export const playIdMap = {
 export const DEFAULT_NUMBERS_COUNT = 49
 
 export const ZHENGMA_BALLS_COUNT = 6
+
+export const ZHUPENG_PILLAR_COUNT = 10
 
 export const zodiacSets = {
   dragon: new Set([1, 13, 25, 37, 49]),

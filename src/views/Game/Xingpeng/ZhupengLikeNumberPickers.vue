@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
+import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 import XingpengPillarPicker from './XingpengPillarPicker.vue'
@@ -74,9 +75,8 @@ const handleClearNumberPickers = () => {
 
     <div class="flex min-w-[595px] gap-[5px]">
       <template v-if="gameStore.isZhupeng">
-        <!-- 固定 10 柱 -->
         <XingpengPillarPicker
-          v-for="n in 10"
+          v-for="n in ZHUPENG_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
           class="min-w-[55px]"
