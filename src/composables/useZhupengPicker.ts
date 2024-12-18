@@ -46,12 +46,10 @@ export const useZhupengPicker = () => {
     currentPillarIndex.value = undefined
   }
 
-  /** 選擇球柱，並回傳是否成功 */
   const setCurrentPillarIndex = (pillarIndex: number) => {
     // 若前面有球柱為空則無法切換
-    if (hasEmptyPillarInRange(pillarIndex)) return false
+    if (hasEmptyPillarInRange(pillarIndex)) return
     currentPillarIndex.value = pillarIndex
-    return true
   }
 
   const isSamePillarNumbers = (numbers: number[], pillarIndex = currentPillarIndex.value) => {

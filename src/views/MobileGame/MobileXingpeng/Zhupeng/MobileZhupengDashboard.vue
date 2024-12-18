@@ -67,6 +67,15 @@ const handleBetNumpadUpdate = (value: string) => {
 }
 
 const openBetBottomModal = () => {
+  if (!gameStore.isPillarsContinuous) {
+    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(8) + 1
+    toast.error(
+      t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${firstEmptyPillar}`) }),
+      { closeButton: h('img', { src: toastCloseIcon }) },
+    )
+    return
+  }
+
   betBottomModalOpen.value = true
   focusBetType(activeBetTypes[0])
 }

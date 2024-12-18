@@ -22,22 +22,16 @@ const gridCellsStyle = computed<StyleValue>(() => {
     gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))`,
   }
 })
-
-const pickPillar = (index: number) => {
-  const success = gameStore.setCurrentPillarIndex(index)
-  if (!success) {
-    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(8) + 1
-    toast.error(
-      t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${firstEmptyPillar}`) }),
-      { closeButton: h('img', { src: toastCloseIcon }) },
-    )
-  }
-}
 </script>
 <template>
   <!-- 先選好柱 -->
   <div v-show="!gameStore.hasCurrentPillar" class="flex flex-col gap-4 p-2.5">
-    <MobileXingpengPillarPicker v-for="n in 8" :key="n" :index="n - 1" @click="pickPillar(n - 1)" />
+    <MobileXingpengPillarPicker
+      v-for="n in 8"
+      :key="n"
+      :index="n - 1"
+      @click="gameStore.setCurrentPillarIndex(n - 1)"
+    />
   </div>
 
   <!-- 再選球 -->
