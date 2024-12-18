@@ -277,7 +277,8 @@
     "betSuccess": "下注成功",
     "number": "第",
     "zhengmaTitle": "球 - 雙面",
-    "reselectPillar": "第{pillar}柱沒選號，請重新選定！"
+    "reselectPillar": "第{pillar}柱沒選號，請重新選定！",
+    "numberOfBall": "第 {number} 球"
   },
   "xingpengNav": {
     "express": "快選"
