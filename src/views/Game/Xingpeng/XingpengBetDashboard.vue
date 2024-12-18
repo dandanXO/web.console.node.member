@@ -6,6 +6,7 @@ import { ref, onMounted, onBeforeMount, computed } from 'vue'
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode, type XingpengBetCountType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
+import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions/'
@@ -42,8 +43,7 @@ const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
 })
 
 const selectedNumberCount = computed(() => {
-  if (gameStore.isZhupengLike)
-    return Object.values(gameStore.numberPillarMap).filter((p) => p !== undefined).length
+  if (gameStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
 
   return gameStore.selectedNumbersSet.size
 })
@@ -112,7 +112,7 @@ onMounted(() => {
       </div>
 
       <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList v-for="n in 10" :key="n" :index="n - 1" />
+        <ZhupengLikeSelectedNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
       </div>
 
       <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">

@@ -17,10 +17,26 @@ const gameStore = useGameStore()
 // TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
-const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
+const isSelected = computed<boolean>(() => {
+  if (gameStore.isZhupeng) {
+    return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
+  } else {
+    return gameStore.selectedNumbersSet.has(props.number)
+  }
+})
 
 const isLocked = computed<boolean>(() => {
   return false // !gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
+})
+
+const isDisabled = computed<boolean>(() => {
+  if (gameStore.isZhupeng) {
+    const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
+    const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
+    return hasPillarIndex && !isPillarNumber
+  }
+
+  return false
 })
 
 // TODO: 從後端取得被特殊標記的球號
@@ -55,12 +71,15 @@ const ballClass = computed(() => {
 })
 
 const rateClass = computed(() => {
-  return ['text-wave-blue']
-  // return [rateTextColor.value, { '!bg-txt-attention-disable ': isLocked.value }]
+  return ['text-wave-blue', { '!bg-txt-attention-disable ': isDisabled.value }]
 })
 
 const handleToggleNumber = (idx: number) => {
-  gameStore.toggleSelectedNumber(idx)
+  if (gameStore.isZhupeng) {
+    gameStore.togglePillarNumber(idx)
+  } else {
+    gameStore.toggleSelectedNumber(idx)
+  }
 }
 </script>
 

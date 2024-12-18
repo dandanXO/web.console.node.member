@@ -276,7 +276,8 @@
     "betFailed": "下注失敗",
     "betSuccess": "下注成功",
     "number": "第",
-    "zhengmaTitle": "球 - 雙面"
+    "zhengmaTitle": "球 - 雙面",
+    "reselectPillar": "第{pillar}柱沒選號，請重新選定！"
   },
   "xingpengNav": {
     "express": "快選"
@@ -337,7 +338,8 @@
     "selectTotally": "共選了",
     "ball": "球",
     "bet": "注",
-    "confirmToSubmit": "確認送出"
+    "confirmToSubmit": "確認送出",
+    "confirmToAddPillar": "確認加柱"
   },
   "mobileModal": {
     "clear": "清除",
@@ -388,5 +390,17 @@
     "even": "雙",
     "tesan": "特三",
     "taihao": "台號"
+  },
+  "number": {
+    "1": "一",
+    "2": "二",
+    "3": "三",
+    "4": "四",
+    "5": "五",
+    "6": "六",
+    "7": "七",
+    "8": "八",
+    "9": "九",
+    "10": "十"
   }
 }

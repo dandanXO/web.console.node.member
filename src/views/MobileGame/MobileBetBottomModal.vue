@@ -30,9 +30,9 @@ const betAmount = computed(() => props.amount ?? gameStore.numberPickerTotalBetU
       <slot name="subtitle" />
     </template>
 
-    <slot name="bet-number-list" />
-
     <div class="flex-1 overflow-y-auto bg-white">
+      <slot name="bet-number-list" />
+
       <!-- 每個玩法呈現不同的下注輸入 -->
       <slot name="bet-input-list" />
     </div>

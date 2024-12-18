@@ -1,15 +1,29 @@
 import { computed, ref } from 'vue'
 
 export const useZhupengPicker = () => {
-  const currentPillarIndex = ref(0)
+  const currentPillarIndex = ref<number>()
+
+  const hasCurrentPillar = computed(() => currentPillarIndex.value !== undefined)
 
   // 以球號為 key，標記其柱號 (使用 map 快速 toggle)
   const numberPillarMap = ref<Record<string, number>>({})
 
-  const getPillarNumbers = (pillarIndex: number) => {
+  const selectedPillarNumbers = computed(() =>
+    Object.values(numberPillarMap.value).filter((p) => p !== undefined),
+  )
+
+  const getPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
+    if (pillarIndex === undefined) return []
+
     const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
     const selectedNumbers = pillarEntries.map(([n]) => Number(n))
     return Array.from(selectedNumbers).sort((a, b) => a - b)
+  }
+
+  const getFirstEmptyPillarIndex = (maxPillarIndex: number) => {
+    for (let i = 0; i < maxPillarIndex; i++) {
+      if (getPillarNumbers(i).length === 0) return i
+    }
   }
 
   const hasEmptyPillarInRange = (pillarIndex: number) => {
@@ -28,6 +42,10 @@ export const useZhupengPicker = () => {
     return !hasEmptyPillarInRange(biggestPillarIndex)
   })
 
+  const resetCurrentPillarIndex = () => {
+    currentPillarIndex.value = undefined
+  }
+
   const setCurrentPillarIndex = (pillarIndex: number) => {
     // 若前面有球柱為空則無法切換
     if (hasEmptyPillarInRange(pillarIndex)) return
@@ -35,6 +53,8 @@ export const useZhupengPicker = () => {
   }
 
   const isSamePillarNumbers = (numbers: number[], pillarIndex = currentPillarIndex.value) => {
+    if (pillarIndex === undefined) return false
+
     const newNumbersSet = new Set(numbers)
     const currentNumbers = getPillarNumbers(pillarIndex)
     const currentNumbersSet = new Set(currentNumbers)
@@ -45,6 +65,8 @@ export const useZhupengPicker = () => {
   }
 
   const togglePillarNumber = (number: number, pillarIndex = currentPillarIndex.value) => {
+    if (pillarIndex === undefined) return
+
     // 如果球號沒有柱號就新增
     if (numberPillarMap.value[number] === undefined) numberPillarMap.value[number] = pillarIndex
     // 如果球號有當前柱號就刪除
@@ -53,6 +75,8 @@ export const useZhupengPicker = () => {
   }
 
   const addPillarNumbers = (numbers: number[], pillarIndex = currentPillarIndex.value) => {
+    if (pillarIndex === undefined) return
+
     numbers.forEach((num) => {
       // 如果球號沒有柱號就新增
       if (numberPillarMap.value[num] === undefined) numberPillarMap.value[num] = pillarIndex
@@ -60,6 +84,8 @@ export const useZhupengPicker = () => {
   }
 
   const clearPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
+    if (pillarIndex === undefined) return
+
     const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
     pillarEntries.forEach(([n]) => delete numberPillarMap.value[n])
   }
@@ -70,10 +96,14 @@ export const useZhupengPicker = () => {
 
   return {
     currentPillarIndex,
+    hasCurrentPillar,
     numberPillarMap,
+    selectedPillarNumbers,
     isPillarsContinuous,
     getPillarNumbers,
+    getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,
+    resetCurrentPillarIndex,
     setCurrentPillarIndex,
     isSamePillarNumbers,
     togglePillarNumber,

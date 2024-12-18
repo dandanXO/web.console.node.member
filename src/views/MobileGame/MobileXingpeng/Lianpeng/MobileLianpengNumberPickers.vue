@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import MobileXingpengNumberPicker from './MobileXingpengNumberPicker.vue'
+import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
