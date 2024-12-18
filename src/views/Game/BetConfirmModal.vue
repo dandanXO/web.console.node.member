@@ -52,6 +52,10 @@ defineExpose({ showModal, close })
     >
       <div class="text-txt-card-title text-[14px] font-[700]">
         {{ $t(`play.${slip.play_id}`) }}
+
+        <span v-if="gameStore.currentPlayId === 'ZHENGMA'">
+          - {{ $t('shuangmianDashboard.numberOfBall', { number: gameStore.zhengmaBallIndex }) }}
+        </span>
       </div>
 
       <div class="grid w-full grid-cols-2 content-between items-center justify-between">
