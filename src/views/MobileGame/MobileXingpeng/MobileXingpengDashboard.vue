@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 import MobileLianpengDashboard from './Lianpeng/MobileLianpengDashboard.vue'
 import MobileZhupengDashboard from './Zhupeng/MobileZhupengDashboard.vue'
 import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
@@ -11,14 +12,16 @@ const gameStore = useGameStore()
 
 const subPlayPickerModalOpen = ref(false)
 
-const expressPickerPanelOpen = ref(false)
+const expressPickerOpen = ref(false)
 </script>
 
 <template>
   <MobileXingpengNavbar
     @open-sub-play-picker-modal="subPlayPickerModalOpen = true"
-    @open-express-picker-panel="expressPickerPanelOpen = true"
+    @toggle-express-picker="expressPickerOpen = !expressPickerOpen"
   />
+
+  <MobileExpressPicker v-model="expressPickerOpen" />
 
   <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 

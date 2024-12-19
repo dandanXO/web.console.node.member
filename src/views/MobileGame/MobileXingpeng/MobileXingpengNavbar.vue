@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
 
-defineEmits(['openSubPlayPickerModal', 'openExpressPickerPanel'])
+defineEmits(['openSubPlayPickerModal', 'toggleExpressPicker'])
 
 const gameStore = useGameStore()
 </script>
@@ -23,8 +23,10 @@ const gameStore = useGameStore()
     </a>
 
     <a
+      v-if="gameStore.isLianpeng || gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[29px] min-w-[100px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
+      @click="$emit('toggleExpressPicker')"
     >
       <span>{{ $t('xingpengNav.express') }}</span>
       <img class="mt-px h-4 w-4" src="@/assets/images/expand-icon.svg" />
