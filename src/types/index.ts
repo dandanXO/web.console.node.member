@@ -455,6 +455,13 @@ export enum QuickSelectionType {
   small = 'small',
 }
 
+export enum SumSelectionType {
+  sumOdd = 'sumOdd',
+  sumEven = 'sumEven',
+  sumBig = 'sumBig',
+  sumSmall = 'sumSmall',
+}
+
 export enum QiuseColors {
   red = QuickSelectionType.red,
   blue = QuickSelectionType.blue,
