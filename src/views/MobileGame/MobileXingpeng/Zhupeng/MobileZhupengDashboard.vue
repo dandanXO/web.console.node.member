@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, ref } from 'vue'
+import { computed, h, onMounted, onBeforeUnmount, ref } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -169,6 +169,10 @@ onMounted(() => {
   bindEvents()
   gameStore.clearAllPillarsNumbers()
   gameStore.xingpengAmountBetsMap.clear()
+})
+
+onBeforeUnmount(() => {
+  gameStore.resetCurrentPillarIndex()
 })
 </script>
 

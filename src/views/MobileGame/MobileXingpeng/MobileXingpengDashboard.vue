@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import MobileExpressPicker from '../MobileExpressPicker.vue'
@@ -13,6 +13,10 @@ const gameStore = useGameStore()
 const subPlayPickerModalOpen = ref(false)
 
 const expressPickerOpen = ref(false)
+
+const expressPickerShow = computed(() => {
+  return gameStore.isZhupeng ? gameStore.hasCurrentPillar : true
+})
 </script>
 
 <template>
@@ -21,7 +25,12 @@ const expressPickerOpen = ref(false)
     @toggle-express-picker="expressPickerOpen = !expressPickerOpen"
   />
 
-  <MobileExpressPicker v-model="expressPickerOpen" />
+  <div v-show="expressPickerShow">
+    <MobileExpressPicker
+      :model-value="expressPickerOpen"
+      @update:model-value="expressPickerOpen = $event"
+    />
+  </div>
 
   <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 

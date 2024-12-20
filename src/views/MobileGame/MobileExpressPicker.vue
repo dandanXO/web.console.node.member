@@ -1,24 +1,101 @@
 <script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { QuickSelectionType, ZodiacType } from '@/types'
+
 const open = defineModel({ default: false })
 
+const pickerRef = ref<HTMLElement | null>(null)
+
+const height = ref()
+
 const tensCount = 5
+
+const onesCount = 10
+
+const zodiacList = Object.keys(ZodiacType)
+
+const quickSelectionList = Object.keys(QuickSelectionType)
+
+const getQuickSelectClasses = (selectType: QuickSelectionType) => {
+  if (selectType === QuickSelectionType.red) {
+    return 'text-wave-red hover:bg-wave-red hover:text-white'
+  } else if (selectType === QuickSelectionType.blue) {
+    return 'text-wave-blue hover:bg-wave-blue hover:text-white'
+  } else if (selectType === QuickSelectionType.green) {
+    return 'text-wave-green hover:bg-wave-green hover:text-white'
+  } else {
+    return 'hover:bg-main-700 hover:text-white'
+  }
+}
+
+onMounted(() => {
+  pickerRef.value.style.display = 'block'
+  height.value = pickerRef.value?.offsetHeight + 'px'
+  pickerRef.value.style.display = 'none'
+})
 </script>
 
 <template>
   <Transition name="slide-down">
     <div
       v-show="open"
+      ref="pickerRef"
       class="bg-[#E6E6E6] font-noto-sans-tc text-sm font-medium text-txt-card-base"
     >
       <div class="flex items-center gap-2 px-1.5 py-1">
         <div class="flex min-w-11 items-center justify-center">頭數</div>
 
-        <div
-          class="flex h-9 flex-1 items-center justify-center rounded-lg bg-bw-200 px-3 py-2 hover:bg-main-700 hover:text-white"
-          v-for="n in tensCount"
-          :key="n"
-        >
-          {{ n }}
+        <div class="grid flex-1 grid-cols-5 gap-2">
+          <div
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 hover:bg-main-700 hover:text-white"
+            v-for="n in tensCount"
+            :key="n"
+          >
+            {{ n - 1 }}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 px-1.5 py-1">
+        <div class="flex min-w-11 items-center justify-center">尾數</div>
+
+        <div class="grid flex-1 grid-cols-5 gap-2">
+          <div
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 hover:bg-main-700 hover:text-white"
+            v-for="n in onesCount"
+            :key="n"
+          >
+            {{ n - 1 }}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 px-1.5 py-1">
+        <div class="flex min-w-11 items-center justify-center">生肖</div>
+
+        <div class="grid flex-1 grid-cols-6 gap-2">
+          <div
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 hover:bg-main-700 hover:text-white"
+            v-for="item in zodiacList"
+            :key="item"
+          >
+            {{ $t(`zodiac.${item}`) }}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 px-1.5 py-1">
+        <div class="flex min-w-11 items-center justify-center">快速</div>
+
+        <div class="grid flex-1 grid-cols-4 gap-2">
+          <div
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200"
+            :class="getQuickSelectClasses(item as QuickSelectionType)"
+            v-for="item in quickSelectionList"
+            :key="item"
+          >
+            {{ $t(`mobileExpressPicker.${item}`) }}
+          </div>
         </div>
       </div>
     </div>
@@ -28,13 +105,13 @@ const tensCount = 5
 <style scoped>
 .slide-down-enter-active,
 .slide-down-leave-active {
-  transition: max-height 0.5s;
+  transition: max-height 0.3s ease-out;
 }
 
 .slide-down-enter-to,
 .slide-down-leave-from {
   overflow: hidden;
-  max-height: 400px;
+  max-height: v-bind(height);
 }
 
 .slide-down-enter-from,
