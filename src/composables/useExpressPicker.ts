@@ -3,7 +3,7 @@ import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
 import { qiuseSets, zodiacSets } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
-export const useNumbersFilters = () => {
+export const useExpressPicker = () => {
   const gameStore = useGameStore()
 
   const getNumbersByLine = (digit: number) => {
@@ -155,6 +155,42 @@ export const useNumbersFilters = () => {
     return arr
   }
 
+  const zhupengLikeQuickSelect = (arr: number[]) => {
+    if (gameStore.isSamePillarNumbers(arr)) {
+      gameStore.clearPillarNumbers()
+    } else {
+      gameStore.clearPillarNumbers()
+      gameStore.addPillarNumbers(arr)
+    }
+  }
+
+  const taihaoQuickSelect = (arr: number[]) => {
+    if (gameStore.hasSelectedNumbers(arr)) {
+      gameStore.clearSelectedNumbers(arr)
+    } else {
+      gameStore.addSelectedNumbers(arr)
+    }
+  }
+
+  const commonQuickSelect = (arr: number[]) => {
+    if (gameStore.isSameSelectedNumbers(arr)) {
+      gameStore.clearSelectedNumbers()
+    } else {
+      gameStore.clearSelectedNumbers()
+      gameStore.addSelectedNumbers(arr)
+    }
+  }
+
+  const quickSelect = (arr: number[]) => {
+    if (gameStore.currentPlayId === 'XINGPENG' && gameStore.isZhupengLike) {
+      zhupengLikeQuickSelect(arr)
+    } else if (gameStore.currentPlayId === 'TAIHAO') {
+      taihaoQuickSelect(arr)
+    } else {
+      commonQuickSelect(arr)
+    }
+  }
+
   return {
     getNumbersByLine,
     getNumbersByTens,
@@ -162,5 +198,6 @@ export const useNumbersFilters = () => {
     getNumbersByZodiac,
     getNumbersByQuickType,
     getNumbersBySumType,
+    quickSelect,
   }
 }

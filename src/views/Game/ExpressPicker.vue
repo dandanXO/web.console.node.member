@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, ZodiacType } from '@/types'
-import { useNumbersFilters } from '@/composables'
+import { useExpressPicker } from '@/composables'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 
 withDefaults(
@@ -25,13 +25,8 @@ const gameStore = useGameStore()
 const {
   updateNumberPickerBet,
   incrementSelectedNumbersBetUnits,
-  hasSelectedNumbers,
-  isSameSelectedNumbers,
-  clearSelectedNumbers,
+
   addSelectedNumbers,
-  isSamePillarNumbers,
-  addPillarNumbers,
-  clearPillarNumbers,
 } = gameStore
 
 const {
@@ -41,7 +36,6 @@ const {
   isOddsGame,
   currentGameNumbersCount,
   currentPlayId,
-  isZhupengLike,
 } = storeToRefs(gameStore)
 
 const {
@@ -51,7 +45,8 @@ const {
   getNumbersByZodiac,
   getNumbersByQuickType,
   getNumbersBySumType,
-} = useNumbersFilters()
+  quickSelect,
+} = useExpressPicker()
 
 const expressEnterNumber = ref()
 const expressEnterUnits = ref()
@@ -105,42 +100,6 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
     return 'text-wave-green hover:bg-wave-green'
   } else {
     return 'text-txt-card-base hover:bg-main-700'
-  }
-}
-
-const zhupengLikeQuickSelect = (arr: number[]) => {
-  if (isSamePillarNumbers(arr)) {
-    clearPillarNumbers()
-  } else {
-    clearPillarNumbers()
-    addPillarNumbers(arr)
-  }
-}
-
-const taihaoQuickSelect = (arr: number[]) => {
-  if (hasSelectedNumbers(arr)) {
-    clearSelectedNumbers(arr)
-  } else {
-    addSelectedNumbers(arr)
-  }
-}
-
-const commonQuickSelect = (arr: number[]) => {
-  if (isSameSelectedNumbers(arr)) {
-    clearSelectedNumbers()
-  } else {
-    clearSelectedNumbers()
-    addSelectedNumbers(arr)
-  }
-}
-
-const quickSelect = (arr: number[]) => {
-  if (currentPlayId.value === 'XINGPENG' && isZhupengLike.value) {
-    zhupengLikeQuickSelect(arr)
-  } else if (currentPlayId.value === 'TAIHAO') {
-    taihaoQuickSelect(arr)
-  } else {
-    commonQuickSelect(arr)
   }
 }
 

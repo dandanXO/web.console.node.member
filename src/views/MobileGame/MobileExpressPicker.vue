@@ -1,14 +1,26 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+
 import { QuickSelectionType, ZodiacType } from '@/types'
+import { useExpressPicker } from '@/composables'
 
 const open = defineModel({ default: false })
+
+const {
+  getNumbersByTens,
+  getNumbersByOnes,
+  getNumbersByZodiac,
+  getNumbersByQuickType,
+  quickSelect,
+} = useExpressPicker()
 
 const pickerRef = ref<HTMLElement | null>(null)
 
 const height = ref()
 
-const tensCount = 5
+const tensCount = computed(() => {
+  return currentPlayId.value === 'TAIHAO' ? 10 : 5
+})
 
 const onesCount = 10
 
@@ -18,14 +30,34 @@ const quickSelectionList = Object.keys(QuickSelectionType)
 
 const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   if (selectType === QuickSelectionType.red) {
-    return 'text-wave-red hover:bg-wave-red hover:text-white'
+    return 'text-wave-red active:bg-wave-red active:text-white'
   } else if (selectType === QuickSelectionType.blue) {
-    return 'text-wave-blue hover:bg-wave-blue hover:text-white'
+    return 'text-wave-blue active:bg-wave-blue active:text-white'
   } else if (selectType === QuickSelectionType.green) {
-    return 'text-wave-green hover:bg-wave-green hover:text-white'
+    return 'text-wave-green active:bg-wave-green active:text-white'
   } else {
-    return 'hover:bg-main-700 hover:text-white'
+    return 'active:bg-main-700 active:text-white'
   }
+}
+
+const handleAddTensDigitQuickSelection = (digit: number) => {
+  const arr = getNumbersByTens(digit)
+  quickSelect(arr)
+}
+
+const handleAddOnesDigitQuickSelection = (digit: number) => {
+  const arr = getNumbersByOnes(digit)
+  quickSelect(arr)
+}
+
+const handleAddZodiacSelection = (zodiac: ZodiacType) => {
+  const arr = getNumbersByZodiac(zodiac)
+  quickSelect(arr)
+}
+
+const handleAddQuickSelection = (type: QuickSelectionType) => {
+  const arr = getNumbersByQuickType(type)
+  quickSelect(arr)
 }
 
 onMounted(() => {
@@ -47,7 +79,8 @@ onMounted(() => {
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 hover:bg-main-700 hover:text-white"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddTensDigitQuickSelection(n - 1)"
             v-for="n in tensCount"
             :key="n"
           >
@@ -61,7 +94,8 @@ onMounted(() => {
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 hover:bg-main-700 hover:text-white"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddOnesDigitQuickSelection(n - 1)"
             v-for="n in onesCount"
             :key="n"
           >
@@ -75,7 +109,8 @@ onMounted(() => {
 
         <div class="grid flex-1 grid-cols-6 gap-2">
           <div
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 hover:bg-main-700 hover:text-white"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddZodiacSelection(item)"
             v-for="item in zodiacList"
             :key="item"
           >
@@ -91,6 +126,7 @@ onMounted(() => {
           <div
             class="flex h-9 items-center justify-center rounded-lg bg-bw-200"
             :class="getQuickSelectClasses(item as QuickSelectionType)"
+            @click="handleAddQuickSelection(item)"
             v-for="item in quickSelectionList"
             :key="item"
           >
