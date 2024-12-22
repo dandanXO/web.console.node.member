@@ -17,7 +17,6 @@ const hasMore = ref(true)
 const isLoading = ref(false)
 const loadingTarget = ref<HTMLDivElement | null>(null)
 
-// 创建观察器
 const observer = new IntersectionObserver(
   (entries) => {
     const target = entries[0]
@@ -31,7 +30,6 @@ const observer = new IntersectionObserver(
   },
 )
 
-// 加载下一页数据
 const loadNextPage = async () => {
   if (!gameStore.currentGameId || !gameStore.currentGameInfo?.span?.id) return
 
