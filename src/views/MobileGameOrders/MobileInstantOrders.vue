@@ -1,14 +1,97 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 
 import { SpanStatus } from '@/types'
 import { useI18n } from 'vue-i18n'
-import { useGameStore } from '@/stores'
+import { useGameStore, useSocketStore } from '@/stores'
 
 const gameStore = useGameStore()
+const socketStore = useSocketStore()
 const { t } = useI18n()
 
 const activeRowId = ref<string | undefined>(undefined)
+const orders = ref<Order[]>([])
+const currentPage = ref(1)
+const pageSize = 20
+const hasMore = ref(true)
+const isLoading = ref(false)
+const loadingTarget = ref<HTMLDivElement | null>(null)
+
+// 创建观察器
+const observer = new IntersectionObserver(
+  (entries) => {
+    const target = entries[0]
+    if (target.isIntersecting && hasMore.value && !isLoading.value) {
+      loadNextPage()
+    }
+  },
+  {
+    threshold: 0.1,
+    rootMargin: '100px',
+  },
+)
+
+// 加载下一页数据
+const loadNextPage = async () => {
+  if (!gameStore.currentGameId || !gameStore.currentGameInfo?.span?.id) return
+
+  isLoading.value = true
+
+  try {
+    socketStore.emit({
+      action: 'REQ.GET.game.span.orders',
+      data: {
+        route: {
+          game_id: gameStore.currentGameId,
+          span_id: gameStore.currentGameInfo.span.id,
+        },
+        query: {
+          page: currentPage.value,
+          size: pageSize,
+        },
+      },
+    })
+  } finally {
+    isLoading.value = false
+  }
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.GET.game.span.orders', (data) => {
+    if (data.err === 0 && data.msg?.orders) {
+      if (currentPage.value === 1) {
+        orders.value = data.msg.orders
+      } else {
+        orders.value = [...orders.value, ...data.msg.orders]
+      }
+
+      // 检查是否还有更多数据
+      if (data.msg.orders.length < pageSize) {
+        hasMore.value = false
+      } else {
+        currentPage.value++
+      }
+    }
+  })
+}
+
+watch(currentPage, () => {
+  loadNextPage()
+})
+
+onMounted(() => {
+  bindEvents()
+
+  loadNextPage()
+
+  if (loadingTarget.value) {
+    observer.observe(loadingTarget.value)
+  }
+})
+
+onUnmounted(() => {
+  observer.disconnect()
+})
 
 const handleRowClick = (index: string | undefined) => {
   if (activeRowId.value === index) {
@@ -90,7 +173,7 @@ const getOrderStatusText = (status: number) => {
         </thead>
 
         <tbody class="bg-[#494949] font-roboto text-[12px] text-white">
-          <template v-for="(order, index) in gameStore.gameOrders" :key="order.id">
+          <template v-for="(order, index) in orders" :key="order.id">
             <tr
               :class="{ 'bg-[#202020]': order.id === activeRowId }"
               class="border-b border-[#646464] bg-black/20"

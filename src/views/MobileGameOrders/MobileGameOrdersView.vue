@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
@@ -14,9 +14,6 @@ const gameStore = useGameStore()
 
 const currentOrderType = ref(0)
 const currentTab = ref<SpanStatus | 'ALL'>('ALL')
-const currentPage = ref(1) // 之後要串接WS
-const pageSize = ref(20) // 之後要串接WS
-const total = ref(50) // 之後要串接WS
 
 const updateGameData = () => {
   if (gameStore.currentGameId) {
@@ -25,24 +22,6 @@ const updateGameData = () => {
     // TODO: Redirect to lobby or show error when there's no gameId in url params
   }
 }
-
-watch(
-  [currentPage, currentTab, pageSize],
-  ([newCurrentPage, newActiveStatusTab, newPageSize]) => {
-    if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
-
-    gameStore.getOrdersFromWs({
-      page: newCurrentPage,
-      size: newPageSize,
-      gameId: gameStore.currentGameId,
-      spanId: gameStore.currentSpanInfo.id,
-      ...(newActiveStatusTab !== 'ALL' && { status: newActiveStatusTab }),
-    })
-  },
-  {
-    immediate: true,
-  },
-)
 
 onMounted(() => {
   updateGameData()
