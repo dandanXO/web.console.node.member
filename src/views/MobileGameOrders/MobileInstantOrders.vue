@@ -3,107 +3,12 @@ import { ref } from 'vue'
 
 import { SpanStatus } from '@/types'
 import { useI18n } from 'vue-i18n'
+import { useGameStore } from '@/stores'
 
+const gameStore = useGameStore()
 const { t } = useI18n()
 
 const activeRowId = ref<string | undefined>(undefined)
-
-const mockOrders = [
-  {
-    id: '1',
-    site_id: 'site1',
-    game_id: 'LOTTOSIX',
-    span_id: 'span1',
-    amount: '1234567890',
-    status: SpanStatus.created,
-    balance_after_created: '1234567890.00',
-    data: JSON.stringify({
-      game_id: 'LOTTOSIX',
-      span_id: 'A826372890',
-      slips: [
-        {
-          play_id: 'TEMA',
-          data: {
-            number: '23',
-            amount: '500',
-            odds: '0.78',
-          },
-        },
-      ],
-    }),
-  },
-  {
-    id: '2',
-    site_id: 'site1',
-    game_id: 'LOTTOSIX',
-    span_id: 'span2',
-    amount: '2000',
-    status: SpanStatus.closedAndRedeemed,
-    balance_after_created: '8000',
-    data: JSON.stringify({
-      game_id: 'LOTTOSIX',
-      span_id: 'A826372890',
-      slips: [
-        {
-          play_id: 'ZHENGMA',
-          data: {
-            number: '45',
-            amount: '1000',
-            odds: '0.95',
-          },
-        },
-        {
-          play_id: 'ZHENGMA',
-          data: {
-            number: '45',
-            amount: '1000',
-            odds: '0.95',
-          },
-        },
-        {
-          play_id: 'ZHENGMA',
-          data: {
-            number: '45',
-            amount: '1000',
-            odds: '0.95',
-          },
-        },
-        {
-          play_id: 'ZHENGMA',
-          data: {
-            number: '45',
-            amount: '1000',
-            odds: '0.95',
-          },
-        },
-        {
-          play_id: 'ZHENGMA',
-          data: {
-            number: '45',
-            amount: '1000',
-            odds: '0.95',
-          },
-        },
-        {
-          play_id: 'ZHENGMA',
-          data: {
-            number: '45',
-            amount: '1000',
-            odds: '0.95',
-          },
-        },
-        {
-          play_id: 'ZHENGMA',
-          data: {
-            number: '45',
-            amount: '1000',
-            odds: '0.95',
-          },
-        },
-      ],
-    }),
-  },
-]
 
 const handleRowClick = (index: string | undefined) => {
   if (activeRowId.value === index) {
@@ -185,7 +90,7 @@ const getOrderStatusText = (status: number) => {
         </thead>
 
         <tbody class="bg-[#494949] font-roboto text-[12px] text-white">
-          <template v-for="(order, index) in mockOrders" :key="order.id">
+          <template v-for="(order, index) in gameStore.gameOrders" :key="order.id">
             <tr
               :class="{ 'bg-[#202020]': order.id === activeRowId }"
               class="border-b border-[#646464] bg-black/20"
@@ -197,11 +102,11 @@ const getOrderStatusText = (status: number) => {
               <td class="min-w-[176px] px-[5px] py-[8px]">
                 <div class="flex items-center">
                   <div class="font-roboto font-bold">
-                    {{ parseOrderData(order.data)?.span_id }}
+                    {{ order.id?.slice(0, 10) }}
                     <span
                       class="ml-[10px] font-roboto text-[11px] font-normal leading-[18px] text-wave-red"
                     >
-                      {{ getOrderStatusText(order.status) }}
+                      {{ getOrderStatusText(order.status as SpanStatus) }}
                     </span>
                   </div>
                 </div>
@@ -231,9 +136,9 @@ const getOrderStatusText = (status: number) => {
                   <div class="flex flex-col">
                     <div class="flex justify-between py-[5px]">
                       <div class="font-noto-sans-tc text-[12px] text-white">
-                        {{ $t(`games.${parseOrderData(order.data)?.game_id}`) }}
+                        {{ $t(`games.${parseOrderData(order.data)?.game_id || 'LOTTOSIX'}`) }}
                         <span class="font-roboto font-[700] text-[#FFF7CD]">
-                          {{ parseOrderData(order.data)?.span_id }}
+                          {{ parseOrderData(order.data)?.span_id || 'LH20241224' }}
                           {{ $t('gameOrders.period') }}
                         </span>
                       </div>
@@ -242,17 +147,26 @@ const getOrderStatusText = (status: number) => {
 
                     <div class="text-bw-100">
                       <div class="flex justify-start">
-                        {{ $t(`play.${parseOrderData(order.data)?.slips[0]?.play_id}`) }}
+                        {{ $t(`play.${parseOrderData(order.data)[0]?.play_id}`) }}
                       </div>
                       <div class="inline-grid w-full grid-cols-3 py-[5px]">
                         <div
-                          v-for="(slip, slipIndex) in parseOrderData(order.data)?.slips"
+                          v-for="(slip, slipIndex) in parseOrderData(order.data)"
                           :key="slipIndex"
                           class="flex items-center"
                         >
                           <div class="whitespace-nowrap font-roboto text-[12px] font-semibold">
-                            <span class="text-txt-plateB">{{ slip.data?.number }}</span>
-                            @ <span class="text-wave-red">{{ slip.data?.odds || '' }}</span>
+                            <span class="text-txt-plateB">{{
+                              slip.play_id === 'QIUSE'
+                                ? $t(`qiuse.${slip.data?.target}`)
+                                : slip.data?.number
+                            }}</span>
+                            @
+                            <span class="text-wave-red">{{
+                              slip.play_id === 'QIUSE'
+                                ? $t(`qiuse.${slip.data?.symbol}`)
+                                : slip.data?.odds || ''
+                            }}</span>
                             <span class="text-white"> ${{ slip.data?.amount }}</span>
                           </div>
                         </div>
@@ -261,7 +175,7 @@ const getOrderStatusText = (status: number) => {
                     <div class="pt-[5px] font-[700] text-[#E4D37B]">
                       {{
                         $t('gameOrders.totalBetsCount', {
-                          count: parseOrderData(order.data)?.slips.length,
+                          count: parseOrderData(order.data)?.length,
                         })
                       }}
                     </div>
