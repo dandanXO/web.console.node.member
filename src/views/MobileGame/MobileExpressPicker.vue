@@ -145,7 +145,7 @@ onMounted(() => {
 <style scoped>
 .slide-down-enter-active,
 .slide-down-leave-active {
-  transition: max-height 0.3s ease-out;
+  transition: max-height 0.2s ease-out;
 }
 
 .slide-down-enter-to,
