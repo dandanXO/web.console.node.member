@@ -292,7 +292,7 @@ const handleAddUnitsButtonClick = () => {
           v-for="item in sumSelectionList"
           :key="item"
           class="flex h-[30px] w-fit cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
-          @click="handleAddSumSelection(item)"
+          @click="handleAddSumSelection(item as SumSelectionType)"
         >
           {{ $t(`expressPicker.${item}`) }}
         </div>

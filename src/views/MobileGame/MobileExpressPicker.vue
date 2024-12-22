@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 
+import { useGameStore } from '@/stores'
 import { QuickSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 
 const open = defineModel({ default: false })
+
+const gameStore = useGameStore()
 
 const {
   getNumbersByTens,
@@ -19,14 +22,14 @@ const pickerRef = ref<HTMLElement | null>(null)
 const height = ref()
 
 const tensCount = computed(() => {
-  return currentPlayId.value === 'TAIHAO' ? 10 : 5
+  return gameStore.currentPlayId === 'TAIHAO' ? 10 : 5
 })
 
 const onesCount = 10
 
-const zodiacList = Object.keys(ZodiacType)
+const zodiacList = Object.keys(ZodiacType) as ZodiacType[]
 
-const quickSelectionList = Object.keys(QuickSelectionType)
+const quickSelectionList = Object.keys(QuickSelectionType) as QuickSelectionType[]
 
 const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   if (selectType === QuickSelectionType.red) {
@@ -61,8 +64,9 @@ const handleAddQuickSelection = (type: QuickSelectionType) => {
 }
 
 onMounted(() => {
+  if (!pickerRef.value) return
   pickerRef.value.style.display = 'block'
-  height.value = pickerRef.value?.offsetHeight + 'px'
+  height.value = pickerRef.value.offsetHeight + 'px'
   pickerRef.value.style.display = 'none'
 })
 </script>
@@ -79,10 +83,10 @@ onMounted(() => {
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
-            @click="handleAddTensDigitQuickSelection(n - 1)"
             v-for="n in tensCount"
             :key="n"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddTensDigitQuickSelection(n - 1)"
           >
             {{ n - 1 }}
           </div>
@@ -94,10 +98,10 @@ onMounted(() => {
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
-            @click="handleAddOnesDigitQuickSelection(n - 1)"
             v-for="n in onesCount"
             :key="n"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddOnesDigitQuickSelection(n - 1)"
           >
             {{ n - 1 }}
           </div>
@@ -109,10 +113,10 @@ onMounted(() => {
 
         <div class="grid flex-1 grid-cols-6 gap-2">
           <div
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
-            @click="handleAddZodiacSelection(item)"
             v-for="item in zodiacList"
             :key="item"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddZodiacSelection(item)"
           >
             {{ $t(`zodiac.${item}`) }}
           </div>
@@ -124,11 +128,11 @@ onMounted(() => {
 
         <div class="grid flex-1 grid-cols-4 gap-2">
           <div
+            v-for="item in quickSelectionList"
+            :key="item"
             class="flex h-9 items-center justify-center rounded-lg bg-bw-200"
             :class="getQuickSelectClasses(item as QuickSelectionType)"
             @click="handleAddQuickSelection(item)"
-            v-for="item in quickSelectionList"
-            :key="item"
           >
             {{ $t(`mobileExpressPicker.${item}`) }}
           </div>

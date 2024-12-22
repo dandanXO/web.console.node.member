@@ -24,6 +24,7 @@ export const useZhupengPicker = () => {
     for (let i = 0; i < maxPillarIndex; i++) {
       if (getPillarNumbers(i).length === 0) return i
     }
+    return -1
   }
 
   const hasEmptyPillarInRange = (pillarIndex: number) => {

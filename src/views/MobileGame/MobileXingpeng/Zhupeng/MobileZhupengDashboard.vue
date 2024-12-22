@@ -69,11 +69,11 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!gameStore.isPillarsContinuous) {
-    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT) + 1
-    toast.error(
-      t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${firstEmptyPillar}`) }),
-      { closeButton: h('img', { src: toastCloseIcon }) },
-    )
+    const index = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT)
+    if (index < 0) return
+    toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
+      closeButton: h('img', { src: toastCloseIcon }),
+    })
     return
   }
 
