@@ -17,7 +17,7 @@ import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
 import MobileShuangxingLianzhupengPillarNumberList from './MobileShuangxingLianzhupengPillarNumberList.vue'
 import MobileShuangxingLianzhupengNumberPickers from './MobileShuangxingLianzhupengNumberPickers.vue'
 
-const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
+const activeBetTypes: XingpengBetCountType[] = ['3XING']
 
 const { t } = useI18n()
 
@@ -62,6 +62,11 @@ const handleBetNumpadUpdate = (value: string) => {
       }),
     )
   }
+}
+
+const openBetBottomModal = () => {
+  betBottomModalOpen.value = true
+  focusBetType(activeBetTypes[0])
 }
 
 const clearBetBottomModal = () => {
@@ -160,7 +165,23 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <MobileShuangxingLianzhupengNumberPickers />
+  <div
+    :class="{
+      'pb-16': gameStore.hasCurrentPillar || gameStore.selectedPillarNumbers.length,
+      'h-[calc(100%-64px)]': !gameStore.hasCurrentPillar,
+    }"
+  >
+    <MobileShuangxingLianzhupengNumberPickers />
+  </div>
+
+  <MobileBetBottomSheet
+    :open="!!gameStore.selectedPillarNumbers.length"
+    :number-count="gameStore.selectedPillarNumbers.length"
+    :disable-clear="gameStore.selectedPillarNumbers.length === 0"
+    :show-confirm="gameStore.selectedPillarNumbers.length > 0"
+    @clear="gameStore.clearAllPillarsNumbers()"
+    @confirm="openBetBottomModal()"
+  />
 
   <MobileBetBottomSheet
     :open="gameStore.hasCurrentPillar"

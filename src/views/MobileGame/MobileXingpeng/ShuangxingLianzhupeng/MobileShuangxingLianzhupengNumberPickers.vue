@@ -18,15 +18,13 @@ const gridCellsStyle = computed<StyleValue>(() => {
 </script>
 <template>
   <!-- 先選好柱 -->
-  <div
-    v-show="!gameStore.hasCurrentPillar"
-    class="flex h-[calc(100%-64px)] items-center gap-2.5 p-2.5"
-  >
+  <div v-show="!gameStore.hasCurrentPillar" class="flex h-full items-center gap-2.5 p-2.5">
     <MobileXingpengPillarPicker
       vertical
       class="h-full flex-1"
       :index="0"
       :title="$t('xingpengPillarPicker.lian2xing')"
+      @click="gameStore.setCurrentPillarIndex(0)"
     />
     <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
     <MobileXingpengPillarPicker
@@ -34,6 +32,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       class="h-full flex-1"
       :index="1"
       :title="$t('xingpengPillarPicker.zhu3xing')"
+      @click="gameStore.setCurrentPillarIndex(1)"
     />
   </div>
 

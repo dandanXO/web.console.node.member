@@ -30,10 +30,15 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
     <div
       v-if="selectedNumbers.length"
       class="flex flex-1 flex-wrap gap-y-3 p-3 font-arial text-[16px] font-bold leading-4 text-white"
+      :class="{ 'content-start gap-x-2.5': vertical }"
     >
-      <div v-for="(number, idx) in selectedNumbers" :key="number">
+      <div
+        :class="{ 'min-w-[18px] text-center': vertical }"
+        v-for="(number, idx) in selectedNumbers"
+        :key="number"
+      >
         <span>{{ padLeadingZero(number, 2) }}</span>
-        <span v-if="idx < selectedNumbers.length - 1" class="mr-1">,</span>
+        <span v-if="!vertical && idx < selectedNumbers.length - 1" class="mr-1">,</span>
       </div>
     </div>
 
