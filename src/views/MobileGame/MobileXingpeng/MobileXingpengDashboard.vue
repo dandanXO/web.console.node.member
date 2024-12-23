@@ -4,9 +4,7 @@ import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores'
 import MobileExpressPicker from '../MobileExpressPicker.vue'
 import MobileLianpengDashboard from './Lianpeng/MobileLianpengDashboard.vue'
-import MobileZhupengDashboard from './Zhupeng/MobileZhupengDashboard.vue'
-import MobileShuangxingLianzhupengDashboard from './ShuangxingLianzhupeng/MobileShuangxingLianzhupengDashboard.vue'
-import MobileShuanglianpengDashboard from './Shuanglianpeng/MobileShuanglianpengDashboard.vue'
+import MobileZhupengLikeDashboard from './ZhupengLike/MobileZhupengLikeDashboard.vue'
 import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
 import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal.vue'
 
@@ -37,7 +35,5 @@ const expressPickerShow = computed(() => {
   <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
   <MobileLianpengDashboard v-if="gameStore.isLianpeng" />
-  <MobileZhupengDashboard v-else-if="gameStore.isZhupeng" />
-  <MobileShuangxingLianzhupengDashboard v-else-if="gameStore.isShuangxingLianzhupeng" />
-  <MobileShuanglianpengDashboard v-else-if="gameStore.isShuanglianpeng" />
+  <MobileZhupengLikeDashboard v-else-if="gameStore.isZhupengLike" />
 </template>
