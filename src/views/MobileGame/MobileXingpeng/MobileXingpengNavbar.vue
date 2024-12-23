@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
 
-defineProps<{ expressPickerOpen: boolean }>()
+defineEmits(['openSubPlayPickerModal'])
 
-defineEmits(['openSubPlayPickerModal', 'toggleExpressPicker'])
+const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
 
 const gameStore = useGameStore()
 </script>
@@ -33,7 +33,7 @@ const gameStore = useGameStore()
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           !expressPickerOpen,
       }"
-      @click="$emit('toggleExpressPicker')"
+      @click="expressPickerOpen = false"
     >
       <span>{{ $t('xingpengNav.numbers') }}</span>
     </a>
@@ -48,7 +48,7 @@ const gameStore = useGameStore()
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           expressPickerOpen,
       }"
-      @click="$emit('toggleExpressPicker')"
+      @click="expressPickerOpen = true"
     >
       <span>{{ $t('xingpengNav.express') }}</span>
       <img

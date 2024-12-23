@@ -21,9 +21,8 @@ const expressPickerShow = computed(() => {
 
 <template>
   <MobileXingpengNavbar
-    :express-picker-open="expressPickerOpen"
+    v-model:express-picker-open="expressPickerOpen"
     @open-sub-play-picker-modal="subPlayPickerModalOpen = true"
-    @toggle-express-picker="expressPickerOpen = !expressPickerOpen"
   />
 
   <div v-show="expressPickerShow">
