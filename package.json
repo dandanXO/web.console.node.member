@@ -62,6 +62,7 @@
     ]
   },
   "simple-git-hooks": {
-    "pre-commit": "npx lint-staged & npm run type-check"
+    "pre-commit": "npx lint-staged",
+    "pre-push": "npm run type-check"
   }
 }
