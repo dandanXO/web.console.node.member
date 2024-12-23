@@ -18,9 +18,23 @@ const gridCellsStyle = computed<StyleValue>(() => {
 </script>
 <template>
   <!-- 先選好柱 -->
-  <div v-show="!gameStore.hasCurrentPillar" class="flex flex-col gap-4 p-2.5">
-    <MobileXingpengPillarPicker :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
-    <MobileXingpengPillarPicker :index="1" :title="$t('xingpengPillarPicker.zhu3xing')" />
+  <div
+    v-show="!gameStore.hasCurrentPillar"
+    class="flex h-[calc(100%-64px)] items-center gap-2.5 p-2.5"
+  >
+    <MobileXingpengPillarPicker
+      vertical
+      class="h-full flex-1"
+      :index="0"
+      :title="$t('xingpengPillarPicker.lian2xing')"
+    />
+    <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
+    <MobileXingpengPillarPicker
+      vertical
+      class="h-full flex-1"
+      :index="1"
+      :title="$t('xingpengPillarPicker.zhu3xing')"
+    />
   </div>
 
   <!-- 再選球 -->

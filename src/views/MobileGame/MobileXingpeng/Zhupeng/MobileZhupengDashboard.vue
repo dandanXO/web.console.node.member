@@ -177,7 +177,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <MobileZhupengNumberPickers />
+  <div class="pb-24">
+    <MobileZhupengNumberPickers />
+  </div>
 
   <MobileBetBottomSheet
     :open="!gameStore.hasCurrentPillar"

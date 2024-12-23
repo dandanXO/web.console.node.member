@@ -37,8 +37,6 @@ const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
 const betBottomModalOpen = ref(false)
 
-const activeOdds = ref<XingpengBetCountType>('2XING')
-
 const focusedBetType = ref<XingpengBetCountType>()
 
 const focusedValue = computed(() => {
@@ -64,11 +62,6 @@ const handleBetNumpadUpdate = (value: string) => {
       }),
     )
   }
-}
-
-const openBetBottomModal = () => {
-  betBottomModalOpen.value = true
-  focusBetType(activeBetTypes[0])
 }
 
 const clearBetBottomModal = () => {
@@ -170,38 +163,12 @@ onBeforeUnmount(() => {
   <MobileShuangxingLianzhupengNumberPickers />
 
   <MobileBetBottomSheet
-    :open="!gameStore.hasCurrentPillar"
-    :number-count="gameStore.selectedPillarNumbers.length"
-    :disable-clear="gameStore.selectedPillarNumbers.length === 0"
-    :show-confirm="gameStore.selectedPillarNumbers.length > 0"
-    @clear="gameStore.clearAllPillarsNumbers()"
-    @confirm="openBetBottomModal()"
-  />
-
-  <MobileBetBottomSheet
     :open="gameStore.hasCurrentPillar"
     :number-count="gameStore.getPillarNumbers().length"
     :confirm-text="$t('mobileSheet.confirmToAddPillar')"
     @clear="gameStore.clearPillarNumbers()"
     @confirm="gameStore.resetCurrentPillarIndex()"
-  >
-    <template #prepend-show>
-      <div
-        v-show="gameStore.hasCurrentPillar"
-        class="flex items-center justify-between bg-[#494949] p-1.5"
-      >
-        <button
-          class="btn h-6 min-h-fit rounded-[100px] border-none px-[10px] py-[4px] text-[13px] font-[700] text-white"
-          :class="{ 'btn-primary': activeOdds === betType }"
-          @click="activeOdds = betType"
-          v-for="betType in activeBetTypes"
-          :key="betType"
-        >
-          {{ $t(`xingpengBetCountType.${betType}`) + $t('numberPicker.odds') }}
-        </button>
-      </div>
-    </template>
-  </MobileBetBottomSheet>
+  />
 
   <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal

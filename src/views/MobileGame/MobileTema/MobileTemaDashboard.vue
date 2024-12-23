@@ -164,9 +164,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileTemaNavbar v-model="temaNavId" />
-
-  <MobileTemaNumberPickers />
+  <div class="pb-16">
+    <MobileTemaNavbar v-model="temaNavId" />
+    <MobileTemaNumberPickers />
+  </div>
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"

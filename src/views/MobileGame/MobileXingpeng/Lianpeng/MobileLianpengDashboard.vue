@@ -169,7 +169,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileLianpengNumberPickers />
+  <div class="pb-24">
+    <MobileLianpengNumberPickers />
+  </div>
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"

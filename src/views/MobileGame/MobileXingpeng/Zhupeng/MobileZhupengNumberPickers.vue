@@ -23,6 +23,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
     <MobileXingpengPillarPicker
       v-for="n in ZHUPENG_PILLAR_COUNT"
       :key="n"
+      clearable
       :index="n - 1"
       @click="gameStore.setCurrentPillarIndex(n - 1)"
     />
