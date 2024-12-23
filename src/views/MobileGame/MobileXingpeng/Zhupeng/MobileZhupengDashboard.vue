@@ -15,7 +15,7 @@ import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileZhupengPillarNumberList from './MobileZhupengPillarNumberList.vue'
+import MobileXingpengPillarNumberList from '../MobileXingpengPillarNumberList.vue'
 import MobileZhupengNumberPickers from './MobileZhupengNumberPickers.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
@@ -232,7 +232,7 @@ onBeforeUnmount(() => {
 
     <template #bet-number-list>
       <div class="bg-[#494949] p-2">
-        <MobileZhupengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+        <MobileXingpengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
       </div>
     </template>
 

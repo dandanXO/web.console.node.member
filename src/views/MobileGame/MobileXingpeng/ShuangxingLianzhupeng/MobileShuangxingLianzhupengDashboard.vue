@@ -14,7 +14,7 @@ import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileShuangxingLianzhupengPillarNumberList from './MobileShuangxingLianzhupengPillarNumberList.vue'
+import MobileXingpengPillarNumberList from '../MobileXingpengPillarNumberList.vue'
 import MobileShuangxingLianzhupengNumberPickers from './MobileShuangxingLianzhupengNumberPickers.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['3XING']
@@ -208,14 +208,8 @@ onBeforeUnmount(() => {
 
     <template #bet-number-list>
       <div class="bg-[#494949] p-2">
-        <MobileShuangxingLianzhupengPillarNumberList
-          :index="0"
-          :title="$t('xingpengPillarPicker.lian2xing')"
-        />
-        <MobileShuangxingLianzhupengPillarNumberList
-          :index="1"
-          :title="$t('xingpengPillarPicker.zhu3xing')"
-        />
+        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
+        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.zhu3xing')" />
       </div>
     </template>
 
