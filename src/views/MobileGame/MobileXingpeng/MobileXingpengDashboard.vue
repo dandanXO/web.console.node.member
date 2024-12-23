@@ -15,21 +15,19 @@ const subPlayPickerModalOpen = ref(false)
 const expressPickerOpen = ref(false)
 
 const expressPickerShow = computed(() => {
-  return gameStore.isZhupeng ? gameStore.hasCurrentPillar : true
+  return gameStore.isZhupengLike ? gameStore.hasCurrentPillar : true
 })
 </script>
 
 <template>
   <MobileXingpengNavbar
+    :express-picker-open="expressPickerOpen"
     @open-sub-play-picker-modal="subPlayPickerModalOpen = true"
     @toggle-express-picker="expressPickerOpen = !expressPickerOpen"
   />
 
   <div v-show="expressPickerShow">
-    <MobileExpressPicker
-      :model-value="expressPickerOpen"
-      @update:model-value="expressPickerOpen = $event"
-    />
+    <MobileExpressPicker v-model="expressPickerOpen" />
   </div>
 
   <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
