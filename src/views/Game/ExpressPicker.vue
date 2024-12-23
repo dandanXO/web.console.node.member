@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
-import { QuickSelectionType, ZodiacType } from '@/types'
 import { useGameStore } from '@/stores'
-import { qiuseSets, zodiacSets } from '@/utils/constants'
+import { QuickSelectionType, SumSelectionType, ZodiacType } from '@/types'
+import { useExpressPicker } from '@/composables'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { getDigitsSum } from '@/utils/numbers'
 
 withDefaults(
   defineProps<{
@@ -19,29 +17,16 @@ withDefaults(
   },
 )
 
-const { t } = useI18n()
-
 const quickSelectionList = Object.keys(QuickSelectionType)
 const zodiacList = Object.keys(ZodiacType)
-const sumSelectionList = [
-  t('expressPicker.sumOdd'),
-  t('expressPicker.sumEven'),
-  t('expressPicker.sumBig'),
-  t('expressPicker.sumSmall'),
-]
-
+const sumSelectionList = Object.keys(SumSelectionType)
 const gameStore = useGameStore()
 
 const {
   updateNumberPickerBet,
   incrementSelectedNumbersBetUnits,
-  hasSelectedNumbers,
-  isSameSelectedNumbers,
-  clearSelectedNumbers,
+
   addSelectedNumbers,
-  isSamePillarNumbers,
-  addPillarNumbers,
-  clearPillarNumbers,
 } = gameStore
 
 const {
@@ -51,8 +36,17 @@ const {
   isOddsGame,
   currentGameNumbersCount,
   currentPlayId,
-  isZhupengLike,
 } = storeToRefs(gameStore)
+
+const {
+  getNumbersByLine,
+  getNumbersByTens,
+  getNumbersByOnes,
+  getNumbersByZodiac,
+  getNumbersByQuickType,
+  getNumbersBySumType,
+  quickSelect,
+} = useExpressPicker()
 
 const expressEnterNumber = ref()
 const expressEnterUnits = ref()
@@ -109,189 +103,33 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   }
 }
 
-const zhupengLikeQuickSelect = (arr: number[]) => {
-  if (isSamePillarNumbers(arr)) {
-    clearPillarNumbers()
-  } else {
-    clearPillarNumbers()
-    addPillarNumbers(arr)
-  }
-}
-
-const taihaoQuickSelect = (arr: number[]) => {
-  if (hasSelectedNumbers(arr)) {
-    clearSelectedNumbers(arr)
-  } else {
-    addSelectedNumbers(arr)
-  }
-}
-
-const commonQuickSelect = (arr: number[]) => {
-  if (isSameSelectedNumbers(arr)) {
-    clearSelectedNumbers()
-  } else {
-    clearSelectedNumbers()
-    addSelectedNumbers(arr)
-  }
-}
-
-const quickSelect = (arr: number[]) => {
-  if (currentPlayId.value === 'XINGPENG' && isZhupengLike.value) {
-    zhupengLikeQuickSelect(arr)
-  } else if (currentPlayId.value === 'TAIHAO') {
-    taihaoQuickSelect(arr)
-  } else {
-    commonQuickSelect(arr)
-  }
-}
-
 const handleAddLineNumberQuickSelection = (digit: number) => {
-  // digit = 0 => arr = [00, 11, 22, ..., 77, 88, 99]
-  // digit = 1 => arr = [01, 12, 23, ..., 78, 89, 90]
-  // digit = 2 => arr = [02, 13, 24, ..., 79, 80, 91]
-  // ...
-  // digit = 9 => arr = [09, 10, 21, ..., 76, 87, 98]
-  // 按規律得知：從 digit 開始疊加 11*n，遇到尾數 9 則進位乙次，再繼續疊加 11*n
-
-  const arr = []
-
-  for (let num = digit; num <= 99; num += 11) {
-    arr.push(num)
-    if (num % 10 === 9) {
-      num += 1
-      num <= 99 && arr.push(num)
-    }
-  }
-
+  const arr = getNumbersByLine(digit)
   quickSelect(arr)
 }
 
 const handleAddTensDigitQuickSelection = (digit: number) => {
-  const arr: number[] = []
-  const numbersCount = currentPlayId.value === 'TAIHAO' ? 99 : currentGameNumbersCount.value
-  const initNumber = currentPlayId.value === 'TAIHAO' ? 0 : 1
-
-  for (let num = digit === 0 ? initNumber : digit * 10; num < digit * 10 + 10; num++) {
-    if (num <= numbersCount) {
-      arr.push(num)
-    }
-  }
-
+  const arr = getNumbersByTens(digit)
   quickSelect(arr)
 }
 
 const handleAddOnesDigitQuickSelection = (digit: number) => {
-  const arr = []
-  const numbersCount = currentPlayId.value === 'TAIHAO' ? 99 : currentGameNumbersCount.value
-  const initNumber = currentPlayId.value === 'TAIHAO' ? 0 : 10
-  let num = digit === 0 ? initNumber : digit
-
-  while (num <= numbersCount) {
-    arr.push(num)
-    num += 10
-  }
-
+  const arr = getNumbersByOnes(digit)
   quickSelect(arr)
 }
 
 const handleAddZodiacSelection = (zodiac: ZodiacType) => {
-  const arr = []
-  const zodiacArr = [...zodiacSets[zodiac]].filter((num) => num <= currentGameNumbersCount.value)
-  arr.push(...zodiacArr)
-
+  const arr = getNumbersByZodiac(zodiac)
   quickSelect(arr)
 }
 
-const handleAddQuickSelection = (selectType: QuickSelectionType) => {
-  const arr = []
-
-  switch (selectType) {
-    case QuickSelectionType.red:
-    case QuickSelectionType.blue:
-    case QuickSelectionType.green: {
-      const colorArr = [...qiuseSets[selectType]].filter(
-        (num) => num <= currentGameNumbersCount.value,
-      )
-      arr.push(...colorArr)
-      break
-    }
-    case QuickSelectionType.all: {
-      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
-        arr.push(num)
-      }
-      break
-    }
-    case QuickSelectionType.odd: {
-      for (let num = 1; num <= Math.ceil(currentGameNumbersCount.value / 2); num++) {
-        arr.push(num * 2 - 1)
-      }
-      break
-    }
-    case QuickSelectionType.even: {
-      for (let num = 1; num <= Math.floor(currentGameNumbersCount.value / 2); num++) {
-        arr.push(num * 2)
-      }
-      break
-    }
-    case QuickSelectionType.big: {
-      for (
-        let num = Math.ceil(currentGameNumbersCount.value / 2);
-        num <= currentGameNumbersCount.value;
-        num++
-      ) {
-        arr.push(num)
-      }
-      break
-    }
-    case QuickSelectionType.small: {
-      for (let num = 1; num <= Math.floor(currentGameNumbersCount.value / 2); num++) {
-        arr.push(num)
-      }
-      break
-    }
-  }
-
+const handleAddQuickSelection = (type: QuickSelectionType) => {
+  const arr = getNumbersByQuickType(type)
   quickSelect(arr)
 }
 
-const handleAddSumDigitsQuickSelection = (name: string) => {
-  const arr = []
-
-  switch (name) {
-    case t('expressPicker.sumOdd'): {
-      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
-        if (getDigitsSum(num) % 2 !== 0) {
-          arr.push(num)
-        }
-      }
-      break
-    }
-    case t('expressPicker.sumEven'): {
-      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
-        if (getDigitsSum(num) % 2 === 0) {
-          arr.push(num)
-        }
-      }
-      break
-    }
-    case t('expressPicker.sumBig'): {
-      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
-        if (getDigitsSum(num) > 6) {
-          arr.push(num)
-        }
-      }
-      break
-    }
-    case t('expressPicker.sumSmall'): {
-      for (let num = 1; num <= currentGameNumbersCount.value; num++) {
-        if (getDigitsSum(num) < 7) {
-          arr.push(num)
-        }
-      }
-      break
-    }
-  }
-
+const handleAddSumSelection = (type: SumSelectionType) => {
+  const arr = getNumbersBySumType(type)
   quickSelect(arr)
 }
 
@@ -454,9 +292,9 @@ const handleAddUnitsButtonClick = () => {
           v-for="item in sumSelectionList"
           :key="item"
           class="flex h-[30px] w-fit cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] p-5 text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
-          @click="handleAddSumDigitsQuickSelection(item)"
+          @click="handleAddSumSelection(item as SumSelectionType)"
         >
-          {{ item }}
+          {{ $t(`expressPicker.${item}`) }}
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ const handleTabClick = (currentIndex: number) => {
 </script>
 
 <template>
-  <div role="tablist" class="bg-bw-50 tabs tabs-bordered flex items-center justify-center">
+  <div role="tablist" class="tabs tabs-bordered flex items-center justify-center bg-bw-50">
     <button
       v-for="(tab, index) in tabList"
       @click="() => handleTabClick(index)"

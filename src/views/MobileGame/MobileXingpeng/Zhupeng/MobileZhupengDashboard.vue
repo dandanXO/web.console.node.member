@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, ref } from 'vue'
+import { computed, h, onMounted, onBeforeUnmount, ref } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -69,11 +69,11 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!gameStore.isPillarsContinuous) {
-    const firstEmptyPillar = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT) + 1
-    toast.error(
-      t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${firstEmptyPillar}`) }),
-      { closeButton: h('img', { src: toastCloseIcon }) },
-    )
+    const index = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT)
+    if (index < 0) return
+    toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
+      closeButton: h('img', { src: toastCloseIcon }),
+    })
     return
   }
 
@@ -169,6 +169,10 @@ onMounted(() => {
   bindEvents()
   gameStore.clearAllPillarsNumbers()
   gameStore.xingpengAmountBetsMap.clear()
+})
+
+onBeforeUnmount(() => {
+  gameStore.resetCurrentPillarIndex()
 })
 </script>
 
