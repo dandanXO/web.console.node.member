@@ -35,7 +35,7 @@ class Socket {
   }
 
   _listenConnectError() {
-    this.instance!.onerror = (e) => {
+    this.instance!.onerror = () => {
       // TODO: Handle ws connect error
     }
   }

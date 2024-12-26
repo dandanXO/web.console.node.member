@@ -36,7 +36,7 @@ export const useSocketStore = defineStore('socket', () => {
   const listenConnectClose = () => {
     if (!socket.value) return
 
-    socket.value.onclose = (e) => {
+    socket.value.onclose = () => {
       clearAllTimers()
       isConnected.value = false
       // reconnect() // TODO: Need to confirm reconnect mechanism
@@ -46,7 +46,7 @@ export const useSocketStore = defineStore('socket', () => {
   const listenConnectError = () => {
     if (!socket.value) return
 
-    socket.value.onerror = (e) => {
+    socket.value.onerror = () => {
       // TODO: Handle ws connect error
     }
   }

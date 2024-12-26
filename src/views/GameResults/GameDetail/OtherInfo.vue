@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useGameStore } from '@/stores'
 import { useI18n } from 'vue-i18n'
 import { getSumByNumbers, isBigNumbers, isOddNumbers } from '@/utils/game'
 

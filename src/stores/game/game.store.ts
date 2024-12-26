@@ -335,7 +335,7 @@ export const useGameStore = defineStore('game', () => {
 
   const bindEvents = () => {
     // WS: 00.02
-    socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
+    socketStore.on('RSP.SUBSCRIBE.games', () => {
       /**
        * TODO:
        * - 等候 0002 回傳資料完善, 目前資料不足
