@@ -436,7 +436,21 @@
     "balanceAfterBet": "投注後餘額",
     "potentialWin": "可贏",
     "result": "結果",
-    "return": "返還"
+    "return": "返還",
+    "sum": "合計",
+    "accountingDate": "帳務日期",
+    "game": "遊戲",
+    "thisWeek": "本週",
+    "lastWeek": "上週",
+    "weekDay1": "星期一",
+    "weekDay2": "星期二",
+    "weekDay3": "星期三",
+    "weekDay4": "星期四",
+    "weekDay5": "星期五",
+    "weekDay6": "星期六",
+    "weekDay7": "星期日",
+    "refresh": "更新",
+    "goBack": "返回"
   },
   "gameResults": {
     "results": "開球結果",
