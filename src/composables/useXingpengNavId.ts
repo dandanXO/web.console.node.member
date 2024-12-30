@@ -41,7 +41,6 @@ export const useXingpengNavId = () => {
     isTwoZhongTe,
     isLianpengLike,
     isZhupeng,
-    isLianzhupeng,
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,

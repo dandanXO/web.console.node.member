@@ -19,6 +19,7 @@ import {
   type SpanStatus,
   type QiuseColors,
   type SpanInfo,
+  type XingpengBetCountType,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -36,6 +37,12 @@ import {
   useSelectedNumbers,
   useXingpengNavId,
 } from '@/composables'
+import {
+  getLianpengSet,
+  getShuangLianpengSet,
+  getShuangxingLianzhupengSet,
+  getZhupengSet,
+} from '@/utils/peng'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -116,7 +123,6 @@ export const useGameStore = defineStore('game', () => {
     isTwoZhongTe,
     isLianpengLike,
     isZhupeng,
-    isLianzhupeng,
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
@@ -159,6 +165,7 @@ export const useGameStore = defineStore('game', () => {
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
+    pillarNumbersMap,
     selectedPillarNumbers,
     isPillarsContinuous,
     getPillarNumbers,
@@ -172,6 +179,46 @@ export const useGameStore = defineStore('game', () => {
     clearPillarNumbers,
     clearAllPillarsNumbers,
   } = useZhupengPicker()
+
+  const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
+    if (isShuangxingLianzhupeng.value) return ['3XING']
+    if (isShuanglianpeng.value) return ['4XING']
+    if (isThreeZhongTwo.value) return ['3ZHONG2', '3ZHONG3']
+    if (isTwoZhongTe.value) return ['2ZHONG_TE', '2ZHONG2']
+    return ['2XING', '3XING', '4XING']
+  })
+
+  const activeXingpengSets = computed<{ [key in XingpengBetCountType]?: number }>(() => {
+    if (isLianpeng.value)
+      return {
+        '2XING': getLianpengSet(selectedNumbersSet.value.size, 2),
+        '3XING': getLianpengSet(selectedNumbersSet.value.size, 3),
+        '4XING': getLianpengSet(selectedNumbersSet.value.size, 4),
+      }
+
+    const lenOfEachPillarNums = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
+
+    if (isZhupeng.value)
+      return {
+        '2XING': getZhupengSet(lenOfEachPillarNums, 2),
+        '3XING': getZhupengSet(lenOfEachPillarNums, 3),
+        '4XING': getZhupengSet(lenOfEachPillarNums, 4),
+      }
+
+    if (isShuangxingLianzhupeng.value) {
+      const l = getPillarNumbers(0).length
+      const r = getPillarNumbers(1).length
+      return { '3XING': !l || !r ? 0 : getShuangxingLianzhupengSet(l, r) }
+    }
+
+    if (isShuanglianpeng.value) {
+      const l1 = getPillarNumbers(0).length
+      const l2 = getPillarNumbers(1).length
+      return { '4XING': !l1 || !l2 ? 0 : getShuangLianpengSet(l1, l2) }
+    }
+
+    return {}
+  })
 
   const taihaoBetAmount = ref(0)
 
@@ -800,7 +847,6 @@ export const useGameStore = defineStore('game', () => {
     isTwoZhongTe,
     isLianpengLike,
     isZhupeng,
-    isLianzhupeng,
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
@@ -816,6 +862,8 @@ export const useGameStore = defineStore('game', () => {
     numberPillarMap,
     selectedPillarNumbers,
     isPillarsContinuous,
+    activeBetCountTypes,
+    activeXingpengSets,
     resetPlayId,
     bindEvents,
     subscribeGamesFromWs,

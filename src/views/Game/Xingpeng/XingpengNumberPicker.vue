@@ -71,14 +71,6 @@ const containerBgColor = computed(() => {
   }
 })
 
-const activeBetCountTypes = computed(() => {
-  if (gameStore.isShuangxingLianzhupeng) return ['3XING']
-  if (gameStore.isShuanglianpeng) return ['4XING']
-  if (gameStore.isThreeZhongTwo) return ['3ZHONG2', '3ZHONG3']
-  if (gameStore.isTwoZhongTe) return ['2ZHONG_TE', '2ZHONG2']
-  return ['2XING', '3XING', '4XING']
-})
-
 const handleToggleNumber = (idx: number) => {
   if (isZhupengLike.value) {
     togglePillarNumber(idx)
@@ -123,16 +115,15 @@ const handleToggleNumber = (idx: number) => {
 
     <ul
       tabindex="0"
-      class="dropdown-content left-1/2 top-1/2 z-[1] flex w-max translate-x-1/3 flex-col gap-[2px] rounded bg-bw-100 px-[15px] py-[10px] text-[13px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
+      class="dropdown-content pointer-events-none left-1/2 top-1/2 z-[1] flex w-max translate-x-1/3 flex-col gap-[2px] rounded bg-bw-100 px-[15px] py-[10px] text-[13px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
     >
       <div class="mb-[5px] flex items-center">
         <span class="font-bold text-txt-card-tit">{{ gameStore.currentGameInfo?.name }}</span>
         <span class="mx-1 font-bold text-txt-attention-disable">|</span>
         <span class="mr-1 font-bold text-txt-attention">{{ padLeadingZero(number, 2) }}</span>
-        <span class="font-bold text-txt-card-tit">{{ $t('xingpengNumberPicker.number') }}</span>
       </div>
 
-      <div class="item-center flex gap-2" v-for="play in activeBetCountTypes" :key="play">
+      <div class="item-center flex gap-2" v-for="play in gameStore.activeBetCountTypes" :key="play">
         <img :src="starSvg" :alt="starSvg.toString()" />
         <span class="text-txt-card-base">{{ $t(`xingpengBetCountType.${play}`) }}</span>
         <span class="text-txt-card-base">{{ $t('xingpengNumberPicker.baseAdjust') }}</span>
