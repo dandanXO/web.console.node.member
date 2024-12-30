@@ -29,8 +29,7 @@ export const useZhupengPicker = () => {
   const getPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
     if (pillarIndex === undefined) return []
 
-    const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
-    const selectedNumbers = pillarEntries.map(([n]) => Number(n))
+    const selectedNumbers = pillarNumbersMap.value[pillarIndex].map((n) => Number(n))
     return Array.from(selectedNumbers).sort((a, b) => a - b)
   }
 
@@ -101,8 +100,7 @@ export const useZhupengPicker = () => {
   const clearPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
     if (pillarIndex === undefined) return
 
-    const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
-    pillarEntries.forEach(([n]) => delete numberPillarMap.value[n])
+    pillarNumbersMap.value[pillarIndex].forEach((n) => delete numberPillarMap.value[n])
   }
 
   const clearAllPillarsNumbers = () => {

@@ -25,7 +25,9 @@ import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
   gameTypeIdTitleMap,
+  lianpengPlayIdMap,
   qiuseBetTypeToSymbolMap,
+  zhupengPlayIdMap,
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -534,26 +536,88 @@ export const useGameStore = defineStore('game', () => {
 
     const slips: Slip[] = []
     if (isOddsGame.value) {
-      if (numberPickerBetsMap.value.size === 0) return
+      if (numberPickerBetsMap.value.size === 0 && xingpengAmountBetsMap.value.size === 0) return
 
-      numberPickerBetsMap.value.forEach((unit, number) => {
-        if (BigNumber(unit).gt(0)) {
-          const slipBaseData = {
-            number: padLeadingZero(number, 2),
-            amount: String(unit),
-          }
-
-          const slipData =
-            currentPlayId.value === 'ZHENGMA'
-              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
-              : slipBaseData
-
-          slips.push({
-            play_id: currentPlayId.value,
-            data: slipData,
+      if (currentPlayId.value === 'XINGPENG') {
+        if (isLianpeng.value) {
+          xingpengAmountBetsMap.value.forEach((amount, betType) => {
+            if (BigNumber(amount).gt(0)) {
+              const sets = [sortedSelectedNumbers.value.map((n) => padLeadingZero(n, 2))]
+              slips.push({
+                play_id: lianpengPlayIdMap[betType],
+                data: {
+                  sets,
+                  amount: String(amount),
+                },
+              })
+            }
           })
+        } else if (isZhupeng.value) {
+          xingpengAmountBetsMap.value.forEach((amount, betType) => {
+            if (BigNumber(amount).gt(0)) {
+              const sets = Object.values(pillarNumbersMap.value).map((n) =>
+                n.map((n) => padLeadingZero(n, 2)),
+              )
+              slips.push({
+                play_id: zhupengPlayIdMap[betType],
+                data: {
+                  sets,
+                  amount: String(amount),
+                },
+              })
+            }
+          })
+        } else if (isShuangxingLianzhupeng.value) {
+          const amount = xingpengAmountBetsMap.value.get('3XING')
+          if (amount && BigNumber(amount).gt(0)) {
+            const sets = [
+              pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
+              pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
+            ]
+            slips.push({
+              play_id: 'XINGPENG_3_LIANZHUPENG',
+              data: {
+                sets,
+                amount: String(amount),
+              },
+            })
+          }
+        } else if (isShuanglianpeng.value) {
+          const amount = xingpengAmountBetsMap.value.get('4XING')
+          if (amount && BigNumber(amount).gt(0)) {
+            const sets = [
+              pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
+              pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
+            ]
+            slips.push({
+              play_id: 'XINGPENG_4_SHUANGLIANPENG',
+              data: {
+                sets,
+                amount: String(amount),
+              },
+            })
+          }
         }
-      })
+      } else {
+        numberPickerBetsMap.value.forEach((unit, number) => {
+          if (BigNumber(unit).gt(0)) {
+            const slipBaseData = {
+              number: padLeadingZero(number, 2),
+              amount: String(unit),
+            }
+
+            const slipData =
+              currentPlayId.value === 'ZHENGMA'
+                ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+                : slipBaseData
+
+            slips.push({
+              play_id: currentPlayId.value,
+              data: slipData,
+            })
+          }
+        })
+      }
     } else {
       if (betsMap.value.size === 0) return
 
@@ -576,12 +640,14 @@ export const useGameStore = defineStore('game', () => {
         }
       })
     }
+    console.log(slips)
 
     const order: Order = {
       game_id: currentGameId.value,
       span_id: currentGameInfo.value.span.id,
       slips,
     }
+    console.log(order)
 
     // WS: 03.99
     socketStore.emit({

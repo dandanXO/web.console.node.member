@@ -515,6 +515,19 @@ export type XingpengSubPlayType =
   | 'THREE_ZHONG_TWO' // 三中二
   | 'TWO_ZHONG_TE' // 二中特
 
+/** 星碰 WS 下注 Play ID */
+export type XingpengPlayId =
+  | 'XINGPENG_2_LIANPENG'
+  | 'XINGPENG_3_LIANPENG'
+  | 'XINGPENG_4_LIANPENG'
+  | 'XINGPENG_5_LIANPENG'
+  | 'XINGPENG_2_ZHUPENG'
+  | 'XINGPENG_3_ZHUPENG'
+  | 'XINGPENG_4_ZHUPENG'
+  | 'XINGPENG_5_ZHUPENG'
+  | 'XINGPENG_3_LIANZHUPENG'
+  | 'XINGPENG_4_SHUANGLIANPENG'
+
 /** 星碰碰數計算類型 */
 export type XingpengBetCountType =
   | '2XING' // 二星
@@ -561,9 +574,10 @@ export interface Slip {
   reward_rate?: string
   amount?: string
   data: {
-    number: string
+    number?: string
     amount?: string // 現金版 Cash game
-    unit?: string // 信用版 Credit game
+    unit?: string // 信用版 Credit game'
+    sets?: string[][] // 星碰
     data?: {
       number: string
       serial?: string
