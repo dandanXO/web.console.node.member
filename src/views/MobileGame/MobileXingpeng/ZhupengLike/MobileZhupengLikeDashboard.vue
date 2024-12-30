@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, onBeforeUnmount, ref } from 'vue'
+import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -15,10 +15,8 @@ import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileZhupengPillarNumberList from './MobileZhupengPillarNumberList.vue'
-import MobileZhupengNumberPickers from './MobileZhupengNumberPickers.vue'
-
-const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
+import MobileXingpengPillarNumberList from '../MobileXingpengPillarNumberList.vue'
+import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue'
 
 const { t } = useI18n()
 
@@ -42,9 +40,35 @@ const activeOdds = ref<XingpengBetCountType>('2XING')
 
 const focusedBetType = ref<XingpengBetCountType>()
 
+const activeBetTypes = computed<XingpengBetCountType[]>(() => {
+  if (gameStore.isZhupeng) return ['2XING', '3XING', '4XING', '5XING']
+  else if (gameStore.isShuangxingLianzhupeng) return ['3XING']
+  else if (gameStore.isShuanglianpeng) return ['4XING']
+  return []
+})
+
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
   return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+})
+
+const pickerWrapperClass = computed(() => {
+  if (gameStore.isZhupeng)
+    return {
+      'pb-24': gameStore.hasCurrentPillar,
+      'pb-16': !gameStore.hasCurrentPillar,
+    }
+
+  return {
+    'pb-16': gameStore.hasCurrentPillar,
+    'h-[calc(100%-64px)]': !gameStore.hasCurrentPillar && !gameStore.selectedPillarNumbers.length,
+    'h-full pb-16': !gameStore.hasCurrentPillar && gameStore.selectedPillarNumbers.length,
+  }
+})
+
+const pillarBetModalOpen = computed(() => {
+  if (gameStore.isZhupeng) return !gameStore.hasCurrentPillar
+  return !!gameStore.selectedPillarNumbers.length
 })
 
 const focusBetType = (betType?: XingpengBetCountType) => {
@@ -58,7 +82,7 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
-    activeBetTypes.forEach((betType) =>
+    activeBetTypes.value.forEach((betType) =>
       gameStore.updateXingpengBetAmount({
         play: betType,
         amount: Number(value),
@@ -78,7 +102,7 @@ const openBetBottomModal = () => {
   }
 
   betBottomModalOpen.value = true
-  focusBetType(activeBetTypes[0])
+  focusBetType(activeBetTypes.value[0])
 }
 
 const clearBetBottomModal = () => {
@@ -165,6 +189,15 @@ const bindEvents = () => {
   })
 }
 
+watch(
+  () => gameStore.currentXingpengNavId,
+  () => {
+    gameStore.clearAllPillarsNumbers()
+    gameStore.xingpengAmountBetsMap.clear()
+    gameStore.resetCurrentPillarIndex()
+  },
+)
+
 onMounted(() => {
   bindEvents()
   gameStore.clearAllPillarsNumbers()
@@ -177,10 +210,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <MobileZhupengNumberPickers />
+  <div :class="pickerWrapperClass">
+    <MobileZhupengLikeNumberPickers />
+  </div>
 
   <MobileBetBottomSheet
-    :open="!gameStore.hasCurrentPillar"
+    :open="pillarBetModalOpen"
     :number-count="gameStore.selectedPillarNumbers.length"
     :disable-clear="gameStore.selectedPillarNumbers.length === 0"
     :show-confirm="gameStore.selectedPillarNumbers.length > 0"
@@ -197,6 +232,7 @@ onBeforeUnmount(() => {
   >
     <template #prepend-show>
       <div
+        v-if="gameStore.isZhupeng"
         v-show="gameStore.hasCurrentPillar"
         class="flex items-center justify-between bg-[#494949] p-1.5"
       >
@@ -229,8 +265,16 @@ onBeforeUnmount(() => {
     </template>
 
     <template #bet-number-list>
-      <div class="bg-[#494949] p-2">
-        <MobileZhupengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+      <div v-if="gameStore.isZhupeng" class="bg-[#494949] p-2">
+        <MobileXingpengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+      </div>
+      <div v-else-if="gameStore.isShuangxingLianzhupeng" class="bg-[#494949] p-2">
+        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
+        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.zhu3xing')" />
+      </div>
+      <div v-else-if="gameStore.isShuanglianpeng" class="bg-[#494949] p-2">
+        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
+        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.lian2xing')" />
       </div>
     </template>
 

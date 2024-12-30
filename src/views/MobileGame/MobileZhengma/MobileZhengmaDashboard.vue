@@ -164,9 +164,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileZhengmaNavbar v-model="zhengmaNavId" />
-
-  <MobileZhengmaNumberPickers />
+  <div class="pb-16">
+    <MobileZhengmaNavbar v-model="zhengmaNavId" />
+    <MobileZhengmaNumberPickers />
+  </div>
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"

@@ -17,9 +17,10 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
     class="mobile-zhupeng-pillar-number-list flex items-center gap-2.5 py-[5px]"
   >
     <div
-      class="flex h-5 w-5 items-center justify-center rounded-full bg-[#727272] font-arial text-xs font-bold text-white"
+      class="flex h-5 items-center justify-center rounded-full bg-[#727272] font-arial text-xs font-bold text-white"
+      :class="{ 'w-5': !title, 'px-2.5': title }"
     >
-      {{ index + 1 }}
+      {{ title ?? index + 1 }}
     </div>
 
     <div class="flex flex-1 flex-wrap items-center">
