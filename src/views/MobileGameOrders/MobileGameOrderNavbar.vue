@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 const currentOrderType = defineModel<number>({
   required: true,
 })
@@ -6,13 +8,17 @@ const currentOrderType = defineModel<number>({
 const menus = [
   {
     label: 'gameOrders.instantOrders',
-    value: 'instantOrders',
+    value: 0,
   },
   {
     label: 'gameOrders.categorizedOrders',
-    value: 'historyOrders',
+    value: 1,
   },
 ]
+
+const currentLabel = computed(() => {
+  return menus.find((menu) => menu.value === currentOrderType.value)?.label || ''
+})
 
 const toggleMenu = () => {
   currentOrderType.value = currentOrderType.value === 0 ? 1 : 0
@@ -23,7 +29,7 @@ const toggleMenu = () => {
   <div class="mt-[10px] flex items-center justify-between px-[10px]">
     <div class="text-[#FFEC87]">
       <span class="font-poppins text-[17px] font-semibold">{{ $t('gameOrders.title') }}</span>
-      <span class="font-poppins text-[14px]"> | {{ $t(menus[currentOrderType].label) }}</span>
+      <span class="font-poppins text-[14px]"> | {{ $t(currentLabel) }}</span>
     </div>
     <div
       @click="toggleMenu"
@@ -35,11 +41,7 @@ const toggleMenu = () => {
         alt="arrow-right"
       />
       <span class="font-poppins text-[14px] font-semibold">
-        {{
-          currentOrderType === 0
-            ? $t('gameOrders.categorizedOrders')
-            : $t('gameOrders.instantOrders')
-        }}
+        {{ $t(currentLabel) }}
       </span>
     </div>
   </div>
