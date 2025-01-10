@@ -17,6 +17,14 @@ const lotteryOdds = [
   ['8X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
   ['9X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
 ]
+
+const redBalls = [1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]
+const blueBalls = [3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]
+const greenBalls = [5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]
+
+function padToTwoDigits(num: number) {
+  return num.toString().padStart(2, '0')
+}
 </script>
 
 <template>
@@ -306,7 +314,7 @@ const lotteryOdds = [
           以下為基本賠率，盤中下單時一律以當時大盤調整賠率為依據
         </div>
 
-        <div class="flex h-7 items-center rounded bg-[#7E7E7E] p-4 text-white">
+        <div class="flex h-7 items-center justify-center rounded bg-[#7E7E7E] p-4 text-white">
           <h3 class="text-sm font-bold">六合台號賠率表</h3>
         </div>
 
@@ -338,7 +346,7 @@ const lotteryOdds = [
           </template>
         </div>
 
-        <div class="mt-3 flex h-7 items-center rounded bg-[#7E7E7E] p-4 text-white">
+        <div class="mt-3 flex h-7 items-center justify-center rounded bg-[#7E7E7E] p-4 text-white">
           <h3 class="text-sm font-bold">特尾三倍數表</h3>
         </div>
 
@@ -346,12 +354,98 @@ const lotteryOdds = [
           <div
             v-for="index in 17"
             :key="index + 1"
-            class="flex h-8 border-b-2 border-t-2 border-b-bw-100 border-t-white text-[13px] text-txt-card-tit"
+            class="flex h-8 border-b-2 border-r-2 border-t-2 border-b-bw-100 border-r-bw-100 border-t-white text-[13px] text-txt-card-tit"
           >
             <div class="flex flex-1 items-center justify-center bg-bw-100 font-semibold">
               {{ index + 1 }}線
             </div>
             <div class="flex flex-1 items-center justify-center font-normal">220倍</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-[900px] px-6 py-10 font-medium">
+        <div class="rounded bg-txt-card-tit p-4 text-white">
+          <h2 class="text-lg font-bold">快選說明</h2>
+        </div>
+
+        <div
+          class="mb-[1px] mt-5 flex h-7 items-center justify-center rounded bg-[#7E7E7E] p-4 text-white"
+        >
+          <h3 class="text-sm font-bold">波段</h3>
+        </div>
+
+        <div class="grid grid-cols-[90px_1fr] gap-y-[1px] border-b-2 border-r-2 border-bw-100">
+          <div class="flex items-center justify-center bg-wave-red text-[13px] text-white">紅</div>
+          <div class="flex items-center gap-2 px-4 py-2">
+            <div
+              v-for="redBall in redBalls"
+              :key="redBall"
+              class="flex h-8 w-8 items-center justify-center rounded-full bg-wave-red text-xl font-semibold text-white"
+            >
+              {{ padToTwoDigits(redBall) }}
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-[90px_1fr] gap-y-[1px] border-b-2 border-r-2 border-bw-100">
+          <div class="flex items-center justify-center bg-wave-blue text-[13px] text-white">藍</div>
+          <div class="flex items-center gap-2 px-4 py-2">
+            <div
+              v-for="blueBall in blueBalls"
+              :key="blueBall"
+              class="flex h-8 w-8 items-center justify-center rounded-full bg-wave-blue text-xl font-semibold text-white"
+            >
+              {{ padToTwoDigits(blueBall) }}
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-[90px_1fr] gap-y-[1px] border-b-2 border-r-2 border-bw-100">
+          <div class="flex items-center justify-center bg-wave-green text-[13px] text-white">
+            綠
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2">
+            <div
+              v-for="greenBall in greenBalls"
+              :key="greenBall"
+              class="flex h-8 w-8 items-center justify-center rounded-full bg-wave-green text-xl font-semibold text-white"
+            >
+              {{ padToTwoDigits(greenBall) }}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex h-7 items-center justify-center rounded bg-[#7E7E7E] p-4 text-white">
+          <h3 class="text-sm font-bold">尾數</h3>
+        </div>
+
+        <div class="grid grid-cols-10 grid-rows-[24px,repeat(3,48px)] border-l-2 border-bw-100">
+          <div
+            v-for="num in 10"
+            :key="num"
+            class="grid h-6 place-items-center bg-bw-100 text-[13px] text-txt-card-tit"
+          >
+            {{ num - 1 }}
+          </div>
+          <div class="border-b-2 border-r-2 border-bw-100"></div>
+          <div
+            v-for="num in 29"
+            :key="num"
+            class="grid place-items-center border-b-2 border-r-2 border-bw-100"
+          >
+            <div
+              :class="[
+                'grid h-8 w-8 place-items-center rounded-full  text-xl font-semibold text-white',
+                {
+                  'bg-wave-red': num <= 10 || num === 20,
+                  'bg-wave-blue': num > 10 && num < 20,
+                  'bg-wave-green': num >= 20,
+                },
+              ]"
+            >
+              {{ padToTwoDigits(num) }}
+            </div>
           </div>
         </div>
       </div>
