@@ -26,19 +26,19 @@ const navItems = computed<NavItem[]>(() => {
     { name: 'lobby', label: 'gameNav.lobby', icon: homeIconPath },
     { name: 'lobby', label: 'gameNav.announcementsHistory' },
     { name: 'lobby', label: 'gameNav.contactUs' },
-    { name: 'lobby', label: 'gameNav.rules' },
+    { name: 'rules', label: 'gameNav.rules' },
     { name: 'lobby', label: 'gameNav.currentSpanOrders' },
     { name: 'lobby', label: 'gameNav.personalInfo' },
     { name: 'lobby', label: 'gameNav.changePassword' },
     {
       name: 'game-results',
       label: 'gameNav.gameResults',
-      params: { gameId: gameStore.currentGameId },
+      params: { gameId: 'gameStore.currentGameId' },
     },
     {
       name: 'game-orders',
       label: 'gameNav.gameOrders',
-      params: { gameId: gameStore.currentGameId },
+      params: { gameId: 'gameStore.currentGameId' },
     },
     { name: 'lobby', label: 'gameNav.ledger' },
     { name: 'lobby', label: 'gameNav.reports' },
@@ -46,7 +46,15 @@ const navItems = computed<NavItem[]>(() => {
 
   const conditionalItems: NavItem[] =
     route.name !== 'game'
-      ? [{ name: 'game', label: 'gameNav.backToGame', icon: backToGameIconPath }]
+      ? [
+          {
+            name: 'game',
+            label: 'gameNav.backToGame',
+            icon: backToGameIconPath,
+            // TODO: 補上 gameId 的值
+            params: { gameId: 'gameStore.currentGameId' },
+          },
+        ]
       : []
 
   return baseItems.concat(conditionalItems)
@@ -92,17 +100,17 @@ const countDownTime = computed(() => {
   <div
     class="flex w-full items-center justify-between bg-[#2E2E2E] bg-gradient-to-r from-black/0 to-black/5 px-6 py-6 text-txt-base-dark"
   >
-    <RouterLink
+    <router-link
       class="mr-auto text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]"
       to="/"
     >
       SuperLottery
-    </RouterLink>
+    </router-link>
 
     <div
       class="flex items-center justify-center [&>:not(:last-child)]:border-r [&>:not(:last-child)]:border-[#ffffff30]"
     >
-      <RouterLink
+      <router-link
         v-for="item in navItems"
         :key="item.label"
         class="px-2 hover:text-white"
@@ -114,7 +122,7 @@ const countDownTime = computed(() => {
           {{ $t(item.label) }}
         </div>
         <template v-else>{{ $t(item.label) }}</template>
-      </RouterLink>
+      </router-link>
     </div>
 
     <div class="ml-auto flex flex-col gap-[5px] font-noto-sans-tc text-white">

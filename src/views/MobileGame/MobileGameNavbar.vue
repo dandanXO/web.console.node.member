@@ -17,10 +17,7 @@ const handleGoHome = () => {
 }
 
 const handleGoRules = () => {
-  // TODO: 跳轉至遊戲規則頁面
-  router.push({
-    name: 'lobby',
-  })
+  router.push({ name: 'rules' })
 }
 
 const handleGoAward = () => {

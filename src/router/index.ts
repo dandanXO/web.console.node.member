@@ -88,6 +88,17 @@ const router = createRouter({
       },
     },
     {
+      path: '/rules',
+      name: 'rules',
+      components: {
+        pc: () => import('../views/Rules/RulesView.vue'),
+        mobile: () => import('../views/Rules/RulesView.vue'),
+      },
+      meta: {
+        requiresAuth: true,
+      },
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
       redirect: {
