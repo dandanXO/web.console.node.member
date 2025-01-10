@@ -3,6 +3,20 @@ const introTableCol1Style = [
   'relative flex h-full items-center border-b-2 border-b-white bg-bw-100 px-4 py-2 text-[13px] font-medium text-txt-card-tit',
   "after:relative after:-right-[5px] after:mx-0.5 after:block after:h-full after:w-[1px] after:bg-bw-100  after:content-['']",
 ]
+
+const oddsHeads = ['號碼', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+const lotteryOdds = [
+  ['0X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['1X', 24, 27, 9, 9, 10, 11, 13, 14, 16, 18],
+  ['2X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['3X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['4X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['5X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['6X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['7X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['8X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+  ['9X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
+]
 </script>
 
 <template>
@@ -279,6 +293,65 @@ const introTableCol1Style = [
                 <span>｜最少有一柱超過一個號碼。最少5柱。 </span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-[900px] p-6 font-medium">
+        <div class="rounded bg-txt-card-tit p-4 text-white">
+          <h2 class="text-lg font-bold">賠率表</h2>
+        </div>
+
+        <div class="p-5 text-center text-txt-attention">
+          以下為基本賠率，盤中下單時一律以當時大盤調整賠率為依據
+        </div>
+
+        <div class="flex h-7 items-center rounded bg-[#7E7E7E] p-4 text-white">
+          <h3 class="text-sm font-bold">六合台號賠率表</h3>
+        </div>
+
+        <div class="grid grid-flow-row auto-rows-min grid-cols-11 text-center">
+          <div
+            v-for="item in oddsHeads"
+            :key="item"
+            class="flex h-6 items-center justify-center border-b-2 border-white bg-bw-100 text-[13px] text-txt-card-tit"
+          >
+            {{ item }}
+          </div>
+
+          <template v-for="(odds, rowIndex) in lotteryOdds" :key="rowIndex">
+            <div
+              v-for="(odd, colIndex) in odds"
+              :key="odd"
+              :class="[
+                'flex h-8 items-center justify-center text-[13px]',
+                {
+                  'border-b-2 border-white bg-bw-100 font-semibold text-txt-card-tit':
+                    colIndex === 0,
+                  'border-b-2 border-r-2 border-bw-100 font-medium text-txt-card-base':
+                    colIndex > 0,
+                },
+              ]"
+            >
+              {{ odd }}
+            </div>
+          </template>
+        </div>
+
+        <div class="mt-3 flex h-7 items-center rounded bg-[#7E7E7E] p-4 text-white">
+          <h3 class="text-sm font-bold">特尾三倍數表</h3>
+        </div>
+
+        <div class="grid grid-flow-col grid-cols-6 grid-rows-3">
+          <div
+            v-for="index in 17"
+            :key="index + 1"
+            class="flex h-8 border-b-2 border-t-2 border-b-bw-100 border-t-white text-[13px] text-txt-card-tit"
+          >
+            <div class="flex flex-1 items-center justify-center bg-bw-100 font-semibold">
+              {{ index + 1 }}線
+            </div>
+            <div class="flex flex-1 items-center justify-center font-normal">220倍</div>
           </div>
         </div>
       </div>
