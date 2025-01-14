@@ -103,17 +103,17 @@ const countDownTime = computed(() => {
   <div
     class="flex w-full items-center justify-between bg-[#2E2E2E] bg-gradient-to-r from-black/0 to-black/5 px-6 py-6 text-txt-base-dark"
   >
-    <router-link
+    <RouterLink
       class="mr-auto text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]"
       to="/"
     >
       SuperLottery
-    </router-link>
+    </RouterLink>
 
     <div
       class="flex items-center justify-center [&>:not(:last-child)]:border-r [&>:not(:last-child)]:border-[#ffffff30]"
     >
-      <router-link
+      <RouterLink
         v-for="item in navItems"
         :key="item.label"
         class="px-2 hover:text-white"
@@ -125,7 +125,7 @@ const countDownTime = computed(() => {
           {{ $t(item.label) }}
         </div>
         <template v-else>{{ $t(item.label) }}</template>
-      </router-link>
+      </RouterLink>
     </div>
 
     <div class="ml-auto flex flex-col gap-[5px] font-noto-sans-tc text-white">
