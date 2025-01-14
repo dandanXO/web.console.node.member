@@ -26,19 +26,23 @@ const navItems = computed<NavItem[]>(() => {
     { name: 'lobby', label: 'gameNav.lobby', icon: homeIconPath },
     { name: 'lobby', label: 'gameNav.announcementsHistory' },
     { name: 'lobby', label: 'gameNav.contactUs' },
-    { name: 'rules', label: 'gameNav.rules' },
+    {
+      name: 'game-rules',
+      label: 'gameNav.rules',
+      params: { gameId: gameStore.currentGameId },
+    },
     { name: 'lobby', label: 'gameNav.currentSpanOrders' },
     { name: 'lobby', label: 'gameNav.personalInfo' },
     { name: 'lobby', label: 'gameNav.changePassword' },
     {
       name: 'game-results',
       label: 'gameNav.gameResults',
-      params: { gameId: 'gameStore.currentGameId' },
+      params: { gameId: gameStore.currentGameId },
     },
     {
       name: 'game-orders',
       label: 'gameNav.gameOrders',
-      params: { gameId: 'gameStore.currentGameId' },
+      params: { gameId: gameStore.currentGameId },
     },
     { name: 'lobby', label: 'gameNav.ledger' },
     { name: 'lobby', label: 'gameNav.reports' },
@@ -51,8 +55,7 @@ const navItems = computed<NavItem[]>(() => {
             name: 'game',
             label: 'gameNav.backToGame',
             icon: backToGameIconPath,
-            // TODO: 補上 gameId 的值
-            params: { gameId: 'gameStore.currentGameId' },
+            params: { gameId: gameStore.currentGameId },
           },
         ]
       : []

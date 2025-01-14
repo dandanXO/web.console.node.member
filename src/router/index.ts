@@ -88,8 +88,8 @@ const router = createRouter({
       },
     },
     {
-      path: '/rules',
-      name: 'rules',
+      path: '/game/rules/:gameId',
+      name: 'game-rules',
       components: {
         pc: () => import('../views/Rules/RulesView.vue'),
         mobile: () => import('../views/Rules/RulesView.vue'),
