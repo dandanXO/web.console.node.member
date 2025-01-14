@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import GameNav from '@/components/GameNav'
 
-import RuleNav from './RuleNav.vue'
-import RuleContent from './RuleContent.vue'
+import RulesNav from './RulesNav.vue'
+import RulesContent from './RulesContent.vue'
 </script>
 
 <template>
@@ -11,8 +11,8 @@ import RuleContent from './RuleContent.vue'
   >
     <GameNav />
     <div class="w-full p-5">
-      <RuleNav />
-      <RuleContent />
+      <RulesNav />
+      <RulesContent />
     </div>
   </div>
 </template>
