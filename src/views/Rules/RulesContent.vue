@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { qiuseSets } from '@/utils/constants'
+
 const introTableCol1Style = [
   'relative flex h-full items-center border-b-2 border-b-white bg-bw-100 px-4 py-2 text-[13px] font-medium text-txt-card-tit',
   "after:relative after:-right-[5px] after:mx-0.5 after:block after:h-full after:w-[1px] after:bg-bw-100  after:content-['']",
@@ -17,10 +19,6 @@ const lotteryOdds = [
   ['8X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
   ['9X', 35, 10, 11, 13, 14, 16, 18, 20, 22, 25],
 ]
-
-const redBalls = [1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]
-const blueBalls = [3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]
-const greenBalls = [5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]
 
 function padToTwoDigits(num: number) {
   return num.toString().padStart(2, '0')
@@ -379,7 +377,7 @@ function padToTwoDigits(num: number) {
           <div class="flex items-center justify-center bg-wave-red text-[13px] text-white">紅</div>
           <div class="flex items-center gap-2 px-4 py-2">
             <div
-              v-for="redBall in redBalls"
+              v-for="redBall in qiuseSets.red"
               :key="redBall"
               class="flex h-8 w-8 items-center justify-center rounded-full bg-wave-red text-xl font-semibold text-white"
             >
@@ -392,7 +390,7 @@ function padToTwoDigits(num: number) {
           <div class="flex items-center justify-center bg-wave-blue text-[13px] text-white">藍</div>
           <div class="flex items-center gap-2 px-4 py-2">
             <div
-              v-for="blueBall in blueBalls"
+              v-for="blueBall in qiuseSets.blue"
               :key="blueBall"
               class="flex h-8 w-8 items-center justify-center rounded-full bg-wave-blue text-xl font-semibold text-white"
             >
@@ -407,7 +405,7 @@ function padToTwoDigits(num: number) {
           </div>
           <div class="flex items-center gap-2 px-4 py-2">
             <div
-              v-for="greenBall in greenBalls"
+              v-for="greenBall in qiuseSets.green"
               :key="greenBall"
               class="flex h-8 w-8 items-center justify-center rounded-full bg-wave-green text-xl font-semibold text-white"
             >
