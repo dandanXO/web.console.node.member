@@ -1,22 +1,23 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const ruleTabs = [
-  { label: '六合', value: 'liuhe' },
-  { label: '大樂透', value: 'daletou' },
-  { label: '539', value: '539' },
-  { label: '天天樂', value: 'tiantianle' },
-  { label: '迦納彩', value: 'jianacai' },
-  { label: '威力彩', value: 'weilicai' },
-  { label: 'PC28', value: 'pc28' },
-  { label: '台灣三星', value: 'taiwansanxing' },
-  { label: '福彩3D', value: 'fucai3d' },
-  { label: '體彩3D', value: 'ticai3d' },
+import type { GameTypeId } from '@/types'
+import { gameTypeIdTitleMap } from '@/utils/constants'
+import { useGameStore } from '@/stores'
+
+const ruleTabs: { label: string; value: GameTypeId }[] = [
+  { label: gameTypeIdTitleMap.LOTTOSIX, value: 'LOTTOSIX' },
+  { label: gameTypeIdTitleMap.LOTTO649, value: 'LOTTO649' },
+  { label: gameTypeIdTitleMap.LOTTO539, value: 'LOTTO539' },
+  { label: gameTypeIdTitleMap.LOTTOCA5, value: 'LOTTOCA5' },
+  { label: gameTypeIdTitleMap.SYUANRD, value: 'SYUANRD' },
+  { label: gameTypeIdTitleMap.LOTTO638, value: 'LOTTO638' },
 ]
 
-const activeTab = ref(ruleTabs[0])
+const gameStore = useGameStore()
+const activeTab = ref(ruleTabs.find((tab) => tab.value === gameStore.currentGameId))
 
-const handleClickTab = (tab: { value: string; label: string }) => {
+const handleClickTab = (tab: { value: GameTypeId; label: string }) => {
   activeTab.value = tab
 }
 </script>
