@@ -27,7 +27,7 @@ const handleClickTab = (tab: { value: GameTypeId; label: string }) => {
     <div>
       <span class="text-[14px] font-[700] leading-[23px] text-white">玩法規則</span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700">{{ activeTab.label }}</span>
+      <span class="text-[14px] font-[700] text-main-700">{{ activeTab?.label }}</span>
     </div>
     <div class="result-tabs tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
       <button
@@ -35,7 +35,7 @@ const handleClickTab = (tab: { value: GameTypeId; label: string }) => {
         :key="tab.value"
         role="tab"
         class="tab text-[13px] font-[700]"
-        :class="{ 'tab-active': activeTab.value === tab.value }"
+        :class="{ 'tab-active': activeTab?.value === tab.value }"
         @click="() => handleClickTab(tab)"
       >
         {{ tab.label }}
