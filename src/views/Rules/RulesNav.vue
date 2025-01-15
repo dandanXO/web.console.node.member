@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
 import type { GameTypeId } from '@/types'
 import { gameTypeIdTitleMap } from '@/utils/constants'
@@ -20,6 +20,13 @@ const activeTab = ref(ruleTabs.find((tab) => tab.value === gameStore.currentGame
 const handleClickTab = (tab: { value: GameTypeId; label: string }) => {
   activeTab.value = tab
 }
+
+watch(
+  () => gameStore.currentGameId,
+  (newGameId) => {
+    activeTab.value = ruleTabs.find((tab) => tab.value === newGameId)
+  },
+)
 </script>
 
 <template>
