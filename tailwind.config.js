@@ -36,6 +36,7 @@ export default {
         'txt-attention-light': '#FFBDC1',
         'txt-attention-lightest': '#FFECEC',
         'txt-attention-disable': '#A2A2A2',
+        'txt-link': '#166EC0',
         'bw-50': '#F6F6F6',
         'bw-100': '#ECECEC',
         'bw-200': '#D7D7D7',
