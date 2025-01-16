@@ -69,8 +69,8 @@ export const useQiuseStepPlayData = () => {
 
     if (!rateObject) return ''
 
-    const { base, change } = rateObject
-    return toFixedWithoutTrailingZero(new BigNumber(base).plus(change).toString(), 2)
+    const { base, change0 } = rateObject
+    return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).toString(), 2)
   }
 
   const setQiuseStepPlayData = (data: QiuseStepPlayData) => {

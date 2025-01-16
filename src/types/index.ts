@@ -202,12 +202,14 @@ export interface PlayControlQiuseOption {
 
 export interface PlayControlRetainOption {
   base: string
-  change: string
+  change0: string // 在會員端只需要關注 change0, 後端已經將 change1 合併在 change0 中
+  change1: string
 }
 
 export interface PlayControlRewardOption {
   base: string
-  change: string
+  change0: string // 在會員端只需要關注 change0, 後端已經將 change1 合併在 change0 中
+  change1: string
 }
 
 export interface PlayControlSummaryOption {

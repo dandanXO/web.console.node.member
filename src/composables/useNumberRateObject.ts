@@ -26,7 +26,7 @@ export const useNumberRateObject = (number: Ref<number>) => {
     if (!rewardRateObj.value) return ''
 
     const baseBn = new BigNumber(rewardRateObj.value.base)
-    const changeBn = new BigNumber(rewardRateObj.value.change)
+    const changeBn = new BigNumber(rewardRateObj.value.change0)
 
     return baseBn.plus(changeBn).toString()
   })
@@ -35,7 +35,7 @@ export const useNumberRateObject = (number: Ref<number>) => {
     if (!retainRateObj.value) return ''
 
     const baseBn = new BigNumber(retainRateObj.value.base)
-    const changeBn = new BigNumber(retainRateObj.value.change)
+    const changeBn = new BigNumber(retainRateObj.value.change0)
 
     return baseBn.plus(changeBn).toString()
   })
@@ -53,8 +53,8 @@ export const useNumberRateObject = (number: Ref<number>) => {
 
     const changeBn = new BigNumber(
       gameStore.isOddsGame
-        ? rewardRateObj.value?.change || '0'
-        : retainRateObj.value?.change || '0',
+        ? rewardRateObj.value?.change0 || '0'
+        : retainRateObj.value?.change0 || '0',
     )
 
     return changeBn.isZero()
