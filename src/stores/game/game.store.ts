@@ -403,7 +403,7 @@ export const useGameStore = defineStore('game', () => {
     )
 
     // WS: 04.02
-    socketStore.on('RSP.GET.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
+    socketStore.on('RSP.GET.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
@@ -417,7 +417,7 @@ export const useGameStore = defineStore('game', () => {
     })
 
     // WS: 04.02
-    socketStore.on('PUSH.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
+    socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
@@ -549,7 +549,7 @@ export const useGameStore = defineStore('game', () => {
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
     // WS: 04.02
     socketStore.emit({
-      action: 'REQ.GET.game.span.step.play',
+      action: 'REQ.GET.game.step.play',
       data: {
         route: {
           game_id: gameId,
