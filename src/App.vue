@@ -32,7 +32,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex h-screen w-full flex-col">
+  <div class="min-w-full">
     <template v-if="!isMobile">
       <PCLayout />
     </template>

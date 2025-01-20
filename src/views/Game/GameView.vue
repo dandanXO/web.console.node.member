@@ -21,11 +21,12 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div
-    class="flex flex-1 flex-col items-center bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center"
-  >
+  <div class="bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center">
     <GameNav />
-    <PlayNav />
-    <GameDashboards />
+
+    <div class="w-full overflow-auto">
+      <PlayNav />
+      <GameDashboards />
+    </div>
   </div>
 </template>

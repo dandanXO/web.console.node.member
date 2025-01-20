@@ -48,7 +48,7 @@ const getPlayButtonClass = (id: MainPlayType, currentId: MainPlayType) => {
 
 <template>
   <div class="w-full p-[20px]">
-    <div class="flex items-center justify-between self-stretch rounded-[100px] bg-[#363636]">
+    <div class="flex items-center justify-between rounded-[100px] bg-[#363636]">
       <div class="flex items-center gap-[15px] p-[8px]">
         <div
           v-for="playType in appStore.playNavList"
