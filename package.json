@@ -19,6 +19,7 @@
     "axios": "^1.6.7",
     "bignumber.js": "^9.1.2",
     "dayjs": "^1.11.13",
+    "overlayscrollbars-vue": "^0.5.9",
     "pinia": "^2.1.7",
     "vee-validate": "^4.12.6",
     "vue": "^3.4.15",
