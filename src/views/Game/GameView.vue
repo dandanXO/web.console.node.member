@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 
 import { useGameStore } from '@/stores'
 import GameNav from '@/components/GameNav'
+import ScrollArea from '@/components/ScrollArea'
 import PlayNav from './PlayNav.vue'
 import GameDashboards from './GameDashboards.vue'
 
@@ -24,9 +25,9 @@ onMounted(() => {
   <div class="bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center">
     <GameNav />
 
-    <div class="w-full overflow-auto">
+    <ScrollArea class="w-full">
       <PlayNav />
       <GameDashboards />
-    </div>
+    </ScrollArea>
   </div>
 </template>
