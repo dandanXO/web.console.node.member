@@ -190,6 +190,7 @@ export interface PlayControlCommonOption {
   amount: string // 風險限額
 }
 
+// TODO: deprecated
 export interface PlayControlQiuseOption {
   amount: string // 風險限額
   set: Array<{
@@ -260,15 +261,43 @@ export type ZhengmaStepPlayData = {
   }
 }
 
+export type QiuseIndex =
+  | 'general_1'
+  | 'general_2'
+  | 'general_3'
+  | 'general_4'
+  | 'general_5'
+  | 'general_6'
+  | 'special_1'
+
 export type QiuseStepPlayData = {
+  CF0: {
+    serial: {
+      [key in QiuseIndex]: {
+        set: {
+          [symbol: string]: {
+            enabled: boolean
+            line: boolean
+          }
+        }
+      }
+    }
+  }
+} & {
   [key in ControlMode]: {
     [key in ControlType]: {
       [key in ControlUserGroup]: {
-        general: {
-          [key: string]: PlayControlQiuseOption
-        }
-        special: {
-          '1': PlayControlQiuseOption
+        serial: {
+          [key in QiuseIndex]: {
+            set: {
+              [symbol: string]: {
+                reward_rate?: PlayControlRewardOption
+                retain_rate?: PlayControlRetainOption
+                summary: PlayControlSummaryOption
+                stair: any
+              }
+            }
+          }
         }
       }
     }
