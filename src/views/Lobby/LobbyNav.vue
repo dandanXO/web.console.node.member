@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, type StyleValue } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useAuthStore } from '@/stores'
 import kickOffIcon from '@/assets/images/kickoff-icon.svg'
@@ -16,42 +17,44 @@ interface NavLink {
   text: string
 }
 
+const { t } = useI18n()
+
 const NAV_LINKS: NavLink[] = [
   {
     id: 'kickOff',
     url: '/game-1',
     iconUrl: kickOffIcon,
-    text: 'kickOffResult',
+    text: t('lobbyNav.kickOffResult'),
   },
   {
     id: 'reports',
     url: '/game-1',
     iconUrl: reportsIcon,
-    text: 'reports',
+    text: t('lobbyNav.reports'),
   },
   {
     id: 'ledger',
     url: '/game-1',
     iconUrl: ledgerIcon,
-    text: 'ledger',
+    text: t('lobbyNav.ledger'),
   },
   {
     id: 'rules',
     url: '/game-1',
     iconUrl: rulesIcon,
-    text: 'gameRules',
+    text: t('lobbyNav.gameRules'),
   },
   {
     id: 'announcements',
     url: '/game-1',
     iconUrl: announcementsIcon,
-    text: 'announcements',
+    text: t('lobbyNav.announcements'),
   },
   {
     id: 'profile',
     url: '/game-1',
     iconUrl: profileIcon,
-    text: 'personalInfo',
+    text: t('lobbyNav.personalInfo'),
   },
 ]
 
@@ -90,7 +93,7 @@ const getIconStyles = (iconUrl: string): StyleValue => {
       <div class="flex flex-col items-center p-[5px] text-center">
         <div class="lobby-icon h-[40px] w-[40px]" :style="getIconStyles(link.iconUrl)"></div>
         <div class="font-noto-sans-tc text-sm font-[500]">
-          {{ $t('lobbyNav.' + link.text) }}
+          {{ link.text }}
         </div>
       </div>
     </RouterLink>
