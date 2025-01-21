@@ -17,6 +17,10 @@ const hasMore = ref(true)
 const isLoading = ref(false)
 const loadingTarget = ref<HTMLDivElement | null>(null)
 
+defineProps<{
+  isReachTop: boolean
+}>()
+
 const observer = new IntersectionObserver(
   (entries) => {
     const target = entries[0]
@@ -100,7 +104,8 @@ const handleRowClick = (index: string | undefined) => {
 }
 
 const parseOrderData = (data: string | undefined) => {
-  return JSON.parse(data ?? 'null')
+  return data
+  // return JSON.parse(data ?? 'null')
 }
 
 const getOrderStatusText = (status: number) => {
@@ -113,11 +118,302 @@ const getOrderStatusText = (status: number) => {
       return ''
   }
 }
+
+const mockOrders = ref([
+  {
+    id: '1001',
+    gameType: '百家樂',
+    betTime: '2024-03-20 14:30:25',
+    betAmount: 1000,
+    validAmount: 1000,
+    winLoss: 1200,
+    status: '已結算',
+    roundNo: 'BJL202403200001',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1002',
+    gameType: '龍虎',
+    betTime: '2024-03-20 14:28:15',
+    betAmount: 500,
+    validAmount: 500,
+    winLoss: -500,
+    status: '已結算',
+    roundNo: 'LH202403200035',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1003',
+    gameType: '輪盤',
+    betTime: '2024-03-20 14:25:00',
+    betAmount: 2000,
+    validAmount: 2000,
+    winLoss: 3600,
+    status: '已結算',
+    roundNo: 'ROU202403200089',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1004',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:20:30',
+    betAmount: 800,
+    validAmount: 800,
+    winLoss: -800,
+    status: '已結算',
+    roundNo: 'SIC202403200124',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1005',
+    gameType: '百家樂',
+    betTime: '2024-03-20 14:15:45',
+    betAmount: 1500,
+    validAmount: 1500,
+    winLoss: 1800,
+    status: '已結算',
+    roundNo: 'BJL202403200002',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1006',
+    gameType: '龍虎',
+    betTime: '2024-03-20 14:10:20',
+    betAmount: 300,
+    validAmount: 300,
+    winLoss: -300,
+    status: '已結算',
+    roundNo: 'LH202403200036',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1007',
+    gameType: '輪盤',
+    betTime: '2024-03-20 14:05:10',
+    betAmount: 2500,
+    validAmount: 2500,
+    winLoss: -2500,
+    status: '已結算',
+    roundNo: 'ROU202403200090',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+  {
+    id: '1008',
+    gameType: '骰寶',
+    betTime: '2024-03-20 14:00:00',
+    betAmount: 1200,
+    validAmount: 1200,
+    winLoss: 2400,
+    status: '已結算',
+    roundNo: 'SIC202403200125',
+    data: {
+      status: 1,
+      amount: 1000,
+      balance_after_created: 1000,
+    },
+  },
+])
 </script>
 
 <template>
-  <div class="overflow-x-auto px-[5px] py-[10px]">
-    <div class="inline-block rounded-[8px] border border-[rgb(100,100,100)] bg-bw-800">
+  <div class="overflow-x-auto" :class="isReachTop ? 'px-0 py-0' : 'px-[5px] py-[10px]'">
+    <div
+      class="inline-block rounded-[8px] border border-[rgb(100,100,100)] bg-bw-800"
+      :class="isReachTop ? 'sticky top-0 rounded-none' : 'rounded-[8px]'"
+    >
       <div class="flex items-center justify-start bg-black/20 pb-[7px] pl-[8px] pt-[10px]">
         <span class="font-noto-sans-tc text-[12px] text-white">合計</span>
       </div>
@@ -150,8 +446,8 @@ const getOrderStatusText = (status: number) => {
       <!-- 投注列表 -->
       <div class="max-h-[calc(100vh-200px)] overflow-y-auto">
         <table class="w-full">
-          <thead>
-            <tr class="sticky top-0 z-10 border-b border-[#FFEC87] bg-[#646464] font-noto-sans-tc">
+          <thead :class="isReachTop ? 'sticky top-0' : ''">
+            <tr class="border-b border-[#FFEC87] bg-[#646464] font-noto-sans-tc">
               <th class="text-left text-[12px] text-white"></th>
               <th class="w-[176px] py-[6px] text-left text-[12px] text-white">
                 <div class="flex justify-between px-[5px]">
@@ -171,10 +467,13 @@ const getOrderStatusText = (status: number) => {
             </tr>
           </thead>
 
-          <tbody class="bg-[#494949] font-roboto text-[12px] text-white">
-            <template v-for="(order, index) in orders" :key="order.id">
+          <tbody
+            class="bg-[#494949] font-roboto text-[12px] text-white"
+            :class="isReachTop ? 'px-[5px]' : 'px-0'"
+          >
+            <template v-for="(order, index) in mockOrders" :key="order.id">
               <tr
-                :class="{ 'bg-[#202020]': order.id === activeRowId }"
+                :class="{ 'bg-[#202020]': order.id === activeRowId, 'mx-[5px]': isReachTop }"
                 class="border-b border-[#646464] bg-black/20"
                 @click="handleRowClick(order.id)"
               >

@@ -16,6 +16,10 @@ const menus = [
   },
 ]
 
+const labelToSwitch = computed(() => {
+  return menus.find((menu) => menu.value !== currentOrderType.value)?.label || ''
+})
+
 const currentLabel = computed(() => {
   return menus.find((menu) => menu.value === currentOrderType.value)?.label || ''
 })
@@ -41,7 +45,7 @@ const toggleMenu = () => {
         alt="arrow-right"
       />
       <span class="font-poppins text-[14px] font-semibold">
-        {{ $t(currentLabel) }}
+        {{ $t(labelToSwitch) }}
       </span>
     </div>
   </div>
