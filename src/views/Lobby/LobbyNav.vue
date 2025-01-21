@@ -40,7 +40,7 @@ const NAV_LINKS: NavLink[] = [
   },
   {
     id: 'rules',
-    url: '/game-1',
+    url: '/lobby/rules',
     iconUrl: rulesIcon,
     text: t('lobbyNav.gameRules'),
   },
