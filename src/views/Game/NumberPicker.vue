@@ -83,7 +83,7 @@ const rateDisplayClasses = computed(() => {
 
   return changeBn.isZero()
     ? 'text-wave-blue'
-    : changeBn.isPositive()
+    : (isOddsGame.value ? !changeBn.isPositive() : changeBn.isPositive())
       ? 'text-wave-red'
       : 'text-wave-green'
 })

@@ -59,7 +59,7 @@ export const useNumberRateObject = (number: Ref<number>) => {
 
     return changeBn.isZero()
       ? 'text-wave-blue'
-      : changeBn.isPositive()
+      : (gameStore.isOddsGame ? !changeBn.isPositive() : changeBn.isPositive())
         ? 'text-wave-red'
         : 'text-wave-green'
   })
