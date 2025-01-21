@@ -81,7 +81,7 @@ const getIconStyles = (iconUrl: string): StyleValue => {
     <div
       class="mr-auto select-none text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_#fff]"
     >
-      SuperLottery
+      <RouterLink to="/"> SuperLottery </RouterLink>
     </div>
 
     <RouterLink
