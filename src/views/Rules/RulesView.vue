@@ -3,10 +3,10 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 import GameNav from '@/components/GameNav'
+import LobbyNav from '@/components/LobbyNav'
 import { useGameStore } from '@/stores'
 import type { GameTypeId } from '@/types'
 
-import LobbyNav from '../Lobby/LobbyNav.vue'
 import RulesNav from './RulesNav.vue'
 import RulesContent from './RulesContent.vue'
 
