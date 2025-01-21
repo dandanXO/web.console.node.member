@@ -83,12 +83,12 @@ export const betErrorMap: { [key: number]: string } = {
 
 export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
   [QiuseTypes.single]: '', // 颜色使用 R/G/B
-  [QiuseTypes.big]: '_B',
+  [QiuseTypes.big]: '_L',
   [QiuseTypes.small]: '_S',
   [QiuseTypes.odd]: '_O',
   [QiuseTypes.even]: '_E',
-  [QiuseTypes.bigOdd]: '_B_O',
-  [QiuseTypes.bigEven]: '_B_E',
+  [QiuseTypes.bigOdd]: '_L_O',
+  [QiuseTypes.bigEven]: '_L_E',
   [QiuseTypes.smallOdd]: '_S_O',
   [QiuseTypes.smallEven]: '_S_E',
 }
