@@ -7,7 +7,7 @@ import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
 interface Props {
-  color: QiuseColors
+  color: string
   betItem: {
     label: string
     placeholder: string
@@ -40,7 +40,7 @@ const betUnits = computed(() => (betType: QiuseTypes) => {
 
 const handleInput = (e: Event, betType: QiuseTypes) => {
   updateQiuseBet({
-    color: props.color,
+    color: props.color as QiuseColors,
     betType,
     units: +(e.target as HTMLInputElement).value,
   })
@@ -53,7 +53,7 @@ const handleInputFocus = (betType: QiuseTypes) => {
 
 const handleChipClick = (chip: number) => {
   incrementQiuseBet({
-    color: props.color,
+    color: props.color as QiuseColors,
     betType: currentBetType.value,
     incrementUnits: chip,
   })

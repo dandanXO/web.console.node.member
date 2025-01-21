@@ -11,7 +11,7 @@ const gameStore = useGameStore()
 const { isOddsGame } = storeToRefs(gameStore)
 
 interface Props {
-  color: QiuseColors
+  color: string
   tabIndex: number
   pickType: QiusePickType
 }
@@ -30,7 +30,7 @@ const getOddsForBetType = (betType: QiuseTypes) =>
   gameStore.getQiuseOdds({
     betType,
     isOddsGame: isOddsGame.value,
-    color: props.color,
+    color: props.color as QiuseColors,
     tabIndex: props.tabIndex,
     pickType: props.pickType,
   })
