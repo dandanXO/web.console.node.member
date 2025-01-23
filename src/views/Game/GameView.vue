@@ -22,7 +22,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center">
+  <div class="flex-1 bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center">
     <GameNav />
 
     <ScrollArea class="w-full">
