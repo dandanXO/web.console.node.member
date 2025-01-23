@@ -37,6 +37,19 @@ import {
   useXingpengNavId,
 } from '@/composables'
 
+interface TestBetConfirmSlipInfo {
+  number?: string
+  reward_rate: string
+  amount: string
+  serial?: string // 對應 Qiuse 的 serial
+  symbol?: string // 對應 Qiuse 的 symbol
+}
+
+interface TestBetConfirmSlip {
+  play_id: string
+  slipInfo: TestBetConfirmSlipInfo[]
+}
+
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
@@ -56,18 +69,7 @@ export const useGameStore = defineStore('game', () => {
   >([])
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
-  const testBetConfirmSlips = ref<
-    {
-      play_id: string
-      slipInfo: {
-        number: string
-        reward_rate: string
-        amount: string
-        serial?: string // 對應 Qiuse 的 serial
-        symbol?: string // 對應 Qiuse 的 symbol
-      }[]
-    }[]
-  >([])
+  const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
 
@@ -294,32 +296,50 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const generateTestBetConfirmSlips = (orders: Order[]) => {
-    const confirmMap = new Map<
-      string,
-      { number: string; reward_rate: string; amount: string; serial?: string; symbol?: string }[]
-    >()
+    const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
-        if (!slip.data?.data?.number || !slip.reward_rate || !slip.amount) return
+        if (currentPlayId.value !== 'QIUSE') {
+          if (!slip.data?.data?.number || !slip.reward_rate || !slip.amount) return
 
-        const existingSlips = confirmMap.get(slip.play_id) || []
-        confirmMap.set(slip.play_id, [
-          ...existingSlips,
-          {
-            number: slip.data.data.number,
-            reward_rate: slip.reward_rate,
-            amount: slip.amount,
-            serial: slip.data.data.serial,
-            symbol: slip.data.data.symbol,
-          },
-        ])
+          const existingSlips = confirmMap.get(slip.play_id) || []
+          confirmMap.set(slip.play_id, [
+            ...existingSlips,
+            {
+              number: slip.data.data.number,
+              reward_rate: slip.reward_rate,
+              amount: slip.amount,
+              serial: slip.data.data.serial,
+              symbol: slip.data.data.symbol,
+            },
+          ])
+        } else {
+          if (!slip.data?.data?.symbol || !slip.reward_rate || !slip.amount) return
+
+          const existingSlips = confirmMap.get(slip.play_id) || []
+          confirmMap.set(slip.play_id, [
+            ...existingSlips,
+            {
+              reward_rate: slip.reward_rate,
+              amount: slip.amount,
+              serial: slip.data.data.serial,
+              symbol: slip.data.data.symbol,
+            },
+          ])
+        }
       })
     })
 
     testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
       play_id,
-      slipInfo: slipInfo.sort((a, b) => a.number.localeCompare(b.number)),
+      slipInfo: slipInfo.sort((a, b) => {
+        if (currentPlayId.value !== 'QIUSE') {
+          return a.number!.localeCompare(b.number!)
+        } else {
+          return (a.symbol?.length || 0) - (b.symbol?.length || 0)
+        }
+      }),
     }))
   }
 

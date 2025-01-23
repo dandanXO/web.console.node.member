@@ -48,7 +48,7 @@ defineExpose({ showModal, close })
         >
           <div class="flex items-center gap-[3px] p-[5px] font-arial text-base">
             <span class="font-bold text-wave-blue">
-              {{ padLeadingZero(slip.number, 2) }}
+              {{ slip.number ? padLeadingZero(slip.number, 2) : '' }}
             </span>
 
             <span class="text-txt-card-base">@</span>

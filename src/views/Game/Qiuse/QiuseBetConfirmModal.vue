@@ -54,16 +54,16 @@ defineExpose({ showModal, close })
       <div class="text-txt-card-title text-[14px] font-[700]">
         {{ $t(`play.${slip.play_id}`) }} -
         {{
-          slip.slipInfo[0].number === 'special'
+          slip.slipInfo[0].serial === 'special_1'
             ? $t('qiuse.tema')
-            : $t('qiuse.nthBall', { number: slip.slipInfo[0].serial })
+            : $t('qiuse.nthBall', { number: slip.slipInfo[0].serial?.split('_')[1] })
         }}
       </div>
 
       <div class="grid w-full grid-cols-2 content-between items-center justify-between">
         <div
           v-for="info in slip.slipInfo"
-          :key="info.number"
+          :key="info.symbol"
           class="flex items-center gap-[5px] p-[5px]"
         >
           <span class="text-[15px] font-[700] text-wave-blue">{{

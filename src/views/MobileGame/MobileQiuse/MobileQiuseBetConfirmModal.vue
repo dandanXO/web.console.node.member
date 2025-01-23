@@ -20,7 +20,6 @@ const close = () => {
 }
 
 const getSlipTextColor = (slip: {
-  number: string
   reward_rate: string
   amount: string
   serial?: string
