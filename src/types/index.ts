@@ -592,11 +592,12 @@ export interface Slip {
   reward_rate?: string
   amount?: string
   data: {
-    number: string
+    number?: string
+    serial?: string
     amount?: string // 現金版 Cash game
-    unit?: string // 信用版 Credit game
+    symbol?: string
     data?: {
-      number: string
+      number?: string
       serial?: string
       amount?: string
       symbol?: string

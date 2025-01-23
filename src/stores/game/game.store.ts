@@ -723,7 +723,6 @@ export const useGameStore = defineStore('game', () => {
     const slips: {
       play_id: string
       data: {
-        number: string
         serial: string
         amount: string
         symbol: string
@@ -732,8 +731,8 @@ export const useGameStore = defineStore('game', () => {
 
     if (isOddsGame.value) {
       if (qiuseBetsMap.value.size === 0) return
-      const number = ballIndex === 0 ? 'special' : 'general'
-      const serial = ballIndex === 0 ? '1' : ballIndex.toString()
+
+      const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
 
       qiuseBetsMap.value.forEach((unit, betTypeKey) => {
         if (!BigNumber(unit).gt(0)) return
@@ -746,7 +745,6 @@ export const useGameStore = defineStore('game', () => {
         slips.push({
           play_id: currentPlayId.value,
           data: {
-            number,
             serial,
             amount: unit.toString(),
             symbol,
