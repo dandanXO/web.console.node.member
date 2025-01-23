@@ -21,7 +21,7 @@ const gameStore = useGameStore()
 const { isOddsGame } = storeToRefs(gameStore)
 
 const getOddsForBetType = (betType: QiuseTypes) =>
-  gameStore.getQiuseOdds({
+  gameStore.getQiuseOddsObject({
     betType,
     isOddsGame: isOddsGame.value,
     color: props.color as QiuseColors,
@@ -38,7 +38,7 @@ const groups = computed(() => [
     {
       label: '',
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.single),
+      oddsObject: getOddsForBetType(QiuseTypes.single),
       betType: QiuseTypes.single,
     },
   ],
@@ -46,13 +46,13 @@ const groups = computed(() => [
     {
       label: t('qiuse.big'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.big),
+      oddsObject: getOddsForBetType(QiuseTypes.big),
       betType: QiuseTypes.big,
     },
     {
       label: t('qiuse.small'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.small),
+      oddsObject: getOddsForBetType(QiuseTypes.small),
       betType: QiuseTypes.small,
     },
   ],
@@ -60,13 +60,13 @@ const groups = computed(() => [
     {
       label: t('qiuse.odd'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.odd),
+      oddsObject: getOddsForBetType(QiuseTypes.odd),
       betType: QiuseTypes.odd,
     },
     {
       label: t('qiuse.even'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.even),
+      oddsObject: getOddsForBetType(QiuseTypes.even),
       betType: QiuseTypes.even,
     },
   ],
@@ -74,25 +74,25 @@ const groups = computed(() => [
     {
       label: t('qiuse.bigOdd'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.bigOdd),
+      oddsObject: getOddsForBetType(QiuseTypes.bigOdd),
       betType: QiuseTypes.bigOdd,
     },
     {
       label: t('qiuse.bigEven'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.bigEven),
+      oddsObject: getOddsForBetType(QiuseTypes.bigEven),
       betType: QiuseTypes.bigEven,
     },
     {
       label: t('qiuse.smallOdd'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.smallOdd),
+      oddsObject: getOddsForBetType(QiuseTypes.smallOdd),
       betType: QiuseTypes.smallOdd,
     },
     {
       label: t('qiuse.smallEven'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.smallEven),
+      oddsObject: getOddsForBetType(QiuseTypes.smallEven),
       betType: QiuseTypes.smallEven,
     },
   ],
@@ -130,7 +130,7 @@ const isSelected = (betType: QiuseTypes) => {
             isSelected(QiuseTypes.single) ? 'text-white' : 'text-txt-card-base',
           ]"
         >
-          {{ groups[0][0].odds }}
+          {{ groups[0][0].oddsObject.odds }}
         </span>
       </div>
 
@@ -161,7 +161,7 @@ const isSelected = (betType: QiuseTypes) => {
             isSelected(betItem.betType) ? 'text-white' : 'text-txt-card-base',
           ]"
         >
-          {{ betItem.odds }}
+          {{ betItem.oddsObject.odds }}
         </span>
       </div>
     </template>

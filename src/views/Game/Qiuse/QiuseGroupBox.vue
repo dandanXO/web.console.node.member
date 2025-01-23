@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
+import BigNumber from 'bignumber.js'
 
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
 import { useGameStore } from '@/stores'
@@ -27,7 +28,7 @@ const textColorClass = computed(() => `text-wave-${props.color}`)
 const ballColorText = computed(() => t(`qiuse.${props.color}`))
 
 const getOddsForBetType = (betType: QiuseTypes) =>
-  gameStore.getQiuseOdds({
+  gameStore.getQiuseOddsObject({
     betType,
     isOddsGame: isOddsGame.value,
     color: props.color as QiuseColors,
@@ -40,7 +41,7 @@ const groups = computed(() => [
     {
       label: '',
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.single),
+      oddsObject: getOddsForBetType(QiuseTypes.single),
       betType: QiuseTypes.single,
     },
   ],
@@ -48,13 +49,13 @@ const groups = computed(() => [
     {
       label: t('qiuse.big'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.big),
+      oddsObject: getOddsForBetType(QiuseTypes.big),
       betType: QiuseTypes.big,
     },
     {
       label: t('qiuse.small'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.small),
+      oddsObject: getOddsForBetType(QiuseTypes.small),
       betType: QiuseTypes.small,
     },
   ],
@@ -62,13 +63,13 @@ const groups = computed(() => [
     {
       label: t('qiuse.odd'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.odd),
+      oddsObject: getOddsForBetType(QiuseTypes.odd),
       betType: QiuseTypes.odd,
     },
     {
       label: t('qiuse.even'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.even),
+      oddsObject: getOddsForBetType(QiuseTypes.even),
       betType: QiuseTypes.even,
     },
   ],
@@ -76,29 +77,37 @@ const groups = computed(() => [
     {
       label: t('qiuse.bigOdd'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.bigOdd),
+      oddsObject: getOddsForBetType(QiuseTypes.bigOdd),
       betType: QiuseTypes.bigOdd,
     },
     {
       label: t('qiuse.bigEven'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.bigEven),
+      oddsObject: getOddsForBetType(QiuseTypes.bigEven),
       betType: QiuseTypes.bigEven,
     },
     {
       label: t('qiuse.smallOdd'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.smallOdd),
+      oddsObject: getOddsForBetType(QiuseTypes.smallOdd),
       betType: QiuseTypes.smallOdd,
     },
     {
       label: t('qiuse.smallEven'),
       placeholder: '0',
-      odds: getOddsForBetType(QiuseTypes.smallEven),
+      oddsObject: getOddsForBetType(QiuseTypes.smallEven),
       betType: QiuseTypes.smallEven,
     },
   ],
 ])
+
+const oddsColor = (changeBn: number | BigNumber) => {
+  // bn is number when it equals 0
+  const bn = BigNumber.isBigNumber(changeBn) ? changeBn : new BigNumber(changeBn)
+  if (bn.isZero()) return 'text-wave-blue'
+  if (bn.isPositive()) return 'text-wave-green'
+  return 'text-wave-red'
+}
 </script>
 
 <template>
@@ -118,7 +127,12 @@ const groups = computed(() => [
         <div class="flex items-center font-[500] text-[#666666]">
           <QiuseInput :betItem="betItem" :color="color" />
         </div>
-        <div class="w-[45px] text-right font-bold text-txt-card-base">{{ betItem.odds }}</div>
+        <div
+          class="w-[45px] text-right font-montserrat font-bold"
+          :class="oddsColor(betItem.oddsObject.changeBn)"
+        >
+          {{ betItem.oddsObject.odds }}
+        </div>
       </div>
       <div
         v-if="groupIndex !== groups.length - 1"

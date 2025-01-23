@@ -45,7 +45,7 @@ export const useQiuseStepPlayData = () => {
     return qiuseControlModeData.value?.special_1.set[symbol].retain_rate
   }
 
-  const getQiuseOdds = (params: {
+  const getQiuseOddsObject = (params: {
     color: QiuseColors
     betType: QiuseTypes
     tabIndex: string | number
@@ -54,7 +54,11 @@ export const useQiuseStepPlayData = () => {
   }) => {
     const { color, betType, tabIndex, pickType, isOddsGame } = params
 
-    if (!qiuseControlModeData.value) return ''
+    if (!qiuseControlModeData.value)
+      return {
+        changeBn: 0,
+        odds: '',
+      }
 
     const baseSymbol = color.toUpperCase()[0]
     const suffix = qiuseBetTypeToSymbolMap[betType] || ''
@@ -70,10 +74,17 @@ export const useQiuseStepPlayData = () => {
         ? getQiuseNumberGeneralRewardRateObject(tabIndex.toString(), fullSymbol)
         : getQiuseNumberGeneralRetainRateObject(tabIndex.toString(), fullSymbol)
 
-    if (!rateObject) return ''
+    if (!rateObject)
+      return {
+        changeBn: 0,
+        odds: '',
+      }
 
     const { base, change0 } = rateObject
-    return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).toString(), 2)
+    return {
+      changeBn: new BigNumber(rateObject.change0 || '0'),
+      odds: toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).toString(), 2),
+    }
   }
 
   const setQiuseStepPlayData = (data: QiuseStepPlayData) => {
@@ -88,6 +99,6 @@ export const useQiuseStepPlayData = () => {
     getQiuseNumberSpecialRewardRateObject,
     getQiuseNumberGeneralRetainRateObject,
     getQiuseNumberSpecialRetainRateObject,
-    getQiuseOdds,
+    getQiuseOddsObject,
   }
 }

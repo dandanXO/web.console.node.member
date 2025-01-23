@@ -140,7 +140,7 @@ export const useGameStore = defineStore('game', () => {
   } = useZhengmaStepPlayData()
 
   const {
-    getQiuseOdds,
+    getQiuseOddsObject,
     setQiuseStepPlayData,
     getQiuseNumberGeneralRetainRateObject,
     getQiuseNumberGeneralRewardRateObject,
@@ -840,7 +840,7 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
-    getQiuseOdds,
+    getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
     clearQiuseBets,
