@@ -98,6 +98,10 @@ const groups = computed(() => [
   ],
 ])
 
+const isSelected = (betType: QiuseTypes) => {
+  return gameStore.qiuseSelectedBetTypesSet.has(`${props.color}-${betType}`)
+}
+
 const getOddsTextColorClass = (changeBn: BigNumber) => {
   if (!BigNumber.isBigNumber(changeBn)) {
     changeBn = new BigNumber(changeBn)
