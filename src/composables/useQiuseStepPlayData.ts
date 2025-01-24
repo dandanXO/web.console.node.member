@@ -51,12 +51,12 @@ export const useQiuseStepPlayData = () => {
     tabIndex: string | number
     pickType: QiusePickType
     isOddsGame: boolean
-  }) => {
+  }): { changeBn: BigNumber; odds: string } => {
     const { color, betType, tabIndex, pickType, isOddsGame } = params
 
     if (!qiuseControlModeData.value)
       return {
-        changeBn: 0,
+        changeBn: new BigNumber(0),
         odds: '',
       }
 
@@ -76,7 +76,7 @@ export const useQiuseStepPlayData = () => {
 
     if (!rateObject)
       return {
-        changeBn: 0,
+        changeBn: new BigNumber(0),
         odds: '',
       }
 

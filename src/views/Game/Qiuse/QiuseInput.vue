@@ -14,7 +14,7 @@ interface Props {
     placeholder: string
     oddsObject: {
       odds: string
-      changeBn: number | BigNumber
+      changeBn: BigNumber
     }
     betType: QiuseTypes
   }

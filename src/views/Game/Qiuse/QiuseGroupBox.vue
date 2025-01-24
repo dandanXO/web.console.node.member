@@ -101,12 +101,16 @@ const groups = computed(() => [
   ],
 ])
 
-const oddsColor = (changeBn: number | BigNumber) => {
-  // bn is number when it equals 0
-  const bn = BigNumber.isBigNumber(changeBn) ? changeBn : new BigNumber(changeBn)
-  if (bn.isZero()) return 'text-wave-blue'
-  if (bn.isPositive()) return 'text-wave-green'
-  return 'text-wave-red'
+const getOddsTextColorClass = (changeBn: BigNumber) => {
+  if (!BigNumber.isBigNumber(changeBn)) {
+    changeBn = new BigNumber(changeBn)
+  }
+
+  return changeBn.isZero()
+    ? 'text-wave-blue'
+    : changeBn.isPositive()
+      ? 'text-wave-green'
+      : 'text-wave-red'
 }
 </script>
 
@@ -129,7 +133,7 @@ const oddsColor = (changeBn: number | BigNumber) => {
         </div>
         <div
           class="w-[45px] text-right font-montserrat font-bold"
-          :class="oddsColor(betItem.oddsObject.changeBn)"
+          :class="getOddsTextColorClass(betItem.oddsObject.changeBn)"
         >
           {{ betItem.oddsObject.odds }}
         </div>

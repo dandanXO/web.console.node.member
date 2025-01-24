@@ -98,16 +98,16 @@ const groups = computed(() => [
   ],
 ])
 
-const oddsColor = (changeBn: number | BigNumber) => {
-  // bn is number when it equals 0
-  const bn = BigNumber.isBigNumber(changeBn) ? changeBn : new BigNumber(changeBn)
-  if (bn.isZero()) return 'text-wave-blue'
-  if (bn.isPositive()) return 'text-wave-green'
-  return 'text-wave-red'
-}
+const getOddsTextColorClass = (changeBn: BigNumber) => {
+  if (!BigNumber.isBigNumber(changeBn)) {
+    changeBn = new BigNumber(changeBn)
+  }
 
-const isSelected = (betType: QiuseTypes) => {
-  return gameStore.qiuseSelectedBetTypesSet.has(`${props.color}-${betType}`)
+  return changeBn.isZero()
+    ? 'text-wave-blue'
+    : changeBn.isPositive()
+      ? 'text-wave-green'
+      : 'text-wave-red'
 }
 </script>
 
@@ -137,7 +137,7 @@ const isSelected = (betType: QiuseTypes) => {
             'font-arial text-[15px] font-[700]',
             isSelected(QiuseTypes.single)
               ? 'text-white'
-              : oddsColor(groups[0][0].oddsObject.changeBn),
+              : getOddsTextColorClass(groups[0][0].oddsObject.changeBn),
           ]"
         >
           {{ groups[0][0].oddsObject.odds }}
@@ -168,7 +168,9 @@ const isSelected = (betType: QiuseTypes) => {
         <span
           :class="[
             'font-arial text-[15px] font-[700]',
-            isSelected(betItem.betType) ? 'text-white' : oddsColor(betItem.oddsObject.changeBn),
+            isSelected(betItem.betType)
+              ? 'text-white'
+              : getOddsTextColorClass(betItem.oddsObject.changeBn),
           ]"
         >
           {{ betItem.oddsObject.odds }}
