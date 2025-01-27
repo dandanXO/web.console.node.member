@@ -1,0 +1,80 @@
+export enum ZodiacType {
+  dragon = 'dragon',
+  rabbit = 'rabbit',
+  tiger = 'tiger',
+  ox = 'ox',
+  rat = 'rat',
+  pig = 'pig',
+  dog = 'dog',
+  rooster = 'rooster',
+  monkey = 'monkey',
+  goat = 'goat',
+  horse = 'horse',
+  snake = 'snake',
+}
+
+export enum QuickSelectionType {
+  red = 'red',
+  blue = 'blue',
+  green = 'green',
+  all = 'all',
+  odd = 'odd',
+  even = 'even',
+  big = 'big',
+  small = 'small',
+}
+
+export enum SumSelectionType {
+  sumOdd = 'sumOdd',
+  sumEven = 'sumEven',
+  sumBig = 'sumBig',
+  sumSmall = 'sumSmall',
+}
+
+export enum QiuseColors {
+  red = QuickSelectionType.red,
+  blue = QuickSelectionType.blue,
+  green = QuickSelectionType.green,
+}
+
+export enum QiusePickType {
+  general = 'general',
+  special = 'special',
+}
+
+export enum QiuseTypes {
+  single = 'single', // 單色, 無大小單雙
+  big = 'big',
+  small = 'small',
+  odd = 'odd',
+  even = 'even',
+  bigOdd = 'bigOdd',
+  bigEven = 'bigEven',
+  smallOdd = 'smallOdd',
+  smallEven = 'smallEven',
+}
+
+export enum QuancheNavId {
+  numbers = 'numbers',
+  shuangmian = 'shuangmian',
+  express = 'express',
+}
+
+export enum TemaNavId {
+  numbers = 'numbers',
+  shuangmian = 'shuangmian',
+  express = 'express',
+}
+
+export enum ZhengmaNavId {
+  ballPicker = 'ballPicker',
+  shuangmian = 'shuangmian',
+  express = 'express',
+}
+
+export enum QiuseNavId {
+  ballPicker = 'ballPicker',
+  red = QiuseColors.red,
+  blue = QiuseColors.blue,
+  green = QiuseColors.green,
+}

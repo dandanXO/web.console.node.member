@@ -1,0 +1,67 @@
+export type MainPlayType =
+  | 'QUANCHE' // 全車
+  | 'TEMA' // 特碼
+  | 'ZHENGMA' // 正碼
+  | 'XINGPENG' // 星碰
+  | 'QIUSE' // 球色
+  | 'TAIHAO' // 台號
+  | 'TIANPENG' // 天碰
+  | 'TEWEI3' // 特尾三
+  | 'TAOCAN' // 套餐
+  | 'BUZHONG' // 自選不中
+  | 'EXPRESS_INPUT' // 快速輸入
+
+/** 星碰玩法類型 */
+export type XingpengPlayType =
+  | 'XINGPENG2' // 二星
+  | 'XINGPENG3' // 三星
+  | 'XINGPENG4' // 四星
+  | 'XINGPENG5' // 五星
+
+/** 星碰子玩法類型 */
+export type XingpengSubPlayType =
+  | 'LIANPENG' // 連碰
+  | 'ZHUPENG' // 柱碰
+  | 'LIANZHUPENG' // 連柱碰
+  | 'SHUANGXINGLIANZHUPENG' // 雙星連柱碰
+  | 'SHUANGLIANPENG' // 雙連碰
+  | 'THREE_ZHONG_TWO' // 三中二
+  | 'TWO_ZHONG_TE' // 二中特
+
+/** 星碰碰數計算類型 */
+export type XingpengBetCountType =
+  | 'XINGPENG2' // 二星
+  | 'XINGPENG3' // 三星
+  | 'XINGPENG4' // 四星
+  | 'XINGPENG5' // 五星
+  | '3ZHONG2' // 三中二
+  | '3ZHONG3' // 三中三
+  | '2ZHONG_TE' // 二中特
+  | '2ZHONG2' // 二中二
+
+export type TianpengPlayType =
+  | 'TIANPENG2' // 天碰二
+  | 'TIANPENG3' // 天碰三
+  | 'TIANPENG4' // 天碰四
+
+export type BuzhongPlayType =
+  | '5BUZHONG' // 五不中
+  | '6BUZHONG' // 六不中
+  | '7BUZHONG' // 七不中
+  | '8BUZHONG' // 八不中
+  | '9BUZHONG' // 九不中
+  | '10BUZHONG' // 十不中
+  | '11BUZHONG' // 十一不中
+  | '12BUZHONG' // 十二不中
+
+export type DetailPlayType =
+  | Partial<MainPlayType>
+  | 'QUANCHE_PEIBI' // 全車配比包牌
+  | 'QUANCHE_SHUANGMIAN' // 全車雙面包牌
+  | 'ZHENGMA_PEIBI' // 正碼配比包牌
+  | 'ZHENGMA_SHUANGMIAN' // 正碼雙面包牌
+  | 'TEMA_PEIBI' // 特碼配比包牌
+  | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
+  | XingpengPlayType
+  | TianpengPlayType
+  | BuzhongPlayType
