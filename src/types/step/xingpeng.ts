@@ -1,0 +1,52 @@
+import type { ControlMode, ControlType, ControlUserGroup } from '../user'
+import type {
+  PlayControlRetainOption,
+  PlayControlRewardOption,
+  PlayControlSummaryOption,
+} from './base'
+
+export type XingpengStepPlayData = {
+  CF0: {
+    number: {
+      [key: string]: {
+        enabled: boolean
+        line: boolean
+      }
+    }
+  }
+  [ControlMode.cost]: {
+    [key in ControlType]: {
+      [ControlUserGroup.main]: {
+        number: {
+          [key: string]: {
+            retain_rate: PlayControlRetainOption
+            summary: PlayControlSummaryOption
+          }
+        }
+        set: Array<{
+          [key: string]: {
+            symbol: number
+            play: {
+              [key in 'DANPENG' | 'LIANPENG' | 'ZHUPENG']: {
+                retain_rate: PlayControlRetainOption
+                summary: PlayControlSummaryOption
+              }
+            }
+          }
+        }>
+      }
+    }
+  }
+  [ControlMode.odds]: {
+    [key in ControlType]: {
+      [ControlUserGroup.main]: {
+        number: {
+          [key: string]: {
+            reward_rate: PlayControlRewardOption
+            summary: PlayControlSummaryOption
+          }
+        }
+      }
+    }
+  }
+}

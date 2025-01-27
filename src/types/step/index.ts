@@ -1,11 +1,13 @@
-import type { DetailPlayType } from '../play'
+import type { DetailPlayType, XingpengPlayType } from '../play'
 import type { CommonStepPlayData } from './common'
 import type { QiuseStepPlayData } from './qiuse'
+import type { XingpengStepPlayData } from './xingpeng'
 import type { ZhengmaStepPlayData } from './zhengma'
 
 export * from './base'
 export * from './common'
 export * from './zhengma'
+export * from './xingpeng'
 export * from './qiuse'
 
 export interface StepData {
@@ -14,7 +16,9 @@ export interface StepData {
       ZHENGMA?: ZhengmaStepPlayData
       QIUSE?: QiuseStepPlayData
     } & {
-      [key in Exclude<DetailPlayType, 'ZHENGMA' | 'QIUSE'>]?: CommonStepPlayData
+      [key in XingpengPlayType]: XingpengStepPlayData
+    } & {
+      [key in Exclude<DetailPlayType, 'ZHENGMA' | 'QIUSE' | XingpengPlayType>]?: CommonStepPlayData
     }
   }
 }
