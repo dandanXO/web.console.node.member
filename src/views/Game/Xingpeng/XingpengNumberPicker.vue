@@ -6,6 +6,7 @@ import starSvg from '@/assets/images/star.svg'
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
+import type { XingpengBetCountType } from '@/types'
 
 interface Props {
   number: number
@@ -16,7 +17,9 @@ const props = defineProps<Props>()
 const inputRef = ref<HTMLInputElement>()
 
 const gameStore = useGameStore()
+
 const { toggleSelectedNumber, togglePillarNumber } = gameStore
+
 const {
   isZhupengLike,
   selectedNumbersSet,
@@ -71,12 +74,12 @@ const containerBgColor = computed(() => {
   }
 })
 
-const activeBetCountTypes = computed(() => {
-  if (gameStore.isShuangxingLianzhupeng) return ['3XING']
-  if (gameStore.isShuanglianpeng) return ['4XING']
+const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
+  if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
+  if (gameStore.isShuanglianpeng) return ['XINGPENG4']
   if (gameStore.isThreeZhongTwo) return ['3ZHONG2', '3ZHONG3']
   if (gameStore.isTwoZhongTe) return ['2ZHONG_TE', '2ZHONG2']
-  return ['2XING', '3XING', '4XING']
+  return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4']
 })
 
 const handleToggleNumber = (idx: number) => {

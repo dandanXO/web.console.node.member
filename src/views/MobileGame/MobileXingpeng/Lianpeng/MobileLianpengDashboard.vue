@@ -17,7 +17,7 @@ import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
 import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
 
-const activeBetTypes: XingpengBetCountType[] = ['2XING', '3XING', '4XING', '5XING']
+const activeBetTypes: XingpengBetCountType[] = ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
 
 const { t } = useI18n()
 
@@ -39,7 +39,7 @@ const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
 
-const activeOdds = ref<XingpengBetCountType>('2XING')
+const activeOdds = ref<XingpengBetCountType>('XINGPENG2')
 
 const focusedBetType = ref<XingpengBetCountType>()
 
