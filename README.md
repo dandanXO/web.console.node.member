@@ -1,6 +1,7 @@
 # web.console.node.member
 
 Dev site: https://lottery-member.wincore.io
+
 - USERNAME: member-1111111
 - PASSWORD: P@ssw0rd
 
@@ -87,3 +88,15 @@ In CSS styles, use `@` alias in url() function, e.g. `url('@/assets/images/modal
 
 - Add language json files under `src/assets/languages/{lang}`
 - Register messages map in `src/assets/languages/index.ts`, `messages` object
+
+### ScrollArea
+
+當你希望將容器設置為可捲動時，優先使用 <ScrollArea> 元件。這個元件會自動隱藏捲軸，當容器被捲動時才會顯示，並且可以進行客製化樣式。
+
+以下是一個範例：
+
+```jsx
+import ScrollArea from '@/components/ScrollArea'
+
+;<ScrollArea>希望可以 scroll 的區塊，不用加上 `overflow-auto`</ScrollArea>
+```
