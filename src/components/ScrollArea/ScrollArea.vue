@@ -10,7 +10,3 @@ import { OverlayScrollbarsComponent } from 'overlayscrollbars-vue'
     <slot />
   </OverlayScrollbarsComponent>
 </template>
-
-<style>
-@import 'overlayscrollbars/overlayscrollbars.css';
-</style>
