@@ -91,7 +91,7 @@ In CSS styles, use `@` alias in url() function, e.g. `url('@/assets/images/modal
 
 ### ScrollArea
 
-當你希望將容器設置為可捲動時，優先使用 <ScrollArea> 元件。這個元件會自動隱藏捲軸，當容器被捲動時才會顯示，並且可以進行客製化樣式。
+當你希望將容器設置為可捲動時，優先使用 `<ScrollArea />` 元件。這個元件會自動隱藏捲軸，當容器被捲動時才會顯示，並且可以進行客製化樣式。
 
 以下是一個範例：
 
