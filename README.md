@@ -95,8 +95,8 @@ In CSS styles, use `@` alias in url() function, e.g. `url('@/assets/images/modal
 
 以下是一個範例：
 
-```jsx
+```vue
 import ScrollArea from '@/components/ScrollArea'
 
-;<ScrollArea>希望可以 scroll 的區塊，不用加上 `overflow-auto`</ScrollArea>
+<ScrollArea>希望可以 scroll 的區塊，不用加上 `overflow-auto`</ScrollArea>
 ```
