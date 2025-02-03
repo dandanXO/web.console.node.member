@@ -3,7 +3,7 @@ import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
   PlayControlSummaryOption,
-} from './base'
+} from './common'
 
 export type XingpengStepPlayData = {
   CF0: {

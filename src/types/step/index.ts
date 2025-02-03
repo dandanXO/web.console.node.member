@@ -4,7 +4,7 @@ import type { QiuseStepPlayData } from './qiuse'
 import type { XingpengStepPlayData } from './xingpeng'
 import type { ZhengmaStepPlayData } from './zhengma'
 
-export * from './base'
+export * from './ui'
 export * from './common'
 export * from './zhengma'
 export * from './xingpeng'

@@ -1,4 +1,4 @@
-import type { DetailPlayType } from './play'
+import type { DetailPlayType, PeibiSet } from './play'
 import type { SpanInfo, SpanStatus } from './span'
 
 export type GameTypeId =
@@ -17,11 +17,6 @@ export interface GamePeriod {
     time_closed: string // Time format: HH:mm
     weekday_closed: boolean[] // Array order: Mon~Sun
   }
-}
-
-export interface PeibiSet {
-  symbol: number
-  retain_rate: string
 }
 
 export interface GameControlGroup {

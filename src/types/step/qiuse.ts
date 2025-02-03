@@ -2,7 +2,7 @@ import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
   PlayControlSummaryOption,
-} from './base'
+} from './common'
 import type { ControlMode, ControlType, ControlUserGroup } from '../user'
 
 export interface QiuseStepPlaySerialData<T> {

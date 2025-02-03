@@ -65,3 +65,8 @@ export type DetailPlayType =
   | XingpengPlayType
   | TianpengPlayType
   | BuzhongPlayType
+
+export interface PeibiSet {
+  symbol: number
+  retain_rate: string
+}
