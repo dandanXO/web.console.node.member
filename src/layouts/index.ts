@@ -1,4 +1,5 @@
 import PCLayout from './PCLayout.vue'
 import MobileLayout from './MobileLayout.vue'
+import BaseLayout from './BaseLayout.vue'
 
-export { PCLayout, MobileLayout }
+export { PCLayout, MobileLayout, BaseLayout }

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
-import BaseLayout from '@/components/BaseLayout'
+import { BaseLayout } from '@/layouts'
 import GameNav from '@/components/GameNav'
 import LobbyNav from '@/components/LobbyNav'
 import { useGameStore } from '@/stores'
