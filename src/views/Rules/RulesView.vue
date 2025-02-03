@@ -16,6 +16,7 @@ const isLobbyRules = computed(() => route.name === 'lobby-rules')
 
 const gameStore = useGameStore()
 // 透過遊戲進入, 會判定當前遊戲是哪個, 切換到對應 tab 的規則，而從 Lobby 進入則是預設是六合規則 tab
+
 const defaultTab = computed<GameTypeId>(() =>
   isLobbyRules.value ? 'LOTTOSIX' : gameStore.currentGameId,
 )
