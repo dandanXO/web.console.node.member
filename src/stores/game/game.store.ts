@@ -303,8 +303,8 @@ export const useGameStore = defineStore('game', () => {
         if (currentPlayId.value !== 'QIUSE') {
           if (!slip.data?.data?.number || !slip.reward_rate || !slip.amount) return
 
-          const existingSlips = confirmMap.get(slip.play_id) || []
-          confirmMap.set(slip.play_id, [
+          const existingSlips = confirmMap.get(order.play_id || '') || []
+          confirmMap.set(order.play_id || '', [
             ...existingSlips,
             {
               number: slip.data.data.number,
@@ -317,8 +317,8 @@ export const useGameStore = defineStore('game', () => {
         } else {
           if (!slip.data?.data?.symbol || !slip.reward_rate || !slip.amount) return
 
-          const existingSlips = confirmMap.get(slip.play_id) || []
-          confirmMap.set(slip.play_id, [
+          const existingSlips = confirmMap.get(order.play_id || '') || []
+          confirmMap.set(order.play_id || '', [
             ...existingSlips,
             {
               reward_rate: slip.reward_rate,
@@ -523,7 +523,6 @@ export const useGameStore = defineStore('game', () => {
               : slipBaseData
 
           slips.push({
-            play_id: currentPlayId.value,
             data: slipData,
           })
         }
@@ -544,7 +543,6 @@ export const useGameStore = defineStore('game', () => {
               : slipBaseData
 
           slips.push({
-            play_id: currentPlayId.value,
             data: slipData,
           })
         }
@@ -553,6 +551,7 @@ export const useGameStore = defineStore('game', () => {
 
     const order: Order = {
       game_id: currentGameId.value,
+      play_id: currentPlayId.value,
       span_id: currentGameInfo.value.span.id,
       slips,
     }
@@ -741,7 +740,6 @@ export const useGameStore = defineStore('game', () => {
   }: { isTest?: boolean; ballIndex?: number } = {}) => {
     if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
     const slips: {
-      play_id: string
       data: {
         serial: string
         amount: string
@@ -763,7 +761,6 @@ export const useGameStore = defineStore('game', () => {
         const symbol = `${baseSymbol}${suffix}`
 
         slips.push({
-          play_id: currentPlayId.value,
           data: {
             serial,
             amount: unit.toString(),
@@ -774,8 +771,10 @@ export const useGameStore = defineStore('game', () => {
     } else {
       // TODO: 信用版下注
     }
+
     const order: Order = {
       game_id: currentGameId.value,
+      play_id: currentPlayId.value,
       span_id: currentGameInfo.value.span.id,
       slips,
     }
