@@ -4,7 +4,7 @@ import { ref } from 'vue'
 import type { GameTypeId } from '@/types'
 import { gameTypeIdTitleMap } from '@/utils/constants'
 
-const { defaultTab } = defineProps<{ defaultTab: GameTypeId }>()
+const props = defineProps<{ defaultTab: GameTypeId }>()
 
 const ruleTabs: { label: string; value: GameTypeId }[] = [
   { label: gameTypeIdTitleMap.LOTTOSIX, value: 'LOTTOSIX' },
@@ -15,7 +15,7 @@ const ruleTabs: { label: string; value: GameTypeId }[] = [
   { label: gameTypeIdTitleMap.LOTTO638, value: 'LOTTO638' },
 ]
 
-const activeTab = ref(ruleTabs.find((tab) => tab.value === defaultTab))
+const activeTab = ref(ruleTabs.find((tab) => tab.value === props.defaultTab))
 
 const handleClickTab = (tab: { value: GameTypeId; label: string }) => {
   activeTab.value = tab
