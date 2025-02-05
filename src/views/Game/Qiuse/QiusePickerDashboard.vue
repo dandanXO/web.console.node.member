@@ -1,38 +1,39 @@
 <script setup lang="ts">
-import { ref, computed, onBeforeUnmount, onMounted } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
-import { useToast } from 'vue-toastification'
 
-import { useGameStore, useSocketStore } from '@/stores'
-import { QiuseColors, QiusePickType, ErrorCode, type SocketResponseData, type Order } from '@/types'
-import { useIsComponentActive } from '@/composables'
+import { useGameStore } from '@/stores'
+import { QiuseColors, QiusePickType } from '@/types'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
-import { isErrorCodeWithinSeries } from '@/utils/error'
 import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
 import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
 import QiuseGroupBox from './QiuseGroupBox.vue'
 
-const toast = useToast()
 const { t } = useI18n()
-const { isComponentActive } = useIsComponentActive()
+
 const gameStore = useGameStore()
-const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
 
 const tabIndex = defineModel<number>('tabIndex', { required: true })
 
-const props = defineProps<{
-  tabs: {
-    id: number
-    title: string
-    value: number
-    pickType: QiusePickType
-  }[]
-}>()
+const tabs: {
+  id: number
+  title: string
+  value: number
+  pickType: QiusePickType
+}[] = [
+  { id: 1, title: t('qiuse.tema'), value: 0, pickType: QiusePickType.special },
+  ...Array.from({ length: 6 }, (_, i) => ({
+    id: i + 2,
+    title: t('qiuse.nthBall', { number: i + 1 }),
+    value: i + 1,
+    pickType: QiusePickType.general,
+  })),
+]
 
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const { clearQiuseBets } = gameStore
@@ -45,44 +46,13 @@ const handleTestConfirmBet = () => {
   gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: currentBallTab.value.value })
 }
 
-const currentBallTab = computed(() => props.tabs[tabIndex.value])
+const currentBallTab = computed(() => tabs[tabIndex.value])
 
 const handleConfirmBet = () => {
   gameStore.postCurrentQiuseBetsToWs({
     ballIndex: currentBallTab.value.value,
   })
 }
-
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      if (data.err === ErrorCode.success) {
-        betConfirmModal.value?.showModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        betErrorModal.value?.showModal()
-      } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
-      }
-    } else {
-      if (data.err === ErrorCode.success) {
-        toast.success(t('shuangmianDashboard.betSuccess'))
-        betConfirmModal.value?.close()
-      } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
-      }
-    }
-  })
-}
-
-onBeforeUnmount(() => {
-  clearQiuseBets()
-})
-
-onMounted(() => {
-  bindEvents()
-})
 </script>
 <template>
   <div class="font-noto-sans-tc text-txt-base">
@@ -95,7 +65,7 @@ onMounted(() => {
     </div>
     <div class="flex">
       <div class="flex flex-col">
-        <NumberPickerTabs v-model="tabIndex" :tabList="props.tabs" />
+        <NumberPickerTabs v-model="tabIndex" :tabList="tabs" />
 
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">
