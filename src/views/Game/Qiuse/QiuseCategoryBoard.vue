@@ -1,13 +1,43 @@
 <script setup lang="ts">
+import { ref, onBeforeUnmount, onMounted } from 'vue'
+import { useToast } from 'vue-toastification'
+import { useI18n } from 'vue-i18n'
+
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
-import type { ColorCategory } from '@/types'
+import {
+  type ColorCategory,
+  ErrorCode,
+  type SocketResponseData,
+  type Order,
+  type QiusePickType,
+} from '@/types'
+import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions'
-import { useGameStore } from '@/stores'
+import { useGameStore, useSocketStore } from '@/stores'
+import { isErrorCodeWithinSeries } from '@/utils/error'
 import QiuseTypeList from './QiuseTypeList.vue'
+import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
+import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
+
+const props = defineProps<{
+  currentBallTab: {
+    id: number
+    title: string
+    value: number
+    pickType: QiusePickType
+  }
+}>()
 
 const gameStore = useGameStore()
+const socketStore = useSocketStore()
+const toast = useToast()
+const { isComponentActive } = useIsComponentActive()
+const { t } = useI18n()
+
 const { clearQiuseBets } = gameStore
+const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
 
 const colorCategories: Record<string, ColorCategory> = {
   blue: {
@@ -68,9 +98,44 @@ const handleClearQiuseBets = () => {
   clearQiuseBets()
 }
 
-const handleTestConfirmBet = () => {
-  console.log('handleTestConfirmBet')
+const handleConfirmBet = () => {
+  gameStore.postCurrentQiuseBetsToWs({ ballIndex: props.currentBallTab.value })
 }
+
+const handleTestConfirmBet = () => {
+  gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: props.currentBallTab.value })
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
+}
+
+onBeforeUnmount(() => {
+  clearQiuseBets()
+})
+
+onMounted(() => {
+  bindEvents()
+})
 </script>
 <template>
   <div class="min-w-[250px] font-noto-sans-tc text-txt-base">
@@ -114,5 +179,11 @@ const handleTestConfirmBet = () => {
         />
       </div>
     </div>
+    <QiuseBetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+    <QiuseBetErrorModal ref="betErrorModal" />
   </div>
 </template>

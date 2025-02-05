@@ -22,22 +22,17 @@ const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
-const tabIndex = ref(0)
 
-const tabs: {
-  id: number
-  title: string
-  value: number
-  pickType: QiusePickType
-}[] = [
-  { id: 1, title: t('qiuse.tema'), value: 0, pickType: QiusePickType.special },
-  ...Array.from({ length: 6 }, (_, i) => ({
-    id: i + 2,
-    title: t('qiuse.nthBall', { number: i + 1 }),
-    value: i + 1,
-    pickType: QiusePickType.general,
-  })),
-]
+const tabIndex = defineModel<number>('tabIndex', { required: true })
+
+const props = defineProps<{
+  tabs: {
+    id: number
+    title: string
+    value: number
+    pickType: QiusePickType
+  }[]
+}>()
 
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const { clearQiuseBets } = gameStore
@@ -50,7 +45,7 @@ const handleTestConfirmBet = () => {
   gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: currentBallTab.value.value })
 }
 
-const currentBallTab = computed(() => tabs[tabIndex.value])
+const currentBallTab = computed(() => props.tabs[tabIndex.value])
 
 const handleConfirmBet = () => {
   gameStore.postCurrentQiuseBetsToWs({
@@ -100,7 +95,7 @@ onMounted(() => {
     </div>
     <div class="flex">
       <div class="flex flex-col">
-        <NumberPickerTabs v-model="tabIndex" :tabList="tabs" />
+        <NumberPickerTabs v-model="tabIndex" :tabList="props.tabs" />
 
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">
