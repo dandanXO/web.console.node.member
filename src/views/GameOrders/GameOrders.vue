@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
@@ -19,23 +19,17 @@ const activeOrderTab = ref('instantOrders')
 const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 
-watch(
-  [currentPage, activeStatusTab, pageSize],
-  ([newCurrentPage, newActiveStatusTab, newPageSize]) => {
-    if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
+watchEffect(() => {
+  if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
 
-    gameStore.getOrdersFromWs({
-      page: newCurrentPage,
-      size: newPageSize,
-      gameId: gameStore.currentGameId,
-      spanId: gameStore.currentSpanInfo.id,
-      ...(newActiveStatusTab !== 'ALL' && { status: newActiveStatusTab }),
-    })
-  },
-  {
-    immediate: true,
-  },
-)
+  gameStore.getOrdersFromWs({
+    page: currentPage.value,
+    size: pageSize.value,
+    gameId: gameStore.currentGameId,
+    spanId: gameStore.currentSpanInfo.id,
+    ...(activeStatusTab.value !== 'ALL' && { status: activeStatusTab.value }),
+  })
+})
 
 const ordersTabs = [
   {
