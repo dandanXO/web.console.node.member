@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 
 import { useGameStore } from '@/stores'
 import GameNav from '@/components/GameNav'
+import ScrollArea from '@/components/ScrollArea'
 import PlayNav from './PlayNav.vue'
 import GameDashboards from './GameDashboards.vue'
 
@@ -21,11 +22,12 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div
-    class="flex flex-1 flex-col items-center bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center"
-  >
+  <div class="flex-1 bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center">
     <GameNav />
-    <PlayNav />
-    <GameDashboards />
+
+    <ScrollArea class="w-full">
+      <PlayNav />
+      <GameDashboards />
+    </ScrollArea>
   </div>
 </template>

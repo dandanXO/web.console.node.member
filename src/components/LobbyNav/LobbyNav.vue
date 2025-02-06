@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, type StyleValue } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 import { useAuthStore } from '@/stores'
 import kickOffIcon from '@/assets/images/kickoff-icon.svg'
@@ -16,46 +18,49 @@ interface NavLink {
   text: string
 }
 
+const { t } = useI18n()
+
 const NAV_LINKS: NavLink[] = [
   {
     id: 'kickOff',
     url: '/game-1',
     iconUrl: kickOffIcon,
-    text: 'kickOffResult',
+    text: t('lobbyNav.kickOffResult'),
   },
   {
     id: 'reports',
     url: '/game-1',
     iconUrl: reportsIcon,
-    text: 'reports',
+    text: t('lobbyNav.reports'),
   },
   {
     id: 'ledger',
     url: '/game-1',
     iconUrl: ledgerIcon,
-    text: 'ledger',
+    text: t('lobbyNav.ledger'),
   },
   {
-    id: 'rules',
-    url: '/game-1',
+    id: 'lobby-rules',
+    url: '/lobby/rules',
     iconUrl: rulesIcon,
-    text: 'gameRules',
+    text: t('lobbyNav.gameRules'),
   },
   {
     id: 'announcements',
     url: '/game-1',
     iconUrl: announcementsIcon,
-    text: 'announcements',
+    text: t('lobbyNav.announcements'),
   },
   {
     id: 'profile',
     url: '/game-1',
     iconUrl: profileIcon,
-    text: 'personalInfo',
+    text: t('lobbyNav.personalInfo'),
   },
 ]
 
 const authStore = useAuthStore()
+const route = useRoute()
 
 const navLinks = ref<NavLink[]>(NAV_LINKS)
 
@@ -78,19 +83,31 @@ const getIconStyles = (iconUrl: string): StyleValue => {
     <div
       class="mr-auto select-none text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_#fff]"
     >
-      SuperLottery
+      <RouterLink to="/"> SuperLottery </RouterLink>
     </div>
 
     <RouterLink
       v-for="link in navLinks"
-      class="function-btn opacity-60 hover:text-txt-tit hover:opacity-100"
+      :class="[
+        'group opacity-60 hover:text-txt-tit hover:opacity-100',
+        { 'text-txt-tit opacity-100': route.name === link.id },
+      ]"
       :key="link.id"
       :to="link.url"
     >
       <div class="flex flex-col items-center p-[5px] text-center">
-        <div class="lobby-icon h-[40px] w-[40px]" :style="getIconStyles(link.iconUrl)"></div>
+        <div
+          :class="[
+            'h-[40px] w-[40px] group-hover:bg-main-900',
+            {
+              'bg-main-900': route.name === link.id,
+              'bg-txt-base': route.name !== link.id,
+            },
+          ]"
+          :style="getIconStyles(link.iconUrl)"
+        ></div>
         <div class="font-noto-sans-tc text-sm font-[500]">
-          {{ $t('lobbyNav.' + link.text) }}
+          {{ link.text }}
         </div>
       </div>
     </RouterLink>
@@ -123,15 +140,5 @@ const getIconStyles = (iconUrl: string): StyleValue => {
   mask: url('@/assets/images/user-icon.svg');
   background-color: theme('colors.main-700');
   mask-size: cover;
-}
-
-.lobby-icon {
-  background-color: theme('colors.txt-base');
-}
-
-.function-btn:hover {
-  .lobby-icon {
-    background-color: theme('colors.main-900');
-  }
 }
 </style>

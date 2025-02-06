@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 
 import type { GameTypeId } from '@/types'
 import { gameTypeIdTitleMap } from '@/utils/constants'
-import { useGameStore } from '@/stores'
+
+const props = defineProps<{ defaultTab: GameTypeId }>()
 
 const ruleTabs: { label: string; value: GameTypeId }[] = [
   { label: gameTypeIdTitleMap.LOTTOSIX, value: 'LOTTOSIX' },
@@ -14,19 +15,11 @@ const ruleTabs: { label: string; value: GameTypeId }[] = [
   { label: gameTypeIdTitleMap.LOTTO638, value: 'LOTTO638' },
 ]
 
-const gameStore = useGameStore()
-const activeTab = ref(ruleTabs.find((tab) => tab.value === gameStore.currentGameId))
+const activeTab = ref(ruleTabs.find((tab) => tab.value === props.defaultTab))
 
 const handleClickTab = (tab: { value: GameTypeId; label: string }) => {
   activeTab.value = tab
 }
-
-watch(
-  () => gameStore.currentGameId,
-  (newGameId) => {
-    activeTab.value = ruleTabs.find((tab) => tab.value === newGameId)
-  },
-)
 </script>
 
 <template>
