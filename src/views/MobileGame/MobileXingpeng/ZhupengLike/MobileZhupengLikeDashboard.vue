@@ -36,14 +36,14 @@ const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
 const betBottomModalOpen = ref(false)
 
-const activeOdds = ref<XingpengBetCountType>('2XING')
+const activeOdds = ref<XingpengBetCountType>('XINGPENG2')
 
 const focusedBetType = ref<XingpengBetCountType>()
 
 const activeBetTypes = computed<XingpengBetCountType[]>(() => {
-  if (gameStore.isZhupeng) return ['2XING', '3XING', '4XING', '5XING']
-  else if (gameStore.isShuangxingLianzhupeng) return ['3XING']
-  else if (gameStore.isShuanglianpeng) return ['4XING']
+  if (gameStore.isZhupeng) return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
+  else if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
+  else if (gameStore.isShuanglianpeng) return ['XINGPENG4']
   return []
 })
 

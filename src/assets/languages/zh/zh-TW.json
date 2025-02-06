@@ -327,10 +327,10 @@
     "twoZhongTe": "二中特"
   },
   "xingpengBetCountType": {
-    "2XING": "二星",
-    "3XING": "三星",
-    "4XING": "四星",
-    "5XING": "五星",
+    "XINGPENG2": "二星",
+    "XINGPENG3": "三星",
+    "XINGPENG4": "四星",
+    "XINGPENG5": "五星",
     "3ZHONG2": "三中二",
     "3ZHONG3": "三中三",
     "2ZHONG_TE": "二中特",
