@@ -53,6 +53,12 @@ onBeforeUnmount(() => {
 onMounted(() => {
   bindEvents()
 })
+
+const handleConfirmBet = () => {
+  gameStore.postCurrentQiuseBetsToWs({
+    ballIndex: tabIndex.value,
+  })
+}
 </script>
 <template>
   <div class="flex flex-1 justify-start gap-2 2xl:justify-center">
@@ -64,5 +70,12 @@ onMounted(() => {
 
     <!-- Placeholder element, 用以補足 overflow: scroll padding-right 空間 -->
     <div class="after:content=[' '] divider h-full min-w-[15px]"></div>
+
+    <QiuseBetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+    <QiuseBetErrorModal ref="betErrorModal" />
   </div>
 </template>

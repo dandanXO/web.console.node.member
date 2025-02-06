@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
@@ -7,16 +7,11 @@ import { useGameStore } from '@/stores'
 import { QiuseColors, QiusePickType } from '@/types'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
-import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
-import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
 import QiuseGroupBox from './QiuseGroupBox.vue'
 
 const { t } = useI18n()
 
 const gameStore = useGameStore()
-
-const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
 
 const tabIndex = defineModel<number>('tabIndex', { required: true })
 
@@ -47,12 +42,6 @@ const handleTestConfirmBet = () => {
 }
 
 const currentBallTab = computed(() => tabs[tabIndex.value])
-
-const handleConfirmBet = () => {
-  gameStore.postCurrentQiuseBetsToWs({
-    ballIndex: currentBallTab.value.value,
-  })
-}
 </script>
 <template>
   <div class="font-noto-sans-tc text-txt-base">
@@ -93,12 +82,6 @@ const handleConfirmBet = () => {
         </div>
       </div>
     </div>
-    <QiuseBetConfirmModal
-      ref="betConfirmModal"
-      :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
-    />
-    <QiuseBetErrorModal ref="betErrorModal" />
   </div>
 </template>
 
