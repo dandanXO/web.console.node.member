@@ -4,7 +4,7 @@ export interface Slip {
   id?: string
   game_id?: string
   span_id?: string
-  play_id: string
+  play_id?: string
   reward_rate?: string
   amount?: string
   data: {
@@ -29,6 +29,7 @@ export interface Order {
   id?: string
   site_id?: string
   game_id: string
+  play_id?: string
   span_id: string
   slips: Slip[]
   amount?: string
