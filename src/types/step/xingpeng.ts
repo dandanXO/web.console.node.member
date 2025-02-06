@@ -35,6 +35,7 @@ export type XingpengStepPlayData = {
           }
         }>
       }
+      [ControlUserGroup.sub]: undefined
     }
   }
   [ControlMode.odds]: {
@@ -47,6 +48,7 @@ export type XingpengStepPlayData = {
           }
         }
       }
+      [ControlUserGroup.sub]: undefined
     }
   }
 }

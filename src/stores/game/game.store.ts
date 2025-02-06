@@ -35,6 +35,7 @@ import {
   useZhupengPicker,
   useSelectedNumbers,
   useXingpengNavId,
+  useXingpengStepPlayDataMap,
 } from '@/composables'
 
 interface TestBetConfirmSlipInfo {
@@ -140,6 +141,13 @@ export const useGameStore = defineStore('game', () => {
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
   } = useZhengmaStepPlayData()
+
+  const {
+    setXingpengStepPlayDataMap,
+    getXingpengNumberRewardRateObject,
+    getXingpengNumberRetainRateObject,
+    isXingpengNumberEnabled,
+  } = useXingpengStepPlayDataMap()
 
   const {
     getQiuseOddsObject,
@@ -431,6 +439,8 @@ export const useGameStore = defineStore('game', () => {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
         } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
           setQiuseStepPlayData(step.data.option.play.QIUSE)
+        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
+          setXingpengStepPlayDataMap(step.data.option.play)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -445,6 +455,8 @@ export const useGameStore = defineStore('game', () => {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
         } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
           setQiuseStepPlayData(step.data.option.play.QIUSE)
+        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
+          setXingpengStepPlayDataMap(step.data.option.play)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -857,6 +869,10 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
+    setXingpengStepPlayDataMap,
+    getXingpengNumberRewardRateObject,
+    getXingpengNumberRetainRateObject,
+    isXingpengNumberEnabled,
     getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
