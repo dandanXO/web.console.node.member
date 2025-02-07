@@ -34,7 +34,7 @@ export const useXingpengStepPlayDataMap = () => {
     xingpengStepPlayDataMap.value = data
   }
 
-  const getXingpengNumberRewardRateObject = (number: string) => {
+  const getXingpengNumberRewardOptionMap = (number: string) => {
     return xingpengPlays.reduce<{ [key in XingpengPlayType]?: PlayControlRewardOption }>(
       (acc, play) => {
         const numberData = xingpengControlModeDataMap.value?.[play]?.number[number]
@@ -46,7 +46,7 @@ export const useXingpengStepPlayDataMap = () => {
     )
   }
 
-  const getXingpengNumberRetainRateObject = (number: string) => {
+  const getXingpengNumberRetainOptionMap = (number: string) => {
     return xingpengPlays.reduce<{ [key in XingpengPlayType]?: PlayControlRetainOption }>(
       (acc, play) => {
         const numberData = xingpengControlModeDataMap.value?.[play]?.number[number]
@@ -66,8 +66,8 @@ export const useXingpengStepPlayDataMap = () => {
     xingpengStepPlayDataMap,
     xingpengControlModeDataMap,
     setXingpengStepPlayDataMap,
-    getXingpengNumberRewardRateObject,
-    getXingpengNumberRetainRateObject,
+    getXingpengNumberRewardOptionMap,
+    getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
   }
 }

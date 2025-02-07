@@ -144,8 +144,8 @@ export const useGameStore = defineStore('game', () => {
 
   const {
     setXingpengStepPlayDataMap,
-    getXingpengNumberRewardRateObject,
-    getXingpengNumberRetainRateObject,
+    getXingpengNumberRewardOptionMap,
+    getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
   } = useXingpengStepPlayDataMap()
 
@@ -870,8 +870,8 @@ export const useGameStore = defineStore('game', () => {
     deleteBet,
     clearBets,
     setXingpengStepPlayDataMap,
-    getXingpengNumberRewardRateObject,
-    getXingpengNumberRetainRateObject,
+    getXingpengNumberRewardOptionMap,
+    getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
     getQiuseOddsObject,
     updateQiuseBet,
