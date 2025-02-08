@@ -30,10 +30,7 @@ export type XingpengSubPlayType =
 
 /** 星碰碰數計算類型 */
 export type XingpengBetCountType =
-  | 'XINGPENG2' // 二星
-  | 'XINGPENG3' // 三星
-  | 'XINGPENG4' // 四星
-  | 'XINGPENG5' // 五星
+  | XingpengPlayType
   | '3ZHONG2' // 三中二
   | '3ZHONG3' // 三中三
   | '2ZHONG_TE' // 二中特

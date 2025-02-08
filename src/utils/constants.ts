@@ -1,4 +1,4 @@
-import type { GameTypeId, DetailPlayType } from '@/types'
+import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
 import { QiuseTypes } from '@/types'
 
 export const localStorageKeys = {
@@ -93,3 +93,10 @@ export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
   [QiuseTypes.smallOdd]: '_S_O',
   [QiuseTypes.smallEven]: '_S_E',
 }
+
+export const xingpengPlays: XingpengPlayType[] = [
+  'XINGPENG2',
+  'XINGPENG3',
+  'XINGPENG4',
+  'XINGPENG5',
+]

@@ -2,11 +2,12 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import starSvg from '@/assets/images/star.svg'
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 import type { XingpengBetCountType } from '@/types'
+
+import XingpengNumberChangeRow from './XingpengNumberChangeRow.vue'
 
 interface Props {
   number: number
@@ -135,12 +136,12 @@ const handleToggleNumber = (idx: number) => {
         <span class="font-bold text-txt-card-tit">{{ $t('xingpengNumberPicker.number') }}</span>
       </div>
 
-      <div class="item-center flex gap-2" v-for="play in activeBetCountTypes" :key="play">
-        <img :src="starSvg" :alt="starSvg.toString()" />
-        <span class="text-txt-card-base">{{ $t(`xingpengBetCountType.${play}`) }}</span>
-        <span class="text-txt-card-base">{{ $t('xingpengNumberPicker.baseAdjust') }}</span>
-        <span class="font-roboto font-bold text-txt-card-base">+8.4</span>
-      </div>
+      <XingpengNumberChangeRow
+        :play="play"
+        :number="number"
+        v-for="play in activeBetCountTypes"
+        :key="play"
+      />
     </ul>
   </div>
 </template>

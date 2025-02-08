@@ -10,16 +10,21 @@ export * from './zhengma'
 export * from './xingpeng'
 export * from './qiuse'
 
+export type XingpengStepPlayDataMap = {
+  [key in XingpengPlayType]?: XingpengStepPlayData
+}
+
+export type CommonStepPlayDataMap = {
+  [key in Exclude<DetailPlayType, 'ZHENGMA' | 'QIUSE' | XingpengPlayType>]?: CommonStepPlayData
+}
+
 export interface StepData {
   option: {
     play: {
       ZHENGMA?: ZhengmaStepPlayData
       QIUSE?: QiuseStepPlayData
-    } & {
-      [key in XingpengPlayType]: XingpengStepPlayData
-    } & {
-      [key in Exclude<DetailPlayType, 'ZHENGMA' | 'QIUSE' | XingpengPlayType>]?: CommonStepPlayData
-    }
+    } & XingpengStepPlayDataMap &
+      CommonStepPlayDataMap
   }
 }
 
