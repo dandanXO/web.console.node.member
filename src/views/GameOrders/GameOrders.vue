@@ -24,7 +24,7 @@ const isShowingDetail = computed(() => currentDetail.value !== null)
 
 watchEffect(() => {
   if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
-
+  console.log('get orders from ws...')
   gameStore.getOrdersFromWs({
     page: currentPage.value,
     size: pageSize.value,
