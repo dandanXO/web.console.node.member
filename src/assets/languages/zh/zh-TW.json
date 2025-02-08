@@ -159,6 +159,13 @@
     "G_S_O": "綠小單",
     "G_S_E": "綠小雙"
   },
+  "taihao": {
+    "numbers": "號碼",
+    "express": "快選",
+    "lines": "線數",
+    "tens": "頭數",
+    "ones": "尾數"
+  },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
   },
