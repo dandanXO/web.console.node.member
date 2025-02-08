@@ -171,9 +171,9 @@ onMounted(() => {
       v-model:selected-ones="selectedOnes"
     />
     <MobileTaihaoNumberPickers
-      :selected-lines="selectedLines"
-      :selected-tens="selectedTens"
-      :selected-ones="selectedOnes"
+      v-model:selected-lines="selectedLines"
+      v-model:selected-tens="selectedTens"
+      v-model:selected-ones="selectedOnes"
     />
   </div>
 
