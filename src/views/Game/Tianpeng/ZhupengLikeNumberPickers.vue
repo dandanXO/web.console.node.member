@@ -15,9 +15,8 @@ const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 const DEFAULT_COLS_COUNT = 5
 
 const title = computed(() => {
-  if (gameStore.isZhupeng) return t('tianpengNumberPickers.zhupeng')
-  if (gameStore.isShuangxingLianzhupeng) return t('tianpengNumberPickers.shuangxinglianzhupeng')
-  if (gameStore.isShuanglianpeng) return t('tianpengNumberPickers.shuanglianpeng')
+  if (gameStore.isTianLianpeng) return t('tianpengNumberPickers.tianlianpeng')
+  if (gameStore.isTianZhupeng) return t('tianpengNumberPickers.tianzhupeng')
   return ''
 })
 
@@ -74,7 +73,7 @@ const handleClearNumberPickers = () => {
     <div class="w-px bg-[#E8E8E8]"></div>
 
     <div class="flex min-w-[595px] gap-[5px]">
-      <template v-if="gameStore.isZhupeng">
+      <template v-if="gameStore.isTianZhupeng">
         <TianpengPillarPicker
           v-for="n in ZHUPENG_PILLAR_COUNT"
           :key="n"

@@ -321,9 +321,9 @@
     "twoZhongTe": "二中特"
   },
   "tianpengNumberPickers": {
-    "lianpeng": "連碰",
+    "tianlianpeng": "連碰",
     "pleaseSelectNumbers": "請點選號碼",
-    "zhupeng": "柱碰",
+    "tianzhupeng": "柱碰",
     "selectZhuAndThenNumbers": "先選柱再選號碼"
   },
   "xingpengPillarPicker": {
@@ -353,8 +353,8 @@
     "amountPerPeng": "每碰金額",
     "ballCount": "球數",
     "ball": "球",
-    "lianpengExpress": "連碰快速",
-    "zhupeng": "柱碰"
+    "tianlianpeng": "連碰",
+    "tianzhupeng": "柱碰"
   },
   "xingpengBetCountType": {
     "XINGPENG2": "二星",

@@ -25,12 +25,8 @@ const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
 const title = computed(() => {
-  if (gameStore.isLianpeng) return t('tianpengBetDashboard.lianpengExpress')
-  if (gameStore.isThreeZhongTwo) return t('tianpengBetDashboard.threeZhongTwo')
-  if (gameStore.isTwoZhongTe) return t('tianpengBetDashboard.twoZhongTe')
-  if (gameStore.isZhupeng) return t('tianpengBetDashboard.zhupeng')
-  if (gameStore.isShuangxingLianzhupeng) return t('tianpengBetDashboard.shuangxinglianzhupeng')
-  if (gameStore.isShuanglianpeng) return t('tianpengBetDashboard.shuanglianpeng')
+  if (gameStore.isTianLianpeng) return t('tianpengBetDashboard.tianlianpeng')
+  if (gameStore.isTianZhupeng) return t('tianpengBetDashboard.tianzhupeng')
   return ''
 })
 
@@ -40,7 +36,7 @@ const activeBetCountTypes = computed<TianpengBetCountType[]>(() => {
 })
 
 const selectedNumberCount = computed(() => {
-  if (gameStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
+  if (gameStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
 
   return gameStore.selectedNumbersSet.size
 })
@@ -101,14 +97,14 @@ onMounted(() => {
     </div>
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div v-if="gameStore.isLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="gameStore.isTianLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
 
-      <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
+      <div v-if="gameStore.isTianZhupengLike" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
       </div>
 
