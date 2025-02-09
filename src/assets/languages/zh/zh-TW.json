@@ -367,9 +367,9 @@
     "2ZHONG2": "二中二"
   },
   "tianpengBetCountType": {
-    "TIANPENG2": "天二",
-    "TIANPENG3": "天三",
-    "TIANPENG4": "天四"
+    "TIANPENG2": "天碰二",
+    "TIANPENG3": "天碰三",
+    "TIANPENG4": "天碰四"
   },
   "taihaoBetDashboard": {
     "expressOrder": "快速下單",
