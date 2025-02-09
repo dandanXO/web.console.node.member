@@ -76,6 +76,10 @@
     "THREE_ZHONG_TWO": "三中二",
     "TWO_ZHONG_TE": "二中特"
   },
+  "tianpengSubPlay": {
+    "LIANPENG": "連碰",
+    "ZHUPENG": "柱碰"
+  },
   "playNav": {
     "gameResults": "開獎結果",
     "span": "期",
@@ -294,7 +298,15 @@
     "numbers": "號碼",
     "express": "快選"
   },
+  "tianpengNav": {
+    "numbers": "號碼",
+    "express": "快選"
+  },
   "xingpengNumberPicker": {
+    "number": "號",
+    "baseAdjust": "本金調漲"
+  },
+  "tianpengNumberPicker": {
     "number": "號",
     "baseAdjust": "本金調漲"
   },
@@ -308,7 +320,17 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
+  "tianpengNumberPickers": {
+    "lianpeng": "連碰",
+    "pleaseSelectNumbers": "請點選號碼",
+    "zhupeng": "柱碰",
+    "selectZhuAndThenNumbers": "先選柱再選號碼"
+  },
   "xingpengPillarPicker": {
+    "lian2xing": "連二星",
+    "zhu3xing": "組三星"
+  },
+  "tianpengPillarPicker": {
     "lian2xing": "連二星",
     "zhu3xing": "組三星"
   },
@@ -326,6 +348,14 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
+  "tianpengBetDashboard": {
+    "peng": "碰",
+    "amountPerPeng": "每碰金額",
+    "ballCount": "球數",
+    "ball": "球",
+    "lianpengExpress": "連碰快速",
+    "zhupeng": "柱碰"
+  },
   "xingpengBetCountType": {
     "XINGPENG2": "二星",
     "XINGPENG3": "三星",
@@ -335,6 +365,11 @@
     "3ZHONG3": "三中三",
     "2ZHONG_TE": "二中特",
     "2ZHONG2": "二中二"
+  },
+  "tianpengBetCountType": {
+    "TIANPENG2": "天二",
+    "TIANPENG3": "天三",
+    "TIANPENG4": "天四"
   },
   "taihaoBetDashboard": {
     "expressOrder": "快速下單",
