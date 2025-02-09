@@ -2,56 +2,11 @@
 import { ref } from 'vue'
 import dayjs from 'dayjs'
 
+import type { CategorizedItem } from '@/types/order'
+
 const displayingId = ref<string | null>(null)
 
-type CategorizedItem = {
-  id: number
-  date: string
-  weekDay: number
-  betAmount: number
-  return: string
-  result: string
-  orders: {
-    gameId: string
-    span_code: string
-    created_at: string
-    status: number
-    id: string
-    play_id: string
-    numbers: string[]
-    bet_amount: number
-    balance_after_bet: number
-    potential_win: number
-    return: string
-    refund_amount: string
-    return_amount: string
-    result: string
-    slips: {
-      id: string
-      play_id: string
-      data: string
-      amount: string
-      retain_rate: string
-      retain_amount: string
-      rebete_amount: string
-      rebete_rate: string
-      reward_amount: string
-      reward_rate: string
-      refund_amount: string
-      result: string
-      created_at: string
-      status: number
-      created_by: {
-        id: string
-        username: string
-        name: string
-      }
-    }[]
-  }[]
-}
-
 const currentDetail = defineModel<CategorizedItem | null>('currentDetail', {
-  type: Object,
   default: null,
 })
 

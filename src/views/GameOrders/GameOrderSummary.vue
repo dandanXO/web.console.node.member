@@ -1,19 +1,15 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 
+import type { CategorizedItem } from '@/types/order'
+
 const props = defineProps<{
   summary: {
     betAmount: number
     return: string
     result: string
   }
-  currentDetail: {
-    date: string
-    weekDay: number
-    betAmount: number
-    return: string
-    result: string
-  } | null
+  currentDetail: CategorizedItem | null
 }>()
 </script>
 

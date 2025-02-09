@@ -3,9 +3,10 @@ import { ref, computed, watch, watchEffect, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
-import { SpanStatus } from '@/types'
+import { SpanStatus, type CategorizedItem } from '@/types'
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
+
 import InstantOrders from './InstantOrders.vue'
 import CategorizedOrders from './CategorizedOrders.vue'
 import GameOrderSummary from './GameOrderSummary.vue'
@@ -19,43 +20,7 @@ const total = ref(50) // 之後要串接WS
 const activeOrderTab = ref('instantOrders')
 const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
-const currentDetail = ref<{
-  id: number
-  date: string
-  weekDay: number
-  betAmount: number
-  return: string
-  result: string
-  orders: {
-    gameId: string
-    span_code: string
-    created_at: string
-    status: number
-    id: string
-    play_id: string
-    numbers: string[]
-    bet_amount: number
-    balance_after_bet: number
-    potential_win: number
-    return: string
-    refund_amount: string
-    return_amount: string
-    slips: {
-      id: string
-      play_id: string
-      data: string
-      amount: string
-      retain_rate: string
-      retain_amount: string
-      rebete_amount: string
-      rebete_rate: string
-      reward_amount: string
-      reward_rate: string
-      refund_amount: string
-      result: string
-    }[]
-  }[]
-} | null>(null)
+const currentDetail = ref<CategorizedItem | null>(null)
 
 const isShowingDetail = computed(() => currentDetail.value !== null)
 
@@ -79,10 +44,6 @@ const ordersTabs = [
   {
     label: t('gameOrders.categorizedOrders'),
     value: 'categorizedOrders',
-  },
-  {
-    label: t('gameOrders.historyOrders'),
-    value: 'historyOrders',
   },
 ]
 
@@ -273,7 +234,7 @@ onMounted(() => {
 
     <template v-if="activeOrderTab === 'instantOrders'">
       <GameOrderSummary :summary="mockSummary" :currentDetail="currentDetail" />
-      <InstantOrders :orders="gameStore.gameOrders" />
+      <InstantOrders :orders="gameStore.gameOrders || []" />
     </template>
     <template v-if="activeOrderTab === 'categorizedOrders'">
       <GameOrderSummary :summary="mockSummary" :currentDetail="currentDetail" />
