@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import CollapsibleSlips from './CollapsibleSlips.vue'
 import { SpanStatus } from '@/types'
+import { useGameStore } from '@/stores'
 
-const props = defineProps<{
-  orders: any[]
-}>()
+import CollapsibleSlips from './CollapsibleSlips.vue'
+
+const gameStore = useGameStore()
 </script>
 
 <template>
@@ -40,7 +40,7 @@ const props = defineProps<{
         </thead>
         <tbody>
           <tr
-            v-for="(item, index) in props.orders"
+            v-for="(item, index) in gameStore.gameOrders"
             :key="item.id"
             class="border-bw-100 hover:bg-txt-attention-lightest"
           >

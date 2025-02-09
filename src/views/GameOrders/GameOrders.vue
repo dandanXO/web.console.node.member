@@ -234,11 +234,11 @@ onMounted(() => {
 
     <template v-if="activeOrderTab === 'instantOrders'">
       <GameOrderSummary :summary="mockSummary" :currentDetail="currentDetail" />
-      <InstantOrders :orders="gameStore.gameOrders || []" />
+      <InstantOrders />
     </template>
     <template v-if="activeOrderTab === 'categorizedOrders'">
       <GameOrderSummary :summary="mockSummary" :currentDetail="currentDetail" />
-      <CategorizedOrders v-model:currentDetail="currentDetail" :orders="gameStore.gameOrders" />
+      <CategorizedOrders v-model:currentDetail="currentDetail" />
     </template>
 
     <template #footer>
