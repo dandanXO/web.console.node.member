@@ -36,10 +36,24 @@ export type XingpengBetCountType =
   | '2ZHONG_TE' // 二中特
   | '2ZHONG2' // 二中二
 
+/** 天碰玩法類型 */
 export type TianpengPlayType =
   | 'TIANPENG2' // 天碰二
   | 'TIANPENG3' // 天碰三
   | 'TIANPENG4' // 天碰四
+
+/** 天碰子玩法類型 */
+export type TianpengSubPlayType =
+  | 'LIANPENG' // 連碰
+  | 'ZHUPENG' // 柱碰
+  | 'TECHUANLIANPENG' // 特串連碰
+  | 'TECHUANZHUPENG' // 特串柱碰
+
+/** 天碰碰數計算類型 */
+export type TianpengBetCountType =
+  | TianpengPlayType
+  | 'TECHUAN2' // 特串二
+  | 'TECHUAN3' // 特串三
 
 export type BuzhongPlayType =
   | '5BUZHONG' // 五不中

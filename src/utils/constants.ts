@@ -1,4 +1,4 @@
-import type { GameTypeId, DetailPlayType, XingpengPlayType } from '@/types'
+import type { GameTypeId, DetailPlayType, XingpengPlayType, TianpengPlayType } from '@/types'
 import { QiuseTypes } from '@/types'
 
 export const localStorageKeys = {
@@ -100,3 +100,5 @@ export const xingpengPlays: XingpengPlayType[] = [
   'XINGPENG4',
   'XINGPENG5',
 ]
+
+export const tianpengPlays: TianpengPlayType[] = ['TIANPENG2', 'TIANPENG3', 'TIANPENG4']
