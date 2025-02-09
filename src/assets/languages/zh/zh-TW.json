@@ -77,8 +77,8 @@
     "TWO_ZHONG_TE": "二中特"
   },
   "tianpengSubPlay": {
-    "LIANPENG": "連碰",
-    "ZHUPENG": "柱碰"
+    "TIANLIANPENG": "連碰",
+    "TIANZHUPENG": "柱碰"
   },
   "playNav": {
     "gameResults": "開獎結果",

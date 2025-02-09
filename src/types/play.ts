@@ -44,8 +44,8 @@ export type TianpengPlayType =
 
 /** 天碰子玩法類型 */
 export type TianpengSubPlayType =
-  | 'LIANPENG' // 連碰
-  | 'ZHUPENG' // 柱碰
+  | 'TIANLIANPENG' // (天)連碰
+  | 'TIANZHUPENG' // (天)柱碰
   | 'TECHUANLIANPENG' // 特串連碰
   | 'TECHUANZHUPENG' // 特串柱碰
 

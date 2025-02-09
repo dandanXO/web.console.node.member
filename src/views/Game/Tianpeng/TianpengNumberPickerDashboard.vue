@@ -22,7 +22,7 @@ const resetPickers = () => {
 watch(currentTianpengNavId, resetPickers)
 
 onBeforeMount(() => {
-  gameStore.currentTianpengNavId = 'LIANPENG'
+  gameStore.currentTianpengNavId = 'TIANLIANPENG'
 })
 
 onBeforeUnmount(resetPickers)
