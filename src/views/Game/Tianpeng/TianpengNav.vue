@@ -4,14 +4,7 @@ import type { TianpengSubPlayType } from '@/types'
 
 const gameStore = useGameStore()
 
-const XINGPENG_SUB_PLAYS: TianpengSubPlayType[] = [
-  'LIANPENG',
-  'ZHUPENG',
-  'SHUANGXINGLIANZHUPENG',
-  'SHUANGLIANPENG',
-  'THREE_ZHONG_TWO',
-  'TWO_ZHONG_TE',
-]
+const XINGPENG_SUB_PLAYS: TianpengSubPlayType[] = ['LIANPENG', 'ZHUPENG']
 </script>
 
 <template>

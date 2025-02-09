@@ -35,11 +35,8 @@ const title = computed(() => {
 })
 
 const activeBetCountTypes = computed<TianpengBetCountType[]>(() => {
-  if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
-  if (gameStore.isShuanglianpeng) return ['XINGPENG4']
-  if (gameStore.isThreeZhongTwo) return ['3ZHONG2']
-  if (gameStore.isTwoZhongTe) return ['2ZHONG_TE']
-  return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4']
+  // TODO: 加上特串
+  return ['TIANPENG2', 'TIANPENG3', 'TIANPENG4']
 })
 
 const selectedNumberCount = computed(() => {
