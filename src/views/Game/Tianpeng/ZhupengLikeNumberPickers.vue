@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
 import TianpengNumberPicker from './TianpengNumberPicker.vue'
 import TianpengPillarPicker from './TianpengPillarPicker.vue'
@@ -73,43 +73,35 @@ const handleClearNumberPickers = () => {
     <div class="w-px bg-[#E8E8E8]"></div>
 
     <div class="flex min-w-[595px] gap-[5px]">
-      <template v-if="gameStore.isTianZhupeng">
+      <template v-if="gameStore.isTianLianpeng">
+        <!-- 固定 2 柱 -->
         <TianpengPillarPicker
-          v-for="n in ZHUPENG_PILLAR_COUNT"
+          :index="0"
+          class="min-w-[150px]"
+          :title="$t('tianpengPillarPicker.tema')"
+          @click="gameStore.setCurrentPillarIndex(0)"
+        />
+        <TianpengPillarPicker
+          :index="1"
+          class="min-w-[150px]"
+          :title="$t('tianpengPillarPicker.zhengma')"
+          @click="gameStore.setCurrentPillarIndex(1)"
+        />
+      </template>
+      <template v-else-if="gameStore.isTianZhupeng">
+        <TianpengPillarPicker
+          :index="0"
+          class="min-w-[150px]"
+          :title="$t('tianpengPillarPicker.tema')"
+          @click="gameStore.setCurrentPillarIndex(0)"
+        />
+        <TianpengPillarPicker
+          v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"
-          :index="n - 1"
+          :index="n"
+          :title="String(n)"
           class="min-w-[55px]"
-          @click="gameStore.setCurrentPillarIndex(n - 1)"
-        />
-      </template>
-      <template v-else-if="gameStore.isShuangxingLianzhupeng">
-        <!-- 固定 2 柱 -->
-        <TianpengPillarPicker
-          :index="0"
-          class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.lian2xing')"
-          @click="gameStore.setCurrentPillarIndex(0)"
-        />
-        <TianpengPillarPicker
-          :index="1"
-          class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.zhu3xing')"
-          @click="gameStore.setCurrentPillarIndex(1)"
-        />
-      </template>
-      <template v-else-if="gameStore.isShuanglianpeng">
-        <!-- 固定 2 柱 -->
-        <TianpengPillarPicker
-          :index="0"
-          class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.lian2xing')"
-          @click="gameStore.setCurrentPillarIndex(0)"
-        />
-        <TianpengPillarPicker
-          :index="1"
-          class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.lian2xing')"
-          @click="gameStore.setCurrentPillarIndex(1)"
+          @click="gameStore.setCurrentPillarIndex(n)"
         />
       </template>
     </div>
