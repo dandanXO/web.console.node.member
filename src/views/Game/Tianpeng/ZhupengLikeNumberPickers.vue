@@ -91,7 +91,7 @@ const handleClearNumberPickers = () => {
       <template v-else-if="gameStore.isTianZhupeng">
         <TianpengPillarPicker
           :index="0"
-          class="min-w-[150px]"
+          class="min-w-[55px]"
           :title="$t('tianpengPillarPicker.tema')"
           @click="gameStore.setCurrentPillarIndex(0)"
         />

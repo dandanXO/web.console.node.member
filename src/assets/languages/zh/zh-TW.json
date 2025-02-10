@@ -354,7 +354,9 @@
     "ballCount": "球數",
     "ball": "球",
     "tianlianpeng": "連碰",
-    "tianzhupeng": "柱碰"
+    "tianzhupeng": "柱碰",
+    "tema": "特碼",
+    "zhengma": "正碼"
   },
   "xingpengBetCountType": {
     "XINGPENG2": "二星",

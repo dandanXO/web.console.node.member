@@ -6,7 +6,7 @@ import { ref, onMounted, onBeforeMount, computed } from 'vue'
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode, type TianpengBetCountType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions/'
@@ -104,13 +104,19 @@ onMounted(() => {
         </div>
       </div>
 
-      <div v-if="gameStore.isTianZhupengLike" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+      <div v-if="gameStore.isTianLianpeng" class="flex flex-col px-[10px]">
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tianpengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tianpengBetDashboard.zhengma')" />
       </div>
 
-      <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tianpengBetDashboard.lian2xing')" />
-        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tianpengBetDashboard.zhu3xing')" />
+      <div v-if="gameStore.isTianZhupeng" class="flex flex-col px-[10px]">
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tianpengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList
+          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          :key="n"
+          :index="n"
+          :title="String(n)"
+        />
       </div>
 
       <div v-if="gameStore.isShuanglianpeng" class="flex flex-col px-[10px]">
