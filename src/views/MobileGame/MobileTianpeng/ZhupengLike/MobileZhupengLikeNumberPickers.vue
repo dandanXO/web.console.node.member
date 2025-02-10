@@ -45,55 +45,19 @@ const gridCellsStyle = computed<StyleValue>(() => {
     class="flex flex-col gap-4 p-2.5"
   >
     <MobileTianpengPillarPicker
+      clearable
+      :index="0"
+      :title="$t('tianpengPillarPicker.te')"
+      @click="gameStore.setCurrentPillarIndex(0)"
+    />
+
+    <MobileTianpengPillarPicker
       v-for="n in TIANZHUPENG_PILLAR_COUNT"
       :key="n"
       clearable
-      :index="n - 1"
-      @click="gameStore.setCurrentPillarIndex(n - 1)"
-    />
-  </div>
-
-  <div
-    v-else-if="gameStore.isShuangxingLianzhupeng"
-    v-show="!gameStore.hasCurrentPillar"
-    class="flex h-full items-center gap-2.5 p-2.5"
-  >
-    <MobileTianpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="0"
-      :title="$t('tianpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(0)"
-    />
-    <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
-    <MobileTianpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="1"
-      :title="$t('tianpengPillarPicker.zhu3xing')"
-      @click="gameStore.setCurrentPillarIndex(1)"
-    />
-  </div>
-
-  <div
-    v-else-if="gameStore.isShuanglianpeng"
-    v-show="!gameStore.hasCurrentPillar"
-    class="flex h-full items-center gap-2.5 p-2.5"
-  >
-    <MobileTianpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="0"
-      :title="$t('tianpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(0)"
-    />
-    <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
-    <MobileTianpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="1"
-      :title="$t('tianpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(1)"
+      :index="n"
+      :title="String(n)"
+      @click="gameStore.setCurrentPillarIndex(n)"
     />
   </div>
 
