@@ -10,6 +10,8 @@ export type MainPlayType =
   | 'TAOCAN' // 套餐
   | 'BUZHONG' // 自選不中
   | 'EXPRESS_INPUT' // 快速輸入
+  | 'GUOGUAN' // 過關
+  | 'TIANDIPENG' // 天地碰
 
 /** 星碰玩法類型 */
 export type XingpengPlayType =
