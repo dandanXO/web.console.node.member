@@ -22,12 +22,7 @@ const zodiacList = Object.keys(ZodiacType)
 const sumSelectionList = Object.keys(SumSelectionType)
 const gameStore = useGameStore()
 
-const {
-  updateNumberPickerBet,
-  incrementSelectedNumbersBetUnits,
-
-  addSelectedNumbers,
-} = gameStore
+const { updateNumberPickerBet, incrementSelectedNumbersBetUnits, addSelectedNumbers } = gameStore
 
 const {
   numberPickerBetsMap,

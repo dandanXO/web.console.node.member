@@ -28,6 +28,7 @@ watch(currentTianpengNavId, resetPickers)
 
 onBeforeMount(() => {
   gameStore.currentTianpengNavId = 'TIANLIANPENG'
+  gameStore.currentPillarIndex = 0
 })
 
 onBeforeUnmount(resetPickers)
