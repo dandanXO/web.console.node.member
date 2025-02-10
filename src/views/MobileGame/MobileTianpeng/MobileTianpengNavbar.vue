@@ -11,7 +11,7 @@ const gameStore = useGameStore()
 <template>
   <div role="tablist" class="mobile-tianpeng-nav tabs flex bg-[#494949]">
     <a
-      v-if="!gameStore.isZhupengLike || !gameStore.hasCurrentPillar"
+      v-if="!gameStore.isTianZhupengLike || !gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[29px] w-full justify-between gap-[3px] bg-black/25 pl-3 pr-1 font-noto-sans-tc text-[15px] font-bold text-bw-200"
       @click="$emit('openSubPlayPickerModal')"
@@ -26,7 +26,7 @@ const gameStore = useGameStore()
     </a>
 
     <a
-      v-if="gameStore.isZhupengLike && gameStore.hasCurrentPillar"
+      v-if="gameStore.isTianZhupengLike && gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[29px] flex-1 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{

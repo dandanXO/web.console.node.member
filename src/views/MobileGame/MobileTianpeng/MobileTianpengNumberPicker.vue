@@ -18,7 +18,7 @@ const gameStore = useGameStore()
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const isSelected = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (gameStore.isTianZhupengLike) {
     return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
@@ -30,7 +30,7 @@ const isLocked = computed<boolean>(() => {
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (gameStore.isTianZhupengLike) {
     const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
     const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
     return hasPillarIndex && !isPillarNumber
@@ -75,7 +75,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (gameStore.isZhupengLike) {
+  if (gameStore.isTianZhupengLike) {
     gameStore.togglePillarNumber(idx)
   } else {
     gameStore.toggleSelectedNumber(idx)

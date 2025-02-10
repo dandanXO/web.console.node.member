@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import MobileTianpengPillarPicker from '../MobileTianpengPillarPicker.vue'
 import MobileTianpengNumberPicker from '../MobileTianpengNumberPicker.vue'
 
@@ -18,12 +18,12 @@ const gridCellsStyle = computed<StyleValue>(() => {
 <template>
   <!-- 先選好柱 -->
   <div
-    v-if="gameStore.isZhupeng"
+    v-if="gameStore.isTianZhupengLike"
     v-show="!gameStore.hasCurrentPillar"
     class="flex flex-col gap-4 p-2.5"
   >
     <MobileTianpengPillarPicker
-      v-for="n in ZHUPENG_PILLAR_COUNT"
+      v-for="n in TIANZHUPENG_PILLAR_COUNT"
       :key="n"
       clearable
       :index="n - 1"
