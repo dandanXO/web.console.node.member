@@ -51,7 +51,7 @@ const focusedValue = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  if (gameStore.isTianZhupengLike)
+  if (gameStore.isTianZhupeng)
     return {
       'pb-24': gameStore.hasCurrentPillar,
       'pb-16': !gameStore.hasCurrentPillar,
@@ -263,16 +263,16 @@ onBeforeUnmount(() => {
     </template>
 
     <template #bet-number-list>
-      <div v-if="gameStore.isTianZhupengLike" class="bg-[#494949] p-2">
+      <div v-if="gameStore.isTianLianpeng" class="bg-[#494949] p-2">
+        <MobileTianpengPillarNumberList :index="0" :title="$t('tianpengPillarPicker.tema')" />
+        <MobileTianpengPillarNumberList :index="1" :title="$t('tianpengPillarPicker.zhengma')" />
+      </div>
+      <div v-else-if="gameStore.isTianZhupengLike" class="bg-[#494949] p-2">
         <MobileTianpengPillarNumberList
           v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
         />
-      </div>
-      <div v-else-if="gameStore.isShuangxingLianzhupeng" class="bg-[#494949] p-2">
-        <MobileTianpengPillarNumberList :index="0" :title="$t('tianpengPillarPicker.lian2xing')" />
-        <MobileTianpengPillarNumberList :index="1" :title="$t('tianpengPillarPicker.zhu3xing')" />
       </div>
       <div v-else-if="gameStore.isShuanglianpeng" class="bg-[#494949] p-2">
         <MobileTianpengPillarNumberList :index="0" :title="$t('tianpengPillarPicker.lian2xing')" />

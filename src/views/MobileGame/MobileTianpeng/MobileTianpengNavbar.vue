@@ -39,7 +39,7 @@ const gameStore = useGameStore()
     </a>
 
     <a
-      v-if="gameStore.isLianpeng || gameStore.hasCurrentPillar"
+      v-if="gameStore.isTianLianpengLike || gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[29px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
