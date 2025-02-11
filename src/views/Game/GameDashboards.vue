@@ -20,7 +20,7 @@ const gameStore = useGameStore()
       <OddsTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
       <OddsZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
       <OddsXingpengDashboards v-if="gameStore.currentPlayId === 'XINGPENG'" />
-      <OddsTianpengDashboards v-if="gameStore.currentPlayId === 'TIANPENG'" />
+      <OddsTianpengDashboards v-if="gameStore.currentPlayId === 'TIANDIPENG'" />
       <OddsTaihaoDashboards v-if="gameStore.currentPlayId === 'TAIHAO'" />
       <OddsQiuseDashboards v-if="gameStore.currentPlayId === 'QIUSE'" />
     </template>

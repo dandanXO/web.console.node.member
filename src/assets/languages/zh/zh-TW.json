@@ -64,7 +64,7 @@
     "XINGPENG": "星碰",
     "QIUSE": "球色",
     "TAIHAO": "台號",
-    "TIANPENG": "天地碰",
+    "TIANDIPENG": "天地碰",
     "TEWEI3": "特尾三",
     "BUZHONG": "多選不中"
   },
@@ -369,9 +369,9 @@
     "2ZHONG2": "二中二"
   },
   "tianpengBetCountType": {
-    "TIANPENG2": "天碰二",
-    "TIANPENG3": "天碰三",
-    "TIANPENG4": "天碰四"
+    "TIANDIPENG2": "天碰二",
+    "TIANDIPENG3": "天碰三",
+    "TIANDIPENG4": "天碰四"
   },
   "taihaoBetDashboard": {
     "expressOrder": "快速下單",
