@@ -4,7 +4,7 @@ import type { TianpengSubPlayType } from '@/types'
 
 const gameStore = useGameStore()
 
-const TIANPENG_SUB_PLAYS: TianpengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
+const TIANDIPENG_SUB_PLAYS: TianpengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 </script>
 
 <template>
@@ -16,7 +16,7 @@ const TIANPENG_SUB_PLAYS: TianpengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG'
         'border-b-2 border-main-400': gameStore.currentTianpengNavId === subPlay,
       }"
       @click="gameStore.currentTianpengNavId = subPlay"
-      v-for="subPlay in TIANPENG_SUB_PLAYS"
+      v-for="subPlay in TIANDIPENG_SUB_PLAYS"
       :key="subPlay"
     >
       {{ $t(`tianpengSubPlay.${subPlay}`) }}
