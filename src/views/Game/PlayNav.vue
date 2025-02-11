@@ -42,7 +42,7 @@ const getPlayButtonClass = (id: string, currentId: string) => {
   if (id === currentId) {
     return 'border-main-400'
   } else {
-    return 'border-transparent'
+    return 'border-transparent hover:bg-[#5E5E5E] hover:text-white'
   }
 }
 </script>
@@ -70,7 +70,7 @@ const getPlayButtonClass = (id: string, currentId: string) => {
             v-for="playType in appStore.playNavList"
             :key="playType.id"
             :class="[
-              'cursor-pointer rounded-[20px] border px-[12px] py-[4px] text-txt-base-dark hover:bg-[#5E5E5E] hover:text-white',
+              'cursor-pointer rounded-[20px] border px-[12px] py-[4px] text-txt-base-dark',
               getPlayButtonClass(gameStore.currentPlayId, playType.id),
             ]"
             @click="gameStore.currentPlayId = playType.id"
