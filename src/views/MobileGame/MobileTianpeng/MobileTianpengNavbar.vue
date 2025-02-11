@@ -17,7 +17,7 @@ const gameStore = useGameStore()
       @click="$emit('openSubPlayPickerModal')"
     >
       <span>
-        {{ $t('play.TIANPENG') }} -
+        {{ $t('play.TIANDIPENG') }} -
         {{ $t(`tianpengSubPlay.${gameStore.currentTianpengNavId}`) }}
       </span>
       <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E]">

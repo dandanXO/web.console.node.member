@@ -7,7 +7,7 @@ const gameStore = useGameStore()
 
 const open = defineModel<boolean>()
 
-const TIANPENG_SUB_PLAYS: TianpengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
+const TIANDIPENG_SUB_PLAYS: TianpengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 
 const handleClickSubPlay = (subPlay: TianpengSubPlayType) => {
   gameStore.currentTianpengNavId = subPlay
@@ -17,11 +17,11 @@ const handleClickSubPlay = (subPlay: TianpengSubPlayType) => {
 
 <template>
   <MobileModal v-model="open">
-    <template #title>{{ $t('play.TIANPENG') }}</template>
+    <template #title>{{ $t('play.TIANDIPENG') }}</template>
 
     <div class="mt-[-36px] grid grid-cols-2 gap-[10px] bg-white p-4">
       <div
-        v-for="(subPlay, index) in TIANPENG_SUB_PLAYS"
+        v-for="(subPlay, index) in TIANDIPENG_SUB_PLAYS"
         :key="index"
         class="text-card-title flex cursor-pointer items-center justify-center rounded-[8px] border border-bw-200 bg-[#EDEDED] p-[10px]"
         :class="{
