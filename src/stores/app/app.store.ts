@@ -13,7 +13,7 @@ export const useAppStore = defineStore('app', () => {
     'XINGPENG',
     'QIUSE',
     'TAIHAO',
-    'TIANPENG',
+    'TIANDIPENG',
     'TEWEI3',
     'BUZHONG',
     // TODO: 多選不中

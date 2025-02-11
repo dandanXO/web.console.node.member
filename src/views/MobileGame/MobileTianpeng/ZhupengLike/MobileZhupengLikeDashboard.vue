@@ -36,13 +36,13 @@ const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
 const betBottomModalOpen = ref(false)
 
-const activeOdds = ref<TianpengBetCountType>('TIANPENG2')
+const activeOdds = ref<TianpengBetCountType>('TIANDIPENG2')
 
 const focusedBetType = ref<TianpengBetCountType>()
 
 const activeBetTypes = computed<TianpengBetCountType[]>(() => {
   // TODO: 加上特串
-  return ['TIANPENG2', 'TIANPENG3', 'TIANPENG4']
+  return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 })
 
 const focusedValue = computed(() => {

@@ -5,7 +5,7 @@ export type MainPlayType =
   | 'XINGPENG' // 星碰
   | 'QIUSE' // 球色
   | 'TAIHAO' // 台號
-  | 'TIANPENG' // 天碰
+  | 'TIANDIPENG' // 天碰
   | 'TEWEI3' // 特尾三
   | 'TAOCAN' // 套餐
   | 'BUZHONG' // 自選不中
@@ -38,9 +38,9 @@ export type XingpengBetCountType =
 
 /** 天碰玩法類型 */
 export type TianpengPlayType =
-  | 'TIANPENG2' // 天碰二
-  | 'TIANPENG3' // 天碰三
-  | 'TIANPENG4' // 天碰四
+  | 'TIANDIPENG2' // 天碰二
+  | 'TIANDIPENG3' // 天碰三
+  | 'TIANDIPENG4' // 天碰四
 
 /** 天碰子玩法類型 */
 export type TianpengSubPlayType =
