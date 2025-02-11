@@ -1,5 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import { useI18n } from 'vue-i18n'
+
 import type { MainPlayType } from '@/types'
 
 const playNavTabs: {
@@ -74,12 +76,35 @@ const playNavTabs: {
   },
 ]
 
+// Mobile 支援的玩法
+const mobileDefaultPlays: MainPlayType[] = [
+  'QUANCHE',
+  'ZHENGMA',
+  'TEMA',
+  'XINGPENG',
+  'QIUSE',
+  'TAIHAO',
+  'TIANPENG',
+  'TEWEI3',
+  'BUZHONG',
+]
+
 export const useAppStore = defineStore('app', () => {
+  const { t } = useI18n()
+
   const currentGameTab = ref('HOT')
 
   const playNavList = computed(() => {
     const tab = playNavTabs.find((tab) => tab.id === currentGameTab.value)
     return tab?.children ?? []
+  })
+
+  // TODO: 之後需要串接 API 這邊就不會 hardcode, 要隨著玩法開關訊號動態 compute list
+  const mobilePlayNavList = computed(() => {
+    return mobileDefaultPlays.map((id) => ({
+      id,
+      title: t(`play.${id}`),
+    }))
   })
 
   const getDefaultPlayId = () => {
@@ -95,6 +120,7 @@ export const useAppStore = defineStore('app', () => {
     setCurrentGameTab,
     playNavTabs,
     playNavList,
+    mobilePlayNavList,
     getDefaultPlayId,
   }
 })

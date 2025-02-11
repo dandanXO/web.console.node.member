@@ -52,7 +52,8 @@
     "tillOpen": "距開盤",
     "tillClose": "距關盤",
     "gameReportConnect": "介接遊戲報表",
-    "logout": "登出"
+    "logout": "登出",
+    "gameResults": "開球結果"
   },
   "play": {
     "QUANCHE": "全車",
