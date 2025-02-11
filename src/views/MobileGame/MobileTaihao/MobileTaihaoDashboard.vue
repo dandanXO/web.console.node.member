@@ -164,7 +164,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class="pb-16">
     <MobileTaihaoNavbar
       v-model:selected-lines="selectedLines"
       v-model:selected-tens="selectedTens"

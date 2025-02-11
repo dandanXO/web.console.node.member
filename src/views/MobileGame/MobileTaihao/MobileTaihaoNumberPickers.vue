@@ -8,7 +8,7 @@ const selectedTens = defineModel<number[]>('selectedTens', { required: true })
 const selectedOnes = defineModel<number[]>('selectedOnes', { required: true })
 </script>
 <template>
-  <div class="grid grid-cols-5 gap-2.5 p-2.5">
+  <div class="grid grid-cols-5 gap-[10px] p-2.5">
     <div
       v-for="num in TAIHAO_NUMBERS"
       :key="num"

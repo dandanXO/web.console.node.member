@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+
 import { useGameStore } from '@/stores'
 import { useNumberRateObject, useExpressPicker } from '@/composables'
-import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
   number: number
@@ -90,14 +90,26 @@ const handleToggleNumber = (idx: number) => {
 
 <template>
   <!-- TODO: rate 等待 ws 整合 -->
-  <MobileNumberPicker
-    :rate="rate || '2.19'"
-    :locked="isLocked"
-    :marked="isMarked"
-    :number="paddedNumber"
-    :selected="isSelected"
-    :ball-class="ballClass"
-    :rate-class="rateClass"
-    @click="handleToggleNumber(number)"
-  />
+  <div class="relative flex h-[56px] w-[63px] pt-4" :class="{ 'pointer-events-none': isLocked }">
+    <div
+      class="absolute left-1/2 flex h-[33px] w-[35px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[20px] font-black shadow-[0_0_4px_0_#00000040]"
+      :class="ballClass"
+      style="font-family: Arial Black"
+      @click="handleToggleNumber(number)"
+    >
+      {{ paddedNumber }}
+
+      <div
+        v-if="isMarked"
+        class="absolute bottom-0 left-1/2 h-[7px] w-[7px] -translate-x-1/2 translate-y-1 rounded-full bg-[#FBCC2D]"
+      ></div>
+    </div>
+
+    <div
+      class="h-[40px] w-full rounded-[3px] bg-white px-1 pb-[1px] pt-[20px] text-center font-roboto text-[15px] font-black shadow-[0_0_4px_0_#FFFFFFBD]"
+      :class="rateClass"
+    >
+      {{ rate || '2.19' }}
+    </div>
+  </div>
 </template>
