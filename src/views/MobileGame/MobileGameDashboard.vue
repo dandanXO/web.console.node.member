@@ -24,7 +24,7 @@ watch(
   <MobileQuancheDashboard v-if="gameStore.currentPlayId === 'QUANCHE'" />
   <MobileTemaDashboard v-else-if="gameStore.currentPlayId === 'TEMA'" />
   <MobileXingpengDashboard v-else-if="gameStore.currentPlayId === 'XINGPENG'" />
-  <MobileTianpengDashboard v-else-if="gameStore.currentPlayId === 'TIANPENG'" />
+  <MobileTianpengDashboard v-else-if="gameStore.currentPlayId === 'TIANDIPENG'" />
   <MobileZhengmaDashboard v-else-if="gameStore.currentPlayId === 'ZHENGMA'" />
   <MobileQiuseDashboard v-else-if="gameStore.currentPlayId === 'QIUSE'" />
   <span v-else class="text-white">Coming soon</span>

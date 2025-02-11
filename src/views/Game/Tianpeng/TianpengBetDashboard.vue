@@ -36,7 +36,7 @@ const title = computed(() => {
 
 const activeBetCountTypes = computed<TianpengBetCountType[]>(() => {
   // TODO: 加上特串
-  return ['TIANPENG2', 'TIANPENG3', 'TIANPENG4']
+  return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 })
 
 const selectedNumberCount = computed(() => {

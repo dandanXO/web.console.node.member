@@ -56,9 +56,9 @@ export const playTypeTitleMap: { [key in DetailPlayType]?: string } = {
   XINGPENG3: '三星',
   XINGPENG4: '四星',
   XINGPENG5: '五星',
-  TIANPENG2: '天碰二',
-  TIANPENG3: '天碰三',
-  TIANPENG4: '天碰四',
+  TIANDIPENG2: '天碰二',
+  TIANDIPENG3: '天碰三',
+  TIANDIPENG4: '天碰四',
   '5BUZHONG': '五不中',
   '6BUZHONG': '六不中',
   '7BUZHONG': '七不中',
@@ -101,4 +101,4 @@ export const xingpengPlays: XingpengPlayType[] = [
   'XINGPENG5',
 ]
 
-export const tianpengPlays: TianpengPlayType[] = ['TIANPENG2', 'TIANPENG3', 'TIANPENG4']
+export const tianpengPlays: TianpengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
