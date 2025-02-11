@@ -13,8 +13,7 @@ const playNavTabs: {
     children: [
       { title: '全車', id: 'QUANCHE' },
       { title: '正碼', id: 'ZHENGMA' },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '特碼', id: Math.random() },
+      { title: '特碼', id: 'TEMA' },
     ],
   },
   {
@@ -78,9 +77,10 @@ const playNavTabs: {
 export const useAppStore = defineStore('app', () => {
   const currentGameTab = ref('HOT')
 
-  const playNavList = computed(
-    () => playNavTabs.find((tab) => tab.id === currentGameTab.value)?.children!,
-  )
+  const playNavList = computed(() => {
+    const tab = playNavTabs.find((tab) => tab.id === currentGameTab.value)
+    return tab?.children ?? []
+  })
 
   const getDefaultPlayId = () => {
     return playNavTabs[0].children[0].id
