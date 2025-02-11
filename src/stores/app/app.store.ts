@@ -13,7 +13,8 @@ const playNavTabs: {
     children: [
       { title: '全車', id: 'QUANCHE' },
       { title: '正碼', id: 'ZHENGMA' },
-      { title: '特碼', id: 'TEMA' },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '特碼', id: Math.random() },
     ],
   },
   {
@@ -26,10 +27,14 @@ const playNavTabs: {
       { title: '球色', id: 'QIUSE' },
       { title: '台號', id: 'TAIHAO' },
       { title: '特尾三', id: 'TEWEI3' },
-      { title: '過關', id: 'GUOGUAN' },
-      { title: '七碼位數', id: 'QUANCHE' },
-      { title: '生肖雙面', id: 'QUANCHE' },
-      { title: '生肖特碼', id: 'QUANCHE' },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '過關', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '七碼位數', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '生肖雙面', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '生肖特碼', id: Math.random() },
     ],
   },
   {
@@ -38,26 +43,34 @@ const playNavTabs: {
     children: [
       { title: '星碰', id: 'XINGPENG' },
       { title: '天地碰', id: 'TIANDIPENG' },
-      { title: '多選不中', id: 'QUANCHE' },
-      { title: '多選中一', id: 'QUANCHE' },
-      { title: '生肖連', id: 'QUANCHE' },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '多選不中', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '多選中一', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '生肖連', id: Math.random() },
     ],
   },
   {
     title: '多選',
     id: 'DUOXUAN',
     children: [
-      { title: '多選不中', id: 'QUANCHE' },
-      { title: '多選中一', id: 'QUANCHE' },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '多選不中', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '多選中一', id: Math.random() },
     ],
   },
   {
     title: '生肖',
     id: 'SHENGXIAO',
     children: [
-      { title: '生肖雙面', id: 'QUANCHE' },
-      { title: '生肖特碼', id: 'QUANCHE' },
-      { title: '生肖連中/不中', id: 'QUANCHE' },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '生肖雙面', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '生肖特碼', id: Math.random() },
+      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
+      { title: '生肖連中/不中', id: Math.random() },
     ],
   },
 ]
