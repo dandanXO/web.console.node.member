@@ -4,23 +4,27 @@ import { computed, ref } from 'vue'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
 import ChipSelector from './ChipSelector.vue'
+import type { ShuangmianSymbol } from '@/types/play'
 
 const TEMP_CHIPS = [10, 100, 500]
 
 interface Props {
   titleColor: string
   titleText: string
+  symbol: ShuangmianSymbol
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 const gameStore = useGameStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 
 const betUnits = computed(() => {
-  // TODO: Get units from game store
-  return 0
+  const units = gameStore.shuangmianBetsMap.get(props.symbol)
+
+  // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
+  return units !== 0 ? units : undefined
 })
 
 const handleInputFocus = () => {
@@ -28,12 +32,17 @@ const handleInputFocus = () => {
 }
 
 const handleInput = (e: Event) => {
-  // TODO: patch key-value to game store
-  console.log((e.target as HTMLInputElement).value)
+  gameStore.updateShuangmianBet({
+    symbol: props.symbol,
+    units: +(e.target as HTMLInputElement).value,
+  })
 }
 
 const handleChipClick = (chip: number) => {
-  // TODO: increment shuangmian bet units using chip selector
+  gameStore.incrementShuangmianBet({
+    symbol: props.symbol,
+    incrementUnits: chip,
+  })
 }
 </script>
 <template>

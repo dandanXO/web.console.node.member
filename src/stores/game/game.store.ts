@@ -19,6 +19,7 @@ import {
   type SpanStatus,
   type QiuseColors,
   type SpanInfo,
+  type ShuangmianSymbol,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -79,6 +80,9 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
+
+  // 雙面選號器(ShuangmianNumberPicker)下注狀態
+  const shuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
 
   const numberPickerTotalBetUnits = computed(() => {
     return Array.from(numberPickerBetsMap.value.values()).reduce(
@@ -678,6 +682,11 @@ export const useGameStore = defineStore('game', () => {
     numberPickerBetsMap.value.set(number, units)
   }
 
+  const updateShuangmianBet = ({ symbol, units }: { symbol: ShuangmianSymbol; units: number }) => {
+    // TODO: Need to validate both symbol & units (SL-100)
+    shuangmianBetsMap.value.set(symbol, units)
+  }
+
   // 增加單一選號器 NumberPicker 下注單位
   const incrementNumberPickerBet = ({
     number,
@@ -688,9 +697,21 @@ export const useGameStore = defineStore('game', () => {
   }) => {
     const currentUnits = numberPickerBetsMap.value.get(number) || 0
     const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    console.log(incrementUnits, currentUnits, newUnits)
     // TODO: Need to validate both number & newUnits (SL-100)
     numberPickerBetsMap.value.set(number, newUnits)
+  }
+
+  const incrementShuangmianBet = ({
+    symbol,
+    incrementUnits,
+  }: {
+    symbol: ShuangmianSymbol
+    incrementUnits: number
+  }) => {
+    const currentUnits = shuangmianBetsMap.value.get(symbol) || 0
+    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
+    // TODO: Need to validate both symbol & newUnits (SL-100)
+    shuangmianBetsMap.value.set(symbol, newUnits)
   }
 
   const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
@@ -717,6 +738,7 @@ export const useGameStore = defineStore('game', () => {
 
   const clearNumberPickerBets = () => {
     numberPickerBetsMap.value.clear()
+    shuangmianBetsMap.value.clear()
   }
 
   const resetNumberPickers = () => {
@@ -853,6 +875,7 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
+    shuangmianBetsMap,
     numberPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     playControlRenderOptionMap,
@@ -909,7 +932,9 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedNumbers,
     clearQiuseSelectedBetTypes,
     updateNumberPickerBet,
+    updateShuangmianBet,
     incrementNumberPickerBet,
+    incrementShuangmianBet,
     incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
     toggleQiuseSelectedBetType,

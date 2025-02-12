@@ -87,11 +87,25 @@ onMounted(() => {
         <ShuangmianNumberPicker
           title-color="wave-red"
           :title-text="$t('shuangmianDashboard.quancheBiggerThan')"
+          symbol="NS_L"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-blue"
           :title-text="$t('shuangmianDashboard.quancheSmallerThan')"
+          symbol="NS_S"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-red"
+          :title-text="$t('shuangmianDashboard.oddNumber')"
+          symbol="NS_O"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-blue"
+          :title-text="$t('shuangmianDashboard.evenNumber')"
+          symbol="NS_E"
         />
       </template>
 
@@ -99,43 +113,51 @@ onMounted(() => {
         <ShuangmianNumberPicker
           title-color="wave-red"
           :title-text="$t('shuangmianDashboard.temaBiggerThan')"
+          symbol="N_L"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-blue"
           :title-text="$t('shuangmianDashboard.temaSmallerThan')"
+          symbol="N_S"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-red"
           :title-text="$t('shuangmianDashboard.sumBig')"
+          symbol="DS_L"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-blue"
           :title-text="$t('shuangmianDashboard.sumSmall')"
+          symbol="DS_S"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-red"
           :title-text="$t('shuangmianDashboard.sumOdd')"
+          symbol="DS_O"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-blue"
           :title-text="$t('shuangmianDashboard.sumEven')"
+          symbol="DS_E"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-red"
+          :title-text="$t('shuangmianDashboard.oddNumber')"
+          symbol="N_O"
+        />
+
+        <ShuangmianNumberPicker
+          title-color="wave-blue"
+          :title-text="$t('shuangmianDashboard.evenNumber')"
+          symbol="N_E"
         />
       </template>
-
-      <ShuangmianNumberPicker
-        title-color="wave-red"
-        :title-text="$t('shuangmianDashboard.oddNumber')"
-      />
-
-      <ShuangmianNumberPicker
-        title-color="wave-blue"
-        :title-text="$t('shuangmianDashboard.evenNumber')"
-      />
     </div>
 
     <!-- Buttons -->

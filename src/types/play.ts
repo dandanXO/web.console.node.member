@@ -82,3 +82,17 @@ export interface PeibiSet {
   symbol: number
   retain_rate: string
 }
+
+export type ShuangmianSymbol =
+  | 'NS_L' // Number sum large 總和大
+  | 'NS_S' // Number sum small 總和小
+  | 'NS_O' // Number sum odd 總和單
+  | 'NS_E' // Number sum even 總和雙
+  | 'N_L' // Number large 數字大
+  | 'N_S' // Number small 數字小
+  | 'N_O' // Number odd 數字單
+  | 'N_E' // Number even 數字雙
+  | 'DS_L' // Digits sum large 數字和大
+  | 'DS_S' // Digits sum small 數字小
+  | 'DS_O' // Digits sum odd 數字單
+  | 'DS_E' // Digits sum even 數字雙
