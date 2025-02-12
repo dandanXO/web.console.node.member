@@ -22,7 +22,7 @@ const tabs = [
   },
   {
     id: TemaNavId.express,
-    expandable: true,
+    expandIcon: true,
     handleClick() {
       navId.value = expressPickerOpen.value ? TemaNavId.numbers : TemaNavId.express
       expressPickerOpen.value = !expressPickerOpen.value
