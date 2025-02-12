@@ -3,8 +3,8 @@ import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
-import MobileTianpengPillarPicker from '../MobileTianpengPillarPicker.vue'
-import MobileTianpengNumberPicker from '../MobileTianpengNumberPicker.vue'
+import MobileTiandipengPillarPicker from '../MobileTiandipengPillarPicker.vue'
+import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
@@ -22,7 +22,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
     v-show="!gameStore.hasCurrentPillar"
     class="flex flex-col gap-4 p-2.5"
   >
-    <MobileTianpengPillarPicker
+    <MobileTiandipengPillarPicker
       v-for="n in ZHUPENG_PILLAR_COUNT"
       :key="n"
       clearable
@@ -36,19 +36,19 @@ const gridCellsStyle = computed<StyleValue>(() => {
     v-show="!gameStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >
-    <MobileTianpengPillarPicker
+    <MobileTiandipengPillarPicker
       vertical
       class="h-full flex-1"
       :index="0"
-      :title="$t('tianpengPillarPicker.lian2xing')"
+      :title="$t('tiandipengPillarPicker.lian2xing')"
       @click="gameStore.setCurrentPillarIndex(0)"
     />
     <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
-    <MobileTianpengPillarPicker
+    <MobileTiandipengPillarPicker
       vertical
       class="h-full flex-1"
       :index="1"
-      :title="$t('tianpengPillarPicker.zhu3xing')"
+      :title="$t('tiandipengPillarPicker.zhu3xing')"
       @click="gameStore.setCurrentPillarIndex(1)"
     />
   </div>
@@ -58,19 +58,19 @@ const gridCellsStyle = computed<StyleValue>(() => {
     v-show="!gameStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >
-    <MobileTianpengPillarPicker
+    <MobileTiandipengPillarPicker
       vertical
       class="h-full flex-1"
       :index="0"
-      :title="$t('tianpengPillarPicker.lian2xing')"
+      :title="$t('tiandipengPillarPicker.lian2xing')"
       @click="gameStore.setCurrentPillarIndex(0)"
     />
     <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
-    <MobileTianpengPillarPicker
+    <MobileTiandipengPillarPicker
       vertical
       class="h-full flex-1"
       :index="1"
-      :title="$t('tianpengPillarPicker.lian2xing')"
+      :title="$t('tiandipengPillarPicker.lian2xing')"
       @click="gameStore.setCurrentPillarIndex(1)"
     />
   </div>
@@ -86,7 +86,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :key="index"
       class="flex items-center justify-center text-white"
     >
-      <MobileTianpengNumberPicker :number="index" />
+      <MobileTiandipengNumberPicker :number="index" />
     </div>
   </div>
 </template>

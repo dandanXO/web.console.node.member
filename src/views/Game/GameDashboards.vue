@@ -5,7 +5,7 @@ import CostQuancheDashboards from './Quanche/CostQuancheDashboards.vue'
 import OddsTemaDashboards from './Tema/OddsTemaDashboards.vue'
 import OddsZhengmaDashboards from './Zhengma/OddsZhengmaDashboards.vue'
 import OddsXingpengDashboards from './Xingpeng/OddsXingpengDashboards.vue'
-import OddsTianpengDashboards from './Tianpeng/OddsTianpengDashboards.vue'
+import OddsTiandipengDashboards from './Tiandipeng/OddsTiandipengDashboards.vue'
 import OddsTaihaoDashboards from './Taihao/OddsTaihaoDashboards.vue'
 import OddsQiuseDashboards from './Qiuse/OddsQiuseDashboards.vue'
 
@@ -20,7 +20,7 @@ const gameStore = useGameStore()
       <OddsTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
       <OddsZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
       <OddsXingpengDashboards v-if="gameStore.currentPlayId === 'XINGPENG'" />
-      <OddsTianpengDashboards v-if="gameStore.currentPlayId === 'TIANDIPENG'" />
+      <OddsTiandipengDashboards v-if="gameStore.currentPlayId === 'TIANDIPENG'" />
       <OddsTaihaoDashboards v-if="gameStore.currentPlayId === 'TAIHAO'" />
       <OddsQiuseDashboards v-if="gameStore.currentPlayId === 'QIUSE'" />
     </template>

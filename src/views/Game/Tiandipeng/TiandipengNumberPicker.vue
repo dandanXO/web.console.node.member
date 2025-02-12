@@ -5,9 +5,9 @@ import { storeToRefs } from 'pinia'
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
-import type { TianpengBetCountType } from '@/types'
+import type { TiandipengBetCountType } from '@/types'
 
-import TianpengNumberChangeRow from './TianpengNumberChangeRow.vue'
+import TiandipengNumberChangeRow from './TiandipengNumberChangeRow.vue'
 
 interface Props {
   number: number
@@ -75,7 +75,7 @@ const containerBgColor = computed(() => {
   }
 })
 
-const activeBetCountTypes = computed<TianpengBetCountType[]>(() => {
+const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
   return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 })
@@ -130,10 +130,10 @@ const handleToggleNumber = (idx: number) => {
         <span class="font-bold text-txt-card-tit">{{ gameStore.currentGameInfo?.name }}</span>
         <span class="mx-1 font-bold text-txt-attention-disable">|</span>
         <span class="mr-1 font-bold text-txt-attention">{{ padLeadingZero(number, 2) }}</span>
-        <span class="font-bold text-txt-card-tit">{{ $t('tianpengNumberPicker.number') }}</span>
+        <span class="font-bold text-txt-card-tit">{{ $t('tiandipengNumberPicker.number') }}</span>
       </div>
 
-      <TianpengNumberChangeRow
+      <TiandipengNumberChangeRow
         :play="play"
         :number="number"
         v-for="play in activeBetCountTypes"

@@ -7,12 +7,12 @@ import { padLeadingZero } from '@/utils/numbers'
 import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
-  TianpengBetCountType,
+  TiandipengBetCountType,
 } from '@/types'
 
 interface Props {
   number: number
-  play: TianpengBetCountType
+  play: TiandipengBetCountType
 }
 
 const props = defineProps<Props>()
@@ -22,12 +22,12 @@ const gameStore = useGameStore()
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const rewardRateOpt = computed(() => {
-  const rewardOptionMap = gameStore.getTianpengNumberRewardOptionMap(paddedNumber.value) as any
+  const rewardOptionMap = gameStore.getTiandipengNumberRewardOptionMap(paddedNumber.value) as any
   return rewardOptionMap[props.play] as PlayControlRewardOption | undefined
 })
 
 const retainRateOpt = computed(() => {
-  const retainOptionMap = gameStore.getTianpengNumberRetainOptionMap(paddedNumber.value) as any
+  const retainOptionMap = gameStore.getTiandipengNumberRetainOptionMap(paddedNumber.value) as any
   return retainOptionMap[props.play] as PlayControlRetainOption | undefined
 })
 
@@ -61,8 +61,8 @@ const changeClass = computed(() => {
 <template>
   <div class="item-center flex gap-2">
     <img :src="starSvg" :alt="starSvg.toString()" />
-    <span class="text-txt-card-base">{{ $t(`tianpengBetCountType.${play}`) }}</span>
-    <span class="text-txt-card-base">{{ $t('tianpengNumberPicker.baseAdjust') }}</span>
+    <span class="text-txt-card-base">{{ $t(`tiandipengBetCountType.${play}`) }}</span>
+    <span class="text-txt-card-base">{{ $t('tiandipengNumberPicker.baseAdjust') }}</span>
     <span class="font-roboto font-bold" :class="changeClass">{{ changeText }}</span>
   </div>
 </template>
