@@ -9,6 +9,7 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
@@ -26,6 +27,8 @@ const socketStore = useSocketStore()
 const gameStore = useGameStore()
 
 const { isComponentActive } = useIsComponentActive()
+
+const expressPickerOpen = ref(false)
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -165,7 +168,8 @@ onMounted(() => {
 
 <template>
   <div class="pb-16">
-    <MobileQuancheNavbar v-model="quancheNavId" />
+    <MobileQuancheNavbar v-model="quancheNavId" v-model:express-picker-open="expressPickerOpen" />
+    <MobileExpressPicker v-model="expressPickerOpen" />
     <MobileQuancheNumberPickers />
   </div>
 

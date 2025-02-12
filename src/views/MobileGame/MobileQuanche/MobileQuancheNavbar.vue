@@ -3,7 +3,33 @@ import { QuancheNavId } from '@/types'
 
 const navId = defineModel<QuancheNavId>()
 
-const tabIds = [QuancheNavId.numbers, QuancheNavId.shuangmian, QuancheNavId.express]
+const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
+
+const tabs = [
+  {
+    id: QuancheNavId.numbers,
+    handleClick() {
+      navId.value = QuancheNavId.numbers
+      expressPickerOpen.value = false
+    },
+  },
+  {
+    id: QuancheNavId.shuangmian,
+    disabled: true,
+    handleClick() {
+      navId.value = QuancheNavId.shuangmian
+      expressPickerOpen.value = false
+    },
+  },
+  {
+    id: QuancheNavId.express,
+    disabled: true,
+    handleClick() {
+      navId.value = expressPickerOpen.value ? QuancheNavId.numbers : QuancheNavId.express
+      expressPickerOpen.value = !expressPickerOpen.value
+    },
+  },
+]
 </script>
 
 <template>
@@ -16,15 +42,15 @@ const tabIds = [QuancheNavId.numbers, QuancheNavId.shuangmian, QuancheNavId.expr
       class="tab h-[29px] gap-[3px] font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
-          navId === tabId,
+          navId === tab.id,
       }"
-      @click="navId = tabId"
-      v-for="tabId in tabIds"
-      :key="tabId"
+      @click="tab.handleClick()"
+      v-for="tab in tabs"
+      :key="tab.id"
     >
-      <span>{{ $t(`quancheNav.${tabId}`) }}</span>
+      <span>{{ $t(`quancheNav.${tab.id}`) }}</span>
       <img
-        v-if="tabId === QuancheNavId.express"
+        v-if="tab.id === QuancheNavId.express"
         class="mt-px h-4 w-4"
         src="@/assets/images/expand-icon.svg"
       />
