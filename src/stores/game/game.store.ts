@@ -736,15 +736,12 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const clearNumberPickerBets = () => {
+  const resetNumberPickers = () => {
+    clearSelectedNumbers()
+
     numberPickerBetsMap.value.clear()
     shuangmianBetsMap.value.clear()
-  }
-
-  const resetNumberPickers = () => {
-    clearNumberPickerBets()
     taihaoBetAmount.value = 0
-    selectedNumbersSet.value.clear()
   }
 
   // FIXME: 舊版信用版有購物車概念時的下注 function, 實作信用版時需要判別是否仍需要此 function
@@ -939,7 +936,6 @@ export const useGameStore = defineStore('game', () => {
     toggleSelectedNumber,
     toggleQiuseSelectedBetType,
     addSelectedNumbers,
-    clearNumberPickerBets,
     resetNumberPickers,
     placeNumberPickerBets,
     deleteBet,
