@@ -5,11 +5,12 @@ export type MainPlayType =
   | 'XINGPENG' // 星碰
   | 'QIUSE' // 球色
   | 'TAIHAO' // 台號
-  | 'TIANDIPENG' // 天碰
+  | 'TIANDIPENG' // 天地碰
   | 'TEWEI3' // 特尾三
   | 'TAOCAN' // 套餐
   | 'BUZHONG' // 自選不中
   | 'EXPRESS_INPUT' // 快速輸入
+  | 'GUOGUAN' // 過關
 
 /** 星碰玩法類型 */
 export type XingpengPlayType =
