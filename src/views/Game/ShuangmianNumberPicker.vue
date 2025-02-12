@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
+import ChipSelector from './ChipSelector.vue'
+
+const TEMP_CHIPS = [10, 100, 500]
 
 interface Props {
   titleColor: string
@@ -12,14 +15,25 @@ interface Props {
 defineProps<Props>()
 const gameStore = useGameStore()
 
+const inputRef = ref<HTMLInputElement>()
+const isChipSelectorVisible = ref(false)
+
 const betUnits = computed(() => {
   // TODO: Get units from game store
   return 0
 })
 
+const handleInputFocus = () => {
+  isChipSelectorVisible.value = true
+}
+
 const handleInput = (e: Event) => {
-  // update new value to game store
+  // TODO: patch key-value to game store
   console.log((e.target as HTMLInputElement).value)
+}
+
+const handleChipClick = (chip: number) => {
+  // TODO: increment shuangmian bet units using chip selector
 }
 </script>
 <template>
@@ -31,18 +45,28 @@ const handleInput = (e: Event) => {
       {{ titleText }}
     </div>
 
-    <input
-      class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent"
-      :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
-      type="number"
-      :value="betUnits"
-      @input="handleInput"
-      :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
-      @keydown="preventNonNumberKeyDown"
-      :min="gameStore.minBetUnits"
-      :max="gameStore.maxBetUnits"
-      :step="gameStore.minBetUnits"
-    />
+    <div class="dropdown dropdown-top">
+      <input
+        class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+        :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+        type="number"
+        ref="inputRef"
+        :value="betUnits"
+        @input="handleInput"
+        @focus="handleInputFocus"
+        :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
+        @keydown="preventNonNumberKeyDown"
+        :min="gameStore.minBetUnits"
+        :max="gameStore.maxBetUnits"
+        :step="gameStore.minBetUnits"
+      />
+      <ChipSelector
+        :chips="TEMP_CHIPS"
+        :inputRef="inputRef"
+        :onChipClick="handleChipClick"
+        v-model:isVisible="isChipSelectorVisible"
+      />
+    </div>
 
     <div class="flex items-center justify-center text-[16px] font-[700] text-txt-base">
       <!-- TODO: Data from WS -->
