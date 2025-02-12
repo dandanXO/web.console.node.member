@@ -255,7 +255,12 @@
     "odd": "單",
     "even": "雙",
     "big": "大",
-    "small": "小"
+    "small": "小",
+    "lines": "線數",
+    "tensDigit": "頭數",
+    "onesDigit": "尾數",
+    "zodiac": "生肖",
+    "express": "快速"
   },
   "betComboDashboard": {
     "comboMultiplier": "組數倍數",

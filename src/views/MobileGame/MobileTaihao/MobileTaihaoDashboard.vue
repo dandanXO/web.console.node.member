@@ -15,6 +15,7 @@ import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 import MobileTaihaoNavbar from './MobileTaihaoNavbar.vue'
 import MobileTaihaoNumberPickers from './MobileTaihaoNumberPickers.vue'
 import MobileTaihaoBetInput from './MobileTaihaoBetInput.vue'
@@ -25,9 +26,7 @@ const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const { isComponentActive } = useIsComponentActive()
 
-const selectedLines = ref([])
-const selectedTens = ref([])
-const selectedOnes = ref([])
+const expressPickerOpen = ref(false)
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
@@ -71,9 +70,6 @@ const clearBetBottomModal = () => {
   gameStore.clearNumberPickerBets()
   numpadRef.value?.clear()
   focusNumber()
-  selectedLines.value = []
-  selectedTens.value = []
-  selectedOnes.value = []
 }
 
 const confirmBetBottomModal = () => {
@@ -165,16 +161,11 @@ onMounted(() => {
 
 <template>
   <div class="pb-16">
-    <MobileTaihaoNavbar
-      v-model:selected-lines="selectedLines"
-      v-model:selected-tens="selectedTens"
-      v-model:selected-ones="selectedOnes"
-    />
-    <MobileTaihaoNumberPickers
-      v-model:selected-lines="selectedLines"
-      v-model:selected-tens="selectedTens"
-      v-model:selected-ones="selectedOnes"
-    />
+    <MobileTaihaoNavbar v-model:express-picker-open="expressPickerOpen" />
+
+    <MobileExpressPicker v-model="expressPickerOpen" />
+
+    <MobileTaihaoNumberPickers />
   </div>
 
   <MobileBetBottomSheet
