@@ -10,7 +10,7 @@ import {
   type TiandipengBetCountType,
 } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -56,7 +56,7 @@ const focusedValue = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  if (gameStore.isZhupeng)
+  if (gameStore.isTianZhupeng)
     return {
       'pb-24': gameStore.hasCurrentPillar,
       'pb-16': !gameStore.hasCurrentPillar,
@@ -70,7 +70,7 @@ const pickerWrapperClass = computed(() => {
 })
 
 const pillarBetModalOpen = computed(() => {
-  if (gameStore.isZhupeng) return !gameStore.hasCurrentPillar
+  if (gameStore.isTianZhupengLike) return !gameStore.hasCurrentPillar
   return !!gameStore.selectedPillarNumbers.length
 })
 
@@ -96,7 +96,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!gameStore.isPillarsContinuous) {
-    const index = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT)
+    const index = gameStore.getFirstEmptyPillarIndex(TIANZHUPENG_PILLAR_COUNT)
     if (index < 0) return
     toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
       closeButton: h('img', { src: toastCloseIcon }),
@@ -235,7 +235,7 @@ onBeforeUnmount(() => {
   >
     <template #prepend-show>
       <div
-        v-if="gameStore.isZhupeng"
+        v-if="gameStore.isTianZhupengLike"
         v-show="gameStore.hasCurrentPillar"
         class="flex items-center justify-between bg-[#494949] p-1.5"
       >
@@ -268,31 +268,18 @@ onBeforeUnmount(() => {
     </template>
 
     <template #bet-number-list>
-      <div v-if="gameStore.isZhupeng" class="bg-[#494949] p-2">
+      <div v-if="gameStore.isTianLianpeng" class="bg-[#494949] p-2">
+        <MobileTiandipengPillarNumberList :index="0" :title="$t('tiandipengPillarPicker.tema')" />
         <MobileTiandipengPillarNumberList
-          v-for="n in ZHUPENG_PILLAR_COUNT"
+          :index="1"
+          :title="$t('tiandipengPillarPicker.zhengma')"
+        />
+      </div>
+      <div v-else-if="gameStore.isTianZhupeng" class="bg-[#494949] p-2">
+        <MobileTiandipengPillarNumberList
+          v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
-        />
-      </div>
-      <div v-else-if="gameStore.isShuangxingLianzhupeng" class="bg-[#494949] p-2">
-        <MobileTiandipengPillarNumberList
-          :index="0"
-          :title="$t('tiandipengPillarPicker.lian2xing')"
-        />
-        <MobileTiandipengPillarNumberList
-          :index="1"
-          :title="$t('tiandipengPillarPicker.zhu3xing')"
-        />
-      </div>
-      <div v-else-if="gameStore.isShuanglianpeng" class="bg-[#494949] p-2">
-        <MobileTiandipengPillarNumberList
-          :index="0"
-          :title="$t('tiandipengPillarPicker.lian2xing')"
-        />
-        <MobileTiandipengPillarNumberList
-          :index="1"
-          :title="$t('tiandipengPillarPicker.lian2xing')"
         />
       </div>
     </template>
