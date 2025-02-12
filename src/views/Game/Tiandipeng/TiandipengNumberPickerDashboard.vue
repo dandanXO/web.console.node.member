@@ -4,13 +4,13 @@ import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
 
 import { useGameStore } from '@/stores'
 import ExpressPicker from '../ExpressPicker.vue'
-import TianpengNav from './TianpengNav.vue'
+import TiandipengNav from './TiandipengNav.vue'
 import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 
 const gameStore = useGameStore()
 const { resetNumberPickers, clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
-const { currentGameId, currentPlayId, currentTianpengNavId, isLianpengLike, isZhupengLike } =
+const { currentGameId, currentPlayId, currentTiandipengNavId, isLianpengLike, isZhupengLike } =
   storeToRefs(gameStore)
 
 const resetPickers = () => {
@@ -19,10 +19,10 @@ const resetPickers = () => {
   setCurrentPillarIndex(0)
 }
 
-watch(currentTianpengNavId, resetPickers)
+watch(currentTiandipengNavId, resetPickers)
 
 onBeforeMount(() => {
-  gameStore.currentTianpengNavId = 'LIANPENG'
+  gameStore.currentTiandipengNavId = 'LIANPENG'
 })
 
 onBeforeUnmount(resetPickers)
@@ -39,7 +39,7 @@ onBeforeUnmount(resetPickers)
         <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }}</span>
       </div>
 
-      <TianpengNav />
+      <TiandipengNav />
 
       <div></div>
     </div>

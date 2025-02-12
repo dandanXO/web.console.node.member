@@ -5,8 +5,8 @@ import { computed, type StyleValue } from 'vue'
 import { useGameStore } from '@/stores'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
-import TianpengNumberPicker from './TianpengNumberPicker.vue'
-import TianpengPillarPicker from './TianpengPillarPicker.vue'
+import TiandipengNumberPicker from './TiandipengNumberPicker.vue'
+import TiandipengPillarPicker from './TiandipengPillarPicker.vue'
 
 const { t } = useI18n()
 const gameStore = useGameStore()
@@ -15,9 +15,9 @@ const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 const DEFAULT_COLS_COUNT = 5
 
 const title = computed(() => {
-  if (gameStore.isZhupeng) return t('tianpengNumberPickers.zhupeng')
-  if (gameStore.isShuangxingLianzhupeng) return t('tianpengNumberPickers.shuangxinglianzhupeng')
-  if (gameStore.isShuanglianpeng) return t('tianpengNumberPickers.shuanglianpeng')
+  if (gameStore.isZhupeng) return t('tiandipengNumberPickers.zhupeng')
+  if (gameStore.isShuangxingLianzhupeng) return t('tiandipengNumberPickers.shuangxinglianzhupeng')
+  if (gameStore.isShuanglianpeng) return t('tiandipengNumberPickers.shuanglianpeng')
   return ''
 })
 
@@ -46,7 +46,7 @@ const handleClearNumberPickers = () => {
           >
             <span class="text-sm font-bold">{{ title }}</span>
             <div class="flex-1"></div>
-            <span class="text-xs">{{ $t('tianpengNumberPickers.selectZhuAndThenNumbers') }}</span>
+            <span class="text-xs">{{ $t('tiandipengNumberPickers.selectZhuAndThenNumbers') }}</span>
           </div>
 
           <!-- grid cells -->
@@ -59,7 +59,7 @@ const handleClearNumberPickers = () => {
               :key="index"
               class="flex items-center justify-center text-white"
             >
-              <TianpengNumberPicker :number="index" />
+              <TiandipengNumberPicker :number="index" />
             </div>
           </div>
         </div>
@@ -75,7 +75,7 @@ const handleClearNumberPickers = () => {
 
     <div class="flex min-w-[595px] gap-[5px]">
       <template v-if="gameStore.isZhupeng">
-        <TianpengPillarPicker
+        <TiandipengPillarPicker
           v-for="n in ZHUPENG_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
@@ -85,31 +85,31 @@ const handleClearNumberPickers = () => {
       </template>
       <template v-else-if="gameStore.isShuangxingLianzhupeng">
         <!-- 固定 2 柱 -->
-        <TianpengPillarPicker
+        <TiandipengPillarPicker
           :index="0"
           class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.lian2xing')"
+          :title="$t('tiandipengPillarPicker.lian2xing')"
           @click="gameStore.setCurrentPillarIndex(0)"
         />
-        <TianpengPillarPicker
+        <TiandipengPillarPicker
           :index="1"
           class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.zhu3xing')"
+          :title="$t('tiandipengPillarPicker.zhu3xing')"
           @click="gameStore.setCurrentPillarIndex(1)"
         />
       </template>
       <template v-else-if="gameStore.isShuanglianpeng">
         <!-- 固定 2 柱 -->
-        <TianpengPillarPicker
+        <TiandipengPillarPicker
           :index="0"
           class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.lian2xing')"
+          :title="$t('tiandipengPillarPicker.lian2xing')"
           @click="gameStore.setCurrentPillarIndex(0)"
         />
-        <TianpengPillarPicker
+        <TiandipengPillarPicker
           :index="1"
           class="min-w-[150px]"
-          :title="$t('tianpengPillarPicker.lian2xing')"
+          :title="$t('tiandipengPillarPicker.lian2xing')"
           @click="gameStore.setCurrentPillarIndex(1)"
         />
       </template>

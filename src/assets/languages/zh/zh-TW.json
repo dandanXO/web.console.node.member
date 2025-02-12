@@ -76,7 +76,7 @@
     "THREE_ZHONG_TWO": "三中二",
     "TWO_ZHONG_TE": "二中特"
   },
-  "tianpengSubPlay": {
+  "tiandipengSubPlay": {
     "LIANPENG": "連碰",
     "ZHUPENG": "柱碰"
   },
@@ -298,7 +298,7 @@
     "numbers": "號碼",
     "express": "快選"
   },
-  "tianpengNav": {
+  "tiandipengNav": {
     "numbers": "號碼",
     "express": "快選"
   },
@@ -306,7 +306,7 @@
     "number": "號",
     "baseAdjust": "本金調漲"
   },
-  "tianpengNumberPicker": {
+  "tiandipengNumberPicker": {
     "number": "號",
     "baseAdjust": "本金調漲"
   },
@@ -320,7 +320,7 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
-  "tianpengNumberPickers": {
+  "tiandipengNumberPickers": {
     "lianpeng": "連碰",
     "pleaseSelectNumbers": "請點選號碼",
     "zhupeng": "柱碰",
@@ -330,7 +330,7 @@
     "lian2xing": "連二星",
     "zhu3xing": "組三星"
   },
-  "tianpengPillarPicker": {
+  "tiandipengPillarPicker": {
     "lian2xing": "連二星",
     "zhu3xing": "組三星"
   },
@@ -348,7 +348,7 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
-  "tianpengBetDashboard": {
+  "tiandipengBetDashboard": {
     "peng": "碰",
     "amountPerPeng": "每碰金額",
     "ballCount": "球數",
@@ -366,7 +366,7 @@
     "2ZHONG_TE": "二中特",
     "2ZHONG2": "二中二"
   },
-  "tianpengBetCountType": {
+  "tiandipengBetCountType": {
     "TIANDIPENG2": "天碰二",
     "TIANDIPENG3": "天碰三",
     "TIANDIPENG4": "天碰四"

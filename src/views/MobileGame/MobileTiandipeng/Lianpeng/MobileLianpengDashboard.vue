@@ -1,22 +1,28 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData, type TianpengBetCountType } from '@/types'
+import {
+  ErrorCode,
+  type Order,
+  type SocketResponseData,
+  type TiandipengBetCountType,
+} from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
-import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
+import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
-import MobileTianpengBetInput from '../MobileTianpengBetInput.vue'
-import MobileTianpengPillarNumberList from '../MobileTianpengPillarNumberList.vue'
-import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue'
+import MobileTiandipengBetInput from '../MobileTiandipengBetInput.vue'
+import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
+
+const activeBetTypes: TiandipengBetCountType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
 const { t } = useI18n()
 
@@ -34,54 +40,32 @@ const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
 
 const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
+const betBottomSheetOpen = ref(true)
+
 const betBottomModalOpen = ref(false)
 
-const activeOdds = ref<TianpengBetCountType>('TIANDIPENG2')
+const activeOdds = ref<TiandipengBetCountType>('TIANDIPENG2')
 
-const focusedBetType = ref<TianpengBetCountType>()
-
-const activeBetTypes = computed<TianpengBetCountType[]>(() => {
-  // TODO: 加上特串
-  return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
-})
+const focusedBetType = ref<TiandipengBetCountType>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.tianpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return gameStore.tiandipengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
-const pickerWrapperClass = computed(() => {
-  if (gameStore.isZhupeng)
-    return {
-      'pb-24': gameStore.hasCurrentPillar,
-      'pb-16': !gameStore.hasCurrentPillar,
-    }
-
-  return {
-    'pb-16': gameStore.hasCurrentPillar,
-    'h-[calc(100%-64px)]': !gameStore.hasCurrentPillar && !gameStore.selectedPillarNumbers.length,
-    'h-full pb-16': !gameStore.hasCurrentPillar && gameStore.selectedPillarNumbers.length,
-  }
-})
-
-const pillarBetModalOpen = computed(() => {
-  if (gameStore.isZhupeng) return !gameStore.hasCurrentPillar
-  return !!gameStore.selectedPillarNumbers.length
-})
-
-const focusBetType = (betType?: TianpengBetCountType) => {
+const focusBetType = (betType?: TiandipengBetCountType) => {
   focusedBetType.value = betType
 }
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateTianpengBetAmount({
+    gameStore.updateTiandipengBetAmount({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
-    activeBetTypes.value.forEach((betType) =>
-      gameStore.updateTianpengBetAmount({
+    activeBetTypes.forEach((betType) =>
+      gameStore.updateTiandipengBetAmount({
         play: betType,
         amount: Number(value),
       }),
@@ -90,21 +74,12 @@ const handleBetNumpadUpdate = (value: string) => {
 }
 
 const openBetBottomModal = () => {
-  if (!gameStore.isPillarsContinuous) {
-    const index = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT)
-    if (index < 0) return
-    toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
-      closeButton: h('img', { src: toastCloseIcon }),
-    })
-    return
-  }
-
   betBottomModalOpen.value = true
-  focusBetType(activeBetTypes.value[0])
+  focusBetType(activeBetTypes[0])
 }
 
 const clearBetBottomModal = () => {
-  gameStore.tianpengAmountBetsMap.clear()
+  gameStore.tiandipengAmountBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
@@ -132,6 +107,7 @@ const toastError = () => {
 }
 
 const showBetConfirmModal = () => {
+  betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
   betConfirmModalRef.value?.showModal()
 }
@@ -142,6 +118,7 @@ const confirmBetConfirmModal = () => {
 
 const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
+  betBottomSheetOpen.value = true
   betConfirmModalRef.value?.close()
 }
 
@@ -151,11 +128,13 @@ const closeConfirmModal = () => {
 }
 
 const showBetErrorModal = () => {
+  betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
   betErrorModalRef.value?.showModal()
 }
 
 const closeBetErrorModal = () => {
+  betBottomSheetOpen.value = true
   betBottomModalOpen.value = true
   betErrorModalRef.value?.close()
 }
@@ -187,53 +166,24 @@ const bindEvents = () => {
   })
 }
 
-watch(
-  () => gameStore.currentTianpengNavId,
-  () => {
-    gameStore.clearAllPillarsNumbers()
-    gameStore.tianpengAmountBetsMap.clear()
-    gameStore.resetCurrentPillarIndex()
-  },
-)
-
 onMounted(() => {
   bindEvents()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.tianpengAmountBetsMap.clear()
-})
-
-onBeforeUnmount(() => {
-  gameStore.resetCurrentPillarIndex()
+  gameStore.clearSelectedNumbers()
+  gameStore.tiandipengAmountBetsMap.clear()
 })
 </script>
 
 <template>
-  <div :class="pickerWrapperClass">
-    <MobileZhupengLikeNumberPickers />
+  <div class="pb-24">
+    <MobileLianpengNumberPickers />
   </div>
 
   <MobileBetBottomSheet
-    :open="pillarBetModalOpen"
-    :number-count="gameStore.selectedPillarNumbers.length"
-    :disable-clear="gameStore.selectedPillarNumbers.length === 0"
-    :show-confirm="gameStore.selectedPillarNumbers.length > 0"
-    @clear="gameStore.clearAllPillarsNumbers()"
+    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
-  />
-
-  <MobileBetBottomSheet
-    :open="gameStore.hasCurrentPillar"
-    :number-count="gameStore.getPillarNumbers().length"
-    :confirm-text="$t('mobileSheet.confirmToAddPillar')"
-    @clear="gameStore.clearPillarNumbers()"
-    @confirm="gameStore.resetCurrentPillarIndex()"
   >
     <template #prepend-show>
-      <div
-        v-if="gameStore.isZhupeng"
-        v-show="gameStore.hasCurrentPillar"
-        class="flex items-center justify-between bg-[#494949] p-1.5"
-      >
+      <div class="flex items-center justify-between bg-[#494949] p-1.5">
         <button
           class="btn h-6 min-h-fit rounded-[100px] border-none px-[10px] py-[4px] text-[13px] font-[700] text-white"
           :class="{ 'btn-primary': activeOdds === betType }"
@@ -241,7 +191,7 @@ onBeforeUnmount(() => {
           v-for="betType in activeBetTypes"
           :key="betType"
         >
-          {{ $t(`tianpengBetCountType.${betType}`) + $t('numberPicker.odds') }}
+          {{ $t(`tiandipengBetCountType.${betType}`) + $t('numberPicker.odds') }}
         </button>
       </div>
     </template>
@@ -259,26 +209,25 @@ onBeforeUnmount(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`tianpengSubPlay.${gameStore.currentTianpengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
     </template>
 
     <template #bet-number-list>
-      <div v-if="gameStore.isZhupeng" class="bg-[#494949] p-2">
-        <MobileTianpengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
-      </div>
-      <div v-else-if="gameStore.isShuangxingLianzhupeng" class="bg-[#494949] p-2">
-        <MobileTianpengPillarNumberList :index="0" :title="$t('tianpengPillarPicker.lian2xing')" />
-        <MobileTianpengPillarNumberList :index="1" :title="$t('tianpengPillarPicker.zhu3xing')" />
-      </div>
-      <div v-else-if="gameStore.isShuanglianpeng" class="bg-[#494949] p-2">
-        <MobileTianpengPillarNumberList :index="0" :title="$t('tianpengPillarPicker.lian2xing')" />
-        <MobileTianpengPillarNumberList :index="1" :title="$t('tianpengPillarPicker.lian2xing')" />
+      <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
+        <div
+          v-for="(number, index) in gameStore.sortedSelectedNumbers"
+          :key="number"
+          class="font-arial text-[16px] font-bold text-[#FFEC87]"
+        >
+          <span>{{ padLeadingZero(number, 2) }}</span>
+          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
+        </div>
       </div>
     </template>
 
     <template #bet-input-list>
       <div class="grid gap-2.5 p-2.5">
-        <MobileTianpengBetInput
+        <MobileTiandipengBetInput
           :bet-type="betType"
           :focused="focusedBetType === betType"
           :class="{ 'border-b border-[#ECECEC]': idx < activeBetTypes.length - 1 }"
@@ -316,7 +265,7 @@ onBeforeUnmount(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`tianpengSubPlay.${gameStore.currentTianpengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
     </template>
   </MobileBetConfirmModal>
 

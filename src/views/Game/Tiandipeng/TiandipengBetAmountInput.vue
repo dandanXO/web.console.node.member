@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores'
-import type { TianpengBetCountType } from '@/types'
+import type { TiandipengBetCountType } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
-const props = defineProps<{ play: TianpengBetCountType }>()
+const props = defineProps<{ play: TiandipengBetCountType }>()
 
 const gameStore = useGameStore()
-const { tianpengAmountBetsMap, updateTianpengBetAmount, incrementTianpengBetAmount } = gameStore
+const { tiandipengAmountBetsMap, updateTiandipengBetAmount, incrementTiandipengBetAmount } =
+  gameStore
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -16,13 +17,13 @@ const isChipSelectorVisible = ref(false)
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
 const betAmount = computed(() => {
-  const amount = tianpengAmountBetsMap.get(props.play)
+  const amount = tiandipengAmountBetsMap.get(props.play)
   return amount !== 0 ? amount : undefined
 })
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  updateTianpengBetAmount({ play: props.play, amount })
+  updateTiandipengBetAmount({ play: props.play, amount })
 }
 
 const handleInputFocus = () => {
@@ -30,7 +31,7 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  incrementTianpengBetAmount({
+  incrementTiandipengBetAmount({
     play: props.play,
     incrementAmount: chip,
   })

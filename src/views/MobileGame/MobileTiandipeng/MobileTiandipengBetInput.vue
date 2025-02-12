@@ -2,16 +2,16 @@
 import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
-import type { TianpengBetCountType } from '@/types'
+import type { TiandipengBetCountType } from '@/types'
 
-const props = defineProps<{ betType: TianpengBetCountType; focused: boolean }>()
+const props = defineProps<{ betType: TiandipengBetCountType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
 const gameStore = useGameStore()
 
 const betUnits = computed(() => {
-  const v = gameStore.tianpengAmountBetsMap.get(props.betType)
+  const v = gameStore.tiandipengAmountBetsMap.get(props.betType)
   return v !== 0 ? v : undefined
 })
 </script>
@@ -19,7 +19,7 @@ const betUnits = computed(() => {
 <template>
   <div class="flex h-9 items-center gap-[5px] p-[5px] font-arial text-[15px]">
     <div class="flex items-center gap-[3px] p-[5px] font-arial">
-      {{ $t(`tianpengBetCountType.${betType}`) }}
+      {{ $t(`tiandipengBetCountType.${betType}`) }}
       <!-- TODO: 碰數算法 -->
       <span class="font-bold text-wave-blue">6</span>
       碰
@@ -28,7 +28,7 @@ const betUnits = computed(() => {
     <div class="flex-1"></div>
 
     <div class="flex min-w-[160px] items-center gap-[5px] px-[3px]">
-      <span class="text-txt-card-tit">{{ $t('tianpengBetDashboard.amountPerPeng') }}</span>
+      <span class="text-txt-card-tit">{{ $t('tiandipengBetDashboard.amountPerPeng') }}</span>
       <input
         readonly
         type="number"

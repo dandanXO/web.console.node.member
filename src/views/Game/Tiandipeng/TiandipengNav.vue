@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
-import type { TianpengSubPlayType } from '@/types'
+import type { TiandipengSubPlayType } from '@/types'
 
 const gameStore = useGameStore()
 
-const XINGPENG_SUB_PLAYS: TianpengSubPlayType[] = ['LIANPENG', 'ZHUPENG']
+const XINGPENG_SUB_PLAYS: TiandipengSubPlayType[] = ['LIANPENG', 'ZHUPENG']
 </script>
 
 <template>
@@ -13,13 +13,13 @@ const XINGPENG_SUB_PLAYS: TianpengSubPlayType[] = ['LIANPENG', 'ZHUPENG']
       role="tab"
       class="tab h-6 px-2 text-[13px] font-bold text-white"
       :class="{
-        'border-b-2 border-main-400': gameStore.currentTianpengNavId === subPlay,
+        'border-b-2 border-main-400': gameStore.currentTiandipengNavId === subPlay,
       }"
-      @click="gameStore.currentTianpengNavId = subPlay"
+      @click="gameStore.currentTiandipengNavId = subPlay"
       v-for="subPlay in XINGPENG_SUB_PLAYS"
       :key="subPlay"
     >
-      {{ $t(`tianpengSubPlay.${subPlay}`) }}
+      {{ $t(`tiandipengSubPlay.${subPlay}`) }}
     </button>
   </div>
 </template>
