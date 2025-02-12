@@ -77,8 +77,8 @@
     "TWO_ZHONG_TE": "二中特"
   },
   "tiandipengSubPlay": {
-    "LIANPENG": "連碰",
-    "ZHUPENG": "柱碰"
+    "TIANLIANPENG": "連碰",
+    "TIANZHUPENG": "柱碰"
   },
   "playNav": {
     "gameResults": "開獎結果",
@@ -321,9 +321,9 @@
     "twoZhongTe": "二中特"
   },
   "tiandipengNumberPickers": {
-    "lianpeng": "連碰",
+    "tianlianpeng": "連碰",
     "pleaseSelectNumbers": "請點選號碼",
-    "zhupeng": "柱碰",
+    "tianzhupeng": "柱碰",
     "selectZhuAndThenNumbers": "先選柱再選號碼"
   },
   "xingpengPillarPicker": {
@@ -331,8 +331,8 @@
     "zhu3xing": "組三星"
   },
   "tiandipengPillarPicker": {
-    "lian2xing": "連二星",
-    "zhu3xing": "組三星"
+    "tema": "特碼",
+    "zhengma": "正碼"
   },
   "xingpengBetDashboard": {
     "peng": "碰",
@@ -353,8 +353,10 @@
     "amountPerPeng": "每碰金額",
     "ballCount": "球數",
     "ball": "球",
-    "lianpengExpress": "連碰快速",
-    "zhupeng": "柱碰"
+    "tianlianpeng": "連碰",
+    "tianzhupeng": "柱碰",
+    "tema": "特碼",
+    "zhengma": "正碼"
   },
   "xingpengBetCountType": {
     "XINGPENG2": "二星",

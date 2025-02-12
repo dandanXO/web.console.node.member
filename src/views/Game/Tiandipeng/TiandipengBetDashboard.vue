@@ -11,7 +11,7 @@ import {
   type TiandipengBetCountType,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions/'
@@ -30,12 +30,8 @@ const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
 const title = computed(() => {
-  if (gameStore.isLianpeng) return t('tiandipengBetDashboard.lianpengExpress')
-  if (gameStore.isThreeZhongTwo) return t('tiandipengBetDashboard.threeZhongTwo')
-  if (gameStore.isTwoZhongTe) return t('tiandipengBetDashboard.twoZhongTe')
-  if (gameStore.isZhupeng) return t('tiandipengBetDashboard.zhupeng')
-  if (gameStore.isShuangxingLianzhupeng) return t('tiandipengBetDashboard.shuangxinglianzhupeng')
-  if (gameStore.isShuanglianpeng) return t('tiandipengBetDashboard.shuanglianpeng')
+  if (gameStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
+  if (gameStore.isTianZhupeng) return t('tiandipengBetDashboard.tianzhupeng')
   return ''
 })
 
@@ -45,7 +41,7 @@ const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
 })
 
 const selectedNumberCount = computed(() => {
-  if (gameStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
+  if (gameStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
 
   return gameStore.selectedNumbersSet.size
 })
@@ -106,25 +102,26 @@ onMounted(() => {
     </div>
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div v-if="gameStore.isLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="gameStore.isTianLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
 
-      <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+      <div v-if="gameStore.isTianLianpeng" class="flex flex-col px-[10px]">
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tiandipengBetDashboard.zhengma')" />
       </div>
 
-      <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.lian2xing')" />
-        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tiandipengBetDashboard.zhu3xing')" />
-      </div>
-
-      <div v-if="gameStore.isShuanglianpeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.lian2xing')" />
-        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tiandipengBetDashboard.lian2xing')" />
+      <div v-if="gameStore.isTianZhupeng" class="flex flex-col px-[10px]">
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList
+          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          :key="n"
+          :index="n"
+          :title="String(n)"
+        />
       </div>
     </div>
 

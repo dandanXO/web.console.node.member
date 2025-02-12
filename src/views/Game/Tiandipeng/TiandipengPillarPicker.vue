@@ -24,8 +24,8 @@ const pillarContentClass = computed(() => {
 
 const ballClass = computed(() => {
   return {
-    'min-h-[26px] min-w-[26px]': gameStore.isZhupeng,
-    'min-h-[32px] min-w-[32px]': !gameStore.isZhupeng,
+    'min-h-[26px] min-w-[26px]': gameStore.isTianLianpengLike,
+    'min-h-[32px] min-w-[32px]': !gameStore.isTianLianpengLike,
   }
 })
 

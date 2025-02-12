@@ -22,7 +22,7 @@ const gameStore = useGameStore()
 const { toggleSelectedNumber, togglePillarNumber } = gameStore
 
 const {
-  isZhupengLike,
+  isTianZhupengLike,
   selectedNumbersSet,
   warningNumbersSet,
   currentPillarIndex,
@@ -30,7 +30,7 @@ const {
 } = storeToRefs(gameStore)
 
 const isSelected = computed<boolean>(() => {
-  if (isZhupengLike.value) {
+  if (isTianZhupengLike.value) {
     return numberPillarMap.value[props.number] === currentPillarIndex.value
   } else {
     return selectedNumbersSet.value.has(props.number)
@@ -43,7 +43,7 @@ const isLocked = computed<boolean>(() => {
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (isZhupengLike.value) {
+  if (isTianZhupengLike.value) {
     const hasPillarIndex = numberPillarMap.value[props.number] !== undefined
     return hasPillarIndex && numberPillarMap.value[props.number] !== currentPillarIndex.value
   }
@@ -81,7 +81,7 @@ const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (isZhupengLike.value) {
+  if (isTianZhupengLike.value) {
     togglePillarNumber(idx)
   } else {
     toggleSelectedNumber(idx)

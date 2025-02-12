@@ -7,7 +7,7 @@ const gameStore = useGameStore()
 
 const open = defineModel<boolean>()
 
-const XINGPENG_SUB_PLAYS: TiandipengSubPlayType[] = ['LIANPENG', 'ZHUPENG']
+const XINGPENG_SUB_PLAYS: TiandipengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 
 const handleClickSubPlay = (subPlay: TiandipengSubPlayType) => {
   gameStore.currentTiandipengNavId = subPlay
