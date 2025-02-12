@@ -48,14 +48,10 @@ const gameStore = useGameStore()
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           expressPickerOpen,
       }"
-      @click="expressPickerOpen = true"
+      @click="expressPickerOpen = !expressPickerOpen"
     >
       <span>{{ $t('xingpengNav.express') }}</span>
-      <img
-        v-show="!expressPickerOpen"
-        class="mt-px h-4 w-4"
-        src="@/assets/images/expand-icon.svg"
-      />
+      <img class="mt-px h-4 w-4" src="@/assets/images/expand-icon.svg" />
     </a>
   </div>
 </template>
