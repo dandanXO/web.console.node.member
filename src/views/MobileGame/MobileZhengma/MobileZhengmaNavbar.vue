@@ -10,10 +10,33 @@ const gameStore = useGameStore()
 
 const { zhengmaBallIndex } = storeToRefs(gameStore)
 
-const tabIds = [ZhengmaNavId.ballPicker, ZhengmaNavId.shuangmian, ZhengmaNavId.express]
+const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
 
-const hasDropdownArrow = (navId: ZhengmaNavId) =>
-  [ZhengmaNavId.ballPicker, ZhengmaNavId.express].includes(navId)
+const tabs = [
+  {
+    id: ZhengmaNavId.ballPicker,
+    expandIcon: true,
+    handleClick() {
+      navId.value = ZhengmaNavId.ballPicker
+      expressPickerOpen.value = false
+    },
+  },
+  {
+    id: ZhengmaNavId.shuangmian,
+    handleClick() {
+      navId.value = ZhengmaNavId.shuangmian
+      expressPickerOpen.value = false
+    },
+  },
+  {
+    id: ZhengmaNavId.express,
+    expandIcon: true,
+    handleClick() {
+      navId.value = expressPickerOpen.value ? ZhengmaNavId.ballPicker : ZhengmaNavId.express
+      expressPickerOpen.value = !expressPickerOpen.value
+    },
+  },
+]
 
 const handleClickNavButton = (item: number) => {
   zhengmaBallIndex.value = item.toString()
@@ -34,19 +57,21 @@ onMounted(() => {
       class="tab h-[29px] gap-[3px] font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
-          navId === tabId,
+          navId === tab.id,
       }"
-      @click="navId = tabId"
-      v-for="tabId in tabIds"
-      :key="tabId"
+      @click="tab.handleClick()"
+      v-for="tab in tabs"
+      :key="tab.id"
     >
-      <span>{{
-        tabId !== ZhengmaNavId.ballPicker
-          ? $t(`zhengmaNav.${tabId}`)
-          : $t('zhengmaNav.nthBall', { number: zhengmaBallIndex })
-      }}</span>
+      <span>
+        {{
+          tab.id !== ZhengmaNavId.ballPicker
+            ? $t(`zhengmaNav.${tab.id}`)
+            : $t('zhengmaNav.nthBall', { number: zhengmaBallIndex })
+        }}
+      </span>
 
-      <img v-if="hasDropdownArrow(tabId)" class="mt-px" src="@/assets/images/expand-icon.svg" />
+      <img v-if="tab.expandIcon" class="mt-px" src="@/assets/images/expand-icon.svg" />
     </a>
   </div>
 

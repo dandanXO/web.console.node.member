@@ -22,7 +22,7 @@ const tabs = [
   },
   {
     id: QuancheNavId.express,
-    expandable: true,
+    expandIcon: true,
     handleClick() {
       navId.value = expressPickerOpen.value ? QuancheNavId.numbers : QuancheNavId.express
       expressPickerOpen.value = !expressPickerOpen.value
@@ -48,7 +48,7 @@ const tabs = [
       :key="tab.id"
     >
       <span>{{ $t(`quancheNav.${tab.id}`) }}</span>
-      <img v-if="tab.expandable" class="mt-px h-4 w-4" src="@/assets/images/expand-icon.svg" />
+      <img v-if="tab.expandIcon" class="mt-px h-4 w-4" src="@/assets/images/expand-icon.svg" />
     </a>
   </div>
 </template>
