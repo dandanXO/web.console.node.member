@@ -1,7 +1,7 @@
-import { ref, watch, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { useRoute, useRouter } from 'vue-router'
 import BigNumber from 'bignumber.js'
+import { ref, watch, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import {
   ErrorCode,
@@ -29,13 +29,16 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import {
-  useXingpengBetAmounts,
   useZhengmaStepPlayData,
   useQiuseStepPlayData,
-  useZhupengPicker,
   useSelectedNumbers,
+  useZhupengPicker,
   useXingpengNavId,
+  useXingpengBetAmounts,
   useXingpengStepPlayDataMap,
+  useTiandipengNavId,
+  useTiandipengBetAmounts,
+  useTiandipengStepPlayDataMap,
 } from '@/composables'
 
 interface TestBetConfirmSlipInfo {
@@ -126,6 +129,14 @@ export const useGameStore = defineStore('game', () => {
   } = useXingpengNavId()
 
   const {
+    currentTiandipengNavId,
+    isTianLianpeng,
+    isTianLianpengLike,
+    isTianZhupeng,
+    isTianZhupengLike,
+  } = useTiandipengNavId()
+
+  const {
     selectedNumbersSet,
     sortedSelectedNumbers,
     hasSelectedNumbers,
@@ -150,6 +161,13 @@ export const useGameStore = defineStore('game', () => {
   } = useXingpengStepPlayDataMap()
 
   const {
+    setTiandipengStepPlayDataMap,
+    getTiandipengNumberRewardOptionMap,
+    getTiandipengNumberRetainOptionMap,
+    isTiandipengNumberEnabled,
+  } = useTiandipengStepPlayDataMap()
+
+  const {
     getQiuseOddsObject,
     setQiuseStepPlayData,
     getQiuseNumberGeneralRetainRateObject,
@@ -164,6 +182,13 @@ export const useGameStore = defineStore('game', () => {
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
   } = useXingpengBetAmounts()
+
+  const {
+    tiandipengAmountBetsMap,
+    updateTiandipengBetAmount,
+    incrementTiandipengBetAmount,
+    resetTiandipengBetAmounts,
+  } = useTiandipengBetAmounts()
 
   const {
     currentPillarIndex,
@@ -834,6 +859,11 @@ export const useGameStore = defineStore('game', () => {
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
+    currentTiandipengNavId,
+    isTianLianpeng,
+    isTianLianpengLike,
+    isTianZhupeng,
+    isTianZhupengLike,
     zhengmaBallIndex,
     taihaoBetAmount,
     currentGameNumbersCount,
@@ -841,6 +871,7 @@ export const useGameStore = defineStore('game', () => {
     isOddsGame,
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
+    tiandipengAmountBetsMap,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -873,6 +904,10 @@ export const useGameStore = defineStore('game', () => {
     getXingpengNumberRewardOptionMap,
     getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
+    setTiandipengStepPlayDataMap,
+    getTiandipengNumberRewardOptionMap,
+    getTiandipengNumberRetainOptionMap,
+    isTiandipengNumberEnabled,
     getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
@@ -888,6 +923,9 @@ export const useGameStore = defineStore('game', () => {
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
+    updateTiandipengBetAmount,
+    incrementTiandipengBetAmount,
+    resetTiandipengBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,

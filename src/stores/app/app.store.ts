@@ -84,7 +84,7 @@ const mobileDefaultPlays: MainPlayType[] = [
   'XINGPENG',
   'QIUSE',
   'TAIHAO',
-  'TIANPENG',
+  'TIANDIPENG',
   'TEWEI3',
   'BUZHONG',
 ]
