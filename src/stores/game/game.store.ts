@@ -636,6 +636,67 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const generateQiuseSlips = (
+    isOddsGame: boolean,
+    qiuseBetsMap: Map<string, number>,
+    ballIndex: number = 0,
+  ) => {
+    const slips: Slip[] = []
+
+    if (isOddsGame) {
+      if (qiuseBetsMap.size === 0) return slips
+
+      const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
+
+      qiuseBetsMap.forEach((unit, betTypeKey) => {
+        if (!BigNumber(unit).gt(0)) return
+
+        const [color, betType] = betTypeKey.split('-')
+        const baseSymbol = color.toUpperCase()[0]
+        const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
+        const symbol = `${baseSymbol}${suffix}`
+
+        slips.push({
+          data: {
+            serial,
+            amount: unit.toString(),
+            symbol,
+          },
+        })
+      })
+    } else {
+      // TODO: 信用版下注
+    }
+
+    return slips
+  }
+
+  const postCurrentQiuseBetsToWs = ({
+    isTest = false,
+    ballIndex = 0,
+  }: { isTest?: boolean; ballIndex?: number } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
+    const slips = generateQiuseSlips(isOddsGame.value, qiuseBetsMap.value, ballIndex)
+    if (slips.length === 0) return
+
+    const order: Order = {
+      game_id: currentGameId.value,
+      play_id: currentPlayId.value,
+      span_id: currentGameInfo.value.span.id,
+      slips,
+    }
+
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        test: isTest,
+        orders: [order],
+      },
+    })
+  }
+
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
     // WS: 04.02
     socketStore.emit({
@@ -818,61 +879,6 @@ export const useGameStore = defineStore('game', () => {
 
   const deleteQiuseBet = ({ color, betType }: { color: QiuseColors; betType: QiuseTypes }) => {
     qiuseBetsMap.value.delete(`${color}-${betType}`)
-  }
-
-  const postCurrentQiuseBetsToWs = ({
-    isTest = false,
-    ballIndex = 0,
-  }: { isTest?: boolean; ballIndex?: number } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
-    const slips: {
-      data: {
-        serial: string
-        amount: string
-        symbol: string
-      }
-    }[] = []
-
-    if (isOddsGame.value) {
-      if (qiuseBetsMap.value.size === 0) return
-
-      const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
-
-      qiuseBetsMap.value.forEach((unit, betTypeKey) => {
-        if (!BigNumber(unit).gt(0)) return
-
-        const [color, betType] = betTypeKey.split('-')
-        const baseSymbol = color.toUpperCase()[0]
-        const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
-        const symbol = `${baseSymbol}${suffix}`
-
-        slips.push({
-          data: {
-            serial,
-            amount: unit.toString(),
-            symbol,
-          },
-        })
-      })
-    } else {
-      // TODO: 信用版下注
-    }
-
-    const order: Order = {
-      game_id: currentGameId.value,
-      play_id: currentPlayId.value,
-      span_id: currentGameInfo.value.span.id,
-      slips,
-    }
-
-    // WS: 03.99
-    socketStore.emit({
-      action: 'REQ.POST.bet',
-      data: {
-        test: isTest,
-        orders: [order],
-      },
-    })
   }
 
   return {
