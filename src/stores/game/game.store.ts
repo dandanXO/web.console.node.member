@@ -613,25 +613,36 @@ export const useGameStore = defineStore('game', () => {
     return slips
   }
 
+  const generateOrders = (slips: Slip[]) => {
+    if (!currentGameInfo.value?.span?.id) return []
+
+    const orders: Order[] = []
+
+    orders.push({
+      game_id: currentGameId.value,
+      play_id: currentPlayId.value,
+      span_id: currentGameInfo.value.span.id,
+      slips,
+    })
+
+    return orders
+  }
+
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
 
     const slips = generateSlips(isOddsGame.value, currentPlayId.value, zhengmaBallIndex.value)
     if (slips.length === 0) return
 
-    const order: Order = {
-      game_id: currentGameId.value,
-      play_id: currentPlayId.value,
-      span_id: currentGameInfo.value.span.id,
-      slips,
-    }
+    const orders = generateOrders(slips)
+    if (orders.length === 0) return
 
     // WS: 03.99
     socketStore.emit({
       action: 'REQ.POST.bet',
       data: {
         test: isTest,
-        orders: [order],
+        orders,
       },
     })
   }
