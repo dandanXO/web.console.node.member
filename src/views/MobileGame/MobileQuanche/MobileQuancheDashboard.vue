@@ -28,8 +28,6 @@ const gameStore = useGameStore()
 
 const { isComponentActive } = useIsComponentActive()
 
-const expressPickerOpen = ref(false)
-
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
 const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
@@ -37,6 +35,8 @@ const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
 const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
 const quancheNavId = ref(QuancheNavId.numbers)
+
+const expressPickerOpen = ref(false)
 
 const betBottomSheetOpen = ref(true)
 
