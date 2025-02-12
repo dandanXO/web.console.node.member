@@ -42,7 +42,6 @@
     "currentSpanOrders": "本期注單",
     "personalInfo": "個人資料",
     "changePassword": "修改密碼",
-    "gameResults": "開球結果",
     "gameOrders": "下注明細",
     "ledger": "總帳",
     "reports": "報表",
@@ -53,7 +52,8 @@
     "tillOpen": "距開盤",
     "tillClose": "距關盤",
     "gameReportConnect": "介接遊戲報表",
-    "logout": "登出"
+    "logout": "登出",
+    "gameResults": "開球結果"
   },
   "play": {
     "QUANCHE": "全車",
@@ -76,7 +76,7 @@
     "THREE_ZHONG_TWO": "三中二",
     "TWO_ZHONG_TE": "二中特"
   },
-  "tianpengSubPlay": {
+  "tiandipengSubPlay": {
     "TIANLIANPENG": "連碰",
     "TIANZHUPENG": "柱碰"
   },
@@ -298,7 +298,7 @@
     "numbers": "號碼",
     "express": "快選"
   },
-  "tianpengNav": {
+  "tiandipengNav": {
     "numbers": "號碼",
     "express": "快選"
   },
@@ -306,7 +306,7 @@
     "number": "號",
     "baseAdjust": "本金調漲"
   },
-  "tianpengNumberPicker": {
+  "tiandipengNumberPicker": {
     "number": "號",
     "baseAdjust": "本金調漲"
   },
@@ -320,7 +320,7 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
-  "tianpengNumberPickers": {
+  "tiandipengNumberPickers": {
     "tianlianpeng": "連碰",
     "pleaseSelectNumbers": "請點選號碼",
     "tianzhupeng": "柱碰",
@@ -330,7 +330,7 @@
     "lian2xing": "連二星",
     "zhu3xing": "組三星"
   },
-  "tianpengPillarPicker": {
+  "tiandipengPillarPicker": {
     "te": "特",
     "tema": "特碼",
     "zhengma": "正碼"
@@ -349,7 +349,7 @@
     "threeZhongTwo": "三中二",
     "twoZhongTe": "二中特"
   },
-  "tianpengBetDashboard": {
+  "tiandipengBetDashboard": {
     "peng": "碰",
     "amountPerPeng": "每碰金額",
     "ballCount": "球數",
@@ -369,7 +369,7 @@
     "2ZHONG_TE": "二中特",
     "2ZHONG2": "二中二"
   },
-  "tianpengBetCountType": {
+  "tiandipengBetCountType": {
     "TIANDIPENG2": "天碰二",
     "TIANDIPENG3": "天碰三",
     "TIANDIPENG4": "天碰四"

@@ -13,7 +13,6 @@ const getTabClass = (playTypeId: string) => {
 const emit = defineEmits(['toggle-plays-modal'])
 
 const handleTogglePlaysModal = () => {
-  console.log('toggle more play modal')
   emit('toggle-plays-modal')
 }
 </script>
@@ -25,7 +24,7 @@ const handleTogglePlaysModal = () => {
       class="mobile-play-navbar tabs relative w-full overflow-x-auto whitespace-nowrap pr-[67px] text-white"
     >
       <button
-        v-for="playType in appStore.playNavList"
+        v-for="playType in appStore.mobilePlayNavList"
         :key="playType.id"
         role="tab"
         class="tab w-[25vw] bg-gradient-to-b from-[#1010101a] to-[#ffec875e]"

@@ -4,13 +4,13 @@ import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
 import BetActions from '@/components/BetActions'
-import TianpengNumberPicker from './TianpengNumberPicker.vue'
+import TiandipengNumberPicker from './TiandipengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
 const { t } = useI18n()
 const gameStore = useGameStore()
-const { resetNumberPickers, resetTianpengBetAmounts, postCurrentBetsToWs } = gameStore
+const { resetNumberPickers, resetTiandipengBetAmounts, postCurrentBetsToWs } = gameStore
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -20,14 +20,14 @@ const gridCellsStyle = computed<StyleValue>(() => {
 })
 
 const headerTitle = computed(() => {
-  if (gameStore.isThreeZhongTwo) return t('tianpengNumberPickers.threeZhongTwo')
-  if (gameStore.isTwoZhongTe) return t('tianpengNumberPickers.twoZhongTe')
-  return t('tianpengNumberPickers.lianpeng')
+  if (gameStore.isThreeZhongTwo) return t('tiandipengNumberPickers.threeZhongTwo')
+  if (gameStore.isTwoZhongTe) return t('tiandipengNumberPickers.twoZhongTe')
+  return t('tiandipengNumberPickers.lianpeng')
 })
 
 const handleClearNumberPickers = () => {
   resetNumberPickers()
-  resetTianpengBetAmounts()
+  resetTiandipengBetAmounts()
 }
 
 const handleTestConfirmBet = () => {
@@ -44,7 +44,7 @@ const handleTestConfirmBet = () => {
         <div class="flex h-[30px] items-center bg-[#7E7E7E] p-[15px] font-noto-sans-tc text-white">
           <span class="text-sm font-bold">{{ headerTitle }}</span>
           <div class="flex-1"></div>
-          <span class="text-xs">{{ $t('tianpengNumberPickers.pleaseSelectNumbers') }}</span>
+          <span class="text-xs">{{ $t('tiandipengNumberPickers.pleaseSelectNumbers') }}</span>
         </div>
 
         <!-- grid cells -->
@@ -57,7 +57,7 @@ const handleTestConfirmBet = () => {
             :key="index"
             class="flex items-center justify-center text-white"
           >
-            <TianpengNumberPicker :number="index" />
+            <TiandipengNumberPicker :number="index" />
           </div>
         </div>
       </div>

@@ -36,9 +36,9 @@ import {
   useXingpengNavId,
   useXingpengBetAmounts,
   useXingpengStepPlayDataMap,
-  useTianpengNavId,
-  useTianpengBetAmounts,
-  useTianpengStepPlayDataMap,
+  useTiandipengNavId,
+  useTiandipengBetAmounts,
+  useTiandipengStepPlayDataMap,
 } from '@/composables'
 
 interface TestBetConfirmSlipInfo {
@@ -129,12 +129,12 @@ export const useGameStore = defineStore('game', () => {
   } = useXingpengNavId()
 
   const {
-    currentTianpengNavId,
+    currentTiandipengNavId,
     isTianLianpeng,
     isTianLianpengLike,
     isTianZhupeng,
     isTianZhupengLike,
-  } = useTianpengNavId()
+  } = useTiandipengNavId()
 
   const {
     selectedNumbersSet,
@@ -161,11 +161,11 @@ export const useGameStore = defineStore('game', () => {
   } = useXingpengStepPlayDataMap()
 
   const {
-    setTianpengStepPlayDataMap,
-    getTianpengNumberRewardOptionMap,
-    getTianpengNumberRetainOptionMap,
-    isTianpengNumberEnabled,
-  } = useTianpengStepPlayDataMap()
+    setTiandipengStepPlayDataMap,
+    getTiandipengNumberRewardOptionMap,
+    getTiandipengNumberRetainOptionMap,
+    isTiandipengNumberEnabled,
+  } = useTiandipengStepPlayDataMap()
 
   const {
     getQiuseOddsObject,
@@ -184,11 +184,11 @@ export const useGameStore = defineStore('game', () => {
   } = useXingpengBetAmounts()
 
   const {
-    tianpengAmountBetsMap,
-    updateTianpengBetAmount,
-    incrementTianpengBetAmount,
-    resetTianpengBetAmounts,
-  } = useTianpengBetAmounts()
+    tiandipengAmountBetsMap,
+    updateTiandipengBetAmount,
+    incrementTiandipengBetAmount,
+    resetTiandipengBetAmounts,
+  } = useTiandipengBetAmounts()
 
   const {
     currentPillarIndex,
@@ -859,7 +859,7 @@ export const useGameStore = defineStore('game', () => {
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
-    currentTianpengNavId,
+    currentTiandipengNavId,
     isTianLianpeng,
     isTianLianpengLike,
     isTianZhupeng,
@@ -871,7 +871,7 @@ export const useGameStore = defineStore('game', () => {
     isOddsGame,
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
-    tianpengAmountBetsMap,
+    tiandipengAmountBetsMap,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -904,10 +904,10 @@ export const useGameStore = defineStore('game', () => {
     getXingpengNumberRewardOptionMap,
     getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
-    setTianpengStepPlayDataMap,
-    getTianpengNumberRewardOptionMap,
-    getTianpengNumberRetainOptionMap,
-    isTianpengNumberEnabled,
+    setTiandipengStepPlayDataMap,
+    getTiandipengNumberRewardOptionMap,
+    getTiandipengNumberRetainOptionMap,
+    isTiandipengNumberEnabled,
     getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
@@ -923,9 +923,9 @@ export const useGameStore = defineStore('game', () => {
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
-    updateTianpengBetAmount,
-    incrementTianpengBetAmount,
-    resetTianpengBetAmounts,
+    updateTiandipengBetAmount,
+    incrementTiandipengBetAmount,
+    resetTiandipengBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,

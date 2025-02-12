@@ -5,8 +5,8 @@ import { useGameStore } from '@/stores'
 import MobileExpressPicker from '../MobileExpressPicker.vue'
 // import MobileLianpengDashboard from './Lianpeng/MobileLianpengDashboard.vue'
 import MobileZhupengLikeDashboard from './ZhupengLike/MobileZhupengLikeDashboard.vue'
-import MobileTianpengNavbar from './MobileTianpengNavbar.vue'
-import MobileTianpengSubPlayPickerModal from './MobileTianpengSubPlayPickerModal.vue'
+import MobileTiandipengNavbar from './MobileTiandipengNavbar.vue'
+import MobileTiandipengSubPlayPickerModal from './MobileTiandipengSubPlayPickerModal.vue'
 
 const gameStore = useGameStore()
 
@@ -20,7 +20,7 @@ const expressPickerShow = computed(() => {
 </script>
 
 <template>
-  <MobileTianpengNavbar
+  <MobileTiandipengNavbar
     v-model:express-picker-open="expressPickerOpen"
     @open-sub-play-picker-modal="subPlayPickerModalOpen = true"
   />
@@ -29,7 +29,7 @@ const expressPickerShow = computed(() => {
     <MobileExpressPicker v-model="expressPickerOpen" />
   </div>
 
-  <MobileTianpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
+  <MobileTiandipengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
   <!-- <MobileLianpengDashboard v-if="gameStore.isLianpeng" /> -->
   <MobileZhupengLikeDashboard v-if="gameStore.isTianZhupengLike" />

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
-import type { TianpengSubPlayType } from '@/types'
+import type { TiandipengSubPlayType } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
 const gameStore = useGameStore()
 
 const open = defineModel<boolean>()
 
-const TIANDIPENG_SUB_PLAYS: TianpengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
+const TIANDIPENG_SUB_PLAYS: TiandipengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 
-const handleClickSubPlay = (subPlay: TianpengSubPlayType) => {
-  gameStore.currentTianpengNavId = subPlay
+const handleClickSubPlay = (subPlay: TiandipengSubPlayType) => {
+  gameStore.currentTiandipengNavId = subPlay
   open.value = false
 }
 </script>
@@ -25,12 +25,12 @@ const handleClickSubPlay = (subPlay: TianpengSubPlayType) => {
         :key="index"
         class="text-card-title flex cursor-pointer items-center justify-center rounded-[8px] border border-bw-200 bg-[#EDEDED] p-[10px]"
         :class="{
-          'border border-[#F8AF3E] bg-[#FFFFDC]': gameStore.currentTianpengNavId === subPlay,
+          'border border-[#F8AF3E] bg-[#FFFFDC]': gameStore.currentTiandipengNavId === subPlay,
         }"
         @click="handleClickSubPlay(subPlay)"
       >
         <span class="font-noto-sans-tc text-[15px] text-gray-600">
-          {{ $t(`tianpengSubPlay.${subPlay}`) }}
+          {{ $t(`tiandipengSubPlay.${subPlay}`) }}
         </span>
       </div>
     </div>

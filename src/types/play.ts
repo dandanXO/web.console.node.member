@@ -5,11 +5,12 @@ export type MainPlayType =
   | 'XINGPENG' // 星碰
   | 'QIUSE' // 球色
   | 'TAIHAO' // 台號
-  | 'TIANDIPENG' // 天碰
+  | 'TIANDIPENG' // 天地碰
   | 'TEWEI3' // 特尾三
   | 'TAOCAN' // 套餐
   | 'BUZHONG' // 自選不中
   | 'EXPRESS_INPUT' // 快速輸入
+  | 'GUOGUAN' // 過關
 
 /** 星碰玩法類型 */
 export type XingpengPlayType =
@@ -37,21 +38,21 @@ export type XingpengBetCountType =
   | '2ZHONG2' // 二中二
 
 /** 天碰玩法類型 */
-export type TianpengPlayType =
+export type TiandipengPlayType =
   | 'TIANDIPENG2' // 天碰二
   | 'TIANDIPENG3' // 天碰三
   | 'TIANDIPENG4' // 天碰四
 
 /** 天碰子玩法類型 */
-export type TianpengSubPlayType =
+export type TiandipengSubPlayType =
   | 'TIANLIANPENG' // (天)連碰
   | 'TIANZHUPENG' // (天)柱碰
   | 'TECHUANLIANPENG' // 特串連碰
   | 'TECHUANZHUPENG' // 特串柱碰
 
 /** 天碰碰數計算類型 */
-export type TianpengBetCountType =
-  | TianpengPlayType
+export type TiandipengBetCountType =
+  | TiandipengPlayType
   | 'TECHUAN2' // 特串二
   | 'TECHUAN3' // 特串三
 
@@ -74,7 +75,7 @@ export type DetailPlayType =
   | 'TEMA_PEIBI' // 特碼配比包牌
   | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
   | XingpengPlayType
-  | TianpengPlayType
+  | TiandipengPlayType
   | BuzhongPlayType
 
 export interface PeibiSet {

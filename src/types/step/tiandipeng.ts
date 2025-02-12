@@ -6,7 +6,7 @@ import type {
 } from './common'
 
 // TODO: 待後端更新
-export type TianpengStepPlayData = {
+export type TiandipengStepPlayData = {
   CF0: {
     number: {
       [key: string]: {

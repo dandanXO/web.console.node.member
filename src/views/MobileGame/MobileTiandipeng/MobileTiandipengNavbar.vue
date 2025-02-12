@@ -9,7 +9,7 @@ const gameStore = useGameStore()
 </script>
 
 <template>
-  <div role="tablist" class="mobile-tianpeng-nav tabs flex bg-[#494949]">
+  <div role="tablist" class="mobile-tiandipeng-nav tabs flex bg-[#494949]">
     <a
       v-if="!gameStore.isTianZhupengLike || !gameStore.hasCurrentPillar"
       role="tab"
@@ -18,7 +18,7 @@ const gameStore = useGameStore()
     >
       <span>
         {{ $t('play.TIANDIPENG') }} -
-        {{ $t(`tianpengSubPlay.${gameStore.currentTianpengNavId}`) }}
+        {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
       </span>
       <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E]">
         <img class="mt-px h-[14px] w-[14px]" src="@/assets/images/expand-icon.svg" />
@@ -35,7 +35,7 @@ const gameStore = useGameStore()
       }"
       @click="expressPickerOpen = false"
     >
-      <span>{{ $t('tianpengNav.numbers') }}</span>
+      <span>{{ $t('tiandipengNav.numbers') }}</span>
     </a>
 
     <a
@@ -50,7 +50,7 @@ const gameStore = useGameStore()
       }"
       @click="expressPickerOpen = true"
     >
-      <span>{{ $t('tianpengNav.express') }}</span>
+      <span>{{ $t('tiandipengNav.express') }}</span>
       <img
         v-show="!expressPickerOpen"
         class="mt-px h-4 w-4"

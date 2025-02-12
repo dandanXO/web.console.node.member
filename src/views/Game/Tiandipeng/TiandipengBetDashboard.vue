@@ -4,7 +4,12 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import { type SocketResponseData, type Order, ErrorCode, type TianpengBetCountType } from '@/types'
+import {
+  type SocketResponseData,
+  type Order,
+  ErrorCode,
+  type TiandipengBetCountType,
+} from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -13,7 +18,7 @@ import BetActions from '@/components/BetActions/'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
-import TianpengBetAmountInput from './TianpengBetAmountInput.vue'
+import TiandipengBetAmountInput from './TiandipengBetAmountInput.vue'
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
@@ -25,12 +30,12 @@ const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
 const title = computed(() => {
-  if (gameStore.isTianLianpeng) return t('tianpengBetDashboard.tianlianpeng')
-  if (gameStore.isTianZhupeng) return t('tianpengBetDashboard.tianzhupeng')
+  if (gameStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
+  if (gameStore.isTianZhupeng) return t('tiandipengBetDashboard.tianzhupeng')
   return ''
 })
 
-const activeBetCountTypes = computed<TianpengBetCountType[]>(() => {
+const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
   return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 })
@@ -45,7 +50,7 @@ const handleClearBetAmounts = () => {
   gameStore.resetNumberPickers()
   gameStore.clearAllPillarsNumbers()
   gameStore.setCurrentPillarIndex(0)
-  gameStore.resetTianpengBetAmounts()
+  gameStore.resetTiandipengBetAmounts()
 }
 
 const handleTestConfirmBet = () => {
@@ -80,7 +85,7 @@ const bindEvents = () => {
 }
 
 onBeforeMount(() => {
-  gameStore.resetTianpengBetAmounts()
+  gameStore.resetTiandipengBetAmounts()
 })
 
 onMounted(() => {
@@ -105,23 +110,18 @@ onMounted(() => {
       </div>
 
       <div v-if="gameStore.isTianLianpeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tianpengBetDashboard.tema')" />
-        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tianpengBetDashboard.zhengma')" />
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tiandipengBetDashboard.zhengma')" />
       </div>
 
       <div v-if="gameStore.isTianZhupeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tianpengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
         <ZhupengLikeSelectedNumberList
           v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"
           :index="n"
           :title="String(n)"
         />
-      </div>
-
-      <div v-if="gameStore.isShuanglianpeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tianpengBetDashboard.lian2xing')" />
-        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tianpengBetDashboard.lian2xing')" />
       </div>
     </div>
 
@@ -132,16 +132,16 @@ onMounted(() => {
         :key="play"
       >
         <div class="flex w-[90px] gap-[5px]">
-          <span class="text-txt-card-tit">{{ $t(`tianpengBetCountType.${play}`) }}</span>
+          <span class="text-txt-card-tit">{{ $t(`tiandipengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
             <!-- TODO: 現在的碰數 -->10
           </span>
-          <span class="text-txt-card-base">{{ $t('tianpengBetDashboard.peng') }}</span>
+          <span class="text-txt-card-base">{{ $t('tiandipengBetDashboard.peng') }}</span>
         </div>
 
-        <span class="text-txt-card-tit">{{ $t('tianpengBetDashboard.amountPerPeng') }}</span>
+        <span class="text-txt-card-tit">{{ $t('tiandipengBetDashboard.amountPerPeng') }}</span>
 
-        <TianpengBetAmountInput
+        <TiandipengBetAmountInput
           :play="play"
           :class="{ 'pointer-events-none': !gameStore.isPillarsContinuous }"
         />
@@ -151,10 +151,10 @@ onMounted(() => {
     <div
       class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] text-white"
     >
-      <span class="font-bold">{{ $t('tianpengBetDashboard.ballCount') }}</span>
+      <span class="font-bold">{{ $t('tiandipengBetDashboard.ballCount') }}</span>
       <span class="mx-1 text-txt-base">|</span>
       <span class="mr-1 font-bold text-[#83B4FF]">{{ selectedNumberCount }}</span>
-      <span class="font-bold">{{ $t('tianpengBetDashboard.ball') }}</span>
+      <span class="font-bold">{{ $t('tiandipengBetDashboard.ball') }}</span>
     </div>
 
     <!-- Buttons -->
