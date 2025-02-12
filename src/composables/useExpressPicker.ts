@@ -184,6 +184,8 @@ export const useExpressPicker = () => {
   const quickSelect = (arr: number[]) => {
     if (gameStore.currentPlayId === 'XINGPENG' && gameStore.isZhupengLike) {
       zhupengLikeQuickSelect(arr)
+    } else if (gameStore.currentPlayId === 'TIANDIPENG' && gameStore.isTianZhupengLike) {
+      zhupengLikeQuickSelect(arr)
     } else if (gameStore.currentPlayId === 'TAIHAO') {
       taihaoQuickSelect(arr)
     } else {
