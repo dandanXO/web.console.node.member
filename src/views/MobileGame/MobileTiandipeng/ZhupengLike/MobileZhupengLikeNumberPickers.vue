@@ -26,7 +26,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       vertical
       class="h-full flex-1"
       :index="0"
-      :title="$t('tianpengPillarPicker.tema')"
+      :title="$t('tiandipengPillarPicker.tema')"
       @click="gameStore.setCurrentPillarIndex(0)"
     />
     <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
@@ -34,7 +34,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       vertical
       class="h-full flex-1"
       :index="1"
-      :title="$t('tianpengPillarPicker.zhengma')"
+      :title="$t('tiandipengPillarPicker.zhengma')"
       @click="gameStore.setCurrentPillarIndex(1)"
     />
   </div>
@@ -47,7 +47,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
     <MobileTiandipengPillarPicker
       clearable
       :index="0"
-      :title="$t('tianpengPillarPicker.te')"
+      :title="$t('tiandipengPillarPicker.te')"
       @click="gameStore.setCurrentPillarIndex(0)"
     />
 
