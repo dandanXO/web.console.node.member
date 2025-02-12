@@ -561,12 +561,15 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
-
+  const generateSlips = (
+    isOddsGame: boolean,
+    currentPlayId: MainPlayType,
+    zhengmaBallIndex: string,
+  ) => {
     const slips: Slip[] = []
-    if (isOddsGame.value) {
-      if (numberPickerBetsMap.value.size === 0) return
+
+    if (isOddsGame) {
+      if (numberPickerBetsMap.value.size === 0) return slips
 
       numberPickerBetsMap.value.forEach((unit, number) => {
         if (BigNumber(unit).gt(0)) {
@@ -576,8 +579,8 @@ export const useGameStore = defineStore('game', () => {
           }
 
           const slipData =
-            currentPlayId.value === 'ZHENGMA'
-              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+            currentPlayId === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex }
               : slipBaseData
 
           slips.push({
@@ -586,7 +589,7 @@ export const useGameStore = defineStore('game', () => {
         }
       })
     } else {
-      if (betsMap.value.size === 0) return
+      if (betsMap.value.size === 0) return slips
 
       betsMap.value.forEach((unit, number) => {
         if (BigNumber(unit).gt(0)) {
@@ -596,8 +599,8 @@ export const useGameStore = defineStore('game', () => {
           }
 
           const slipData =
-            currentPlayId.value === 'ZHENGMA'
-              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+            currentPlayId === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex }
               : slipBaseData
 
           slips.push({
@@ -606,6 +609,15 @@ export const useGameStore = defineStore('game', () => {
         }
       })
     }
+
+    return slips
+  }
+
+  const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
+    const slips = generateSlips(isOddsGame.value, currentPlayId.value, zhengmaBallIndex.value)
+    if (slips.length === 0) return
 
     const order: Order = {
       game_id: currentGameId.value,
