@@ -26,10 +26,6 @@ const tensCount = computed(() => {
   return gameStore.currentPlayId === 'TAIHAO' ? 10 : 5
 })
 
-const displayInTaihao = computed(() => {
-  return gameStore.currentPlayId === 'TAIHAO'
-})
-
 const onesCount = 10
 
 const linesCount = 10
@@ -90,7 +86,10 @@ onMounted(() => {
       ref="pickerRef"
       class="bg-[#E6E6E6] font-noto-sans-tc text-sm font-medium text-txt-card-base"
     >
-      <div v-show="displayInTaihao" class="flex items-center gap-2 px-1.5 py-1">
+      <div
+        v-show="gameStore.currentPlayId === 'TAIHAO'"
+        class="flex items-center gap-2 px-1.5 py-1"
+      >
         <div class="flex min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.lines') }}
         </div>
@@ -140,7 +139,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <template v-if="!displayInTaihao">
+      <template v-if="gameStore.currentPlayId !== 'TAIHAO'">
         <div class="flex items-center gap-2 px-1.5 py-1">
           <div class="flex min-w-11 items-center justify-center">
             {{ $t('mobileExpressPicker.zodiac') }}
