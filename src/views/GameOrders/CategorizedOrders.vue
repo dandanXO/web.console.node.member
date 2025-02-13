@@ -227,8 +227,9 @@ const mockCategorizedItems: {
   ],
 }
 
-const handleClickDetail = (id: number) => {
-  currentDetail.value = mockCategorizedItems.thisWeek.find((item) => item.id === id) ?? null
+const handleClickDetail = (id: number, weekKey: keyof typeof mockCategorizedItems) => {
+  console.log('handleClickDetail', id)
+  currentDetail.value = mockCategorizedItems[weekKey].find((item) => item.id === id) ?? null
 }
 
 const handleClickOrder = (id: string) => {
@@ -268,139 +269,80 @@ const handleClickOrder = (id: string) => {
           </tr>
         </thead>
         <tbody>
-          <tr
-            v-for="(item, index) in mockCategorizedItems.thisWeek"
-            :key="item.id"
-            @click="handleClickDetail(item.id)"
-            class="group cursor-pointer border-none bg-white hover:bg-txt-attention-lightest"
-          >
-            <td class="w-[45px] p-[10px] text-center text-[12px] text-txt-card-base">
-              {{ index + 1 }}
-            </td>
-            <td class="w-[200px] p-[10px] text-left text-[12px] text-txt-card-base">
-              {{ dayjs(item.date).format('MM-DD') }}
-              {{ $t(`gameOrders.weekDay${item.weekDay}`) }}
-            </td>
-            <td
-              class="w-[200px] p-[10px] text-right font-roboto text-[15px] font-[700] text-txt-card-tit"
+          <template v-for="key in Object.keys(mockCategorizedItems)" :key="key">
+            <tr
+              v-for="(item, index) in mockCategorizedItems[
+                key as keyof typeof mockCategorizedItems
+              ]"
+              :key="item.id"
+              @click="handleClickDetail(item.id, key as keyof typeof mockCategorizedItems)"
+              class="group cursor-pointer border-none bg-white hover:bg-txt-attention-lightest"
             >
-              {{ item.betAmount }}
-            </td>
-            <td
-              class="w-[200px] p-[10px] text-right font-roboto text-[13px] text-txt-link underline"
-            >
-              {{ item.return }}
-            </td>
-            <td
-              class="w-[200px] p-[10px] text-right font-roboto text-[13px] text-txt-link underline"
-            >
-              {{ item.result }}
-            </td>
-            <td class="text-right">
-              <div class="flex w-full justify-end">
-                <div
-                  class="flex h-[16px] w-[16px] items-center justify-center rounded-full border border-[#838383] bg-[#838383] group-hover:border-[#3F78CE] group-hover:bg-[#3F78CE]"
-                >
-                  <img src="@/assets/images/arrow-detail.svg" alt="detail" />
+              <td class="w-[45px] p-[10px] text-center text-[12px] text-txt-card-base">
+                {{ index + 1 }}
+              </td>
+              <td class="w-[200px] p-[10px] text-left text-[12px] text-txt-card-base">
+                {{ dayjs(item.date).format('MM-DD') }}
+                {{ $t(`gameOrders.weekDay${item.weekDay}`) }}
+              </td>
+              <td
+                class="w-[200px] p-[10px] text-right font-roboto text-[15px] font-[700] text-txt-card-tit"
+              >
+                {{ item.betAmount }}
+              </td>
+              <td
+                class="w-[200px] p-[10px] text-right font-roboto text-[13px] text-txt-link underline"
+              >
+                {{ item.return }}
+              </td>
+              <td
+                class="w-[200px] p-[10px] text-right font-roboto text-[13px] text-txt-link underline"
+              >
+                {{ item.result }}
+              </td>
+              <td class="text-right">
+                <div class="flex w-full justify-end">
+                  <div
+                    class="flex h-[16px] w-[16px] items-center justify-center rounded-full border border-[#838383] bg-[#838383] group-hover:border-[#3F78CE] group-hover:bg-[#3F78CE]"
+                  >
+                    <img src="@/assets/images/arrow-detail.svg" alt="detail" />
+                  </div>
                 </div>
-              </div>
-            </td>
-          </tr>
-          <tr class="border-none bg-[#C9D5E7]">
-            <td colspan="2" class="text-right text-[15px] font-[700] text-bw-800">
-              {{ $t('gameOrders.thisWeek') }}
-            </td>
-            <td
-              class="px-[10px] py-[8px] text-right font-roboto text-[15px] font-[700] text-txt-tit"
-            >
-              {{ mockCategorizedItems.thisWeek.reduce((acc, curr) => acc + curr.betAmount, 0) }}
-            </td>
-            <td class="px-[10px] py-[8px] text-right font-roboto text-[13px] text-txt-link">
-              {{
-                mockCategorizedItems.thisWeek
-                  .reduce((acc, curr) => acc + Number(curr.return), 0)
-                  .toFixed(2)
-              }}
-            </td>
-            <td class="px-[10px] py-[8px] text-right font-roboto text-[13px] text-txt-link">
-              {{
-                mockCategorizedItems.thisWeek
-                  .reduce((acc, curr) => acc + Number(curr.result), 0)
-                  .toFixed(2)
-              }}
-            </td>
-            <td></td>
-          </tr>
-          <tr
-            v-for="(item, index) in mockCategorizedItems.lastWeek"
-            :key="item.id"
-            @click="handleClickDetail(item.id)"
-            class="group cursor-pointer border-b border-[#ECECEC] bg-white hover:bg-txt-attention-lightest"
-          >
-            <td class="w-[45px] p-[10px] text-center text-[12px] text-txt-card-base">
-              {{ index + 1 }}
-            </td>
-            <td class="w-[200px] p-[10px] text-left text-[12px] text-txt-card-base">
-              {{ dayjs(item.date).format('MM-DD') }}
-              {{ $t(`gameOrders.weekDay${item.weekDay}`) }}
-            </td>
-            <td
-              class="w-[200px] p-[10px] text-right font-roboto text-[15px] font-[700] text-txt-card-tit"
-            >
-              {{ item.betAmount }}
-            </td>
-            <td
-              class="w-[200px] p-[10px] text-right font-roboto text-[13px] text-txt-link underline"
-            >
-              {{ item.return }}
-            </td>
-            <td
-              class="w-[200px] p-[10px] text-right font-roboto text-[13px] text-txt-link underline"
-            >
-              {{ item.result }}
-            </td>
-            <td class="text-right">
-              <div class="flex w-full justify-end">
-                <div
-                  class="flex h-[16px] w-[16px] items-center justify-center rounded-full border border-[#838383] bg-[#838383] group-hover:border-[#3F78CE] group-hover:bg-[#3F78CE]"
-                >
-                  <img src="@/assets/images/arrow-detail.svg" alt="detail" />
-                </div>
-              </div>
-            </td>
-          </tr>
-          <tr class="border-none bg-[#C9D5E7]">
-            <td colspan="2" class="text-right text-[15px] font-[700] text-bw-800">
-              {{ $t('gameOrders.lastWeek') }}
-            </td>
-            <td
-              class="px-[10px] py-[8px] text-right font-roboto text-[15px] font-[700] text-txt-tit"
-            >
-              {{ mockCategorizedItems.lastWeek.reduce((acc, curr) => acc + curr.betAmount, 0) }}
-            </td>
-            <td class="px-[10px] py-[8px] text-right font-roboto text-[13px] text-txt-link">
-              {{
-                mockCategorizedItems.lastWeek
-                  .reduce((acc, curr) => acc + Number(curr.return), 0)
-                  .toFixed(2)
-              }}
-            </td>
-            <td class="px-[10px] py-[8px] text-right font-roboto text-[13px] text-txt-link">
-              {{
-                mockCategorizedItems.lastWeek
-                  .reduce((acc, curr) => acc + Number(curr.result), 0)
-                  .toFixed(2)
-              }}
-            </td>
-            <td></td>
-          </tr>
+              </td>
+            </tr>
+            <tr class="border-none bg-[#C9D5E7]">
+              <td colspan="2" class="text-right text-[15px] font-[700] text-bw-800">
+                {{ key === 'thisWeek' ? $t('gameOrders.thisWeek') : $t('gameOrders.lastWeek') }}
+              </td>
+              <td
+                class="px-[10px] py-[8px] text-right font-roboto text-[15px] font-[700] text-txt-tit"
+              >
+                {{ mockCategorizedItems.thisWeek.reduce((acc, curr) => acc + curr.betAmount, 0) }}
+              </td>
+              <td class="px-[10px] py-[8px] text-right font-roboto text-[13px] text-txt-link">
+                {{
+                  mockCategorizedItems.thisWeek
+                    .reduce((acc, curr) => acc + Number(curr.return), 0)
+                    .toFixed(2)
+                }}
+              </td>
+              <td class="px-[10px] py-[8px] text-right font-roboto text-[13px] text-txt-link">
+                {{
+                  mockCategorizedItems.thisWeek
+                    .reduce((acc, curr) => acc + Number(curr.result), 0)
+                    .toFixed(2)
+                }}
+              </td>
+              <td></td>
+            </tr>
+          </template>
         </tbody>
       </table>
       <table v-else class="table table-sm w-[1400px]">
         <thead>
           <tr class="border-none bg-bw-100">
             <th></th>
-            <th class="text-left text-[13px] font-[500] text-txt-tit">
+            <th class="w-[250px] text-left text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.betInfo') }}
             </th>
             <th class="text-left text-[13px] font-[500] text-txt-tit">
@@ -510,9 +452,9 @@ const handleClickOrder = (id: string) => {
                     </div>
 
                     <div class="mt-[24px] flex w-[64px] items-center justify-between">
-                      <div class="text-[#166EC0]">
+                      <div class="font-[700] text-[#166EC0]">
                         {{ $t('gameOrders.total') }}
-                        1
+                        {{ order.slips.length }}
                         {{ $t('gameOrders.bets') }}
                       </div>
                       <div class="text-txt-attention">${{ slip.amount }}</div>

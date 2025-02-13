@@ -9,8 +9,7 @@ import TablePagination from '@/components/TablePagination'
 
 import InstantOrders from './InstantOrders.vue'
 import CategorizedOrders from './CategorizedOrders.vue'
-import GameOrderSummary from './GameOrderSummary.vue'
-
+import dayjs from 'dayjs'
 const gameStore = useGameStore()
 const { t } = useI18n()
 
@@ -109,6 +108,12 @@ const handleRefresh = () => {
 
 watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
+})
+
+watch(activeOrderTab, (newVal: string) => {
+  if (newVal === 'instantOrders') {
+    currentDetail.value = null
+  }
 })
 
 onMounted(() => {
@@ -232,12 +237,78 @@ onMounted(() => {
       </div>
     </template>
 
+    <div
+      v-if="!currentDetail"
+      class="flex items-center justify-between bg-[#7E7E7E] px-[15px] py-[10px]"
+    >
+      <div class="flex-1 text-left">
+        <div class="font-noto-sans-tc text-[14px] font-[700] text-white">
+          {{ $t('gameOrders.sum') }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.betAmount') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.betAmount }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.return') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.return }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.result') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.result }}
+        </div>
+      </div>
+    </div>
+    <div v-else class="flex items-center justify-between bg-[#7E7E7E] px-[15px] py-[10px]">
+      <div class="flex-1 text-left">
+        <div class="font-noto-sans-tc text-[14px] font-[700] text-white">
+          {{ dayjs(currentDetail?.date).format('MM-DD') }}
+          {{ $t(`gameOrders.weekDay${currentDetail?.weekDay}`) }} |
+          {{ $t('gameOrders.sum') }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.betAmount') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ currentDetail?.betAmount }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.return') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ currentDetail?.return }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.result') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ currentDetail?.result }}
+        </div>
+      </div>
+    </div>
+
     <template v-if="activeOrderTab === 'instantOrders'">
-      <GameOrderSummary :summary="mockSummary" :currentDetail="currentDetail" />
       <InstantOrders />
     </template>
     <template v-if="activeOrderTab === 'categorizedOrders'">
-      <GameOrderSummary :summary="mockSummary" :currentDetail="currentDetail" />
       <CategorizedOrders v-model:currentDetail="currentDetail" />
     </template>
 
