@@ -586,88 +586,26 @@ export const useGameStore = defineStore('game', () => {
 
     const slips: Slip[] = []
     if (isOddsGame.value) {
-      if (numberPickerBetsMap.value.size === 0 && xingpengAmountBetsMap.value.size === 0) return
+      if (numberPickerBetsMap.value.size === 0) return
 
-      if (currentPlayId.value === 'XINGPENG') {
-        if (isLianpeng.value) {
-          xingpengAmountBetsMap.value.forEach((amount, betType) => {
-            if (BigNumber(amount).gt(0)) {
-              const sets = [sortedSelectedNumbers.value.map((n) => padLeadingZero(n, 2))]
-              slips.push({
-                play_id: lianpengPlayIdMap[betType],
-                data: {
-                  sets,
-                  amount: String(amount),
-                },
-              })
-            }
-          })
-        } else if (isZhupeng.value) {
-          xingpengAmountBetsMap.value.forEach((amount, betType) => {
-            if (BigNumber(amount).gt(0)) {
-              const sets = Object.values(pillarNumbersMap.value).map((n) =>
-                n.map((n) => padLeadingZero(n, 2)),
-              )
-              slips.push({
-                play_id: zhupengPlayIdMap[betType],
-                data: {
-                  sets,
-                  amount: String(amount),
-                },
-              })
-            }
-          })
-        } else if (isShuangxingLianzhupeng.value) {
-          const amount = xingpengAmountBetsMap.value.get('XINGPENG3')
-          if (amount && BigNumber(amount).gt(0)) {
-            const sets = [
-              pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
-              pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
-            ]
-            slips.push({
-              play_id: 'XINGPENG3_LIANZHUPENG',
-              data: {
-                sets,
-                amount: String(amount),
-              },
-            })
+      numberPickerBetsMap.value.forEach((unit, number) => {
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            number: padLeadingZero(number, 2),
+            amount: String(unit),
           }
-        } else if (isShuanglianpeng.value) {
-          const amount = xingpengAmountBetsMap.value.get('XINGPENG4')
-          if (amount && BigNumber(amount).gt(0)) {
-            const sets = [
-              pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
-              pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
-            ]
-            slips.push({
-              play_id: 'XINGPENG4_SHUANGLIANPENG',
-              data: {
-                sets,
-                amount: String(amount),
-              },
-            })
-          }
+
+          const slipData =
+            currentPlayId.value === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+              : slipBaseData
+
+          slips.push({
+            play_id: currentPlayId.value,
+            data: slipData,
+          })
         }
-      } else {
-        numberPickerBetsMap.value.forEach((unit, number) => {
-          if (BigNumber(unit).gt(0)) {
-            const slipBaseData = {
-              number: padLeadingZero(number, 2),
-              amount: String(unit),
-            }
-
-            const slipData =
-              currentPlayId.value === 'ZHENGMA'
-                ? { ...slipBaseData, serial: zhengmaBallIndex.value }
-                : slipBaseData
-
-            slips.push({
-              play_id: currentPlayId.value,
-              data: slipData,
-            })
-          }
-        })
-      }
+      })
     } else {
       if (betsMap.value.size === 0) return
 
@@ -703,6 +641,107 @@ export const useGameStore = defineStore('game', () => {
       data: {
         test: isTest,
         orders: [order],
+      },
+    })
+  }
+
+  const postCurrentXingpengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
+    const orders: Order[] = []
+
+    if (isLianpeng.value) {
+      xingpengAmountBetsMap.value.forEach((amount, betType) => {
+        if (BigNumber(amount).gt(0)) {
+          const sets = [sortedSelectedNumbers.value.map((n) => padLeadingZero(n, 2))]
+          orders.push({
+            game_id: currentGameId.value,
+            play_id: lianpengPlayIdMap[betType],
+            span_id: currentGameInfo.value!.span!.id,
+            slips: [
+              {
+                data: {
+                  sets,
+                  amount: String(amount),
+                },
+              },
+            ],
+          })
+        }
+      })
+    } else if (isZhupeng.value) {
+      xingpengAmountBetsMap.value.forEach((amount, betType) => {
+        if (BigNumber(amount).gt(0)) {
+          const sets = Object.values(pillarNumbersMap.value).map((n) =>
+            n.map((n) => padLeadingZero(n, 2)),
+          )
+          orders.push({
+            game_id: currentGameId.value,
+            play_id: zhupengPlayIdMap[betType],
+            span_id: currentGameInfo.value!.span!.id,
+            slips: [
+              {
+                data: {
+                  sets,
+                  amount: String(amount),
+                },
+              },
+            ],
+          })
+        }
+      })
+    } else if (isShuangxingLianzhupeng.value) {
+      const amount = xingpengAmountBetsMap.value.get('XINGPENG3')
+      if (amount && BigNumber(amount).gt(0)) {
+        const sets = [
+          pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
+          pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
+        ]
+        orders.push({
+          game_id: currentGameId.value,
+          play_id: 'XINGPENG3_LIANZHUPENG',
+          span_id: currentGameInfo.value!.span!.id,
+          slips: [
+            {
+              data: {
+                sets,
+                amount: String(amount),
+              },
+            },
+          ],
+        })
+      }
+    } else if (isShuanglianpeng.value) {
+      const amount = xingpengAmountBetsMap.value.get('XINGPENG4')
+      if (amount && BigNumber(amount).gt(0)) {
+        const sets = [
+          pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
+          pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
+        ]
+        orders.push({
+          game_id: currentGameId.value,
+          play_id: 'XINGPENG4_SHUANGLIANPENG',
+          span_id: currentGameInfo.value!.span!.id,
+          slips: [
+            {
+              data: {
+                sets,
+                amount: String(amount),
+              },
+            },
+          ],
+        })
+      }
+    }
+
+    console.log(orders)
+
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        test: isTest,
+        orders: orders,
       },
     })
   }
@@ -986,6 +1025,7 @@ export const useGameStore = defineStore('game', () => {
     subscribeGamesFromWs,
     getGamesFromWs,
     postCurrentBetsToWs,
+    postCurrentXingpengBetsToWs,
     postCurrentQiuseBetsToWs,
     getGamePlayStep,
     getOrdersFromWs,

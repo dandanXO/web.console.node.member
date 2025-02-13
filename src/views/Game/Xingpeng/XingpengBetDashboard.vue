@@ -56,11 +56,11 @@ const handleClearBetAmounts = () => {
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  gameStore.postCurrentXingpengBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
-  gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentXingpengBetsToWs()
 }
 
 const bindEvents = () => {
