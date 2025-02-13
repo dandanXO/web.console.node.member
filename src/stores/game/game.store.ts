@@ -658,17 +658,21 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
-  const generateOrders = (baseSlips: Slip[]) => {
-    if (!currentGameInfo.value?.span?.id) return []
+  const createBaseOrder = (slips: Slip[], spanId: string): Order => ({
+    game_id: currentGameId.value,
+    play_id: currentPlayId.value,
+    span_id: spanId,
+    slips,
+  })
+
+  const generateOrders = (baseSlips: Slip[]): Order[] => {
+    const spanId = currentGameInfo.value?.span?.id
+    if (!spanId) return []
 
     const orders: Order[] = []
 
-    orders.push({
-      game_id: currentGameId.value,
-      play_id: currentPlayId.value,
-      span_id: currentGameInfo.value.span.id,
-      slips: baseSlips,
-    })
+    const baseOrder = createBaseOrder(baseSlips, spanId)
+    orders.push(baseOrder)
 
     if (withShuangmianBets.value) {
       const shuangmianSlips = generateShuangmianSlips(
@@ -676,12 +680,8 @@ export const useGameStore = defineStore('game', () => {
         currentPlayId.value,
         zhengmaBallIndex.value,
       )
-      orders.push({
-        game_id: currentGameId.value,
-        play_id: currentPlayId.value,
-        span_id: currentGameInfo.value.span.id,
-        slips: shuangmianSlips,
-      })
+      const shuangmianOrder = createBaseOrder(shuangmianSlips, spanId)
+      orders.push(shuangmianOrder)
     }
 
     return orders
