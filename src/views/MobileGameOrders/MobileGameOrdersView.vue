@@ -26,13 +26,8 @@ const updateGameData = () => {
 
 const handleScroll = (event: Event) => {
   const target = event.target as HTMLElement
-  console.log('target', target.scrollTop)
   isReachTop.value = target.scrollTop >= 75
 }
-
-watch(isReachTop, (newisReachTop) => {
-  console.log('newisReachTop', newisReachTop)
-})
 
 onMounted(() => {
   updateGameData()

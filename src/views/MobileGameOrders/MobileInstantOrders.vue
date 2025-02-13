@@ -120,7 +120,7 @@ const getOrderStatusText = (status: number) => {
   <div class="overflow-x-auto" :class="isReachTop ? 'px-0 py-0' : 'px-[5px] py-[10px]'">
     <div
       class="inline-block rounded-[8px] border border-[rgb(100,100,100)] bg-bw-800"
-      :class="isReachTop ? 'sticky top-0 rounded-none' : 'rounded-[8px]'"
+      :class="isReachTop ? 'sticky top-[10px] rounded-none' : 'rounded-[8px]'"
     >
       <div class="flex items-center justify-start bg-black/20 pb-[7px] pl-[8px] pt-[10px]">
         <span class="font-noto-sans-tc text-[12px] text-white">合計</span>

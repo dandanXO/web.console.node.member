@@ -35,7 +35,6 @@ const handleLogout = () => {
 }
 
 const handleClickMenu = (item: MenuItem) => {
-  console.log(item)
   if (item.routeName) {
     router.push({ name: item.routeName, params: item.params })
   }

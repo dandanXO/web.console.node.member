@@ -24,7 +24,6 @@ const isShowingDetail = computed(() => currentDetail.value !== null)
 
 watchEffect(() => {
   if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
-  console.log('get orders from ws...')
   gameStore.getOrdersFromWs({
     page: currentPage.value,
     size: pageSize.value,
@@ -85,7 +84,6 @@ const handleClickFilter = () => {
 const handleChangePageSize = (size: number) => {
   pageSize.value = size
   currentPage.value = 1 // 換頁後回到第一頁
-  console.log('pageSize changed to:', pageSize.value)
   const elm = document.activeElement as HTMLElement
   elm?.blur()
 }
