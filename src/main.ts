@@ -12,6 +12,7 @@ import { messages, locales } from '@/assets/languages'
  */
 import './assets/styles/base.css'
 import 'vue-toastification/dist/index.css'
+import 'overlayscrollbars/overlayscrollbars.css'
 
 const app = createApp(App)
 

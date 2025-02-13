@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import BigNumber from 'bignumber.js'
 import { useGameStore } from '@/stores'
 import { QiuseTypes, QiuseColors } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
 interface Props {
-  color: QiuseColors
+  color: string
   betItem: {
     label: string
     placeholder: string
-    odds: string
+    oddsObject: {
+      odds: string
+      changeBn: BigNumber
+    }
     betType: QiuseTypes
   }
 }
@@ -40,7 +44,7 @@ const betUnits = computed(() => (betType: QiuseTypes) => {
 
 const handleInput = (e: Event, betType: QiuseTypes) => {
   updateQiuseBet({
-    color: props.color,
+    color: props.color as QiuseColors,
     betType,
     units: +(e.target as HTMLInputElement).value,
   })
@@ -53,7 +57,7 @@ const handleInputFocus = (betType: QiuseTypes) => {
 
 const handleChipClick = (chip: number) => {
   incrementQiuseBet({
-    color: props.color,
+    color: props.color as QiuseColors,
     betType: currentBetType.value,
     incrementUnits: chip,
   })

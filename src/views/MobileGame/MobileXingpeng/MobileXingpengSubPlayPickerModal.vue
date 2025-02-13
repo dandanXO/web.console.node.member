@@ -15,6 +15,11 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
   'THREE_ZHONG_TWO',
   'TWO_ZHONG_TE',
 ]
+
+const handleClickSubPlay = (subPlay: XingpengSubPlayType) => {
+  gameStore.currentXingpengNavId = subPlay
+  open.value = false
+}
 </script>
 
 <template>
@@ -29,7 +34,7 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
         :class="{
           'border border-[#F8AF3E] bg-[#FFFFDC]': gameStore.currentXingpengNavId === subPlay,
         }"
-        @click="gameStore.currentXingpengNavId = subPlay"
+        @click="handleClickSubPlay(subPlay)"
       >
         <span class="font-noto-sans-tc text-[15px] text-gray-600">
           {{ $t(`xingpengSubPlay.${subPlay}`) }}

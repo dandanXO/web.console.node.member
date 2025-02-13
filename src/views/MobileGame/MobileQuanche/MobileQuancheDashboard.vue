@@ -164,9 +164,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileQuancheNavbar v-model="quancheNavId" />
-
-  <MobileQuancheNumberPickers />
+  <div class="pb-16">
+    <MobileQuancheNavbar v-model="quancheNavId" />
+    <MobileQuancheNumberPickers />
+  </div>
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"

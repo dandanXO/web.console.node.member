@@ -1,4 +1,10 @@
-import type { GameTypeId, DetailPlayType, XingpengPlayId } from '@/types'
+import type {
+  GameTypeId,
+  DetailPlayType,
+  XingpengPlayType,
+  TiandipengPlayType,
+  XingpengPlayId,
+} from '@/types'
 import { QiuseTypes } from '@/types'
 
 export const localStorageKeys = {
@@ -16,6 +22,8 @@ export const DEFAULT_NUMBERS_COUNT = 49
 export const ZHENGMA_BALLS_COUNT = 6
 
 export const ZHUPENG_PILLAR_COUNT = 10
+
+export const TIANZHUPENG_PILLAR_COUNT = 9
 
 export const zodiacSets = {
   dragon: new Set([1, 13, 25, 37, 49]),
@@ -52,13 +60,13 @@ export const playTypeTitleMap: { [key in DetailPlayType]?: string } = {
   TEMA: '特碼',
   TAIHAO: '台號',
   TEWEI3: '特尾三',
-  '2XING': '二星',
-  '3XING': '三星',
-  '4XING': '四星',
-  '5XING': '五星',
-  TIANPENG2: '天碰二',
-  TIANPENG3: '天碰三',
-  TIANPENG4: '天碰四',
+  XINGPENG2: '二星',
+  XINGPENG3: '三星',
+  XINGPENG4: '四星',
+  XINGPENG5: '五星',
+  TIANDIPENG2: '天碰二',
+  TIANDIPENG3: '天碰三',
+  TIANDIPENG4: '天碰四',
   '5BUZHONG': '五不中',
   '6BUZHONG': '六不中',
   '7BUZHONG': '七不中',
@@ -75,6 +83,7 @@ export const betErrorMap: { [key: number]: string } = {
   90103: '號碼已超出系統單號限額',
   90104: '號碼已超出會員單號限額',
   90105: '號碼下注金額超出系統限額範圍',
+  90605: '球色: 玩法下注金額超出系統限額範圍',
   90701: '球色: 下注球號不存在',
   90702: '球色: 玩法不存在',
   90703: '球色: 玩法已停用',
@@ -83,26 +92,35 @@ export const betErrorMap: { [key: number]: string } = {
 
 export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
   [QiuseTypes.single]: '', // 颜色使用 R/G/B
-  [QiuseTypes.big]: '_B',
+  [QiuseTypes.big]: '_L',
   [QiuseTypes.small]: '_S',
   [QiuseTypes.odd]: '_O',
   [QiuseTypes.even]: '_E',
-  [QiuseTypes.bigOdd]: '_B_O',
-  [QiuseTypes.bigEven]: '_B_E',
+  [QiuseTypes.bigOdd]: '_L_O',
+  [QiuseTypes.bigEven]: '_L_E',
   [QiuseTypes.smallOdd]: '_S_O',
   [QiuseTypes.smallEven]: '_S_E',
 }
 
 export const lianpengPlayIdMap: Record<string, XingpengPlayId> = {
-  '2XING': 'XINGPENG_2_LIANPENG',
-  '3XING': 'XINGPENG_3_LIANPENG',
-  '4XING': 'XINGPENG_4_LIANPENG',
-  '5XING': 'XINGPENG_5_LIANPENG',
+  XINGPENG2: 'XINGPENG2_LIANPENG',
+  XINGPENG3: 'XINGPENG3_LIANPENG',
+  XINGPENG4: 'XINGPENG4_LIANPENG',
+  XINGPENG5: 'XINGPENG5_LIANPENG',
 }
 
 export const zhupengPlayIdMap: Record<string, XingpengPlayId> = {
-  '2XING': 'XINGPENG_2_ZHUPENG',
-  '3XING': 'XINGPENG_3_ZHUPENG',
-  '4XING': 'XINGPENG_4_ZHUPENG',
-  '5XING': 'XINGPENG_5_ZHUPENG',
+  XINGPENG2: 'XINGPENG2_ZHUPENG',
+  XINGPENG3: 'XINGPENG3_ZHUPENG',
+  XINGPENG4: 'XINGPENG4_ZHUPENG',
+  XINGPENG5: 'XINGPENG5_ZHUPENG',
 }
+
+export const xingpengPlays: XingpengPlayType[] = [
+  'XINGPENG2',
+  'XINGPENG3',
+  'XINGPENG4',
+  'XINGPENG5',
+]
+
+export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']

@@ -1,0 +1,180 @@
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import { useToast } from 'vue-toastification'
+import { ref, onMounted, onBeforeMount, computed } from 'vue'
+
+import { useGameStore, useSocketStore } from '@/stores'
+import {
+  type SocketResponseData,
+  type Order,
+  ErrorCode,
+  type TiandipengBetCountType,
+} from '@/types'
+import { padLeadingZero } from '@/utils/numbers'
+import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import { useIsComponentActive } from '@/composables'
+import BetActions from '@/components/BetActions/'
+import BetConfirmModal from '../BetConfirmModal.vue'
+import BetErrorModal from '../BetErrorModal.vue'
+import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
+import TiandipengBetAmountInput from './TiandipengBetAmountInput.vue'
+
+const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+
+const toast = useToast()
+const { t } = useI18n()
+const { isComponentActive } = useIsComponentActive()
+const gameStore = useGameStore()
+const socketStore = useSocketStore()
+
+const title = computed(() => {
+  if (gameStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
+  if (gameStore.isTianZhupeng) return t('tiandipengBetDashboard.tianzhupeng')
+  return ''
+})
+
+const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
+  // TODO: 加上特串
+  return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
+})
+
+const selectedNumberCount = computed(() => {
+  if (gameStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
+
+  return gameStore.selectedNumbersSet.size
+})
+
+const handleClearBetAmounts = () => {
+  gameStore.resetNumberPickers()
+  gameStore.clearAllPillarsNumbers()
+  gameStore.setCurrentPillarIndex(0)
+  gameStore.resetTiandipengBetAmounts()
+}
+
+const handleTestConfirmBet = () => {
+  gameStore.postCurrentBetsToWs({ isTest: true })
+}
+
+const handleConfirmBet = () => {
+  gameStore.postCurrentBetsToWs()
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
+}
+
+onBeforeMount(() => {
+  gameStore.resetTiandipengBetAmounts()
+})
+
+onMounted(() => {
+  bindEvents()
+})
+</script>
+<template>
+  <div class="flex h-[680px] w-[250px] flex-col font-noto-sans-tc text-txt-base">
+    <!-- Title bar -->
+    <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
+      <div class="text-[14px] font-[700] leading-[23px] text-white">
+        {{ title }}
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
+      <div v-if="gameStore.isTianLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
+        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+          <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
+          <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+        </div>
+      </div>
+
+      <div v-if="gameStore.isTianLianpeng" class="flex flex-col px-[10px]">
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList :index="1" :title="$t('tiandipengBetDashboard.zhengma')" />
+      </div>
+
+      <div v-if="gameStore.isTianZhupeng" class="flex flex-col px-[10px]">
+        <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
+        <ZhupengLikeSelectedNumberList
+          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          :key="n"
+          :index="n"
+          :title="String(n)"
+        />
+      </div>
+    </div>
+
+    <div class="bg-white py-[10px]">
+      <div
+        class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
+        v-for="play in activeBetCountTypes"
+        :key="play"
+      >
+        <div class="flex w-[90px] gap-[5px]">
+          <span class="text-txt-card-tit">{{ $t(`tiandipengBetCountType.${play}`) }}</span>
+          <span class="flex-1 text-right font-bold text-wave-blue">
+            <!-- TODO: 現在的碰數 -->10
+          </span>
+          <span class="text-txt-card-base">{{ $t('tiandipengBetDashboard.peng') }}</span>
+        </div>
+
+        <span class="text-txt-card-tit">{{ $t('tiandipengBetDashboard.amountPerPeng') }}</span>
+
+        <TiandipengBetAmountInput
+          :play="play"
+          :class="{ 'pointer-events-none': !gameStore.isPillarsContinuous }"
+        />
+      </div>
+    </div>
+
+    <div
+      class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] text-white"
+    >
+      <span class="font-bold">{{ $t('tiandipengBetDashboard.ballCount') }}</span>
+      <span class="mx-1 text-txt-base">|</span>
+      <span class="mr-1 font-bold text-[#83B4FF]">{{ selectedNumberCount }}</span>
+      <span class="font-bold">{{ $t('tiandipengBetDashboard.ball') }}</span>
+    </div>
+
+    <!-- Buttons -->
+    <div
+      class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
+    >
+      <BetActions
+        @clearAll="handleClearBetAmounts"
+        @placeBet="handleTestConfirmBet"
+        clearAllClass="w-[102px]"
+        placeBetClass="w-[102px]"
+      />
+    </div>
+
+    <BetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+
+    <BetErrorModal ref="betErrorModal" />
+  </div>
+</template>

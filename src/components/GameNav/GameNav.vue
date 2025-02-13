@@ -26,7 +26,11 @@ const navItems = computed<NavItem[]>(() => {
     { name: 'lobby', label: 'gameNav.lobby', icon: homeIconPath },
     { name: 'lobby', label: 'gameNav.announcementsHistory' },
     { name: 'lobby', label: 'gameNav.contactUs' },
-    { name: 'lobby', label: 'gameNav.rules' },
+    {
+      name: 'game-rules',
+      label: 'gameNav.rules',
+      params: { gameId: gameStore.currentGameId },
+    },
     { name: 'lobby', label: 'gameNav.currentSpanOrders' },
     { name: 'lobby', label: 'gameNav.personalInfo' },
     { name: 'lobby', label: 'gameNav.changePassword' },
@@ -46,7 +50,14 @@ const navItems = computed<NavItem[]>(() => {
 
   const conditionalItems: NavItem[] =
     route.name !== 'game'
-      ? [{ name: 'game', label: 'gameNav.backToGame', icon: backToGameIconPath }]
+      ? [
+          {
+            name: 'game',
+            label: 'gameNav.backToGame',
+            icon: backToGameIconPath,
+            params: { gameId: gameStore.currentGameId },
+          },
+        ]
       : []
 
   return baseItems.concat(conditionalItems)

@@ -55,6 +55,17 @@ const router = createRouter({
       },
     },
     {
+      path: '/lobby/rules',
+      name: 'lobby-rules',
+      components: {
+        pc: () => import('../views/Rules/RulesView.vue'),
+        mobile: () => import('../views/Rules/RulesView.vue'),
+      },
+      meta: {
+        requiresAuth: true,
+      },
+    },
+    {
       path: '/game/:gameId',
       name: 'game',
       components: {
@@ -82,6 +93,17 @@ const router = createRouter({
       components: {
         pc: () => import('../views/GameResults/GameResultsView.vue'),
         mobile: () => import('../views/GameResults/GameResultsView.vue'),
+      },
+      meta: {
+        requiresAuth: true,
+      },
+    },
+    {
+      path: '/game/rules/:gameId',
+      name: 'game-rules',
+      components: {
+        pc: () => import('../views/Rules/RulesView.vue'),
+        mobile: () => import('../views/Rules/RulesView.vue'),
       },
       meta: {
         requiresAuth: true,

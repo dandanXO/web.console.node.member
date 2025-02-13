@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { type SocketResponseData, type Order, ErrorCode, type XingpengBetCountType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -32,6 +32,14 @@ const title = computed(() => {
   if (gameStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
   if (gameStore.isShuanglianpeng) return t('xingpengBetDashboard.shuanglianpeng')
   return ''
+})
+
+const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
+  if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
+  if (gameStore.isShuanglianpeng) return ['XINGPENG4']
+  if (gameStore.isThreeZhongTwo) return ['3ZHONG2']
+  if (gameStore.isTwoZhongTe) return ['2ZHONG_TE']
+  return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4']
 })
 
 const selectedNumberCount = computed(() => {
@@ -121,7 +129,7 @@ onMounted(() => {
     <div class="bg-white py-[10px]">
       <div
         class="flex h-[34px] items-center gap-[10px] px-[10px] text-[13px]"
-        v-for="play in gameStore.activeBetCountTypes"
+        v-for="play in activeBetCountTypes"
         :key="play"
       >
         <div class="flex w-[90px] gap-[5px]">

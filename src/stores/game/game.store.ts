@@ -1,7 +1,7 @@
-import { ref, watch, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { useRoute, useRouter } from 'vue-router'
 import BigNumber from 'bignumber.js'
+import { ref, watch, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import {
   ErrorCode,
@@ -32,12 +32,16 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import {
-  useXingpengBetAmounts,
   useZhengmaStepPlayData,
   useQiuseStepPlayData,
-  useZhupengPicker,
   useSelectedNumbers,
+  useZhupengPicker,
   useXingpengNavId,
+  useXingpengBetAmounts,
+  useXingpengStepPlayDataMap,
+  useTiandipengNavId,
+  useTiandipengBetAmounts,
+  useTiandipengStepPlayDataMap,
 } from '@/composables'
 import {
   getLianpengSet,
@@ -45,6 +49,19 @@ import {
   getShuangxingLianzhupengSet,
   getZhupengSet,
 } from '@/utils/peng'
+
+interface TestBetConfirmSlipInfo {
+  number?: string
+  reward_rate: string
+  amount: string
+  serial?: string // 對應 Qiuse 的 serial
+  symbol?: string // 對應 Qiuse 的 symbol
+}
+
+interface TestBetConfirmSlip {
+  play_id: string
+  slipInfo: TestBetConfirmSlipInfo[]
+}
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -65,18 +82,7 @@ export const useGameStore = defineStore('game', () => {
   >([])
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
-  const testBetConfirmSlips = ref<
-    {
-      play_id: string
-      slipInfo: {
-        number: string
-        reward_rate: string
-        amount: string
-        serial?: string // 對應 Qiuse 的 serial
-        symbol?: string // 對應 Qiuse 的 symbol
-      }[]
-    }[]
-  >([])
+  const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
 
@@ -131,6 +137,14 @@ export const useGameStore = defineStore('game', () => {
   } = useXingpengNavId()
 
   const {
+    currentTiandipengNavId,
+    isTianLianpeng,
+    isTianLianpengLike,
+    isTianZhupeng,
+    isTianZhupengLike,
+  } = useTiandipengNavId()
+
+  const {
     selectedNumbersSet,
     sortedSelectedNumbers,
     hasSelectedNumbers,
@@ -148,7 +162,21 @@ export const useGameStore = defineStore('game', () => {
   } = useZhengmaStepPlayData()
 
   const {
-    getQiuseOdds,
+    setXingpengStepPlayDataMap,
+    getXingpengNumberRewardOptionMap,
+    getXingpengNumberRetainOptionMap,
+    isXingpengNumberEnabled,
+  } = useXingpengStepPlayDataMap()
+
+  const {
+    setTiandipengStepPlayDataMap,
+    getTiandipengNumberRewardOptionMap,
+    getTiandipengNumberRetainOptionMap,
+    isTiandipengNumberEnabled,
+  } = useTiandipengStepPlayDataMap()
+
+  const {
+    getQiuseOddsObject,
     setQiuseStepPlayData,
     getQiuseNumberGeneralRetainRateObject,
     getQiuseNumberGeneralRewardRateObject,
@@ -162,6 +190,13 @@ export const useGameStore = defineStore('game', () => {
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
   } = useXingpengBetAmounts()
+
+  const {
+    tiandipengAmountBetsMap,
+    updateTiandipengBetAmount,
+    incrementTiandipengBetAmount,
+    resetTiandipengBetAmounts,
+  } = useTiandipengBetAmounts()
 
   const {
     currentPillarIndex,
@@ -182,41 +217,33 @@ export const useGameStore = defineStore('game', () => {
     clearAllPillarsNumbers,
   } = useZhupengPicker()
 
-  const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
-    if (isShuangxingLianzhupeng.value) return ['3XING']
-    if (isShuanglianpeng.value) return ['4XING']
-    if (isThreeZhongTwo.value) return ['3ZHONG2', '3ZHONG3']
-    if (isTwoZhongTe.value) return ['2ZHONG_TE', '2ZHONG2']
-    return ['2XING', '3XING', '4XING']
-  })
-
-  const activeXingpengSets = computed<{ [key in XingpengBetCountType]?: number }>(() => {
+  const activeXingpengSets = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
     if (isLianpeng.value)
       return {
-        '2XING': getLianpengSet(selectedNumbersSet.value.size, 2),
-        '3XING': getLianpengSet(selectedNumbersSet.value.size, 3),
-        '4XING': getLianpengSet(selectedNumbersSet.value.size, 4),
+        XINGPENG2: getLianpengSet(selectedNumbersSet.value.size, 2),
+        XINGPENG3: getLianpengSet(selectedNumbersSet.value.size, 3),
+        XINGPENG4: getLianpengSet(selectedNumbersSet.value.size, 4),
       }
 
     const lenOfEachPillarNums = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
 
     if (isZhupeng.value)
       return {
-        '2XING': getZhupengSet(lenOfEachPillarNums, 2),
-        '3XING': getZhupengSet(lenOfEachPillarNums, 3),
-        '4XING': getZhupengSet(lenOfEachPillarNums, 4),
+        XINGPENG2: getZhupengSet(lenOfEachPillarNums, 2),
+        XINGPENG3: getZhupengSet(lenOfEachPillarNums, 3),
+        XINGPENG4: getZhupengSet(lenOfEachPillarNums, 4),
       }
 
     if (isShuangxingLianzhupeng.value) {
       const l = getPillarNumbers(0).length
       const r = getPillarNumbers(1).length
-      return { '3XING': !l || !r ? 0 : getShuangxingLianzhupengSet(l, r) }
+      return { XINGPENG3: !l || !r ? 0 : getShuangxingLianzhupengSet(l, r) }
     }
 
     if (isShuanglianpeng.value) {
       const l1 = getPillarNumbers(0).length
       const l2 = getPillarNumbers(1).length
-      return { '4XING': !l1 || !l2 ? 0 : getShuangLianpengSet(l1, l2) }
+      return { XINGPENG4: !l1 || !l2 ? 0 : getShuangLianpengSet(l1, l2) }
     }
 
     return {}
@@ -252,7 +279,8 @@ export const useGameStore = defineStore('game', () => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
-    const playData = data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA'>]
+    const playData =
+      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE'>]
     if (!playData || !('CF0' in playData)) return
 
     playControlRenderOptionMap.value.clear()
@@ -342,32 +370,50 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const generateTestBetConfirmSlips = (orders: Order[]) => {
-    const confirmMap = new Map<
-      string,
-      { number: string; reward_rate: string; amount: string; serial?: string; symbol?: string }[]
-    >()
+    const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
-        if (!slip.data?.data?.number || !slip.reward_rate || !slip.amount) return
+        if (currentPlayId.value !== 'QIUSE') {
+          if (!slip.data?.data?.number || !slip.reward_rate || !slip.amount) return
 
-        const existingSlips = confirmMap.get(slip.play_id) || []
-        confirmMap.set(slip.play_id, [
-          ...existingSlips,
-          {
-            number: slip.data.data.number,
-            reward_rate: slip.reward_rate,
-            amount: slip.amount,
-            serial: slip.data.data.serial,
-            symbol: slip.data.data.symbol,
-          },
-        ])
+          const existingSlips = confirmMap.get(order.play_id || '') || []
+          confirmMap.set(order.play_id || '', [
+            ...existingSlips,
+            {
+              number: slip.data.data.number,
+              reward_rate: slip.reward_rate,
+              amount: slip.amount,
+              serial: slip.data.data.serial,
+              symbol: slip.data.data.symbol,
+            },
+          ])
+        } else {
+          if (!slip.data?.data?.symbol || !slip.reward_rate || !slip.amount) return
+
+          const existingSlips = confirmMap.get(order.play_id || '') || []
+          confirmMap.set(order.play_id || '', [
+            ...existingSlips,
+            {
+              reward_rate: slip.reward_rate,
+              amount: slip.amount,
+              serial: slip.data.data.serial,
+              symbol: slip.data.data.symbol,
+            },
+          ])
+        }
       })
     })
 
     testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
       play_id,
-      slipInfo: slipInfo.sort((a, b) => a.number.localeCompare(b.number)),
+      slipInfo: slipInfo.sort((a, b) => {
+        if (currentPlayId.value !== 'QIUSE') {
+          return a.number!.localeCompare(b.number!)
+        } else {
+          return (a.symbol?.length || 0) - (b.symbol?.length || 0)
+        }
+      }),
     }))
   }
 
@@ -452,13 +498,15 @@ export const useGameStore = defineStore('game', () => {
     )
 
     // WS: 04.02
-    socketStore.on('RSP.GET.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
+    socketStore.on('RSP.GET.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
         } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
           setQiuseStepPlayData(step.data.option.play.QIUSE)
+        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
+          setXingpengStepPlayDataMap(step.data.option.play)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -466,13 +514,15 @@ export const useGameStore = defineStore('game', () => {
     })
 
     // WS: 04.02
-    socketStore.on('PUSH.game.span.step.play', (data: SocketResponseData<{ step: Step }>) => {
+    socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
         } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
           setQiuseStepPlayData(step.data.option.play.QIUSE)
+        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
+          setXingpengStepPlayDataMap(step.data.option.play)
         } else {
           setPlayControlRenderOptionMap(step.data)
         }
@@ -568,14 +618,14 @@ export const useGameStore = defineStore('game', () => {
             }
           })
         } else if (isShuangxingLianzhupeng.value) {
-          const amount = xingpengAmountBetsMap.value.get('3XING')
+          const amount = xingpengAmountBetsMap.value.get('XINGPENG3')
           if (amount && BigNumber(amount).gt(0)) {
             const sets = [
               pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
               pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
             ]
             slips.push({
-              play_id: 'XINGPENG_3_LIANZHUPENG',
+              play_id: 'XINGPENG3_LIANZHUPENG',
               data: {
                 sets,
                 amount: String(amount),
@@ -583,14 +633,14 @@ export const useGameStore = defineStore('game', () => {
             })
           }
         } else if (isShuanglianpeng.value) {
-          const amount = xingpengAmountBetsMap.value.get('4XING')
+          const amount = xingpengAmountBetsMap.value.get('XINGPENG4')
           if (amount && BigNumber(amount).gt(0)) {
             const sets = [
               pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
               pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
             ]
             slips.push({
-              play_id: 'XINGPENG_4_SHUANGLIANPENG',
+              play_id: 'XINGPENG4_SHUANGLIANPENG',
               data: {
                 sets,
                 amount: String(amount),
@@ -634,20 +684,18 @@ export const useGameStore = defineStore('game', () => {
               : slipBaseData
 
           slips.push({
-            play_id: currentPlayId.value,
             data: slipData,
           })
         }
       })
     }
-    console.log(slips)
 
     const order: Order = {
       game_id: currentGameId.value,
+      play_id: currentPlayId.value,
       span_id: currentGameInfo.value.span.id,
       slips,
     }
-    console.log(order)
 
     // WS: 03.99
     socketStore.emit({
@@ -662,7 +710,7 @@ export const useGameStore = defineStore('game', () => {
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
     // WS: 04.02
     socketStore.emit({
-      action: 'REQ.GET.game.span.step.play',
+      action: 'REQ.GET.game.step.play',
       data: {
         route: {
           game_id: gameId,
@@ -833,9 +881,7 @@ export const useGameStore = defineStore('game', () => {
   }: { isTest?: boolean; ballIndex?: number } = {}) => {
     if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
     const slips: {
-      play_id: string
       data: {
-        number: string
         serial: string
         amount: string
         symbol: string
@@ -844,8 +890,8 @@ export const useGameStore = defineStore('game', () => {
 
     if (isOddsGame.value) {
       if (qiuseBetsMap.value.size === 0) return
-      const number = ballIndex === 0 ? 'special' : 'general'
-      const serial = ballIndex === 0 ? '1' : ballIndex.toString()
+
+      const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
 
       qiuseBetsMap.value.forEach((unit, betTypeKey) => {
         if (!BigNumber(unit).gt(0)) return
@@ -856,9 +902,7 @@ export const useGameStore = defineStore('game', () => {
         const symbol = `${baseSymbol}${suffix}`
 
         slips.push({
-          play_id: currentPlayId.value,
           data: {
-            number,
             serial,
             amount: unit.toString(),
             symbol,
@@ -868,8 +912,10 @@ export const useGameStore = defineStore('game', () => {
     } else {
       // TODO: 信用版下注
     }
+
     const order: Order = {
       game_id: currentGameId.value,
+      play_id: currentPlayId.value,
       span_id: currentGameInfo.value.span.id,
       slips,
     }
@@ -916,6 +962,11 @@ export const useGameStore = defineStore('game', () => {
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
+    currentTiandipengNavId,
+    isTianLianpeng,
+    isTianLianpengLike,
+    isTianZhupeng,
+    isTianZhupengLike,
     zhengmaBallIndex,
     taihaoBetAmount,
     currentGameNumbersCount,
@@ -923,12 +974,12 @@ export const useGameStore = defineStore('game', () => {
     isOddsGame,
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
+    tiandipengAmountBetsMap,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
     selectedPillarNumbers,
     isPillarsContinuous,
-    activeBetCountTypes,
     activeXingpengSets,
     resetPlayId,
     bindEvents,
@@ -953,7 +1004,15 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
-    getQiuseOdds,
+    setXingpengStepPlayDataMap,
+    getXingpengNumberRewardOptionMap,
+    getXingpengNumberRetainOptionMap,
+    isXingpengNumberEnabled,
+    setTiandipengStepPlayDataMap,
+    getTiandipengNumberRewardOptionMap,
+    getTiandipengNumberRetainOptionMap,
+    isTiandipengNumberEnabled,
+    getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
     clearQiuseBets,
@@ -968,6 +1027,9 @@ export const useGameStore = defineStore('game', () => {
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,
+    updateTiandipengBetAmount,
+    incrementTiandipengBetAmount,
+    resetTiandipengBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,
