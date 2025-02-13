@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
+import BigNumber from 'bignumber.js'
 
-import { padLeadingZero } from '@/utils/numbers'
+import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
 const props = defineProps<{
@@ -15,10 +16,11 @@ const gameStore = useGameStore()
 const inputRef = ref<HTMLInputElement>()
 
 const currentNumber = computed<number>(() => props.tabIndex * 100 + props.number)
+const paddedNumber = computed(() => padLeadingZero(currentNumber.value, 3))
 
 const { toggleSelectedNumber } = gameStore
 
-const { selectedNumbersSet } = storeToRefs(gameStore)
+const { selectedNumbersSet, playControlSetRenderOptionMap, isOddsGame } = storeToRefs(gameStore)
 
 const handleToggleNumber = () => {
   toggleSelectedNumber(currentNumber.value)
@@ -26,6 +28,34 @@ const handleToggleNumber = () => {
 }
 
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(currentNumber.value))
+
+const rewardRateObj = computed(() => {
+  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
+})
+
+const retainRateObj = computed(() => {
+  console.log('????', playControlSetRenderOptionMap)
+
+  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+})
+
+const rewardRate = computed<string>(() => {
+  if (!rewardRateObj.value) return ''
+
+  const baseBn = new BigNumber(rewardRateObj.value.base)
+  const changeBn = new BigNumber(rewardRateObj.value.change0)
+
+  return baseBn.plus(changeBn).toString()
+})
+
+const retainRate = computed<string>(() => {
+  if (!retainRateObj.value) return ''
+
+  const baseBn = new BigNumber(retainRateObj.value.base)
+  const changeBn = new BigNumber(retainRateObj.value.change0)
+
+  return baseBn.plus(changeBn).toString()
+})
 </script>
 
 <template>
@@ -39,6 +69,8 @@ const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(currentN
     >
       {{ padLeadingZero(currentNumber, 3) }}
     </div>
-    <div class="font-montserrat text-[16px] font-[700] text-wave-red">720</div>
+    <div class="font-montserrat text-[16px] font-[700] text-wave-red">
+      {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
+    </div>
   </div>
 </template>
