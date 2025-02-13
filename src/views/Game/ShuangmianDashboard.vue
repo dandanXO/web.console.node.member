@@ -113,13 +113,13 @@ onMounted(() => {
         <ShuangmianNumberPicker
           title-color="wave-red"
           :title-text="$t('shuangmianDashboard.temaBiggerThan')"
-          symbol="N_L"
+          symbol="L"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-blue"
           :title-text="$t('shuangmianDashboard.temaSmallerThan')"
-          symbol="N_S"
+          symbol="S"
         />
 
         <ShuangmianNumberPicker
@@ -149,13 +149,13 @@ onMounted(() => {
         <ShuangmianNumberPicker
           title-color="wave-red"
           :title-text="$t('shuangmianDashboard.oddNumber')"
-          symbol="N_O"
+          symbol="O"
         />
 
         <ShuangmianNumberPicker
           title-color="wave-blue"
           :title-text="$t('shuangmianDashboard.evenNumber')"
-          symbol="N_E"
+          symbol="E"
         />
       </template>
     </div>
