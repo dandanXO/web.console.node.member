@@ -9,7 +9,6 @@ import TablePagination from '@/components/TablePagination'
 
 import InstantOrders from './InstantOrders.vue'
 import CategorizedOrders from './CategorizedOrders.vue'
-import dayjs from 'dayjs'
 const gameStore = useGameStore()
 const { t } = useI18n()
 
@@ -63,12 +62,6 @@ const statusTabs: {
     value: SpanStatus.created,
   },
 ]
-
-const mockSummary = {
-  betAmount: 35,
-  return: '0.00',
-  result: '0.00',
-}
 
 const handleClickTab = (tab: { value: string; label: string }) => {
   activeOrderTab.value = tab.value
@@ -124,10 +117,7 @@ onMounted(() => {
 <template>
   <BoundedContentCard class="w-full max-w-[1400px] pt-[20px]">
     <template #header>
-      <div class="font-[Montserrat] text-[14px] text-white">
-        {{ t('gameOrders.title') }}
-      </div>
-      <div class="flex items-center gap-[8px]">
+      <template v-if="!isShowingDetail">
         <div class="result-tabs tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
           <button
             v-for="tab in ordersTabs"
@@ -140,52 +130,9 @@ onMounted(() => {
             {{ tab.label }}
           </button>
         </div>
-      </div>
-      <div v-if="!isShowingDetail" class="flex items-center gap-[8px]">
-        <div class="mr-[8px] font-noto-sans-tc text-[13px] font-[500] text-white">
-          {{ $t('gameOrders.game') }}
-        </div>
-        <div class="dropdown dropdown-end h-[30px]">
-          <label
-            tabindex="0"
-            role="button"
-            class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
-          >
-            <span class="min-w-[50px] text-left font-normal">
-              {{ $t(`games.${gameStore.currentGameInfo?.id}`) }}
-            </span>
-            <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
-          </label>
-          <ul
-            tabindex="0"
-            class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
-          >
-            <li v-for="game in gameStore.gameInfoList" :key="game.id">
-              <a @click="gameStore.currentGameId = game.id">
-                {{ game.name }}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <template v-if="activeOrderTab === 'instantOrders'">
-          <div class="mx-[8px] h-[17px] w-[2px] bg-[#C0C0C0]"></div>
-
-          <div
-            v-if="statusTabs && statusTabs.length > 0"
-            class="result-tabs tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
-            role="tablist"
-          >
-            <button
-              v-for="tab in statusTabs"
-              :key="tab.value"
-              role="tab"
-              class="tab h-full min-w-[85px] text-[13px] font-[400]"
-              :class="{ 'tab-active': activeStatusTab === tab.value }"
-              @click="() => handleClickStatusTab(tab)"
-            >
-              {{ tab.label }}
-            </button>
+        <div class="flex items-center gap-[8px]">
+          <div class="mr-[8px] font-noto-sans-tc text-[13px] font-[500] text-white">
+            {{ $t('gameOrders.game') }}
           </div>
           <div class="dropdown dropdown-end h-[30px]">
             <label
@@ -194,7 +141,7 @@ onMounted(() => {
               class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
             >
               <span class="min-w-[50px] text-left font-normal">
-                {{ pageSize }}{{ t('gameOrders.pageSize') }}
+                {{ $t(`games.${gameStore.currentGameInfo?.id}`) }}
               </span>
               <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
             </label>
@@ -202,39 +149,87 @@ onMounted(() => {
               tabindex="0"
               class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
             >
-              <li v-for="option in pageSizeOptions" :key="option">
-                <a @click="handleChangePageSize(option)">
-                  {{ option }}{{ t('gameOrders.pageSize') }}
+              <li v-for="game in gameStore.gameInfoList" :key="game.id">
+                <a @click="gameStore.currentGameId = game.id">
+                  {{ game.name }}
                 </a>
               </li>
             </ul>
           </div>
-        </template>
 
-        <button
-          @click="handleClickFilter"
-          class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 font-[Montserrat] text-[13px] font-[700] text-white hover:bg-main-900"
-        >
-          {{ t('gameOrders.filter') }}
-        </button>
-      </div>
-      <div v-else class="flex items-center gap-[8px]">
-        <button
-          @click="handleRefresh"
-          class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 font-[Montserrat] text-[13px] font-[700] text-white hover:bg-main-900"
-        >
-          {{ t('gameOrders.refresh') }}
-        </button>
-        <button
-          @click="currentDetail = null"
-          class="btn flex h-[30px] min-h-0 items-center justify-center rounded-[3px] border-none bg-wave-blue hover:bg-[#5690E9]"
-        >
-          <img src="@/assets/images/go-back.svg" alt="go-back" class="h-[16px] w-[16px]" />
-          <span class="font-[Montserrat] text-[13px] font-[700] text-white">
-            {{ t('gameOrders.goBack') }}</span
+          <template v-if="activeOrderTab === 'instantOrders'">
+            <div class="mx-[8px] h-[17px] w-[2px] bg-[#C0C0C0]"></div>
+
+            <div
+              v-if="statusTabs && statusTabs.length > 0"
+              class="result-tabs tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
+              role="tablist"
+            >
+              <button
+                v-for="tab in statusTabs"
+                :key="tab.value"
+                role="tab"
+                class="tab h-full min-w-[85px] text-[13px] font-[400]"
+                :class="{ 'tab-active': activeStatusTab === tab.value }"
+                @click="() => handleClickStatusTab(tab)"
+              >
+                {{ tab.label }}
+              </button>
+            </div>
+            <div class="dropdown dropdown-end h-[30px]">
+              <label
+                tabindex="0"
+                role="button"
+                class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+              >
+                <span class="min-w-[50px] text-left font-normal">
+                  {{ pageSize }}{{ t('gameOrders.pageSize') }}
+                </span>
+                <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+              </label>
+              <ul
+                tabindex="0"
+                class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+              >
+                <li v-for="option in pageSizeOptions" :key="option">
+                  <a @click="handleChangePageSize(option)">
+                    {{ option }}{{ t('gameOrders.pageSize') }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </template>
+
+          <button
+            @click="handleClickFilter"
+            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 font-[Montserrat] text-[13px] font-[700] text-white hover:bg-main-900"
           >
-        </button>
-      </div>
+            {{ t('gameOrders.filter') }}
+          </button>
+        </div>
+      </template>
+      <template v-else>
+        <div class="font-[Montserrat] text-[14px] text-white">
+          {{ t('gameOrders.title') }}
+        </div>
+        <div class="flex items-center gap-[8px]">
+          <button
+            @click="handleRefresh"
+            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 font-[Montserrat] text-[13px] font-[700] text-white hover:bg-main-900"
+          >
+            {{ t('gameOrders.refresh') }}
+          </button>
+          <button
+            @click="currentDetail = null"
+            class="btn flex h-[30px] min-h-0 items-center justify-center rounded-[3px] border-none bg-wave-blue hover:bg-[#5690E9]"
+          >
+            <img src="@/assets/images/go-back.svg" alt="go-back" class="h-[16px] w-[16px]" />
+            <span class="font-[Montserrat] text-[13px] font-[700] text-white">
+              {{ t('gameOrders.goBack') }}</span
+            >
+          </button>
+        </div>
+      </template>
     </template>
     <InstantOrders v-if="activeOrderTab === 'instantOrders'" />
     <CategorizedOrders
