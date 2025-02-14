@@ -159,6 +159,13 @@
     "G_S_O": "綠小單",
     "G_S_E": "綠小雙"
   },
+  "taihao": {
+    "numbers": "號碼",
+    "express": "快選",
+    "lines": "線數",
+    "tens": "頭數",
+    "ones": "尾數"
+  },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
   },
@@ -248,7 +255,12 @@
     "odd": "單",
     "even": "雙",
     "big": "大",
-    "small": "小"
+    "small": "小",
+    "lines": "線數",
+    "tensDigit": "頭數",
+    "onesDigit": "尾數",
+    "zodiac": "生肖",
+    "express": "快速"
   },
   "betComboDashboard": {
     "comboMultiplier": "組數倍數",

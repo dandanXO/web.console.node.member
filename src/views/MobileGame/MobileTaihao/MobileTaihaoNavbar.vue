@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+
+const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
+
+const selectedTab = ref('numbers')
+
+const tabs = ['numbers', 'express']
+
+const handleTabClick = (tab: string) => {
+  if (tab === 'express' && selectedTab.value === 'express') {
+    // 如果點擊 express 且已經是 express 則切換回 numbers
+    selectedTab.value = 'numbers'
+  } else {
+    selectedTab.value = tab
+  }
+}
+
+watch(selectedTab, (newVal) => {
+  if (newVal === 'express') {
+    expressPickerOpen.value = true
+  } else {
+    expressPickerOpen.value = false
+  }
+})
+</script>
+
+<template>
+  <div role="tablist" class="tabs flex bg-[#494949] px-0 py-0">
+    <a
+      v-for="tab in tabs"
+      :key="tab"
+      :class="{ 'bg-gradient-to-b from-[#E89900] to-[#E89900] !text-white': selectedTab === tab }"
+      @click="handleTabClick(tab)"
+      role="tab"
+      class="tab h-[29px] w-1/2 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
+    >
+      <span>{{ $t(`taihao.${tab}`) }}</span>
+      <span v-if="tab === 'express'" class="flex h-[18px] w-[18px] items-center justify-center">
+        <img class="ml-[3px] h-[14px] w-[14px]" src="@/assets/images/expand-icon.svg" />
+      </span>
+    </a>
+  </div>
+</template>
