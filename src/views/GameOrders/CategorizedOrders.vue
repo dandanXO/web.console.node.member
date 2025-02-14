@@ -10,6 +10,12 @@ const currentDetail = defineModel<CategorizedItem | null>('currentDetail', {
   default: null,
 })
 
+const mockSummary = {
+  betAmount: 35,
+  return: '0.00',
+  result: '0.00',
+}
+
 const mockCategorizedItems: {
   thisWeek: CategorizedItem[]
   lastWeek: CategorizedItem[]
@@ -228,7 +234,6 @@ const mockCategorizedItems: {
 }
 
 const handleClickDetail = (id: number, weekKey: keyof typeof mockCategorizedItems) => {
-  console.log('handleClickDetail', id)
   currentDetail.value = mockCategorizedItems[weekKey].find((item) => item.id === id) ?? null
 }
 
@@ -243,7 +248,74 @@ const handleClickOrder = (id: string) => {
 
 <template>
   <div class="flex-col font-noto-sans-tc">
-    <div class="bg-white p-0">
+    <div
+      v-if="currentDetail"
+      class="flex items-center justify-between bg-[#7E7E7E] px-[15px] py-[10px]"
+    >
+      <div class="flex-1 text-left">
+        <div class="font-noto-sans-tc text-[14px] font-[700] text-white">
+          {{ dayjs(currentDetail?.date).format('MM-DD') }}
+          {{ $t(`gameOrders.weekDay${currentDetail?.weekDay}`) }} |
+          {{ $t('gameOrders.sum') }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.betAmount') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ currentDetail?.betAmount }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.return') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ currentDetail?.return }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.result') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ currentDetail?.result }}
+        </div>
+      </div>
+    </div>
+    <div v-else class="flex items-center justify-between bg-[#7E7E7E] px-[15px] py-[10px]">
+      <div class="flex-1 text-left">
+        <div class="font-noto-sans-tc text-[14px] font-[700] text-white">
+          {{ $t('gameOrders.sum') }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.betAmount') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.betAmount }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.return') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.return }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.result') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.result }}
+        </div>
+      </div>
+    </div>
+    <div class="w-full overflow-x-scroll bg-white p-0">
       <table v-if="!currentDetail" class="table table-sm w-[1400px]">
         <thead>
           <tr class="border-none bg-bw-100">
@@ -342,7 +414,7 @@ const handleClickOrder = (id: string) => {
         <thead>
           <tr class="border-none bg-bw-100">
             <th></th>
-            <th class="w-[250px] text-left text-[13px] font-[500] text-txt-tit">
+            <th class="w-[250px] min-w-[250px] text-left text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.betInfo') }}
             </th>
             <th class="text-left text-[13px] font-[500] text-txt-tit">
@@ -389,7 +461,7 @@ const handleClickOrder = (id: string) => {
               <td class="text-left text-[13px] font-[700] text-bw-800">
                 {{ $t(`games.${order.gameId}`) }}
               </td>
-              <td class="text-right"></td>
+              <td class="w-[250px] text-right"></td>
               <td class="text-right font-roboto font-[700] text-bw-800">{{ order.bet_amount }}</td>
               <td class="text-right font-roboto">{{ order.balance_after_bet }}</td>
               <td class="text-right font-roboto">{{ order.potential_win }}</td>

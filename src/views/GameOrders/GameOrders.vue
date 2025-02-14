@@ -122,7 +122,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <BoundedContentCard class="pt-[20px]">
+  <BoundedContentCard class="w-full max-w-[1400px] pt-[20px]">
     <template #header>
       <div class="font-[Montserrat] text-[14px] text-white">
         {{ t('gameOrders.title') }}
@@ -236,81 +236,11 @@ onMounted(() => {
         </button>
       </div>
     </template>
-
-    <div
-      v-if="!currentDetail"
-      class="flex items-center justify-between bg-[#7E7E7E] px-[15px] py-[10px]"
-    >
-      <div class="flex-1 text-left">
-        <div class="font-noto-sans-tc text-[14px] font-[700] text-white">
-          {{ $t('gameOrders.sum') }}
-        </div>
-      </div>
-      <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
-          {{ $t('gameOrders.betAmount') }}
-        </div>
-        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ mockSummary.betAmount }}
-        </div>
-      </div>
-      <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
-          {{ $t('gameOrders.return') }}
-        </div>
-        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ mockSummary.return }}
-        </div>
-      </div>
-      <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
-          {{ $t('gameOrders.result') }}
-        </div>
-        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ mockSummary.result }}
-        </div>
-      </div>
-    </div>
-    <div v-else class="flex items-center justify-between bg-[#7E7E7E] px-[15px] py-[10px]">
-      <div class="flex-1 text-left">
-        <div class="font-noto-sans-tc text-[14px] font-[700] text-white">
-          {{ dayjs(currentDetail?.date).format('MM-DD') }}
-          {{ $t(`gameOrders.weekDay${currentDetail?.weekDay}`) }} |
-          {{ $t('gameOrders.sum') }}
-        </div>
-      </div>
-      <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
-          {{ $t('gameOrders.betAmount') }}
-        </div>
-        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ currentDetail?.betAmount }}
-        </div>
-      </div>
-      <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
-          {{ $t('gameOrders.return') }}
-        </div>
-        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ currentDetail?.return }}
-        </div>
-      </div>
-      <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
-          {{ $t('gameOrders.result') }}
-        </div>
-        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ currentDetail?.result }}
-        </div>
-      </div>
-    </div>
-
-    <template v-if="activeOrderTab === 'instantOrders'">
-      <InstantOrders />
-    </template>
-    <template v-if="activeOrderTab === 'categorizedOrders'">
-      <CategorizedOrders v-model:currentDetail="currentDetail" />
-    </template>
+    <InstantOrders v-if="activeOrderTab === 'instantOrders'" />
+    <CategorizedOrders
+      v-if="activeOrderTab === 'categorizedOrders'"
+      v-model:currentDetail="currentDetail"
+    />
 
     <template #footer>
       <TablePagination

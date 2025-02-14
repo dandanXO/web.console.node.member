@@ -5,10 +5,47 @@ import { useGameStore } from '@/stores'
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
+
+const mockSummary = {
+  betAmount: 35,
+  return: '0.00',
+  result: '0.00',
+}
 </script>
 
 <template>
   <div class="flex-col">
+    <div class="flex items-center justify-between bg-[#7E7E7E] px-[15px] py-[10px]">
+      <div class="flex-1 text-left">
+        <div class="font-noto-sans-tc text-[14px] font-[700] text-white">
+          {{ $t('gameOrders.sum') }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.betAmount') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.betAmount }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.return') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.return }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+          {{ $t('gameOrders.result') }}
+        </div>
+        <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
+          {{ mockSummary.result }}
+        </div>
+      </div>
+    </div>
     <div class="bg-white p-0">
       <table class="table table-sm">
         <thead>
