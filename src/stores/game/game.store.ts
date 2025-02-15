@@ -734,8 +734,6 @@ export const useGameStore = defineStore('game', () => {
       }
     }
 
-    console.log(orders)
-
     // WS: 03.99
     socketStore.emit({
       action: 'REQ.POST.bet',

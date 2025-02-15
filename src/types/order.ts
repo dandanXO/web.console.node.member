@@ -26,7 +26,7 @@ export interface Slip {
   }
 }
 
-export interface Order {
+export interface Order<D = string> {
   id?: string
   site_id?: string
   game_id: string
@@ -34,6 +34,19 @@ export interface Order {
   span_id: string
   slips: Slip[]
   amount?: string
-  data?: string
+  data?: D
   status?: SpanStatus
 }
+
+export interface XingpengOrder
+  extends Order<{
+    game_id: string
+    play_id?: string
+    span_id: string
+    slips: Array<{
+      data: {
+        amount: string
+        sets: string[][]
+      }
+    }>
+  }> {}
