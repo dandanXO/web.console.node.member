@@ -240,8 +240,7 @@ export const useGameStore = defineStore('game', () => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
-    const playData =
-      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE'>]
+    const playData = data.option.play[currentPlayId.value as 'TEWEI3'] // TODO: 未來可以加上組數玩法的 play_id, ex. 'TAIHAO'
 
     if (!playData || !('CF0' in playData)) return
 
@@ -255,11 +254,9 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    const groupData =
-      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
-
     const controlModeData =
-      'set' in groupData ? groupData.set : 'number' in groupData ? groupData.number : undefined
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+        ?.set
 
     if (controlModeData) {
       Object.entries(controlModeData).forEach(([key, value]) => {
@@ -280,7 +277,8 @@ export const useGameStore = defineStore('game', () => {
 
     // 當前玩法的盤面資料 (全用戶組)
     const playData =
-      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE'>]
+      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3'>]
+
     if (!playData) return
 
     playControlRenderOptionMap.value.clear()

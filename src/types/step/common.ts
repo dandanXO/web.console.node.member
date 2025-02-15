@@ -18,6 +18,7 @@ export interface PlayControlCommonOption {
   // amount: string // 風險限額, 後端尚未實作
 }
 
+/* 組數用: ex 台號, 特尾三 */
 export interface PlayControlSetOption {
   enabled: boolean // true: 啟用, false: 停用 (封號)
   linked: boolean
@@ -46,20 +47,12 @@ export type CommonStepPlayData = {
         linked: boolean // 是否連動控盤換算
       }
     }
-    set: {
-      [key: string]: PlayControlSetOption
-    }
   }
   CF1: {
     CTA: {
       CGM: {
         number: {
           [key: string]: PlayControlCommonOption
-        }
-        set: {
-          [key: string]: {
-            retain_rate: PlayControlRetainOption
-          }
         }
       }
       CGS: {
@@ -84,9 +77,6 @@ export type CommonStepPlayData = {
   CF2: {
     CTA: {
       CGM: {
-        set: {
-          [key: string]: PlayControlSetOption
-        }
         number: {
           [key: string]: PlayControlCommonOption
         }

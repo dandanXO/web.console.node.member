@@ -4,6 +4,7 @@ import type { QiuseStepPlayData } from './qiuse'
 import type { TiandipengStepPlayData } from './tiandipeng'
 import type { XingpengStepPlayData } from './xingpeng'
 import type { ZhengmaStepPlayData } from './zhengma'
+import type { Tewei3StepPlayData } from './teiwei3'
 
 export * from './ui'
 export * from './common'
@@ -11,6 +12,7 @@ export * from './zhengma'
 export * from './xingpeng'
 export * from './tiandipeng'
 export * from './qiuse'
+export * from './teiwei3'
 
 export type XingpengStepPlayDataMap = {
   [key in XingpengPlayType]?: XingpengStepPlayData
@@ -21,7 +23,10 @@ export type TiandipengStepPlayDataMap = {
 }
 
 export type CommonStepPlayDataMap = {
-  [key in Exclude<DetailPlayType, 'ZHENGMA' | 'QIUSE' | XingpengPlayType>]?: CommonStepPlayData
+  [key in Exclude<
+    DetailPlayType,
+    'ZHENGMA' | 'QIUSE' | XingpengPlayType | 'TEWEI3'
+  >]?: CommonStepPlayData
 }
 
 export interface StepData {
@@ -29,6 +34,7 @@ export interface StepData {
     play: {
       ZHENGMA?: ZhengmaStepPlayData
       QIUSE?: QiuseStepPlayData
+      TEWEI3?: Tewei3StepPlayData
     } & XingpengStepPlayDataMap &
       TiandipengStepPlayDataMap &
       CommonStepPlayDataMap
