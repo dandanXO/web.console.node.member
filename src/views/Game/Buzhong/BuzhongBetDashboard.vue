@@ -64,7 +64,8 @@ onMounted(() => {
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
-        {{ $t('shuangmianDashboard.multiSelectionBet') }}
+        {{ $t(`buzhongPlays.${gameStore.currentBuzhongId}`) }} -
+        <span class="text-main-700">{{ $t('shuangmianDashboard.multiSelectionBet') }}</span>
       </div>
     </div>
 

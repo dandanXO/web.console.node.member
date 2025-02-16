@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
-import { ref, onBeforeUnmount } from 'vue'
+import { ref, onBeforeUnmount, watch } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { buzhongPlays } from '@/utils/constants'
@@ -13,7 +13,7 @@ import NumberPickers from '../NumberPickers.vue'
 const { t } = useI18n()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const { currentGameId, currentPlayId, currentBuzhongId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
@@ -31,6 +31,10 @@ const buzhongTabs = buzhongPlays.map((play, index) => ({
   title: t(`buzhongPlays.${play}`),
   value: play,
 }))
+
+watch(tabIndex, () => {
+  currentBuzhongId.value = buzhongTabs[tabIndex.value].value
+})
 
 onBeforeUnmount(() => {
   resetNumberPickers()
@@ -62,7 +66,21 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker />
+      <ExpressPicker
+        :feature-flags-override="{
+          quickInput: false,
+          lineSelect: false,
+          tensSelect: false,
+          onesSelect: true,
+          onesSelectHr: true,
+          zodiacSelect: true,
+          zodiacSelectHr: false,
+          quickSelect: false,
+          quickSelectHr: false,
+          sumSelect: false,
+          addBets: false,
+        }"
+      />
 
       <!-- 選號區 -->
       <div class="flex flex-col">
