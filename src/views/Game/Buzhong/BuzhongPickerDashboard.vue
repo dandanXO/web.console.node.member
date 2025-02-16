@@ -8,7 +8,7 @@ import { buzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
-import NumberPickers from '../NumberPickers.vue'
+import BuzhongNumberPickers from './BuzhongNumberPickers.vue'
 
 const { t } = useI18n()
 const gameStore = useGameStore()
@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
 
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->
-          <NumberPickers />
+          <BuzhongNumberPickers />
         </div>
 
         <!-- Buttons -->

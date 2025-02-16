@@ -14,12 +14,12 @@ interface Props {
 const props = defineProps<Props>()
 
 const TEMP_CHIPS = [10, 100, 500]
-
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const gameStore = useGameStore()
+
 const {
   updateNumberPickerBet,
   incrementNumberPickerBet,
