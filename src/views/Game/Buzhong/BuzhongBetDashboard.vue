@@ -1,0 +1,89 @@
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import { ref, onMounted } from 'vue'
+import { useToast } from 'vue-toastification'
+
+import { useIsComponentActive } from '@/composables'
+import { useGameStore, useSocketStore } from '@/stores'
+import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import BetActions from '@/components/BetActions'
+import BetConfirmModal from '../BetConfirmModal.vue'
+import BetErrorModal from '../BetErrorModal.vue'
+
+const toast = useToast()
+const { t } = useI18n()
+const { isComponentActive } = useIsComponentActive()
+const gameStore = useGameStore()
+const socketStore = useSocketStore()
+
+const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+
+const handleClearNumberPickers = () => {
+  gameStore.resetNumberPickers()
+}
+
+const handleTestConfirmBet = () => {
+  gameStore.postCurrentBetsToWs({ isTest: true })
+}
+
+const handleConfirmBet = () => {
+  gameStore.postCurrentBetsToWs()
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
+}
+
+onMounted(() => {
+  bindEvents()
+})
+</script>
+<template>
+  <div class="flex min-w-[200px] flex-col font-noto-sans-tc text-txt-base">
+    <!-- Title bar -->
+    <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
+      <div class="text-[14px] font-[700] leading-[23px] text-white">
+        {{ $t('shuangmianDashboard.multiSelectionBet') }}
+      </div>
+    </div>
+
+    <!-- Inputs -->
+    <div class="flex flex-1 flex-col bg-white py-[10px]"></div>
+
+    <!-- Buttons -->
+    <div
+      class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
+    >
+      <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+    </div>
+
+    <BetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+
+    <BetErrorModal ref="betErrorModal" />
+  </div>
+</template>

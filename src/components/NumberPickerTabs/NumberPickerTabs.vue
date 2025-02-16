@@ -5,8 +5,9 @@ interface Props {
   tabList: TabItem[]
 }
 
-const activeTabIndex = defineModel<number>()
 defineProps<Props>()
+
+const activeTabIndex = defineModel<number>()
 
 const handleTabClick = (currentIndex: number) => {
   activeTabIndex.value = currentIndex

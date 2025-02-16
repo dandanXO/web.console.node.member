@@ -304,7 +304,8 @@
     "number": "第",
     "zhengmaTitle": "球 - 雙面",
     "reselectPillar": "第{pillar}柱沒選號，請重新選定！",
-    "numberOfBall": "第 {number} 球"
+    "numberOfBall": "第 {number} 球",
+    "multiSelectionBet": "複選投注"
   },
   "xingpengNav": {
     "numbers": "號碼",
@@ -385,6 +386,16 @@
     "TIANDIPENG2": "天碰二",
     "TIANDIPENG3": "天碰三",
     "TIANDIPENG4": "天碰四"
+  },
+  "buzhongPlays": {
+    "5BUZHONG": "五不中",
+    "6BUZHONG": "六不中",
+    "7BUZHONG": "七不中",
+    "8BUZHONG": "八不中",
+    "9BUZHONG": "九不中",
+    "10BUZHONG": "十不中",
+    "11BUZHONG": "十一不中",
+    "12BUZHONG": "十二不中"
   },
   "taihaoBetDashboard": {
     "expressOrder": "快速下單",
