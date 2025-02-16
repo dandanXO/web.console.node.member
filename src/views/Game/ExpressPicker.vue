@@ -57,18 +57,17 @@ const expressEnterUnits = ref()
 const expressAddUnits = ref()
 
 const featureFlags = computed<FeatureFlags>(() => ({
-  quickInput: !isOddsGame.value || currentPlayId.value === 'TAIHAO',
-  lineSelect: currentPlayId.value === 'TAIHAO',
+  quickInput: !isOddsGame.value,
+  lineSelect: false,
   tensSelect: true,
   onesSelect: true,
-  onesSelectHr: currentPlayId.value !== 'TAIHAO',
-  zodiacSelect: currentPlayId.value !== 'TAIHAO',
-  zodiacSelectHr: currentPlayId.value !== 'TAIHAO',
-  quickSelect: currentPlayId.value !== 'TAIHAO',
-  quickSelectHr: !isOddsGame.value && currentPlayId.value !== 'TAIHAO',
-  sumSelect: !isOddsGame.value && currentPlayId.value !== 'TAIHAO',
+  onesSelectHr: true,
+  zodiacSelect: true,
+  zodiacSelectHr: true,
+  quickSelect: true,
+  quickSelectHr: !isOddsGame.value,
+  sumSelect: !isOddsGame.value,
   addBets: true,
-  // TODO: Taihao 使用 FeatureFlagsOverride
   ...props.featureFlagsOverride,
 }))
 

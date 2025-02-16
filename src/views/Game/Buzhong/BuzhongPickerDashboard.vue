@@ -68,12 +68,7 @@ onBeforeUnmount(() => {
       <!-- 快選區 -->
       <ExpressPicker
         :feature-flags-override="{
-          quickInput: false,
-          lineSelect: false,
           tensSelect: false,
-          onesSelect: true,
-          onesSelectHr: true,
-          zodiacSelect: true,
           zodiacSelectHr: false,
           quickSelect: false,
           quickSelectHr: false,
