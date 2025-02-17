@@ -10,6 +10,7 @@ const open = defineModel({ default: false })
 const gameStore = useGameStore()
 
 const {
+  getNumbersByLine,
   getNumbersByTens,
   getNumbersByOnes,
   getNumbersByZodiac,
@@ -27,6 +28,8 @@ const tensCount = computed(() => {
 
 const onesCount = 10
 
+const linesCount = 10
+
 const zodiacList = Object.keys(ZodiacType) as ZodiacType[]
 
 const quickSelectionList = Object.keys(QuickSelectionType) as QuickSelectionType[]
@@ -41,6 +44,11 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   } else {
     return 'active:bg-main-700 active:text-white'
   }
+}
+
+const handleAddLineNumberQuickSelection = (digit: number) => {
+  const arr = getNumbersByLine(digit)
+  quickSelect(arr)
 }
 
 const handleAddTensDigitQuickSelection = (digit: number) => {
@@ -78,8 +86,29 @@ onMounted(() => {
       ref="pickerRef"
       class="bg-[#E6E6E6] font-noto-sans-tc text-sm font-medium text-txt-card-base"
     >
+      <div
+        v-show="gameStore.currentPlayId === 'TAIHAO'"
+        class="flex items-center gap-2 px-1.5 py-1"
+      >
+        <div class="flex min-w-11 items-center justify-center">
+          {{ $t('mobileExpressPicker.lines') }}
+        </div>
+
+        <div class="grid flex-1 grid-cols-5 gap-2">
+          <div
+            v-for="n in linesCount"
+            :key="n"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddLineNumberQuickSelection(n - 1)"
+          >
+            {{ n - 1 }}
+          </div>
+        </div>
+      </div>
       <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">頭數</div>
+        <div class="flex min-w-11 items-center justify-center">
+          {{ $t('mobileExpressPicker.tensDigit') }}
+        </div>
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
@@ -94,7 +123,9 @@ onMounted(() => {
       </div>
 
       <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">尾數</div>
+        <div class="flex min-w-11 items-center justify-center">
+          {{ $t('mobileExpressPicker.onesDigit') }}
+        </div>
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
@@ -108,36 +139,42 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">生肖</div>
+      <template v-if="gameStore.currentPlayId !== 'TAIHAO'">
+        <div class="flex items-center gap-2 px-1.5 py-1">
+          <div class="flex min-w-11 items-center justify-center">
+            {{ $t('mobileExpressPicker.zodiac') }}
+          </div>
 
-        <div class="grid flex-1 grid-cols-6 gap-2">
-          <div
-            v-for="item in zodiacList"
-            :key="item"
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
-            @click="handleAddZodiacSelection(item)"
-          >
-            {{ $t(`zodiac.${item}`) }}
+          <div class="grid flex-1 grid-cols-6 gap-2">
+            <div
+              v-for="item in zodiacList"
+              :key="item"
+              class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+              @click="handleAddZodiacSelection(item)"
+            >
+              {{ $t(`zodiac.${item}`) }}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">快速</div>
+        <div class="flex items-center gap-2 px-1.5 py-1">
+          <div class="flex min-w-11 items-center justify-center">
+            {{ $t('mobileExpressPicker.express') }}
+          </div>
 
-        <div class="grid flex-1 grid-cols-4 gap-2">
-          <div
-            v-for="item in quickSelectionList"
-            :key="item"
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200"
-            :class="getQuickSelectClasses(item as QuickSelectionType)"
-            @click="handleAddQuickSelection(item)"
-          >
-            {{ $t(`mobileExpressPicker.${item}`) }}
+          <div class="grid flex-1 grid-cols-4 gap-2">
+            <div
+              v-for="item in quickSelectionList"
+              :key="item"
+              class="flex h-9 items-center justify-center rounded-lg bg-bw-200"
+              :class="getQuickSelectClasses(item as QuickSelectionType)"
+              @click="handleAddQuickSelection(item)"
+            >
+              {{ $t(`mobileExpressPicker.${item}`) }}
+            </div>
           </div>
         </div>
-      </div>
+      </template>
     </div>
   </Transition>
 </template>
