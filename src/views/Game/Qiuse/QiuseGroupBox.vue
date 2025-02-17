@@ -113,7 +113,6 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
       : 'text-wave-red'
 }
 </script>
-
 <template>
   <div
     class="flex w-[355px] flex-col rounded-lg border bg-base-100 px-[10px] pt-[10px]"
@@ -146,23 +145,4 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
     </template>
   </div>
 </template>
-
-<style scoped lang="scss">
-input {
-  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
-  -moz-box-sizing: border-box; /* Firefox, other Gecko */
-  box-sizing: border-box; /* Opera/IE 8+ */
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input[type='number'] {
-  -moz-appearance: textfield; /* For Firefox */
-}
-</style>
+<style scoped lang="scss"></style>
