@@ -31,6 +31,6 @@ const expressPickerShow = computed(() => {
 
   <!-- <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" /> -->
 
-  <MobileBuzhongFuxuanDashboard />
+  <MobileBuzhongFuxuanDashboard v-if="gameStore.currentPlayId === 'BUZHONG_FUXUAN'" />
   <!-- <MobileBuzhongDuozuDashboard v-else-if="gameStore.isBuzhongDuozu" /> -->
 </template>

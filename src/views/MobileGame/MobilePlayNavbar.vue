@@ -27,7 +27,7 @@ const handleTogglePlaysModal = () => {
         v-for="playType in appStore.mobilePlayNavList"
         :key="playType.id"
         role="tab"
-        class="tab w-[25vw] bg-gradient-to-b from-[#1010101a] to-[#ffec875e]"
+        class="tab bg-gradient-to-b from-[#1010101a] to-[#ffec875e] px-3"
         :class="getTabClass(playType.id)"
         @click="gameStore.currentPlayId = playType.id"
       >

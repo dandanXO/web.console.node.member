@@ -30,6 +30,8 @@ watch(
   <MobileZhengmaDashboard v-else-if="gameStore.currentPlayId === 'ZHENGMA'" />
   <MobileQiuseDashboard v-else-if="gameStore.currentPlayId === 'QIUSE'" />
   <MobileTaihaoDashboard v-else-if="gameStore.currentPlayId === 'TAIHAO'" />
-  <MobileBuzhongDashboard v-else-if="gameStore.currentPlayId === 'BUZHONG'" />
+  <MobileBuzhongDashboard
+    v-else-if="['BUZHONG_FUXUAN', 'BUZHONG_DUOZU'].includes(gameStore.currentPlayId)"
+  />
   <span v-else class="text-white">Coming soon</span>
 </template>

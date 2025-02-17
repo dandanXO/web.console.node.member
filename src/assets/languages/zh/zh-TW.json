@@ -66,7 +66,9 @@
     "TAIHAO": "台號",
     "TIANDIPENG": "天地碰",
     "TEWEI3": "特尾三",
-    "BUZHONG": "多選不中"
+    "BUZHONG": "多選不中",
+    "BUZHONG_FUXUAN": "多選不中 - 複選",
+    "BUZHONG_DUOZU": "多選不中 - 多組"
   },
   "xingpengSubPlay": {
     "LIANPENG": "連碰",

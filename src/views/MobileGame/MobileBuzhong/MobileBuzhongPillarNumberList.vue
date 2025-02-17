@@ -14,7 +14,7 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
 <template>
   <div
     v-if="selectedNumbers.length"
-    class="mobile-duozu-pillar-number-list flex items-center gap-2.5 py-[5px]"
+    class="mobile-buzhong-pillar-number-list flex items-center gap-2.5 py-[5px]"
   >
     <div
       class="flex h-5 items-center justify-center rounded-full bg-[#727272] font-arial text-xs font-bold text-white"
@@ -37,7 +37,7 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
 </template>
 
 <style scoped lang="scss">
-.mobile-duozu-pillar-number-list:not(:last-of-type) {
+.mobile-buzhong-pillar-number-list:not(:last-of-type) {
   border-bottom: 1px solid #666;
 }
 </style>
