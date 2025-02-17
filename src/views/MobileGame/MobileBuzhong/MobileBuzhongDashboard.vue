@@ -5,8 +5,8 @@ import { useGameStore } from '@/stores'
 // import MobileExpressPicker from '../MobileExpressPicker.vue'
 import MobileBuzhongFuxuanDashboard from './BuzhongFuxuan/MobileBuzhongFuxuanDashboard.vue'
 // import MobileBuzhongDuozuDashboard from './BuzhongDuozu/MobileBuzhongDuozuDashboard.vue'
-// import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
-// import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal.vue'
+import MobileBuzhongNavbar from './MobileBuzhongNavbar.vue'
+import MobileBuzhongSubPlayPickerModal from './MobileBuzhongSubPlayPickerModal.vue'
 
 const gameStore = useGameStore()
 
@@ -20,16 +20,13 @@ const expressPickerShow = computed(() => {
 </script>
 
 <template>
-  <!-- <MobileXingpengNavbar
-    v-model:express-picker-open="expressPickerOpen"
-    @open-sub-play-picker-modal="subPlayPickerModalOpen = true"
-  /> -->
+  <MobileBuzhongNavbar @open-sub-play-picker-modal="subPlayPickerModalOpen = true" />
 
   <!-- <div v-show="expressPickerShow">
     <MobileExpressPicker v-model="expressPickerOpen" />
   </div> -->
 
-  <!-- <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" /> -->
+  <MobileBuzhongSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
   <MobileBuzhongFuxuanDashboard v-if="gameStore.currentPlayId === 'BUZHONG_FUXUAN'" />
   <!-- <MobileBuzhongDuozuDashboard v-else-if="gameStore.isBuzhongDuozu" /> -->

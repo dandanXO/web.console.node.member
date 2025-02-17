@@ -58,7 +58,7 @@ export type TiandipengBetCountType =
   | 'TECHUAN2' // 特串二
   | 'TECHUAN3' // 特串三
 
-export type BuzhongPlayType =
+export type BuzhongSubPlayType =
   | '5BUZHONG' // 五不中
   | '6BUZHONG' // 六不中
   | '7BUZHONG' // 七不中
@@ -78,7 +78,7 @@ export type DetailPlayType =
   | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
   | XingpengPlayType
   | TiandipengPlayType
-  | BuzhongPlayType
+  | BuzhongSubPlayType
 
 export interface PeibiSet {
   symbol: number

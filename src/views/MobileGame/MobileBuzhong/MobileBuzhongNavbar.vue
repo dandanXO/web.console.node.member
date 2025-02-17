@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
 import { useGameStore } from '@/stores'
 
 defineEmits(['openSubPlayPickerModal'])
 
-const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
+const expressPickerOpen = ref(false)
 
 const gameStore = useGameStore()
 </script>
@@ -17,8 +19,8 @@ const gameStore = useGameStore()
       @click="$emit('openSubPlayPickerModal')"
     >
       <span>
-        {{ $t('play.XINGPENG') }} -
-        {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+        {{ $t(`play.${gameStore.currentPlayId}`) }} -
+        {{ $t(`buzhongSubPlay.${gameStore.currentBuzhongId}`) }}
       </span>
       <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E]">
         <img class="mt-px h-[14px] w-[14px]" src="@/assets/images/expand-icon.svg" />

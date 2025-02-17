@@ -19,7 +19,7 @@ import {
   type SpanStatus,
   type QiuseColors,
   type SpanInfo,
-  type BuzhongPlayType,
+  type BuzhongSubPlayType,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -113,7 +113,7 @@ export const useGameStore = defineStore('game', () => {
   const isBuzhongFuxuan = computed(() => currentPlayId.value === 'BUZHONG_FUXUAN')
   const isBuzhongDuozu = computed(() => currentPlayId.value === 'BUZHONG_DUOZU')
   const zhengmaBallIndex = ref<string>('1')
-  const currentBuzhongId = ref<BuzhongPlayType>('5BUZHONG')
+  const currentBuzhongId = ref<BuzhongSubPlayType>('5BUZHONG')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 

@@ -1,5 +1,5 @@
 import { QiuseTypes } from '@/types'
-import type { GameTypeId, XingpengPlayType, TiandipengPlayType, BuzhongPlayType } from '@/types'
+import type { GameTypeId, XingpengPlayType, TiandipengPlayType, BuzhongSubPlayType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -85,7 +85,7 @@ export const xingpengPlays: XingpengPlayType[] = [
 
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
-export const buzhongPlays: BuzhongPlayType[] = [
+export const buzhongSubPlay: BuzhongSubPlayType[] = [
   '5BUZHONG',
   '6BUZHONG',
   '7BUZHONG',
