@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { ZhengmaNavId } from '@/types'
 import { useGameStore } from '@/stores'
 
+import MobileExpressPicker from '../MobileExpressPicker.vue'
+
 const navId = defineModel<ZhengmaNavId>()
+
 const gameStore = useGameStore()
 
 const { zhengmaBallIndex } = storeToRefs(gameStore)
 
-const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
+const expressPickerOpen = ref(false)
 
 const tabs = [
   {
@@ -91,4 +94,6 @@ onMounted(() => {
       {{ $t('zhengmaNav.nthBall', { number: item }) }}
     </button>
   </div>
+
+  <MobileExpressPicker v-model="expressPickerOpen" />
 </template>

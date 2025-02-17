@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
 import { QuancheNavId } from '@/types'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 const navId = defineModel<QuancheNavId>()
 
-const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
+const expressPickerOpen = ref(false)
 
 const tabs = [
   {
@@ -51,4 +54,6 @@ const tabs = [
       <img v-if="tab.expandIcon" class="mt-px h-4 w-4" src="@/assets/images/expand-icon.svg" />
     </a>
   </div>
+
+  <MobileExpressPicker v-model="expressPickerOpen" />
 </template>
