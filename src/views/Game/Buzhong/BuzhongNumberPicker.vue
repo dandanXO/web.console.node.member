@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
@@ -11,7 +11,6 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const inputRef = ref<HTMLInputElement>()
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const gameStore = useGameStore()
@@ -72,8 +71,12 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
+  // TODO: 確認 limit 是不是固定 8
+  const reachLimit = gameStore.selectedNumbersSet.size >= 8
+  const hasNumber = gameStore.selectedNumbersSet.has(idx)
+  if (reachLimit && !hasNumber) return
+
   gameStore.toggleSelectedNumber(idx)
-  if (isSelected.value) inputRef.value?.focus()
 }
 </script>
 <template>

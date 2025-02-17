@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useToast } from 'vue-toastification'
 
 import { useIsComponentActive } from '@/composables'
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
-import { isErrorCodeWithinSeries } from '@/utils/error'
+import { combination } from '@/utils/peng'
 import { padLeadingZero } from '@/utils/numbers'
+import { isErrorCodeWithinSeries } from '@/utils/error'
 import BetActions from '@/components/BetActions'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
+import BuzhongBetAmountInput from './BuzhongBetAmountInput.vue'
 
 const toast = useToast()
 const { t } = useI18n()
@@ -20,6 +22,13 @@ const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+
+const pengCount = computed(() => {
+  const total = gameStore.selectedNumbersSet.size
+  const selection = parseInt(gameStore.currentBuzhongId.slice(0, 1))
+  // TODO: 確認不中碰數算法
+  return combination(total, selection)
+})
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
@@ -67,7 +76,7 @@ onMounted(() => {
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
         {{ $t(`buzhongPlays.${gameStore.currentBuzhongId}`) }} -
-        <span class="text-main-700">{{ $t('shuangmianDashboard.multiSelectionBet') }}</span>
+        <span class="text-main-700">{{ $t('buzhongBetDashboard.multiSelectionBet') }}</span>
       </div>
     </div>
 
@@ -87,11 +96,38 @@ onMounted(() => {
       </div>
     </div>
 
+    <div
+      class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] text-white"
+    >
+      <div>
+        <span class="font-bold">{{ $t('buzhongBetDashboard.ballCount') }}</span>
+        <span class="mx-1 text-txt-base">|</span>
+        <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+        <span class="font-bold">{{ $t('buzhongBetDashboard.ball') }}</span>
+      </div>
+
+      <div class="flex-1"></div>
+
+      <div>
+        <span class="font-bold">{{ $t('buzhongBetDashboard.ballCount') }}</span>
+        <span class="mx-1 text-txt-base">|</span>
+        <span class="mr-1 font-bold text-main-400">{{ pengCount }}</span>
+        <span class="font-bold">{{ $t('buzhongBetDashboard.ball') }}</span>
+      </div>
+    </div>
+
     <!-- Buttons -->
     <div
-      class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
+      class="flex flex-col items-center justify-center gap-[15px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
-      <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+      <BuzhongBetAmountInput />
+
+      <BetActions
+        @clearAll="handleClearNumberPickers"
+        @placeBet="handleTestConfirmBet"
+        clearAllClass="w-[102px]"
+        placeBetClass="w-[102px]"
+      />
     </div>
 
     <BetConfirmModal

@@ -304,8 +304,7 @@
     "number": "第",
     "zhengmaTitle": "球 - 雙面",
     "reselectPillar": "第{pillar}柱沒選號，請重新選定！",
-    "numberOfBall": "第 {number} 球",
-    "multiSelectionBet": "複選投注"
+    "numberOfBall": "第 {number} 球"
   },
   "xingpengNav": {
     "numbers": "號碼",
@@ -401,6 +400,13 @@
     "expressOrder": "快速下單",
     "number": "號碼",
     "count": "碼"
+  },
+  "buzhongBetDashboard": {
+    "multiSelectionBet": "複選投注",
+    "ballCount": "球數",
+    "ball": "球",
+    "pengCount": "碰數",
+    "peng": "碰"
   },
   "modal": {
     "cancel": "取消",
