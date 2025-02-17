@@ -8,7 +8,9 @@ export type MainPlayType =
   | 'TIANDIPENG' // 天地碰
   | 'TEWEI3' // 特尾三
   | 'TAOCAN' // 套餐
-  | 'BUZHONG' // 自選不中
+  | 'BUZHONG' // 多選不中
+  | 'BUZHONG_FUXUAN' // 多選不中- 複選
+  | 'BUZHONG_DUOZU' // 多選不中-多組
   | 'EXPRESS_INPUT' // 快速輸入
   | 'GUOGUAN' // 過關
 

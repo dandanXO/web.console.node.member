@@ -11,7 +11,7 @@ const gameStore = useGameStore()
 <template>
   <div role="tablist" class="mobile-xingpeng-nav tabs flex bg-[#494949]">
     <a
-      v-if="!gameStore.isZhupengLike || !gameStore.hasCurrentPillar"
+      v-if="!gameStore.isBuzhongDuozu || !gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[29px] w-full justify-between gap-[3px] bg-black/25 pl-3 pr-1 font-noto-sans-tc text-[15px] font-bold text-bw-200"
       @click="$emit('openSubPlayPickerModal')"
@@ -26,7 +26,7 @@ const gameStore = useGameStore()
     </a>
 
     <a
-      v-if="gameStore.isZhupengLike && gameStore.hasCurrentPillar"
+      v-if="gameStore.isBuzhongDuozu && gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[29px] flex-1 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
@@ -39,12 +39,12 @@ const gameStore = useGameStore()
     </a>
 
     <a
-      v-if="gameStore.isLianpeng || gameStore.hasCurrentPillar"
+      v-if="gameStore.isBuzhongFuxuan || gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[29px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'flex-1': gameStore.hasCurrentPillar,
-        'min-w-[100px]': gameStore.isLianpeng,
+        'min-w-[100px]': gameStore.isBuzhongFuxuan,
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           expressPickerOpen,
       }"

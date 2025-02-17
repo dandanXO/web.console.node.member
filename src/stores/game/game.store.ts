@@ -110,6 +110,8 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
+  const isBuzhongFuxuan = computed(() => currentPlayId.value === 'BUZHONG_FUXUAN')
+  const isBuzhongDuozu = computed(() => currentPlayId.value === 'BUZHONG_DUOZU')
   const zhengmaBallIndex = ref<string>('1')
   const currentBuzhongId = ref<BuzhongPlayType>('5BUZHONG')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
@@ -855,6 +857,8 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentGameInfo,
     currentPlayId,
+    isBuzhongFuxuan,
+    isBuzhongDuozu,
     currentXingpengNavId,
     isLianpeng,
     isThreeZhongTwo,

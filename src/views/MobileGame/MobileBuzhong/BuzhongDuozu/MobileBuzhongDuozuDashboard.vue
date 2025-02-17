@@ -5,7 +5,7 @@ import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { BUZHONG_DUOZU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -16,7 +16,7 @@ import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
 import MobileXingpengPillarNumberList from '../MobileXingpengPillarNumberList.vue'
-import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue'
+import MobileBuzhongDuozuNumberPickers from './MobileBuzhongDuozuNumberPickers.vue'
 
 const { t } = useI18n()
 
@@ -41,9 +41,6 @@ const activeOdds = ref<XingpengBetCountType>('XINGPENG2')
 const focusedBetType = ref<XingpengBetCountType>()
 
 const activeBetTypes = computed<XingpengBetCountType[]>(() => {
-  if (gameStore.isZhupeng) return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
-  else if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
-  else if (gameStore.isShuanglianpeng) return ['XINGPENG4']
   return []
 })
 
@@ -53,7 +50,7 @@ const focusedValue = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  if (gameStore.isZhupeng)
+  if (gameStore.isBuzhongDuozu)
     return {
       'pb-24': gameStore.hasCurrentPillar,
       'pb-16': !gameStore.hasCurrentPillar,
@@ -67,7 +64,7 @@ const pickerWrapperClass = computed(() => {
 })
 
 const pillarBetModalOpen = computed(() => {
-  if (gameStore.isZhupeng) return !gameStore.hasCurrentPillar
+  if (gameStore.isBuzhongDuozu) return !gameStore.hasCurrentPillar
   return !!gameStore.selectedPillarNumbers.length
 })
 
@@ -93,7 +90,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!gameStore.isPillarsContinuous) {
-    const index = gameStore.getFirstEmptyPillarIndex(ZHUPENG_PILLAR_COUNT)
+    const index = gameStore.getFirstEmptyPillarIndex(BUZHONG_DUOZU_PILLAR_COUNT)
     if (index < 0) return
     toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
       closeButton: h('img', { src: toastCloseIcon }),
@@ -211,7 +208,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div :class="pickerWrapperClass">
-    <MobileZhupengLikeNumberPickers />
+    <MobileBuzhongDuozuNumberPickers />
   </div>
 
   <MobileBetBottomSheet
@@ -232,7 +229,7 @@ onBeforeUnmount(() => {
   >
     <template #prepend-show>
       <div
-        v-if="gameStore.isZhupeng"
+        v-if="gameStore.isBuzhongDuozu"
         v-show="gameStore.hasCurrentPillar"
         class="flex items-center justify-between bg-[#494949] p-1.5"
       >
@@ -264,19 +261,7 @@ onBeforeUnmount(() => {
       {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
     </template>
 
-    <template #bet-number-list>
-      <div v-if="gameStore.isZhupeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
-      </div>
-      <div v-else-if="gameStore.isShuangxingLianzhupeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
-        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.zhu3xing')" />
-      </div>
-      <div v-else-if="gameStore.isShuanglianpeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
-        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.lian2xing')" />
-      </div>
-    </template>
+    <template #bet-number-list> </template>
 
     <template #bet-input-list>
       <div class="grid gap-2.5 p-2.5">

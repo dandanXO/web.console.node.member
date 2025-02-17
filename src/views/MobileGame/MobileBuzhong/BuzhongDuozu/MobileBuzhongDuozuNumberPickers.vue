@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { BUZHONG_DUOZU_PILLAR_COUNT } from '@/utils/constants'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
@@ -23,55 +23,11 @@ const gridCellsStyle = computed<StyleValue>(() => {
     class="flex flex-col gap-4 p-2.5"
   >
     <MobileXingpengPillarPicker
-      v-for="n in ZHUPENG_PILLAR_COUNT"
+      v-for="n in BUZHONG_DUOZU_PILLAR_COUNT"
       :key="n"
       clearable
       :index="n - 1"
       @click="gameStore.setCurrentPillarIndex(n - 1)"
-    />
-  </div>
-
-  <div
-    v-else-if="gameStore.isShuangxingLianzhupeng"
-    v-show="!gameStore.hasCurrentPillar"
-    class="flex h-full items-center gap-2.5 p-2.5"
-  >
-    <MobileXingpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="0"
-      :title="$t('xingpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(0)"
-    />
-    <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
-    <MobileXingpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="1"
-      :title="$t('xingpengPillarPicker.zhu3xing')"
-      @click="gameStore.setCurrentPillarIndex(1)"
-    />
-  </div>
-
-  <div
-    v-else-if="gameStore.isShuanglianpeng"
-    v-show="!gameStore.hasCurrentPillar"
-    class="flex h-full items-center gap-2.5 p-2.5"
-  >
-    <MobileXingpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="0"
-      :title="$t('xingpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(0)"
-    />
-    <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
-    <MobileXingpengPillarPicker
-      vertical
-      class="h-full flex-1"
-      :index="1"
-      :title="$t('xingpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(1)"
     />
   </div>
 

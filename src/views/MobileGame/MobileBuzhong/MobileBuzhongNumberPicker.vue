@@ -14,11 +14,10 @@ const props = defineProps<Props>()
 
 const gameStore = useGameStore()
 
-// TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const isSelected = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (gameStore.isBuzhongDuozu) {
     return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
@@ -26,11 +25,11 @@ const isSelected = computed<boolean>(() => {
 })
 
 const isLocked = computed<boolean>(() => {
-  return false // !gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
+  return false
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (gameStore.isBuzhongDuozu) {
     const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
     const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
     return hasPillarIndex && !isPillarNumber
@@ -75,7 +74,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (gameStore.isZhupengLike) {
+  if (gameStore.isBuzhongDuozu) {
     gameStore.togglePillarNumber(idx)
   } else {
     gameStore.toggleSelectedNumber(idx)

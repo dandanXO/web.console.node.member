@@ -14,8 +14,8 @@ import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
-import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
+import MobileBuzhongBetInput from '../MobileBuzhongBetInput.vue'
+import MobileBuzhongFuxuanNumberPickers from './MobileBuzhongFuxuanNumberPickers.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
 
@@ -170,7 +170,7 @@ onMounted(() => {
 
 <template>
   <div class="pb-24">
-    <MobileLianpengNumberPickers />
+    <MobileBuzhongFuxuanNumberPickers />
   </div>
 
   <MobileBetBottomSheet
@@ -178,16 +178,8 @@ onMounted(() => {
     @confirm="openBetBottomModal()"
   >
     <template #prepend-show>
-      <div class="flex items-center justify-between bg-[#494949] p-1.5">
-        <button
-          class="btn h-6 min-h-fit rounded-[100px] border-none px-[10px] py-[4px] text-[13px] font-[700] text-white"
-          :class="{ 'btn-primary': activeOdds === betType }"
-          @click="activeOdds = betType"
-          v-for="betType in activeBetTypes"
-          :key="betType"
-        >
-          {{ $t(`xingpengBetCountType.${betType}`) + $t('numberPicker.odds') }}
-        </button>
+      <div class="bg-[#494949] p-1.5 text-center font-[Arial] text-[13px] font-bold text-white">
+        一次最多選擇<span class="mx-1 text-main-400">8</span>個號碼
       </div>
     </template>
   </MobileBetBottomSheet>
@@ -222,7 +214,7 @@ onMounted(() => {
 
     <template #bet-input-list>
       <div class="grid gap-2.5 p-2.5">
-        <MobileXingpengBetInput
+        <MobileBuzhongBetInput
           :bet-type="betType"
           :focused="focusedBetType === betType"
           :class="{ 'border-b border-[#ECECEC]': idx < activeBetTypes.length - 1 }"
