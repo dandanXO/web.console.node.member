@@ -212,6 +212,8 @@ export const useGameStore = defineStore('game', () => {
 
   const taihaoBetAmount = ref(0)
 
+  const buzhongBetAmount = ref(0)
+
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
     () => route.params.gameId,
@@ -707,6 +709,7 @@ export const useGameStore = defineStore('game', () => {
   const resetNumberPickers = () => {
     clearNumberPickerBets()
     taihaoBetAmount.value = 0
+    buzhongBetAmount.value = 0
     selectedNumbersSet.value.clear()
   }
 
@@ -870,6 +873,7 @@ export const useGameStore = defineStore('game', () => {
     zhengmaBallIndex,
     currentBuzhongId,
     taihaoBetAmount,
+    buzhongBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
     isOddsGame,

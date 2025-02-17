@@ -7,6 +7,7 @@ import { useIsComponentActive } from '@/composables'
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
+import { padLeadingZero } from '@/utils/numbers'
 import BetActions from '@/components/BetActions'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
@@ -22,6 +23,7 @@ const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
+  gameStore.buzhongBetAmount = 0
 }
 
 const handleTestConfirmBet = () => {
@@ -60,7 +62,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="flex min-w-[200px] flex-col font-noto-sans-tc text-txt-base">
+  <div class="flex w-[250px] flex-col font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
@@ -70,7 +72,20 @@ onMounted(() => {
     </div>
 
     <!-- Inputs -->
-    <div class="flex flex-1 flex-col bg-white py-[10px]"></div>
+    <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
+      <div
+        class="rounded-[3px] bg-[#FFEDEE] text-center text-[13px] font-medium leading-[29px] text-txt-attention"
+      >
+        一次最多選擇8個號碼
+      </div>
+
+      <div class="flex flex-wrap px-[10px] py-[5px]">
+        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+          <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
+          <span v-if="index < gameStore.selectedNumbersSet.size - 1" class="mr-1">,</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Buttons -->
     <div
