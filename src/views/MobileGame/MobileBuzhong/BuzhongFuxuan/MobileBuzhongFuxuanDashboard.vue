@@ -57,7 +57,6 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
-    console.log(activeBetTypes.value)
     activeBetTypes.value.forEach((betType) =>
       gameStore.updateBuzhongBetAmount({
         play: betType,
@@ -79,7 +78,6 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
   gameStore.postCurrentBetsToWs({ isTest: true })
 }
 

@@ -5,6 +5,16 @@ import { useGameStore } from '@/stores'
 import { QuickSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 
+interface FeatureFlags {
+  lineSelect: boolean
+  tensSelect: boolean
+  onesSelect: boolean
+  zodiacSelect: boolean
+  quickSelect: boolean
+}
+
+const props = defineProps<{ featureFlagsOverride?: Partial<FeatureFlags> }>()
+
 const open = defineModel({ default: false })
 
 const gameStore = useGameStore()
@@ -21,6 +31,15 @@ const {
 const pickerRef = ref<HTMLElement | null>(null)
 
 const height = ref()
+
+const featureFlags = computed<FeatureFlags>(() => ({
+  lineSelect: false,
+  tensSelect: true,
+  onesSelect: true,
+  zodiacSelect: true,
+  quickSelect: true,
+  ...props.featureFlagsOverride,
+}))
 
 const tensCount = computed(() => {
   return gameStore.currentPlayId === 'TAIHAO' ? 10 : 5
@@ -86,10 +105,7 @@ onMounted(() => {
       ref="pickerRef"
       class="bg-[#E6E6E6] font-noto-sans-tc text-sm font-medium text-txt-card-base"
     >
-      <div
-        v-show="gameStore.currentPlayId === 'TAIHAO'"
-        class="flex items-center gap-2 px-1.5 py-1"
-      >
+      <div v-if="featureFlags.lineSelect" class="flex items-center gap-2 px-1.5 py-1">
         <div class="flex min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.lines') }}
         </div>
@@ -105,7 +121,8 @@ onMounted(() => {
           </div>
         </div>
       </div>
-      <div class="flex items-center gap-2 px-1.5 py-1">
+
+      <div v-if="featureFlags.tensSelect" class="flex items-center gap-2 px-1.5 py-1">
         <div class="flex min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.tensDigit') }}
         </div>
@@ -122,7 +139,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="flex items-center gap-2 px-1.5 py-1">
+      <div v-if="featureFlags.onesSelect" class="flex items-center gap-2 px-1.5 py-1">
         <div class="flex min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.onesDigit') }}
         </div>
@@ -139,7 +156,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <template v-if="gameStore.currentPlayId !== 'TAIHAO'">
+      <template v-if="featureFlags.zodiacSelect">
         <div class="flex items-center gap-2 px-1.5 py-1">
           <div class="flex min-w-11 items-center justify-center">
             {{ $t('mobileExpressPicker.zodiac') }}
@@ -157,7 +174,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="flex items-center gap-2 px-1.5 py-1">
+        <div v-if="featureFlags.quickSelect" class="flex items-center gap-2 px-1.5 py-1">
           <div class="flex min-w-11 items-center justify-center">
             {{ $t('mobileExpressPicker.express') }}
           </div>

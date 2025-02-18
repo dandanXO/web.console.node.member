@@ -163,7 +163,10 @@ onMounted(() => {
   <div class="pb-16">
     <MobileTaihaoNavbar v-model:express-picker-open="expressPickerOpen" />
 
-    <MobileExpressPicker v-model="expressPickerOpen" />
+    <MobileExpressPicker
+      :feature-flags-override="{ lineSelect: true, zodiacSelect: false, quickSelect: false }"
+      v-model="expressPickerOpen"
+    />
 
     <MobileTaihaoNumberPickers />
   </div>
