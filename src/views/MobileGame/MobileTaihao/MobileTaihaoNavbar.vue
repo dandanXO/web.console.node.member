@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
-const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
+import MobileExpressPicker from '../MobileExpressPicker.vue'
+
+const expressPickerOpen = ref(false)
 
 const selectedTab = ref('numbers')
 
@@ -41,4 +43,6 @@ watch(selectedTab, (newVal) => {
       </span>
     </a>
   </div>
+
+  <MobileExpressPicker v-model="expressPickerOpen" />
 </template>

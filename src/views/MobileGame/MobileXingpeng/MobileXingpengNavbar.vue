@@ -1,11 +1,17 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+
 import { useGameStore } from '@/stores'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 defineEmits(['openSubPlayPickerModal'])
 
-const expressPickerOpen = defineModel<boolean>('expressPickerOpen', { required: true })
-
 const gameStore = useGameStore()
+const expressPickerOpen = ref(false)
+
+const expressPickerShow = computed(() => {
+  return gameStore.isZhupengLike ? gameStore.hasCurrentPillar : true
+})
 </script>
 
 <template>
@@ -48,14 +54,14 @@ const gameStore = useGameStore()
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           expressPickerOpen,
       }"
-      @click="expressPickerOpen = true"
+      @click="expressPickerOpen = !expressPickerOpen"
     >
       <span>{{ $t('xingpengNav.express') }}</span>
-      <img
-        v-show="!expressPickerOpen"
-        class="mt-px h-4 w-4"
-        src="@/assets/images/expand-icon.svg"
-      />
+      <img class="mt-px h-4 w-4" src="@/assets/images/expand-icon.svg" />
     </a>
+  </div>
+
+  <div v-show="expressPickerShow">
+    <MobileExpressPicker v-model="expressPickerOpen" />
   </div>
 </template>
