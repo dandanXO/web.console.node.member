@@ -15,7 +15,6 @@ import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
-import MobileExpressPicker from '../MobileExpressPicker.vue'
 import MobileTaihaoNavbar from './MobileTaihaoNavbar.vue'
 import MobileTaihaoNumberPickers from './MobileTaihaoNumberPickers.vue'
 import MobileTaihaoBetInput from './MobileTaihaoBetInput.vue'
@@ -25,8 +24,6 @@ const toast = useToast()
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const { isComponentActive } = useIsComponentActive()
-
-const expressPickerOpen = ref(false)
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
@@ -161,10 +158,7 @@ onMounted(() => {
 
 <template>
   <div class="pb-16">
-    <MobileTaihaoNavbar v-model:express-picker-open="expressPickerOpen" />
-
-    <MobileExpressPicker v-model="expressPickerOpen" />
-
+    <MobileTaihaoNavbar />
     <MobileTaihaoNumberPickers />
   </div>
 
