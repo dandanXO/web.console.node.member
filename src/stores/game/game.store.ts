@@ -645,6 +645,7 @@ export const useGameStore = defineStore('game', () => {
           page,
           size,
           status,
+          fields: 'game|span|slips',
         },
       },
     })
