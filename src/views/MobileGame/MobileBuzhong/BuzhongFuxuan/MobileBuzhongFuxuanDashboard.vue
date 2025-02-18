@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
+import { ErrorCode, type Order, type SocketResponseData, type BuzhongSubPlayType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -17,7 +17,7 @@ import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileBuzhongBetInput from '../MobileBuzhongBetInput.vue'
 import MobileBuzhongFuxuanNumberPickers from './MobileBuzhongFuxuanNumberPickers.vue'
 
-const activeBetTypes: XingpengBetCountType[] = ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
+const activeBetTypes = computed<BuzhongSubPlayType[]>(() => [gameStore.currentBuzhongId])
 
 const { t } = useI18n()
 
@@ -39,28 +39,27 @@ const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
 
-const activeOdds = ref<XingpengBetCountType>('XINGPENG2')
-
-const focusedBetType = ref<XingpengBetCountType>()
+const focusedBetType = ref<BuzhongSubPlayType>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return gameStore.buzhongAmountBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
-const focusBetType = (betType?: XingpengBetCountType) => {
+const focusBetType = (betType?: BuzhongSubPlayType) => {
   focusedBetType.value = betType
 }
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateXingpengBetAmount({
+    gameStore.updateBuzhongBetAmount({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
-    activeBetTypes.forEach((betType) =>
-      gameStore.updateXingpengBetAmount({
+    console.log(activeBetTypes.value)
+    activeBetTypes.value.forEach((betType) =>
+      gameStore.updateBuzhongBetAmount({
         play: betType,
         amount: Number(value),
       }),
@@ -70,11 +69,11 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
-  focusBetType(activeBetTypes[0])
+  focusBetType(activeBetTypes.value[0])
 }
 
 const clearBetBottomModal = () => {
-  gameStore.xingpengAmountBetsMap.clear()
+  gameStore.buzhongAmountBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
@@ -164,7 +163,7 @@ const bindEvents = () => {
 onMounted(() => {
   bindEvents()
   gameStore.clearSelectedNumbers()
-  gameStore.xingpengAmountBetsMap.clear()
+  gameStore.buzhongAmountBetsMap.clear()
 })
 </script>
 
@@ -196,7 +195,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`buzhongSubPlay.${gameStore.currentBuzhongId}`) }}
     </template>
 
     <template #bet-number-list>
@@ -252,7 +251,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`buzhongSubPlay.${gameStore.currentBuzhongId}`) }}
     </template>
   </MobileBetConfirmModal>
 

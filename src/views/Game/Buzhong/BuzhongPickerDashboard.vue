@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { buzhongSubPlay } from '@/utils/constants'
+import { buzhongSubPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
@@ -26,7 +26,7 @@ const handleTestConfirmBet = () => {
 }
 
 // TODO: refactor tabs component
-const buzhongTabs = buzhongSubPlay.map((play, index) => ({
+const buzhongTabs = buzhongSubPlays.map((play, index) => ({
   id: index,
   title: t(`buzhongSubPlay.${play}`),
   value: play,

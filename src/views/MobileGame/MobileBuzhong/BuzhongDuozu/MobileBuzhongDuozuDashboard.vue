@@ -15,7 +15,6 @@ import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileXingpengPillarNumberList from '../MobileXingpengPillarNumberList.vue'
 import MobileBuzhongDuozuNumberPickers from './MobileBuzhongDuozuNumberPickers.vue'
 
 const { t } = useI18n()
@@ -35,8 +34,6 @@ const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
 const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
 const betBottomModalOpen = ref(false)
-
-const activeOdds = ref<XingpengBetCountType>('XINGPENG2')
 
 const focusedBetType = ref<XingpengBetCountType>()
 
@@ -226,25 +223,7 @@ onBeforeUnmount(() => {
     :confirm-text="$t('mobileSheet.confirmToAddPillar')"
     @clear="gameStore.clearPillarNumbers()"
     @confirm="gameStore.resetCurrentPillarIndex()"
-  >
-    <template #prepend-show>
-      <div
-        v-if="gameStore.isBuzhongDuozu"
-        v-show="gameStore.hasCurrentPillar"
-        class="flex items-center justify-between bg-[#494949] p-1.5"
-      >
-        <button
-          class="btn h-6 min-h-fit rounded-[100px] border-none px-[10px] py-[4px] text-[13px] font-[700] text-white"
-          :class="{ 'btn-primary': activeOdds === betType }"
-          @click="activeOdds = betType"
-          v-for="betType in activeBetTypes"
-          :key="betType"
-        >
-          {{ $t(`xingpengBetCountType.${betType}`) + $t('numberPicker.odds') }}
-        </button>
-      </div>
-    </template>
-  </MobileBetBottomSheet>
+  />
 
   <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal

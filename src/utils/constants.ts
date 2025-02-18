@@ -85,7 +85,7 @@ export const xingpengPlays: XingpengPlayType[] = [
 
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
-export const buzhongSubPlay: BuzhongSubPlayType[] = [
+export const buzhongSubPlays: BuzhongSubPlayType[] = [
   '5BUZHONG',
   '6BUZHONG',
   '7BUZHONG',

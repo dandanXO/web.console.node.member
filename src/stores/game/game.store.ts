@@ -40,6 +40,7 @@ import {
   useTiandipengNavId,
   useTiandipengBetAmounts,
   useTiandipengStepPlayDataMap,
+  useBuzhongBetAmounts,
 } from '@/composables'
 
 interface TestBetConfirmSlipInfo {
@@ -193,6 +194,13 @@ export const useGameStore = defineStore('game', () => {
     incrementTiandipengBetAmount,
     resetTiandipengBetAmounts,
   } = useTiandipengBetAmounts()
+
+  const {
+    buzhongAmountBetsMap,
+    updateBuzhongBetAmount,
+    incrementBuzhongBetAmount,
+    resetBuzhongBetAmounts,
+  } = useBuzhongBetAmounts()
 
   const {
     currentPillarIndex,
@@ -884,6 +892,7 @@ export const useGameStore = defineStore('game', () => {
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
     tiandipengAmountBetsMap,
+    buzhongAmountBetsMap,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -938,6 +947,9 @@ export const useGameStore = defineStore('game', () => {
     updateTiandipengBetAmount,
     incrementTiandipengBetAmount,
     resetTiandipengBetAmounts,
+    updateBuzhongBetAmount,
+    incrementBuzhongBetAmount,
+    resetBuzhongBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,
