@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { ref, watch, watchEffect } from 'vue'
+import { ref, computed, watch, watchEffect, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
-import { SpanStatus } from '@/types'
+import { SpanStatus, type CategorizedItem } from '@/types'
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 
-import CollapsibleSlips from './CollapsibleSlips.vue'
-
+import InstantOrders from './InstantOrders.vue'
+import CategorizedOrders from './CategorizedOrders.vue'
 const gameStore = useGameStore()
 const { t } = useI18n()
 
@@ -18,6 +18,9 @@ const total = ref(50) // 之後要串接WS
 const activeOrderTab = ref('instantOrders')
 const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
+const currentDetail = ref<CategorizedItem | null>(null)
+
+const isShowingDetail = computed(() => currentDetail.value !== null)
 
 watchEffect(() => {
   if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
@@ -39,10 +42,6 @@ const ordersTabs = [
   {
     label: t('gameOrders.categorizedOrders'),
     value: 'categorizedOrders',
-  },
-  {
-    label: t('gameOrders.historyOrders'),
-    value: 'historyOrders',
   },
 ]
 
@@ -96,18 +95,29 @@ const handlePageChange = (page: number) => {
   console.log('page changed to:', page)
 }
 
+const handleRefresh = () => {
+  console.log('refresh event here...')
+}
+
 watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
+})
+
+watch(activeOrderTab, (newVal: string) => {
+  if (newVal === 'instantOrders') {
+    currentDetail.value = null
+  }
+})
+
+onMounted(() => {
+  gameStore.getGamesFromWs()
 })
 </script>
 
 <template>
-  <BoundedContentCard class="pt-[20px]">
+  <BoundedContentCard class="w-full max-w-[1400px] pt-[20px]">
     <template #header>
-      <div class="font-[Montserrat] text-[14px] text-white">
-        {{ t('gameOrders.title') }}
-      </div>
-      <div class="flex items-center gap-[8px]">
+      <template v-if="!isShowingDetail">
         <div class="result-tabs tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
           <button
             v-for="tab in ordersTabs"
@@ -120,171 +130,121 @@ watch(currentPage, (newVal: number) => {
             {{ tab.label }}
           </button>
         </div>
-      </div>
-      <div class="flex items-center gap-[8px]">
-        <div
-          v-if="statusTabs && statusTabs.length > 0"
-          class="result-tabs tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
-          role="tablist"
-        >
+        <div class="flex items-center gap-[8px]">
+          <div class="mr-[8px] font-noto-sans-tc text-[13px] font-[500] text-white">
+            {{ $t('gameOrders.game') }}
+          </div>
+          <div class="dropdown dropdown-end h-[30px]">
+            <label
+              tabindex="0"
+              role="button"
+              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+            >
+              <span class="min-w-[50px] text-left font-normal">
+                {{ $t(`games.${gameStore.currentGameInfo?.id}`) }}
+              </span>
+              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+            </label>
+            <ul
+              tabindex="0"
+              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+            >
+              <li v-for="game in gameStore.gameInfoList" :key="game.id">
+                <a @click="gameStore.currentGameId = game.id">
+                  {{ game.name }}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <template v-if="activeOrderTab === 'instantOrders'">
+            <div class="mx-[8px] h-[17px] w-[2px] bg-[#C0C0C0]"></div>
+
+            <div
+              v-if="statusTabs && statusTabs.length > 0"
+              class="result-tabs tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
+              role="tablist"
+            >
+              <button
+                v-for="tab in statusTabs"
+                :key="tab.value"
+                role="tab"
+                class="tab h-full min-w-[85px] text-[13px] font-[400]"
+                :class="{ 'tab-active': activeStatusTab === tab.value }"
+                @click="() => handleClickStatusTab(tab)"
+              >
+                {{ tab.label }}
+              </button>
+            </div>
+            <div class="dropdown dropdown-end h-[30px]">
+              <label
+                tabindex="0"
+                role="button"
+                class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+              >
+                <span class="min-w-[50px] text-left font-normal">
+                  {{ pageSize }}{{ t('gameOrders.pageSize') }}
+                </span>
+                <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+              </label>
+              <ul
+                tabindex="0"
+                class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+              >
+                <li v-for="option in pageSizeOptions" :key="option">
+                  <a @click="handleChangePageSize(option)">
+                    {{ option }}{{ t('gameOrders.pageSize') }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </template>
+
           <button
-            v-for="tab in statusTabs"
-            :key="tab.value"
-            role="tab"
-            class="tab h-full min-w-[85px] text-[13px] font-[400]"
-            :class="{ 'tab-active': activeStatusTab === tab.value }"
-            @click="() => handleClickStatusTab(tab)"
+            @click="handleClickFilter"
+            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 font-[Montserrat] text-[13px] font-[700] text-white hover:bg-main-900"
           >
-            {{ tab.label }}
+            {{ t('gameOrders.filter') }}
           </button>
         </div>
-        <div class="dropdown dropdown-end h-[30px]">
-          <label
-            tabindex="0"
-            role="button"
-            class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
-          >
-            <span class="min-w-[50px] text-left font-normal">
-              {{ pageSize }}{{ t('gameOrders.pageSize') }}
-            </span>
-            <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
-          </label>
-          <ul
-            tabindex="0"
-            class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
-          >
-            <li v-for="option in pageSizeOptions" :key="option">
-              <a @click="handleChangePageSize(option)">
-                {{ option }}{{ t('gameOrders.pageSize') }}
-              </a>
-            </li>
-          </ul>
+      </template>
+      <template v-else>
+        <div class="font-[Montserrat] text-[14px] text-white">
+          {{ t('gameOrders.title') }}
         </div>
-
-        <button
-          @click="handleClickFilter"
-          class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
-        >
-          {{ t('gameOrders.filter') }}
-        </button>
-      </div>
-    </template>
-
-    <div class="flex-col">
-      <div class="bg-white p-0">
-        <table class="table table-sm">
-          <thead>
-            <tr class="border-none bg-bw-100">
-              <th>
-                <!-- Order -->
-              </th>
-              <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameOrders.betInfo') }}
-              </th>
-              <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameOrders.betContent') }}
-              </th>
-              <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameOrders.betAmount') }}
-              </th>
-              <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameOrders.balanceAfterBet') }}
-              </th>
-              <th class="text-[13px] font-[500] text-txt-tit">
-                {{ $t('gameOrders.potentialWin') }}
-              </th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameOrders.result') }}</th>
-              <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameOrders.return') }}</th>
-              <th>
-                <!-- Delete button -->
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="(item, index) in gameStore.gameOrders"
-              :key="item.id"
-              class="border-bw-100 hover:bg-txt-attention-lightest"
+        <div class="flex items-center gap-[8px]">
+          <button
+            @click="handleRefresh"
+            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 font-[Montserrat] text-[13px] font-[700] text-white hover:bg-main-900"
+          >
+            {{ t('gameOrders.refresh') }}
+          </button>
+          <button
+            @click="currentDetail = null"
+            class="btn flex h-[30px] min-h-0 items-center justify-center rounded-[3px] border-none bg-wave-blue hover:bg-[#5690E9]"
+          >
+            <img src="@/assets/images/go-back.svg" alt="go-back" class="h-[16px] w-[16px]" />
+            <span class="font-[Montserrat] text-[13px] font-[700] text-white">
+              {{ t('gameOrders.goBack') }}</span
             >
-              <th class="w-[60px]">{{ index + 1 }}</th>
-
-              <!-- 注單訊息 -->
-              <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
-              <th class="w-[260px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-tit">
-                <div>{{ $t('gameOrders.bet') }}: 08-26 14:26:46</div>
-                <div>
-                  {{ $t('gameOrders.payout') }}:
-                  <span
-                    :class="
-                      item.status !== SpanStatus.closedAndRedeemed
-                        ? 'text-wave-red'
-                        : 'text-wave-blue'
-                    "
-                  >
-                    {{
-                      item.status !== SpanStatus.closedAndRedeemed
-                        ? $t('gameOrders.unsettled')
-                        : $t('gameOrders.settled')
-                    }}
-                  </span>
-                </div>
-                <div>{{ $t('gameOrders.orderNumber') }}: {{ item.id }}</div>
-              </th>
-
-              <!-- 投注內容 -->
-              <th class="w-[290px] text-[13px] font-[500] text-txt-tit">
-                <template v-if="item.slips.length > 0">
-                  <!-- TODO: Change to game name after Sean update WS -->
-                  <div class="font-[700]">{{ item.game_id }}</div>
-
-                  <div>{{ $t(`play.${item.slips[0].play_id}`) }}</div>
-
-                  <CollapsibleSlips :order="item" />
-                </template>
-              </th>
-              <th class="w-[150px] text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
-              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">725.38</th>
-              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">4465.00</th>
-              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">0.00</th>
-              <th class="w-[150px] text-[13px] font-[500] text-txt-tit">0.00</th>
-              <th>
-                <div class="delete-icon h-[18px] w-[18px] cursor-pointer"></div>
-              </th>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- TODO: Tune table style -->
-      <!-- Footer Section -->
-      <div class="flex w-full items-center bg-main-300 py-[5px]">
-        <table class="table table-sm">
-          <tfoot>
-            <tr>
-              <th class="w-[60px]">
-                <!-- Blank for order -->
-              </th>
-              <th class="w-[260px]">
-                <!-- Blank for 注單訊息 -->
-              </th>
-              <th class="w-[290px] text-right text-[13px] font-[700] text-txt-tit">合計</th>
-
-              <th class="w-[150px] text-[13px] font-[700] text-wave-blue">35</th>
-              <th class="w-[150px] text-[13px] font-[700] text-txt-base">6757.00</th>
-              <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
-              <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
-              <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
-              <th>
-                <!-- Blank for delete button -->
-              </th>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </div>
+          </button>
+        </div>
+      </template>
+    </template>
+    <InstantOrders v-if="activeOrderTab === 'instantOrders'" />
+    <CategorizedOrders
+      v-if="activeOrderTab === 'categorizedOrders'"
+      v-model:currentDetail="currentDetail"
+    />
 
     <template #footer>
-      <TablePagination v-model:currentPage="currentPage" :pageSize="pageSize" :totalCount="total" />
+      <TablePagination
+        v-if="activeOrderTab === 'instantOrders'"
+        v-model:currentPage="currentPage"
+        :pageSize="pageSize"
+        :totalCount="total"
+      />
+      <div v-else class="flex h-[45px] w-full items-center"></div>
     </template>
   </BoundedContentCard>
 </template>

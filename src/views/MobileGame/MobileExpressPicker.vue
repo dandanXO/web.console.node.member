@@ -93,7 +93,9 @@ const handleAddQuickSelection = (type: QuickSelectionType) => {
 onMounted(() => {
   if (!pickerRef.value) return
   pickerRef.value.style.display = 'block'
-  height.value = pickerRef.value.offsetHeight + 'px'
+  const realHeight = pickerRef.value.offsetHeight
+  const defaultHeight = 360 // ISSUE: 有些 picker 一開始抓不到高度，如天碰
+  height.value = (realHeight || defaultHeight) + 'px'
   pickerRef.value.style.display = 'none'
 })
 </script>
