@@ -238,32 +238,23 @@ export const useGameStore = defineStore('game', () => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
+    // 當前玩法的盤面資料 (全用戶組)
     const playData =
       data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE'>]
-    if (!playData || !('CF0' in playData)) return
+    if (!playData) return
 
     playControlRenderOptionMap.value.clear()
 
-    Object.entries(playData.CF0.number).forEach(([key, value]) => {
-      playControlRenderOptionMap.value.set(key, {
-        number: key,
-        enabled: value.enabled,
-        amount: value.amount,
-      })
-    })
-
-    const controlModeData =
+    // 當前用戶組的玩法盤面資料
+    const userPlayData =
       playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
         .number
-    if (controlModeData) {
-      Object.entries(controlModeData).forEach(([key, value]) => {
-        const existingData = playControlRenderOptionMap.value.get(key)
-        if (existingData) {
-          playControlRenderOptionMap.value.set(key, {
-            ...existingData,
-            ...value,
-          })
-        }
+    if (userPlayData) {
+      Object.entries(userPlayData).forEach(([key, value]) => {
+        playControlRenderOptionMap.value.set(key, {
+          ...value,
+          number: key,
+        })
       })
     }
   }
