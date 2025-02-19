@@ -65,7 +65,7 @@ const handleToggleNumber = (idx: number) => {
 <template>
   <MobileNumberPicker
     :rate="rate"
-    :locked="!isNumberEnabled"
+    :disabled="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"
