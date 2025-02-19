@@ -1,8 +1,4 @@
-import type {
-  PlayControlRetainOption,
-  PlayControlRewardOption,
-  PlayControlSummaryOption,
-} from './common'
+import type { PlayControlCommonOption } from './common'
 import type { ControlMode, ControlType, ControlUserGroup } from '../user'
 
 export interface QiuseStepPlaySerialData<T> {
@@ -28,8 +24,7 @@ export type QiuseStepPlayData = {
       [key in QiuseIndex]: {
         set: {
           [symbol: string]: {
-            enabled: boolean
-            line: boolean
+            linked: boolean
           }
         }
       }
@@ -42,12 +37,7 @@ export type QiuseStepPlayData = {
         serial: {
           [key in QiuseIndex]: {
             set: {
-              [symbol: string]: {
-                reward_rate?: PlayControlRewardOption
-                retain_rate?: PlayControlRetainOption
-                summary: PlayControlSummaryOption
-                stair: any
-              }
+              [symbol: string]: PlayControlCommonOption
             }
           }
         }
