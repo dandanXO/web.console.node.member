@@ -19,7 +19,7 @@ const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() =>
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 
 const isNumberEnabled = computed<boolean>(() => {
-  return !gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
+  return !!gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
 })
 
 // TODO: 從後端取得被特殊標記的球號
@@ -54,7 +54,7 @@ const ballClass = computed(() => {
 })
 
 const rateClass = computed(() => {
-  return [rateTextColor.value, { '!bg-txt-attention-disable ': isNumberEnabled.value }]
+  return [rateTextColor.value, { '!bg-txt-attention-disable ': !isNumberEnabled.value }]
 })
 
 const handleToggleNumber = (idx: number) => {
@@ -65,7 +65,7 @@ const handleToggleNumber = (idx: number) => {
 <template>
   <MobileNumberPicker
     :rate="rate"
-    :locked="isNumberEnabled"
+    :locked="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"

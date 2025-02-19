@@ -38,7 +38,7 @@ const isSelected = computed<boolean>(() => {
 })
 
 const isNumberEnabled = computed<boolean>(() => {
-  return false
+  return true
   // TODO: SL-542
   // return !isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
 })

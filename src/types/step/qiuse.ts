@@ -24,7 +24,7 @@ export type QiuseStepPlayData = {
       [key in QiuseIndex]: {
         set: {
           [symbol: string]: {
-            linked: boolean
+            linked: boolean // 是否連動控盤換算
           }
         }
       }
