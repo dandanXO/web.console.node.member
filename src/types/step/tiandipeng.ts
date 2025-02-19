@@ -1,8 +1,8 @@
 import type { ControlMode, ControlType, ControlUserGroup } from '../user'
 import type {
   PlayControlRetainOption,
-  PlayControlRewardOption,
   PlayControlSummaryOption,
+  PlayControlCommonOption,
 } from './common'
 
 // TODO: 待後端更新
@@ -10,8 +10,7 @@ export type TiandipengStepPlayData = {
   CF0: {
     number: {
       [key: string]: {
-        enabled: boolean
-        line: boolean
+        linked: boolean // 是否連動控盤換算
       }
     }
   }
@@ -19,10 +18,7 @@ export type TiandipengStepPlayData = {
     [key in ControlType]: {
       [ControlUserGroup.main]: {
         number: {
-          [key: string]: {
-            retain_rate: PlayControlRetainOption
-            summary: PlayControlSummaryOption
-          }
+          [key: string]: PlayControlCommonOption
         }
         set: Array<{
           [key: string]: {
@@ -43,10 +39,7 @@ export type TiandipengStepPlayData = {
     [key in ControlType]: {
       [ControlUserGroup.main]: {
         number: {
-          [key: string]: {
-            reward_rate: PlayControlRewardOption
-            summary: PlayControlSummaryOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
       [ControlUserGroup.sub]: undefined
