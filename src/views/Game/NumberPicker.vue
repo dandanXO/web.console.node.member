@@ -97,7 +97,7 @@ const betUnits = computed(() => {
 
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
 
-const isLocked = computed<boolean>(() => {
+const isNumberEnabled = computed<boolean>(() => {
   if (currentPlayId.value === 'ZHENGMA')
     return !isZhengmaNumberEnabled(zhengmaBallIndex.value, paddedNumber.value)
   return !playControlRenderOptionMap.value.get(paddedNumber.value)?.enabled
@@ -116,7 +116,7 @@ const color = computed<string>(() => {
 })
 
 const containerBgColor = computed(() => {
-  if (isLocked.value) {
+  if (isNumberEnabled.value) {
     return 'bg-txt-attention-disable'
   } else if (isSelected.value) {
     return 'bg-txt-attention-light'
@@ -160,7 +160,7 @@ const handleChipClick = (chip: number) => {
     <!-- 球號 -->
     <div
       class="flex cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
-      :class="isLocked ? 'pointer-events-none' : ''"
+      :class="isNumberEnabled ? 'pointer-events-none' : ''"
       @click="handleToggleNumber(number)"
     >
       <div
@@ -208,7 +208,7 @@ const handleChipClick = (chip: number) => {
             :min="minBetUnits"
             :max="maxBetUnits"
             :step="minBetUnits"
-            :disabled="isLocked"
+            :disabled="isNumberEnabled"
           />
           <ChipSelector
             :chips="TEMP_CHIPS"

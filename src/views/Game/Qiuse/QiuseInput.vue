@@ -31,8 +31,8 @@ const currentBetType = ref<QiuseTypes>(QiuseTypes.single)
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 
-const isLocked = computed<boolean>(
-  () => false, // TODO: 先預設為 false, 後續需改為根據 playControlRenderOptionMap 判斷
+const isSymbolEnabled = computed<boolean>(
+  () => false, // TODO: 先預設為 false, 後續需改為根據 qiuseStepPlayData 判斷 (SL-541)
 )
 
 const betUnits = computed(() => (betType: QiuseTypes) => {
@@ -75,7 +75,7 @@ const handleChipClick = (chip: number) => {
       :min="minBetUnits"
       :max="maxBetUnits"
       :step="minBetUnits"
-      :disabled="isLocked"
+      :disabled="isSymbolEnabled"
       :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
       type="number"
       ref="inputRef"

@@ -15,8 +15,9 @@ const gameStore = useGameStore()
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 const { paddedNumber, rate } = useNumberRateObject(computed(() => props.number))
 
-const isLocked = computed<boolean>(() => {
-  return false // TODO: waiting for ws integration
+const isNumberEnabled = computed<boolean>(() => {
+  // TODO: 從 render option 取得
+  return false
 })
 
 // TODO: 從後端取得被特殊標記的球號
@@ -31,7 +32,7 @@ const ballClass = computed(() => {
 })
 
 const rateClass = computed(() => {
-  return ['text-wave-blue', { '!bg-txt-attention-disable ': isLocked.value }]
+  return ['text-wave-blue', { '!bg-txt-attention-disable ': isNumberEnabled.value }]
 })
 
 const handleToggleNumber = (index: number) => {
@@ -41,7 +42,10 @@ const handleToggleNumber = (index: number) => {
 
 <template>
   <!-- TODO: rate 等待 ws 整合 -->
-  <div class="relative flex h-[56px] w-[63px] pt-4" :class="{ 'pointer-events-none': isLocked }">
+  <div
+    class="relative flex h-[56px] w-[63px] pt-4"
+    :class="{ 'pointer-events-none': isNumberEnabled }"
+  >
     <div
       class="absolute left-1/2 flex h-[33px] w-[35px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[20px] font-black shadow-[0_0_4px_0_#00000040]"
       :class="ballClass"
