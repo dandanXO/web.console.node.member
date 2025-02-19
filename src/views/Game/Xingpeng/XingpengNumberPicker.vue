@@ -37,9 +37,10 @@ const isSelected = computed<boolean>(() => {
   }
 })
 
-const isLocked = computed<boolean>(() => {
+const isNumberEnabled = computed<boolean>(() => {
   return false
-  // !playControlRenderOptionMap.value.get(padLeadingZero(props.number, 2))?.enabled
+  // TODO: SL-542
+  // return isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
@@ -64,7 +65,7 @@ const color = computed<string>(() => {
 })
 
 const containerBgColor = computed(() => {
-  if (isLocked.value) {
+  if (!isNumberEnabled.value) {
     return 'bg-txt-attention-disable'
   } else if (isDisabled.value) {
     return 'bg-[#5F5F5F4D]'
@@ -105,8 +106,8 @@ const handleToggleNumber = (idx: number) => {
     <div
       class="flex w-full cursor-pointer items-center justify-center self-stretch p-1"
       :class="{
-        'pointer-events-none': isLocked || isDisabled,
-        'group-hover:bg-txt-attention-normal': !isLocked && !isDisabled,
+        'pointer-events-none': !isNumberEnabled || isDisabled,
+        'group-hover:bg-txt-attention-normal': isNumberEnabled && !isDisabled,
       }"
       @click="handleToggleNumber(number)"
     >
