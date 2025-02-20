@@ -64,7 +64,13 @@ defineExpose({ showModal, close })
           :key="info.number"
           class="flex items-center gap-[5px] p-[5px]"
         >
-          <span class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
+          <span
+            v-if="['TAIHAO', 'TEWEI3'].includes(slip.play_id)"
+            class="text-[15px] font-[700] text-wave-blue"
+          >
+            {{ info.symbol }}
+          </span>
+          <span v-else class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
           <span>@</span>
           <span class="text-[15px] font-[400] text-wave-red">{{ info.reward_rate }}</span>
           <span class="text-[14px] font-[700] text-txt-base">${{ info.amount }}</span>
