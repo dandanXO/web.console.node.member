@@ -420,6 +420,14 @@ export const useGameStore = defineStore('game', () => {
     return orders.reduce((total, order) => total + order.slips.length, 0)
   }
 
+  const updateCurrentGame = (game: GameInfo) => {
+    currentGameInfo.value = game
+
+    if (game.data?.numbers.length) {
+      currentGameNumbersCount.value = game.data.numbers.length
+    }
+  }
+
   const bindEvents = () => {
     // WS: 00.02
     socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -447,20 +455,14 @@ export const useGameStore = defineStore('game', () => {
     // WS: 02.04
     socketStore.on('RSP.GET.game', (data: SocketResponseData<{ game: GameInfo }>) => {
       if (data.err === ErrorCode.success) {
-        if (data.msg.game.data?.numbers.length) {
-          currentGameInfo.value = data.msg.game
-          currentGameNumbersCount.value = data.msg.game.data?.numbers.length
-        }
+        updateCurrentGame(data.msg.game)
       }
     })
 
     // WS: 02.04
     socketStore.on('PUSH.game', (data: SocketResponseData<{ game: GameInfo }>) => {
       if (data.err === ErrorCode.success) {
-        if (data.msg.game.data?.numbers.length) {
-          currentGameInfo.value = data.msg.game
-          currentGameNumbersCount.value = data.msg.game.data?.numbers.length
-        }
+        updateCurrentGame(data.msg.game)
       }
     })
 
