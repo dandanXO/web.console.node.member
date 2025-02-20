@@ -428,6 +428,31 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const handleTestBetResponse = (playId: MainPlayType, err: number, orders: Order[]) => {
+    if (isErrorCodeWithinSeries(err, ErrorCode.bet)) {
+      if (playId === 'QIUSE') {
+        qiuseTestBetErrors.value = getQiuseTestBetErrors(orders)
+      } else {
+        testBetErrors.value = getTestBetErrors(orders)
+      }
+      return
+    }
+
+    if (err === ErrorCode.success) {
+      testBetConfirmSlips.value = getTestBetConfirmSlips(orders)
+      testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(orders)
+      testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(orders)
+      return
+    }
+  }
+
+  const handleRealBetResponse = (err: number) => {
+    if (err === ErrorCode.success) {
+      clearBets()
+      clearQiuseBets()
+    }
+  }
+
   const bindEvents = () => {
     // WS: 00.02
     socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -471,22 +496,9 @@ export const useGameStore = defineStore('game', () => {
       'RSP.POST.bet',
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
-          if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            if (currentPlayId.value === 'QIUSE') {
-              qiuseTestBetErrors.value = getQiuseTestBetErrors(data.msg.orders)
-            } else {
-              testBetErrors.value = getTestBetErrors(data.msg.orders)
-            }
-          } else if (data.err === ErrorCode.success) {
-            testBetConfirmSlips.value = getTestBetConfirmSlips(data.msg.orders)
-            testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(data.msg.orders)
-            testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(data.msg.orders)
-          }
+          handleTestBetResponse(currentPlayId.value, data.err, data.msg.orders)
         } else {
-          if (data.err === ErrorCode.success) {
-            clearBets()
-            clearQiuseBets()
-          }
+          handleRealBetResponse(data.err)
         }
       },
     )
