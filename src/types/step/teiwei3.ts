@@ -1,9 +1,5 @@
 import type { ControlMode, ControlType, ControlUserGroup } from '../user'
-import type {
-  PlayControlRetainOption,
-  PlayControlRewardOption,
-  PlayControlSetOption,
-} from './common'
+import type { PlayControlSetOption, PlayControlCommonOption } from './common'
 
 export type Tewei3StepPlayData = {
   CF0: {
@@ -15,9 +11,7 @@ export type Tewei3StepPlayData = {
     [key in ControlType]: {
       [ControlUserGroup.main]: {
         set: {
-          [key: string]: {
-            retain_rate: PlayControlRetainOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
       [ControlUserGroup.sub]: undefined
@@ -27,9 +21,7 @@ export type Tewei3StepPlayData = {
     [key in ControlType]: {
       [ControlUserGroup.main]: {
         set: {
-          [key: string]: {
-            retain_rate: PlayControlRewardOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
       [ControlUserGroup.sub]: undefined

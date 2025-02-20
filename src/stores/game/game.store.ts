@@ -249,7 +249,6 @@ export const useGameStore = defineStore('game', () => {
     Object.entries(playData.CF0.set).forEach(([key, value]) => {
       playControlSetRenderOptionMap.value.set(key, {
         number: key,
-        enabled: value.enabled,
         linked: value.linked,
       })
     })

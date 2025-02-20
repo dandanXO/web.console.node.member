@@ -20,7 +20,6 @@ export interface PlayControlCommonOption {
 
 /* 組數用: ex 台號, 特尾三 */
 export interface PlayControlSetOption {
-  enabled: boolean // true: 啟用, false: 停用 (封號)
   linked: boolean
 }
 
