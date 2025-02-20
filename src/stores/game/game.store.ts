@@ -318,6 +318,10 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const updateGameOrders = (orders: Order[]) => {
+    gameOrders.value = getGameOrders(orders)
+  }
+
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
     const errorMap = new Map<number, string[]>()
 
@@ -534,7 +538,7 @@ export const useGameStore = defineStore('game', () => {
     // WS: 05.01
     socketStore.on('RSP.GET.game.span.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
       if (data.err === ErrorCode.success) {
-        gameOrders.value = getGameOrders(data.msg.orders)
+        updateGameOrders(data.msg.orders)
       }
     })
   }
