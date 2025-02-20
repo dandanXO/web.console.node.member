@@ -64,6 +64,11 @@ interface CreateOrderParams {
   playId: DetailPlayType
 }
 
+interface TestBetError {
+  code: number
+  numbers: string[]
+}
+
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
@@ -77,7 +82,7 @@ export const useGameStore = defineStore('game', () => {
   const qiuseBetsMap = ref(new Map<string, number>())
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
-  const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
+  const testBetErrors = ref<TestBetError[]>([])
   const qiuseTestBetErrors = ref<
     { code: number; errorInfo: { number: string; symbol: string }[] }[]
   >([])
@@ -296,8 +301,8 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const setGameOrders = (orders: Order[]) => {
-    gameOrders.value = orders.map((order) => {
+  const getGameOrders = (orders: Order[]): Order[] => {
+    return orders.map((order) => {
       try {
         const parsedData = JSON.parse(order.data || '{}')
         return {
@@ -313,7 +318,7 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const generateTestBetErrors = (orders: Order[]) => {
+  const getTestBetErrors = (orders: Order[]): TestBetError[] => {
     const errorMap = new Map<number, string[]>()
 
     orders.forEach((order) => {
@@ -327,13 +332,13 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    testBetErrors.value = Array.from(errorMap.entries()).map(([code, numbers]) => ({
+    return Array.from(errorMap.entries()).map(([code, numbers]) => ({
       code,
       numbers: numbers.sort(),
     }))
   }
 
-  const generateQiuseTestBetErrors = (orders: Order[]) => {
+  const getQiuseTestBetErrors = (orders: Order[]) => {
     const errorMap = new Map<number, { number: string; symbol: string }[]>()
 
     orders.forEach((order) => {
@@ -350,13 +355,13 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    qiuseTestBetErrors.value = Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
+    return Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
       code,
       errorInfo: errorInfo.sort(),
     }))
   }
 
-  const generateTestBetConfirmSlips = (orders: Order[]) => {
+  const getTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {
     const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
     orders.forEach((order) => {
@@ -392,7 +397,7 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
+    return Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
       play_id,
       slipInfo: slipInfo.sort((a, b) => {
         if (currentPlayId.value !== 'QIUSE') {
@@ -404,15 +409,15 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
-  const generateTestBetConfirmTotalAmount = (orders: Order[]) => {
-    testBetConfirmTotalAmount.value = orders.reduce(
+  const getTestBetConfirmTotalAmount = (orders: Order[]): string => {
+    return orders.reduce(
       (total, order) => new BigNumber(total).plus(order.amount || 0).toString(),
       '0',
     )
   }
 
-  const generateTestBetConfirmTotalSlips = (orders: Order[]) => {
-    testBetConfirmTotalSlips.value = orders.reduce((total, order) => total + order.slips.length, 0)
+  const getTestBetConfirmTotalSlips = (orders: Order[]): number => {
+    return orders.reduce((total, order) => total + order.slips.length, 0)
   }
 
   const bindEvents = () => {
@@ -466,14 +471,14 @@ export const useGameStore = defineStore('game', () => {
         if (data.msg.test) {
           if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
             if (currentPlayId.value === 'QIUSE') {
-              generateQiuseTestBetErrors(data.msg.orders)
+              qiuseTestBetErrors.value = getQiuseTestBetErrors(data.msg.orders)
             } else {
-              generateTestBetErrors(data.msg.orders)
+              testBetErrors.value = getTestBetErrors(data.msg.orders)
             }
           } else if (data.err === ErrorCode.success) {
-            generateTestBetConfirmSlips(data.msg.orders)
-            generateTestBetConfirmTotalAmount(data.msg.orders)
-            generateTestBetConfirmTotalSlips(data.msg.orders)
+            testBetConfirmSlips.value = getTestBetConfirmSlips(data.msg.orders)
+            testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(data.msg.orders)
+            testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(data.msg.orders)
           }
         } else {
           if (data.err === ErrorCode.success) {
@@ -521,7 +526,7 @@ export const useGameStore = defineStore('game', () => {
     // WS: 05.01
     socketStore.on('RSP.GET.game.span.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
       if (data.err === ErrorCode.success) {
-        setGameOrders(data.msg.orders)
+        gameOrders.value = getGameOrders(data.msg.orders)
       }
     })
   }
