@@ -20,6 +20,8 @@ import {
   type QiuseColors,
   type SpanInfo,
   type ShuangmianSymbol,
+  type DetailPlayType,
+  type ShuangmianPlayType,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -53,6 +55,13 @@ interface TestBetConfirmSlipInfo {
 interface TestBetConfirmSlip {
   play_id: string
   slipInfo: TestBetConfirmSlipInfo[]
+}
+
+interface CreateOrderParams {
+  slips: Slip[]
+  spanId: string
+  gameId: GameTypeId
+  playId: DetailPlayType
 }
 
 export const useGameStore = defineStore('game', () => {
@@ -658,9 +667,9 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
-  const createBaseOrder = (slips: Slip[], spanId: string): Order => ({
-    game_id: currentGameId.value,
-    play_id: currentPlayId.value,
+  const createBaseOrder = ({ gameId, playId, spanId, slips }: CreateOrderParams): Order => ({
+    game_id: gameId,
+    play_id: playId,
     span_id: spanId,
     slips,
   })
@@ -671,7 +680,12 @@ export const useGameStore = defineStore('game', () => {
 
     const orders: Order[] = []
 
-    const baseOrder = createBaseOrder(baseSlips, spanId)
+    const baseOrder = createBaseOrder({
+      gameId: currentGameId.value,
+      playId: currentPlayId.value,
+      spanId,
+      slips: baseSlips,
+    })
     orders.push(baseOrder)
 
     if (withShuangmianBets.value) {
@@ -680,7 +694,12 @@ export const useGameStore = defineStore('game', () => {
         currentPlayId.value,
         zhengmaBallIndex.value,
       )
-      const shuangmianOrder = createBaseOrder(shuangmianSlips, spanId)
+      const shuangmianOrder = createBaseOrder({
+        gameId: currentGameId.value,
+        playId: `${currentPlayId.value}_SHUANGMIAN` as ShuangmianPlayType,
+        spanId,
+        slips: shuangmianSlips,
+      })
       orders.push(shuangmianOrder)
     }
 
