@@ -453,6 +453,20 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const updatePlayControlOptionsForPlayType = (step: Step) => {
+    if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
+      setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+    } else if (step.play_id === 'TEWEI3' && step.data.option.play.TEWEI3) {
+      setPlayControlSetRenderOptionMap(step.data)
+    } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
+      setQiuseStepPlayData(step.data.option.play.QIUSE)
+    } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
+      setXingpengStepPlayDataMap(step.data.option.play)
+    } else {
+      setPlayControlRenderOptionMap(step.data)
+    }
+  }
+
   const bindEvents = () => {
     // WS: 00.02
     socketStore.on('RSP.SUBSCRIBE.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -506,34 +520,14 @@ export const useGameStore = defineStore('game', () => {
     // WS: 04.02
     socketStore.on('RSP.GET.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        const step = data.msg.step
-        if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
-          setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
-        } else if (step.play_id === 'TEWEI3' && step.data.option.play.TEWEI3) {
-          setPlayControlSetRenderOptionMap(step.data)
-        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
-          setQiuseStepPlayData(step.data.option.play.QIUSE)
-        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
-          setXingpengStepPlayDataMap(step.data.option.play)
-        } else {
-          setPlayControlRenderOptionMap(step.data)
-        }
+        updatePlayControlOptionsForPlayType(data.msg.step)
       }
     })
 
     // WS: 04.02
     socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        const step = data.msg.step
-        if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
-          setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
-        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
-          setQiuseStepPlayData(step.data.option.play.QIUSE)
-        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
-          setXingpengStepPlayDataMap(step.data.option.play)
-        } else {
-          setPlayControlRenderOptionMap(step.data)
-        }
+        updatePlayControlOptionsForPlayType(data.msg.step)
       }
     })
 
