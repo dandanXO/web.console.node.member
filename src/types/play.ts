@@ -66,14 +66,20 @@ export type BuzhongPlayType =
   | '11BUZHONG' // 十一不中
   | '12BUZHONG' // 十二不中
 
+export type ShuangmianPlayType =
+  | 'QUANCHE_SHUANGMIAN' // 全車雙面
+  | 'ZHENGMA_SHUANGMIAN' // 正碼雙面
+  | 'TEMA_SHUANGMIAN' // 特碼雙面
+
+export type PeibiPlayType =
+  | 'QUANCHE_PEIBI' // 全車配比包牌
+  | 'ZHENGMA_PEIBI' // 正碼配比包牌
+  | 'TEMA_PEIBI' // 特碼配比包牌
+
 export type DetailPlayType =
   | Partial<MainPlayType>
-  | 'QUANCHE_PEIBI' // 全車配比包牌
-  | 'QUANCHE_SHUANGMIAN' // 全車雙面包牌
-  | 'ZHENGMA_PEIBI' // 正碼配比包牌
-  | 'ZHENGMA_SHUANGMIAN' // 正碼雙面包牌
-  | 'TEMA_PEIBI' // 特碼配比包牌
-  | 'TEMA_SHUANGMIAN' // 特碼雙面包牌
+  | ShuangmianPlayType
+  | PeibiPlayType
   | XingpengPlayType
   | TiandipengPlayType
   | BuzhongPlayType
