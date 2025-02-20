@@ -12,7 +12,6 @@ import {
   type MainPlayType,
   type GameTypeId,
   type PlayControlRenderOption,
-  type PlayControlSetRenderOption,
   type Step,
   type StepData,
   type Slip,
