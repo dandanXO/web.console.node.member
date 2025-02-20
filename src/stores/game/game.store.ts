@@ -69,6 +69,21 @@ interface TestBetError {
   numbers: string[]
 }
 
+/**
+ * 函式命名邏輯：
+ *
+ * - generate* 開頭函式：建立新的資料結構，通過轉換或處理現有資料，通常含有業務邏輯或複雜條件處理
+ *   範例1：generateSlips() 根據當前狀態建立新的 Slip 物件
+ *   範例2：generateOrders() 根據當前狀態建立新的 Order 物件
+ *
+ * - get* 開頭函式：取得或存取現有資料，僅進行最小程度的轉換
+ *   範例1：getTestBetConfirmSlips() 取得測試注單資料
+ *   範例2：getTestBetConfirmTotalSlips() 取得測試注單總數
+ *
+ * - update* 開頭函式：更新現有資料結構，通常是從 WebSocket 接收到的資料
+ *   範例1：updateCurrentGame() 更新當前遊戲資料
+ *   範例2：updateGameInfoList() 更新遊戲資料
+ */
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
