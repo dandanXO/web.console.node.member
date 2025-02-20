@@ -7,6 +7,12 @@ export interface Slip {
   play_id?: string
   reward_rate?: string
   amount?: string
+  rebete_amount?: string
+  rebete_rate?: string
+  refund_amount?: string
+  retain_amount?: string
+  retain_rate?: string
+  reward_amount?: string
   data: {
     number?: string
     serial?: string
@@ -24,6 +30,7 @@ export interface Slip {
     code: number
     data: any
   }
+  created_at?: string
 }
 
 export interface Order<D = string> {

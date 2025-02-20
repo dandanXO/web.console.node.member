@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
+
 import { SpanStatus } from '@/types'
 import { useGameStore } from '@/stores'
 
@@ -77,47 +79,52 @@ const mockSummary = {
         </thead>
         <tbody>
           <tr
-            v-for="(item, index) in gameStore.gameOrders"
-            :key="item.id"
+            v-for="(order, index) in gameStore.gameOrders"
+            :key="order.id"
             class="border-bw-100 hover:bg-txt-attention-lightest"
           >
             <th class="w-[60px]">{{ index + 1 }}</th>
 
             <!-- 注單訊息 -->
             <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
-            <th class="w-[260px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-tit">
-              <div>{{ $t('gameOrders.bet') }}: 08-26 14:26:46</div>
+            <th class="text-txt-cardBase w-[260px] text-nowrap pr-[60px] text-[13px] font-[500]">
+              <div>
+                {{ $t('gameOrders.bet') }}:
+                {{ dayjs(order.slips[0]?.created_at || '').format('MM-DD HH:mm:ss') }}
+              </div>
               <div>
                 {{ $t('gameOrders.payout') }}:
                 <span
                   :class="
-                    item.status !== SpanStatus.closedAndRedeemed
-                      ? 'text-wave-red'
-                      : 'text-wave-blue'
+                    order.status !== SpanStatus.closedAndRedeemed
+                      ? 'text-txt-attention'
+                      : 'text-wave-green'
                   "
                 >
                   {{
-                    item.status !== SpanStatus.closedAndRedeemed
+                    order.status !== SpanStatus.closedAndRedeemed
                       ? $t('gameOrders.unsettled')
                       : $t('gameOrders.settled')
                   }}
                 </span>
               </div>
-              <div>{{ $t('gameOrders.orderNumber') }}: {{ item.id }}</div>
+              <div>{{ $t('gameOrders.orderNumber') }}: {{ order.id }}</div>
             </th>
 
             <!-- 投注內容 -->
             <th class="w-[290px] text-[13px] font-[500] text-txt-tit">
-              <template v-if="item.slips.length > 0">
-                <!-- TODO: Change to game name after Sean update WS -->
-                <div class="font-[700]">{{ item.game_id }}</div>
+              <template v-if="order.slips.length > 0">
+                <div class="text-txt-cardBase font-[500]">
+                  {{ $t(`games.${order.game?.id}`) }}
+                </div>
+                <div class="text-txt-cardBase font-[500]">
+                  {{ $t(`play.${order.slips[0].play_id}`) }}
+                </div>
 
-                <div>{{ $t(`play.${item.slips[0].play_id}`) }}</div>
-
-                <CollapsibleSlips :order="item" />
+                <CollapsibleSlips :order="order" />
               </template>
             </th>
-            <th class="w-[150px] text-[13px] font-[700] text-wave-blue">{{ item.amount }}</th>
+            <th class="w-[150px] text-[13px] font-[700] text-wave-blue">{{ order.amount }}</th>
             <th class="w-[150px] text-[13px] font-[500] text-txt-tit">725.38</th>
             <th class="w-[150px] text-[13px] font-[500] text-txt-tit">4465.00</th>
             <th class="w-[150px] text-[13px] font-[500] text-txt-tit">0.00</th>
