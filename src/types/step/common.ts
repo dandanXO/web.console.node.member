@@ -18,6 +18,11 @@ export interface PlayControlCommonOption {
   // amount: string // 風險限額, 後端尚未實作
 }
 
+/* 組數用: ex 台號, 特尾三 */
+export interface PlayControlSetOption {
+  linked: boolean
+}
+
 // TODO: deprecated
 export interface PlayControlQiuseOption {
   amount: string // 風險限額

@@ -96,6 +96,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
+  // for TEWEI3 & TAIHAO
+  const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
   const gameOrders = ref<Order[]>()
@@ -234,13 +236,35 @@ export const useGameStore = defineStore('game', () => {
     currentPlayId.value = appStore.getDefaultPlayId()
   }
 
+  const setPlayControlSetRenderOptionMap = (data: StepData) => {
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
+      return
+
+    const playData = data.option.play[currentPlayId.value as 'TEWEI3'] // TODO: 未來可以加上組數玩法的 play_id, ex. 'TAIHAO'
+
+    if (!playData || !('CF0' in playData)) return
+
+    playControlSetRenderOptionMap.value.clear()
+
+    const userPlayData =
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+        ?.set
+
+    if (userPlayData) {
+      Object.entries(userPlayData).forEach(([key, value]) => {
+        playControlSetRenderOptionMap.value.set(key, { ...value, number: key })
+      })
+    }
+  }
+
   const setPlayControlRenderOptionMap = (data: StepData) => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
     // 當前玩法的盤面資料 (全用戶組)
     const playData =
-      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE'>]
+      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3'>]
+
     if (!playData) return
 
     playControlRenderOptionMap.value.clear()
@@ -453,6 +477,8 @@ export const useGameStore = defineStore('game', () => {
         const step = data.msg.step
         if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
           setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+        } else if (step.play_id === 'TEWEI3' && step.data.option.play.TEWEI3) {
+          setPlayControlSetRenderOptionMap(step.data)
         } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
           setQiuseStepPlayData(step.data.option.play.QIUSE)
         } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
@@ -830,6 +856,7 @@ export const useGameStore = defineStore('game', () => {
     numberPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     playControlRenderOptionMap,
+    playControlSetRenderOptionMap,
     gameOrders,
     gameInfoList,
     selectedNumbersSet,

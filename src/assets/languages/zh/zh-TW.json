@@ -177,6 +177,17 @@
     "tens": "頭數",
     "ones": "尾數"
   },
+  "tewei3": {
+    "numbers": "號碼",
+    "odds": "賠率",
+    "expressBet": "快速下單",
+    "expressPickNumber": "快速選號",
+    "pressEnter": "輸入完按 Enter",
+    "number": "號碼",
+    "amount": "金額",
+    "betCount": "注數",
+    "bet": "注"
+  },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
   },
