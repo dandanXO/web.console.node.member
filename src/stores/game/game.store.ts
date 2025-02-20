@@ -97,7 +97,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
-  const playControlSetRenderOptionMap = ref(new Map<string, PlayControlSetRenderOption>())
+  // for TEWEI3 & TAIHAO
+  const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
   const gameOrders = ref<Order[]>()
@@ -246,26 +247,13 @@ export const useGameStore = defineStore('game', () => {
 
     playControlSetRenderOptionMap.value.clear()
 
-    Object.entries(playData.CF0.set).forEach(([key, value]) => {
-      playControlSetRenderOptionMap.value.set(key, {
-        number: key,
-        linked: value.linked,
-      })
-    })
-
-    const controlModeData =
+    const userPlayData =
       playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
         ?.set
 
-    if (controlModeData) {
-      Object.entries(controlModeData).forEach(([key, value]) => {
-        const existingData = playControlSetRenderOptionMap.value.get(key)
-        if (existingData) {
-          playControlSetRenderOptionMap.value.set(key, {
-            ...existingData,
-            ...value,
-          })
-        }
+    if (userPlayData) {
+      Object.entries(userPlayData).forEach(([key, value]) => {
+        playControlSetRenderOptionMap.value.set(key, { ...value, number: key })
       })
     }
   }

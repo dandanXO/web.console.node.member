@@ -34,8 +34,6 @@ const rewardRateObj = computed(() => {
 })
 
 const retainRateObj = computed(() => {
-  console.log('????', playControlSetRenderOptionMap)
-
   return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
 })
 
