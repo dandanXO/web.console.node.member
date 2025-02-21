@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
 import { useNumberRateObject } from '@/composables'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   number: number
@@ -10,14 +13,40 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 const gameStore = useGameStore()
+const { isOddsGame, playControlSetRenderOptionMap } = storeToRefs(gameStore)
 
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
-const { paddedNumber, rate } = useNumberRateObject(computed(() => props.number))
+
+const rewardRateObj = computed(() => {
+  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
+})
+
+const retainRateObj = computed(() => {
+  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+})
+
+const rewardRate = computed<string>(() => {
+  if (!rewardRateObj.value) return ''
+
+  const baseBn = new BigNumber(rewardRateObj.value.base)
+  const changeBn = new BigNumber(rewardRateObj.value.change0)
+
+  return baseBn.plus(changeBn).toString()
+})
+
+const retainRate = computed<string>(() => {
+  if (!retainRateObj.value) return ''
+
+  const baseBn = new BigNumber(retainRateObj.value.base)
+  const changeBn = new BigNumber(retainRateObj.value.change0)
+
+  return baseBn.plus(changeBn).toString()
+})
 
 const isNumberEnabled = computed<boolean>(() => {
-  // TODO: 從 render option 取得
-  return true
+  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.enabled || false
 })
 
 // TODO: 從後端取得被特殊標記的球號
@@ -41,16 +70,15 @@ const handleToggleNumber = (index: number) => {
 </script>
 
 <template>
-  <!-- TODO: rate 等待 ws 整合 -->
   <div
-    class="relative flex h-[56px] w-[63px] pt-4"
     :class="{ 'pointer-events-none': !isNumberEnabled }"
+    @click="handleToggleNumber(number)"
+    class="relative flex h-[56px] w-[63px] pt-4"
   >
     <div
       class="absolute left-1/2 flex h-[33px] w-[35px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[20px] font-black shadow-[0_0_4px_0_#00000040]"
       :class="ballClass"
       style="font-family: Arial Black"
-      @click="handleToggleNumber(number)"
     >
       {{ paddedNumber }}
 
@@ -64,7 +92,7 @@ const handleToggleNumber = (index: number) => {
       class="h-[40px] w-full rounded-[3px] bg-white px-1 pb-[1px] pt-[20px] text-center font-roboto text-[15px] font-black shadow-[0_0_4px_0_#FFFFFFBD]"
       :class="rateClass"
     >
-      {{ rate || '2.19' }}
+      {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
     </div>
   </div>
 </template>

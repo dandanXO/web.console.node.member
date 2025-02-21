@@ -60,6 +60,14 @@ defineExpose({ showModal, close })
               <span>{{ number }}</span>
               <span>{{ idx !== error.numbers.length - 1 ? ',' : '' }}</span>
             </span>
+            <span
+              v-for="(symbol, idx) in error.symbols"
+              :key="symbol"
+              class="pt-0.5 font-roboto font-medium"
+            >
+              <span>{{ symbol }}</span>
+              <span>{{ idx !== error.symbols.length - 1 ? ',' : '' }}</span>
+            </span>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import type { TiandipengStepPlayData } from './tiandipeng'
 import type { XingpengStepPlayData } from './xingpeng'
 import type { ZhengmaStepPlayData } from './zhengma'
 import type { Tewei3StepPlayData } from './teiwei3'
+import type { TaihaoStepPlayData } from './taihao'
 
 export * from './ui'
 export * from './common'
@@ -35,6 +36,7 @@ export interface StepData {
       ZHENGMA?: ZhengmaStepPlayData
       QIUSE?: QiuseStepPlayData
       TEWEI3?: Tewei3StepPlayData
+      TAIHAO?: TaihaoStepPlayData
     } & XingpengStepPlayDataMap &
       TiandipengStepPlayDataMap &
       CommonStepPlayDataMap
