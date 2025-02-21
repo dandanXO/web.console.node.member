@@ -291,7 +291,7 @@ export const useGameStore = defineStore('game', () => {
 
     const playData = data.option.play[currentPlayId.value as 'TEWEI3' | 'TAIHAO']
 
-    if (!playData || !('CF0' in playData)) return
+    if (!playData) return
 
     playControlSetRenderOptionMap.value.clear()
 
