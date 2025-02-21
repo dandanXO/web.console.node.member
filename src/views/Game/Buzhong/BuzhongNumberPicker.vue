@@ -1,0 +1,120 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+
+import { useGameStore } from '@/stores'
+import { qiuseSets } from '@/utils/constants'
+import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
+
+interface Props {
+  number: number
+}
+
+const props = defineProps<Props>()
+
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+const gameStore = useGameStore()
+
+const rewardRate = computed(() => {
+  // TODO: get from Buzhong step data
+  return '2.19'
+})
+
+const retainRate = computed(() => {
+  // TODO: get from Buzhong step data
+  return '2.19'
+})
+
+const rateDisplayClasses = computed(() => {
+  return 'text-wave-blue'
+  // if ((isOddsGame.value && !rewardRateObj.value) || (!isOddsGame.value && !retainRateObj.value))
+  //   return ''
+
+  // const changeBn = new BigNumber(
+  //   isOddsGame.value ? rewardRateObj.value?.change0 || '0' : retainRateObj.value?.change0 || '0',
+  // )
+
+  // return changeBn.isZero()
+  //   ? 'text-wave-blue'
+  //   : (isOddsGame.value ? !changeBn.isPositive() : changeBn.isPositive())
+  //     ? 'text-wave-red'
+  //     : 'text-wave-green'
+})
+
+const isSelected = computed(() => gameStore.selectedNumbersSet.has(props.number))
+
+const isLocked = computed(() => {
+  // TODO: get from Buzhong step data
+  return false
+})
+
+const isWarning = computed(() => gameStore.warningNumbersSet.has(props.number))
+
+const color = computed<string>(() => {
+  if (qiuseSets.red.has(props.number)) {
+    return 'wave-red'
+  } else if (qiuseSets.blue.has(props.number)) {
+    return 'wave-blue'
+  } else {
+    return 'wave-green'
+  }
+})
+
+const containerBgColor = computed(() => {
+  if (isLocked.value) {
+    return 'bg-txt-attention-disable'
+  } else if (isSelected.value) {
+    return 'bg-txt-attention-light'
+  } else {
+    return 'bg-white'
+  }
+})
+
+const handleToggleNumber = (idx: number) => {
+  // TODO: 確認 limit 是不是固定 8
+  const reachLimit = gameStore.selectedNumbersSet.size >= 8
+  const hasNumber = gameStore.selectedNumbersSet.has(idx)
+  if (reachLimit && !hasNumber) return
+
+  gameStore.toggleSelectedNumber(idx)
+}
+</script>
+<template>
+  <div
+    class="flex min-h-[48px] cursor-pointer items-center justify-start border-b-[1px] border-r-[1px] border-[#ECECEC]"
+    :class="[
+      `${containerBgColor}`,
+      {
+        'pointer-events-none': isLocked,
+        'hover:bg-txt-attention-normal': !isLocked,
+      },
+    ]"
+    @click="handleToggleNumber(number)"
+  >
+    <!-- 球號 -->
+    <div class="flex min-w-[45px] items-center justify-center self-stretch">
+      <div
+        class="relative flex h-[32px] w-[32px] items-center justify-center rounded-full text-[20px] font-[700]"
+        :class="`bg-${color}`"
+      >
+        {{ paddedNumber }}
+
+        <div
+          v-show="isWarning"
+          class="absolute right-[-10px] top-[-10px] flex h-[15px] w-[15px] items-center justify-center"
+        >
+          <img class="h-full w-full" src="@/assets/images/warning-icon.svg" alt="Warning" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 本金 (信用版) or 賠率 (現金版) -->
+    <div
+      class="flex min-w-[148px] items-center justify-center p-1 text-[16px] font-[700]"
+      :class="rateDisplayClasses"
+    >
+      {{ toFixedWithoutTrailingZero(gameStore.isOddsGame ? rewardRate : retainRate, 2) }}
+    </div>
+  </div>
+</template>
+<style scoped lang="scss"></style>

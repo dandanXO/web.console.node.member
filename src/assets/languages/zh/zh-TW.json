@@ -408,10 +408,27 @@
     "TIANDIPENG3": "天碰三",
     "TIANDIPENG4": "天碰四"
   },
+  "buzhongPlays": {
+    "5BUZHONG": "五不中",
+    "6BUZHONG": "六不中",
+    "7BUZHONG": "七不中",
+    "8BUZHONG": "八不中",
+    "9BUZHONG": "九不中",
+    "10BUZHONG": "十不中",
+    "11BUZHONG": "十一不中",
+    "12BUZHONG": "十二不中"
+  },
   "taihaoBetDashboard": {
     "expressOrder": "快速下單",
     "number": "號碼",
     "count": "碼"
+  },
+  "buzhongBetDashboard": {
+    "multiSelectionBet": "複選投注",
+    "ballCount": "球數",
+    "ball": "球",
+    "pengCount": "碰數",
+    "peng": "碰"
   },
   "modal": {
     "cancel": "取消",

@@ -52,7 +52,7 @@ onBeforeUnmount(resetPickers)
 
     <div class="flex h-[640px]">
       <!-- 快選區 -->
-      <ExpressPicker :show-add-bets-feature="false" />
+      <ExpressPicker :feature-flags-override="{ addBets: false }" />
 
       <!-- 選號區 -->
       <LianpengLikeNumberPickers v-if="isTianLianpengLike" />

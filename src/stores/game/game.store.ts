@@ -19,6 +19,7 @@ import {
   type SpanStatus,
   type QiuseColors,
   type SpanInfo,
+  type BuzhongPlayType,
   type ShuangmianSymbol,
   type DetailPlayType,
   type ShuangmianPlayType,
@@ -145,6 +146,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
   const zhengmaBallIndex = ref<string>('1')
+  const currentBuzhongId = ref<BuzhongPlayType>('5BUZHONG')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
@@ -245,6 +247,8 @@ export const useGameStore = defineStore('game', () => {
 
   const taihaoBetAmount = ref(0)
 
+  const buzhongBetAmount = ref(0)
+
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
     () => route.params.gameId,
@@ -259,6 +263,7 @@ export const useGameStore = defineStore('game', () => {
 
   watch(currentPlayId, () => {
     zhengmaBallIndex.value = '1'
+    currentBuzhongId.value = '5BUZHONG'
   })
 
   const updateGameInfoList = (games: GameInfo[]) => {
@@ -936,6 +941,8 @@ export const useGameStore = defineStore('game', () => {
     numberPickerBetsMap.value.clear()
     shuangmianBetsMap.value.clear()
     taihaoBetAmount.value = 0
+    buzhongBetAmount.value = 0
+    selectedNumbersSet.value.clear()
   }
 
   // FIXME: 舊版信用版有購物車概念時的下注 function, 實作信用版時需要判別是否仍需要此 function
@@ -1043,7 +1050,9 @@ export const useGameStore = defineStore('game', () => {
     isTianZhupeng,
     isTianZhupengLike,
     zhengmaBallIndex,
+    currentBuzhongId,
     taihaoBetAmount,
+    buzhongBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
     isOddsGame,

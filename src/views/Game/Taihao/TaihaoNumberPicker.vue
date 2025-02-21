@@ -14,12 +14,12 @@ interface Props {
 const props = defineProps<Props>()
 
 const TEMP_CHIPS = [10, 100, 500]
-
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const gameStore = useGameStore()
+
 const {
   updateNumberPickerBet,
   incrementNumberPickerBet,
@@ -166,24 +166,4 @@ const handleChipClick = (chip: number) => {
     </div>
   </div>
 </template>
-<style scoped lang="scss">
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input {
-  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
-  -moz-box-sizing: border-box; /* Firefox, other Gecko */
-  box-sizing: border-box; /* Opera/IE 8+ */
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input[type='number'] {
-  appearance: textfield; /* For Firefox */
-  -moz-appearance: textfield; /* For older versions of Firefox */
-}
-</style>
+<style scoped lang="scss"></style>
