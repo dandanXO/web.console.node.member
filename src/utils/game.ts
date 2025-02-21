@@ -1,3 +1,4 @@
+import type { DetailPlayType } from '@/types/play'
 import { zodiacSets, qiuseSets } from './constants'
 
 export const getZodiacByNumber = (number: number): string | undefined => {
@@ -28,4 +29,8 @@ export const isBigNumbers = (number: number): boolean => {
 
 export const isOddNumbers = (number: number): boolean => {
   return number % 2 !== 0
+}
+
+export const isTaihaoTewei3 = (playId: string | DetailPlayType): boolean => {
+  return ['TAIHAO', 'TEWEI3'].includes(playId)
 }

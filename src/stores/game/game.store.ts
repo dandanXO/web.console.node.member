@@ -31,6 +31,7 @@ import {
   qiuseBetTypeToSymbolMap,
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
+import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import {
   useZhengmaStepPlayData,
@@ -132,7 +133,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
-  // for TEWEI3 & TAIHAO
+
+  // For TAIHAO & TEWEI3
   const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
@@ -460,7 +462,7 @@ export const useGameStore = defineStore('game', () => {
       play_id,
       slipInfo: slipInfo.sort((a, b) => {
         if (currentPlayId.value !== 'QIUSE') {
-          return ['TAIHAO', 'TEWEI3'].includes(currentPlayId.value)
+          return isTaihaoTewei3(currentPlayId.value)
             ? a.symbol!.localeCompare(b.symbol!)
             : a.number!.localeCompare(b.number!)
         } else {
@@ -518,7 +520,7 @@ export const useGameStore = defineStore('game', () => {
     if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
       setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
     } else if (
-      ['TEWEI3', 'TAIHAO'].includes(step.play_id) &&
+      isTaihaoTewei3(step.play_id) &&
       step.data.option.play[step.play_id as 'TEWEI3' | 'TAIHAO']
     ) {
       setPlayControlSetRenderOptionMap(step.data)
@@ -666,7 +668,7 @@ export const useGameStore = defineStore('game', () => {
 
           let slipData
 
-          if (['TAIHAO', 'TEWEI3'].includes(currentPlayId)) {
+          if (isTaihaoTewei3(currentPlayId)) {
             slipData = { ...slipBaseData, symbol: padLeadingZero(number, 2) }
           } else if (currentPlayId === 'ZHENGMA') {
             slipData = { ...slipBaseData, serial: zhengmaBallIndex }

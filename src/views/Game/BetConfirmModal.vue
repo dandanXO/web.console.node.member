@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
+import { isTaihaoTewei3 } from '@/utils/game'
 
 interface Props {
   onConfirm: () => void
@@ -64,10 +65,7 @@ defineExpose({ showModal, close })
           :key="info.number"
           class="flex items-center gap-[5px] p-[5px]"
         >
-          <span
-            v-if="['TAIHAO', 'TEWEI3'].includes(slip.play_id)"
-            class="text-[15px] font-[700] text-wave-blue"
-          >
+          <span v-if="isTaihaoTewei3(slip.play_id)" class="text-[15px] font-[700] text-wave-blue">
             {{ info.symbol }}
           </span>
           <span v-else class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
