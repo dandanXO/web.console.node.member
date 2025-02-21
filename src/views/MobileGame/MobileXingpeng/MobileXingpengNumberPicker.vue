@@ -25,8 +25,10 @@ const isSelected = computed<boolean>(() => {
   }
 })
 
-const isLocked = computed<boolean>(() => {
-  return false // !gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
+const isNumberEnabled = computed<boolean>(() => {
+  return true
+  // TODO: SL-542
+  // return isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
@@ -86,7 +88,7 @@ const handleToggleNumber = (idx: number) => {
 <template>
   <MobileNumberPicker
     :rate="'76.4'"
-    :locked="isLocked"
+    :disabled="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"

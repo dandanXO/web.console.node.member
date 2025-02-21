@@ -59,7 +59,7 @@ export const useTiandipengStepPlayDataMap = () => {
   }
 
   const isTiandipengNumberEnabled = (play: TiandipengPlayType, number: string) => {
-    return tiandipengStepPlayDataMap.value?.[play]?.CF0.number[number]
+    return tiandipengControlModeDataMap.value?.[play]?.number[number].enabled
   }
 
   return {

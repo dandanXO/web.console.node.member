@@ -64,7 +64,7 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.clearNumberPickerBets()
+  gameStore.resetNumberPickers()
   numpadRef.value?.clear()
   focusNumber()
 }

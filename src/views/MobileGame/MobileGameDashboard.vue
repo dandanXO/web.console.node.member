@@ -15,8 +15,7 @@ const gameStore = useGameStore()
 watch(
   () => gameStore.currentPlayId,
   () => {
-    gameStore.clearSelectedNumbers()
-    gameStore.clearNumberPickerBets()
+    gameStore.resetNumberPickers()
   },
 )
 </script>

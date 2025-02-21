@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import dayjs from 'dayjs'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
-import { useAuthStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import SwitchLang from '@/assets/images/mobile/switch-lang.svg'
 import SwitchMobile from '@/assets/images/mobile/switch-mobile.svg'
 import Logout from '@/assets/images/mobile/mobile-logout.svg'
 
 const authStore = useAuthStore()
+const gameStore = useGameStore()
 const route = useRoute()
+const router = useRouter()
 const currentTime = ref('')
 const totalAllowance = ref(1000000)
 const usedTotalAllowance = ref(2650)
@@ -20,29 +22,42 @@ const updateTime = () => {
   currentTime.value = dayjs().format('YYYY-MM-DD HH:mm:ss')
 }
 
-const handleLogout = () => {
+const hideDrawer = () => {
   const drawerCheckbox = document.getElementById('super-lottery-drawer') as HTMLInputElement
   if (drawerCheckbox) {
     drawerCheckbox.checked = false
   }
+}
+
+const handleLogout = () => {
+  hideDrawer()
   authStore.logout()
 }
 
 const handleClickMenu = (item: MenuItem) => {
-  console.log(item)
-  // ToDo: 跳轉至相關頁面
+  if (item.routeName) {
+    router.push({ name: item.routeName, params: item.params })
+  }
+  hideDrawer()
 }
 
 interface MenuItem {
   text: string
   icon?: string
+  routeName?: string
+  params?: Record<string, string>
   onClick?: (item: MenuItem) => void
 }
 
 const lobbyMenuItems: MenuItem[] = [
   { text: 'gameNav.gameResults', onClick: handleClickMenu },
   { text: 'lobbyNav.reports', onClick: handleClickMenu },
-  { text: 'lobbyNav.ledger', onClick: handleClickMenu },
+  // {
+  //   text: 'lobbyNav.gameOrders',
+  //   routeName: 'game-orders',
+  //   params: { gameId: gameStore.currentGameId },
+  //   onClick: handleClickMenu,
+  // },
   { text: 'lobbyNav.gameRules', onClick: handleClickMenu },
   { text: 'lobbyNav.announcements', onClick: handleClickMenu },
   { text: 'lobbyNav.personalInfo', onClick: handleClickMenu },
@@ -71,7 +86,12 @@ const gameMenuItems: MenuItem[] = [
   { text: 'gameNav.personalInfo', onClick: handleClickMenu },
   { text: 'gameNav.changePassword', onClick: handleClickMenu },
   { text: 'gameNav.gameResults', onClick: handleClickMenu },
-  { text: 'gameNav.gameOrders', onClick: handleClickMenu },
+  {
+    text: 'gameNav.gameOrders',
+    routeName: 'game-orders',
+    params: { gameId: gameStore.currentGameId },
+    onClick: handleClickMenu,
+  },
   { text: 'gameNav.reports', onClick: handleClickMenu },
   { text: 'gameNav.ledger', onClick: handleClickMenu },
   { text: 'gameNav.gameReportConnect', onClick: handleClickMenu },

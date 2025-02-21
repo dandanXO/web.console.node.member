@@ -59,7 +59,7 @@ export const useXingpengStepPlayDataMap = () => {
   }
 
   const isXingpengNumberEnabled = (play: XingpengPlayType, number: string) => {
-    return xingpengStepPlayDataMap.value?.[play]?.CF0.number[number]
+    return xingpengControlModeDataMap.value?.[play]?.number[number].enabled
   }
 
   return {

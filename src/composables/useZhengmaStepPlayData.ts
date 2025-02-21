@@ -24,7 +24,7 @@ export const useZhengmaStepPlayData = () => {
   }
 
   const isZhengmaNumberEnabled = (serial: string, number: string) => {
-    return zhengmaStepPlayData.value?.CF0.serial[serial].number[number].enabled
+    return zhengmaControlModeData.value?.serial[serial].number[number].enabled
   }
 
   const getZhengmaNumberRewardRateObject = (serial: string, number: string) => {

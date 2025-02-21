@@ -83,3 +83,57 @@ export type CategorizedItem = {
     }[]
   }[]
 }
+export interface HistoryOrder {
+  id: string
+  user_id: string
+  user_category: number
+  user_kind: number
+  user_cf: string
+  user_ct: string
+  user_cg: string
+  game: {
+    id: string
+    name: string
+  }
+  span: {
+    id: string
+    code: string
+    status_1: number
+    opened_at_1: string
+    closed_at_1: string
+    status_2: number
+    opened_at_2: string
+    closed_at_2: string
+  }
+  data: string
+  slips: {
+    id: string
+    play_id: string
+    data: string
+    amount: string
+    retain_rate: string
+    retain_amount: string
+    rebete_amount: string
+    rebete_rate: string
+    reward_amount: string
+    reward_rate: string
+    refund_amount: string
+    status: number
+    created_at: string
+    created_by: {
+      id: string
+      username: string
+      name: string
+    }
+  }[]
+  amount: string
+  balance_before_created: string
+  balance_after_created: string
+  balance_before_redeemed: string | null
+  balance_after_redeemed: string | null
+  retain_amount: string
+  expect_amount: string // 可贏金額
+  rebate_amount: string // 退水/返還金額
+  result_amount: string // 結果金額
+  status: number
+}
