@@ -53,6 +53,9 @@ defineExpose({
         <div v-for="number in error.numbers" :key="number" class="font-[400]">
           {{ number }}
         </div>
+        <div v-for="symbol in error.symbols" :key="symbol" class="font-[400]">
+          {{ symbol }}
+        </div>
       </div>
 
       <div

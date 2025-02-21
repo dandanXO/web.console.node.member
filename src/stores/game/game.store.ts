@@ -34,6 +34,7 @@ import {
   zhupengPlayIdMap,
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
+import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import {
   useZhengmaStepPlayData,
@@ -78,6 +79,7 @@ interface CreateOrderParams {
 interface TestBetError {
   code: number
   numbers: string[]
+  symbols: string[]
 }
 
 /**
@@ -140,7 +142,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
-  // for TEWEI3 & TAIHAO
+
+  // For TAIHAO & TEWEI3
   const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
@@ -329,9 +332,9 @@ export const useGameStore = defineStore('game', () => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
-    const playData = data.option.play[currentPlayId.value as 'TEWEI3'] // TODO: 未來可以加上組數玩法的 play_id, ex. 'TAIHAO'
+    const playData = data.option.play[currentPlayId.value as 'TEWEI3' | 'TAIHAO']
 
-    if (!playData || !('CF0' in playData)) return
+    if (!playData) return
 
     playControlSetRenderOptionMap.value.clear()
 
@@ -352,7 +355,9 @@ export const useGameStore = defineStore('game', () => {
 
     // 當前玩法的盤面資料 (全用戶組)
     const playData =
-      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3'>]
+      data.option.play[
+        currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3' | 'TAIHAO'>
+      ]
 
     if (!playData) return
 
@@ -394,23 +399,39 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
-    const errorMap = new Map<number, string[]>()
+    const numberErrorMap = new Map<number, string[]>()
+    const symbolErrorMap = new Map<number, string[]>()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
         if (slip.error) {
           const errorCode = slip.error.code
-          const existingErrors = errorMap.get(errorCode) || []
+          const existingNumbers = numberErrorMap.get(errorCode) || []
+          const existingSymbols = symbolErrorMap.get(errorCode) || []
           slip.data?.data?.number &&
-            errorMap.set(errorCode, [...existingErrors, slip.data.data.number])
+            numberErrorMap.set(errorCode, [...existingNumbers, slip.data.data.number])
+          slip.data?.data?.symbol &&
+            symbolErrorMap.set(errorCode, [...existingSymbols, slip.data.data.symbol])
         }
       })
     })
+    if (numberErrorMap.size > 0) {
+      return Array.from(numberErrorMap.entries()).map(([code, numbers]) => ({
+        code,
+        numbers: numbers.sort(),
+        symbols: [],
+      }))
+    }
 
-    return Array.from(errorMap.entries()).map(([code, numbers]) => ({
-      code,
-      numbers: numbers.sort(),
-    }))
+    if (symbolErrorMap.size > 0) {
+      return Array.from(symbolErrorMap.entries()).map(([code, numbers]) => ({
+        code,
+        numbers: numbers.sort(),
+        symbols: [],
+      }))
+    }
+
+    return []
   }
 
   const getQiuseTestBetErrors = (orders: Order[]) => {
@@ -442,7 +463,13 @@ export const useGameStore = defineStore('game', () => {
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
         if (currentPlayId.value !== 'QIUSE') {
-          if (!slip.data?.data?.number || !slip.reward_rate || !slip.amount) return
+          if (
+            (!slip.data?.data?.number && !slip.data?.data?.symbol) ||
+            !slip.reward_rate ||
+            !slip.amount
+          ) {
+            return
+          }
 
           const existingSlips = confirmMap.get(order.play_id || '') || []
           confirmMap.set(order.play_id || '', [
@@ -476,7 +503,9 @@ export const useGameStore = defineStore('game', () => {
       play_id,
       slipInfo: slipInfo.sort((a, b) => {
         if (currentPlayId.value !== 'QIUSE') {
-          return a.number!.localeCompare(b.number!)
+          return isTaihaoTewei3(currentPlayId.value)
+            ? a.symbol!.localeCompare(b.symbol!)
+            : a.number!.localeCompare(b.number!)
         } else {
           return (a.symbol?.length || 0) - (b.symbol?.length || 0)
         }
@@ -531,7 +560,10 @@ export const useGameStore = defineStore('game', () => {
   const updatePlayControlOptionsForPlayType = (step: Step) => {
     if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
       setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
-    } else if (step.play_id === 'TEWEI3' && step.data.option.play.TEWEI3) {
+    } else if (
+      isTaihaoTewei3(step.play_id) &&
+      step.data.option.play[step.play_id as 'TEWEI3' | 'TAIHAO']
+    ) {
       setPlayControlSetRenderOptionMap(step.data)
     } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
       setQiuseStepPlayData(step.data.option.play.QIUSE)
@@ -675,10 +707,15 @@ export const useGameStore = defineStore('game', () => {
             amount: String(unit),
           }
 
-          const slipData =
-            currentPlayId === 'ZHENGMA'
-              ? { ...slipBaseData, serial: zhengmaBallIndex }
-              : slipBaseData
+          let slipData
+
+          if (isTaihaoTewei3(currentPlayId)) {
+            slipData = { ...slipBaseData, symbol: padLeadingZero(number, 2) }
+          } else if (currentPlayId === 'ZHENGMA') {
+            slipData = { ...slipBaseData, serial: zhengmaBallIndex }
+          } else {
+            slipData = slipBaseData
+          }
 
           slips.push({
             play_id: currentPlayId,
