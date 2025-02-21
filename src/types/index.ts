@@ -5,5 +5,6 @@ export * from './game'
 export * from './span'
 export * from './play'
 export * from './step'
-export * from './order'
+export * from './order' // 舊版
+export * from './order/index' // 新版 Generic Order, Slip
 export * from './enums'
