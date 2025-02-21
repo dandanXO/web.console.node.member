@@ -6,7 +6,7 @@ import { useToast } from 'vue-toastification'
 import { useIsComponentActive } from '@/composables'
 import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
-import { combination } from '@/utils/peng'
+import { getLianpengSet } from '@/utils/peng'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import BetActions from '@/components/BetActions'
@@ -26,8 +26,7 @@ const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 const pengCount = computed(() => {
   const total = gameStore.selectedNumbersSet.size
   const selection = parseInt(gameStore.currentBuzhongId.slice(0, 1))
-  // TODO: 確認不中碰數算法
-  return combination(total, selection)
+  return getLianpengSet(total, selection)
 })
 
 const handleClearNumberPickers = () => {
