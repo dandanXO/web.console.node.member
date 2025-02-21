@@ -19,7 +19,7 @@ import {
   type SpanStatus,
   type QiuseColors,
   type SpanInfo,
-  type BuzhongPlayType,
+  type BuzhongSubPlayType,
   type ShuangmianSymbol,
   type DetailPlayType,
   type ShuangmianPlayType,
@@ -43,6 +43,7 @@ import {
   useTiandipengNavId,
   useTiandipengBetAmounts,
   useTiandipengStepPlayDataMap,
+  useBuzhongBetAmounts,
 } from '@/composables'
 
 interface TestBetConfirmSlipInfo {
@@ -145,8 +146,10 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
+  const isBuzhongFuxuan = computed(() => currentPlayId.value === 'BUZHONG_FUXUAN')
+  const isBuzhongDuozu = computed(() => currentPlayId.value === 'BUZHONG_DUOZU')
   const zhengmaBallIndex = ref<string>('1')
-  const currentBuzhongId = ref<BuzhongPlayType>('5BUZHONG')
+  const currentBuzhongId = ref<BuzhongSubPlayType>('5BUZHONG')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
@@ -226,6 +229,13 @@ export const useGameStore = defineStore('game', () => {
     incrementTiandipengBetAmount,
     resetTiandipengBetAmounts,
   } = useTiandipengBetAmounts()
+
+  const {
+    buzhongAmountBetsMap,
+    updateBuzhongBetAmount,
+    incrementBuzhongBetAmount,
+    resetBuzhongBetAmounts,
+  } = useBuzhongBetAmounts()
 
   const {
     currentPillarIndex,
@@ -1034,6 +1044,8 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentGameInfo,
     currentPlayId,
+    isBuzhongFuxuan,
+    isBuzhongDuozu,
     currentXingpengNavId,
     isLianpeng,
     isThreeZhongTwo,
@@ -1059,6 +1071,7 @@ export const useGameStore = defineStore('game', () => {
     sortedSelectedNumbers,
     xingpengAmountBetsMap,
     tiandipengAmountBetsMap,
+    buzhongAmountBetsMap,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -1114,6 +1127,9 @@ export const useGameStore = defineStore('game', () => {
     updateTiandipengBetAmount,
     incrementTiandipengBetAmount,
     resetTiandipengBetAmounts,
+    updateBuzhongBetAmount,
+    incrementBuzhongBetAmount,
+    resetBuzhongBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,

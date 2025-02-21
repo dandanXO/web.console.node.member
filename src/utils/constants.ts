@@ -1,5 +1,5 @@
 import { QiuseTypes } from '@/types'
-import type { GameTypeId, XingpengPlayType, TiandipengPlayType, BuzhongPlayType } from '@/types'
+import type { GameTypeId, XingpengPlayType, TiandipengPlayType, BuzhongSubPlayType } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -18,6 +18,8 @@ export const ZHENGMA_BALLS_COUNT = 6
 export const ZHUPENG_PILLAR_COUNT = 10
 
 export const TIANZHUPENG_PILLAR_COUNT = 9
+
+export const BUZHONG_DUOZU_PILLAR_COUNT = 8
 
 export const zodiacSets = {
   dragon: new Set([1, 13, 25, 37, 49]),
@@ -83,7 +85,7 @@ export const xingpengPlays: XingpengPlayType[] = [
 
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
-export const buzhongPlays: BuzhongPlayType[] = [
+export const buzhongSubPlays: BuzhongSubPlayType[] = [
   '5BUZHONG',
   '6BUZHONG',
   '7BUZHONG',

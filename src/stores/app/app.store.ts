@@ -84,7 +84,8 @@ const mobileDefaultPlays: MainPlayType[] = [
   'TAIHAO',
   'TIANDIPENG',
   'TEWEI3',
-  'BUZHONG',
+  'BUZHONG_FUXUAN',
+  'BUZHONG_DUOZU',
 ]
 
 export const useAppStore = defineStore('app', () => {

@@ -44,5 +44,8 @@ watch(selectedTab, (newVal) => {
     </a>
   </div>
 
-  <MobileExpressPicker v-model="expressPickerOpen" />
+  <MobileExpressPicker
+    :feature-flags-override="{ lineSelect: true, zodiacSelect: false, quickSelect: false }"
+    v-model="expressPickerOpen"
+  />
 </template>
