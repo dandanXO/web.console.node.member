@@ -31,8 +31,8 @@ const currentBetType = ref<QiuseTypes>(QiuseTypes.single)
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 
-const isLocked = computed<boolean>(
-  () => false, // TODO: 先預設為 false, 後續需改為根據 playControlRenderOptionMap 判斷
+const isSymbolEnabled = computed<boolean>(
+  () => false, // TODO: 先預設為 false, 後續需改為根據 qiuseStepPlayData 判斷 (SL-541)
 )
 
 const betUnits = computed(() => (betType: QiuseTypes) => {
@@ -75,7 +75,7 @@ const handleChipClick = (chip: number) => {
       :min="minBetUnits"
       :max="maxBetUnits"
       :step="minBetUnits"
-      :disabled="isLocked"
+      :disabled="isSymbolEnabled"
       :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
       type="number"
       ref="inputRef"
@@ -90,24 +90,4 @@ const handleChipClick = (chip: number) => {
   </div>
 </template>
 
-<style scoped lang="scss">
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input {
-  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
-  -moz-box-sizing: border-box; /* Firefox, other Gecko */
-  box-sizing: border-box; /* Opera/IE 8+ */
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input[type='number'] {
-  appearance: textfield; /* For Firefox */
-  -moz-appearance: textfield; /* For older versions of Firefox */
-}
-</style>
+<style scoped lang="scss"></style>

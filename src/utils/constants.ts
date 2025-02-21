@@ -1,11 +1,11 @@
+import { QiuseTypes } from '@/types'
 import type {
   GameTypeId,
-  DetailPlayType,
   XingpengPlayType,
   TiandipengPlayType,
+  BuzhongSubPlayType,
   XingpengPlayId,
 } from '@/types'
-import { QiuseTypes } from '@/types'
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -24,6 +24,8 @@ export const ZHENGMA_BALLS_COUNT = 6
 export const ZHUPENG_PILLAR_COUNT = 10
 
 export const TIANZHUPENG_PILLAR_COUNT = 9
+
+export const BUZHONG_DUOZU_PILLAR_COUNT = 8
 
 export const zodiacSets = {
   dragon: new Set([1, 13, 25, 37, 49]),
@@ -53,28 +55,6 @@ export const gameTypeIdTitleMap: { [key in GameTypeId]: string } = {
   LOTTOCA5: '天天樂',
   LOTTO638: '威力彩',
   SYUANRD: '迦納彩',
-}
-
-export const playTypeTitleMap: { [key in DetailPlayType]?: string } = {
-  QUANCHE: '全車',
-  TEMA: '特碼',
-  TAIHAO: '台號',
-  TEWEI3: '特尾三',
-  XINGPENG2: '二星',
-  XINGPENG3: '三星',
-  XINGPENG4: '四星',
-  XINGPENG5: '五星',
-  TIANDIPENG2: '天碰二',
-  TIANDIPENG3: '天碰三',
-  TIANDIPENG4: '天碰四',
-  '5BUZHONG': '五不中',
-  '6BUZHONG': '六不中',
-  '7BUZHONG': '七不中',
-  '8BUZHONG': '八不中',
-  '9BUZHONG': '九不中',
-  '10BUZHONG': '十不中',
-  '11BUZHONG': '十一不中',
-  '12BUZHONG': '十二不中',
 }
 
 export const betErrorMap: { [key: number]: string } = {
@@ -124,3 +104,14 @@ export const xingpengPlays: XingpengPlayType[] = [
 ]
 
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
+
+export const buzhongSubPlays: BuzhongSubPlayType[] = [
+  '5BUZHONG',
+  '6BUZHONG',
+  '7BUZHONG',
+  '8BUZHONG',
+  '9BUZHONG',
+  '10BUZHONG',
+  // '11BUZHONG',
+  // '12BUZHONG',
+]

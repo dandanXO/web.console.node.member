@@ -8,14 +8,15 @@ import MobileXingpengDashboard from './MobileXingpeng/MobileXingpengDashboard.vu
 import MobileTiandipengDashboard from './MobileTiandipeng/MobileTiandipengDashboard.vue'
 import MobileZhengmaDashboard from './MobileZhengma/MobileZhengmaDashboard.vue'
 import MobileQiuseDashboard from './MobileQiuse/MobileQiuseDashboard.vue'
+import MobileTaihaoDashboard from './MobileTaihao/MobileTaihaoDashboard.vue'
+import MobileBuzhongDashboard from './MobileBuzhong/MobileBuzhongDashboard.vue'
 
 const gameStore = useGameStore()
 
 watch(
   () => gameStore.currentPlayId,
   () => {
-    gameStore.clearSelectedNumbers()
-    gameStore.clearNumberPickerBets()
+    gameStore.resetNumberPickers()
   },
 )
 </script>
@@ -27,5 +28,9 @@ watch(
   <MobileTiandipengDashboard v-else-if="gameStore.currentPlayId === 'TIANDIPENG'" />
   <MobileZhengmaDashboard v-else-if="gameStore.currentPlayId === 'ZHENGMA'" />
   <MobileQiuseDashboard v-else-if="gameStore.currentPlayId === 'QIUSE'" />
+  <MobileTaihaoDashboard v-else-if="gameStore.currentPlayId === 'TAIHAO'" />
+  <MobileBuzhongDashboard
+    v-else-if="['BUZHONG_FUXUAN', 'BUZHONG_DUOZU'].includes(gameStore.currentPlayId)"
+  />
   <span v-else class="text-white">Coming soon</span>
 </template>

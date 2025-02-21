@@ -64,7 +64,19 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker :show-add-bets-feature="false" />
+      <ExpressPicker
+        :feature-flags-override="{
+          quickInput: true,
+          lineSelect: true,
+          onesSelectHr: false,
+          zodiacSelect: false,
+          zodiacSelectHr: false,
+          quickSelect: false,
+          quickSelectHr: false,
+          sumSelect: false,
+          addBets: false,
+        }"
+      />
 
       <!-- 選號區 -->
       <div class="flex flex-col">

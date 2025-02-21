@@ -7,15 +7,24 @@ import { QuickSelectionType, SumSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 
-withDefaults(
-  defineProps<{
-    /** 可以加注金額/車數 */
-    showAddBetsFeature?: boolean
-  }>(),
-  {
-    showAddBetsFeature: true,
-  },
-)
+interface FeatureFlags {
+  quickInput: boolean
+  lineSelect: boolean
+  tensSelect: boolean
+  onesSelect: boolean
+  onesSelectHr: boolean
+  zodiacSelect: boolean
+  zodiacSelectHr: boolean
+  quickSelect: boolean
+  quickSelectHr: boolean
+  sumSelect: boolean
+  /** 可以加注金額/車數 */
+  addBets: boolean
+}
+
+const props = defineProps<{
+  featureFlagsOverride?: Partial<FeatureFlags>
+}>()
 
 const quickSelectionList = Object.keys(QuickSelectionType)
 const zodiacList = Object.keys(ZodiacType)
@@ -47,16 +56,19 @@ const expressEnterNumber = ref()
 const expressEnterUnits = ref()
 const expressAddUnits = ref()
 
-const featureFlags = computed(() => ({
-  quickInput: !isOddsGame.value || currentPlayId.value === 'TAIHAO',
-  lineSelect: currentPlayId.value === 'TAIHAO',
+const featureFlags = computed<FeatureFlags>(() => ({
+  quickInput: !isOddsGame.value,
+  lineSelect: false,
   tensSelect: true,
   onesSelect: true,
-  onesSelectHr: currentPlayId.value !== 'TAIHAO',
-  zodiacSelect: currentPlayId.value !== 'TAIHAO',
-  quickSelect: currentPlayId.value !== 'TAIHAO',
-  quickSelectHr: !isOddsGame.value && currentPlayId.value !== 'TAIHAO',
-  sumSelect: !isOddsGame.value && currentPlayId.value !== 'TAIHAO',
+  onesSelectHr: true,
+  zodiacSelect: true,
+  zodiacSelectHr: true,
+  quickSelect: true,
+  quickSelectHr: !isOddsGame.value,
+  sumSelect: !isOddsGame.value,
+  addBets: true,
+  ...props.featureFlagsOverride,
 }))
 
 const tensCount = computed(() => {
@@ -257,7 +269,7 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr v-show="featureFlags.zodiacSelect" class="my-2 border-txt-base" />
+    <hr v-show="featureFlags.zodiacSelectHr" class="my-2 border-txt-base" />
 
     <!-- 快速選號 -->
     <div v-show="featureFlags.quickSelect">
@@ -294,10 +306,10 @@ const handleAddUnitsButtonClick = () => {
       </div>
     </div>
 
-    <hr v-if="showAddBetsFeature" class="my-2 mt-auto border-txt-base" />
+    <hr v-if="featureFlags.addBets" class="my-2 mt-auto border-txt-base" />
 
     <!-- 加注按鈕 -->
-    <div v-if="showAddBetsFeature" class="flex flex-col gap-3">
+    <div v-if="featureFlags.addBets" class="flex flex-col gap-3">
       <div class="flex items-center justify-between">
         <div class="text-[13px] font-[700] text-white">
           {{ isOddsGame ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}
@@ -333,24 +345,4 @@ const handleAddUnitsButtonClick = () => {
     </div>
   </div>
 </template>
-<style scoped lang="scss">
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input {
-  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
-  -moz-box-sizing: border-box; /* Firefox, other Gecko */
-  box-sizing: border-box; /* Opera/IE 8+ */
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/** 隱藏 input tag type=number 瀏覽器預設 style */
-input[type='number'] {
-  appearance: textfield; /* For Firefox */
-  -moz-appearance: textfield; /* For older versions of Firefox */
-}
-</style>
+<style scoped lang="scss"></style>

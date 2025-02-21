@@ -1,6 +1,26 @@
+export interface PlayControlRetainOption {
+  base: string
+  change0: string // 在會員端只需要關注 change0, 後端已經將 change1 合併在 change0 中
+  change1: string
+}
+
+export interface PlayControlRewardOption {
+  base: string
+  change0: string // 在會員端只需要關注 change0, 後端已經將 change1 合併在 change0 中
+  change1: string
+}
+
 export interface PlayControlCommonOption {
   enabled: boolean // true: 啟用, false: 停用 (封號)
-  amount: string // 風險限額
+  retain_rate?: PlayControlRetainOption
+  reward_rate?: PlayControlRewardOption
+  summary: PlayControlSummaryOption
+  // amount: string // 風險限額, 後端尚未實作
+}
+
+/* 組數用: ex 台號, 特尾三 */
+export interface PlayControlSetOption {
+  linked: boolean
 }
 
 // TODO: deprecated
@@ -14,18 +34,6 @@ export interface PlayControlQiuseOption {
   }>
 }
 
-export interface PlayControlRetainOption {
-  base: string
-  change0: string // 在會員端只需要關注 change0, 後端已經將 change1 合併在 change0 中
-  change1: string
-}
-
-export interface PlayControlRewardOption {
-  base: string
-  change0: string // 在會員端只需要關注 change0, 後端已經將 change1 合併在 change0 中
-  change1: string
-}
-
 export interface PlayControlSummaryOption {
   amount: string
   retain_amount: string
@@ -34,39 +42,33 @@ export interface PlayControlSummaryOption {
 export type CommonStepPlayData = {
   CF0: {
     number: {
-      [key: string]: PlayControlCommonOption
+      [key: string]: {
+        linked: boolean // 是否連動控盤換算
+      }
     }
   }
   CF1: {
     CTA: {
       CGM: {
         number: {
-          [key: string]: {
-            retain_rate: PlayControlRetainOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
       CGS: {
         number: {
-          [key: string]: {
-            retain_rate: PlayControlRetainOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
     }
     CTB: {
       CGM: {
         number: {
-          [key: string]: {
-            retain_rate: PlayControlRetainOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
       CGS: {
         number: {
-          [key: string]: {
-            retain_rate: PlayControlRetainOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
     }
@@ -75,32 +77,24 @@ export type CommonStepPlayData = {
     CTA: {
       CGM: {
         number: {
-          [key: string]: {
-            reward_rate: PlayControlRewardOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
       CGS: {
         number: {
-          [key: string]: {
-            reward_rate: PlayControlRewardOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
     }
     CTB: {
       CGM: {
         number: {
-          [key: string]: {
-            reward_rate: PlayControlRewardOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
       CGS: {
         number: {
-          [key: string]: {
-            reward_rate: PlayControlRewardOption
-          }
+          [key: string]: PlayControlCommonOption
         }
       }
     }

@@ -5,8 +5,9 @@ interface Props {
   tabList: TabItem[]
 }
 
-const activeTabIndex = defineModel<number>()
 defineProps<Props>()
+
+const activeTabIndex = defineModel<number>()
 
 const handleTabClick = (currentIndex: number) => {
   activeTabIndex.value = currentIndex
@@ -19,8 +20,8 @@ const handleTabClick = (currentIndex: number) => {
       v-for="(tab, index) in tabList"
       @click="() => handleTabClick(index)"
       :key="tab.id"
-      class="text-card-tit tab flex grow font-[Montserrat] text-[13px] font-[700]"
-      :class="{ 'tab-active': activeTabIndex === index }"
+      class="text-card-tit tab flex grow text-[13px] font-[700]"
+      :class="{ 'tab-active text-txt-card-base': activeTabIndex === index }"
       role="tab"
     >
       {{ tab.title }}

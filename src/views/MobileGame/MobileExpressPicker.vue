@@ -5,11 +5,22 @@ import { useGameStore } from '@/stores'
 import { QuickSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 
+interface FeatureFlags {
+  lineSelect: boolean
+  tensSelect: boolean
+  onesSelect: boolean
+  zodiacSelect: boolean
+  quickSelect: boolean
+}
+
+const props = defineProps<{ featureFlagsOverride?: Partial<FeatureFlags> }>()
+
 const open = defineModel({ default: false })
 
 const gameStore = useGameStore()
 
 const {
+  getNumbersByLine,
   getNumbersByTens,
   getNumbersByOnes,
   getNumbersByZodiac,
@@ -21,11 +32,22 @@ const pickerRef = ref<HTMLElement | null>(null)
 
 const height = ref()
 
+const featureFlags = computed<FeatureFlags>(() => ({
+  lineSelect: false,
+  tensSelect: true,
+  onesSelect: true,
+  zodiacSelect: true,
+  quickSelect: true,
+  ...props.featureFlagsOverride,
+}))
+
 const tensCount = computed(() => {
   return gameStore.currentPlayId === 'TAIHAO' ? 10 : 5
 })
 
 const onesCount = 10
+
+const linesCount = 10
 
 const zodiacList = Object.keys(ZodiacType) as ZodiacType[]
 
@@ -41,6 +63,11 @@ const getQuickSelectClasses = (selectType: QuickSelectionType) => {
   } else {
     return 'active:bg-main-700 active:text-white'
   }
+}
+
+const handleAddLineNumberQuickSelection = (digit: number) => {
+  const arr = getNumbersByLine(digit)
+  quickSelect(arr)
 }
 
 const handleAddTensDigitQuickSelection = (digit: number) => {
@@ -66,7 +93,9 @@ const handleAddQuickSelection = (type: QuickSelectionType) => {
 onMounted(() => {
   if (!pickerRef.value) return
   pickerRef.value.style.display = 'block'
-  height.value = pickerRef.value.offsetHeight + 'px'
+  const realHeight = pickerRef.value.offsetHeight
+  const defaultHeight = 360 // ISSUE: 有些 picker 一開始抓不到高度，如天碰
+  height.value = (realHeight || defaultHeight) + 'px'
   pickerRef.value.style.display = 'none'
 })
 </script>
@@ -78,8 +107,27 @@ onMounted(() => {
       ref="pickerRef"
       class="bg-[#E6E6E6] font-noto-sans-tc text-sm font-medium text-txt-card-base"
     >
-      <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">頭數</div>
+      <div v-if="featureFlags.lineSelect" class="flex items-center gap-2 px-1.5 py-1">
+        <div class="flex min-w-11 items-center justify-center">
+          {{ $t('mobileExpressPicker.lines') }}
+        </div>
+
+        <div class="grid flex-1 grid-cols-5 gap-2">
+          <div
+            v-for="n in linesCount"
+            :key="n"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleAddLineNumberQuickSelection(n - 1)"
+          >
+            {{ n - 1 }}
+          </div>
+        </div>
+      </div>
+
+      <div v-if="featureFlags.tensSelect" class="flex items-center gap-2 px-1.5 py-1">
+        <div class="flex min-w-11 items-center justify-center">
+          {{ $t('mobileExpressPicker.tensDigit') }}
+        </div>
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
@@ -93,8 +141,10 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">尾數</div>
+      <div v-if="featureFlags.onesSelect" class="flex items-center gap-2 px-1.5 py-1">
+        <div class="flex min-w-11 items-center justify-center">
+          {{ $t('mobileExpressPicker.onesDigit') }}
+        </div>
 
         <div class="grid flex-1 grid-cols-5 gap-2">
           <div
@@ -108,36 +158,42 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">生肖</div>
+      <template v-if="featureFlags.zodiacSelect">
+        <div class="flex items-center gap-2 px-1.5 py-1">
+          <div class="flex min-w-11 items-center justify-center">
+            {{ $t('mobileExpressPicker.zodiac') }}
+          </div>
 
-        <div class="grid flex-1 grid-cols-6 gap-2">
-          <div
-            v-for="item in zodiacList"
-            :key="item"
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
-            @click="handleAddZodiacSelection(item)"
-          >
-            {{ $t(`zodiac.${item}`) }}
+          <div class="grid flex-1 grid-cols-6 gap-2">
+            <div
+              v-for="item in zodiacList"
+              :key="item"
+              class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+              @click="handleAddZodiacSelection(item)"
+            >
+              {{ $t(`zodiac.${item}`) }}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="flex items-center gap-2 px-1.5 py-1">
-        <div class="flex min-w-11 items-center justify-center">快速</div>
+        <div v-if="featureFlags.quickSelect" class="flex items-center gap-2 px-1.5 py-1">
+          <div class="flex min-w-11 items-center justify-center">
+            {{ $t('mobileExpressPicker.express') }}
+          </div>
 
-        <div class="grid flex-1 grid-cols-4 gap-2">
-          <div
-            v-for="item in quickSelectionList"
-            :key="item"
-            class="flex h-9 items-center justify-center rounded-lg bg-bw-200"
-            :class="getQuickSelectClasses(item as QuickSelectionType)"
-            @click="handleAddQuickSelection(item)"
-          >
-            {{ $t(`mobileExpressPicker.${item}`) }}
+          <div class="grid flex-1 grid-cols-4 gap-2">
+            <div
+              v-for="item in quickSelectionList"
+              :key="item"
+              class="flex h-9 items-center justify-center rounded-lg bg-bw-200"
+              :class="getQuickSelectClasses(item as QuickSelectionType)"
+              @click="handleAddQuickSelection(item)"
+            >
+              {{ $t(`mobileExpressPicker.${item}`) }}
+            </div>
           </div>
         </div>
-      </div>
+      </template>
     </div>
   </Transition>
 </template>
