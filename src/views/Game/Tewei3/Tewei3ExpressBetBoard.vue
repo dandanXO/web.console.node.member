@@ -1,0 +1,107 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useToast } from 'vue-toastification'
+
+import { useGameStore, useSocketStore } from '@/stores'
+import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import { padLeadingZero } from '@/utils/numbers'
+import { useIsComponentActive } from '@/composables'
+import BetActions from '@/components/BetActions'
+import BetConfirmModal from '../BetConfirmModal.vue'
+import BetErrorModal from '../BetErrorModal.vue'
+import Tewei3BetAmountInput from './Tewei3BetAmountInput.vue'
+
+const toast = useToast()
+const { t } = useI18n()
+const { isComponentActive } = useIsComponentActive()
+const gameStore = useGameStore()
+const socketStore = useSocketStore()
+
+const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+
+const handleClearNumberPickers = () => {
+  gameStore.resetNumberPickers()
+}
+
+const handleTestConfirmBet = () => {
+  gameStore.postCurrentBetsToWs({ isTest: true })
+}
+
+const handleConfirmBet = () => {
+  gameStore.postCurrentBetsToWs()
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
+}
+
+onMounted(() => {
+  bindEvents()
+})
+</script>
+<template>
+  <div class="flex w-[250px] flex-col font-noto-sans-tc text-txt-base">
+    <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
+      <div class="text-[14px] font-[700] leading-[23px] text-white">
+        {{ $t('tewei3.expressBet') }}
+      </div>
+    </div>
+
+    <div
+      class="h-[458px] max-h-[458px] flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue"
+    >
+      <div class="flex flex-wrap px-[10px] py-[5px]">
+        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+          <span class="font-bold">{{ padLeadingZero(number, 3) }}</span>
+          <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex h-[27px] items-center justify-end bg-[#494949] px-[6px] text-[13px] text-white"
+    >
+      <span class="font-bold">{{ $t('tewei3.betCount') }}</span>
+      <span class="mx-1 text-txt-base">|</span>
+      <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+      <span class="font-bold">{{ $t('tewei3.bet') }}</span>
+    </div>
+
+    <div
+      class="flex flex-col items-center justify-center gap-[15px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
+    >
+      <Tewei3BetAmountInput />
+      <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+    </div>
+
+    <BetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+
+    <BetErrorModal ref="betErrorModal" />
+  </div>
+</template>

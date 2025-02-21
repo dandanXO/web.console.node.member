@@ -1,0 +1,84 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+import { useGameStore } from '@/stores'
+import { preventNonNumberKeyDown } from '@/utils/keyboard'
+import ChipSelector from '../ChipSelector.vue'
+
+const gameStore = useGameStore()
+
+const inputRef = ref<HTMLInputElement>()
+const isChipSelectorVisible = ref(false)
+
+const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
+
+const handleInput = (e: Event) => {
+  const amount = +(e.target as HTMLInputElement).value
+  gameStore.taihaoBetAmount = amount
+
+  for (const number of gameStore.selectedNumbersSet) {
+    gameStore.updateNumberPickerBet({ number, units: amount })
+  }
+}
+
+const handleInputFocus = () => {
+  isChipSelectorVisible.value = true
+}
+
+const handleChipClick = (chip: number) => {
+  gameStore.taihaoBetAmount += chip
+
+  for (const number of gameStore.selectedNumbersSet) {
+    gameStore.updateNumberPickerBet({ number, units: gameStore.taihaoBetAmount })
+  }
+}
+</script>
+
+<template>
+  <div class="flex items-center gap-2.5">
+    <div class="text-nowrap text-[13px] font-medium text-txt-card-tit">
+      {{ $t('betDashboard.betAmount') }}
+    </div>
+
+    <div class="relative">
+      <input
+        ref="inputRef"
+        type="number"
+        class="focus:border-1 input h-6 w-[168px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
+        :value="gameStore.taihaoBetAmount"
+        :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
+        @input="handleInput"
+        @keydown="preventNonNumberKeyDown"
+        @focus="handleInputFocus"
+      />
+      <ChipSelector
+        class="absolute -top-1 right-0 -translate-y-full"
+        :chips="CHIP_AMOUNTS"
+        :inputRef="inputRef"
+        :onChipClick="handleChipClick"
+        v-model:isVisible="isChipSelectorVisible"
+      />
+    </div>
+  </div>
+</template>
+<style scoped lang="scss">
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input {
+  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box; /* Firefox, other Gecko */
+  box-sizing: border-box; /* Opera/IE 8+ */
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/** 隱藏 input tag type=number 瀏覽器預設 style */
+input[type='number'] {
+  appearance: textfield; /* For Firefox */
+  -moz-appearance: textfield; /* For older versions of Firefox */
+}
+</style>

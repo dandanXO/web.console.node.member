@@ -54,15 +54,15 @@ const betUnits = computed(() => {
 
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
 
-const isLocked = computed<boolean>(() => {
-  // TODO: 台號 disable 狀態取得
-  return false
+const isNumberEnabled = computed<boolean>(() => {
+  // TODO: 從 render option 取得
+  return true
 })
 
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
 const containerBgColor = computed(() => {
-  if (isLocked.value) {
+  if (!isNumberEnabled.value) {
     return 'bg-txt-attention-disable'
   } else if (isSelected.value) {
     return 'bg-txt-attention-light'
@@ -104,7 +104,7 @@ const handleChipClick = (chip: number) => {
     <!-- 球號 -->
     <div
       class="flex w-5/12 cursor-pointer items-center justify-center self-stretch p-1 hover:bg-txt-attention-normal"
-      :class="isLocked ? 'pointer-events-none' : ''"
+      :class="!isNumberEnabled ? 'pointer-events-none' : ''"
       @click="handleToggleNumber(number)"
     >
       <div
@@ -149,7 +149,7 @@ const handleChipClick = (chip: number) => {
               :min="minBetUnits"
               :max="maxBetUnits"
               :step="minBetUnits"
-              :disabled="isLocked"
+              :disabled="!isNumberEnabled"
             />
             <ChipSelector
               :chips="TEMP_CHIPS"

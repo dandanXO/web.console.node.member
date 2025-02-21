@@ -21,9 +21,10 @@
   "lobbyNav": {
     "kickOffResult": "開球結果",
     "reports": "報表",
+    "gameOrders": "投注記錄",
     "ledger": "總帳",
     "gameRules": "玩法規則",
-    "announcements": "平台公告",
+    "announcements": "歷史公告",
     "personalInfo": "個人資料",
     "totalAllowance": "總額度",
     "usedAllowance": "已使用",
@@ -129,7 +130,15 @@
     "smallOdd": "小單",
     "smallEven": "小雙",
     "nthBall": "第 {number} 球",
+    "general_1": "第 1 球",
+    "general_2": "第 2 球",
+    "general_3": "第 3 球",
+    "general_4": "第 4 球",
+    "general_5": "第 5 球",
+    "general_6": "第 6 球",
+    "special_1": "特碼",
     "tema": "特碼",
+    "special": "特碼",
     "number": "球號",
     "haoma": "號碼",
     "betTypeTitle": "球色號碼 / 種類對照",
@@ -169,6 +178,17 @@
     "lines": "線數",
     "tens": "頭數",
     "ones": "尾數"
+  },
+  "tewei3": {
+    "numbers": "號碼",
+    "odds": "賠率",
+    "expressBet": "快速下單",
+    "expressPickNumber": "快速選號",
+    "pressEnter": "輸入完按 Enter",
+    "number": "號碼",
+    "amount": "金額",
+    "betCount": "注數",
+    "bet": "注"
   },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
@@ -436,7 +456,7 @@
     "betErrorPlaceholder": "錯誤"
   },
   "gameOrders": {
-    "title": "下注明細",
+    "title": "投注記錄",
     "instantOrders": "即時注單",
     "categorizedOrders": "分類項目",
     "historyOrders": "歷史帳務",
@@ -471,7 +491,8 @@
     "weekDay6": "星期六",
     "weekDay7": "星期日",
     "refresh": "更新",
-    "goBack": "返回"
+    "goBack": "返回",
+    "totalBetsCount": "共 {count} 注"
   },
   "gameResults": {
     "results": "開球結果",

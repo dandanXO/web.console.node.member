@@ -9,6 +9,7 @@ import OddsTiandipengDashboards from './Tiandipeng/OddsTiandipengDashboards.vue'
 import OddsTaihaoDashboards from './Taihao/OddsTaihaoDashboards.vue'
 import OddsQiuseDashboards from './Qiuse/OddsQiuseDashboards.vue'
 import OddsBuzhongDashboards from './Buzhong/OddsBuzhongDashboards.vue'
+import OddsTewei3Dashboards from './Tewei3/OddsTewei3Dashboard.vue'
 
 const gameStore = useGameStore()
 </script>
@@ -25,6 +26,7 @@ const gameStore = useGameStore()
       <OddsTaihaoDashboards v-if="gameStore.currentPlayId === 'TAIHAO'" />
       <OddsQiuseDashboards v-if="gameStore.currentPlayId === 'QIUSE'" />
       <OddsBuzhongDashboards v-if="gameStore.currentPlayId === 'BUZHONG'" />
+      <OddsTewei3Dashboards v-if="gameStore.currentPlayId === 'TEWEI3'" />
     </template>
 
     <!-- 成本盤 -->

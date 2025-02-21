@@ -20,6 +20,9 @@ import {
   type QiuseColors,
   type SpanInfo,
   type BuzhongSubPlayType,
+  type ShuangmianSymbol,
+  type DetailPlayType,
+  type ShuangmianPlayType,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -56,6 +59,33 @@ interface TestBetConfirmSlip {
   slipInfo: TestBetConfirmSlipInfo[]
 }
 
+interface CreateOrderParams {
+  slips: Slip[]
+  spanId: string
+  gameId: GameTypeId
+  playId: DetailPlayType
+}
+
+interface TestBetError {
+  code: number
+  numbers: string[]
+}
+
+/**
+ * 函式命名邏輯：
+ *
+ * - generate* 開頭函式：建立新的資料結構，通過轉換或處理現有資料，通常含有業務邏輯或複雜條件處理
+ *   範例1：generateSlips() 根據當前狀態建立新的 Slip 物件
+ *   範例2：generateOrders() 根據當前狀態建立新的 Order 物件
+ *
+ * - get* 開頭函式：取得或存取現有資料，僅進行最小程度的轉換
+ *   範例1：getTestBetConfirmSlips() 取得測試注單資料
+ *   範例2：getTestBetConfirmTotalSlips() 取得測試注單總數
+ *
+ * - update* 開頭函式：更新現有資料結構，通常是從 WebSocket 接收到的資料
+ *   範例1：updateCurrentGame() 更新當前遊戲資料
+ *   範例2：updateGameInfoList() 更新遊戲資料
+ */
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
@@ -69,7 +99,7 @@ export const useGameStore = defineStore('game', () => {
   const qiuseBetsMap = ref(new Map<string, number>())
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
-  const testBetErrors = ref<{ code: number; numbers: string[] }[]>([])
+  const testBetErrors = ref<TestBetError[]>([])
   const qiuseTestBetErrors = ref<
     { code: number; errorInfo: { number: string; symbol: string }[] }[]
   >([])
@@ -81,6 +111,9 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
+
+  // 雙面選號器(ShuangmianNumberPicker)下注狀態
+  const shuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
 
   const numberPickerTotalBetUnits = computed(() => {
     return Array.from(numberPickerBetsMap.value.values()).reduce(
@@ -98,6 +131,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
+  // for TEWEI3 & TAIHAO
+  const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
   const gameOrders = ref<Order[]>()
@@ -249,42 +284,55 @@ export const useGameStore = defineStore('game', () => {
     currentPlayId.value = appStore.getDefaultPlayId()
   }
 
-  const setPlayControlRenderOptionMap = (data: StepData) => {
+  const setPlayControlSetRenderOptionMap = (data: StepData) => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
-    const playData =
-      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE'>]
+    const playData = data.option.play[currentPlayId.value as 'TEWEI3'] // TODO: 未來可以加上組數玩法的 play_id, ex. 'TAIHAO'
+
     if (!playData || !('CF0' in playData)) return
 
-    playControlRenderOptionMap.value.clear()
+    playControlSetRenderOptionMap.value.clear()
 
-    Object.entries(playData.CF0.number).forEach(([key, value]) => {
-      playControlRenderOptionMap.value.set(key, {
-        number: key,
-        enabled: value.enabled,
-        amount: value.amount,
-      })
-    })
-
-    const controlModeData =
+    const userPlayData =
       playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
-        .number
-    if (controlModeData) {
-      Object.entries(controlModeData).forEach(([key, value]) => {
-        const existingData = playControlRenderOptionMap.value.get(key)
-        if (existingData) {
-          playControlRenderOptionMap.value.set(key, {
-            ...existingData,
-            ...value,
-          })
-        }
+        ?.set
+
+    if (userPlayData) {
+      Object.entries(userPlayData).forEach(([key, value]) => {
+        playControlSetRenderOptionMap.value.set(key, { ...value, number: key })
       })
     }
   }
 
-  const setGameOrders = (orders: Order[]) => {
-    gameOrders.value = orders.map((order) => {
+  const setPlayControlRenderOptionMap = (data: StepData) => {
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
+      return
+
+    // 當前玩法的盤面資料 (全用戶組)
+    const playData =
+      data.option.play[currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3'>]
+
+    if (!playData) return
+
+    playControlRenderOptionMap.value.clear()
+
+    // 當前用戶組的玩法盤面資料
+    const userPlayData =
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+        .number
+    if (userPlayData) {
+      Object.entries(userPlayData).forEach(([key, value]) => {
+        playControlRenderOptionMap.value.set(key, {
+          ...value,
+          number: key,
+        })
+      })
+    }
+  }
+
+  const getGameOrders = (orders: Order[]): Order[] => {
+    return orders.map((order) => {
       try {
         const parsedData = JSON.parse(order.data || '{}')
         return {
@@ -300,7 +348,11 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const generateTestBetErrors = (orders: Order[]) => {
+  const updateGameOrders = (orders: Order[]) => {
+    gameOrders.value = getGameOrders(orders)
+  }
+
+  const getTestBetErrors = (orders: Order[]): TestBetError[] => {
     const errorMap = new Map<number, string[]>()
 
     orders.forEach((order) => {
@@ -314,13 +366,13 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    testBetErrors.value = Array.from(errorMap.entries()).map(([code, numbers]) => ({
+    return Array.from(errorMap.entries()).map(([code, numbers]) => ({
       code,
       numbers: numbers.sort(),
     }))
   }
 
-  const generateQiuseTestBetErrors = (orders: Order[]) => {
+  const getQiuseTestBetErrors = (orders: Order[]) => {
     const errorMap = new Map<number, { number: string; symbol: string }[]>()
 
     orders.forEach((order) => {
@@ -337,13 +389,13 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    qiuseTestBetErrors.value = Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
+    return Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
       code,
       errorInfo: errorInfo.sort(),
     }))
   }
 
-  const generateTestBetConfirmSlips = (orders: Order[]) => {
+  const getTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {
     const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
     orders.forEach((order) => {
@@ -379,7 +431,7 @@ export const useGameStore = defineStore('game', () => {
       })
     })
 
-    testBetConfirmSlips.value = Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
+    return Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
       play_id,
       slipInfo: slipInfo.sort((a, b) => {
         if (currentPlayId.value !== 'QIUSE') {
@@ -391,15 +443,62 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
-  const generateTestBetConfirmTotalAmount = (orders: Order[]) => {
-    testBetConfirmTotalAmount.value = orders.reduce(
+  const getTestBetConfirmTotalAmount = (orders: Order[]): string => {
+    return orders.reduce(
       (total, order) => new BigNumber(total).plus(order.amount || 0).toString(),
       '0',
     )
   }
 
-  const generateTestBetConfirmTotalSlips = (orders: Order[]) => {
-    testBetConfirmTotalSlips.value = orders.reduce((total, order) => total + order.slips.length, 0)
+  const getTestBetConfirmTotalSlips = (orders: Order[]): number => {
+    return orders.reduce((total, order) => total + order.slips.length, 0)
+  }
+
+  const updateCurrentGame = (game: GameInfo) => {
+    currentGameInfo.value = game
+
+    if (game.data?.numbers.length) {
+      currentGameNumbersCount.value = game.data.numbers.length
+    }
+  }
+
+  const handleTestBetResponse = (playId: MainPlayType, err: number, orders: Order[]) => {
+    if (isErrorCodeWithinSeries(err, ErrorCode.bet)) {
+      if (playId === 'QIUSE') {
+        qiuseTestBetErrors.value = getQiuseTestBetErrors(orders)
+      } else {
+        testBetErrors.value = getTestBetErrors(orders)
+      }
+      return
+    }
+
+    if (err === ErrorCode.success) {
+      testBetConfirmSlips.value = getTestBetConfirmSlips(orders)
+      testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(orders)
+      testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(orders)
+      return
+    }
+  }
+
+  const handleRealBetResponse = (err: number) => {
+    if (err === ErrorCode.success) {
+      clearBets()
+      clearQiuseBets()
+    }
+  }
+
+  const updatePlayControlOptionsForPlayType = (step: Step) => {
+    if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
+      setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
+    } else if (step.play_id === 'TEWEI3' && step.data.option.play.TEWEI3) {
+      setPlayControlSetRenderOptionMap(step.data)
+    } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
+      setQiuseStepPlayData(step.data.option.play.QIUSE)
+    } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
+      setXingpengStepPlayDataMap(step.data.option.play)
+    } else {
+      setPlayControlRenderOptionMap(step.data)
+    }
   }
 
   const bindEvents = () => {
@@ -429,20 +528,14 @@ export const useGameStore = defineStore('game', () => {
     // WS: 02.04
     socketStore.on('RSP.GET.game', (data: SocketResponseData<{ game: GameInfo }>) => {
       if (data.err === ErrorCode.success) {
-        if (data.msg.game.data?.numbers.length) {
-          currentGameInfo.value = data.msg.game
-          currentGameNumbersCount.value = data.msg.game.data?.numbers.length
-        }
+        updateCurrentGame(data.msg.game)
       }
     })
 
     // WS: 02.04
     socketStore.on('PUSH.game', (data: SocketResponseData<{ game: GameInfo }>) => {
       if (data.err === ErrorCode.success) {
-        if (data.msg.game.data?.numbers.length) {
-          currentGameInfo.value = data.msg.game
-          currentGameNumbersCount.value = data.msg.game.data?.numbers.length
-        }
+        updateCurrentGame(data.msg.game)
       }
     })
 
@@ -451,22 +544,9 @@ export const useGameStore = defineStore('game', () => {
       'RSP.POST.bet',
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
-          if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            if (currentPlayId.value === 'QIUSE') {
-              generateQiuseTestBetErrors(data.msg.orders)
-            } else {
-              generateTestBetErrors(data.msg.orders)
-            }
-          } else if (data.err === ErrorCode.success) {
-            generateTestBetConfirmSlips(data.msg.orders)
-            generateTestBetConfirmTotalAmount(data.msg.orders)
-            generateTestBetConfirmTotalSlips(data.msg.orders)
-          }
+          handleTestBetResponse(currentPlayId.value, data.err, data.msg.orders)
         } else {
-          if (data.err === ErrorCode.success) {
-            clearBets()
-            clearQiuseBets()
-          }
+          handleRealBetResponse(data.err)
         }
       },
     )
@@ -474,39 +554,21 @@ export const useGameStore = defineStore('game', () => {
     // WS: 04.02
     socketStore.on('RSP.GET.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        const step = data.msg.step
-        if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
-          setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
-        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
-          setQiuseStepPlayData(step.data.option.play.QIUSE)
-        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
-          setXingpengStepPlayDataMap(step.data.option.play)
-        } else {
-          setPlayControlRenderOptionMap(step.data)
-        }
+        updatePlayControlOptionsForPlayType(data.msg.step)
       }
     })
 
     // WS: 04.02
     socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
-        const step = data.msg.step
-        if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
-          setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
-        } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
-          setQiuseStepPlayData(step.data.option.play.QIUSE)
-        } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
-          setXingpengStepPlayDataMap(step.data.option.play)
-        } else {
-          setPlayControlRenderOptionMap(step.data)
-        }
+        updatePlayControlOptionsForPlayType(data.msg.step)
       }
     })
 
     // WS: 05.01
     socketStore.on('RSP.GET.game.span.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
       if (data.err === ErrorCode.success) {
-        setGameOrders(data.msg.orders)
+        updateGameOrders(data.msg.orders)
       }
     })
   }
@@ -555,12 +617,15 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
-
+  const generateSlips = (
+    isOddsGame: boolean,
+    currentPlayId: MainPlayType,
+    zhengmaBallIndex: string,
+  ) => {
     const slips: Slip[] = []
-    if (isOddsGame.value) {
-      if (numberPickerBetsMap.value.size === 0) return
+
+    if (isOddsGame) {
+      if (numberPickerBetsMap.value.size === 0) return slips
 
       numberPickerBetsMap.value.forEach((unit, number) => {
         if (BigNumber(unit).gt(0)) {
@@ -570,8 +635,8 @@ export const useGameStore = defineStore('game', () => {
           }
 
           const slipData =
-            currentPlayId.value === 'ZHENGMA'
-              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+            currentPlayId === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex }
               : slipBaseData
 
           slips.push({
@@ -580,7 +645,7 @@ export const useGameStore = defineStore('game', () => {
         }
       })
     } else {
-      if (betsMap.value.size === 0) return
+      if (betsMap.value.size === 0) return slips
 
       betsMap.value.forEach((unit, number) => {
         if (BigNumber(unit).gt(0)) {
@@ -590,8 +655,8 @@ export const useGameStore = defineStore('game', () => {
           }
 
           const slipData =
-            currentPlayId.value === 'ZHENGMA'
-              ? { ...slipBaseData, serial: zhengmaBallIndex.value }
+            currentPlayId === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex }
               : slipBaseData
 
           slips.push({
@@ -600,6 +665,156 @@ export const useGameStore = defineStore('game', () => {
         }
       })
     }
+
+    return slips
+  }
+
+  const generateShuangmianSlips = (
+    isOddsGame: boolean,
+    currentPlayId: MainPlayType,
+    zhengmaBallIndex: string,
+  ) => {
+    const slips: Slip[] = []
+
+    if (isOddsGame) {
+      if (numberPickerBetsMap.value.size === 0) return slips
+
+      shuangmianBetsMap.value.forEach((unit, symbol) => {
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            symbol,
+            amount: String(unit),
+          }
+
+          const slipData =
+            currentPlayId === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex }
+              : slipBaseData
+
+          slips.push({
+            data: slipData,
+          })
+        }
+      })
+    } else {
+      if (betsMap.value.size === 0) return slips
+
+      // TODO: 信用版雙面 slips
+    }
+
+    return slips
+  }
+
+  const withShuangmianBets = computed(() => {
+    return (
+      (currentPlayId.value === 'QUANCHE' ||
+        currentPlayId.value === 'TEMA' ||
+        currentPlayId.value === 'ZHENGMA') &&
+      shuangmianBetsMap.value.size > 0
+    )
+  })
+
+  const createBaseOrder = ({ gameId, playId, spanId, slips }: CreateOrderParams): Order => ({
+    game_id: gameId,
+    play_id: playId,
+    span_id: spanId,
+    slips,
+  })
+
+  const generateOrders = (baseSlips: Slip[]): Order[] => {
+    const spanId = currentGameInfo.value?.span?.id
+    if (!spanId) return []
+
+    const orders: Order[] = []
+
+    const baseOrder = createBaseOrder({
+      gameId: currentGameId.value,
+      playId: currentPlayId.value,
+      spanId,
+      slips: baseSlips,
+    })
+    orders.push(baseOrder)
+
+    if (withShuangmianBets.value) {
+      const shuangmianSlips = generateShuangmianSlips(
+        isOddsGame.value,
+        currentPlayId.value,
+        zhengmaBallIndex.value,
+      )
+      const shuangmianOrder = createBaseOrder({
+        gameId: currentGameId.value,
+        playId: `${currentPlayId.value}_SHUANGMIAN` as ShuangmianPlayType,
+        spanId,
+        slips: shuangmianSlips,
+      })
+      orders.push(shuangmianOrder)
+    }
+
+    return orders
+  }
+
+  const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
+    const slips = generateSlips(isOddsGame.value, currentPlayId.value, zhengmaBallIndex.value)
+    if (slips.length === 0) return
+
+    const orders = generateOrders(slips)
+    if (orders.length === 0) return
+
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        test: isTest,
+        orders,
+      },
+    })
+  }
+
+  const generateQiuseSlips = (
+    isOddsGame: boolean,
+    qiuseBetsMap: Map<string, number>,
+    ballIndex: number = 0,
+  ) => {
+    const slips: Slip[] = []
+
+    if (isOddsGame) {
+      if (qiuseBetsMap.size === 0) return slips
+
+      const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
+
+      qiuseBetsMap.forEach((unit, betTypeKey) => {
+        if (!BigNumber(unit).gt(0)) return
+
+        const [color, betType] = betTypeKey.split('-')
+        const baseSymbol = color.toUpperCase()[0]
+        const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
+        const symbol = `${baseSymbol}${suffix}`
+
+        slips.push({
+          data: {
+            serial,
+            amount: unit.toString(),
+            symbol,
+          },
+        })
+      })
+    } else {
+      // TODO: 信用版下注
+    }
+
+    return slips
+  }
+
+  const postCurrentQiuseBetsToWs = ({
+    isTest = false,
+    ballIndex = 0,
+  }: { isTest?: boolean; ballIndex?: number } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
+    const slips = generateQiuseSlips(isOddsGame.value, qiuseBetsMap.value, ballIndex)
+    if (slips.length === 0) return
 
     const order: Order = {
       game_id: currentGameId.value,
@@ -660,6 +875,7 @@ export const useGameStore = defineStore('game', () => {
           page,
           size,
           status,
+          fields: 'game|span|slips',
         },
       },
     })
@@ -675,6 +891,11 @@ export const useGameStore = defineStore('game', () => {
     numberPickerBetsMap.value.set(number, units)
   }
 
+  const updateShuangmianBet = ({ symbol, units }: { symbol: ShuangmianSymbol; units: number }) => {
+    // TODO: Need to validate both symbol & units (SL-100)
+    shuangmianBetsMap.value.set(symbol, units)
+  }
+
   // 增加單一選號器 NumberPicker 下注單位
   const incrementNumberPickerBet = ({
     number,
@@ -685,9 +906,21 @@ export const useGameStore = defineStore('game', () => {
   }) => {
     const currentUnits = numberPickerBetsMap.value.get(number) || 0
     const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    console.log(incrementUnits, currentUnits, newUnits)
     // TODO: Need to validate both number & newUnits (SL-100)
     numberPickerBetsMap.value.set(number, newUnits)
+  }
+
+  const incrementShuangmianBet = ({
+    symbol,
+    incrementUnits,
+  }: {
+    symbol: ShuangmianSymbol
+    incrementUnits: number
+  }) => {
+    const currentUnits = shuangmianBetsMap.value.get(symbol) || 0
+    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
+    // TODO: Need to validate both symbol & newUnits (SL-100)
+    shuangmianBetsMap.value.set(symbol, newUnits)
   }
 
   const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
@@ -712,12 +945,11 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const clearNumberPickerBets = () => {
-    numberPickerBetsMap.value.clear()
-  }
-
   const resetNumberPickers = () => {
-    clearNumberPickerBets()
+    clearSelectedNumbers()
+
+    numberPickerBetsMap.value.clear()
+    shuangmianBetsMap.value.clear()
     taihaoBetAmount.value = 0
     buzhongBetAmount.value = 0
     selectedNumbersSet.value.clear()
@@ -787,61 +1019,6 @@ export const useGameStore = defineStore('game', () => {
     qiuseBetsMap.value.delete(`${color}-${betType}`)
   }
 
-  const postCurrentQiuseBetsToWs = ({
-    isTest = false,
-    ballIndex = 0,
-  }: { isTest?: boolean; ballIndex?: number } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
-    const slips: {
-      data: {
-        serial: string
-        amount: string
-        symbol: string
-      }
-    }[] = []
-
-    if (isOddsGame.value) {
-      if (qiuseBetsMap.value.size === 0) return
-
-      const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
-
-      qiuseBetsMap.value.forEach((unit, betTypeKey) => {
-        if (!BigNumber(unit).gt(0)) return
-
-        const [color, betType] = betTypeKey.split('-')
-        const baseSymbol = color.toUpperCase()[0]
-        const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
-        const symbol = `${baseSymbol}${suffix}`
-
-        slips.push({
-          data: {
-            serial,
-            amount: unit.toString(),
-            symbol,
-          },
-        })
-      })
-    } else {
-      // TODO: 信用版下注
-    }
-
-    const order: Order = {
-      game_id: currentGameId.value,
-      play_id: currentPlayId.value,
-      span_id: currentGameInfo.value.span.id,
-      slips,
-    }
-
-    // WS: 03.99
-    socketStore.emit({
-      action: 'REQ.POST.bet',
-      data: {
-        test: isTest,
-        orders: [order],
-      },
-    })
-  }
-
   return {
     betsMap,
     qiuseBetsMap,
@@ -851,9 +1028,11 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
+    shuangmianBetsMap,
     numberPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     playControlRenderOptionMap,
+    playControlSetRenderOptionMap,
     gameOrders,
     gameInfoList,
     selectedNumbersSet,
@@ -911,12 +1090,13 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedNumbers,
     clearQiuseSelectedBetTypes,
     updateNumberPickerBet,
+    updateShuangmianBet,
     incrementNumberPickerBet,
+    incrementShuangmianBet,
     incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
     toggleQiuseSelectedBetType,
     addSelectedNumbers,
-    clearNumberPickerBets,
     resetNumberPickers,
     placeNumberPickerBets,
     deleteBet,

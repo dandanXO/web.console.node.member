@@ -2,7 +2,7 @@
 interface Props {
   rate: string
   number: string
-  locked?: boolean
+  disabled?: boolean
   marked?: boolean
   selected?: boolean
   ballClass?: ClassValue
@@ -13,7 +13,7 @@ defineProps<Props>()
 </script>
 
 <template>
-  <div class="relative flex h-[56px] w-[63px] pt-4" :class="{ 'pointer-events-none': locked }">
+  <div class="relative flex h-[56px] w-[63px] pt-4" :class="{ 'pointer-events-none': disabled }">
     <div
       class="absolute left-1/2 flex h-[39px] w-[41px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[20px] font-black shadow-[0_0_4px_0_#00000040]"
       :class="ballClass"
