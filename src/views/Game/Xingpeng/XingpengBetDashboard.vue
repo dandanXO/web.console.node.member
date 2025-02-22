@@ -4,24 +4,17 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import {
-  type SocketResponseData,
-  type XingpengRspOrder,
-  ErrorCode,
-  type XingpengBetCountType,
-} from '@/types'
+import { type XingpengBetRspData, ErrorCode, type XingpengBetCountType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions'
-import XingpengBetConfirmModal from './XingpengBetConfirmModal.vue'
-import XingpengBetErrorModal from './XingpengBetErrorModal.vue'
+import XingpengBetResultModal from './XingpengBetResultModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
 import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
 
-const betConfirmModal = ref<InstanceType<typeof XingpengBetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof XingpengBetErrorModal> | null>(null)
+const betResultModal = ref<InstanceType<typeof XingpengBetResultModal> | null>(null)
 
 const toast = useToast()
 const { t } = useI18n()
@@ -61,7 +54,8 @@ const handleClearBetAmounts = () => {
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  const req = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  betResultModal.value?.open(req)
 }
 
 const handleConfirmBet = () => {
@@ -69,29 +63,26 @@ const handleConfirmBet = () => {
 }
 
 const bindEvents = () => {
-  socketStore.on(
-    'RSP.POST.bet',
-    (data: SocketResponseData<{ test: boolean; orders: XingpengRspOrder[] }>) => {
-      if (!isComponentActive.value) return
+  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
+    if (!isComponentActive.value) return
 
-      if (data.msg.test) {
-        if (data.err === ErrorCode.success) {
-          betConfirmModal.value?.showModal(data)
-        } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-          betErrorModal.value?.showModal(data)
-        } else {
-          toast.error(t('shuangmianDashboard.betFailed'))
-        }
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betResultModal.value?.addRspData(data)
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betResultModal.value?.addRspData(data)
       } else {
-        if (data.err === ErrorCode.success) {
-          toast.success(t('shuangmianDashboard.betSuccess'))
-          betConfirmModal.value?.close()
-        } else {
-          toast.error(t('shuangmianDashboard.betFailed'))
-        }
+        toast.error(t('shuangmianDashboard.betFailed'))
       }
-    },
-  )
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('shuangmianDashboard.betSuccess'))
+        betResultModal.value?.close()
+      } else {
+        toast.error(t('shuangmianDashboard.betFailed'))
+      }
+    }
+  })
 }
 
 onBeforeMount(() => {
@@ -178,12 +169,10 @@ onMounted(() => {
       />
     </div>
 
-    <XingpengBetConfirmModal
-      ref="betConfirmModal"
+    <XingpengBetResultModal
+      ref="betResultModal"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
+      :on-cancel="() => betResultModal?.close()"
     />
-
-    <XingpengBetErrorModal ref="betErrorModal" />
   </div>
 </template>

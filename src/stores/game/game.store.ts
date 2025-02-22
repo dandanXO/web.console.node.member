@@ -1006,14 +1006,18 @@ export const useGameStore = defineStore('game', () => {
       }
     }
 
-    // WS: 03.99
-    socketStore.emit({
+    const XingpengBetReqMsg = {
       action: 'REQ.POST.bet',
       data: {
         test: isTest,
         orders: orders,
       },
-    })
+    }
+
+    // WS: 03.99
+    socketStore.emit(XingpengBetReqMsg)
+
+    return XingpengBetReqMsg
   }
 
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
