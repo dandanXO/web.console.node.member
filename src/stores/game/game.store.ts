@@ -24,6 +24,7 @@ import {
   type ShuangmianSymbol,
   type DetailPlayType,
   type ShuangmianPlayType,
+  type XingpengReqOrder,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -915,10 +916,11 @@ export const useGameStore = defineStore('game', () => {
   const postCurrentXingpengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
 
-    const orders: Order[] = []
+    const orders: XingpengReqOrder[] = []
 
     if (isLianpeng.value) {
       xingpengAmountBetsMap.value.forEach((amount, betType) => {
+        // TODO: validate amount
         if (BigNumber(amount).gt(0)) {
           const sets = [sortedSelectedNumbers.value.map((n) => padLeadingZero(n, 2))]
           orders.push({
@@ -938,6 +940,7 @@ export const useGameStore = defineStore('game', () => {
       })
     } else if (isZhupeng.value) {
       xingpengAmountBetsMap.value.forEach((amount, betType) => {
+        // TODO: validate amount
         if (BigNumber(amount).gt(0)) {
           const sets = Object.values(pillarNumbersMap.value).map((n) =>
             n.map((n) => padLeadingZero(n, 2)),
@@ -959,6 +962,7 @@ export const useGameStore = defineStore('game', () => {
       })
     } else if (isShuangxingLianzhupeng.value) {
       const amount = xingpengAmountBetsMap.value.get('XINGPENG3')
+      // TODO: validate amount
       if (amount && BigNumber(amount).gt(0)) {
         const sets = [
           pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
@@ -980,6 +984,7 @@ export const useGameStore = defineStore('game', () => {
       }
     } else if (isShuanglianpeng.value) {
       const amount = xingpengAmountBetsMap.value.get('XINGPENG4')
+      // TODO: validate amount
       if (amount && BigNumber(amount).gt(0)) {
         const sets = [
           pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),

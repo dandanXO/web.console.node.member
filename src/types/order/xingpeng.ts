@@ -1,4 +1,4 @@
-import type { ReqOrder, ReqOrderSlip, RspOrder, RspSlip } from './common'
+import type { ReqOrder, ReqSlip, RspOrder, RspSlip } from './common'
 
 export type XingpengRspSlipData = {
   data: {
@@ -7,12 +7,13 @@ export type XingpengRspSlipData = {
   }
 }
 
-export type XingpengReqOrderSlip = ReqOrderSlip<{
+export type XingpengRspSlip = RspSlip<XingpengRspSlipData>
+
+export type XingpengReqSlip = ReqSlip<{
   sets: string[][]
   amount: string
 }>
 
-export type XingpengRspOrder = RspOrder<
-  RspSlip<XingpengRspSlipData>,
-  ReqOrder<XingpengReqOrderSlip>
->
+export type XingpengReqOrder = ReqOrder<XingpengReqSlip>
+
+export type XingpengRspOrder = RspOrder<XingpengRspSlip, XingpengReqOrder>

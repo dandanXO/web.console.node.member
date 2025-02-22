@@ -38,19 +38,6 @@ export interface Order<D = string> {
   status?: SpanStatus
 }
 
-export interface XingpengOrder
-  extends Order<{
-    game_id: string
-    play_id?: string
-    span_id: string
-    slips: Array<{
-      data: {
-        amount: string
-        sets: string[][]
-      }
-    }>
-  }> {}
-
 /* 暫定分類項目 */
 export type CategorizedItem = {
   id: number
