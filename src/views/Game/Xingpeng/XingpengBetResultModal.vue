@@ -56,7 +56,7 @@ const sortedPlayIds = computed(() =>
 
 const sets = computed(() => {
   // 直接取一筆 order 的 sets 當作選球組合(因為是同一個 REQ)
-  return reqOrders.value[0]?.data?.slips?.[0].data.sets[0] ?? []
+  return reqOrders.value[0]?.slips?.[0].data.sets[0] ?? []
 })
 
 const totalAmount = computed(() => {

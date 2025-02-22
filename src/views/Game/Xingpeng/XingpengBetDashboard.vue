@@ -55,7 +55,7 @@ const handleClearBetAmounts = () => {
 
 const handleTestConfirmBet = () => {
   const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
-  betResultModal.value?.open(reqMsg)
+  reqMsg && betResultModal.value?.open(reqMsg)
 }
 
 const handleConfirmBet = () => {
