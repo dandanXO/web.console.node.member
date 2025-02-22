@@ -29,7 +29,7 @@ export const useZhupengPicker = () => {
   const getPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
     if (pillarIndex === undefined) return []
 
-    const selectedNumbers = pillarNumbersMap.value[pillarIndex].map((n) => Number(n))
+    const selectedNumbers = pillarNumbersMap.value[pillarIndex]?.map((n) => Number(n)) ?? []
     return Array.from(selectedNumbers).sort((a, b) => a - b)
   }
 
