@@ -397,25 +397,8 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const getGameOrders = (orders: Order[]): Order[] => {
-    return orders.map((order) => {
-      try {
-        const parsedData = JSON.parse(order.data || '{}')
-        return {
-          ...order,
-          slips: parsedData.slips || [],
-        }
-      } catch (e) {
-        return {
-          ...order,
-          slips: [],
-        }
-      }
-    })
-  }
-
   const updateGameOrders = (orders: Order[]) => {
-    gameOrders.value = getGameOrders(orders)
+    gameOrders.value = orders
   }
 
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {

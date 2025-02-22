@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import type { Order, Slip } from '@/types'
+import type { Order } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
@@ -24,21 +24,14 @@ const showAllSlips = () => {
   showAll.value = true
 }
 
-const parseSlipData = (slip: Slip) => {
-  if (!slip.data) {
-    return undefined
-  }
-  return JSON.parse(slip.data as string)
-}
-
 const getSlipBallText = (order: Order) => {
   const playId = props.order.slips[0].play_id
-  const slipData = parseSlipData(order.slips[0])
+  const slipData = order.slips[0]
   switch (playId) {
     case 'QIUSE':
       return t(`qiuse.${slipData.data.symbol}`)
     default:
-      return parseSlipData(order.slips[0]).data.number
+      return order.slips[0].data.number
   }
 }
 </script>
