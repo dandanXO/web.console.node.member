@@ -17,10 +17,9 @@ export interface BaseResponse<T> {
   msg: T & ErrorMsg
 }
 
-export interface SocketRequestMsg<D = any> {
+export type SocketRequestMsg<D = any> = {
   action: string
-  data?: D
-}
+} & (D extends never ? {} : { data: D })
 
 export interface SocketResponseData<T> {
   err: number

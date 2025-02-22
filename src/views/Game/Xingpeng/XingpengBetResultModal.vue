@@ -4,7 +4,13 @@ import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
-import type { XingpengBetReqMsg, XingpengRspOrder, XingpengPlayId } from '@/types'
+import type {
+  XingpengBetReqMsg,
+  XingpengBetRspData,
+  XingpengRspOrder,
+  XingpengReqOrder,
+  XingpengPlayId,
+} from '@/types'
 
 interface Props {
   onConfirm: () => void
@@ -16,7 +22,7 @@ defineProps<Props>()
 enum OrderStatus {
   pending = 'pending',
   success = 'success',
-  fail = 'fail',
+  error = 'error',
 }
 
 const playInOrders: string[] = [

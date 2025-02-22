@@ -3,11 +3,7 @@
  */
 
 import Events from '@/utils/events'
-
-export interface SocketRequestMsg {
-  action: string
-  data: any
-}
+import type { SocketRequestMsg } from '@/types'
 
 class Socket {
   private instance: WebSocket | null = null

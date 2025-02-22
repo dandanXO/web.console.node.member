@@ -25,6 +25,7 @@ import {
   type DetailPlayType,
   type ShuangmianPlayType,
   type XingpengReqOrder,
+  type XingpengBetReqMsg,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -1006,7 +1007,7 @@ export const useGameStore = defineStore('game', () => {
       }
     }
 
-    const XingpengBetReqMsg = {
+    const reqMsg: XingpengBetReqMsg = {
       action: 'REQ.POST.bet',
       data: {
         test: isTest,
@@ -1015,9 +1016,9 @@ export const useGameStore = defineStore('game', () => {
     }
 
     // WS: 03.99
-    socketStore.emit(XingpengBetReqMsg)
+    socketStore.emit(reqMsg)
 
-    return XingpengBetReqMsg
+    return reqMsg
   }
 
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
