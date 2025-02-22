@@ -56,7 +56,7 @@ const sortedPlayIds = computed(() =>
 
 const sets = computed(() => {
   // 直接取一筆 order 的 sets 當作選球組合(因為是同一個 REQ)
-  return reqOrders.value[0]?.slips?.[0].data.sets[0] ?? []
+  return reqOrders.value[0]?.slips?.[0].data.sets ?? []
 })
 
 const totalAmount = computed(() => {
@@ -80,8 +80,7 @@ const resultOrders = computed(() => {
       return {
         playId,
         status: OrderStatus.error,
-        // 將 err 轉換成錯誤訊息
-        message: '',
+        errorCode: order.slips[0].error?.code,
       }
 
     // 成功 order
@@ -100,6 +99,10 @@ const resultOrders = computed(() => {
   return orders
 })
 
+const isAbleToBet = computed(() => {
+  return resultOrders.value.every((order) => order.status === OrderStatus.success)
+})
+
 const playTitleKey = computed(() => {
   if (gameStore.isLianpeng) return 'xingpengBetDashboard.lianpengExpress'
   if (gameStore.isThreeZhongTwo) return 'xingpengBetDashboard.threeZhongTwo'
@@ -115,6 +118,7 @@ const playTitleKey = computed(() => {
 const open = (reqMsg: XingpengBetReqMsg) => {
   // 先依照星碰玩法排序
   reqOrders.value = reqMsg.data.orders
+  rspOrders.value = []
   modal.value?.showModal()
 }
 
@@ -134,6 +138,7 @@ defineExpose({ open, close, addRspData })
     ref="modal"
     :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
     show-close-button
+    :show-confirm-button="isAbleToBet"
     @onConfirmModal="onConfirm"
     @onCloseModal="onCancel"
     class="min-w-[500px]"
@@ -166,18 +171,34 @@ defineExpose({ open, close, addRspData })
         </div>
       </div>
 
-      <div
-        class="px-[5px] text-[14px] font-medium text-bw-800"
-        v-for="order in resultOrders"
-        :key="order.playId"
-      >
-        <span>{{ $t(`xingpengBetCountType.${order.playId}`) }}</span>
-        <span>(每碰</span>
-        <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
-        <span>元 x</span>
-        <span class="px-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
-        <span>碰)=</span>
-        <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
+      <div class="flex flex-col gap-px">
+        <div
+          class="px-[5px] text-[14px] font-medium text-bw-800"
+          v-for="order in resultOrders"
+          :key="order.playId"
+        >
+          <span class="mr-2">{{ $t(`xingpengBetCountType.${order.playId.split('_')[0]}`) }}</span>
+          <template v-if="order.status === OrderStatus.success">
+            <span>(每碰</span>
+            <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
+            <span>元 x</span>
+            <span class="px-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
+            <span>碰)=</span>
+            <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
+          </template>
+
+          <template v-else-if="order.status === OrderStatus.error">
+            <span class="text-txt-card-base">{{ $t(`errorCode.${order.errorCode}`) }}</span>
+          </template>
+
+          <template v-else>
+            <span>[</span>
+            <span class="mx-1 text-txt-attention">
+              {{ $t(`shuangmianDashboard.waitingForResponse`) }}......
+            </span>
+            <span>]</span>
+          </template>
+        </div>
       </div>
     </div>
 
@@ -185,7 +206,7 @@ defineExpose({ open, close, addRspData })
     <div
       class="mx-[-20px] flex items-center justify-center bg-bw-100 px-4 py-2 font-arial text-[15px] font-[700]"
     >
-      <div class="text-txt-card-title font-[700]">
+      <div class="font-bold text-txt-card-tit">
         {{ $t('shuangmianDashboard.slipsCount') }}
       </div>
       <div
@@ -193,13 +214,13 @@ defineExpose({ open, close, addRspData })
       ></div>
       <div class="font-[700] text-wave-blue">{{ reqOrders.length }}</div>
 
-      <div class="text-txt-card-title ml-auto font-[700]">
+      <div class="ml-auto font-bold text-txt-card-tit">
         {{ $t('shuangmianDashboard.betAmount') }}
       </div>
       <div
         class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
       ></div>
-      <div class="font-[700] text-wave-red">{{ totalAmount }}</div>
+      <div class="font-[700] text-wave-red">{{ totalAmount.isNaN() ? '-' : totalAmount }}</div>
     </div>
   </BaseModal>
 </template>

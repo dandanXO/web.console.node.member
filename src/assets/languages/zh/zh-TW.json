@@ -328,7 +328,8 @@
     "number": "第",
     "zhengmaTitle": "球 - 雙面",
     "reselectPillar": "第{pillar}柱沒選號，請重新選定！",
-    "numberOfBall": "第 {number} 球"
+    "numberOfBall": "第 {number} 球",
+    "waitingForResponse": "等待回應中"
   },
   "xingpengNav": {
     "numbers": "號碼",
@@ -521,7 +522,7 @@
     "9": "九",
     "10": "十"
   },
-  "error": {
+  "errorCode": {
     "-1": "未定義的錯誤",
     "0": "成功",
     "1": "請求內容異常",
