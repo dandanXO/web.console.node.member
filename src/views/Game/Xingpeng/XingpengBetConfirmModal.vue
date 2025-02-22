@@ -4,7 +4,7 @@ import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
-import type { SocketResponseData, XingpengOrder, XingpengPlayId } from '@/types'
+import type { SocketResponseData, XingpengRspOrder, XingpengPlayId } from '@/types'
 
 interface Props {
   onConfirm: () => void
@@ -53,7 +53,7 @@ const playTitleKey = computed(() => {
   return ''
 })
 
-const showModal = (data: SocketResponseData<{ test: boolean; orders: XingpengOrder[] }>) => {
+const showModal = (data: SocketResponseData<{ test: boolean; orders: XingpengRspOrder[] }>) => {
   // 先依照星碰玩法排序
   data.msg.orders.sort(
     (a, b) => playInOrders.indexOf(a.play_id!) - playInOrders.indexOf(b.play_id!),

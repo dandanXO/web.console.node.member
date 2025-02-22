@@ -6,7 +6,7 @@ import { ref, onMounted, onBeforeMount, computed } from 'vue'
 import { useGameStore, useSocketStore } from '@/stores'
 import {
   type SocketResponseData,
-  type XingpengOrder,
+  type XingpengRspOrder,
   ErrorCode,
   type XingpengBetCountType,
 } from '@/types'
@@ -71,7 +71,7 @@ const handleConfirmBet = () => {
 const bindEvents = () => {
   socketStore.on(
     'RSP.POST.bet',
-    (data: SocketResponseData<{ test: boolean; orders: XingpengOrder[] }>) => {
+    (data: SocketResponseData<{ test: boolean; orders: XingpengRspOrder[] }>) => {
       if (!isComponentActive.value) return
 
       if (data.msg.test) {

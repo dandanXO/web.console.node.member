@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import BaseModal from '@/components/BaseModal'
 import { betErrorMap } from '@/utils/constants'
-import { type SocketResponseData, type XingpengOrder, type XingpengPlayId } from '@/types'
+import type { SocketResponseData, XingpengRspOrder, XingpengPlayId } from '@/types'
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
@@ -22,7 +22,7 @@ const playInOrders: string[] = [
 
 const errors = ref<any[]>([])
 
-const showModal = (data: SocketResponseData<{ test: boolean; orders: XingpengOrder[] }>) => {
+const showModal = (data: SocketResponseData<{ test: boolean; orders: XingpengRspOrder[] }>) => {
   // 先依照星碰玩法排序
   data.msg.orders.sort(
     (a, b) => playInOrders.indexOf(a.play_id!) - playInOrders.indexOf(b.play_id!),
