@@ -57,7 +57,11 @@ defineExpose({ showModal, addRspData, close })
     <div class="min-h-0 flex-1 overflow-y-auto bg-white p-5">
       <div class="mb-2">
         <template v-if="gameStore.isLianpeng">
-          <div class="font-bold text-wave-blue" v-for="(set, setIndex) in sets" :key="setIndex">
+          <div
+            class="text-lg font-bold text-wave-blue"
+            v-for="(set, setIndex) in sets"
+            :key="setIndex"
+          >
             <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
               <span>{{ num }}</span>
               <span v-if="numIndex < set.length - 1">,</span>
@@ -65,6 +69,7 @@ defineExpose({ showModal, addRspData, close })
           </div>
         </template>
 
+        <!-- TODO: refactor with <MobileXingpengPillarNumberList /> -->
         <template v-if="gameStore.isZhupeng">
           <div
             class="flex items-center gap-2.5 border-b border-bw-100 py-2"
@@ -72,11 +77,36 @@ defineExpose({ showModal, addRspData, close })
             :key="setIndex"
           >
             <div
-              class="flex h-[18px] min-w-[18px] items-center justify-center self-start rounded-full bg-[#727272] text-[11px] text-white"
+              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#727272] text-[11px] text-white"
             >
               {{ setIndex + 1 }}
             </div>
-            <div class="flex flex-wrap font-bold leading-none text-wave-blue">
+            <div class="flex flex-1 flex-wrap text-lg font-bold leading-none text-wave-blue">
+              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
+                <span>{{ num }}</span>
+                <span v-if="numIndex < set.length - 1">,</span>
+              </span>
+            </div>
+          </div>
+        </template>
+
+        <!-- TODO: refactor with <MobileXingpengPillarNumberList /> -->
+        <template v-if="gameStore.isShuangxingLianzhupeng">
+          <div
+            class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
+            v-for="(set, setIndex) in sets"
+            :key="setIndex"
+          >
+            <div
+              class="flex h-[18px] items-center justify-center rounded-full bg-[#727272] px-2 text-[11px] text-white"
+            >
+              {{
+                setIndex === 0
+                  ? $t('xingpengBetDashboard.lian2xing')
+                  : $t('xingpengBetDashboard.zhu3xing')
+              }}
+            </div>
+            <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
               <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
                 <span>{{ num }}</span>
                 <span v-if="numIndex < set.length - 1">,</span>
