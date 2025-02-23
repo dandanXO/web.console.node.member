@@ -164,7 +164,7 @@ defineExpose({ open, close, addRspData })
 
       <div class="px-[5px]">
         <div class="font-bold text-wave-blue" v-for="(set, setIndex) in sets" :key="setIndex">
-          <span v-for="(num, numIndex) in set" :key="num" class="mr-2">
+          <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
             <span>{{ num }}</span>
             <span v-if="numIndex < set.length - 1">,</span>
           </span>

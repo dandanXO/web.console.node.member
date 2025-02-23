@@ -9,7 +9,12 @@ import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 
 const gameStore = useGameStore()
-const { resetNumberPickers, clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
+const {
+  resetNumberPickers,
+  clearAllPillarsNumbers,
+  setCurrentPillarIndex,
+  resetXingpengBetAmounts,
+} = gameStore
 const { currentGameId, currentPlayId, currentXingpengNavId, isLianpengLike, isZhupengLike } =
   storeToRefs(gameStore)
 
@@ -17,6 +22,7 @@ const resetPickers = () => {
   resetNumberPickers()
   clearAllPillarsNumbers()
   setCurrentPillarIndex(0)
+  resetXingpengBetAmounts()
 }
 
 watch(currentXingpengNavId, resetPickers)

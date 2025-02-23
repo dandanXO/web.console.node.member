@@ -269,7 +269,8 @@ export const useGameStore = defineStore('game', () => {
     clearAllPillarsNumbers,
   } = useZhupengPicker()
 
-  const activeXingpengSets = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
+  // 星碰下注碰數
+  const activeXingpengBetCounts = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
     if (isLianpeng.value)
       return {
         XINGPENG2: getLianpengSet(selectedNumbersSet.value.size, 2),
@@ -299,6 +300,14 @@ export const useGameStore = defineStore('game', () => {
     }
 
     return {}
+  })
+
+  // 當任一碰數為0時，將對應下注金額重置
+  watch(activeXingpengBetCounts, (counts) => {
+    const plays = Object.keys(counts) as XingpengBetCountType[]
+    for (const play of plays) {
+      !counts[play] && xingpengAmountBetsMap.value.delete(play)
+    }
   })
 
   const taihaoBetAmount = ref(0)
@@ -1264,7 +1273,7 @@ export const useGameStore = defineStore('game', () => {
     numberPillarMap,
     selectedPillarNumbers,
     isPillarsContinuous,
-    activeXingpengSets,
+    activeXingpengBetCounts,
     resetPlayId,
     bindEvents,
     subscribeGamesFromWs,

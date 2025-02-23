@@ -134,7 +134,7 @@ onMounted(() => {
         <div class="flex w-[90px] gap-[5px]">
           <span class="text-txt-card-tit">{{ $t(`xingpengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
-            {{ gameStore.activeXingpengSets[play] }}
+            {{ gameStore.activeXingpengBetCounts[play] }}
           </span>
           <span class="text-txt-card-base">{{ $t('xingpengBetDashboard.peng') }}</span>
         </div>
