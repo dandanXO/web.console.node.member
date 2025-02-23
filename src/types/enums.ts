@@ -78,3 +78,9 @@ export enum QiuseNavId {
   blue = QiuseColors.blue,
   green = QiuseColors.green,
 }
+
+export enum BetResultOrderStatus {
+  pending = 'pending',
+  success = 'success',
+  error = 'error',
+}
