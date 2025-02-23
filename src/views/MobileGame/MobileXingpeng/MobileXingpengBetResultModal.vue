@@ -64,6 +64,26 @@ defineExpose({ showModal, addRspData, close })
             </span>
           </div>
         </template>
+
+        <template v-if="gameStore.isZhupeng">
+          <div
+            class="flex items-center gap-2.5 border-b border-bw-100 py-2"
+            v-for="(set, setIndex) in sets"
+            :key="setIndex"
+          >
+            <div
+              class="flex h-[18px] min-w-[18px] items-center justify-center self-start rounded-full bg-[#727272] text-[11px] text-white"
+            >
+              {{ setIndex + 1 }}
+            </div>
+            <div class="flex flex-wrap font-bold leading-none text-wave-blue">
+              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
+                <span>{{ num }}</span>
+                <span v-if="numIndex < set.length - 1">,</span>
+              </span>
+            </div>
+          </div>
+        </template>
       </div>
 
       <div class="flex flex-col gap-px">

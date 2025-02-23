@@ -83,7 +83,9 @@ const clearBetBottomModal = () => {
 
 const confirmBetBottomModal = () => {
   const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
-  reqMsg && betResultModalRef.value?.showModal(reqMsg)
+  if (!reqMsg?.data.orders.length) return
+  betBottomModalOpen.value = false
+  betResultModalRef.value?.showModal(reqMsg)
 }
 
 const toggleBetBottomModal = (v: boolean) => {
