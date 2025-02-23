@@ -1144,6 +1144,9 @@ export const useGameStore = defineStore('game', () => {
 
   const resetNumberPickers = () => {
     clearSelectedNumbers()
+    clearAllPillarsNumbers()
+    setCurrentPillarIndex(0)
+    resetXingpengBetAmounts()
 
     numberPickerBetsMap.value.clear()
     shuangmianBetsMap.value.clear()
