@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, h, onMounted, ref, watch } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -82,12 +82,15 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
-    activeBetTypes.value.forEach((betType) =>
+    activeBetTypes.value.forEach((betType) => {
+      const isDisabled = !gameStore.activeXingpengBetCounts[betType]
+      if (isDisabled) return
+
       gameStore.updateXingpengBetAmount({
         play: betType,
         amount: Number(value),
-      }),
-    )
+      })
+    })
   }
 }
 
@@ -113,7 +116,7 @@ const clearBetBottomModal = () => {
 
 const confirmBetBottomModal = () => {
   // TODO: 星碰串接
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  gameStore.postCurrentXingpengBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -139,7 +142,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentXingpengBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
@@ -192,20 +195,13 @@ const bindEvents = () => {
 watch(
   () => gameStore.currentXingpengNavId,
   () => {
-    gameStore.clearAllPillarsNumbers()
-    gameStore.xingpengAmountBetsMap.clear()
-    gameStore.resetCurrentPillarIndex()
+    gameStore.resetNumberPickers({ isMobile: true })
   },
 )
 
 onMounted(() => {
   bindEvents()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.xingpengAmountBetsMap.clear()
-})
-
-onBeforeUnmount(() => {
-  gameStore.resetCurrentPillarIndex()
+  gameStore.resetNumberPickers({ isMobile: true })
 })
 </script>
 

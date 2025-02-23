@@ -17,7 +17,7 @@ const {
   isTianZhupengLike,
 } = storeToRefs(gameStore)
 
-watch(currentTiandipengNavId, gameStore.resetNumberPickers)
+watch(currentTiandipengNavId, () => gameStore.resetNumberPickers())
 
 onBeforeMount(() => {
   gameStore.currentTiandipengNavId = 'TIANLIANPENG'

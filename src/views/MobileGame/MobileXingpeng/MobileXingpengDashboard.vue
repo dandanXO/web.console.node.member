@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeMount, ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import MobileLianpengDashboard from './Lianpeng/MobileLianpengDashboard.vue'
@@ -10,6 +10,10 @@ import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal
 const gameStore = useGameStore()
 
 const subPlayPickerModalOpen = ref(false)
+
+onBeforeMount(() => {
+  gameStore.currentXingpengNavId = 'LIANPENG'
+})
 </script>
 
 <template>

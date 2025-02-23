@@ -165,8 +165,7 @@ const bindEvents = () => {
 
 onMounted(() => {
   bindEvents()
-  gameStore.clearSelectedNumbers()
-  gameStore.xingpengAmountBetsMap.clear()
+  gameStore.resetNumberPickers({ isMobile: true })
 })
 </script>
 

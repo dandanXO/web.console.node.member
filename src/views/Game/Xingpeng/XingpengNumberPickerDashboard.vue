@@ -13,7 +13,7 @@ const gameStore = useGameStore()
 const { currentGameId, currentPlayId, currentXingpengNavId, isLianpengLike, isZhupengLike } =
   storeToRefs(gameStore)
 
-watch(currentXingpengNavId, gameStore.resetNumberPickers)
+watch(currentXingpengNavId, () => gameStore.resetNumberPickers())
 
 onBeforeMount(() => {
   gameStore.currentXingpengNavId = 'LIANPENG'
