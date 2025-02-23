@@ -99,8 +99,7 @@ export const useZhupengPicker = () => {
 
   const clearPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
     if (pillarIndex === undefined) return
-
-    pillarNumbersMap.value[pillarIndex].forEach((n) => delete numberPillarMap.value[n])
+    pillarNumbersMap.value[pillarIndex]?.forEach((n) => delete numberPillarMap.value[n])
   }
 
   const clearAllPillarsNumbers = () => {
