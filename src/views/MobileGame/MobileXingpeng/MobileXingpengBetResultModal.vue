@@ -2,9 +2,9 @@
 import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { padLeadingZero } from '@/utils/numbers'
+import { useXingpengBetResult } from '@/composables'
+import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
-import { isTaihaoTewei3 } from '@/utils/game'
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
@@ -12,21 +12,35 @@ const open = ref(false)
 
 const gameStore = useGameStore()
 
-const showModal = () => {
+const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } =
+  useXingpengBetResult()
+
+// 開啟彈窗
+// 因為星碰下注是一次送多個 Order，所以能預先知道總共要收到幾個RSP
+const showModal = (reqMsg: XingpengBetReqMsg) => {
+  // 先依照星碰玩法排序
+  reqOrders.value = reqMsg.data.orders
+  rspOrders.value = []
   open.value = true
+}
+
+// 將後端回傳的 RSP 加進彈窗內容
+const addRspData = (rspData: XingpengBetRspData) => {
+  rspOrders.value.push(...rspData.msg.orders)
 }
 
 const close = () => {
   open.value = false
 }
 
-defineExpose({ showModal, close })
+defineExpose({ showModal, addRspData, close })
 </script>
 
 <template>
   <MobileModal
     ref="modal"
     confirm-locale-key="confirmToBet"
+    :show-confirm="isAbleToBet"
     v-model="open"
     @cancel="$emit('cancel')"
     @confirm="$emit('confirm')"
@@ -41,28 +55,49 @@ defineExpose({ showModal, close })
     </template>
 
     <div class="min-h-0 flex-1 overflow-y-auto bg-white p-5">
-      <div v-show="gameStore.testBetConfirmSlips[0]?.slipInfo" class="grid grid-cols-2">
-        <div
-          v-for="slip in gameStore.testBetConfirmSlips[0]?.slipInfo"
-          class="flex h-9 items-center gap-[5px] p-[5px]"
-          :key="slip.number"
-        >
-          <div class="flex items-center gap-[3px] p-[5px] font-arial text-base">
-            <span v-if="isTaihaoTewei3(gameStore.currentPlayId)" class="font-bold text-wave-blue">
-              {{ slip.symbol }}
-            </span>
-            <span v-else class="font-bold text-wave-blue">
-              {{ slip.number ? padLeadingZero(slip.number, 2) : '' }}
-            </span>
-
-            <span class="text-txt-card-base">@</span>
-
-            <span class="text-wave-red">
-              {{ slip.reward_rate }}
+      <div class="mb-2">
+        <template v-if="gameStore.isLianpeng">
+          <div class="font-bold text-wave-blue" v-for="(set, setIndex) in sets" :key="setIndex">
+            <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
+              <span>{{ num }}</span>
+              <span v-if="numIndex < set.length - 1">,</span>
             </span>
           </div>
+        </template>
+      </div>
 
-          <span class="font-arial font-bold text-txt-base">{{ slip.amount }}</span>
+      <div class="flex flex-col gap-px">
+        <div
+          class="text-[14px] font-medium text-bw-800"
+          v-for="order in resultOrders"
+          :key="order.playId"
+        >
+          <span class="mr-2 font-bold">
+            {{ $t(`xingpengBetCountType.${order.playId.split('_')[0]}`) }}
+          </span>
+
+          <template v-if="order.status === BetResultOrderStatus.success">
+            <span>(每碰</span>
+            <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
+            <span>元 x</span>
+            <span class="px-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
+            <span>碰)=</span>
+            <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
+          </template>
+
+          <template v-else-if="order.status === BetResultOrderStatus.error">
+            <span class="text-txt-card-base">
+              {{ $t(`errorCode.${order.errorCode}`) }}
+            </span>
+          </template>
+
+          <template v-else>
+            <span>[</span>
+            <span class="mx-1 text-txt-attention">
+              {{ $t(`shuangmianDashboard.waitingForResponse`) }}......
+            </span>
+            <span>]</span>
+          </template>
         </div>
       </div>
     </div>
@@ -71,7 +106,7 @@ defineExpose({ showModal, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ gameStore.testBetConfirmTotalSlips }}</span>
+        <span class="font-bold text-[#83B4FF]">{{ reqOrders.length }}</span>
       </div>
 
       <div class="flex-1"></div>
@@ -79,7 +114,7 @@ defineExpose({ showModal, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ gameStore.testBetConfirmTotalAmount }}</span>
+        <span class="font-bold text-main-400">{{ totalAmount.isNaN() ? '-' : totalAmount }}</span>
       </div>
     </div>
   </MobileModal>

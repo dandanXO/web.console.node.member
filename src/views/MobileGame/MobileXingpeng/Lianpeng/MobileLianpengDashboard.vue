@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
+import { ErrorCode, type XingpengBetRspData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -82,7 +82,8 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  reqMsg && betResultModalRef.value?.showModal(reqMsg)
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -102,12 +103,6 @@ const toastError = () => {
   })
 }
 
-const showBetResultModal = () => {
-  betBottomSheetOpen.value = false
-  betBottomModalOpen.value = false
-  betResultModalRef.value?.showModal()
-}
-
 const confirmBetResultModal = () => {
   gameStore.postCurrentXingpengBetsToWs()
 }
@@ -119,15 +114,15 @@ const cancelBetResultModal = () => {
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
     if (!isComponentActive.value) return
 
     if (data.msg.test) {
       // 測試單
-      if (data.err === ErrorCode.success) {
-        showBetResultModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        showBetResultModal()
+      const isSuccess = data.err === ErrorCode.success
+      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
+      if (isSuccess || isBetError) {
+        betResultModalRef.value?.addRspData(data)
       } else {
         toastError()
       }

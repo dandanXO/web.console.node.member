@@ -2,9 +2,9 @@
 import { computed, ref } from 'vue'
 
 import { useGameStore } from '@/stores'
-import BaseModal from '@/components/BaseModal'
-import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import { useXingpengBetResult } from '@/composables'
+import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
+import BaseModal from '@/components/BaseModal'
 
 interface Props {
   onConfirm: () => void
