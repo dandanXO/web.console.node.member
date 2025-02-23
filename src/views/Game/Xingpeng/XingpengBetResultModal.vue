@@ -163,12 +163,34 @@ defineExpose({ open, close, addRspData })
       </div>
 
       <div class="px-[5px]">
-        <div class="font-bold text-wave-blue" v-for="(set, setIndex) in sets" :key="setIndex">
-          <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
-            <span>{{ num }}</span>
-            <span v-if="numIndex < set.length - 1">,</span>
-          </span>
-        </div>
+        <template v-if="gameStore.isLianpeng">
+          <div class="font-bold text-wave-blue" v-for="(set, setIndex) in sets" :key="setIndex">
+            <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
+              <span>{{ num }}</span>
+              <span v-if="numIndex < set.length - 1">,</span>
+            </span>
+          </div>
+        </template>
+
+        <template v-if="gameStore.isZhupeng">
+          <div
+            class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
+            v-for="(set, setIndex) in sets"
+            :key="setIndex"
+          >
+            <div
+              class="mt-px flex h-[18px] min-w-[18px] items-center justify-center self-start rounded-full bg-[#727272] text-[11px] text-white"
+            >
+              {{ setIndex + 1 }}
+            </div>
+            <div class="flex flex-wrap font-bold text-wave-blue">
+              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
+                <span>{{ num }}</span>
+                <span v-if="numIndex < set.length - 1">,</span>
+              </span>
+            </div>
+          </div>
+        </template>
       </div>
 
       <div class="flex flex-col gap-px">
