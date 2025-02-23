@@ -59,12 +59,15 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
-    activeBetTypes.forEach((betType) =>
+    activeBetTypes.forEach((betType) => {
+      const isDisabled = !gameStore.activeXingpengBetCounts[betType]
+      if (isDisabled) return
+
       gameStore.updateXingpengBetAmount({
         play: betType,
         amount: Number(value),
-      }),
-    )
+      })
+    })
   }
 }
 
@@ -80,8 +83,7 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  gameStore.postCurrentXingpengBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -108,7 +110,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentXingpengBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {

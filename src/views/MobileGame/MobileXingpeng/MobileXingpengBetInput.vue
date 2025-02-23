@@ -14,14 +14,17 @@ const betUnits = computed(() => {
   const v = gameStore.xingpengAmountBetsMap.get(props.betType)
   return v !== 0 ? v : undefined
 })
+
+const betCount = computed(() => gameStore.activeXingpengBetCounts[props.betType])
+
+const isDisabled = computed(() => !betCount.value)
 </script>
 
 <template>
   <div class="flex h-9 items-center gap-[5px] p-[5px] font-arial text-[15px]">
     <div class="flex items-center gap-[3px] p-[5px] font-arial">
       {{ $t(`xingpengBetCountType.${betType}`) }}
-      <!-- TODO: 碰數算法 -->
-      <span class="font-bold text-wave-blue">6</span>
+      <span class="font-bold text-wave-blue">{{ betCount }}</span>
       碰
     </div>
 
@@ -34,7 +37,11 @@ const betUnits = computed(() => {
         type="number"
         placeholder="0"
         class="input input-sm w-[85px] flex-1 rounded-[3px] border-bw-200 px-2.5 py-2 font-arial text-sm text-txt-base placeholder:text-txt-base/70 focus:border-bw-200 focus:outline-none disabled:border-none disabled:bg-bw-300"
-        :class="{ 'font-bold': !!betUnits, '!border-wave-blue': focused }"
+        :class="{
+          'font-bold': !!betUnits,
+          '!border-wave-blue': focused,
+          'pointer-events-none': isDisabled,
+        }"
         :value="betUnits"
         @focus="$emit('input-focus')"
         @click="$emit('input-click')"
