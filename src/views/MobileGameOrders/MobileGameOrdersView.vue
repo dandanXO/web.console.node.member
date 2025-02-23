@@ -14,7 +14,6 @@ const gameStore = useGameStore()
 
 const currentOrderType = ref(0)
 const currentTab = ref<SpanStatus | 'ALL'>('ALL')
-const isReachTop = ref(false)
 
 const updateGameData = () => {
   if (gameStore.currentGameId) {
@@ -22,11 +21,6 @@ const updateGameData = () => {
   } else {
     // TODO: Redirect to lobby or show error when there's no gameId in url params
   }
-}
-
-const handleScroll = (event: Event) => {
-  const target = event.target as HTMLElement
-  isReachTop.value = target.scrollTop >= 75
 }
 
 onMounted(() => {
@@ -40,14 +34,10 @@ onMounted(() => {
     <MobileGameNavbar />
     <MobileGameMarquee />
 
-    <div class="w-full flex-1 overflow-y-auto pb-[60px]" @scroll="handleScroll">
+    <div class="w-full flex-1 overflow-y-auto pb-[60px]">
       <MobileGameOrderNavbar v-model="currentOrderType" />
       <MobileGameOrdersTab v-model:currentTab="currentTab" />
-      <MobileInstantOrders
-        v-if="currentOrderType === 0"
-        :span-status="currentTab"
-        :is-reach-top="isReachTop"
-      />
+      <MobileInstantOrders v-if="currentOrderType === 0" :span-status="currentTab" />
       <MobileCategorizedOrders v-else :span-status="currentTab" />
     </div>
   </div>
