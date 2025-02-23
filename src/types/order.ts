@@ -42,6 +42,14 @@ export interface Order<D = string> {
   slips: Slip[]
   amount?: string
   data?: D
+  balance_after_created?: string
+  balance_after_redeemed?: string
+  balance_before_created?: string
+  balance_before_redeemed?: string
+  game?: {
+    id: string
+    name: string
+  }
   status?: SpanStatus
 }
 
