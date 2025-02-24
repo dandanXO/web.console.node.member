@@ -188,7 +188,8 @@
     "number": "號碼",
     "amount": "金額",
     "betCount": "注數",
-    "bet": "注"
+    "bet": "注",
+    "lineNumber": "線號"
   },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."

@@ -10,6 +10,7 @@ import MobileZhengmaDashboard from './MobileZhengma/MobileZhengmaDashboard.vue'
 import MobileQiuseDashboard from './MobileQiuse/MobileQiuseDashboard.vue'
 import MobileTaihaoDashboard from './MobileTaihao/MobileTaihaoDashboard.vue'
 import MobileBuzhongDashboard from './MobileBuzhong/MobileBuzhongDashboard.vue'
+import MobileTewei3Dashboard from './MobileTewei3/MobileTewei3Dashboard.vue'
 
 const gameStore = useGameStore()
 
@@ -29,6 +30,7 @@ watch(
   <MobileZhengmaDashboard v-else-if="gameStore.currentPlayId === 'ZHENGMA'" />
   <MobileQiuseDashboard v-else-if="gameStore.currentPlayId === 'QIUSE'" />
   <MobileTaihaoDashboard v-else-if="gameStore.currentPlayId === 'TAIHAO'" />
+  <MobileTewei3Dashboard v-else-if="gameStore.currentPlayId === 'TEWEI3'" />
   <MobileBuzhongDashboard
     v-else-if="['BUZHONG_FUXUAN', 'BUZHONG_DUOZU'].includes(gameStore.currentPlayId)"
   />
