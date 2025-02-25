@@ -61,17 +61,21 @@ const mockSummary = {
             <th class="text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.betContent') }}
             </th>
-            <th class="text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.betAmount') }}
             </th>
-            <th class="text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.balanceAfterBet') }}
             </th>
-            <th class="text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.potentialWin') }}
             </th>
-            <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameOrders.result') }}</th>
-            <th class="text-[13px] font-[500] text-txt-tit">{{ $t('gameOrders.return') }}</th>
+            <th class="text-right text-[13px] font-[500] text-txt-tit">
+              {{ $t('gameOrders.return') }}
+            </th>
+            <th class="text-right text-[13px] font-[500] text-txt-tit">
+              {{ $t('gameOrders.result') }}
+            </th>
             <th>
               <!-- Delete button -->
             </th>
@@ -87,7 +91,7 @@ const mockSummary = {
 
             <!-- 注單訊息 -->
             <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
-            <th class="text-txt-cardBase w-[260px] text-nowrap pr-[60px] text-[13px] font-[500]">
+            <th class="w-[260px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-card-base">
               <div>
                 {{ $t('gameOrders.bet') }}:
                 {{ dayjs(order.slips[0]?.created_at || '').format('MM-DD HH:mm:ss') }}
@@ -114,54 +118,44 @@ const mockSummary = {
             <!-- 投注內容 -->
             <th class="w-[290px] text-[13px] font-[500] text-txt-tit">
               <template v-if="order.slips.length > 0">
-                <div class="text-txt-cardBase font-[500]">
+                <div class="font-[500] text-txt-card-tit">
                   {{ $t(`games.${order.game?.id}`) }}
                 </div>
-                <div class="text-txt-cardBase font-[500]">
+                <div class="font-[500] text-txt-card-base">
                   {{ $t(`play.${order.slips[0].play_id}`) }}
                 </div>
 
                 <CollapsibleSlips :order="order" />
               </template>
             </th>
-            <th class="w-[150px] text-[13px] font-[700] text-wave-blue">{{ order.amount }}</th>
-            <th class="w-[150px] text-[13px] font-[500] text-txt-tit">725.38</th>
-            <th class="w-[150px] text-[13px] font-[500] text-txt-tit">4465.00</th>
-            <th class="w-[150px] text-[13px] font-[500] text-txt-tit">0.00</th>
-            <th class="w-[150px] text-[13px] font-[500] text-txt-tit">0.00</th>
-            <th>
-              <div class="delete-icon h-[18px] w-[18px] cursor-pointer"></div>
-            </th>
+            <td class="w-[150px] text-right text-[15px] font-[700] text-txt-tit">1234567890.00</td>
+            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-card-base">
+              1234567890
+            </td>
+            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-card-base">
+              1234567890.00
+            </td>
+            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-link">1234567890.00</td>
+            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-tit">1234567890.00</td>
+            <td>
+              <div class="delete-icon text-red h-[18px] w-[18px] cursor-pointer"></div>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <!-- TODO: Tune table style -->
-    <!-- Footer Section -->
-    <div class="flex w-full items-center bg-main-300 py-[5px]">
-      <table class="table table-sm">
-        <tfoot>
-          <tr>
-            <th class="w-[60px]">
-              <!-- Blank for order -->
-            </th>
-            <th class="w-[260px]">
-              <!-- Blank for 注單訊息 -->
-            </th>
-            <th class="w-[290px] text-right text-[13px] font-[700] text-txt-tit">合計</th>
-
-            <th class="w-[150px] text-[13px] font-[700] text-wave-blue">35</th>
-            <th class="w-[150px] text-[13px] font-[700] text-txt-base">6757.00</th>
-            <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
-            <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
-            <th class="w-[150px] text-[13px] font-[700] text-txt-base">0.00</th>
-            <th>
-              <!-- Blank for delete button -->
-            </th>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.delete-icon {
+  mask: url('@/assets/images/delete-bet-icon.svg');
+  mask-size: cover;
+  mask-position: center;
+  background-color: theme('colors.bw-200');
+
+  &:hover {
+    background-color: theme('colors.bw-800');
+  }
+}
+</style>

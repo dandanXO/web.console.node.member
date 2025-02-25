@@ -38,11 +38,7 @@ const getSlipBallText = (slip: Slip) => {
 
 <template>
   <div class="flex flex-col">
-    <div
-      v-for="slip in visibleSlips"
-      :key="slip.id"
-      class="inline-grid grid-cols-[repeat(4,min-content)] gap-[3px]"
-    >
+    <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px]">
       <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
         {{ getSlipBallText(slip) }}
       </span>
