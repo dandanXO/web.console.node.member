@@ -1,17 +1,27 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+import { useI18n } from 'vue-i18n'
 
-import { SpanStatus } from '@/types'
+import { SpanStatus, type Order } from '@/types'
 import { useGameStore } from '@/stores'
 
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
-
+const { t } = useI18n()
 const mockSummary = {
   betAmount: 35,
   return: '0.00',
   result: '0.00',
+}
+
+const getSerialText = (order: Order) => {
+  if (order.slips.length === 0) return ''
+
+  const playId = order.slips[0].play_id
+  if (!order.slips[0].data?.data?.serial) return t(`play.${playId}`)
+
+  return `${t(`play.${playId}`)} - ${t(`gameOrders.serial.${order.slips[0].data?.data?.serial}`)}`
 }
 </script>
 
@@ -122,7 +132,7 @@ const mockSummary = {
                   {{ $t(`games.${order.game?.id}`) }}
                 </div>
                 <div class="font-[500] text-txt-card-base">
-                  {{ $t(`play.${order.slips[0].play_id}`) }}
+                  {{ getSerialText(order) }}
                 </div>
 
                 <CollapsibleSlips :order="order" />
