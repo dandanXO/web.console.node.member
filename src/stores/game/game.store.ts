@@ -279,15 +279,16 @@ export const useGameStore = defineStore('game', () => {
         XINGPENG5: getLianpengCount(selectedNumbersSet.value.size, 5),
       }
 
-    const lenOfEachPillarNums = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
+    if (isZhupeng.value) {
+      const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
 
-    if (isZhupeng.value)
       return {
-        XINGPENG2: getZhupengCount(lenOfEachPillarNums, 2),
-        XINGPENG3: getZhupengCount(lenOfEachPillarNums, 3),
-        XINGPENG4: getZhupengCount(lenOfEachPillarNums, 4),
-        XINGPENG5: getZhupengCount(lenOfEachPillarNums, 5),
+        XINGPENG2: getZhupengCount(pillarNumberCounts, 2),
+        XINGPENG3: getZhupengCount(pillarNumberCounts, 3),
+        XINGPENG4: getZhupengCount(pillarNumberCounts, 4),
+        XINGPENG5: getZhupengCount(pillarNumberCounts, 5),
       }
+    }
 
     if (isShuangxingLianzhupeng.value) {
       const lianCount = getPillarNumbers(0).length
