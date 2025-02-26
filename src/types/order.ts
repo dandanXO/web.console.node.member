@@ -7,8 +7,8 @@ export interface Slip {
   play_id?: string
   reward_rate?: string
   amount?: string
-  rebete_amount?: string
-  rebete_rate?: string
+  rebate_amount?: string
+  rebate_rate?: string
   refund_amount?: string
   retain_amount?: string
   retain_rate?: string
@@ -83,8 +83,8 @@ export type CategorizedItem = {
       amount: string
       retain_rate: string
       retain_amount: string
-      rebete_amount: string
-      rebete_rate: string
+      rebate_amount: string
+      rebate_rate: string
       reward_amount: string
       reward_rate: string
       refund_amount: string
@@ -129,8 +129,8 @@ export interface HistoryOrder {
     amount: string
     retain_rate: string
     retain_amount: string
-    rebete_amount: string
-    rebete_rate: string
+    rebate_amount: string
+    rebate_rate: string
     reward_amount: string
     reward_rate: string
     refund_amount: string
