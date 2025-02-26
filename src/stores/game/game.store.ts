@@ -52,10 +52,10 @@ import {
   useBuzhongBetAmounts,
 } from '@/composables'
 import {
-  getLianpengSet,
-  getShuangLianpengSet,
-  getShuangxingLianzhupengSet,
-  getZhupengSet,
+  getLianpengCount,
+  getShuangLianpengCount,
+  getShuangxingLianzhupengCount,
+  getZhupengCount,
 } from '@/utils/peng'
 
 interface TestBetConfirmSlipInfo {
@@ -273,32 +273,38 @@ export const useGameStore = defineStore('game', () => {
   const activeXingpengBetCounts = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
     if (isLianpeng.value)
       return {
-        XINGPENG2: getLianpengSet(selectedNumbersSet.value.size, 2),
-        XINGPENG3: getLianpengSet(selectedNumbersSet.value.size, 3),
-        XINGPENG4: getLianpengSet(selectedNumbersSet.value.size, 4),
-        XINGPENG5: getLianpengSet(selectedNumbersSet.value.size, 5),
+        XINGPENG2: getLianpengCount(selectedNumbersSet.value.size, 2),
+        XINGPENG3: getLianpengCount(selectedNumbersSet.value.size, 3),
+        XINGPENG4: getLianpengCount(selectedNumbersSet.value.size, 4),
+        XINGPENG5: getLianpengCount(selectedNumbersSet.value.size, 5),
       }
 
     const lenOfEachPillarNums = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
 
     if (isZhupeng.value)
       return {
-        XINGPENG2: getZhupengSet(lenOfEachPillarNums, 2),
-        XINGPENG3: getZhupengSet(lenOfEachPillarNums, 3),
-        XINGPENG4: getZhupengSet(lenOfEachPillarNums, 4),
-        XINGPENG5: getZhupengSet(lenOfEachPillarNums, 5),
+        XINGPENG2: getZhupengCount(lenOfEachPillarNums, 2),
+        XINGPENG3: getZhupengCount(lenOfEachPillarNums, 3),
+        XINGPENG4: getZhupengCount(lenOfEachPillarNums, 4),
+        XINGPENG5: getZhupengCount(lenOfEachPillarNums, 5),
       }
 
     if (isShuangxingLianzhupeng.value) {
-      const l = getPillarNumbers(0).length
-      const r = getPillarNumbers(1).length
-      return { XINGPENG3: !l || !r ? 0 : getShuangxingLianzhupengSet(l, r) }
+      const lianCount = getPillarNumbers(0).length
+      const zhuCount = getPillarNumbers(1).length
+      const invalid = !lianCount || !zhuCount
+      return {
+        XINGPENG3: invalid ? 0 : getShuangxingLianzhupengCount(lianCount, zhuCount),
+      }
     }
 
     if (isShuanglianpeng.value) {
-      const l1 = getPillarNumbers(0).length
-      const l2 = getPillarNumbers(1).length
-      return { XINGPENG4: !l1 || !l2 ? 0 : getShuangLianpengSet(l1, l2) }
+      const lian1Count = getPillarNumbers(0).length
+      const lian2Count = getPillarNumbers(1).length
+      const invalid = !lian1Count || !lian2Count
+      return {
+        XINGPENG4: invalid ? 0 : getShuangLianpengCount(lian1Count, lian2Count),
+      }
     }
 
     return {}
