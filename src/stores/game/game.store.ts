@@ -299,11 +299,11 @@ export const useGameStore = defineStore('game', () => {
     }
 
     if (isShuanglianpeng.value) {
-      const lian1Count = getPillarNumbers(0).length
-      const lian2Count = getPillarNumbers(1).length
-      const invalid = !lian1Count || !lian2Count
+      const firstPillarCount = getPillarNumbers(0).length
+      const secondPillarCount = getPillarNumbers(1).length
+      const invalid = !firstPillarCount || !secondPillarCount
       return {
-        XINGPENG4: invalid ? 0 : getShuangLianpengCount(lian1Count, lian2Count),
+        XINGPENG4: invalid ? 0 : getShuangLianpengCount(firstPillarCount, secondPillarCount),
       }
     }
 
