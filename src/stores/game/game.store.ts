@@ -52,10 +52,10 @@ import {
   useBuzhongBetAmounts,
 } from '@/composables'
 import {
-  getLianpengSet,
-  getShuangLianpengSet,
-  getShuangxingLianzhupengSet,
-  getZhupengSet,
+  getLianpengCount,
+  getShuangLianpengCount,
+  getShuangxingLianzhupengCount,
+  getZhupengCount,
 } from '@/utils/peng'
 
 interface TestBetConfirmSlipInfo {
@@ -273,32 +273,39 @@ export const useGameStore = defineStore('game', () => {
   const activeXingpengBetCounts = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
     if (isLianpeng.value)
       return {
-        XINGPENG2: getLianpengSet(selectedNumbersSet.value.size, 2),
-        XINGPENG3: getLianpengSet(selectedNumbersSet.value.size, 3),
-        XINGPENG4: getLianpengSet(selectedNumbersSet.value.size, 4),
-        XINGPENG5: getLianpengSet(selectedNumbersSet.value.size, 5),
+        XINGPENG2: getLianpengCount(selectedNumbersSet.value.size, 2),
+        XINGPENG3: getLianpengCount(selectedNumbersSet.value.size, 3),
+        XINGPENG4: getLianpengCount(selectedNumbersSet.value.size, 4),
+        XINGPENG5: getLianpengCount(selectedNumbersSet.value.size, 5),
       }
 
-    const lenOfEachPillarNums = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
+    if (isZhupeng.value) {
+      const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
 
-    if (isZhupeng.value)
       return {
-        XINGPENG2: getZhupengSet(lenOfEachPillarNums, 2),
-        XINGPENG3: getZhupengSet(lenOfEachPillarNums, 3),
-        XINGPENG4: getZhupengSet(lenOfEachPillarNums, 4),
-        XINGPENG5: getZhupengSet(lenOfEachPillarNums, 5),
+        XINGPENG2: getZhupengCount(pillarNumberCounts, 2),
+        XINGPENG3: getZhupengCount(pillarNumberCounts, 3),
+        XINGPENG4: getZhupengCount(pillarNumberCounts, 4),
+        XINGPENG5: getZhupengCount(pillarNumberCounts, 5),
       }
+    }
 
     if (isShuangxingLianzhupeng.value) {
-      const l = getPillarNumbers(0).length
-      const r = getPillarNumbers(1).length
-      return { XINGPENG3: !l || !r ? 0 : getShuangxingLianzhupengSet(l, r) }
+      const lianCount = getPillarNumbers(0).length
+      const zhuCount = getPillarNumbers(1).length
+      const invalid = !lianCount || !zhuCount
+      return {
+        XINGPENG3: invalid ? 0 : getShuangxingLianzhupengCount(lianCount, zhuCount),
+      }
     }
 
     if (isShuanglianpeng.value) {
-      const l1 = getPillarNumbers(0).length
-      const l2 = getPillarNumbers(1).length
-      return { XINGPENG4: !l1 || !l2 ? 0 : getShuangLianpengSet(l1, l2) }
+      const firstPillarCount = getPillarNumbers(0).length
+      const secondPillarCount = getPillarNumbers(1).length
+      const invalid = !firstPillarCount || !secondPillarCount
+      return {
+        XINGPENG4: invalid ? 0 : getShuangLianpengCount(firstPillarCount, secondPillarCount),
+      }
     }
 
     return {}
@@ -925,97 +932,158 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const generateXingpengSlips = (params: { sets: string[][]; amount: number }) => {
+    return [
+      {
+        data: {
+          sets: params.sets,
+          amount: String(params.amount),
+        },
+      },
+    ]
+  }
+
+  const generateLianpengOrders = (params: {
+    gameId: string
+    spanId: string
+    amountBetsMap: Map<string, number>
+    lianpengPlayIdMap: Record<string, string>
+    numbers: number[]
+  }) => {
+    const orders: XingpengReqOrder[] = []
+
+    params.amountBetsMap.forEach((amount, betType) => {
+      if (BigNumber(amount).gt(0)) {
+        const sets = [params.numbers.map((n) => padLeadingZero(n, 2))]
+        orders.push({
+          game_id: params.gameId,
+          play_id: params.lianpengPlayIdMap[betType],
+          span_id: params.spanId,
+          slips: generateXingpengSlips({ sets, amount }),
+        })
+      }
+    })
+
+    return orders
+  }
+
+  const generateZhupengOrders = (params: {
+    gameId: string
+    spanId: string
+    amountBetsMap: Map<string, number>
+    zhupengPlayIdMap: Record<string, string>
+    pillarNumbersMap: Record<number, string[]>
+  }) => {
+    const orders: XingpengReqOrder[] = []
+
+    params.amountBetsMap.forEach((amount, betType) => {
+      if (BigNumber(amount).gt(0)) {
+        const sets = Object.values(params.pillarNumbersMap).map((n) =>
+          n.map((n) => padLeadingZero(n, 2)),
+        )
+        orders.push({
+          game_id: params.gameId,
+          play_id: params.zhupengPlayIdMap[betType],
+          span_id: params.spanId,
+          slips: generateXingpengSlips({ sets, amount }),
+        })
+      }
+    })
+
+    return orders
+  }
+
+  const generateShuangxingLianzhupengOrders = (params: {
+    gameId: string
+    spanId: string
+    amountBetsMap: Map<string, number>
+    pillarNumbersMap: Record<number, string[]>
+  }) => {
+    const orders: XingpengReqOrder[] = []
+    const amount = params.amountBetsMap.get('XINGPENG3')
+
+    if (amount && BigNumber(amount).gt(0)) {
+      const sets = [
+        params.pillarNumbersMap[0].map((n) => padLeadingZero(n, 2)),
+        params.pillarNumbersMap[1].map((n) => padLeadingZero(n, 2)),
+      ]
+      orders.push({
+        game_id: params.gameId,
+        play_id: 'XINGPENG3_LIANZHUPENG',
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+
+    return orders
+  }
+
+  const generateShuanglianpengOrders = (params: {
+    gameId: string
+    spanId: string
+    amountBetsMap: Map<string, number>
+    pillarNumbersMap: Record<number, string[]>
+  }) => {
+    const orders: XingpengReqOrder[] = []
+
+    const amount = xingpengAmountBetsMap.value.get('XINGPENG4')
+    if (amount && BigNumber(amount).gt(0)) {
+      if (BigNumber(amount).gt(0)) {
+        const sets = [
+          pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
+          pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
+        ]
+        orders.push({
+          game_id: params.gameId,
+          play_id: 'XINGPENG4_SHUANGLIANPENG',
+          span_id: params.spanId,
+          slips: generateXingpengSlips({ sets, amount }),
+        })
+      }
+    }
+
+    return orders
+  }
+
   const postCurrentXingpengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
 
     const orders: XingpengReqOrder[] = []
 
     if (isLianpeng.value) {
-      xingpengAmountBetsMap.value.forEach((amount, betType) => {
-        // TODO: validate amount
-        if (BigNumber(amount).gt(0)) {
-          const sets = [sortedSelectedNumbers.value.map((n) => padLeadingZero(n, 2))]
-          orders.push({
-            game_id: currentGameId.value,
-            play_id: lianpengPlayIdMap[betType],
-            span_id: currentGameInfo.value!.span!.id,
-            slips: [
-              {
-                data: {
-                  sets,
-                  amount: String(amount),
-                },
-              },
-            ],
-          })
-        }
+      const lianPengOrders = generateLianpengOrders({
+        gameId: currentGameId.value,
+        spanId: currentGameInfo.value.span.id,
+        amountBetsMap: xingpengAmountBetsMap.value,
+        lianpengPlayIdMap: lianpengPlayIdMap,
+        numbers: sortedSelectedNumbers.value,
       })
+      orders.push(...lianPengOrders)
     } else if (isZhupeng.value) {
-      xingpengAmountBetsMap.value.forEach((amount, betType) => {
-        // TODO: validate amount
-        if (BigNumber(amount).gt(0)) {
-          const sets = Object.values(pillarNumbersMap.value).map((n) =>
-            n.map((n) => padLeadingZero(n, 2)),
-          )
-          orders.push({
-            game_id: currentGameId.value,
-            play_id: zhupengPlayIdMap[betType],
-            span_id: currentGameInfo.value!.span!.id,
-            slips: [
-              {
-                data: {
-                  sets,
-                  amount: String(amount),
-                },
-              },
-            ],
-          })
-        }
+      const zhupengOrders = generateZhupengOrders({
+        gameId: currentGameId.value,
+        spanId: currentGameInfo.value.span.id,
+        amountBetsMap: xingpengAmountBetsMap.value,
+        zhupengPlayIdMap: zhupengPlayIdMap,
+        pillarNumbersMap: pillarNumbersMap.value,
       })
+      orders.push(...zhupengOrders)
     } else if (isShuangxingLianzhupeng.value) {
-      const amount = xingpengAmountBetsMap.value.get('XINGPENG3')
-      // TODO: validate amount
-      if (amount && BigNumber(amount).gt(0)) {
-        const sets = [
-          pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
-          pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
-        ]
-        orders.push({
-          game_id: currentGameId.value,
-          play_id: 'XINGPENG3_LIANZHUPENG',
-          span_id: currentGameInfo.value!.span!.id,
-          slips: [
-            {
-              data: {
-                sets,
-                amount: String(amount),
-              },
-            },
-          ],
-        })
-      }
+      const shuangxingLianzhupengOrders = generateShuangxingLianzhupengOrders({
+        gameId: currentGameId.value,
+        spanId: currentGameInfo.value.span.id,
+        amountBetsMap: xingpengAmountBetsMap.value,
+        pillarNumbersMap: pillarNumbersMap.value,
+      })
+      orders.push(...shuangxingLianzhupengOrders)
     } else if (isShuanglianpeng.value) {
-      const amount = xingpengAmountBetsMap.value.get('XINGPENG4')
-      // TODO: validate amount
-      if (amount && BigNumber(amount).gt(0)) {
-        const sets = [
-          pillarNumbersMap.value[0].map((n) => padLeadingZero(n, 2)),
-          pillarNumbersMap.value[1].map((n) => padLeadingZero(n, 2)),
-        ]
-        orders.push({
-          game_id: currentGameId.value,
-          play_id: 'XINGPENG4_SHUANGLIANPENG',
-          span_id: currentGameInfo.value!.span!.id,
-          slips: [
-            {
-              data: {
-                sets,
-                amount: String(amount),
-              },
-            },
-          ],
-        })
-      }
+      const shuanglianpengOrders = generateShuanglianpengOrders({
+        gameId: currentGameId.value,
+        spanId: currentGameInfo.value.span.id,
+        amountBetsMap: xingpengAmountBetsMap.value,
+        pillarNumbersMap: pillarNumbersMap.value,
+      })
+      orders.push(...shuanglianpengOrders)
     }
 
     const reqMsg: XingpengBetReqMsg = {

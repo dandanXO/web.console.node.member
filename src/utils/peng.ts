@@ -4,7 +4,7 @@
  * @param s 星數
  * @return 組數
  */
-export const getLianpengSet = (n: number, s: number): number => {
+export const getLianpengCount = (n: number, s: number): number => {
   if (n < s) return 0
 
   let small = s
@@ -31,7 +31,7 @@ export const getLianpengSet = (n: number, s: number): number => {
  * @param s 星數
  * @return 組數
  */
-export const getZhupengSet = (ns: number[], s: number): number => {
+export const getZhupengCount = (ns: number[], s: number): number => {
   if (ns.length < s) return 0
 
   let combinations: any[] = [[]]
@@ -66,13 +66,13 @@ export const getZhupengSet = (ns: number[], s: number): number => {
  * @param l 連二星球數
  * @param z 組三星球數
  */
-export const getShuangxingLianzhupengSet = (l: number, z: number) =>
-  getLianpengSet(l, 2) * getZhupengSet([z], 1)
+export const getShuangxingLianzhupengCount = (l: number, z: number) =>
+  getLianpengCount(l, 2) * getZhupengCount([z], 1)
 
 /**
  * 取得雙連碰組數
  * @param l1 連二星球數
  * @param l2 連二星球數
  */
-export const getShuangLianpengSet = (l1: number, l2: number) =>
-  getLianpengSet(l1, 2) * getLianpengSet(l2, 2)
+export const getShuangLianpengCount = (l1: number, l2: number) =>
+  getLianpengCount(l1, 2) * getLianpengCount(l2, 2)
