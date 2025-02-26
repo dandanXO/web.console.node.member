@@ -1,5 +1,16 @@
+/** 回傳注單錯誤(not refined yet) */
+export interface RspSlipError {
+  code: number
+  data: {
+    number: string
+    min: string
+    max: string
+    value: string
+  }
+}
+
 /** 回傳注單 */
-export interface RspSlip<D = any> {
+export interface RspSlip<D = any, E extends RspSlipError = RspSlipError> {
   id: string
   user_id: string
   user_category: number
@@ -11,8 +22,6 @@ export interface RspSlip<D = any> {
   game_id: string
   span_id: string
   play_id: string
-  /** 回傳注單資料 */
-  data: D
   count: number
   amount: string
   retain_rate: string
@@ -22,21 +31,25 @@ export interface RspSlip<D = any> {
   reward_rate: string
   reward_amount: string
   remain_amount: string
+  /** 回傳注單資料 */
+  data: D
+  /** 回傳注單錯誤 */
+  error?: E
 }
 
 /** 請求注單 */
-export interface ReqOrderSlip<D = any> {
+export interface ReqSlip<D = any> {
   /** 請求注單資料 */
   data: D
 }
 
 /** 請求訂單 */
-export interface ReqOrder<S extends ReqOrderSlip = ReqOrderSlip> {
-  /** 請求注單 */
-  slips: S[]
+export interface ReqOrder<S extends ReqSlip = ReqSlip> {
   game_id: string
   span_id: string
   play_id: string
+  /** 請求注單 */
+  slips: S[]
 }
 
 /** 回傳訂單 */
@@ -46,12 +59,12 @@ export interface RspOrder<S extends RspSlip = RspSlip, D extends ReqOrder = ReqO
   game_id: string
   span_id: string
   play_id: string
-  /** 回傳注單 */
-  slips: S[]
-  /** 請求訂單 */
-  data: D
   amount: string
   retain_amount: string
   rebate_amount: string
   remain_amount: string
+  /** 請求訂單 */
+  data: D
+  /** 回傳注單 */
+  slips: S[]
 }

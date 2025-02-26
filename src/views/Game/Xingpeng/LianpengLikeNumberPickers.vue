@@ -10,7 +10,7 @@ const DEFAULT_COLS_COUNT = 5
 
 const { t } = useI18n()
 const gameStore = useGameStore()
-const { resetNumberPickers, resetXingpengBetAmounts, postCurrentBetsToWs } = gameStore
+const { resetNumberPickers, resetXingpengBetAmounts, postCurrentXingpengBetsToWs } = gameStore
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -31,7 +31,7 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  postCurrentXingpengBetsToWs({ isTest: true })
 }
 </script>
 

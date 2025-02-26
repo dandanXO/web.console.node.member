@@ -10,6 +10,7 @@ export interface Slip {
   data: {
     number?: string
     serial?: string
+    sets?: string[] | string[][]
     amount?: string // 現金版 Cash game
     symbol?: string
     data?: {
@@ -25,7 +26,7 @@ export interface Slip {
   }
 }
 
-export interface Order {
+export interface Order<D = string> {
   id?: string
   site_id?: string
   game_id: string
@@ -33,7 +34,7 @@ export interface Order {
   span_id: string
   slips: Slip[]
   amount?: string
-  data?: string
+  data?: D
   status?: SpanStatus
 }
 

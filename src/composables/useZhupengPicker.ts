@@ -8,6 +8,20 @@ export const useZhupengPicker = () => {
   // 以球號為 key，標記其柱號 (使用 map 快速 toggle)
   const numberPillarMap = ref<Record<string, number>>({})
 
+  /** 紀錄各柱的球號 **/
+  const pillarNumbersMap = computed(() => {
+    return Object.entries(numberPillarMap.value).reduce<Record<number, string[]>>(
+      (map, [number, pillarIndex]) => {
+        if (!map[pillarIndex]) {
+          map[pillarIndex] = []
+        }
+        map[pillarIndex].push(number)
+        return map
+      },
+      {},
+    )
+  })
+
   const selectedPillarNumbers = computed(() =>
     Object.values(numberPillarMap.value).filter((p) => p !== undefined),
   )
@@ -15,8 +29,7 @@ export const useZhupengPicker = () => {
   const getPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
     if (pillarIndex === undefined) return []
 
-    const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
-    const selectedNumbers = pillarEntries.map(([n]) => Number(n))
+    const selectedNumbers = pillarNumbersMap.value[pillarIndex]?.map((n) => Number(n)) ?? []
     return Array.from(selectedNumbers).sort((a, b) => a - b)
   }
 
@@ -86,9 +99,7 @@ export const useZhupengPicker = () => {
 
   const clearPillarNumbers = (pillarIndex = currentPillarIndex.value) => {
     if (pillarIndex === undefined) return
-
-    const pillarEntries = Object.entries(numberPillarMap.value).filter(([, p]) => p === pillarIndex)
-    pillarEntries.forEach(([n]) => delete numberPillarMap.value[n])
+    pillarNumbersMap.value[pillarIndex]?.forEach((n) => delete numberPillarMap.value[n])
   }
 
   const clearAllPillarsNumbers = () => {
@@ -99,6 +110,7 @@ export const useZhupengPicker = () => {
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
+    pillarNumbersMap,
     selectedPillarNumbers,
     isPillarsContinuous,
     getPillarNumbers,

@@ -3,11 +3,7 @@
  */
 
 import Events from '@/utils/events'
-
-export interface SocketRequestMsg {
-  action: string
-  data: any
-}
+import type { SocketRequestMsg } from '@/types'
 
 class Socket {
   private instance: WebSocket | null = null
@@ -35,7 +31,7 @@ class Socket {
   }
 
   _listenConnectError() {
-    this.instance!.onerror = (e) => {
+    this.instance!.onerror = () => {
       // TODO: Handle ws connect error
     }
   }

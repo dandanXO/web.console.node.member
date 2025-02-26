@@ -4,19 +4,17 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import { type SocketResponseData, type Order, ErrorCode, type XingpengBetCountType } from '@/types'
+import { type XingpengBetRspData, ErrorCode, type XingpengBetCountType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
-import BetActions from '@/components/BetActions/'
-import BetConfirmModal from '../BetConfirmModal.vue'
-import BetErrorModal from '../BetErrorModal.vue'
+import BetActions from '@/components/BetActions'
+import XingpengBetResultModal from './XingpengBetResultModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
 import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
 
-const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+const betResultModal = ref<InstanceType<typeof XingpengBetResultModal> | null>(null)
 
 const toast = useToast()
 const { t } = useI18n()
@@ -39,7 +37,7 @@ const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
   if (gameStore.isShuanglianpeng) return ['XINGPENG4']
   if (gameStore.isThreeZhongTwo) return ['3ZHONG2']
   if (gameStore.isTwoZhongTe) return ['2ZHONG_TE']
-  return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4']
+  return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
 })
 
 const selectedNumberCount = computed(() => {
@@ -56,29 +54,31 @@ const handleClearBetAmounts = () => {
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  reqMsg && betResultModal.value?.open(reqMsg)
 }
 
 const handleConfirmBet = () => {
-  gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentXingpengBetsToWs()
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
     if (!isComponentActive.value) return
 
     if (data.msg.test) {
       if (data.err === ErrorCode.success) {
-        betConfirmModal.value?.showModal()
+        betResultModal.value?.addRspData(data)
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        betErrorModal.value?.showModal()
+        betResultModal.value?.addRspData(data)
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
-        betConfirmModal.value?.close()
+        betResultModal.value?.close()
+        gameStore.resetNumberPickers()
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
@@ -135,7 +135,7 @@ onMounted(() => {
         <div class="flex w-[90px] gap-[5px]">
           <span class="text-txt-card-tit">{{ $t(`xingpengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
-            <!-- TODO: 現在的碰數 -->10
+            {{ gameStore.activeXingpengBetCounts[play] }}
           </span>
           <span class="text-txt-card-base">{{ $t('xingpengBetDashboard.peng') }}</span>
         </div>
@@ -170,12 +170,10 @@ onMounted(() => {
       />
     </div>
 
-    <BetConfirmModal
-      ref="betConfirmModal"
+    <XingpengBetResultModal
+      ref="betResultModal"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
+      :on-cancel="() => betResultModal?.close()"
     />
-
-    <BetErrorModal ref="betErrorModal" />
   </div>
 </template>

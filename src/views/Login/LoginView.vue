@@ -37,7 +37,7 @@ const handleLogin = handleSubmit(
       password: values.password,
     })
   },
-  ({ errors }) => {
+  () => {
     // TODO: Form errors handling
   },
 )

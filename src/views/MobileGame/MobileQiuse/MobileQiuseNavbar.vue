@@ -4,7 +4,8 @@ import { useGameStore } from '@/stores'
 
 const gameStore = useGameStore()
 
-const props = defineProps<{ selectedBall: string }>()
+defineProps<{ selectedBall: string }>()
+
 const emit = defineEmits(['openBallPickerModal'])
 
 const navId = defineModel<QiuseNavId>()

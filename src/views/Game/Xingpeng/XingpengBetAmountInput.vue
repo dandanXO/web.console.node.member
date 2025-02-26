@@ -8,7 +8,7 @@ import ChipSelector from '../ChipSelector.vue'
 const props = defineProps<{ play: XingpengBetCountType }>()
 
 const gameStore = useGameStore()
-const { xingpengAmountBetsMap, updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore
+const { updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -16,9 +16,11 @@ const isChipSelectorVisible = ref(false)
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
 const betAmount = computed(() => {
-  const amount = xingpengAmountBetsMap.get(props.play)
+  const amount = gameStore.xingpengAmountBetsMap.get(props.play)
   return amount !== 0 ? amount : undefined
 })
+
+const isDisabled = computed(() => !gameStore.activeXingpengBetCounts[props.play])
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
@@ -43,6 +45,7 @@ const handleChipClick = (chip: number) => {
       ref="inputRef"
       type="number"
       class="focus:border-1 input h-6 w-[68px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
+      :class="{ 'pointer-events-none': isDisabled }"
       :value="betAmount"
       :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
       @input="handleInput"

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useGameStore } from '@/stores'
 import { MobileModal } from '@/components/MobileModal'
 
 const open = defineModel<boolean>('open', { required: true })

@@ -21,6 +21,19 @@ export type XingpengPlayType =
   | 'XINGPENG4' // 四星
   | 'XINGPENG5' // 五星
 
+/** 星碰 WS 下注 Play ID */
+export type XingpengPlayId =
+  | 'XINGPENG2_LIANPENG'
+  | 'XINGPENG3_LIANPENG'
+  | 'XINGPENG4_LIANPENG'
+  | 'XINGPENG5_LIANPENG'
+  | 'XINGPENG2_ZHUPENG'
+  | 'XINGPENG3_ZHUPENG'
+  | 'XINGPENG4_ZHUPENG'
+  | 'XINGPENG5_ZHUPENG'
+  | 'XINGPENG3_LIANZHUPENG'
+  | 'XINGPENG4_SHUANGLIANPENG'
+
 /** 星碰子玩法類型 */
 export type XingpengSubPlayType =
   | 'LIANPENG' // 連碰

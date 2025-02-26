@@ -9,7 +9,6 @@ import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 
 const gameStore = useGameStore()
-const { resetNumberPickers, clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 const {
   currentGameId,
   currentPlayId,
@@ -18,20 +17,14 @@ const {
   isTianZhupengLike,
 } = storeToRefs(gameStore)
 
-const resetPickers = () => {
-  resetNumberPickers()
-  clearAllPillarsNumbers()
-  setCurrentPillarIndex(0)
-}
-
-watch(currentTiandipengNavId, resetPickers)
+watch(currentTiandipengNavId, gameStore.resetNumberPickers)
 
 onBeforeMount(() => {
   gameStore.currentTiandipengNavId = 'TIANLIANPENG'
   gameStore.currentPillarIndex = 0
 })
 
-onBeforeUnmount(resetPickers)
+onBeforeUnmount(gameStore.resetNumberPickers)
 </script>
 <template>
   <div class="flex-1 font-noto-sans-tc text-txt-base">
