@@ -1048,49 +1048,53 @@ export const useGameStore = defineStore('game', () => {
   const postCurrentXingpengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
 
-    const orders: XingpengReqOrder[] = []
+    const generateOrdersForCurrentMode = () => {
+      const baseParams = {
+        gameId: currentGameId.value,
+        spanId: currentGameInfo.value?.span?.id || '',
+        amountBetsMap: xingpengAmountBetsMap.value,
+      }
 
-    if (isLianpeng.value) {
-      const lianPengOrders = generateLianpengOrders({
-        gameId: currentGameId.value,
-        spanId: currentGameInfo.value.span.id,
-        amountBetsMap: xingpengAmountBetsMap.value,
-        lianpengPlayIdMap: lianpengPlayIdMap,
-        numbers: sortedSelectedNumbers.value,
-      })
-      orders.push(...lianPengOrders)
-    } else if (isZhupeng.value) {
-      const zhupengOrders = generateZhupengOrders({
-        gameId: currentGameId.value,
-        spanId: currentGameInfo.value.span.id,
-        amountBetsMap: xingpengAmountBetsMap.value,
-        zhupengPlayIdMap: zhupengPlayIdMap,
-        pillarNumbersMap: pillarNumbersMap.value,
-      })
-      orders.push(...zhupengOrders)
-    } else if (isShuangxingLianzhupeng.value) {
-      const shuangxingLianzhupengOrders = generateShuangxingLianzhupengOrders({
-        gameId: currentGameId.value,
-        spanId: currentGameInfo.value.span.id,
-        amountBetsMap: xingpengAmountBetsMap.value,
-        pillarNumbersMap: pillarNumbersMap.value,
-      })
-      orders.push(...shuangxingLianzhupengOrders)
-    } else if (isShuanglianpeng.value) {
-      const shuanglianpengOrders = generateShuanglianpengOrders({
-        gameId: currentGameId.value,
-        spanId: currentGameInfo.value.span.id,
-        amountBetsMap: xingpengAmountBetsMap.value,
-        pillarNumbersMap: pillarNumbersMap.value,
-      })
-      orders.push(...shuanglianpengOrders)
+      if (isLianpeng.value) {
+        return generateLianpengOrders({
+          ...baseParams,
+          lianpengPlayIdMap,
+          numbers: sortedSelectedNumbers.value,
+        })
+      }
+
+      if (isZhupeng.value) {
+        return generateZhupengOrders({
+          ...baseParams,
+          zhupengPlayIdMap,
+          pillarNumbersMap: pillarNumbersMap.value,
+        })
+      }
+
+      if (isShuangxingLianzhupeng.value) {
+        return generateShuangxingLianzhupengOrders({
+          ...baseParams,
+          pillarNumbersMap: pillarNumbersMap.value,
+        })
+      }
+
+      if (isShuanglianpeng.value) {
+        return generateShuanglianpengOrders({
+          ...baseParams,
+          pillarNumbersMap: pillarNumbersMap.value,
+        })
+      }
+
+      return []
     }
+
+    const orders = generateOrdersForCurrentMode()
 
     const reqMsg: XingpengBetReqMsg = {
       action: 'REQ.POST.bet',
       data: {
         test: isTest,
-        orders: orders,
+        orders,
       },
     }
 
