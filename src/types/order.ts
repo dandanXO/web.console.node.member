@@ -7,6 +7,12 @@ export interface Slip {
   play_id?: string
   reward_rate?: string
   amount?: string
+  rebate_amount?: string
+  rebate_rate?: string
+  refund_amount?: string
+  retain_amount?: string
+  retain_rate?: string
+  reward_amount?: string
   data: {
     number?: string
     serial?: string
@@ -24,6 +30,7 @@ export interface Slip {
     code: number
     data: any
   }
+  created_at?: string
 }
 
 export interface Order<D = string> {
@@ -35,6 +42,14 @@ export interface Order<D = string> {
   slips: Slip[]
   amount?: string
   data?: D
+  balance_after_created?: string
+  balance_after_redeemed?: string
+  balance_before_created?: string
+  balance_before_redeemed?: string
+  game?: {
+    id: string
+    name: string
+  }
   status?: SpanStatus
 }
 
@@ -68,8 +83,8 @@ export type CategorizedItem = {
       amount: string
       retain_rate: string
       retain_amount: string
-      rebete_amount: string
-      rebete_rate: string
+      rebate_amount: string
+      rebate_rate: string
       reward_amount: string
       reward_rate: string
       refund_amount: string
@@ -114,8 +129,8 @@ export interface HistoryOrder {
     amount: string
     retain_rate: string
     retain_amount: string
-    rebete_amount: string
-    rebete_rate: string
+    rebate_amount: string
+    rebate_rate: string
     reward_amount: string
     reward_rate: string
     refund_amount: string

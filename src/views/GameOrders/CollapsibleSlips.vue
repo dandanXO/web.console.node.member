@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import type { Order } from '@/types'
+import type { Order, Slip } from '@/types'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   order: Order
 }
 
 const props = defineProps<Props>()
+
+const { t } = useI18n()
 
 const MIN_SLIPS_COUNT = 5
 const visibleSlips = computed(() =>
@@ -19,21 +23,30 @@ const showMoreButton = computed(() => props.order.slips.length > MIN_SLIPS_COUNT
 const showAllSlips = () => {
   showAll.value = true
 }
+
+const getSlipBallText = (slip: Slip) => {
+  const playId = props.order.slips[0].play_id
+  const slipData = slip.data?.data
+  switch (playId) {
+    case 'QIUSE':
+      return t(`qiuse.${slipData?.symbol}`)
+    default:
+      return slipData?.number
+  }
+}
 </script>
 
 <template>
   <div class="flex flex-col">
-    <div
-      v-for="slip in visibleSlips"
-      :key="slip.id"
-      class="inline-grid grid-cols-[repeat(4,min-content)] gap-[3px]"
-    >
+    <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px]">
       <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
-        {{ slip.data.number }}
+        {{ getSlipBallText(slip) }}
       </span>
       <span class="">@</span>
-      <span class="text-[15px] font-[500] text-wave-red">7.98</span>
-      <span class="text-[14px] font-[500] text-txt-base"> ${{ slip.data.amount }} </span>
+      <span class="text-[15px] font-[500] text-wave-red">{{
+        slip.reward_rate && toFixedWithoutTrailingZero(slip.reward_rate, 2)
+      }}</span>
+      <span class="text-[14px] font-[500] text-txt-base"> ${{ slip.amount }} </span>
     </div>
     <button
       v-if="showMoreButton"
