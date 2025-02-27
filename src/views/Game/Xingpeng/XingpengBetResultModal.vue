@@ -32,7 +32,7 @@ const playTitleKey = computed(() => {
 
 // 開啟彈窗
 // 因為星碰下注是一次送多個 Order，所以能預先知道總共要收到幾個RSP
-const open = (reqMsg: XingpengBetReqMsg) => {
+const showModal = (reqMsg: XingpengBetReqMsg) => {
   // 先依照星碰玩法排序
   reqOrders.value = reqMsg.data.orders
   rspOrders.value = []
@@ -48,7 +48,7 @@ const close = () => {
   modal.value?.close()
 }
 
-defineExpose({ open, close, addRspData })
+defineExpose({ showModal, close, addRspData })
 </script>
 <template>
   <BaseModal

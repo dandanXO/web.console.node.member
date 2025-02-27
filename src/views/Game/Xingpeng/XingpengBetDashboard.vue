@@ -14,7 +14,7 @@ import XingpengBetResultModal from './XingpengBetResultModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
 import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
 
-const betResultModal = ref<InstanceType<typeof XingpengBetResultModal> | null>(null)
+const betResultModalRef = ref<InstanceType<typeof XingpengBetResultModal> | null>(null)
 
 const toast = useToast()
 const { t } = useI18n()
@@ -55,7 +55,7 @@ const handleClearBetAmounts = () => {
 
 const handleTestConfirmBet = () => {
   const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
-  reqMsg && betResultModal.value?.open(reqMsg)
+  reqMsg && betResultModalRef.value?.showModal(reqMsg)
 }
 
 const handleConfirmBet = () => {
@@ -71,14 +71,14 @@ const bindEvents = () => {
       const isSuccess = data.err === ErrorCode.success
       const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
       if (isSuccess || isBetError) {
-        betResultModal.value?.addRspData(data)
+        betResultModalRef.value?.addRspData(data)
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
-        betResultModal.value?.close()
+        betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
@@ -172,9 +172,9 @@ onMounted(() => {
     </div>
 
     <XingpengBetResultModal
-      ref="betResultModal"
+      ref="betResultModalRef"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betResultModal?.close()"
+      :on-cancel="() => betResultModalRef?.close()"
     />
   </div>
 </template>
