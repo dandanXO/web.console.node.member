@@ -125,7 +125,15 @@ export interface HistoryOrder {
   slips: {
     id: string
     play_id: string
-    data: string
+    data: {
+      data: {
+        amount?: string
+        sets?: string[][]
+        serial?: string
+        number?: string
+        symbol?: string
+      }
+    }
     amount: string
     retain_rate: string
     retain_amount: string
