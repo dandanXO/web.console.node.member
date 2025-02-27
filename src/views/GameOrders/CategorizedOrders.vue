@@ -417,26 +417,26 @@ const handleClickOrder = (id: string) => {
             <th class="w-[250px] min-w-[250px] text-left text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.betInfo') }}
             </th>
-            <th class="text-left text-[13px] font-[500] text-txt-tit">
+            <th class="min-w-[435px] text-left text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.betContent') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="min-w-[110px] text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.betAmount') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="min-w-[115px] text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.balanceAfterBet') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="min-w-[115px] text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.potentialWin') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="min-w-[115px] text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.return') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="min-w-[115px] text-right text-[13px] font-[500] text-txt-tit">
               {{ $t('gameOrders.result') }}
             </th>
 
-            <th>
+            <th class="min-w-[100px]">
               <!-- navigation button -->
             </th>
           </tr>
