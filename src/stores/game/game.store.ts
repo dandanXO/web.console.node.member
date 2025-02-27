@@ -1199,10 +1199,10 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const resetNumberPickers = () => {
+  const resetNumberPickers = ({ isMobile = false } = {}) => {
     clearSelectedNumbers()
     clearAllPillarsNumbers()
-    setCurrentPillarIndex(0)
+    isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
     resetXingpengBetAmounts()
 
     numberPickerBetsMap.value.clear()

@@ -3,17 +3,16 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
+import { ErrorCode, type XingpengBetRspData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
-import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
+import MobileXingpengBetResultModal from '../MobileXingpengBetResultModal.vue'
 import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
 import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
 
@@ -31,9 +30,7 @@ const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
-const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
-
-const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
+const betResultModalRef = ref<InstanceType<typeof MobileXingpengBetResultModal>>()
 
 const betBottomSheetOpen = ref(true)
 
@@ -59,17 +56,22 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
-    activeBetTypes.forEach((betType) =>
+    activeBetTypes.forEach((betType) => {
+      const isDisabled = !gameStore.activeXingpengBetCounts[betType]
+      if (isDisabled) return
+
       gameStore.updateXingpengBetAmount({
         play: betType,
         amount: Number(value),
-      }),
-    )
+      })
+    })
   }
 }
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
+  // 無碰數時不能 focus
+  if (!gameStore.activeXingpengBetCounts[activeBetTypes[0]]) return
   focusBetType(activeBetTypes[0])
 }
 
@@ -80,8 +82,10 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  if (!reqMsg?.data.orders.length) return
+  betBottomModalOpen.value = false
+  betResultModalRef.value?.showModal(reqMsg)
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -101,49 +105,26 @@ const toastError = () => {
   })
 }
 
-const showBetConfirmModal = () => {
-  betBottomSheetOpen.value = false
-  betBottomModalOpen.value = false
-  betConfirmModalRef.value?.showModal()
+const confirmBetResultModal = () => {
+  gameStore.postCurrentXingpengBetsToWs()
 }
 
-const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
-}
-
-const cancelBetConfirmModal = () => {
+const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betBottomSheetOpen.value = true
-  betConfirmModalRef.value?.close()
-}
-
-const closeConfirmModal = () => {
-  cancelBetConfirmModal()
-  toggleBetBottomModal(false)
-}
-
-const showBetErrorModal = () => {
-  betBottomSheetOpen.value = false
-  betBottomModalOpen.value = false
-  betErrorModalRef.value?.showModal()
-}
-
-const closeBetErrorModal = () => {
-  betBottomSheetOpen.value = true
-  betBottomModalOpen.value = true
-  betErrorModalRef.value?.close()
+  betResultModalRef.value?.close()
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
     if (!isComponentActive.value) return
 
     if (data.msg.test) {
       // 測試單
-      if (data.err === ErrorCode.success) {
-        showBetConfirmModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        showBetErrorModal()
+      const isSuccess = data.err === ErrorCode.success
+      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
+      if (isSuccess || isBetError) {
+        betResultModalRef.value?.addRspData(data)
       } else {
         toastError()
       }
@@ -151,9 +132,9 @@ const bindEvents = () => {
       // 正式單
       if (data.err === ErrorCode.success) {
         toastSuccess()
+        cancelBetResultModal()
         toggleBetBottomModal(false)
-        gameStore.clearSelectedNumbers()
-        closeConfirmModal()
+        gameStore.resetNumberPickers({ isMobile: true })
       } else {
         toastError()
       }
@@ -163,8 +144,7 @@ const bindEvents = () => {
 
 onMounted(() => {
   bindEvents()
-  gameStore.clearSelectedNumbers()
-  gameStore.xingpengAmountBetsMap.clear()
+  gameStore.resetNumberPickers({ isMobile: true })
 })
 </script>
 
@@ -246,10 +226,10 @@ onMounted(() => {
     </template>
   </MobileBetBottomModal>
 
-  <MobileBetConfirmModal
-    ref="betConfirmModalRef"
-    @confirm="confirmBetConfirmModal"
-    @cancel="cancelBetConfirmModal"
+  <MobileXingpengBetResultModal
+    ref="betResultModalRef"
+    @confirm="confirmBetResultModal"
+    @cancel="cancelBetResultModal"
   >
     <template #title>
       {{ gameStore.currentGameInfo?.name }}
@@ -262,7 +242,5 @@ onMounted(() => {
       -
       {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
     </template>
-  </MobileBetConfirmModal>
-
-  <MobileBetErrorModal ref="betErrorModalRef" @close="closeBetErrorModal" />
+  </MobileXingpengBetResultModal>
 </template>

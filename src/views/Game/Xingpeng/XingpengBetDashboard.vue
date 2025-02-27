@@ -67,9 +67,10 @@ const bindEvents = () => {
     if (!isComponentActive.value) return
 
     if (data.msg.test) {
-      if (data.err === ErrorCode.success) {
-        betResultModal.value?.addRspData(data)
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+      // 測試單
+      const isSuccess = data.err === ErrorCode.success
+      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
+      if (isSuccess || isBetError) {
         betResultModal.value?.addRspData(data)
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))

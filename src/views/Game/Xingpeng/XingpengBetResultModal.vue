@@ -1,16 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
+import { useXingpengBetResult } from '@/composables'
+import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import BaseModal from '@/components/BaseModal'
-import type {
-  XingpengBetReqMsg,
-  XingpengBetRspData,
-  XingpengRspOrder,
-  XingpengReqOrder,
-  XingpengPlayId,
-} from '@/types'
 
 interface Props {
   onConfirm: () => void
@@ -19,89 +13,12 @@ interface Props {
 
 defineProps<Props>()
 
-enum OrderStatus {
-  pending = 'pending',
-  success = 'success',
-  error = 'error',
-}
-
-const playInOrders: string[] = [
-  'XINGPENG2_LIANPENG',
-  'XINGPENG3_LIANPENG',
-  'XINGPENG4_LIANPENG',
-  'XINGPENG5_LIANPENG',
-  'XINGPENG2_ZHUPENG',
-  'XINGPENG3_ZHUPENG',
-  'XINGPENG4_ZHUPENG',
-  'XINGPENG5_ZHUPENG',
-  'XINGPENG3_LIANZHUPENG',
-  'XINGPENG4_SHUANGLIANPENG',
-] satisfies XingpengPlayId[]
+const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const gameStore = useGameStore()
 
-const modal = ref<InstanceType<typeof BaseModal> | null>(null)
-
-const reqOrders = ref<XingpengReqOrder[]>([])
-
-const rspOrders = ref<XingpengRspOrder[]>([])
-
-/** 按照預定順序排列下注玩法 */
-const sortedPlayIds = computed(() =>
-  reqOrders.value
-    .slice()
-    .sort((a, b) => playInOrders.indexOf(a.play_id!) - playInOrders.indexOf(b.play_id!))
-    .map((order) => order.play_id),
-)
-
-const sets = computed(() => {
-  // 直接取一筆 order 的 sets 當作選球組合(因為是同一個 REQ)
-  return reqOrders.value[0]?.slips?.[0].data.sets ?? []
-})
-
-const totalAmount = computed(() => {
-  return BigNumber.sum(...rspOrders.value.map((order) => order.amount))
-})
-
-const resultOrders = computed(() => {
-  const orders = sortedPlayIds.value.map((playId) => {
-    // 每個星碰玩法應只有一個 order
-    const order = rspOrders.value.find((order) => order.play_id === playId)
-    if (!order)
-      // 等待回應
-      return {
-        playId,
-        status: OrderStatus.pending,
-      }
-
-    const isSuccess = order.slips[0] && order.slips.every((slip) => !slip.error)
-    if (!isSuccess)
-      // 錯誤 order
-      return {
-        playId,
-        status: OrderStatus.error,
-        errorCode: order.slips[0].error?.code,
-      }
-
-    // 成功 order
-    return {
-      playId,
-      status: OrderStatus.success,
-      // 每個 slip 下注金額應相同，直接取第一筆
-      amountPerPeng: order.slips[0].amount,
-      // 每個 slip 都有自己的碰數
-      totalCount: order.slips.reduce((total, slip) => total + slip.count, 0),
-      // 直接取下注金額
-      totalAmount: order.amount,
-    }
-  })
-
-  return orders
-})
-
-const isAbleToBet = computed(() => {
-  return resultOrders.value.every((order) => order.status === OrderStatus.success)
-})
+const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } =
+  useXingpengBetResult()
 
 const playTitleKey = computed(() => {
   if (gameStore.isLianpeng) return 'xingpengBetDashboard.lianpengExpress'
@@ -229,7 +146,7 @@ defineExpose({ open, close, addRspData })
           :key="order.playId"
         >
           <span class="mr-2">{{ $t(`xingpengBetCountType.${order.playId.split('_')[0]}`) }}</span>
-          <template v-if="order.status === OrderStatus.success">
+          <template v-if="order.status === BetResultOrderStatus.success">
             <span>(每碰</span>
             <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
             <span>元 x</span>
@@ -238,7 +155,7 @@ defineExpose({ open, close, addRspData })
             <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
           </template>
 
-          <template v-else-if="order.status === OrderStatus.error">
+          <template v-else-if="order.status === BetResultOrderStatus.error">
             <span class="text-txt-card-base">{{ $t(`errorCode.${order.errorCode}`) }}</span>
           </template>
 
