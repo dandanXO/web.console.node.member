@@ -44,7 +44,6 @@ const navItems = computed<NavItem[]>(() => {
       label: 'gameNav.gameOrders',
       params: { gameId: gameStore.currentGameId },
     },
-    { name: 'lobby', label: 'gameNav.ledger' },
     { name: 'lobby', label: 'gameNav.reports' },
   ]
 

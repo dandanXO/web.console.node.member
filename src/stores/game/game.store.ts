@@ -347,10 +347,18 @@ export const useGameStore = defineStore('game', () => {
   watch(
     () => route.params.gameId,
     (newGameId) => {
-      if (Object.keys(gameTypeIdTitleMap).includes(newGameId as GameTypeId)) {
-        currentGameId.value = newGameId as GameTypeId
-      } else {
-        router.push({ name: 'lobby' })
+      // 如果是 game-orders 路由且没有 gameId, 將取得所有遊戲的投注記錄
+      if (route.name === 'game-orders' && !newGameId) {
+        currentGameId.value = 'ALL'
+        return
+      }
+
+      if (newGameId) {
+        if (Object.keys(gameTypeIdTitleMap).includes(newGameId as GameTypeId)) {
+          currentGameId.value = newGameId as GameTypeId
+        } else {
+          router.push({ name: 'lobby' })
+        }
       }
     },
   )
@@ -753,6 +761,7 @@ export const useGameStore = defineStore('game', () => {
   watch(
     currentGameId,
     (newGameId) => {
+      if (newGameId === 'ALL') return
       getGameFromWs(newGameId)
     },
     {
@@ -1322,6 +1331,23 @@ export const useGameStore = defineStore('game', () => {
     gameId: GameTypeId
     spanId: string
   }) => {
+    // 如果 gameId 為 ALL, 則呼叫 01.03 取得所有遊戲的訂單
+    if (gameId === 'ALL') {
+      // WS: 01.03
+      socketStore.emit({
+        action: 'REQ.GET.user.orders',
+        data: {
+          query: {
+            page,
+            size,
+            status,
+            fields: 'game|span|slips',
+          },
+        },
+      })
+      return
+    }
+
     // WS: 05.01
     socketStore.emit({
       action: 'REQ.GET.game.span.orders',

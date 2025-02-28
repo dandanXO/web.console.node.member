@@ -77,7 +77,7 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/orders/:gameId',
+      path: '/game/orders/:gameId?',
       name: 'game-orders',
       components: {
         pc: () => import('../views/GameOrders/GameOrdersView.vue'),

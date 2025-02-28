@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, watchEffect, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
@@ -20,6 +21,8 @@ const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 const currentDetail = ref<CategorizedItem | null>(null)
 
+const route = useRoute()
+
 const isShowingDetail = computed(() => currentDetail.value !== null)
 
 watchEffect(() => {
@@ -31,6 +34,16 @@ watchEffect(() => {
     spanId: gameStore.currentSpanInfo.id,
     ...(activeStatusTab.value !== 'ALL' && { status: activeStatusTab.value }),
   })
+})
+
+const allGameList = computed(() => {
+  return [
+    {
+      id: 'ALL',
+      name: t('games.ALL'),
+    },
+    ...gameStore.gameInfoList,
+  ]
 })
 
 const ordersTabs = [
@@ -95,6 +108,12 @@ const handleRefresh = () => {
   // 刷新資料
 }
 
+const handleChangeGame = (game: { id: string; name: string }) => {
+  gameStore.currentGameId = game.id
+  const elm = document.activeElement as HTMLElement
+  elm?.blur()
+}
+
 watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
 })
@@ -137,7 +156,11 @@ onMounted(() => {
               class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
             >
               <span class="min-w-[50px] text-left font-normal">
-                {{ $t(`games.${gameStore.currentGameInfo?.id}`) }}
+                {{
+                  gameStore.currentGameId === 'ALL'
+                    ? $t('games.ALL')
+                    : $t(`games.${gameStore.currentGameInfo?.id}`)
+                }}
               </span>
               <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
             </label>
@@ -145,10 +168,8 @@ onMounted(() => {
               tabindex="0"
               class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
             >
-              <li v-for="game in gameStore.gameInfoList" :key="game.id">
-                <a @click="gameStore.currentGameId = game.id">
-                  {{ game.name }}
-                </a>
+              <li v-for="game in allGameList" :key="game.id">
+                <a @click="handleChangeGame(game)"> {{ game.name }} </a>
               </li>
             </ul>
           </div>
