@@ -162,7 +162,7 @@ const pageSizeOptions = [20, 30, 50]
           >
             <input
               :placeholder="t('gameResults.inputSpan')"
-              class="flex-1 bg-transparent focus:border-none focus:outline-none focus:placeholder:text-transparent"
+              class="flex-1 bg-transparent font-noto-sans-tc font-[400] focus:border-none focus:outline-none focus:placeholder:text-transparent"
             />
             <div
               @click="handleClickFilter"

@@ -11,7 +11,7 @@ import ViewScrollBar from '@/components/ViewScrollBar'
 interface GameResult {
   span: string
   openTime: string
-  result: Record<string, number | string | string[] | number[]>
+  result: Record<string, string | string[]>
 }
 
 const gameStore = useGameStore()
@@ -29,32 +29,8 @@ const dataSource: Array<GameResult> = [
     span: 'A24045',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [1, 2, 3, 4, 20, 31],
-      special: [15],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24044',
-    openTime: '2025-03-01 10:00:00',
-    result: {
-      general: [12, 17, 23, 34, 45, 48],
-      special: [20],
-      taihao: [1, 2, 4, 6],
+      general: ['1', '2', '3', '4', '20', '31'],
+      special: ['15'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -76,8 +52,8 @@ const dataSource: Array<GameResult> = [
     span: 'A24043',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -99,146 +75,8 @@ const dataSource: Array<GameResult> = [
     span: 'A24043',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24043',
-    openTime: '2025-03-01 10:00:00',
-    result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24043',
-    openTime: '2025-03-01 10:00:00',
-    result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24043',
-    openTime: '2025-03-01 10:00:00',
-    result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24043',
-    openTime: '2025-03-01 10:00:00',
-    result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24043',
-    openTime: '2025-03-01 10:00:00',
-    result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24043',
-    openTime: '2025-03-01 10:00:00',
-    result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -261,8 +99,8 @@ const dataSource: Array<GameResult> = [
     span: 'A24043',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -284,8 +122,32 @@ const dataSource: Array<GameResult> = [
     span: 'A24043',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -307,8 +169,8 @@ const dataSource: Array<GameResult> = [
     span: 'A24043',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -330,8 +192,8 @@ const dataSource: Array<GameResult> = [
     span: 'A24043',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -353,8 +215,31 @@ const dataSource: Array<GameResult> = [
     span: 'A24043',
     openTime: '2025-03-01 10:00:00',
     result: {
-      general: [5, 6, 7, 18, 29, 35],
-      special: [6],
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: ['5', '6', '7', '18', '29', '35'],
+      special: ['6'],
       tedanshuang: '雙',
       tedaxiao: '小',
       zhengyi: ['雙', '大'],
@@ -436,19 +321,19 @@ const dataSource: Array<GameResult> = [
             v-for="(ball, index) in spanInfo.result.general"
             :key="ball"
             class="sticky bg-white px-[10px] py-[5px] group-hover:bg-txt-attention-lightest"
-            :style="{ left: `${162 + 54 * index}px` }"
+            :style="{ left: `${162 + 54 * (index as number)}px` }"
           >
             <div class="flex flex-col items-center px-[5px]">
               <div
                 :class="[
                   'flex h-[24px] w-[24px] items-center justify-center rounded-full font-montserrat text-[15px] font-bold text-white',
-                  `bg-wave-${getBallColorByNumber(ball as number)}`,
+                  `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}}`,
                 ]"
               >
                 {{ padLeadingZero(ball, 2) }}
               </div>
               <div class="font-noto-sans-tc text-[12px] text-txt-card-tit">
-                {{ $t(`zodiac.${getZodiacByNumber(ball as number)}`) }}
+                {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
               </div>
             </div>
           </td>
@@ -464,13 +349,13 @@ const dataSource: Array<GameResult> = [
               <div
                 :class="[
                   'flex h-[24px] w-[24px] items-center justify-center rounded-full font-montserrat text-[15px] font-bold text-white',
-                  `bg-wave-${getBallColorByNumber(ball as number)}`,
+                  `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}}`,
                 ]"
               >
                 {{ padLeadingZero(ball, 2) }}
               </div>
               <div class="font-noto-sans-tc text-[12px] text-txt-card-tit">
-                {{ $t(`zodiac.${getZodiacByNumber(ball as number)}`) }}
+                {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
               </div>
             </div>
           </td>
