@@ -75,8 +75,8 @@ const pageSizeOptions = [20, 30, 50]
 </script>
 
 <template>
-  <div class="w-full flex-1 overflow-auto p-[20px]">
-    <BoundedContentCard class="min-w-[1400px]">
+  <div class="max-h-full w-full flex-1 overflow-auto p-[20px]">
+    <BoundedContentCard class="mx-auto max-w-[1360px]">
       <template #header>
         <div class="font-[Montserrat] text-[14px] text-white">
           {{ t('gameResults.results') }} -
@@ -91,25 +91,23 @@ const pageSizeOptions = [20, 30, 50]
             <label
               tabindex="0"
               role="button"
-              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 pl-[10px] pr-[5px] text-txt-base hover:bg-bw-100"
             >
-              <span class="min-w-[50px] text-left font-normal">
+              <span class="font-normal">
                 {{ $t(`games.${gameStore.currentGameInfo?.id}`) }}
               </span>
-              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+              <div class="arrow-down-icon h-[13px] w-[13px]"></div>
             </label>
             <ul
               tabindex="0"
-              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 px-0 shadow"
             >
               <li v-for="game in gameStore.gameInfoList" :key="game.id">
-                <a @click="handleChangeGame(game.id)">
-                  {{ game.name }}
-                </a>
+                <a @click="handleChangeGame(game.id)"> {{ game.name }} </a>
               </li>
             </ul>
           </div>
-          <div class="mx-[8px] h-[17px] w-[2px] bg-[#C0C0C0]"></div>
+          <div class="h-[17px] w-[2px] bg-[#C0C0C0]"></div>
           <div class="font-[Montserrat] text-[14px] text-white">
             {{ t('gameResults.orderBy') }}
           </div>
@@ -117,16 +115,16 @@ const pageSizeOptions = [20, 30, 50]
             <label
               tabindex="0"
               role="button"
-              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 pl-[10px] pr-[5px] text-txt-base hover:bg-bw-100"
             >
-              <span class="min-w-[50px] text-left font-normal">
+              <span class="text-left font-normal">
                 {{ orderByOptions.find((option) => option.value === orderBy)?.label }}
               </span>
-              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+              <div class="arrow-down-icon ml-[5px] h-[13px] w-[13px]"></div>
             </label>
             <ul
               tabindex="0"
-              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 px-0 shadow"
             >
               <li v-for="option in orderByOptions" :key="option.value">
                 <a @click="handleChangeOrderBy(option.value)">
@@ -135,21 +133,21 @@ const pageSizeOptions = [20, 30, 50]
               </li>
             </ul>
           </div>
-          <div class="mx-[8px] h-[17px] w-[2px] bg-[#C0C0C0]"></div>
-          <div class="dropdown dropdown-end h-[30px]">
+          <div class="h-[17px] w-[2px] bg-[#C0C0C0]"></div>
+          <div class="w= dropdown dropdown-end h-[30px]">
             <label
               tabindex="0"
               role="button"
-              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 pl-[10px] pr-[5px] text-txt-base hover:bg-bw-100"
             >
-              <span class="min-w-[50px] text-left font-normal">
+              <span class="text-left font-normal">
                 {{ pageSize }}{{ t('gameOrders.pageSize') }}
               </span>
-              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+              <div class="arrow-down-icon ml-[5px] h-[13px] w-[13px]"></div>
             </label>
             <ul
               tabindex="0"
-              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 px-0 shadow"
             >
               <li v-for="option in pageSizeOptions" :key="option">
                 <a @click="handleChangePageSize(option)">
@@ -159,12 +157,18 @@ const pageSizeOptions = [20, 30, 50]
             </ul>
           </div>
 
-          <button
-            @click="handleClickFilter"
-            class="btn h-[30px] min-h-0 rounded-[3px] border-none bg-main-700 text-[13px] font-[700] text-white hover:bg-main-900"
+          <label
+            class="input input-sm flex h-[30px] w-[163px] items-center rounded-[3px] bg-bw-100 px-[10px] py-[2px] text-[13px]"
           >
-            {{ t('gameOrders.filter') }}
-          </button>
+            <input
+              :placeholder="t('gameResults.inputSpan')"
+              class="flex-1 bg-transparent focus:border-none focus:outline-none focus:placeholder:text-transparent"
+            />
+            <div
+              @click="handleClickFilter"
+              class="query-icon ml-[-10px] h-[16px] w-[16px] shrink-0 cursor-pointer"
+            ></div>
+          </label>
         </div>
       </template>
 
@@ -186,6 +190,13 @@ const pageSizeOptions = [20, 30, 50]
 <style lang="scss" scoped>
 .arrow-down-icon {
   mask: url('@/assets/images/arrow-down-icon.svg');
+  mask-size: cover;
+  mask-position: center;
+  background-color: #848484;
+}
+
+.query-icon {
+  mask: url('@/assets/images/query-icon.svg');
   mask-size: cover;
   mask-position: center;
   background-color: #848484;

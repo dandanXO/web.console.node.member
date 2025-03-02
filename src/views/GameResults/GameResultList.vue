@@ -6,6 +6,7 @@ import { useGameStore } from '@/stores'
 import { getGameHistoryDetailTitleMap } from '@/utils/constants'
 import { getBallColorByNumber, getZodiacByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
+import ViewScrollBar from '@/components/ViewScrollBar'
 
 interface GameResult {
   span: string
@@ -94,11 +95,288 @@ const dataSource: Array<GameResult> = [
       total: '109',
     },
   },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
+  {
+    span: 'A24043',
+    openTime: '2025-03-01 10:00:00',
+    result: {
+      general: [5, 6, 7, 18, 29, 35],
+      special: [6],
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '109',
+    },
+  },
 ]
 </script>
 <template>
-  <div class="relative w-full">
-    <table class="table table-sm">
+  <ViewScrollBar class="max-h-[550px] overflow-auto">
+    <table class="table table-sm w-[1360px]">
       <thead class="bg-bw-100">
         <tr class="border-none text-txt-card-tit">
           <th
@@ -136,16 +414,14 @@ const dataSource: Array<GameResult> = [
         </tr>
       </thead>
       <tbody>
-        <tr
-          v-for="spanInfo in dataSource"
-          :key="spanInfo.span"
-          class="h-[52px] hover:bg-txt-attention-lightest"
-        >
-          <td class="sticky left-0 w-[80px] bg-white py-[5px]">
+        <tr v-for="spanInfo in dataSource" :key="spanInfo.span" class="group h-[52px]">
+          <td
+            class="sticky left-0 w-[80px] bg-white py-[5px] group-hover:bg-txt-attention-lightest"
+          >
             <div class="px-1 font-[arial] font-bold text-txt-card-tit">{{ spanInfo.span }}</div>
           </td>
           <td
-            class="sticky left-[80px] w-[80px] bg-white px-[10px] text-center font-roboto text-[12px] text-txt-card-base"
+            class="sticky left-[80px] w-[80px] bg-white px-[10px] text-center font-roboto text-[12px] text-txt-card-base group-hover:bg-txt-attention-lightest"
           >
             <div class="flex flex-col items-center justify-center">
               <div class="w-[61px]">
@@ -159,7 +435,7 @@ const dataSource: Array<GameResult> = [
           <td
             v-for="(ball, index) in spanInfo.result.general"
             :key="ball"
-            class="sticky bg-white px-[10px] py-[5px]"
+            class="sticky bg-white px-[10px] py-[5px] group-hover:bg-txt-attention-lightest"
             :style="{ left: `${162 + 54 * index}px` }"
           >
             <div class="flex flex-col items-center px-[5px]">
@@ -177,7 +453,7 @@ const dataSource: Array<GameResult> = [
             </div>
           </td>
           <td
-            class="sticky w-[54px] !border-r-[2px] !border-r-bw-300 bg-white px-[10px] py-[5px]"
+            class="sticky w-[54px] !border-r-[2px] !border-r-bw-300 bg-[#EEF4FF] px-[10px] py-[5px] group-hover:bg-txt-attention-lightest"
             :style="{ left: `${162 + 54 * ballType}px` }"
           >
             <div
@@ -201,7 +477,7 @@ const dataSource: Array<GameResult> = [
           <td
             v-for="titleKey in Object.keys(getGameHistoryDetailTitleMap())"
             :key="titleKey"
-            class="max-w-[54px] px-0"
+            class="max-w-[54px] px-0 group-hover:bg-txt-attention-lightest"
           >
             <div v-if="zhengKeys.includes(titleKey)" class="flex justify-center">
               <div
@@ -237,7 +513,7 @@ const dataSource: Array<GameResult> = [
         </tr>
       </tbody>
     </table>
-  </div>
+  </ViewScrollBar>
 </template>
 
 <style lang="scss" scoped>
