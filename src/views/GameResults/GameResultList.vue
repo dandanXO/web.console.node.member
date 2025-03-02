@@ -261,16 +261,16 @@ const dataSource: Array<GameResult> = [
 </script>
 <template>
   <ViewScrollBar class="max-h-[550px] overflow-auto">
-    <table class="table table-sm w-[1360px]">
+    <table class="table table-sm w-[1350px]">
       <thead class="bg-bw-100">
         <tr class="border-none text-txt-card-tit">
           <th
-            class="th-header sticky left-0 top-0 z-[1] w-[80px] bg-bw-100 text-center text-[13px] font-[500]"
+            class="sticky left-0 top-0 z-[1] w-[80px] bg-bw-100 text-center text-[13px] font-[500]"
           >
             {{ $t('gameResults.spans') }}
           </th>
           <th
-            class="th-header sticky left-[80px] top-0 z-[1] w-[80px] bg-bw-100 text-center font-noto-sans-tc text-[13px] font-[500]"
+            class="sticky left-[80px] top-0 z-[1] w-[80px] bg-bw-100 text-center font-noto-sans-tc text-[13px] font-[500]"
           >
             {{ $t('gameResults.openTime') }}
           </th>
@@ -278,13 +278,13 @@ const dataSource: Array<GameResult> = [
           <th
             v-for="item in ballType"
             :key="item"
-            class="th-header sticky top-0 z-[1] w-[54px] min-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
+            class="sticky top-0 z-[1] w-[54px] min-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
             :style="{ left: `${162 + 54 * (item - 1)}px` }"
           >
             {{ $t(`gameResults.ball${item}`) }}
           </th>
           <th
-            class="th-header sticky top-0 z-[1] w-[54px] min-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
+            class="sticky top-0 z-[1] w-[54px] min-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
             :style="{ left: `${162 + 54 * ballType}px` }"
           >
             {{ $t('gameResults.tema') }}
@@ -292,7 +292,7 @@ const dataSource: Array<GameResult> = [
           <th
             v-for="item in getGameHistoryDetailTitleMap()"
             :key="item"
-            class="w-[54px] max-w-[54px] px-0 text-center text-[13px] font-[500]"
+            class="sticky top-0 z-[1] w-[54px] max-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
           >
             {{ item }}
           </th>
