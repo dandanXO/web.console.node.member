@@ -8,7 +8,7 @@ import { getBallColorByNumber, getZodiacByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
 import ViewScrollBar from '@/components/ViewScrollBar'
 
-interface GameResult {
+export type GameResult = {
   span: string
   openTime: string
   result: Record<string, string | string[]>
@@ -327,7 +327,7 @@ const dataSource: Array<GameResult> = [
               <div
                 :class="[
                   'flex h-[24px] w-[24px] items-center justify-center rounded-full font-montserrat text-[15px] font-bold text-white',
-                  `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}}`,
+                  `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}`,
                 ]"
               >
                 {{ padLeadingZero(ball, 2) }}
