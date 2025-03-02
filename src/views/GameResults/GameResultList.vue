@@ -349,7 +349,7 @@ const dataSource: Array<GameResult> = [
               <div
                 :class="[
                   'flex h-[24px] w-[24px] items-center justify-center rounded-full font-montserrat text-[15px] font-bold text-white',
-                  `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}}`,
+                  `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}`,
                 ]"
               >
                 {{ padLeadingZero(ball, 2) }}
