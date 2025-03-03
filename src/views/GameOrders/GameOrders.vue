@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { ref, computed, watch, watchEffect, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 import { useGameStore } from '@/stores'
-import { SpanStatus, type CategorizedItem } from '@/types'
+import { SpanStatus, type CategorizedItem, type GameTypeId } from '@/types'
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 
 import InstantOrders from './InstantOrders.vue'
 import CategorizedOrders from './CategorizedOrders.vue'
+
 const gameStore = useGameStore()
 const { t } = useI18n()
+const route = useRoute()
 
 const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
@@ -20,20 +22,25 @@ const activeOrderTab = ref('instantOrders')
 const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 const currentDetail = ref<CategorizedItem | null>(null)
-
-const route = useRoute()
+const filterGameId = ref<GameTypeId | 'ALL'>('ALL')
 
 const isShowingDetail = computed(() => currentDetail.value !== null)
-
 watchEffect(() => {
-  if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
-  gameStore.getOrdersFromWs({
-    page: currentPage.value,
-    size: pageSize.value,
-    gameId: gameStore.currentGameId,
-    spanId: gameStore.currentSpanInfo.id,
-    ...(activeStatusTab.value !== 'ALL' && { status: activeStatusTab.value }),
-  })
+  if (filterGameId.value === 'ALL') {
+    gameStore.getAllOrdersFromWs({
+      page: currentPage.value,
+      size: pageSize.value,
+    })
+  }
+  if (gameStore.currentSpanInfo?.id && filterGameId.value !== 'ALL') {
+    gameStore.getOrdersFromWs({
+      page: currentPage.value,
+      size: pageSize.value,
+      gameId: filterGameId.value,
+      spanId: gameStore.currentSpanInfo.id,
+      ...(activeStatusTab.value !== 'ALL' && { status: activeStatusTab.value }),
+    })
+  }
 })
 
 const allGameList = computed(() => {
@@ -109,7 +116,8 @@ const handleRefresh = () => {
 }
 
 const handleChangeGame = (game: { id: string; name: string }) => {
-  gameStore.currentGameId = game.id
+  filterGameId.value = game.id as GameTypeId
+
   const elm = document.activeElement as HTMLElement
   elm?.blur()
 }
@@ -124,6 +132,19 @@ watch(activeOrderTab, (newVal: string) => {
   }
 })
 
+watch(
+  () => route.params,
+  (newVal) => {
+    if (newVal.gameId) {
+      filterGameId.value = newVal.gameId as GameTypeId
+    } else {
+      filterGameId.value = 'ALL'
+    }
+  },
+  {
+    immediate: true,
+  },
+)
 onMounted(() => {
   gameStore.getGamesFromWs()
 })
@@ -156,11 +177,7 @@ onMounted(() => {
               class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
             >
               <span class="min-w-[50px] text-left font-normal">
-                {{
-                  gameStore.currentGameId === 'ALL'
-                    ? $t('games.ALL')
-                    : $t(`games.${gameStore.currentGameInfo?.id}`)
-                }}
+                {{ $t(`games.${filterGameId}`) }}
               </span>
               <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
             </label>
