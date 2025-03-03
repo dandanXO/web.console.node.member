@@ -52,7 +52,6 @@ export const qiuseSets = {
 }
 
 export const gameTypeIdTitleMap: { [key in GameTypeId]: string } = {
-  ALL: '全部',
   LOTTOSIX: '六合彩',
   LOTTO649: '大樂透',
   LOTTO539: '539',
