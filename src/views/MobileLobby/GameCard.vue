@@ -15,7 +15,6 @@ import lotto638Path from '@/assets/images/lobby-lotto638.png'
 const GAME_BACKGROUND_IMAGE_MAP: {
   [key in GameTypeId]: string
 } = {
-  ALL: '',
   LOTTOSIX: lottoSixPath,
   LOTTO649: lotto649Path,
   LOTTO539: lotto539Path,
