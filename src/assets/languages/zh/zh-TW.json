@@ -239,7 +239,9 @@
     "placeBet": "送出注單",
     "number": "第",
     "ball": "球",
-    "nthBall": "第 {number} 球"
+    "nthBall": "第 {number} 球",
+    "betFailed": "下注失敗",
+    "betSuccess": "下注成功"
   },
   "expressPicker": {
     "fullUnit": "全車累計",

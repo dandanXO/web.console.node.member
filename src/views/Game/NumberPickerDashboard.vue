@@ -1,28 +1,45 @@
 <script setup lang="ts">
-import { ref, watch, onBeforeUnmount } from 'vue'
+import { ref, watch, onBeforeUnmount, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
-
-import { useGameStore } from '@/stores'
-import ExpressPicker from './ExpressPicker.vue'
-import NumberPickers from './NumberPickers.vue'
-import NumberPickerTabs from '@/components/NumberPickerTabs'
-import BetActions from '@/components/BetActions/'
+import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
+
+import { useGameStore, useSocketStore } from '@/stores'
+import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import { useIsComponentActive } from '@/composables'
+import NumberPickerTabs from '@/components/NumberPickerTabs'
+import BetActions from '@/components/BetActions'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 
+import ExpressPicker from './ExpressPicker.vue'
+import NumberPickers from './NumberPickers.vue'
+import BetConfirmModal from './BetConfirmModal.vue'
+import BetErrorModal from './BetErrorModal.vue'
+
+const toast = useToast()
 const { t } = useI18n()
+const socketStore = useSocketStore()
 const gameStore = useGameStore()
-const { resetNumberPickers, postCurrentBetsToWs } = gameStore
 const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
+const { isComponentActive } = useIsComponentActive()
 
 const tabIndex = ref(0)
+const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
-  resetNumberPickers()
+  gameStore.resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  // TODO: use quancheTemaZhengma's own post bet function
+  gameStore.postCurrentBetsToWs({ isTest: true })
+}
+
+const handleConfirmBet = () => {
+  // TODO: use quancheTemaZhengma's own post bet function
+  gameStore.postCurrentBetsToWs()
 }
 
 const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
@@ -35,8 +52,37 @@ watch(tabIndex, (newTabIndex) => {
   zhengmaBallIndex.value = zhengmaTabs[newTabIndex].value
 })
 
+const bindEvents = () => {
+  // TODO: need to filter that it's from quancheTemaZhengma playId in orders
+  // WS: 03.99
+  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (!isComponentActive.value) return
+
+    if (data.msg.test) {
+      if (data.err === ErrorCode.success) {
+        betConfirmModal.value?.showModal()
+      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+        betErrorModal.value?.showModal()
+      } else {
+        toast.error(t('numberPickerDashboard.betFailed'))
+      }
+    } else {
+      if (data.err === ErrorCode.success) {
+        toast.success(t('numberPickerDashboard.betSuccess'))
+        betConfirmModal.value?.close()
+      } else {
+        toast.error(t('numberPickerDashboard.betFailed'))
+      }
+    }
+  })
+}
+
+onMounted(() => {
+  bindEvents()
+})
+
 onBeforeUnmount(() => {
-  resetNumberPickers()
+  gameStore.resetNumberPickers()
 })
 </script>
 <template>
@@ -87,5 +133,13 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+
+    <BetConfirmModal
+      ref="betConfirmModal"
+      :on-confirm="handleConfirmBet"
+      :on-cancel="() => betConfirmModal?.close()"
+    />
+
+    <BetErrorModal ref="betErrorModal" />
   </div>
 </template>
