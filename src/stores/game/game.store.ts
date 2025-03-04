@@ -818,6 +818,7 @@ export const useGameStore = defineStore('game', () => {
     })
     orders.push(baseOrder)
 
+    // TODO: 移除
     if (withShuangmianBets.value) {
       const shuangmianSlips = generateShuangmianSlips(
         isOddsGame.value,
@@ -844,6 +845,121 @@ export const useGameStore = defineStore('game', () => {
     if (slips.length === 0) return
 
     const orders = generateOrders(slips)
+    if (orders.length === 0) return
+
+    // WS: 03.99
+    socketStore.emit({
+      action: 'REQ.POST.bet',
+      data: {
+        test: isTest,
+        orders,
+      },
+    })
+  }
+
+  /**
+   * TODO:
+   * 更 functional 的寫法, numberPickerBetsMap & betsMap 也必須要以 params 傳入,
+   * 而此2 bets maps 也必須從 postQuancheTemaZhengmaBetsToWs 以 params 傳入
+   */
+  const generateQuancheTemaZhengmaSlips = (
+    isOddsGame: boolean,
+    currentPlayId: MainPlayType,
+    zhengmaBallIndex: string,
+  ) => {
+    const slips: Slip[] = []
+
+    if (isOddsGame) {
+      if (numberPickerBetsMap.value.size === 0) return slips
+
+      numberPickerBetsMap.value.forEach((unit, number) => {
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            number: padLeadingZero(number, 2),
+            amount: String(unit),
+          }
+
+          let slipData
+
+          if (currentPlayId === 'ZHENGMA') {
+            slipData = { ...slipBaseData, serial: zhengmaBallIndex }
+          } else {
+            slipData = slipBaseData
+          }
+
+          slips.push({
+            play_id: currentPlayId,
+            data: slipData,
+          })
+        }
+      })
+    } else {
+      if (betsMap.value.size === 0) return slips
+
+      betsMap.value.forEach((unit, number) => {
+        if (BigNumber(unit).gt(0)) {
+          const slipBaseData = {
+            number: padLeadingZero(number, 2),
+            unit: String(unit),
+          }
+
+          const slipData =
+            currentPlayId === 'ZHENGMA'
+              ? { ...slipBaseData, serial: zhengmaBallIndex }
+              : slipBaseData
+
+          slips.push({
+            data: slipData,
+          })
+        }
+      })
+    }
+
+    return slips
+  }
+
+  const generateQuancheTemaZhengmaOrders = ({
+    slips,
+    gameId,
+    playId,
+    spanId,
+  }: {
+    slips: Slip[]
+    gameId: GameTypeId
+    playId: MainPlayType
+    spanId: string
+  }): Order[] => {
+    if (!spanId || !gameId || !playId || slips.length === 0) return []
+
+    const orders: Order[] = []
+    const baseOrder = createBaseOrder({
+      gameId,
+      playId,
+      spanId,
+      slips,
+    })
+    orders.push(baseOrder)
+
+    return orders
+  }
+
+  // TODO: Add 雙面
+  const postQuancheTemaZhengmaBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
+    const slips = generateQuancheTemaZhengmaSlips(
+      isOddsGame.value,
+      currentPlayId.value,
+      zhengmaBallIndex.value,
+    )
+    if (slips.length === 0) return
+
+    const orders = generateQuancheTemaZhengmaOrders({
+      slips,
+      gameId: currentGameId.value,
+      playId: currentPlayId.value,
+      spanId: currentGameInfo.value.span.id,
+    })
     if (orders.length === 0) return
 
     // WS: 03.99
@@ -1341,6 +1457,7 @@ export const useGameStore = defineStore('game', () => {
     subscribeGamesFromWs,
     getGamesFromWs,
     postCurrentBetsToWs,
+    postQuancheTemaZhengmaBetsToWs,
     postCurrentXingpengBetsToWs,
     postCurrentQiuseBetsToWs,
     getGamePlayStep,

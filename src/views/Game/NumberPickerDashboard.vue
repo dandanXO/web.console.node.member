@@ -33,13 +33,11 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  // TODO: use quancheTemaZhengma's own post bet function
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  gameStore.postQuancheTemaZhengmaBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
-  // TODO: use quancheTemaZhengma's own post bet function
-  gameStore.postCurrentBetsToWs()
+  gameStore.postQuancheTemaZhengmaBetsToWs()
 }
 
 const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
