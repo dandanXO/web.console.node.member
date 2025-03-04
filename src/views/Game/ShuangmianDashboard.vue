@@ -28,11 +28,11 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  gameStore.postShuangmianBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
-  gameStore.postCurrentBetsToWs()
+  gameStore.postShuangmianBetsToWs()
 }
 
 const bindEvents = () => {
