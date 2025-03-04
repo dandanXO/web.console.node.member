@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
@@ -64,6 +64,10 @@ const bindEvents = () => {
 
 onMounted(() => {
   bindEvents()
+})
+
+onBeforeUnmount(() => {
+  gameStore.clearShuangmianBets()
 })
 </script>
 <template>

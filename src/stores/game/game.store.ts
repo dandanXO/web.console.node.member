@@ -1543,6 +1543,7 @@ export const useGameStore = defineStore('game', () => {
     getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
+    clearShuangmianBets,
     clearQiuseBets,
     deleteQiuseBet,
     isZhengmaNumberEnabled,
