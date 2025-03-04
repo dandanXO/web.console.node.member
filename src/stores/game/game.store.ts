@@ -38,7 +38,7 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { isShuangmianOrder } from '@/utils/play'
+import { isPlayTypeOrderWithSymbol, isPlayTypeWithSymbol, isShuangmianOrder } from '@/utils/play'
 import {
   useZhengmaStepPlayData,
   useQiuseStepPlayData,
@@ -65,6 +65,7 @@ interface TestBetConfirmSlipInfo {
   amount: string
   serial?: string // 對應 Qiuse 的 serial
   symbol?: string // 對應 Qiuse 的 symbol
+  play_id?: string
 }
 
 interface TestBetConfirmSlip {
@@ -466,8 +467,10 @@ export const useGameStore = defineStore('game', () => {
     const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
     orders.forEach((order) => {
+      const isOrderWithSymbol = isPlayTypeOrderWithSymbol(order)
+
       order.slips.forEach((slip) => {
-        if (currentPlayId.value !== 'QIUSE') {
+        if (!isOrderWithSymbol) {
           if (
             (!slip.data?.data?.number && !slip.data?.data?.symbol) ||
             !slip.reward_rate ||
@@ -485,6 +488,7 @@ export const useGameStore = defineStore('game', () => {
               amount: slip.amount,
               serial: slip.data.data.serial,
               symbol: slip.data.data.symbol,
+              play_id: order.play_id,
             },
           ])
         } else {
@@ -498,24 +502,28 @@ export const useGameStore = defineStore('game', () => {
               amount: slip.amount,
               serial: slip.data.data.serial,
               symbol: slip.data.data.symbol,
+              play_id: order.play_id,
             },
           ])
         }
       })
     })
 
-    return Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => ({
-      play_id,
-      slipInfo: slipInfo.sort((a, b) => {
-        if (currentPlayId.value !== 'QIUSE') {
-          return isTaihaoTewei3(currentPlayId.value)
-            ? a.symbol!.localeCompare(b.symbol!)
-            : a.number!.localeCompare(b.number!)
-        } else {
-          return (a.symbol?.length || 0) - (b.symbol?.length || 0)
-        }
-      }),
-    }))
+    return Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => {
+      const isSlipWithSymbol = isPlayTypeWithSymbol(play_id as DetailPlayType)
+      return {
+        play_id,
+        slipInfo: slipInfo.sort((a, b) => {
+          if (!isSlipWithSymbol) {
+            return a.number!.localeCompare(b.number!)
+          } else {
+            return isTaihaoTewei3(play_id)
+              ? a.symbol!.localeCompare(b.symbol!)
+              : (a.symbol?.length || 0) - (b.symbol?.length || 0)
+          }
+        }),
+      }
+    })
   }
 
   const getTestBetConfirmTotalAmount = (orders: Order[]): string => {

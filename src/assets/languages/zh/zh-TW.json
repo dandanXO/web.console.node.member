@@ -69,7 +69,10 @@
     "TEWEI3": "特尾三",
     "BUZHONG": "多選不中",
     "BUZHONG_FUXUAN": "多選不中 - 複選",
-    "BUZHONG_DUOZU": "多選不中 - 多組"
+    "BUZHONG_DUOZU": "多選不中 - 多組",
+    "QUANCHE_SHUANGMIAN": "全車 - 雙面",
+    "TEMA_SHUANGMIAN": "特碼 - 雙面",
+    "ZHENGMA_SHUANGMIAN": "正碼 - 雙面"
   },
   "xingpengSubPlay": {
     "LIANPENG": "連碰",
@@ -116,6 +119,22 @@
     "goat": "羊",
     "horse": "馬",
     "snake": "蛇"
+  },
+  "shuangmian": {
+    "L": "大",
+    "S": "小",
+    "O": "單",
+    "E": "雙",
+    "NS_L": "總和大",
+    "NS_S": "總和小",
+    "NS_O": "總和單",
+    "NS_E": "總和雙",
+    "DS_L": "合大",
+    "DS_S": "合小",
+    "DS_O": "合單",
+    "DS_E": "合雙",
+    "DT_L": "尾大",
+    "DT_S": "尾小"
   },
   "qiuse": {
     "blue": "藍",

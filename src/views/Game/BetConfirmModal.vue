@@ -4,6 +4,8 @@ import { ref } from 'vue'
 import { useGameStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
 import { isTaihaoTewei3 } from '@/utils/game'
+import { isShuangmianPlayType } from '@/utils/play'
+import type { DetailPlayType } from '@/types/play'
 
 interface Props {
   onConfirm: () => void
@@ -62,11 +64,17 @@ defineExpose({ showModal, close })
       <div class="grid w-full grid-cols-2 content-between items-center justify-between">
         <div
           v-for="info in slip.slipInfo"
-          :key="info.number"
+          :key="info.number || info.symbol"
           class="flex items-center gap-[5px] p-[5px]"
         >
           <span v-if="isTaihaoTewei3(slip.play_id)" class="text-[15px] font-[700] text-wave-blue">
             {{ info.symbol }}
+          </span>
+          <span
+            v-else-if="isShuangmianPlayType(slip.play_id as DetailPlayType)"
+            class="text-[15px] font-[700] text-wave-blue"
+          >
+            {{ $t(`shuangmian.${info.symbol}`) }}
           </span>
           <span v-else class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
           <span>@</span>
