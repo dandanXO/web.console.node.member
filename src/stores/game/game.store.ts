@@ -122,6 +122,7 @@ export const useGameStore = defineStore('game', () => {
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
 
+  // TODO: 此 numberPickerBetsMap 應該獨立為全車特碼正碼來使用，其餘玩法要有自己的 mpa instance, 並且 rename
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
 
@@ -835,6 +836,7 @@ export const useGameStore = defineStore('game', () => {
     return orders
   }
 
+  // TODO: 所有玩法有自己的 post bet function 後移除此 function, 命名太過 general (剩餘玩法: 不中、天地碰、台號、特尾三)
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
 

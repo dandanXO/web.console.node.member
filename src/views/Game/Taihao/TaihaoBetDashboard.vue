@@ -28,10 +28,12 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
+  // TODO: 使用 Taihao 自己的 post bet function
   gameStore.postCurrentBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
+  // TODO: 使用 Taihao 自己的 post bet function
   gameStore.postCurrentBetsToWs()
 }
 

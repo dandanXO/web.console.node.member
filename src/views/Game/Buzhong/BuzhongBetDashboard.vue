@@ -35,10 +35,12 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
+  // TODO: 使用 Buzhong 自己的 post bet function
   gameStore.postCurrentBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
+  // TODO: 使用 Buzhong 自己的 post bet function
   gameStore.postCurrentBetsToWs()
 }
 
