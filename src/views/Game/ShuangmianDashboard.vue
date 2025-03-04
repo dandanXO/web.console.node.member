@@ -3,11 +3,13 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
-import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
-import { isErrorCodeWithinSeries } from '@/utils/error'
+import { useGameStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import { isShuangmianOrder } from '@/utils/play'
+
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 import BetConfirmModal from './BetConfirmModal.vue'
 import BetErrorModal from './BetErrorModal.vue'
@@ -34,8 +36,12 @@ const handleConfirmBet = () => {
 }
 
 const bindEvents = () => {
+  // WS: 03.99
   socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
     if (!isComponentActive.value) return
+
+    const isRspFromShuangmian = data.msg.orders.every(isShuangmianOrder)
+    if (!isRspFromShuangmian) return
 
     if (data.msg.test) {
       if (data.err === ErrorCode.success) {

@@ -4,13 +4,14 @@ import { storeToRefs } from 'pinia'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
-import { useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
-import { isErrorCodeWithinSeries } from '@/utils/error'
+import { useGameStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
+import { isQuancheTemaZhengmaOrder } from '@/utils/play'
+import { isErrorCodeWithinSeries } from '@/utils/error'
 
 import ExpressPicker from './ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
@@ -51,10 +52,12 @@ watch(tabIndex, (newTabIndex) => {
 })
 
 const bindEvents = () => {
-  // TODO: need to filter that it's from quancheTemaZhengma playId in orders
   // WS: 03.99
   socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
     if (!isComponentActive.value) return
+
+    const isRspFromQuancheTemaZhengma = data.msg.orders.every(isQuancheTemaZhengmaOrder)
+    if (!isRspFromQuancheTemaZhengma) return
 
     if (data.msg.test) {
       if (data.err === ErrorCode.success) {
