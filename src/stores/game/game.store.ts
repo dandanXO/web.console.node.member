@@ -536,26 +536,30 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const handleTestBetResponse = (playId: MainPlayType, err: number, orders: Order[]) => {
-    if (isErrorCodeWithinSeries(err, ErrorCode.bet)) {
+  const handleTestBetResponse = (
+    playId: MainPlayType,
+    data: SocketResponseData<{ test: boolean; orders: Order[] }>,
+  ) => {
+    if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
       if (playId === 'QIUSE') {
-        qiuseTestBetErrors.value = getQiuseTestBetErrors(orders)
+        qiuseTestBetErrors.value = getQiuseTestBetErrors(data.msg.orders)
       } else {
-        testBetErrors.value = getTestBetErrors(orders)
+        testBetErrors.value = getTestBetErrors(data.msg.orders)
       }
       return
     }
 
-    if (err === ErrorCode.success) {
-      testBetConfirmSlips.value = getTestBetConfirmSlips(orders)
-      testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(orders)
-      testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(orders)
+    if (data.err === ErrorCode.success) {
+      testBetConfirmSlips.value = getTestBetConfirmSlips(data.msg.orders)
+      testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(data.msg.orders)
+      testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(data.msg.orders)
       return
     }
   }
 
-  const handleRealBetResponse = (err: number) => {
-    if (err === ErrorCode.success) {
+  const handleRealBetResponse = (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+    if (data.err === ErrorCode.success) {
+      // TODO: 這邊應該根據玩法來做對應的 clearing, 雙面要自己 clear 自己的 bets maps
       clearBets()
       clearQiuseBets()
     }
@@ -621,9 +625,9 @@ export const useGameStore = defineStore('game', () => {
       'RSP.POST.bet',
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
-          handleTestBetResponse(currentPlayId.value, data.err, data.msg.orders)
+          handleTestBetResponse(currentPlayId.value, data)
         } else {
-          handleRealBetResponse(data.err)
+          handleRealBetResponse(data)
         }
       },
     )
