@@ -38,7 +38,7 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { isPlayTypeOrderWithSymbol, isPlayTypeWithSymbol, isShuangmianOrder } from '@/utils/play'
+import { isPlayTypeWithSymbol, isShuangmianPlayType } from '@/utils/play'
 import {
   useZhengmaStepPlayData,
   useQiuseStepPlayData,
@@ -467,7 +467,7 @@ export const useGameStore = defineStore('game', () => {
     const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
     orders.forEach((order) => {
-      const isOrderWithSymbol = isPlayTypeOrderWithSymbol(order)
+      const isOrderWithSymbol = isPlayTypeWithSymbol(order.play_id as DetailPlayType)
 
       order.slips.forEach((slip) => {
         if (!isOrderWithSymbol) {
@@ -575,7 +575,9 @@ export const useGameStore = defineStore('game', () => {
         case 'QUANCHE':
         case 'TEMA':
         case 'ZHENGMA': {
-          const isRspFromShuangmian = data.msg.orders.every(isShuangmianOrder)
+          const isRspFromShuangmian = data.msg.orders.every((order) =>
+            isShuangmianPlayType(order.play_id as DetailPlayType),
+          )
           if (isRspFromShuangmian) {
             clearShuangmianBets()
           } else {
