@@ -38,6 +38,7 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
+import { isShuangmianOrder } from '@/utils/play'
 import {
   useZhengmaStepPlayData,
   useQiuseStepPlayData,
@@ -557,11 +558,35 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const handleRealBetResponse = (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+  const handleRealBetResponse = (
+    playId: MainPlayType,
+    data: SocketResponseData<{ test: boolean; orders: Order[] }>,
+  ) => {
     if (data.err === ErrorCode.success) {
-      // TODO: 這邊應該根據玩法來做對應的 clearing, 雙面要自己 clear 自己的 bets maps
-      clearBets()
-      clearQiuseBets()
+      switch (playId) {
+        case 'QUANCHE':
+        case 'TEMA':
+        case 'ZHENGMA': {
+          const isRspFromShuangmian = data.msg.orders.every(isShuangmianOrder)
+          if (isRspFromShuangmian) {
+            clearShuangmianBets()
+          } else {
+            // TODO: 這邊應該根據全特正玩法來做對應的 clearing
+            clearBets()
+          }
+
+          break
+        }
+        case 'QIUSE': {
+          clearQiuseBets()
+          break
+        }
+        default: {
+          // TODO: 這邊應該根據玩法來做對應的 clearing
+          clearBets()
+          break
+        }
+      }
     }
   }
 
@@ -627,7 +652,7 @@ export const useGameStore = defineStore('game', () => {
         if (data.msg.test) {
           handleTestBetResponse(currentPlayId.value, data)
         } else {
-          handleRealBetResponse(data)
+          handleRealBetResponse(currentPlayId.value, data)
         }
       },
     )
