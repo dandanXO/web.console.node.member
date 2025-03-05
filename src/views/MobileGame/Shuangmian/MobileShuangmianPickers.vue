@@ -49,11 +49,11 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
     >
       <span
         :class="[
-          'mr-[10px] w-[60px] text-[15px] font-[700]',
+          'mr-[10px] w-[60px] text-nowrap text-[15px] font-[700]',
           isSelected(item.symbol) ? 'text-white' : `text-wave-${item.color}`,
         ]"
       >
-        {{ $t(`shuangmian.${item.label}`) }}
+        {{ $t(`shuangmianDashboard.${item.label}`) }}
       </span>
       <span
         :class="[
