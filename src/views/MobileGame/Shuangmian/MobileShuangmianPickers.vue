@@ -1,62 +1,16 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import { BigNumber } from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
+import type { MobileShuangmianBetItem } from '@/types/play'
 
-const { t } = useI18n()
+interface Props {
+  items: MobileShuangmianBetItem[]
+}
+
+defineProps<Props>()
+
 const gameStore = useGameStore()
-
-const items: {
-  label: string
-  symbol: string
-  oddsObject: {
-    changeBn: BigNumber
-    odds: number
-  }
-  color: string
-}[] = [
-  {
-    label: t('shuangmianDashboard.quancheBiggerThan'),
-    symbol: 'NS_L',
-    // TODO: need to get from span steps
-    oddsObject: {
-      changeBn: new BigNumber(0),
-      odds: 0,
-    },
-    color: 'red',
-  },
-  {
-    label: t('shuangmianDashboard.quancheSmallerThan'),
-    symbol: 'NS_S',
-    // TODO: need to get from span steps
-    oddsObject: {
-      changeBn: new BigNumber(0),
-      odds: 0,
-    },
-    color: 'blue',
-  },
-  {
-    label: t('shuangmianDashboard.oddNumber'),
-    symbol: 'NS_O',
-    // TODO: need to get from span steps
-    oddsObject: {
-      changeBn: new BigNumber(0),
-      odds: 0,
-    },
-    color: 'red',
-  },
-  {
-    label: t('shuangmianDashboard.evenNumber'),
-    symbol: 'NS_E',
-    // TODO: need to get from span steps
-    oddsObject: {
-      changeBn: new BigNumber(0),
-      odds: 0,
-    },
-    color: 'blue',
-  },
-]
 
 const handleToggleShuangmianBetType = (betType: string) => {
   gameStore.toggleSelectedSymbol(betType)
@@ -66,6 +20,7 @@ const isSelected = (symbol: string) => {
   return gameStore.selectedSymbolsSet.has(symbol)
 }
 
+// TODO: add to utils and reuse in other components
 const getOddsTextColorClass = (changeBn: BigNumber) => {
   if (!BigNumber.isBigNumber(changeBn)) {
     changeBn = new BigNumber(changeBn)
@@ -98,7 +53,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           isSelected(item.symbol) ? 'text-white' : `text-wave-${item.color}`,
         ]"
       >
-        {{ item.label }}
+        {{ $t(`shuangmian.${item.label}`) }}
       </span>
       <span
         :class="[

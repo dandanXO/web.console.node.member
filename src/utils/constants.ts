@@ -1,3 +1,5 @@
+import { BigNumber } from 'bignumber.js'
+
 import { QiuseTypes } from '@/types'
 import type {
   GameTypeId,
@@ -5,6 +7,7 @@ import type {
   TiandipengPlayType,
   BuzhongSubPlayType,
   XingpengPlayId,
+  MobileShuangmianBetItem,
 } from '@/types'
 
 export const localStorageKeys = {
@@ -114,4 +117,130 @@ export const buzhongSubPlays: BuzhongSubPlayType[] = [
   '10BUZHONG',
   // '11BUZHONG',
   // '12BUZHONG',
+]
+
+export const quancheShuangmianPickerItems: MobileShuangmianBetItem[] = [
+  {
+    label: 'quancheBiggerThan',
+    symbol: 'NS_L',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'red',
+  },
+  {
+    label: 'quancheSmallerThan',
+    symbol: 'NS_S',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'blue',
+  },
+  {
+    label: 'oddNumber',
+    symbol: 'NS_O',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'red',
+  },
+  {
+    label: 'evenNumber',
+    symbol: 'NS_E',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'blue',
+  },
+]
+
+export const temaZhengmaShuangmianPickerItems: MobileShuangmianBetItem[] = [
+  {
+    label: 'temaBiggerThan',
+    symbol: 'L',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'red',
+  },
+  {
+    label: 'temaSmallerThan',
+    symbol: 'S',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'blue',
+  },
+  {
+    label: 'sumBig',
+    symbol: 'DS_L',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'red',
+  },
+  {
+    label: 'sumSmall',
+    symbol: 'DS_S',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'blue',
+  },
+  {
+    label: 'sumOdd',
+    symbol: 'DS_O',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'red',
+  },
+  {
+    label: 'sumEven',
+    symbol: 'DS_E',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'blue',
+  },
+  {
+    label: 'oddNumber',
+    symbol: 'O',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'red',
+  },
+  {
+    label: 'evenNumber',
+    symbol: 'E',
+    // TODO: need to get from span steps
+    oddsObject: {
+      changeBn: new BigNumber(0),
+      odds: 0,
+    },
+    color: 'blue',
+  },
 ]

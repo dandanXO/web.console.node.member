@@ -1,3 +1,5 @@
+import { type BigNumber } from 'bignumber.js'
+
 export type MainPlayType =
   | 'QUANCHE' // 全車
   | 'TEMA' // 特碼
@@ -117,3 +119,13 @@ export type ShuangmianSymbol =
   | 'DS_S' // Digits sum small 數字合小
   | 'DS_O' // Digits sum odd 數字合單
   | 'DS_E' // Digits sum even 數字合雙
+
+export interface MobileShuangmianBetItem {
+  label: string
+  symbol: ShuangmianSymbol
+  oddsObject: {
+    changeBn: BigNumber
+    odds: number
+  }
+  color: string
+}

@@ -15,15 +15,17 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
+import { quancheShuangmianPickerItems } from '@/utils/constants'
+
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileQuancheNavbar from './MobileQuancheNavbar.vue'
 import MobileQuancheNumberPickers from './MobileQuancheNumberPickers.vue'
-import MobileQuancheShuangmianPickers from './MobileQuancheShuangmianPickers.vue'
 import MobileQuancheBetInput from './MobileQuancheBetInput.vue'
-import MobileQuancheShuangmianBetInput from './MobileQuancheShuangmianBetInput.vue'
+import MobileShuangmianBetInput from '../Shuangmian/MobileShuangmianBetInput.vue'
+import MobileShuangmianPickers from '../Shuangmian/MobileShuangmianPickers.vue'
 
 const { t } = useI18n()
 
@@ -233,7 +235,10 @@ watch(quancheNavId, (newVal) => {
   <div class="pb-16">
     <MobileQuancheNavbar v-model="quancheNavId" />
     <MobileQuancheNumberPickers v-show="quancheNavId === QuancheNavId.numbers" />
-    <MobileQuancheShuangmianPickers v-show="quancheNavId === QuancheNavId.shuangmian" />
+    <MobileShuangmianPickers
+      v-show="quancheNavId === QuancheNavId.shuangmian"
+      :items="quancheShuangmianPickerItems"
+    />
   </div>
 
   <MobileBetBottomSheet
@@ -282,7 +287,7 @@ watch(quancheNavId, (newVal) => {
         </template>
         <template v-else>
           <!-- TODO: Handle rate from WS span steps -->
-          <MobileQuancheShuangmianBetInput
+          <MobileShuangmianBetInput
             :symbol="symbol"
             :focused="focusedSymbol === symbol"
             @input-focus="focusSymbol(symbol)"
