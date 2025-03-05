@@ -1,5 +1,6 @@
 import { BigNumber } from 'bignumber.js'
 
+import { i18n } from '@/utils/i18n'
 import { QiuseTypes } from '@/types'
 import type {
   GameTypeId,
@@ -9,6 +10,8 @@ import type {
   XingpengPlayId,
   MobileShuangmianBetItem,
 } from '@/types'
+
+const { t } = i18n.global
 
 export const localStorageKeys = {
   userInfo: 'userInfo',

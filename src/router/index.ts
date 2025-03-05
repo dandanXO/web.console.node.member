@@ -114,7 +114,7 @@ const router = createRouter({
       name: 'game-results',
       components: {
         pc: () => import('../views/GameResults/GameResultsView.vue'),
-        mobile: () => import('../views/GameResults/GameResultsView.vue'),
+        mobile: () => import('../views/MobileGameResults/MobileGameResultsView.vue'),
       },
       meta: {
         requiresAuth: true,

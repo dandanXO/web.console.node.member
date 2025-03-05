@@ -85,7 +85,12 @@ const gameMenuItems: MenuItem[] = [
   { text: 'gameNav.currentSpanOrders', onClick: handleClickMenu },
   { text: 'gameNav.personalInfo', onClick: handleClickMenu },
   { text: 'gameNav.changePassword', onClick: handleClickMenu },
-  { text: 'gameNav.gameResults', onClick: handleClickMenu },
+  {
+    text: 'gameNav.gameResults',
+    routeName: 'game-results',
+    params: { gameId: gameStore.currentGameId },
+    onClick: handleClickMenu,
+  },
   {
     text: 'gameNav.gameOrders',
     routeName: 'game-orders',
