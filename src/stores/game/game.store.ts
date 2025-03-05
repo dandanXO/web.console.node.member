@@ -80,10 +80,16 @@ interface CreateOrderParams {
   playId: DetailPlayType
 }
 
+interface TestBetErrorItem {
+  number?: string
+  symbol?: string
+  play_id: DetailPlayType
+}
+
 interface TestBetError {
   code: number
-  numbers: string[]
-  symbols: string[]
+  numbers: TestBetErrorItem[]
+  symbols: TestBetErrorItem[]
 }
 
 /**
@@ -405,8 +411,8 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
-    const numberErrorMap = new Map<number, string[]>()
-    const symbolErrorMap = new Map<number, string[]>()
+    const numberErrorMap = new Map<number, TestBetErrorItem[]>()
+    const symbolErrorMap = new Map<number, TestBetErrorItem[]>()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
@@ -415,25 +421,34 @@ export const useGameStore = defineStore('game', () => {
           const existingNumbers = numberErrorMap.get(errorCode) || []
           const existingSymbols = symbolErrorMap.get(errorCode) || []
           slip.data?.data?.number &&
-            numberErrorMap.set(errorCode, [...existingNumbers, slip.data.data.number])
+            numberErrorMap.set(errorCode, [
+              ...existingNumbers,
+              { number: slip.data.data.number, play_id: order.play_id as DetailPlayType },
+            ])
           slip.data?.data?.symbol &&
-            symbolErrorMap.set(errorCode, [...existingSymbols, slip.data.data.symbol])
+            symbolErrorMap.set(errorCode, [
+              ...existingSymbols,
+              { symbol: slip.data.data.symbol, play_id: order.play_id as DetailPlayType },
+            ])
         }
       })
     })
+
     if (numberErrorMap.size > 0) {
       return Array.from(numberErrorMap.entries()).map(([code, numbers]) => ({
         code,
-        numbers: numbers.sort(),
+        numbers: numbers.sort((a, b) => (a.number || '').localeCompare(b.number || '')),
         symbols: [],
+        playId: currentPlayId.value,
       }))
     }
 
     if (symbolErrorMap.size > 0) {
-      return Array.from(symbolErrorMap.entries()).map(([code, numbers]) => ({
+      return Array.from(symbolErrorMap.entries()).map(([code, symbols]) => ({
         code,
-        numbers: numbers.sort(),
-        symbols: [],
+        numbers: [],
+        symbols: symbols.sort((a, b) => (a.symbol?.length || 0) - (b.symbol?.length || 0)),
+        playId: currentPlayId.value,
       }))
     }
 
@@ -546,7 +561,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const handleTestBetResponse = (
-    playId: MainPlayType,
+    playId: DetailPlayType,
     data: SocketResponseData<{ test: boolean; orders: Order[] }>,
   ) => {
     if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {

@@ -57,19 +57,19 @@ defineExpose({ showModal, close })
           }}</span>
           <div class="flex flex-wrap gap-[2px]">
             <span
-              v-for="(number, idx) in error.numbers"
-              :key="number"
+              v-for="(item, idx) in error.numbers"
+              :key="item.number"
               class="pt-0.5 font-roboto font-medium"
             >
-              <span>{{ number }}</span>
+              <span>{{ item.number }}</span>
               <span>{{ idx !== error.numbers.length - 1 ? ',' : '' }}</span>
             </span>
             <span
-              v-for="(symbol, idx) in error.symbols"
-              :key="symbol"
+              v-for="(item, idx) in error.symbols"
+              :key="item.symbol"
               class="pt-0.5 font-roboto font-medium"
             >
-              <span>{{ symbol }}</span>
+              <span>{{ item.symbol }}</span>
               <span>{{ idx !== error.symbols.length - 1 ? ',' : '' }}</span>
             </span>
           </div>

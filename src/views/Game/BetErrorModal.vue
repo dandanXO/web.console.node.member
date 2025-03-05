@@ -54,11 +54,11 @@ defineExpose({
 
       <div class="text-[14px]] flex items-center gap-[5px]">
         {{ $t('shuangmianDashboard.ballNumber') }}
-        <div v-for="number in error.numbers" :key="number" class="font-[400]">
-          {{ number }}
+        <div v-for="item in error.numbers" :key="item.number" class="font-[400]">
+          {{ item.number }}
         </div>
-        <div v-for="symbol in error.symbols" :key="symbol" class="font-[400]">
-          {{ symbol }}
+        <div v-for="item in error.symbols" :key="item.symbol" class="font-[400]">
+          {{ item.symbol }}
         </div>
       </div>
 
