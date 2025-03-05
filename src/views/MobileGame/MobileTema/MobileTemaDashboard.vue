@@ -264,6 +264,16 @@ watch(temaNavId, (newVal) => {
 
   <MobileBetBottomModal
     :open="betBottomModalOpen"
+    :count="
+      temaNavId === TemaNavId.numbers
+        ? gameStore.selectedNumbersSet.size
+        : gameStore.selectedSymbolsSet.size
+    "
+    :amount="
+      temaNavId === TemaNavId.numbers
+        ? gameStore.numberPickerTotalBetUnits
+        : gameStore.symbolPickerTotalBetUnits
+    "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"

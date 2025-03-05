@@ -264,6 +264,16 @@ watch(zhengmaNavId, (newVal) => {
 
   <MobileBetBottomModal
     :open="betBottomModalOpen"
+    :count="
+      zhengmaNavId === ZhengmaNavId.ballPicker
+        ? gameStore.selectedNumbersSet.size
+        : gameStore.selectedSymbolsSet.size
+    "
+    :amount="
+      zhengmaNavId === ZhengmaNavId.ballPicker
+        ? gameStore.numberPickerTotalBetUnits
+        : gameStore.symbolPickerTotalBetUnits
+    "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"

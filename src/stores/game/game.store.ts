@@ -144,6 +144,13 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
+  const symbolPickerTotalBetUnits = computed(() => {
+    return Array.from(shuangmianBetsMap.value.values()).reduce(
+      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
+      '0',
+    )
+  })
+
   const qiuseNumberPickerTotalBetUnits = computed(() => {
     return Array.from(qiuseBetsMap.value.values()).reduce(
       (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
@@ -1487,6 +1494,7 @@ export const useGameStore = defineStore('game', () => {
     numberPickerBetsMap,
     shuangmianBetsMap,
     numberPickerTotalBetUnits,
+    symbolPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     playControlRenderOptionMap,
     playControlSetRenderOptionMap,

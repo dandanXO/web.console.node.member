@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { useGameStore } from '@/stores'
 import { MobileModal } from '@/components/MobileModal'
 
-const props = defineProps<{ count?: number; amount?: number }>()
+const props = defineProps<{ count?: number; amount?: number | string }>()
 
 defineEmits(['clear', 'confirm'])
 

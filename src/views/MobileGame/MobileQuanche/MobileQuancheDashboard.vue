@@ -263,6 +263,16 @@ watch(quancheNavId, (newVal) => {
 
   <MobileBetBottomModal
     :open="betBottomModalOpen"
+    :count="
+      quancheNavId === QuancheNavId.numbers
+        ? gameStore.selectedNumbersSet.size
+        : gameStore.selectedSymbolsSet.size
+    "
+    :amount="
+      quancheNavId === QuancheNavId.numbers
+        ? gameStore.numberPickerTotalBetUnits
+        : gameStore.symbolPickerTotalBetUnits
+    "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"
