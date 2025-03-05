@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
@@ -9,6 +9,7 @@ import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
+import { quancheShuangmianPickerItems, temaZhengmaShuangmianPickerItems } from '@/utils/constants'
 
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 import BetConfirmModal from './BetConfirmModal.vue'
@@ -64,6 +65,18 @@ const bindEvents = () => {
   })
 }
 
+const currentShuangmianPickerItems = computed(() => {
+  switch (gameStore.currentPlayId) {
+    case 'QUANCHE':
+      return quancheShuangmianPickerItems
+    case 'TEMA':
+    case 'ZHENGMA':
+      return temaZhengmaShuangmianPickerItems
+    default:
+      return []
+  }
+})
+
 onMounted(() => {
   bindEvents()
 })
@@ -93,83 +106,15 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Inputs -->
+    <!-- 雙面 Inputs -->
     <div class="flex flex-1 flex-col bg-white py-[10px]">
-      <template v-if="gameStore.currentPlayId === 'QUANCHE'">
-        <ShuangmianNumberPicker
-          title-color="wave-red"
-          :title-text="$t('shuangmianDashboard.quancheBiggerThan')"
-          symbol="NS_L"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-blue"
-          :title-text="$t('shuangmianDashboard.quancheSmallerThan')"
-          symbol="NS_S"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-red"
-          :title-text="$t('shuangmianDashboard.oddNumber')"
-          symbol="NS_O"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-blue"
-          :title-text="$t('shuangmianDashboard.evenNumber')"
-          symbol="NS_E"
-        />
-      </template>
-
-      <template v-if="gameStore.currentPlayId === 'TEMA' || gameStore.currentPlayId === 'ZHENGMA'">
-        <ShuangmianNumberPicker
-          title-color="wave-red"
-          :title-text="$t('shuangmianDashboard.temaBiggerThan')"
-          symbol="L"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-blue"
-          :title-text="$t('shuangmianDashboard.temaSmallerThan')"
-          symbol="S"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-red"
-          :title-text="$t('shuangmianDashboard.sumBig')"
-          symbol="DS_L"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-blue"
-          :title-text="$t('shuangmianDashboard.sumSmall')"
-          symbol="DS_S"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-red"
-          :title-text="$t('shuangmianDashboard.sumOdd')"
-          symbol="DS_O"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-blue"
-          :title-text="$t('shuangmianDashboard.sumEven')"
-          symbol="DS_E"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-red"
-          :title-text="$t('shuangmianDashboard.oddNumber')"
-          symbol="O"
-        />
-
-        <ShuangmianNumberPicker
-          title-color="wave-blue"
-          :title-text="$t('shuangmianDashboard.evenNumber')"
-          symbol="E"
-        />
-      </template>
+      <ShuangmianNumberPicker
+        v-for="item in currentShuangmianPickerItems"
+        :key="item.symbol"
+        :title-color="`wave-${item.color}`"
+        :title-text="$t(`shuangmianDashboard.${item.label}`)"
+        :symbol="item.symbol"
+      />
     </div>
 
     <!-- Buttons -->
