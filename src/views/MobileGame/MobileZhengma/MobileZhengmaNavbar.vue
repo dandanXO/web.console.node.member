@@ -35,6 +35,8 @@ const tabs = [
     id: ZhengmaNavId.express,
     expandIcon: true,
     handleClick() {
+      if (navId.value === ZhengmaNavId.shuangmian) return
+
       navId.value = expressPickerOpen.value ? ZhengmaNavId.ballPicker : ZhengmaNavId.express
       expressPickerOpen.value = !expressPickerOpen.value
     },

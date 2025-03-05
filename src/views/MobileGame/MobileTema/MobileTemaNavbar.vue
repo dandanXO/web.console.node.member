@@ -28,6 +28,8 @@ const tabs = [
     id: TemaNavId.express,
     expandIcon: true,
     handleClick() {
+      if (navId.value === TemaNavId.shuangmian) return
+
       navId.value = expressPickerOpen.value ? TemaNavId.numbers : TemaNavId.express
       expressPickerOpen.value = !expressPickerOpen.value
     },

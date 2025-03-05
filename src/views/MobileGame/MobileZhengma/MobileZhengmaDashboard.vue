@@ -1,14 +1,22 @@
 <script setup lang="ts">
+import { computed, h, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, ZhengmaNavId, type Order, type SocketResponseData } from '@/types'
+import {
+  ErrorCode,
+  ZhengmaNavId,
+  type Order,
+  type SocketResponseData,
+  type ShuangmianSymbol,
+} from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
+import { temaZhengmaShuangmianPickerItems } from '@/utils/constants'
+
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
@@ -16,6 +24,8 @@ import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileZhengmaNavbar from './MobileZhengmaNavbar.vue'
 import MobileZhengmaNumberPickers from './MobileZhengmaNumberPickers.vue'
 import MobileZhengmaBetInput from './MobileZhengmaBetInput.vue'
+import MobileShuangmianBetInput from '../Shuangmian/MobileShuangmianBetInput.vue'
+import MobileShuangmianPickers from '../Shuangmian/MobileShuangmianPickers.vue'
 
 const { t } = useI18n()
 
@@ -41,44 +51,90 @@ const betBottomModalOpen = ref(false)
 
 const focusedNumber = ref<number>()
 
+const focusedSymbol = ref<string>()
+
 const focusedValue = computed(() => {
-  if (focusedNumber.value === undefined) return ''
-  return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+  if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
+    if (focusedNumber.value === undefined) return ''
+    return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+  } else {
+    if (focusedSymbol.value === undefined) return ''
+    return (
+      gameStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
+    )
+  }
 })
 
 const focusNumber = (number?: number) => {
   focusedNumber.value = number
 }
 
+const focusSymbol = (symbol?: string) => {
+  focusedSymbol.value = symbol
+}
+
 const handleBetNumpadUpdate = (value: string) => {
-  if (focusedNumber.value !== undefined) {
-    gameStore.updateNumberPickerBet({
-      number: focusedNumber.value,
-      units: Number(value),
-    })
-  } else {
-    gameStore.sortedSelectedNumbers.forEach((number) =>
+  if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
+    if (focusedNumber.value !== undefined) {
       gameStore.updateNumberPickerBet({
-        number,
+        number: focusedNumber.value,
         units: Number(value),
-      }),
-    )
+      })
+    } else {
+      gameStore.sortedSelectedNumbers.forEach((number) =>
+        gameStore.updateNumberPickerBet({
+          number,
+          units: Number(value),
+        }),
+      )
+    }
+  } else {
+    if (focusedSymbol.value !== undefined) {
+      gameStore.updateShuangmianBet({
+        symbol: focusedSymbol.value as ShuangmianSymbol,
+        units: Number(value),
+      })
+    } else {
+      gameStore.sortedSelectedSymbols.forEach((symbol) =>
+        gameStore.updateShuangmianBet({
+          symbol: symbol as ShuangmianSymbol,
+          units: Number(value),
+        }),
+      )
+    }
   }
 }
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
-  focusNumber(gameStore.sortedSelectedNumbers[0])
+
+  if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
+    focusNumber(gameStore.sortedSelectedNumbers[0])
+  } else {
+    focusSymbol(gameStore.sortedSelectedSymbols[0])
+  }
 }
 
 const clearBetBottomModal = () => {
-  gameStore.resetNumberPickers()
+  if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
+    gameStore.clearSelectedNumbers()
+    focusNumber()
+  } else {
+    gameStore.clearSelectedSymbols()
+    gameStore.clearShuangmianBets()
+    focusSymbol()
+  }
+
+  betBottomModalOpen.value = false
   numpadRef.value?.clear()
-  focusNumber()
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
+    gameStore.postCurrentBetsToWs({ isTest: true })
+  } else if (zhengmaNavId.value === ZhengmaNavId.shuangmian) {
+    gameStore.postShuangmianBetsToWs({ isTest: true })
+  }
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -105,7 +161,11 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
+    gameStore.postCurrentBetsToWs()
+  } else if (zhengmaNavId.value === ZhengmaNavId.shuangmian) {
+    gameStore.postShuangmianBetsToWs()
+  }
 }
 
 const cancelBetConfirmModal = () => {
@@ -161,18 +221,45 @@ const bindEvents = () => {
 onMounted(() => {
   bindEvents()
 })
+
+watch(zhengmaNavId, (newVal) => {
+  if (newVal === ZhengmaNavId.ballPicker) {
+    gameStore.clearSelectedSymbols()
+  }
+  if (newVal === ZhengmaNavId.shuangmian) {
+    gameStore.clearSelectedNumbers()
+  }
+})
 </script>
 
 <template>
   <div class="pb-16">
     <MobileZhengmaNavbar v-model="zhengmaNavId" />
-    <MobileZhengmaNumberPickers />
+    <MobileZhengmaNumberPickers v-show="zhengmaNavId === ZhengmaNavId.ballPicker" />
+    <MobileShuangmianPickers
+      v-show="zhengmaNavId === ZhengmaNavId.shuangmian"
+      :items="temaZhengmaShuangmianPickerItems"
+    />
   </div>
 
   <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
-    :number-count="gameStore.selectedNumbersSet.size"
+    :open="
+      betBottomSheetOpen &&
+      (zhengmaNavId === ZhengmaNavId.ballPicker
+        ? !!gameStore.selectedNumbersSet.size
+        : !!gameStore.selectedSymbolsSet.size)
+    "
+    :number-count="
+      zhengmaNavId === ZhengmaNavId.ballPicker
+        ? gameStore.selectedNumbersSet.size
+        : gameStore.selectedSymbolsSet.size
+    "
     @confirm="openBetBottomModal()"
+    @clear="
+      zhengmaNavId === ZhengmaNavId.ballPicker
+        ? gameStore.clearSelectedNumbers()
+        : gameStore.clearSelectedSymbols()
+    "
   />
 
   <MobileBetBottomModal
@@ -193,14 +280,29 @@ onMounted(() => {
 
     <template #bet-input-list>
       <div class="grid grid-cols-2 gap-2.5 p-2.5">
-        <MobileZhengmaBetInput
-          :number="number"
-          :focused="focusedNumber === number"
-          @input-focus="focusNumber(number)"
-          @input-click="focusNumber(number)"
-          v-for="number in gameStore.sortedSelectedNumbers"
-          :key="number"
-        />
+        <template v-if="zhengmaNavId === ZhengmaNavId.ballPicker">
+          <MobileZhengmaBetInput
+            :number="number"
+            :focused="focusedNumber === number"
+            @input-focus="focusNumber(number)"
+            @input-click="focusNumber(number)"
+            v-for="number in gameStore.sortedSelectedNumbers"
+            :key="number"
+          />
+        </template>
+        <template v-else>
+          <!-- TODO: Handle rate from WS span steps -->
+          <MobileShuangmianBetInput
+            :symbol="symbol"
+            :focused="focusedSymbol === symbol"
+            @input-focus="focusSymbol(symbol)"
+            @input-click="focusSymbol(symbol)"
+            v-for="symbol in gameStore.sortedSelectedSymbols"
+            :key="symbol"
+            :rate="'1.98'"
+            :bet-units="gameStore.shuangmianBetsMap.get(symbol as ShuangmianSymbol) || 0"
+          />
+        </template>
       </div>
     </template>
 
@@ -208,10 +310,14 @@ onMounted(() => {
       <MobileBetNumpad
         ref="numpadRef"
         :external-value="focusedValue"
-        :focused="focusedNumber === undefined"
+        :focused="
+          zhengmaNavId === ZhengmaNavId.ballPicker
+            ? focusedNumber === undefined
+            : focusedSymbol === undefined
+        "
         @update="handleBetNumpadUpdate"
-        @input-focus="focusNumber()"
-        @input-click="focusNumber()"
+        @input-focus="zhengmaNavId === ZhengmaNavId.ballPicker ? focusNumber() : focusSymbol()"
+        @input-click="zhengmaNavId === ZhengmaNavId.ballPicker ? focusNumber() : focusSymbol()"
       />
     </template>
   </MobileBetBottomModal>
