@@ -358,6 +358,7 @@ export const useGameStore = defineStore('game', () => {
   watch(currentPlayId, () => {
     zhengmaBallIndex.value = '1'
     currentBuzhongId.value = '5BUZHONG'
+    resetSymbolPickers()
   })
 
   const updateGameInfoList = (games: GameInfo[]) => {
@@ -605,7 +606,7 @@ export const useGameStore = defineStore('game', () => {
             isShuangmianPlayType(order.play_id as DetailPlayType),
           )
           if (isRspFromShuangmian) {
-            clearShuangmianBets()
+            resetSymbolPickers()
           } else {
             // TODO: 這邊應該根據全特正玩法來做對應的 clearing
             clearBets()
@@ -1415,6 +1416,11 @@ export const useGameStore = defineStore('game', () => {
     selectedNumbersSet.value.clear()
   }
 
+  const resetSymbolPickers = () => {
+    clearSelectedSymbols()
+    shuangmianBetsMap.value.clear()
+  }
+
   // FIXME: 舊版信用版有購物車概念時的下注 function, 實作信用版時需要判別是否仍需要此 function
   // 將選號器輸入狀態加入注單, 並且清空選號器狀態
   const placeNumberPickerBets = () => {
@@ -1443,10 +1449,6 @@ export const useGameStore = defineStore('game', () => {
     } else {
       betsMap.value.clear()
     }
-  }
-
-  const clearShuangmianBets = () => {
-    shuangmianBetsMap.value.clear()
   }
 
   const updateQiuseBet = ({
@@ -1570,6 +1572,7 @@ export const useGameStore = defineStore('game', () => {
     toggleQiuseSelectedBetType,
     addSelectedNumbers,
     resetNumberPickers,
+    resetSymbolPickers,
     placeNumberPickerBets,
     deleteBet,
     clearBets,
@@ -1584,7 +1587,6 @@ export const useGameStore = defineStore('game', () => {
     getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
-    clearShuangmianBets,
     clearQiuseBets,
     deleteQiuseBet,
     isZhengmaNumberEnabled,

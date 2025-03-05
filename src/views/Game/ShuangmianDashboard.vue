@@ -82,7 +82,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  gameStore.clearShuangmianBets()
+  gameStore.resetSymbolPickers()
 })
 </script>
 <template>

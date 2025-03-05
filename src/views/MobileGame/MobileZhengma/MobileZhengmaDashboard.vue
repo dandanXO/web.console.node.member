@@ -117,11 +117,10 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
-    gameStore.clearSelectedNumbers()
+    gameStore.resetNumberPickers()
     focusNumber()
   } else {
-    gameStore.clearSelectedSymbols()
-    gameStore.clearShuangmianBets()
+    gameStore.resetSymbolPickers()
     focusSymbol()
   }
 

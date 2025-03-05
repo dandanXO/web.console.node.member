@@ -116,11 +116,10 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   if (quancheNavId.value === QuancheNavId.numbers) {
-    gameStore.clearSelectedNumbers()
+    gameStore.resetNumberPickers()
     focusNumber()
   } else {
-    gameStore.clearSelectedSymbols()
-    gameStore.clearShuangmianBets()
+    gameStore.resetSymbolPickers()
     focusSymbol()
   }
 
