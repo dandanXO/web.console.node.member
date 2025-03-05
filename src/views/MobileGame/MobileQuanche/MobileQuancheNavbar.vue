@@ -27,6 +27,8 @@ const tabs = [
     id: QuancheNavId.express,
     expandIcon: true,
     handleClick() {
+      if (navId.value === QuancheNavId.shuangmian) return
+
       navId.value = expressPickerOpen.value ? QuancheNavId.numbers : QuancheNavId.express
       expressPickerOpen.value = !expressPickerOpen.value
     },

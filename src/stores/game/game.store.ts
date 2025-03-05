@@ -200,11 +200,15 @@ export const useGameStore = defineStore('game', () => {
 
   const {
     selectedNumbersSet,
+    selectedSymbolsSet,
     sortedSelectedNumbers,
+    sortedSelectedSymbols,
     hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
+    clearSelectedSymbols,
     toggleSelectedNumber,
+    toggleSelectedSymbol,
     addSelectedNumbers,
   } = useSelectedNumbers()
 
@@ -1489,6 +1493,7 @@ export const useGameStore = defineStore('game', () => {
     gameOrders,
     gameInfoList,
     selectedNumbersSet,
+    selectedSymbolsSet,
     qiuseSelectedBetTypesSet,
     warningNumbersSet,
     maxBetCap,
@@ -1521,6 +1526,7 @@ export const useGameStore = defineStore('game', () => {
     currentSpanInfo,
     isOddsGame,
     sortedSelectedNumbers,
+    sortedSelectedSymbols,
     xingpengAmountBetsMap,
     tiandipengAmountBetsMap,
     buzhongAmountBetsMap,
@@ -1544,6 +1550,7 @@ export const useGameStore = defineStore('game', () => {
     hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
+    clearSelectedSymbols,
     clearQiuseSelectedBetTypes,
     updateNumberPickerBet,
     updateShuangmianBet,
@@ -1551,6 +1558,7 @@ export const useGameStore = defineStore('game', () => {
     incrementShuangmianBet,
     incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
+    toggleSelectedSymbol,
     toggleQiuseSelectedBetType,
     addSelectedNumbers,
     resetNumberPickers,

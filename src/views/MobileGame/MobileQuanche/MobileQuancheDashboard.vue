@@ -1,9 +1,15 @@
 <script setup lang="ts">
+import { computed, h, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, QuancheNavId, type Order, type SocketResponseData } from '@/types'
+import {
+  ErrorCode,
+  QuancheNavId,
+  type Order,
+  type SocketResponseData,
+  type ShuangmianSymbol,
+} from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -15,7 +21,9 @@ import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileQuancheNavbar from './MobileQuancheNavbar.vue'
 import MobileQuancheNumberPickers from './MobileQuancheNumberPickers.vue'
+import MobileQuancheShuangmianPickers from './MobileQuancheShuangmianPickers.vue'
 import MobileQuancheBetInput from './MobileQuancheBetInput.vue'
+import MobileQuancheShuangmianBetInput from './MobileQuancheShuangmianBetInput.vue'
 
 const { t } = useI18n()
 
@@ -41,44 +49,89 @@ const betBottomModalOpen = ref(false)
 
 const focusedNumber = ref<number>()
 
+const focusedSymbol = ref<string>()
+
 const focusedValue = computed(() => {
-  if (focusedNumber.value === undefined) return ''
-  return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+  if (quancheNavId.value === QuancheNavId.numbers) {
+    if (focusedNumber.value === undefined) return ''
+    return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+  } else {
+    if (focusedSymbol.value === undefined) return ''
+    return (
+      gameStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
+    )
+  }
 })
 
 const focusNumber = (number?: number) => {
   focusedNumber.value = number
 }
 
+const focusSymbol = (symbol?: string) => {
+  focusedSymbol.value = symbol
+}
+
 const handleBetNumpadUpdate = (value: string) => {
-  if (focusedNumber.value !== undefined) {
-    gameStore.updateNumberPickerBet({
-      number: focusedNumber.value,
-      units: Number(value),
-    })
-  } else {
-    gameStore.sortedSelectedNumbers.forEach((number) =>
+  if (quancheNavId.value === QuancheNavId.numbers) {
+    if (focusedNumber.value !== undefined) {
       gameStore.updateNumberPickerBet({
-        number,
+        number: focusedNumber.value,
         units: Number(value),
-      }),
-    )
+      })
+    } else {
+      gameStore.sortedSelectedNumbers.forEach((number) =>
+        gameStore.updateNumberPickerBet({
+          number,
+          units: Number(value),
+        }),
+      )
+    }
+  } else {
+    if (focusedSymbol.value !== undefined) {
+      gameStore.updateShuangmianBet({
+        symbol: focusedSymbol.value as ShuangmianSymbol,
+        units: Number(value),
+      })
+    } else {
+      gameStore.sortedSelectedSymbols.forEach((symbol) =>
+        gameStore.updateShuangmianBet({
+          symbol: symbol as ShuangmianSymbol,
+          units: Number(value),
+        }),
+      )
+    }
+  }
+}
+const openBetBottomModal = () => {
+  betBottomModalOpen.value = true
+
+  if (quancheNavId.value === QuancheNavId.numbers) {
+    focusNumber(gameStore.sortedSelectedNumbers[0])
+  } else {
+    focusSymbol(gameStore.sortedSelectedSymbols[0])
   }
 }
 
-const openBetBottomModal = () => {
-  betBottomModalOpen.value = true
-  focusNumber(gameStore.sortedSelectedNumbers[0])
-}
-
 const clearBetBottomModal = () => {
-  gameStore.resetNumberPickers()
+  if (quancheNavId.value === QuancheNavId.numbers) {
+    gameStore.clearSelectedNumbers()
+    focusNumber()
+  } else {
+    gameStore.clearSelectedSymbols()
+    gameStore.clearShuangmianBets()
+    focusSymbol()
+  }
+
+  betBottomModalOpen.value = false
   numpadRef.value?.clear()
-  focusNumber()
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  if (quancheNavId.value === QuancheNavId.numbers) {
+    gameStore.postCurrentBetsToWs({ isTest: true })
+  } else if (quancheNavId.value === QuancheNavId.shuangmian) {
+    gameStore.postShuangmianBetsToWs({ isTest: true })
+  }
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -105,7 +158,11 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  if (quancheNavId.value === QuancheNavId.numbers) {
+    gameStore.postCurrentBetsToWs()
+  } else if (quancheNavId.value === QuancheNavId.shuangmian) {
+    gameStore.postShuangmianBetsToWs()
+  }
 }
 
 const cancelBetConfirmModal = () => {
@@ -161,17 +218,42 @@ const bindEvents = () => {
 onMounted(() => {
   bindEvents()
 })
+
+watch(quancheNavId, (newVal) => {
+  if (newVal === QuancheNavId.numbers) {
+    gameStore.clearSelectedSymbols()
+  }
+  if (newVal === QuancheNavId.shuangmian) {
+    gameStore.clearSelectedNumbers()
+  }
+})
 </script>
 
 <template>
   <div class="pb-16">
     <MobileQuancheNavbar v-model="quancheNavId" />
-    <MobileQuancheNumberPickers />
+    <MobileQuancheNumberPickers v-show="quancheNavId === QuancheNavId.numbers" />
+    <MobileQuancheShuangmianPickers v-show="quancheNavId === QuancheNavId.shuangmian" />
   </div>
 
   <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
+    :open="
+      betBottomSheetOpen &&
+      (quancheNavId === QuancheNavId.numbers
+        ? !!gameStore.selectedNumbersSet.size
+        : !!gameStore.selectedSymbolsSet.size)
+    "
+    :number-count="
+      quancheNavId === QuancheNavId.numbers
+        ? gameStore.selectedNumbersSet.size
+        : gameStore.selectedSymbolsSet.size
+    "
     @confirm="openBetBottomModal()"
+    @clear="
+      quancheNavId === QuancheNavId.numbers
+        ? gameStore.clearSelectedNumbers()
+        : gameStore.clearSelectedSymbols()
+    "
   />
 
   <MobileBetBottomModal
@@ -188,14 +270,29 @@ onMounted(() => {
 
     <template #bet-input-list>
       <div class="grid grid-cols-2 gap-2.5 p-2.5">
-        <MobileQuancheBetInput
-          :number="number"
-          :focused="focusedNumber === number"
-          @input-focus="focusNumber(number)"
-          @input-click="focusNumber(number)"
-          v-for="number in gameStore.sortedSelectedNumbers"
-          :key="number"
-        />
+        <template v-if="quancheNavId === QuancheNavId.numbers">
+          <MobileQuancheBetInput
+            :number="number"
+            :focused="focusedNumber === number"
+            @input-focus="focusNumber(number)"
+            @input-click="focusNumber(number)"
+            v-for="number in gameStore.sortedSelectedNumbers"
+            :key="number"
+          />
+        </template>
+        <template v-else>
+          <!-- TODO: Handle rate from WS span steps -->
+          <MobileQuancheShuangmianBetInput
+            :symbol="symbol"
+            :focused="focusedSymbol === symbol"
+            @input-focus="focusSymbol(symbol)"
+            @input-click="focusSymbol(symbol)"
+            v-for="symbol in gameStore.sortedSelectedSymbols"
+            :key="symbol"
+            :rate="'1.98'"
+            :bet-units="gameStore.shuangmianBetsMap.get(symbol as ShuangmianSymbol) || 0"
+          />
+        </template>
       </div>
     </template>
 
@@ -203,10 +300,14 @@ onMounted(() => {
       <MobileBetNumpad
         ref="numpadRef"
         :external-value="focusedValue"
-        :focused="focusedNumber === undefined"
+        :focused="
+          quancheNavId === QuancheNavId.numbers
+            ? focusedNumber === undefined
+            : focusedSymbol === undefined
+        "
         @update="handleBetNumpadUpdate"
-        @input-focus="focusNumber()"
-        @input-click="focusNumber()"
+        @input-focus="quancheNavId === QuancheNavId.numbers ? focusNumber() : focusSymbol()"
+        @input-click="quancheNavId === QuancheNavId.numbers ? focusNumber() : focusSymbol()"
       />
     </template>
   </MobileBetBottomModal>

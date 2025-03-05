@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
 import { MobileBottomSheet } from '@/components/MobileBottomSheet'
 
 withDefaults(
   defineProps<{
     open: boolean
-    numberCount?: number
+    numberCount?: number // TODO: Make required
     disableClear?: boolean
     showConfirm?: boolean
     confirmText?: string
@@ -14,8 +13,6 @@ withDefaults(
 )
 
 defineEmits(['clear', 'confirm'])
-
-const gameStore = useGameStore()
 </script>
 
 <template>
@@ -30,7 +27,7 @@ const gameStore = useGameStore()
           'bg-bw-300 text-white': !disableClear,
           'bg-txt-attention-disable text-[#CCCCCC]': disableClear,
         }"
-        @click="gameStore.clearSelectedNumbers(), $emit('clear')"
+        @click="$emit('clear')"
       >
         {{ $t('mobileSheet.clearSelection') }}
       </button>
@@ -43,9 +40,7 @@ const gameStore = useGameStore()
         <div class="flex w-full justify-between">
           <div class="font-bold">
             {{ $t('mobileSheet.selectTotally') }}
-            <span class="font-bold text-wave-blue">{{
-              numberCount ?? gameStore.selectedNumbersSet.size
-            }}</span>
+            <span class="font-bold text-wave-blue">{{ numberCount || '0' }}</span>
             {{ $t('mobileSheet.ball') }}
           </div>
 

@@ -5,6 +5,8 @@ import { useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { MobileModal } from '@/components/MobileModal'
 import { isTaihaoTewei3 } from '@/utils/game'
+import { isShuangmianPlayType } from '@/utils/play'
+import type { DetailPlayType } from '@/types/play'
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
@@ -50,6 +52,12 @@ defineExpose({ showModal, close })
           <div class="flex items-center gap-[3px] p-[5px] font-arial text-base">
             <span v-if="isTaihaoTewei3(gameStore.currentPlayId)" class="font-bold text-wave-blue">
               {{ slip.symbol }}
+            </span>
+            <span
+              v-else-if="isShuangmianPlayType(slip.play_id as DetailPlayType)"
+              class="text-[15px] font-[700] text-wave-blue"
+            >
+              {{ $t(`shuangmian.${slip.symbol}`) }}
             </span>
             <span v-else class="font-bold text-wave-blue">
               {{ slip.number ? padLeadingZero(slip.number, 2) : '' }}
