@@ -45,7 +45,11 @@ defineExpose({
       class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
     >
       <div class="text-txt-card-title text-[14px] font-[700]">
-        {{ betErrorMap[error.code] || $t('shuangmianDashboard.betErrorPlaceholder') }}
+        {{
+          betErrorMap[error.code] ||
+          $t(`errorCode.${error.code}`) ||
+          $t('shuangmianDashboard.betErrorPlaceholder')
+        }}
       </div>
 
       <div class="text-[14px]] flex items-center gap-[5px]">

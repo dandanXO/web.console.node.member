@@ -44,7 +44,11 @@ defineExpose({ showModal, close })
         :key="error.code"
       >
         <div class="text-txt-card-title font-noto-sans-tc font-bold">
-          {{ betErrorMap[error.code] || $t('mobileModal.betErrorPlaceholder') }}
+          {{
+            betErrorMap[error.code] ||
+            $t(`errorCode.${error.code}`) ||
+            $t('mobileModal.betErrorPlaceholder')
+          }}
         </div>
 
         <div class="flex items-center gap-[5px] text-txt-card-base">
