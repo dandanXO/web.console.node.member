@@ -172,6 +172,7 @@ onMounted(() => {
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
+    :number-count="gameStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
   >
     <template #prepend-show>

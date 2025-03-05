@@ -4,7 +4,7 @@ import { MobileBottomSheet } from '@/components/MobileBottomSheet'
 withDefaults(
   defineProps<{
     open: boolean
-    numberCount?: number // TODO: Make required
+    numberCount: number
     disableClear?: boolean
     showConfirm?: boolean
     confirmText?: string

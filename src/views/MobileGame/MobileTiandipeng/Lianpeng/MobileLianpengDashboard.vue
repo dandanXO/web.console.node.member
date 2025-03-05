@@ -178,8 +178,10 @@ onMounted(() => {
     <MobileLianpengNumberPickers />
   </div>
 
+  <!-- FIXME: number-count source need to update to Tiandipeng's count -->
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
+    :number-count="gameStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
   >
     <template #prepend-show>
