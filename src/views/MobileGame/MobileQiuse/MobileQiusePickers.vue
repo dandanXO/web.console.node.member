@@ -155,7 +155,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
         @click="handleToggleQiuseBetType(betItem.betType)"
         :key="`${betItem.label}-${betIndex}`"
         :class="[
-          'border-wave-${color} flex h-[44px] items-center justify-start rounded-[8px] border px-[10px]',
+          'flex h-[44px] items-center justify-start rounded-[8px] border border-bw-300 px-[10px]',
           isSelected(betItem.betType)
             ? `bg-wave-${color} text-white border-wave-${color}`
             : 'bg-[#FFEAEA]',
