@@ -30,6 +30,10 @@ const getSlipBallText = (slip: Slip) => {
   switch (playId) {
     case 'QIUSE':
       return t(`qiuse.${slipData?.symbol}`)
+    case 'QUANCHE_SHUANGMIAN':
+    case 'TEMA_SHUANGMIAN':
+    case 'ZHENGMA_SHUANGMIAN':
+      return t(`shuangmian.${slipData?.symbol}`)
     default:
       return slipData?.number
   }
