@@ -15,7 +15,7 @@ const mockSummary = {
   result: '0.00',
 }
 
-const getSerialText = (order: Order) => {
+const getPlayTypeText = (order: Order) => {
   if (order.slips.length === 0) return ''
 
   const playId = order.slips[0].play_id
@@ -132,7 +132,7 @@ const getSerialText = (order: Order) => {
                   {{ $t(`games.${order.game?.id}`) }}
                 </div>
                 <div class="font-[500] text-txt-card-base">
-                  {{ getSerialText(order) }}
+                  {{ getPlayTypeText(order) }}
                 </div>
 
                 <CollapsibleSlips :order="order" />

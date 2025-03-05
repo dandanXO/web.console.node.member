@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import dayjs from 'dayjs'
-import { SpanStatus, type HistoryOrder } from '@/types'
 import { useI18n } from 'vue-i18n'
+
+import { SpanStatus, type HistoryOrder, type Slip } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
@@ -108,6 +110,30 @@ const getOrderStatusText = (status: number) => {
       return t('gameOrders.settled')
     default:
       return ''
+  }
+}
+
+const getPlayTypeText = (order: HistoryOrder) => {
+  if (order.slips.length === 0) return ''
+
+  const playId = order.slips[0].play_id
+  if (!order.slips[0].data?.data?.serial) return t(`play.${playId}`)
+
+  return `${t(`play.${playId}`)} - ${t(`gameOrders.serial.${order.slips[0].data?.data?.serial}`)}`
+}
+
+const getSlipBallText = (slip: Slip) => {
+  const playId = slip.play_id
+  const slipData = slip.data?.data
+  switch (playId) {
+    case 'QIUSE':
+      return t(`qiuse.${slipData?.symbol}`)
+    case 'QUANCHE_SHUANGMIAN':
+    case 'TEMA_SHUANGMIAN':
+    case 'ZHENGMA_SHUANGMIAN':
+      return t(`shuangmian.${slipData?.symbol}`)
+    default:
+      return slipData?.number
   }
 }
 </script>
@@ -223,7 +249,7 @@ const getOrderStatusText = (status: number) => {
 
                     <div class="text-bw-100">
                       <div class="flex justify-start">
-                        {{ $t(`play.${order.slips[0]?.play_id}`) }}
+                        {{ getPlayTypeText(order) }}
                       </div>
                       <div class="inline-grid w-full grid-cols-3 py-[5px]">
                         <div
@@ -232,17 +258,13 @@ const getOrderStatusText = (status: number) => {
                           class="flex items-center"
                         >
                           <div class="whitespace-nowrap font-roboto text-[12px] font-semibold">
-                            <span class="text-txt-plateB">{{
-                              slip.play_id === 'QIUSE'
-                                ? $t(`qiuse.${slip.data?.data?.serial}`)
-                                : slip.data?.data?.number
-                            }}</span>
+                            <span class="text-txt-plateB">
+                              {{ getSlipBallText(slip) }}
+                            </span>
                             @
-                            <span class="text-wave-red">{{
-                              slip.play_id === 'QIUSE'
-                                ? $t(`qiuse.${slip.data}?.data?.symbol}`)
-                                : slip.reward_rate || ''
-                            }}</span>
+                            <span class="text-wave-red">
+                              {{ toFixedWithoutTrailingZero(slip.reward_rate, 2) || '' }}
+                            </span>
                             <span class="text-white"> ${{ slip.amount }}</span>
                           </div>
                         </div>
