@@ -17,20 +17,18 @@ const handleClickFilter = () => {
     pageSize: pageSize.value,
     currentPage: currentPage.value,
   }
-  console.log('filter event here...', filterValue)
+  // 處理過濾事件
 }
 
 const handleChangePageSize = (size: number) => {
   pageSize.value = size
   currentPage.value = 1 // 換頁後回到第一頁
-  console.log('pageSize changed to:', pageSize.value)
   const elm = document.activeElement as HTMLElement
   elm?.blur()
 }
 
 const handlePageChange = (page: number) => {
   // 處理換頁事件, 串接 WS 取得資料
-  console.log('page changed to:', page)
 }
 
 watch(currentPage, (newVal: number) => {

@@ -78,7 +78,6 @@ const handleClickFilter = () => {
     pageSize: pageSize.value,
     currentPage: currentPage.value,
   }
-  console.log('filter event here...', filterValue)
 }
 
 const handleChangePageSize = (size: number) => {
@@ -90,11 +89,10 @@ const handleChangePageSize = (size: number) => {
 
 const handlePageChange = (page: number) => {
   // 處理換頁事件, 串接 WS 取得資料
-  console.log('page changed to:', page)
 }
 
 const handleRefresh = () => {
-  console.log('refresh event here...')
+  // 刷新資料
 }
 
 watch(currentPage, (newVal: number) => {
