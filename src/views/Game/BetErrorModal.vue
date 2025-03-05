@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import BaseModal from '@/components/BaseModal'
 import { useGameStore } from '@/stores'
 import { betErrorMap } from '@/utils/constants'
+import { isShuangmianPlayType } from '@/utils/play'
 
 const gameStore = useGameStore()
 
@@ -54,11 +55,13 @@ defineExpose({
 
       <div class="text-[14px]] flex items-center gap-[5px]">
         {{ $t('shuangmianDashboard.ballNumber') }}
-        <div v-for="item in error.numbers" :key="item.number" class="font-[400]">
+        <div v-for="(item, idx) in error.numbers" :key="item.number" class="font-[400]">
           {{ item.number }}
+          <span>{{ idx !== error.numbers.length - 1 ? ',' : '' }}</span>
         </div>
-        <div v-for="item in error.symbols" :key="item.symbol" class="font-[400]">
-          {{ item.symbol }}
+        <div v-for="(item, idx) in error.symbols" :key="item.symbol" class="font-[400]">
+          {{ isShuangmianPlayType(item.play_id) ? $t(`shuangmian.${item.symbol}`) : item.symbol }}
+          <span>{{ idx !== error.symbols.length - 1 ? ',' : '' }}</span>
         </div>
       </div>
 

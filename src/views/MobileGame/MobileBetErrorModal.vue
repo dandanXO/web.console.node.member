@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { betErrorMap } from '@/utils/constants'
+import { isShuangmianPlayType } from '@/utils/play'
 import { MobileModal } from '@/components/MobileModal'
 
 defineEmits<{ (e: 'close'): void }>()
@@ -69,7 +70,11 @@ defineExpose({ showModal, close })
               :key="item.symbol"
               class="pt-0.5 font-roboto font-medium"
             >
-              <span>{{ item.symbol }}</span>
+              <span>
+                {{
+                  isShuangmianPlayType(item.play_id) ? $t(`shuangmian.${item.symbol}`) : item.symbol
+                }}
+              </span>
               <span>{{ idx !== error.symbols.length - 1 ? ',' : '' }}</span>
             </span>
           </div>
