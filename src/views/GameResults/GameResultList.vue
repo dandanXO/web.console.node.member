@@ -8,16 +8,18 @@ import { getBallColorByNumber, getZodiacByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
 import ViewScrollBar from '@/components/ViewScrollBar'
 
+const props = defineProps<{
+  gameFilterId: string
+}>()
+
 export type GameResult = {
   span: string
   openTime: string
   result: Record<string, string | string[]>
 }
 
-const gameStore = useGameStore()
-
-const ballType = computed(() => {
-  return gameStore.currentGameId === 'LOTTO539' ? 5 : 6
+const ballsCount = computed(() => {
+  return props.gameFilterId === 'LOTTO539' ? 5 : 6
 })
 
 const zhengKeys = ['zhengyi', 'zhenger', 'zhengsan', 'zhengsi', 'zhengwu', 'zhengliu']
@@ -276,7 +278,7 @@ const dataSource: Array<GameResult> = [
           </th>
 
           <th
-            v-for="item in ballType"
+            v-for="item in ballsCount"
             :key="item"
             class="sticky top-0 z-[1] w-[54px] min-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
             :style="{ left: `${162 + 54 * (item - 1)}px` }"
@@ -285,16 +287,16 @@ const dataSource: Array<GameResult> = [
           </th>
           <th
             class="sticky top-0 z-[1] w-[54px] min-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
-            :style="{ left: `${162 + 54 * ballType}px` }"
+            :style="{ left: `${162 + 54 * ballsCount}px` }"
           >
             {{ $t('gameResults.tema') }}
           </th>
           <th
-            v-for="item in getGameHistoryDetailTitleMap()"
-            :key="item"
-            class="sticky top-0 z-[1] w-[54px] max-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
+            v-for="title in getGameHistoryDetailTitleMap()"
+            :key="title"
+            class="sticky top-0 z-[0] w-[54px] max-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
           >
-            {{ item }}
+            {{ $t(title) }}
           </th>
         </tr>
       </thead>
@@ -306,7 +308,7 @@ const dataSource: Array<GameResult> = [
             <div class="px-1 font-[arial] font-bold text-txt-card-tit">{{ spanInfo.span }}</div>
           </td>
           <td
-            class="sticky left-[80px] w-[80px] bg-white px-[10px] text-center font-roboto text-[12px] text-txt-card-base group-hover:bg-txt-attention-lightest"
+            class="sticky left-[80px] z-[1] w-[80px] bg-white px-[10px] text-center font-roboto text-[12px] text-txt-card-base group-hover:bg-txt-attention-lightest"
           >
             <div class="flex flex-col items-center justify-center">
               <div class="w-[61px]">
@@ -339,7 +341,7 @@ const dataSource: Array<GameResult> = [
           </td>
           <td
             class="sticky w-[54px] !border-r-[2px] !border-r-bw-300 bg-[#EEF4FF] px-[10px] py-[5px] group-hover:bg-txt-attention-lightest"
-            :style="{ left: `${162 + 54 * ballType}px` }"
+            :style="{ left: `${162 + 54 * ballsCount}px` }"
           >
             <div
               v-for="ball in spanInfo.result.special"

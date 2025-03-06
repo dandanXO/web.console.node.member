@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 import { useGameStore } from '@/stores'
+import type { GameTypeId } from '@/types'
 import GameResultList from './GameResultList.vue'
 
 const { t } = useI18n()
@@ -12,9 +13,10 @@ const gameStore = useGameStore()
 const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
 const total = ref(50) // 之後要串接WS
-const orderBy = ref('newest')
+const orderFilterType = ref('newest')
+const gameFilterId = ref<GameTypeId | 'ALL'>('ALL')
 
-const orderByOptions = [
+const orderFilterList = [
   {
     label: t('gameResults.newest'),
     value: 'newest',
@@ -25,11 +27,14 @@ const orderByOptions = [
   },
 ]
 
-const currentGameName = computed(() => {
-  if (!gameStore.currentGameId || gameStore.currentGameId === 'ALL') {
-    return ''
-  }
-  return t(`games.${gameStore.currentGameId}`)
+const gameFilterList = computed(() => {
+  return [
+    {
+      id: 'ALL',
+      name: t('games.ALL'),
+    },
+    ...gameStore.gameInfoList,
+  ]
 })
 
 const handleClickFilter = () => {
@@ -40,15 +45,15 @@ const handleClickFilter = () => {
   console.log('filter event here...', filterValue)
 }
 
-const handleChangeOrderBy = (value: string) => {
-  orderBy.value = value
+const updateOrderFilter = (value: string) => {
+  orderFilterType.value = value
   currentPage.value = 1
   const elm = document.activeElement as HTMLElement
   elm?.blur()
 }
 
-const handleChangeGame = (gameId: string) => {
-  gameStore.currentGameId = gameId
+const updateGameFilter = (gameId: string) => {
+  gameFilterId.value = gameId as GameTypeId
   currentPage.value = 1
   const elm = document.activeElement as HTMLElement
   elm?.blur()
@@ -72,6 +77,10 @@ watch(currentPage, (newVal: number) => {
 })
 
 const pageSizeOptions = [20, 30, 50]
+
+onMounted(() => {
+  gameStore.getGamesFromWs()
+})
 </script>
 
 <template>
@@ -80,7 +89,7 @@ const pageSizeOptions = [20, 30, 50]
       <template #header>
         <div class="font-[Montserrat] text-[14px] text-white">
           {{ t('gameResults.results') }} -
-          <span class="font-700 text-main-700">{{ currentGameName }}</span>
+          <span class="font-700 text-[14px] text-main-700">{{ $t(`games.${gameFilterId}`) }}</span>
         </div>
 
         <div class="flex items-center gap-[8px]">
@@ -91,19 +100,19 @@ const pageSizeOptions = [20, 30, 50]
             <label
               tabindex="0"
               role="button"
-              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 pl-[10px] pr-[5px] text-txt-base hover:bg-bw-100"
+              class="btn h-full min-h-0 min-w-[80px] rounded-[3px] border-none bg-bw-100 pl-[10px] pr-[5px] text-txt-base hover:bg-bw-100"
             >
               <span class="font-normal">
-                {{ $t(`games.${gameStore.currentGameInfo?.id}`) }}
+                {{ $t(`games.${gameFilterId}`) }}
               </span>
               <div class="arrow-down-icon h-[13px] w-[13px]"></div>
             </label>
             <ul
               tabindex="0"
-              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 px-0 shadow"
+              class="menu dropdown-content z-10 w-full min-w-[80px] rounded-[3px] bg-base-100 px-0 shadow"
             >
-              <li v-for="game in gameStore.gameInfoList" :key="game.id">
-                <a @click="handleChangeGame(game.id)"> {{ game.name }} </a>
+              <li v-for="game in gameFilterList" :key="game.id">
+                <a @click="updateGameFilter(game.id)"> {{ game.name }} </a>
               </li>
             </ul>
           </div>
@@ -118,7 +127,7 @@ const pageSizeOptions = [20, 30, 50]
               class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 pl-[10px] pr-[5px] text-txt-base hover:bg-bw-100"
             >
               <span class="text-left font-normal">
-                {{ orderByOptions.find((option) => option.value === orderBy)?.label }}
+                {{ orderFilterList.find((option) => option.value === orderFilterType)?.label }}
               </span>
               <div class="arrow-down-icon ml-[5px] h-[13px] w-[13px]"></div>
             </label>
@@ -126,15 +135,15 @@ const pageSizeOptions = [20, 30, 50]
               tabindex="0"
               class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 px-0 shadow"
             >
-              <li v-for="option in orderByOptions" :key="option.value">
-                <a @click="handleChangeOrderBy(option.value)">
+              <li v-for="option in orderFilterList" :key="option.value">
+                <a @click="updateOrderFilter(option.value)">
                   {{ option.label }}
                 </a>
               </li>
             </ul>
           </div>
           <div class="h-[17px] w-[2px] bg-[#C0C0C0]"></div>
-          <div class="w= dropdown dropdown-end h-[30px]">
+          <div class="dropdown dropdown-end h-[30px]">
             <label
               tabindex="0"
               role="button"
@@ -173,7 +182,7 @@ const pageSizeOptions = [20, 30, 50]
       </template>
 
       <div class="bg-white">
-        <GameResultList />
+        <GameResultList :game-filter-id="gameFilterId" />
       </div>
 
       <template #footer>

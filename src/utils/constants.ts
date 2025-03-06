@@ -1,6 +1,5 @@
 import { BigNumber } from 'bignumber.js'
 
-import { i18n } from '@/utils/i18n'
 import { QiuseTypes } from '@/types'
 import type {
   GameTypeId,
@@ -10,8 +9,6 @@ import type {
   XingpengPlayId,
   MobileShuangmianBetItem,
 } from '@/types'
-
-const { t } = i18n.global
 
 export const localStorageKeys = {
   userInfo: 'userInfo',
@@ -249,20 +246,20 @@ export const temaZhengmaShuangmianPickerItems: MobileShuangmianBetItem[] = [
 ]
 export const getGameHistoryDetailTitleMap = () => {
   return {
-    tedanshuang: t('gameResults.tedanshuang'), //特單雙
-    tedaxiao: t('gameResults.tedaxiao'), //特大小
-    zhengyi: t('gameResults.zhengyi'), //正一
-    zhenger: t('gameResults.zhenger'), //正二
-    zhengsan: t('gameResults.zhengsan'), //正三
-    zhengsi: t('gameResults.zhengsi'), //正四
-    zhengwu: t('gameResults.zhengwu'), //正五
-    zhengliu: t('gameResults.zhengliu'), //正六
-    taiyi: t('gameResults.taiyi'), //台一
-    taier: t('gameResults.taier'), //台二
-    taisan: t('gameResults.taisan'), //台三
-    taisi: t('gameResults.taisi'), //台四
-    taiwu: t('gameResults.taiwu'), //台五
-    teweisan: t('gameResults.teweisan'), //特尾三
-    total: t('gameResults.total'), //總分
+    tedanshuang: 'gameResults.tedanshuang', //特單雙
+    tedaxiao: 'gameResults.tedaxiao', //特大小
+    zhengyi: 'gameResults.zhengyi', //正一
+    zhenger: 'gameResults.zhenger', //正二
+    zhengsan: 'gameResults.zhengsan', //正三
+    zhengsi: 'gameResults.zhengsi', //正四
+    zhengwu: 'gameResults.zhengwu', //正五
+    zhengliu: 'gameResults.zhengliu', //正六
+    taiyi: 'gameResults.taiyi', //台一
+    taier: 'gameResults.taier', //台二
+    taisan: 'gameResults.taisan', //台三
+    taisi: 'gameResults.taisi', //台四
+    taiwu: 'gameResults.taiwu', //台五
+    teweisan: 'gameResults.teweisan', //特尾三
+    total: 'gameResults.total', //總分
   }
 }
