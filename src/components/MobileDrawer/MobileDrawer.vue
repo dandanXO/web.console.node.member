@@ -50,7 +50,7 @@ interface MenuItem {
 }
 
 const lobbyMenuItems: MenuItem[] = [
-  { text: 'gameNav.gameResults', onClick: handleClickMenu },
+  { text: 'gameNav.gameResults', onClick: handleClickMenu, routeName: 'lobby-game-results' },
   { text: 'lobbyNav.reports', onClick: handleClickMenu },
   // {
   //   text: 'lobbyNav.gameOrders',
@@ -161,7 +161,7 @@ onUnmounted(() => {
       <ul
         class="text-md text-white [&>li]:mt-0 [&>li]:flex [&>li]:flex-row [&>li]:items-center [&>li]:justify-start [&>li]:border-b [&>li]:border-b-[#383838] [&>li]:px-[8px] [&>li]:pl-[20px] [&>li]:font-semibold"
       >
-        <template v-if="currentRouteName === 'lobby'">
+        <template v-if="currentRouteName.includes('lobby')">
           <li
             v-for="item in lobbyMenuItems"
             :key="item.text"
