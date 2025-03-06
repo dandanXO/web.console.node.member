@@ -1317,7 +1317,15 @@ export const useGameStore = defineStore('game', () => {
     getGamePlayStep({ gameId: newGameId, playId: newPlayId })
   })
 
-  const getAllOrdersFromWs = ({ page = 1, size = 20 }: { page?: number; size?: number }) => {
+  const getAllOrdersFromWs = ({
+    page = 1,
+    size = 20,
+    status,
+  }: {
+    page?: number
+    size?: number
+    status?: SpanStatus
+  }) => {
     // WS: 01.03
     socketStore.emit({
       action: 'REQ.GET.user.orders',
@@ -1328,6 +1336,7 @@ export const useGameStore = defineStore('game', () => {
         query: {
           page,
           size,
+          status,
           fields:
             'game|span|slips|retain_amount|rabate_amount|reward_amount|remain_amount|refund_amount|expect_reward_ampunt_1|expect_reward_ampunt_2',
         },

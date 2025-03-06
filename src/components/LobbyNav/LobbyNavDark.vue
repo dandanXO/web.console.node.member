@@ -81,7 +81,7 @@ const getIconStyles = (iconUrl: string): StyleValue => {
     class="flex w-full items-center justify-center gap-[40px] bg-[#2E2E2E] px-5 text-txt-base [background-image:linear-gradient(0deg,rgba(0,0,0,0.1),rgba(0,0,0,0.1)),linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.2)100%)]"
   >
     <div
-      class="mr-auto select-none text-[30px] font-[700] text-main-900 drop-shadow-[0_1px_0_#fff]"
+      class="mr-auto select-none text-[30px] font-[700] text-main-900 [text-shadow:0px_1px_0px_rgba(255,255,255,0.40)]"
     >
       <RouterLink to="/"> SuperLottery </RouterLink>
     </div>

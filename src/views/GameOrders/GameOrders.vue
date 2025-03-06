@@ -19,31 +19,32 @@ const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
 const total = ref(50) // 之後要串接WS
 const activeOrderTab = ref('instantOrders')
-const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
+const spanStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 const currentDetail = ref<CategorizedItem | null>(null)
-const filterGameId = ref<GameTypeId | 'ALL'>('ALL')
+const gameFilterId = ref<GameTypeId | 'ALL'>('ALL')
 
 const isShowingDetail = computed(() => currentDetail.value !== null)
 watchEffect(() => {
-  if (filterGameId.value === 'ALL') {
+  if (gameFilterId.value === 'ALL') {
     gameStore.getAllOrdersFromWs({
       page: currentPage.value,
       size: pageSize.value,
+      ...(spanStatusTab.value !== 'ALL' && { status: spanStatusTab.value }),
     })
   }
-  if (gameStore.currentSpanInfo?.id && filterGameId.value !== 'ALL') {
+  if (gameStore.currentSpanInfo?.id && gameFilterId.value !== 'ALL') {
     gameStore.getOrdersFromWs({
       page: currentPage.value,
       size: pageSize.value,
-      gameId: filterGameId.value,
+      gameId: gameFilterId.value,
       spanId: gameStore.currentSpanInfo.id,
-      ...(activeStatusTab.value !== 'ALL' && { status: activeStatusTab.value }),
+      ...(spanStatusTab.value !== 'ALL' && { status: spanStatusTab.value }),
     })
   }
 })
 
-const allGameList = computed(() => {
+const gameFilterList = computed(() => {
   return [
     {
       id: 'ALL',
@@ -90,7 +91,7 @@ const handleClickStatusTab = (tab: {
   label: string
   value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
 }) => {
-  activeStatusTab.value = tab.value
+  spanStatusTab.value = tab.value
 }
 
 const handleClickFilter = () => {
@@ -115,8 +116,8 @@ const handleRefresh = () => {
   // 刷新資料
 }
 
-const handleChangeGame = (game: { id: string; name: string }) => {
-  filterGameId.value = game.id as GameTypeId
+const updateGameFilter = (game: { id: string; name: string }) => {
+  gameFilterId.value = game.id as GameTypeId
 
   const elm = document.activeElement as HTMLElement
   elm?.blur()
@@ -136,9 +137,9 @@ watch(
   () => route.params,
   (newVal) => {
     if (newVal.gameId) {
-      filterGameId.value = newVal.gameId as GameTypeId
+      gameFilterId.value = newVal.gameId as GameTypeId
     } else {
-      filterGameId.value = 'ALL'
+      gameFilterId.value = 'ALL'
     }
   },
   {
@@ -177,7 +178,7 @@ onMounted(() => {
               class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
             >
               <span class="min-w-[50px] text-left font-normal">
-                {{ $t(`games.${filterGameId}`) }}
+                {{ $t(`games.${gameFilterId}`) }}
               </span>
               <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
             </label>
@@ -185,8 +186,8 @@ onMounted(() => {
               tabindex="0"
               class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
             >
-              <li v-for="game in allGameList" :key="game.id">
-                <a @click="handleChangeGame(game)"> {{ game.name }} </a>
+              <li v-for="game in gameFilterList" :key="game.id">
+                <a @click="updateGameFilter(game)"> {{ game.name }} </a>
               </li>
             </ul>
           </div>
@@ -204,7 +205,7 @@ onMounted(() => {
                 :key="tab.value"
                 role="tab"
                 class="tab h-full min-w-[85px] text-[13px] font-[400]"
-                :class="{ 'tab-active': activeStatusTab === tab.value }"
+                :class="{ 'tab-active': spanStatusTab === tab.value }"
                 @click="() => handleClickStatusTab(tab)"
               >
                 {{ tab.label }}

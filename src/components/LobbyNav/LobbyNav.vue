@@ -34,7 +34,7 @@ const NAV_LINKS: NavLink[] = [
     text: t('lobbyNav.reports'),
   },
   {
-    id: 'gameOrders',
+    id: 'lobby-orders',
     url: '/lobby/orders',
     iconUrl: ledgerIcon,
     text: t('lobbyNav.gameOrders'),
