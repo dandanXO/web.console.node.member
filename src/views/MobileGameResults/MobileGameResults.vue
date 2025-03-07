@@ -176,9 +176,13 @@ onMounted(() => {
                     </div>
                     <div
                       v-else
-                      class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+                      class="flex h-[20px] w-[21px] items-center justify-center rounded-full bg-bw-600"
                     >
-                      <img src="@/assets/images/question-mark-icon.svg" alt="question-mark" />
+                      <img
+                        src="@/assets/images/question-mark-icon.svg"
+                        alt="question-mark"
+                        class="h-[12px] w-[12px]"
+                      />
                     </div>
                     <div v-if="ball" class="font-noto-sans-tc text-[12px] font-[400] text-white">
                       {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
@@ -202,9 +206,13 @@ onMounted(() => {
                     </div>
                     <div
                       v-else
-                      class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+                      class="flex h-[20px] w-[21px] items-center justify-center rounded-full bg-bw-600"
                     >
-                      <img src="@/assets/images/question-mark-icon.svg" alt="question-mark" />
+                      <img
+                        src="@/assets/images/question-mark-icon.svg"
+                        alt="question-mark"
+                        class="h-[12px] w-[12px]"
+                      />
                     </div>
                     <div v-if="ball" class="font-noto-sans-tc text-[12px] font-[400] text-white">
                       {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
