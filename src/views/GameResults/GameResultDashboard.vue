@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
@@ -9,12 +10,13 @@ import type { GameTypeId } from '@/types'
 import GameResultList from './GameResultList.vue'
 
 const { t } = useI18n()
+const route = useRoute()
 const gameStore = useGameStore()
 const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
 const total = ref(50) // 之後要串接WS
 const orderFilterType = ref('newest')
-const gameFilterId = ref<GameTypeId | 'ALL'>('ALL')
+const gameFilterId = ref<GameTypeId | 'ALL'>((route.params.gameId as GameTypeId) ?? 'ALL')
 
 const orderFilterList = [
   {
@@ -80,6 +82,12 @@ const pageSizeOptions = [20, 30, 50]
 
 onMounted(() => {
   gameStore.getGamesFromWs()
+
+  gameStore.getGameResultsFromWs({
+    gameId: gameFilterId.value as GameTypeId,
+    page: currentPage.value,
+    size: pageSize.value,
+  })
 })
 </script>
 

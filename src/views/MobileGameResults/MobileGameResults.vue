@@ -1,20 +1,64 @@
 <script setup lang="ts">
+import { computed, watch, onMounted } from 'vue'
 import dayjs from 'dayjs'
 
-import { getGameHistoryDetailTitleMap } from '@/utils/constants'
+import type { GameResult, DoubleResultKeys, SingleResultKeys, TemaResultKeys } from '@/types/game'
+import { gameHistoryDetailTitleMap } from '@/utils/constants'
 import { getBallColorByNumber, getZodiacByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
+import { useGameStore } from '@/stores'
 
-export type GameResult = {
-  span: string
-  openTime: string
-  gameId: string
-  result: Record<string, string | string[]>
+const gameStore = useGameStore()
+
+const zhengKeys: DoubleResultKeys[] = [
+  'zhengyi',
+  'zhenger',
+  'zhengsan',
+  'zhengsi',
+  'zhengwu',
+  'zhengliu',
+]
+const otherKeys: SingleResultKeys[] = [
+  'taiyi',
+  'taier',
+  'taisan',
+  'taisi',
+  'taiwu',
+  'teweisan',
+  'total',
+]
+
+const blueTextTypes = ['雙', '小']
+
+const ballsCount = computed(() => {
+  if (gameStore.currentGameInfo) {
+    return gameStore.currentGameInfo.data?.option?.result?.general ?? 6
+  }
+  return gameStore.currentGameId === 'LOTTO539' ? 5 : 6
+})
+
+const specialBallsCount = computed(() => {
+  if (gameStore.currentGameInfo) {
+    return gameStore.currentGameInfo.data?.option?.result?.special ?? 1
+  }
+  return 1
+})
+
+const generalBallColumns = (gameResult: GameResult) => {
+  if (gameResult.result?.general) {
+    return gameResult.result.general
+  }
+
+  return Array.from({ length: ballsCount.value }, () => null)
 }
 
-const zhengKeys = ['zhengyi', 'zhenger', 'zhengsan', 'zhengsi', 'zhengwu', 'zhengliu']
-const blueTextTypes = ['雙', '小']
-const otherKeys = ['taiyi', 'taier', 'taisan', 'taisi', 'taiwu', 'teweisan', 'total']
+const specialBallColumns = (gameResult: GameResult) => {
+  if (gameResult.result?.special) {
+    return gameResult.result.special
+  }
+
+  return Array.from({ length: specialBallsCount.value }, () => null)
+}
 
 const getBallBorderClass = (ball: string) => {
   const color = getBallColorByNumber(parseInt(ball, 10))
@@ -31,82 +75,21 @@ const getBallBorderClass = (ball: string) => {
   return ''
 }
 
-let dataSource: Array<GameResult> = [
-  {
-    span: 'A24045',
-    openTime: '2025-03-01 10:00:00',
-    gameId: 'LOTTOSIX',
-    result: {
-      general: ['1', '2', '3', '4', '20', '31'],
-      special: ['15'],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
+watch(
+  () => gameStore.currentGameId,
+  (newVal) => {
+    gameStore.getGameResultsFromWs({
+      gameId: newVal,
+    })
   },
-  {
-    span: 'A24045',
-    openTime: '2025-03-01 10:00:00',
-    gameId: 'LOTTOSIX',
-    result: {
-      general: ['1', '2', '3', '4', '20', '31'],
-      special: ['15'],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-  {
-    span: 'A24045',
-    openTime: '2025-03-01 10:00:00',
-    gameId: 'LOTTOSIX',
-    result: {
-      general: ['1', '2', '3', '4', '20', '31'],
-      special: ['15'],
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '109',
-    },
-  },
-]
+)
 
-dataSource = [...dataSource, ...dataSource, ...dataSource, ...dataSource, ...dataSource]
+onMounted(() => {
+  gameStore.getGamesFromWs()
+  gameStore.getGameResultsFromWs({
+    gameId: gameStore.currentGameId,
+  })
+})
 </script>
 
 <template>
@@ -140,10 +123,10 @@ dataSource = [...dataSource, ...dataSource, ...dataSource, ...dataSource, ...dat
                 class="sticky top-0 z-[1] min-w-[221px] text-center"
                 style="width: calc(100vw - 161px); min-width: calc(100vw - 161px)"
               >
-                開球結果
+                {{ $t('gameResults.openResult') }}
               </th>
               <th
-                v-for="title in getGameHistoryDetailTitleMap()"
+                v-for="title in gameHistoryDetailTitleMap"
                 :key="title"
                 class="sticky top-0 z-[1] w-[63px] min-w-[63px] bg-[#646464] px-0 text-center text-[13px] font-[500]"
               >
@@ -152,14 +135,14 @@ dataSource = [...dataSource, ...dataSource, ...dataSource, ...dataSource, ...dat
             </tr>
           </thead>
           <tbody class="relative z-[1]">
-            <tr v-for="spanInfo in dataSource" :key="spanInfo.span">
+            <tr v-for="spanInfo in gameStore.gameResults" :key="spanInfo.id">
               <td
                 class="sticky left-0 z-[2] w-[92px] min-w-[92px] border-r-2 border-r-[#494949] bg-bw-800"
               >
                 <div class="flex flex-col items-center">
-                  <span class="font-[500]">{{ $t(`games.${spanInfo.gameId}`) }}</span>
-                  <div class="font-[700] text-[#FDFFAB]">
-                    {{ spanInfo.span }}
+                  <span class="font-[500]">{{ $t(`games.${gameStore.currentGameId}`) }}</span>
+                  <div class="text-[10px] font-[700] text-[#FDFFAB]">
+                    {{ spanInfo.code.substring(2) }}
                     <span class="font-[500] text-white">{{ $t('gameResults.span') }}</span>
                   </div>
                 </div>
@@ -169,19 +152,20 @@ dataSource = [...dataSource, ...dataSource, ...dataSource, ...dataSource, ...dat
                 <div
                   class="flex flex-col items-center justify-center font-roboto text-[11px] text-bw-300"
                 >
-                  <span>{{ dayjs(spanInfo.openTime).format('YYYY-MM-DD') }}</span>
+                  <span>{{ dayjs(spanInfo.opened_at_2).format('YYYY-MM-DD') }}</span>
 
-                  <span>{{ dayjs(spanInfo.openTime).format('HH:mm:ss') }}</span>
+                  <span>{{ dayjs(spanInfo.opened_at_2).format('HH:mm:ss') }}</span>
                 </div>
               </td>
               <td class="px-0">
                 <div class="flex items-center justify-center">
                   <div
-                    v-for="ball in spanInfo.result.general"
-                    :key="ball"
+                    v-for="(ball, index) in generalBallColumns(spanInfo)"
+                    :key="index"
                     class="flex flex-col items-center px-[5px]"
                   >
                     <div
+                      v-if="ball"
                       :class="[
                         'flex h-[20px] w-[21px] items-center justify-center rounded-full border px-[1px] py-[3px] font-arial-black text-[12px] font-[900] text-white',
                         `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}`,
@@ -190,33 +174,51 @@ dataSource = [...dataSource, ...dataSource, ...dataSource, ...dataSource, ...dat
                     >
                       {{ padLeadingZero(ball, 2) }}
                     </div>
-                    <div class="font-noto-sans-tc text-[12px] font-[400] text-white">
+                    <div
+                      v-else
+                      class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+                    >
+                      <img src="@/assets/images/question-mark-icon.svg" alt="question-mark" />
+                    </div>
+                    <div v-if="ball" class="font-noto-sans-tc text-[12px] font-[400] text-white">
                       {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
                     </div>
                   </div>
                   <div class="mx-[5px] h-[35px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
-                  <div class="flex flex-col items-center px-[5px]">
+                  <div
+                    v-for="(ball, index) in specialBallColumns(spanInfo)"
+                    :key="index"
+                    class="flex flex-col items-center px-[5px]"
+                  >
                     <div
+                      v-if="ball"
                       :class="[
                         'flex h-[20px] w-[21px] items-center justify-center rounded-full border px-[1px] py-[3px] font-arial-black text-[12px] font-[900] text-white',
-                        `bg-wave-${getBallColorByNumber(parseInt(spanInfo.result.special[0], 10))}`,
-                        getBallBorderClass(spanInfo.result.special[0]),
+                        `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}`,
+                        getBallBorderClass(ball),
                       ]"
                     >
-                      {{ padLeadingZero(spanInfo.result.special[0], 2) }}
+                      {{ padLeadingZero(ball, 2) }}
                     </div>
-                    <div class="font-noto-sans-tc text-[12px] font-[400] text-txt-attention-normal">
-                      {{
-                        $t(`zodiac.${getZodiacByNumber(parseInt(spanInfo.result.special[0], 10))}`)
-                      }}
+                    <div
+                      v-else
+                      class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+                    >
+                      <img src="@/assets/images/question-mark-icon.svg" alt="question-mark" />
+                    </div>
+                    <div v-if="ball" class="font-noto-sans-tc text-[12px] font-[400] text-white">
+                      {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
                     </div>
                   </div>
                 </div>
               </td>
-              <td v-for="titleKey in Object.keys(getGameHistoryDetailTitleMap())" :key="titleKey">
-                <div v-if="zhengKeys.includes(titleKey)" class="flex justify-center">
+              <td v-for="titleKey in Object.keys(gameHistoryDetailTitleMap)" :key="titleKey">
+                <div
+                  v-if="zhengKeys.includes(titleKey as DoubleResultKeys)"
+                  class="flex justify-center"
+                >
                   <div
-                    v-for="(item, index) in spanInfo.result[titleKey] as string[]"
+                    v-for="(item, index) in spanInfo.result?.[titleKey as DoubleResultKeys]"
                     :key="item"
                     :class="[
                       'flex items-center text-[12px] font-[500]',
@@ -230,21 +232,21 @@ dataSource = [...dataSource, ...dataSource, ...dataSource, ...dataSource, ...dat
                   </div>
                 </div>
                 <div
-                  v-else-if="otherKeys.includes(titleKey)"
+                  v-else-if="otherKeys.includes(titleKey as SingleResultKeys)"
                   class="flex justify-center text-[12px] font-[400] text-white"
                 >
-                  {{ spanInfo.result[titleKey] }}
+                  {{ spanInfo.result?.[titleKey as SingleResultKeys] }}
                 </div>
                 <div
                   v-else
                   :class="[
                     'text-center text-[12px] font-[500]',
-                    blueTextTypes.includes(spanInfo.result[titleKey] as string)
+                    blueTextTypes.includes(spanInfo.result?.[titleKey as TemaResultKeys] as string)
                       ? 'text-txt-plateB'
                       : 'text-txt-attention-normal',
                   ]"
                 >
-                  {{ spanInfo.result[titleKey] }}
+                  {{ spanInfo.result?.[titleKey as TemaResultKeys] }}
                 </div>
               </td>
             </tr>

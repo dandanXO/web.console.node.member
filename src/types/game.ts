@@ -60,6 +60,10 @@ export interface GameOption {
   minutes_member_refuse_cancel_before_closed: number
   initials_for_span_code?: string
   category_for_span_code?: number
+  result: {
+    general: number // 遊戲的球數
+    special: number // 遊戲的特碼球數
+  }
   play: {
     [key in DetailPlayType]: {
       CF1: {
@@ -100,4 +104,47 @@ export interface GameInfo {
   data?: GameData
   status: SpanStatus
   span?: SpanInfo
+}
+
+export type DoubleResultKeys =
+  | 'zhengyi'
+  | 'zhenger'
+  | 'zhengsan'
+  | 'zhengsi'
+  | 'zhengwu'
+  | 'zhengliu'
+export type SingleResultKeys =
+  | 'taiyi'
+  | 'taier'
+  | 'taisan'
+  | 'taisi'
+  | 'taiwu'
+  | 'teweisan'
+  | 'total'
+
+export type TemaResultKeys = 'tedanshuang' | 'tedaxiao'
+
+type BaseResult = {
+  general: string[]
+  special: string[]
+}
+
+type DoubleResult = {
+  [key in DoubleResultKeys]: string[]
+}
+
+type SingleResult = {
+  [key in SingleResultKeys]: string
+}
+
+type TemaResult = {
+  [key in TemaResultKeys]: string
+}
+
+export interface GameResult {
+  id: string
+  game_id: GameTypeId
+  code: string
+  result?: BaseResult & DoubleResult & SingleResult & TemaResult
+  opened_at_2: string
 }

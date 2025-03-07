@@ -26,6 +26,7 @@ import {
   type ShuangmianPlayType,
   type XingpengReqOrder,
   type XingpengBetReqMsg,
+  type GameResult,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -166,7 +167,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 遊戲下注明細
   const gameOrders = ref<Order[]>()
-
+  const gameResults = ref<GameResult[]>([])
   const gameInfoList = ref<GameInfo[]>([])
   const qiuseSelectedBetTypesSet = ref(new Set<string>())
   const warningNumbersSet = ref(new Set<number>())
@@ -420,6 +421,36 @@ export const useGameStore = defineStore('game', () => {
 
   const updateGameOrders = (orders: Order[]) => {
     gameOrders.value = orders
+  }
+
+  const updateGameResults = (results: GameResult[]) => {
+    const partialMockData = {
+      tedanshuang: '雙',
+      tedaxiao: '小',
+      zhengyi: ['雙', '大'],
+      zhenger: ['雙', '小'],
+      zhengsan: ['單', '小'],
+      zhengsi: ['雙', '小'],
+      zhengwu: ['雙', '小'],
+      zhengliu: ['雙', '小'],
+      taiyi: '56',
+      taier: '60',
+      taisan: '12',
+      taisi: '12',
+      taiwu: '28',
+      teweisan: '012',
+      total: '123',
+    }
+    gameResults.value = results.map((data) => ({
+      ...data,
+      result: data.result
+        ? {
+            general: data.result.general || [],
+            special: data.result.special || [],
+            ...partialMockData,
+          }
+        : undefined,
+    }))
   }
 
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
@@ -686,6 +717,13 @@ export const useGameStore = defineStore('game', () => {
     socketStore.on('PUSH.game', (data: SocketResponseData<{ game: GameInfo }>) => {
       if (data.err === ErrorCode.success) {
         updateCurrentGame(data.msg.game)
+      }
+    })
+
+    // WS: 03.01
+    socketStore.on('RSP.GET.game.spans', (data: SocketResponseData<{ spans: GameResult[] }>) => {
+      if (data.err === ErrorCode.success) {
+        updateGameResults(data.msg.spans)
       }
     })
 
@@ -1375,6 +1413,30 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  const getGameResultsFromWs = ({
+    page = 1,
+    size = 20,
+    gameId,
+  }: {
+    page?: number
+    size?: number
+    gameId: GameTypeId
+  }) => {
+    // WS: 03.01
+    socketStore.emit({
+      action: 'REQ.GET.game.spans',
+      data: {
+        route: {
+          game_id: gameId,
+        },
+        query: {
+          page,
+          size,
+        },
+      },
+    })
+  }
+
   const clearQiuseSelectedBetTypes = () => {
     qiuseSelectedBetTypesSet.value.clear()
   }
@@ -1536,6 +1598,7 @@ export const useGameStore = defineStore('game', () => {
     playControlRenderOptionMap,
     playControlSetRenderOptionMap,
     gameOrders,
+    gameResults,
     gameInfoList,
     selectedNumbersSet,
     selectedSymbolsSet,
@@ -1593,6 +1656,7 @@ export const useGameStore = defineStore('game', () => {
     getGamePlayStep,
     getAllOrdersFromWs,
     getOrdersFromWs,
+    getGameResultsFromWs,
     hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
