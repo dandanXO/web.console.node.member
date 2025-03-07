@@ -77,11 +77,11 @@ const router = createRouter({
       },
     },
     {
-      path: '/lobby/orders',
-      name: 'lobby-orders',
+      path: '/lobby/game-results',
+      name: 'lobby-game-results',
       components: {
-        pc: () => import('../views/GameOrders/GameOrdersView.vue'),
-        mobile: () => import('../views/MobileGameOrders/MobileGameOrdersView.vue'),
+        pc: () => import('../views/GameResults/GameResultsView.vue'),
+        mobile: () => import('../views/GameResults/GameResultsView.vue'),
       },
       meta: {
         requiresAuth: true,

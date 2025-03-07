@@ -2,8 +2,7 @@
 import { computed } from 'vue'
 import dayjs from 'dayjs'
 
-import { useGameStore } from '@/stores'
-import { getGameHistoryDetailTitleMap } from '@/utils/constants'
+import { gameHistoryDetailTitleMap } from '@/utils/constants'
 import { getBallColorByNumber, getZodiacByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
 import ViewScrollBar from '@/components/ViewScrollBar'
@@ -292,7 +291,7 @@ const dataSource: Array<GameResult> = [
             {{ $t('gameResults.tema') }}
           </th>
           <th
-            v-for="title in getGameHistoryDetailTitleMap()"
+            v-for="title in gameHistoryDetailTitleMap"
             :key="title"
             class="sticky top-0 z-[0] w-[54px] max-w-[54px] bg-bw-100 px-0 text-center text-[13px] font-[500]"
           >
@@ -362,7 +361,7 @@ const dataSource: Array<GameResult> = [
             </div>
           </td>
           <td
-            v-for="titleKey in Object.keys(getGameHistoryDetailTitleMap())"
+            v-for="titleKey in Object.keys(gameHistoryDetailTitleMap)"
             :key="titleKey"
             class="max-w-[54px] px-0 group-hover:bg-txt-attention-lightest"
           >
