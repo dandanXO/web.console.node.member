@@ -244,3 +244,20 @@ export const temaZhengmaShuangmianPickerItems: MobileShuangmianBetItem[] = [
     color: 'blue',
   },
 ]
+export const gameHistoryDetailTitleMap = {
+  tedanshuang: 'gameResults.tedanshuang', //特單雙
+  tedaxiao: 'gameResults.tedaxiao', //特大小
+  zhengyi: 'gameResults.zhengyi', //正一
+  zhenger: 'gameResults.zhenger', //正二
+  zhengsan: 'gameResults.zhengsan', //正三
+  zhengsi: 'gameResults.zhengsi', //正四
+  zhengwu: 'gameResults.zhengwu', //正五
+  zhengliu: 'gameResults.zhengliu', //正六
+  taiyi: 'gameResults.taiyi', //台一
+  taier: 'gameResults.taier', //台二
+  taisan: 'gameResults.taisan', //台三
+  taisi: 'gameResults.taisi', //台四
+  taiwu: 'gameResults.taiwu', //台五
+  teweisan: 'gameResults.teweisan', //特尾三
+  total: 'gameResults.total', //總分
+}

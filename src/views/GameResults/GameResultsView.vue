@@ -1,12 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+import { BaseLayout } from '@/layouts'
+import LobbyNav from '@/components/LobbyNav'
 import GameNav from '@/components/GameNav'
-import GameResults from './GameResults.vue'
+import GameResultDashboard from './GameResultDashboard.vue'
+
+const route = useRoute()
+
+const isLobbyGameResults = computed(() => route.name === 'lobby-game-results')
 </script>
 <template>
-  <div
-    class="flex flex-1 flex-col items-center bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center"
-  >
-    <GameNav />
-    <GameResults />
-  </div>
+  <BaseLayout :is-dark="!isLobbyGameResults">
+    <LobbyNav v-if="isLobbyGameResults" />
+    <GameNav v-else />
+    <GameResultDashboard />
+  </BaseLayout>
 </template>

@@ -22,8 +22,8 @@ const { t } = useI18n()
 
 const NAV_LINKS: NavLink[] = [
   {
-    id: 'kickOff',
-    url: '/game-1',
+    id: 'lobby-game-results',
+    url: '/lobby/game-results',
     iconUrl: kickOffIcon,
     text: t('lobbyNav.kickOffResult'),
   },

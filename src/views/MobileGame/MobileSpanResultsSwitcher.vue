@@ -1,13 +1,19 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 
-import type { Props } from '@/views/GameResults/GameResult.vue'
 import MobileGameBalls from '@/views/MobileGame/MobileGameDetail/MobileGameBalls.vue'
 import MobileOtherInfo from '@/views/MobileGame/MobileGameDetail/MobileOtherInfo.vue'
 
 interface SpanInfo {
   span: string
-  result: Props['spanInfo']['result']
+  result: {
+    general: number[]
+    special: number[]
+    taihao: number[]
+    tesan: number[]
+    isBig: boolean
+    isOdd: boolean
+  }
 }
 
 const dataSource: SpanInfo[] = [
