@@ -16,10 +16,6 @@ const zhengKeys = ['zhengyi', 'zhenger', 'zhengsan', 'zhengsi', 'zhengwu', 'zhen
 const blueTextTypes = ['雙', '小']
 const otherKeys = ['taiyi', 'taier', 'taisan', 'taisi', 'taiwu', 'teweisan', 'total']
 
-const ballsCount = computed(() => {
-  return props.gameFilterId === 'LOTTO539' ? 5 : 6
-})
-
 const getBallBorderClass = (ball: string) => {
   const color = getBallColorByNumber(parseInt(ball, 10))
 
@@ -181,7 +177,7 @@ dataSource = [...dataSource, ...dataSource, ...dataSource, ...dataSource, ...dat
               <td class="px-0">
                 <div class="flex items-center justify-center">
                   <div
-                    v-for="ball in ballsCount"
+                    v-for="ball in spanInfo.result.general"
                     :key="ball"
                     class="flex flex-col items-center px-[5px]"
                   >
