@@ -66,6 +66,17 @@ const router = createRouter({
       },
     },
     {
+      path: '/lobby/orders',
+      name: 'lobby-orders',
+      components: {
+        pc: () => import('../views/GameOrders/GameOrdersView.vue'),
+        mobile: () => import('../views/MobileGameOrders/MobileGameOrdersView.vue'),
+      },
+      meta: {
+        requiresAuth: true,
+      },
+    },
+    {
       path: '/game/:gameId',
       name: 'game',
       components: {

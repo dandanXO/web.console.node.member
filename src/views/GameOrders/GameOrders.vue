@@ -1,36 +1,57 @@
 <script setup lang="ts">
 import { ref, computed, watch, watchEffect, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 import { useGameStore } from '@/stores'
-import { SpanStatus, type CategorizedItem } from '@/types'
+import { SpanStatus, type CategorizedItem, type GameTypeId } from '@/types'
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 
 import InstantOrders from './InstantOrders.vue'
 import CategorizedOrders from './CategorizedOrders.vue'
+
 const gameStore = useGameStore()
 const { t } = useI18n()
+const route = useRoute()
 
 const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
 const total = ref(50) // 之後要串接WS
 const activeOrderTab = ref('instantOrders')
-const activeStatusTab = ref<SpanStatus | 'ALL'>('ALL')
+const spanStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 const currentDetail = ref<CategorizedItem | null>(null)
+const gameFilterId = ref<GameTypeId | 'ALL'>('ALL')
 
 const isShowingDetail = computed(() => currentDetail.value !== null)
-
 watchEffect(() => {
-  if (!gameStore.currentSpanInfo?.id || !gameStore.currentGameId) return
-  gameStore.getOrdersFromWs({
-    page: currentPage.value,
-    size: pageSize.value,
-    gameId: gameStore.currentGameId,
-    spanId: gameStore.currentSpanInfo.id,
-    ...(activeStatusTab.value !== 'ALL' && { status: activeStatusTab.value }),
-  })
+  if (gameFilterId.value === 'ALL') {
+    gameStore.getAllOrdersFromWs({
+      page: currentPage.value,
+      size: pageSize.value,
+      ...(spanStatusTab.value !== 'ALL' && { status: spanStatusTab.value }),
+    })
+  }
+  if (gameStore.currentSpanInfo?.id && gameFilterId.value !== 'ALL') {
+    gameStore.getOrdersFromWs({
+      page: currentPage.value,
+      size: pageSize.value,
+      gameId: gameFilterId.value,
+      spanId: gameStore.currentSpanInfo.id,
+      ...(spanStatusTab.value !== 'ALL' && { status: spanStatusTab.value }),
+    })
+  }
+})
+
+const gameFilterList = computed(() => {
+  return [
+    {
+      id: 'ALL',
+      name: t('games.ALL'),
+    },
+    ...gameStore.gameInfoList,
+  ]
 })
 
 const ordersTabs = [
@@ -70,7 +91,7 @@ const handleClickStatusTab = (tab: {
   label: string
   value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
 }) => {
-  activeStatusTab.value = tab.value
+  spanStatusTab.value = tab.value
 }
 
 const handleClickFilter = () => {
@@ -95,6 +116,13 @@ const handleRefresh = () => {
   // 刷新資料
 }
 
+const updateGameFilter = (game: { id: string; name: string }) => {
+  gameFilterId.value = game.id as GameTypeId
+
+  const elm = document.activeElement as HTMLElement
+  elm?.blur()
+}
+
 watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
 })
@@ -105,6 +133,19 @@ watch(activeOrderTab, (newVal: string) => {
   }
 })
 
+watch(
+  () => route.params,
+  (newVal) => {
+    if (newVal.gameId) {
+      gameFilterId.value = newVal.gameId as GameTypeId
+    } else {
+      gameFilterId.value = 'ALL'
+    }
+  },
+  {
+    immediate: true,
+  },
+)
 onMounted(() => {
   gameStore.getGamesFromWs()
 })
@@ -137,7 +178,7 @@ onMounted(() => {
               class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
             >
               <span class="min-w-[50px] text-left font-normal">
-                {{ $t(`games.${gameStore.currentGameInfo?.id}`) }}
+                {{ $t(`games.${gameFilterId}`) }}
               </span>
               <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
             </label>
@@ -145,10 +186,8 @@ onMounted(() => {
               tabindex="0"
               class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
             >
-              <li v-for="game in gameStore.gameInfoList" :key="game.id">
-                <a @click="gameStore.currentGameId = game.id">
-                  {{ game.name }}
-                </a>
+              <li v-for="game in gameFilterList" :key="game.id">
+                <a @click="updateGameFilter(game)"> {{ game.name }} </a>
               </li>
             </ul>
           </div>
@@ -166,7 +205,7 @@ onMounted(() => {
                 :key="tab.value"
                 role="tab"
                 class="tab h-full min-w-[85px] text-[13px] font-[400]"
-                :class="{ 'tab-active': activeStatusTab === tab.value }"
+                :class="{ 'tab-active': spanStatusTab === tab.value }"
                 @click="() => handleClickStatusTab(tab)"
               >
                 {{ tab.label }}

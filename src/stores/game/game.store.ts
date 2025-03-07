@@ -654,6 +654,13 @@ export const useGameStore = defineStore('game', () => {
        */
     })
 
+    // WS: 01.03
+    socketStore.on('RSP.GET.user.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
+      if (data.err === ErrorCode.success) {
+        updateGameOrders(data.msg.orders)
+      }
+    })
+
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
       if (data.err === ErrorCode.success) {
@@ -753,6 +760,7 @@ export const useGameStore = defineStore('game', () => {
   watch(
     currentGameId,
     (newGameId) => {
+      if (!newGameId) return
       getGameFromWs(newGameId)
     },
     {
@@ -1309,6 +1317,33 @@ export const useGameStore = defineStore('game', () => {
     getGamePlayStep({ gameId: newGameId, playId: newPlayId })
   })
 
+  const getAllOrdersFromWs = ({
+    page = 1,
+    size = 20,
+    status,
+  }: {
+    page?: number
+    size?: number
+    status?: SpanStatus
+  }) => {
+    // WS: 01.03
+    socketStore.emit({
+      action: 'REQ.GET.user.orders',
+      data: {
+        route: {
+          user_id: 'me',
+        },
+        query: {
+          page,
+          size,
+          status,
+          fields:
+            'game|span|slips|retain_amount|rabate_amount|reward_amount|remain_amount|refund_amount|expect_reward_ampunt_1|expect_reward_ampunt_2',
+        },
+      },
+    })
+  }
+
   const getOrdersFromWs = ({
     page = 1,
     size = 20,
@@ -1556,6 +1591,7 @@ export const useGameStore = defineStore('game', () => {
     postCurrentXingpengBetsToWs,
     postCurrentQiuseBetsToWs,
     getGamePlayStep,
+    getAllOrdersFromWs,
     getOrdersFromWs,
     hasSelectedNumbers,
     isSameSelectedNumbers,
