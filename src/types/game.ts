@@ -146,5 +146,5 @@ export interface GameResult {
   game_id: GameTypeId
   code: string
   result?: BaseResult & DoubleResult & SingleResult & TemaResult
-  opened_at_2: string
+  claimed_at_1?: string
 }

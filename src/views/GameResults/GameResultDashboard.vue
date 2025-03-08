@@ -16,7 +16,7 @@ const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
 const total = ref(50) // 之後要串接WS
 const orderFilterType = ref('newest')
-const gameFilterId = ref<GameTypeId | 'ALL'>((route.params.gameId as GameTypeId) ?? 'ALL')
+const gameFilterId = ref<GameTypeId>((route.params.gameId as GameTypeId) ?? 'LOTTOSIX')
 
 const orderFilterList = [
   {
@@ -28,16 +28,6 @@ const orderFilterList = [
     value: 'oldest',
   },
 ]
-
-const gameFilterList = computed(() => {
-  return [
-    {
-      id: 'ALL',
-      name: t('games.ALL'),
-    },
-    ...gameStore.gameInfoList,
-  ]
-})
 
 const handleClickFilter = () => {
   const filterValue = {
@@ -64,14 +54,12 @@ const updateGameFilter = (gameId: string) => {
 const handleChangePageSize = (size: number) => {
   pageSize.value = size
   currentPage.value = 1 // 換頁後回到第一頁
-  console.log('pageSize changed to:', pageSize.value)
   const elm = document.activeElement as HTMLElement
   elm?.blur()
 }
 
 const handlePageChange = (page: number) => {
-  // 處理換頁事件, 串接 WS 取得資料
-  console.log('page changed to:', page)
+  currentPage.value = page
 }
 
 watch(currentPage, (newVal: number) => {
@@ -79,6 +67,18 @@ watch(currentPage, (newVal: number) => {
 })
 
 const pageSizeOptions = [20, 30, 50]
+
+watch(
+  () => [pageSize.value, currentPage.value, gameFilterId.value],
+  (newVal) => {
+    const [pageSize, currentPage, gameFilterId] = newVal
+    gameStore.getGameResultsFromWs({
+      gameId: gameFilterId as GameTypeId,
+      page: currentPage as number,
+      size: pageSize as number,
+    })
+  },
+)
 
 onMounted(() => {
   gameStore.getGamesFromWs()
@@ -119,7 +119,7 @@ onMounted(() => {
               tabindex="0"
               class="menu dropdown-content z-10 w-full min-w-[80px] rounded-[3px] bg-base-100 px-0 shadow"
             >
-              <li v-for="game in gameFilterList" :key="game.id">
+              <li v-for="game in gameStore.gameInfoList" :key="game.id">
                 <a @click="updateGameFilter(game.id)"> {{ game.name }} </a>
               </li>
             </ul>

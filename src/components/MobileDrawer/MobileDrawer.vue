@@ -50,7 +50,6 @@ interface MenuItem {
 }
 
 const lobbyMenuItems: MenuItem[] = [
-  { text: 'gameNav.gameResults', onClick: handleClickMenu, routeName: 'lobby-game-results' },
   { text: 'lobbyNav.reports', onClick: handleClickMenu },
   // {
   //   text: 'lobbyNav.gameOrders',

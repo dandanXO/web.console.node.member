@@ -105,7 +105,7 @@ onMounted(() => {
               class="sticky top-0 h-[30px] border-b-[3px] border-b-[#FFEC87] bg-[#646464] font-noto-sans-tc text-[12px] font-[500] text-white"
             >
               <th
-                class="sticky left-0 top-0 z-[2] w-[92px] min-w-[92px] bg-[#646464] py-[6px] pl-[8px] pr-[5px]"
+                class="sticky left-0 top-0 z-[2] w-[92px] min-w-[92px] bg-[#646464] py-[6px] pl-[8px] pr-[8px]"
               >
                 <div class="relative flex items-center">
                   {{ $t('gameResults.spans') }}
@@ -113,7 +113,7 @@ onMounted(() => {
                     class="ml-auto h-[14px] w-[14px]"
                     src="@/assets/images/mobile/arrow-right-active-icon.svg"
                   />
-                  <div class="absolute right-[-5px] top-[-6px] h-[30px] w-[2px] bg-[#909090]"></div>
+                  <div class="absolute right-[-8px] top-[-6px] h-[30px] w-[2px] bg-[#909090]"></div>
                 </div>
               </th>
               <th class="sticky top-0 z-[1] w-[69px] min-w-[69px] text-center">
@@ -137,24 +137,29 @@ onMounted(() => {
           <tbody class="relative z-[1]">
             <tr v-for="spanInfo in gameStore.gameResults" :key="spanInfo.id">
               <td
-                class="sticky left-0 z-[2] w-[92px] min-w-[92px] border-r-2 border-r-[#494949] bg-bw-800"
+                class="sticky left-0 z-[2] w-[92px] min-w-[92px] border-r-2 border-r-[#494949] bg-bw-800 px-[5px]"
               >
                 <div class="flex flex-col items-center">
-                  <span class="font-[500]">{{ $t(`games.${gameStore.currentGameId}`) }}</span>
-                  <div class="text-[10px] font-[700] text-[#FDFFAB]">
-                    {{ spanInfo.code.substring(2) }}
-                    <span class="font-[500] text-white">{{ $t('gameResults.span') }}</span>
+                  <span class="text-[12px] font-[500]">{{
+                    $t(`games.${gameStore.currentGameId}`)
+                  }}</span>
+                  <div class="font-roboto text-[11px] font-[700] text-[#FDFFAB]">
+                    {{ spanInfo.code }}
+                    <span class="text-[11px] font-[500] text-white">{{
+                      $t('gameResults.span')
+                    }}</span>
                   </div>
                 </div>
                 <div class="absolute right-[0px] top-[0] h-[58px] w-[2px] bg-[#909090]"></div>
               </td>
               <td class="border-r-2 border-r-[#494949] px-[5px]">
                 <div
+                  v-if="spanInfo.claimed_at_1"
                   class="flex flex-col items-center justify-center font-roboto text-[11px] text-bw-300"
                 >
-                  <span>{{ dayjs(spanInfo.opened_at_2).format('YYYY-MM-DD') }}</span>
+                  <span>{{ dayjs(spanInfo.claimed_at_1).format('YYYY-MM-DD') }}</span>
 
-                  <span>{{ dayjs(spanInfo.opened_at_2).format('HH:mm:ss') }}</span>
+                  <span>{{ dayjs(spanInfo.claimed_at_1).format('HH:mm:ss') }}</span>
                 </div>
               </td>
               <td class="px-0">
@@ -176,12 +181,16 @@ onMounted(() => {
                     </div>
                     <div
                       v-else
-                      class="flex h-[20px] w-[21px] items-center justify-center rounded-full bg-bw-600"
+                      :class="{
+                        'mb-[20px]':
+                          generalBallColumns(spanInfo).filter((item) => item).length !== 0,
+                      }"
+                      class="flex h-[21px] w-[21px] items-center justify-center rounded-full bg-bw-600"
                     >
                       <img
                         src="@/assets/images/question-mark-icon.svg"
                         alt="question-mark"
-                        class="h-[12px] w-[12px]"
+                        class="h-[15px] w-[15px]"
                       />
                     </div>
                     <div v-if="ball" class="font-noto-sans-tc text-[12px] font-[400] text-white">
@@ -206,12 +215,12 @@ onMounted(() => {
                     </div>
                     <div
                       v-else
-                      class="flex h-[20px] w-[21px] items-center justify-center rounded-full bg-bw-600"
+                      class="flex h-[21px] w-[21px] items-center justify-center rounded-full bg-bw-600"
                     >
                       <img
                         src="@/assets/images/question-mark-icon.svg"
                         alt="question-mark"
-                        class="h-[12px] w-[12px]"
+                        class="h-[15px] w-[15px]"
                       />
                     </div>
                     <div v-if="ball" class="font-noto-sans-tc text-[12px] font-[400] text-white">

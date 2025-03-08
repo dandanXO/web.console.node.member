@@ -121,16 +121,15 @@ onMounted(() => {
           <td
             class="sticky left-[80px] z-[1] w-[80px] bg-white px-[10px] text-center font-roboto text-[12px] text-txt-card-base group-hover:bg-txt-attention-lightest"
           >
-            <div class="flex flex-col items-center justify-center">
+            <div v-if="spanInfo.claimed_at_1" class="flex flex-col items-center justify-center">
               <div class="w-[61px]">
-                {{ dayjs(spanInfo.opened_at_2).format('YYYY-MM-DD') }}
+                {{ dayjs(spanInfo.claimed_at_1).format('YYYY-MM-DD') }}
               </div>
               <div>
-                {{ dayjs(spanInfo.opened_at_2).format('HH:mm:ss') }}
+                {{ dayjs(spanInfo.claimed_at_1).format('HH:mm:ss') }}
               </div>
             </div>
           </td>
-
           <td
             v-for="(ball, index) in generalBallColumns(spanInfo)"
             :key="index"
@@ -150,8 +149,15 @@ onMounted(() => {
               <div
                 v-else
                 class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+                :class="{
+                  'mb-[18px]': generalBallColumns(spanInfo).filter((item) => item).length !== 0,
+                }"
               >
-                <img src="@/assets/images/question-mark-icon.svg" alt="question-mark" />
+                <img
+                  class="h-[18px] w-[18px]"
+                  src="@/assets/images/question-mark-icon.svg"
+                  alt="question-mark"
+                />
               </div>
               <div v-if="ball" class="font-noto-sans-tc text-[12px] text-txt-card-tit">
                 {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
@@ -180,7 +186,11 @@ onMounted(() => {
                 v-else
                 class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
               >
-                <img src="@/assets/images/question-mark-icon.svg" alt="question-mark" />
+                <img
+                  class="h-[18px] w-[18px]"
+                  src="@/assets/images/question-mark-icon.svg"
+                  alt="question-mark"
+                />
               </div>
               <div v-if="ball" class="font-noto-sans-tc text-[12px] text-txt-card-tit">
                 {{ $t(`zodiac.${getZodiacByNumber(parseInt(ball, 10))}`) }}
