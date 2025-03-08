@@ -71,7 +71,7 @@ onMounted(() => {
     <div class="flex items-center justify-center gap-[10px]">
       <MobileGameSelect />
       <div
-        v-if="backToGameRouteWhiteList.includes(route.name)"
+        v-if="backToGameRouteWhiteList.includes(route.name as string)"
         @click="handleBackToGame"
         class="flex h-[30px] w-[88px] items-center justify-center rounded-full border border-[#5F5F5F] bg-[rgba(0,0,0,0.19)] font-noto-sans-tc text-[16px] font-bold"
       >
