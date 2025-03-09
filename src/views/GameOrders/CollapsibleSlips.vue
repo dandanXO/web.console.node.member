@@ -2,11 +2,11 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import type { Order, Slip } from '@/types'
+import type { Order, Slip, OrderDataType } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
-  order: Order
+  order: Order<OrderDataType>
 }
 
 const props = defineProps<Props>()
