@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
 import dayjs from 'dayjs'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -51,6 +51,7 @@ interface MenuItem {
 
 const lobbyMenuItems: MenuItem[] = [
   { text: 'lobbyNav.reports', onClick: handleClickMenu },
+  // TODO: Lobby 入口需要重構，以解耦 currentGameId (SL-616)
   // {
   //   text: 'lobbyNav.gameOrders',
   //   routeName: 'game-orders',
@@ -101,6 +102,10 @@ const gameMenuItems: MenuItem[] = [
   { text: 'gameNav.gameReportConnect', onClick: handleClickMenu },
   { text: 'gameNav.logout', onClick: handleLogout },
 ]
+
+const currentMenuItems = computed(() => {
+  return currentRouteName.value?.includes('lobby') ? lobbyMenuItems : gameMenuItems
+})
 
 watch(
   route,
@@ -160,38 +165,25 @@ onUnmounted(() => {
       <ul
         class="text-md text-white [&>li]:mt-0 [&>li]:flex [&>li]:flex-row [&>li]:items-center [&>li]:justify-start [&>li]:border-b [&>li]:border-b-[#383838] [&>li]:px-[8px] [&>li]:pl-[20px] [&>li]:font-semibold"
       >
-        <template v-if="currentRouteName?.includes('lobby')">
-          <li
-            v-for="item in lobbyMenuItems"
-            :key="item.text"
-            @click="item.onClick && item.onClick(item)"
-            class="h-[39px]"
+        <li
+          v-for="item in currentMenuItems"
+          :key="item.text"
+          @click="item.onClick && item.onClick(item)"
+          class="h-[39px]"
+        >
+          <label
+            v-if="item.icon"
+            for="super-lottery-drawer"
+            aria-label="close sidebar"
+            class="flex w-full items-center p-0"
           >
-            <template v-if="item.icon">
-              <label
-                for="super-lottery-drawer"
-                aria-label="close sidebar"
-                class="flex w-full items-center p-0"
-              >
-                <img :src="item.icon" class="mr-2 h-5 w-5 p-0" />
-                {{ $t(item.text) }}
-              </label>
-            </template>
-            <template v-else>
-              {{ $t(item.text) }}
-            </template>
-          </li>
-        </template>
-        <template v-else>
-          <li
-            v-for="item in gameMenuItems"
-            :key="item.text"
-            @click="item.onClick && item.onClick(item)"
-            class="h-[39px]"
-          >
+            <img :src="item.icon" class="mr-2 h-5 w-5 p-0" />
             {{ $t(item.text) }}
-          </li>
-        </template>
+          </label>
+          <template v-else>
+            {{ $t(item.text) }}
+          </template>
+        </li>
       </ul>
     </div>
   </div>
