@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch, onMounted } from 'vue'
+import { computed, watch } from 'vue'
 import dayjs from 'dayjs'
 
 import type { GameResult, DoubleResultKeys, SingleResultKeys, TemaResultKeys } from '@/types/game'
@@ -47,7 +47,7 @@ const specialBallsCount = computed(() => {
   return 1
 })
 
-const generalBallColumns = (gameResult: GameResult) => {
+const getGeneralBallColumns = (gameResult: GameResult) => {
   if (gameResult.result?.general) {
     return gameResult.result.general
   }
@@ -55,7 +55,7 @@ const generalBallColumns = (gameResult: GameResult) => {
   return Array.from({ length: ballsCount.value }, () => null)
 }
 
-const specialBallColumns = (gameResult: GameResult) => {
+const getSpecialBallColumns = (gameResult: GameResult) => {
   if (gameResult.result?.special) {
     return gameResult.result.special
   }
@@ -85,14 +85,10 @@ watch(
       gameId: newVal,
     })
   },
+  {
+    immediate: true,
+  },
 )
-
-onMounted(() => {
-  gameStore.getGamesFromWs()
-  gameStore.getGameResultsFromWs({
-    gameId: gameStore.currentGameId,
-  })
-})
 </script>
 
 <template>
@@ -168,7 +164,7 @@ onMounted(() => {
               <td class="px-0">
                 <div class="flex items-center justify-center">
                   <div
-                    v-for="(ball, index) in generalBallColumns(spanInfo)"
+                    v-for="(ball, index) in getGeneralBallColumns(spanInfo)"
                     :key="index"
                     class="flex flex-col items-center px-[5px]"
                   >
@@ -186,7 +182,7 @@ onMounted(() => {
                       v-else
                       :class="{
                         'mb-[20px]':
-                          generalBallColumns(spanInfo).filter((item) => item).length !== 0,
+                          getGeneralBallColumns(spanInfo).filter((item) => item).length !== 0,
                       }"
                       class="flex h-[21px] w-[21px] items-center justify-center rounded-full bg-bw-600"
                     >
@@ -202,7 +198,7 @@ onMounted(() => {
                   </div>
                   <div class="mx-[5px] h-[35px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
                   <div
-                    v-for="(ball, index) in specialBallColumns(spanInfo)"
+                    v-for="(ball, index) in getSpecialBallColumns(spanInfo)"
                     :key="index"
                     class="flex flex-col items-center px-[5px]"
                   >
