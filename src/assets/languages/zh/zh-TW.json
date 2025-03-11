@@ -72,7 +72,11 @@
     "BUZHONG_DUOZU": "多選不中 - 多組",
     "QUANCHE_SHUANGMIAN": "全車 - 雙面",
     "TEMA_SHUANGMIAN": "特碼 - 雙面",
-    "ZHENGMA_SHUANGMIAN": "正碼 - 雙面"
+    "ZHENGMA_SHUANGMIAN": "正碼 - 雙面",
+    "XINGPENG2": "二星",
+    "XINGPENG3": "三星",
+    "XINGPENG4": "四星",
+    "XINGPENG5": "五星"
   },
   "xingpengSubPlay": {
     "LIANPENG": "連碰",
