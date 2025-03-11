@@ -69,25 +69,23 @@ watch(currentPage, (newVal: number) => {
 const pageSizeOptions = [20, 30, 50]
 
 watch(
-  () => [pageSize.value, currentPage.value, gameFilterId.value],
-  (newVal) => {
-    const [pageSize, currentPage, gameFilterId] = newVal
+  [pageSize, currentPage, gameFilterId],
+  ([newPageSize, newCurrentPage, newGameFilterId]) => {
+    if (!gameStore.currentGameId) return
+
     gameStore.getGameResultsFromWs({
-      gameId: gameFilterId as GameTypeId,
-      page: currentPage as number,
-      size: pageSize as number,
+      page: newCurrentPage,
+      size: newPageSize,
+      gameId: newGameFilterId || gameStore.currentGameId,
     })
+  },
+  {
+    immediate: true,
   },
 )
 
 onMounted(() => {
   gameStore.getGamesFromWs()
-
-  gameStore.getGameResultsFromWs({
-    gameId: gameFilterId.value as GameTypeId,
-    page: currentPage.value,
-    size: pageSize.value,
-  })
 })
 </script>
 
