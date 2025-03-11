@@ -1073,6 +1073,8 @@ export const useGameStore = defineStore('game', () => {
 
     const orders = generateOrdersForCurrentMode()
 
+    if (!orders.length) return
+
     const reqMsg: XingpengBetReqMsg = {
       action: 'REQ.POST.bet',
       data: {

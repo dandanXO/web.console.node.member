@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, toRef } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { useXingpengBetResult } from '@/composables'
@@ -7,18 +7,20 @@ import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData }
 import BaseModal from '@/components/BaseModal'
 
 interface Props {
+  betReqMsg?: XingpengBetReqMsg
   onConfirm: () => void
   onCancel: () => void
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const gameStore = useGameStore()
 
-const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } =
-  useXingpengBetResult()
+const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
+  toRef(() => props.betReqMsg),
+)
 
 const playTitleKey = computed(() => {
   if (gameStore.isLianpeng) return 'xingpengBetDashboard.lianpengExpress'
@@ -32,9 +34,8 @@ const playTitleKey = computed(() => {
 
 // 開啟彈窗
 // 因為星碰下注是一次送多個 Order，所以能預先知道總共要收到幾個RSP
-const showModal = (reqMsg: XingpengBetReqMsg) => {
+const showModal = () => {
   // 先依照星碰玩法排序
-  reqOrders.value = reqMsg.data.orders
   rspOrders.value = []
   modal.value?.showModal()
 }

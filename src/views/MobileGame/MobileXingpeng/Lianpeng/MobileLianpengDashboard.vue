@@ -3,7 +3,12 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type XingpengBetRspData, type XingpengBetCountType } from '@/types'
+import {
+  ErrorCode,
+  type XingpengBetRspData,
+  type XingpengBetCountType,
+  type XingpengBetReqMsg,
+} from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -39,6 +44,8 @@ const betBottomModalOpen = ref(false)
 const activeOdds = ref<XingpengBetCountType>('XINGPENG2')
 
 const focusedBetType = ref<XingpengBetCountType>()
+
+const betReqMsg = ref<XingpengBetReqMsg>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
@@ -82,10 +89,10 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
-  if (!reqMsg?.data.orders.length) return
+  betReqMsg.value = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  if (!betReqMsg.value?.data.orders.length) return
   betBottomModalOpen.value = false
-  betResultModalRef.value?.showModal(reqMsg)
+  betResultModalRef.value?.showModal()
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -228,6 +235,7 @@ onMounted(() => {
 
   <MobileXingpengBetResultModal
     ref="betResultModalRef"
+    :bet-req-msg="betReqMsg"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >
