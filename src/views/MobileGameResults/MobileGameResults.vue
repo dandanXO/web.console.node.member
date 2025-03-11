@@ -18,6 +18,7 @@ const zhengKeys: DoubleResultKeys[] = [
   'zhengwu',
   'zhengliu',
 ]
+
 const otherKeys: SingleResultKeys[] = [
   'taiyi',
   'taier',
@@ -30,6 +31,7 @@ const otherKeys: SingleResultKeys[] = [
 
 const blueTextTypes = ['雙', '小']
 
+// FIXME: SL-618
 const ballsCount = computed(() => {
   if (gameStore.currentGameInfo) {
     return gameStore.currentGameInfo.data?.option?.result?.general ?? 6
@@ -37,6 +39,7 @@ const ballsCount = computed(() => {
   return gameStore.currentGameId === 'LOTTO539' ? 5 : 6
 })
 
+// FIXME: SL-618
 const specialBallsCount = computed(() => {
   if (gameStore.currentGameInfo) {
     return gameStore.currentGameInfo.data?.option?.result?.special ?? 1

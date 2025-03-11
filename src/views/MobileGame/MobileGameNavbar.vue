@@ -74,7 +74,7 @@ onMounted(() => {
         @click="handleBackToGame"
         class="flex h-[30px] w-[88px] items-center justify-center rounded-full border border-[#5F5F5F] bg-[rgba(0,0,0,0.19)] font-noto-sans-tc text-[16px] font-bold"
       >
-        返回遊戲
+        {{ $t('gameNav.backToGame') }}
       </div>
     </div>
     <div class="flex items-center">
