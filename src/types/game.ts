@@ -113,6 +113,7 @@ export type DoubleResultKeys =
   | 'zhengsi'
   | 'zhengwu'
   | 'zhengliu'
+
 export type SingleResultKeys =
   | 'taiyi'
   | 'taier'

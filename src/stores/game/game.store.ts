@@ -727,6 +727,8 @@ export const useGameStore = defineStore('game', () => {
       }
     })
 
+    // TODO: handle 03.01 PUSH after backend ready
+
     // WS: 03.99
     socketStore.on(
       'RSP.POST.bet',
