@@ -49,6 +49,7 @@ export default {
         roboto: ['Roboto'],
         'noto-sans-tc': ['Noto Sans TC'],
         arial: ['Arial'],
+        'arial-black': ['Arial Black'],
         montserrat: ['Montserrat'],
         poppins: ['Poppins'],
       },

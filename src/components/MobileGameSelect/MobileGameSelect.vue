@@ -40,7 +40,7 @@ onUnmounted(() => {
   <div class="relative" ref="dropdownRef">
     <div
       @click="toggleDropdown"
-      class="select-bg text-md border-1 select-bordered flex min-w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[2px] pl-[12px] font-bold"
+      class="select-bg text-md border-1 select-bordered flex min-w-[92px] cursor-pointer items-center justify-between rounded-full border border-[#5F5F5F] bg-black p-[2px] pl-[12px] text-[16px] font-bold"
     >
       {{ selectedOption?.name || '---' }}
       <div

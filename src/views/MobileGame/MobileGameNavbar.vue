@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { watch, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
 import MobileGameSelect from '@/components/MobileGameSelect'
@@ -9,6 +9,7 @@ import { useGameStore } from '@/stores'
 const gameStore = useGameStore()
 const { currentGameId } = storeToRefs(gameStore)
 const router = useRouter()
+const route = useRoute()
 
 const handleGoHome = () => {
   router.push({
@@ -24,6 +25,15 @@ const handleGoAward = () => {
   // TODO: 跳轉至其他頁面
   router.push({
     name: 'lobby',
+  })
+}
+
+const handleBackToGame = () => {
+  router.push({
+    name: 'game',
+    params: {
+      gameId: currentGameId.value,
+    },
   })
 }
 
@@ -57,8 +67,15 @@ onMounted(() => {
         alt="Award"
       />
     </div>
-    <div class="flex justify-center">
+    <div class="flex items-center justify-center gap-[10px]">
       <MobileGameSelect />
+      <div
+        v-if="route.name !== 'game'"
+        @click="handleBackToGame"
+        class="flex h-[30px] w-[88px] items-center justify-center rounded-full border border-[#5F5F5F] bg-[rgba(0,0,0,0.19)] font-noto-sans-tc text-[16px] font-bold"
+      >
+        返回遊戲
+      </div>
     </div>
     <div class="flex items-center">
       <img
