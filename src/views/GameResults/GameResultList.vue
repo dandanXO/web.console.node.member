@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import dayjs from 'dayjs'
 
 import type { GameResult, DoubleResultKeys, SingleResultKeys, TemaResultKeys } from '@/types/game'
@@ -49,7 +49,7 @@ const specialBallsCount = computed(() => {
   return 1
 })
 
-const generalBallColumns = (gameResult: GameResult) => {
+const getGeneralBallColumns = (gameResult: GameResult) => {
   if (gameResult.result?.general) {
     return gameResult.result.general
   }
@@ -57,21 +57,16 @@ const generalBallColumns = (gameResult: GameResult) => {
   return Array.from({ length: ballsCount.value }, () => null)
 }
 
-const specialBallColumns = (gameResult: GameResult) => {
+const getSpecialBallColumns = (gameResult: GameResult) => {
   if (gameResult.result?.special) {
     return gameResult.result.special
   }
 
   return Array.from({ length: specialBallsCount.value }, () => null)
 }
-
-onMounted(() => {
-  gameStore.getGamesFromWs()
-})
 </script>
 <template>
   <ViewScrollBar class="max-h-[550px] overflow-auto">
-    {{}}
     <table class="table table-sm w-[1350px]">
       <thead class="bg-bw-100">
         <tr class="border-none text-txt-card-tit">
@@ -131,7 +126,7 @@ onMounted(() => {
             </div>
           </td>
           <td
-            v-for="(ball, index) in generalBallColumns(spanInfo)"
+            v-for="(ball, index) in getGeneralBallColumns(spanInfo)"
             :key="index"
             class="sticky bg-white px-[10px] py-[5px] group-hover:bg-txt-attention-lightest"
             :style="{ left: `${162 + 54 * (index as number)}px` }"
@@ -150,7 +145,7 @@ onMounted(() => {
                 v-else
                 class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
                 :class="{
-                  'mb-[18px]': generalBallColumns(spanInfo).filter((item) => item).length !== 0,
+                  'mb-[18px]': getGeneralBallColumns(spanInfo).filter((item) => item).length !== 0,
                 }"
               >
                 <img
@@ -169,7 +164,7 @@ onMounted(() => {
             :style="{ left: `${162 + 54 * ballsCount}px` }"
           >
             <div
-              v-for="(ball, index) in specialBallColumns(spanInfo)"
+              v-for="(ball, index) in getSpecialBallColumns(spanInfo)"
               :key="index"
               class="flex flex-col items-center justify-center px-[5px]"
             >
