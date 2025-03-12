@@ -162,6 +162,8 @@ export const useGameStore = defineStore('game', () => {
   // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
   const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
+  const playControlShuangmianRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
+
   // For TAIHAO & TEWEI3
   const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
@@ -225,6 +227,8 @@ export const useGameStore = defineStore('game', () => {
     isZhengmaNumberEnabled,
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
+    getZhengmaShuangmianRewardRateObject,
+    getZhengmaShuangmianRetainRateObject,
   } = useZhengmaStepPlayData()
 
   const {
@@ -391,6 +395,7 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  // 更新全車、特碼，一般玩法盤面
   const setPlayControlRenderOptionMap = (data: StepData) => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
@@ -415,6 +420,31 @@ export const useGameStore = defineStore('game', () => {
           ...value,
           number: key,
         })
+      })
+    }
+  }
+
+  // 更新全車、特碼，雙面玩法盤面
+  const setPlayControlShuangmianRenderOptionMap = (data: StepData) => {
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
+      return
+
+    const playData =
+      data.option.play[
+        currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3' | 'TAIHAO'>
+      ]
+
+    if (!playData) return
+
+    playControlShuangmianRenderOptionMap.value.clear()
+
+    const userShuangmianPlayData =
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+        .play?.SHUANGMIAN.set
+
+    if (userShuangmianPlayData) {
+      Object.entries(userShuangmianPlayData).forEach(([key, value]) => {
+        playControlShuangmianRenderOptionMap.value.set(key, { ...value, number: key })
       })
     }
   }
@@ -672,6 +702,7 @@ export const useGameStore = defineStore('game', () => {
       setXingpengStepPlayDataMap(step.data.option.play)
     } else {
       setPlayControlRenderOptionMap(step.data)
+      setPlayControlShuangmianRenderOptionMap(step.data)
     }
   }
 
@@ -1598,6 +1629,7 @@ export const useGameStore = defineStore('game', () => {
     symbolPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     playControlRenderOptionMap,
+    playControlShuangmianRenderOptionMap,
     playControlSetRenderOptionMap,
     gameOrders,
     gameResults,
@@ -1694,6 +1726,8 @@ export const useGameStore = defineStore('game', () => {
     isZhengmaNumberEnabled,
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
+    getZhengmaShuangmianRewardRateObject,
+    getZhengmaShuangmianRetainRateObject,
     getQiuseNumberGeneralRetainRateObject,
     getQiuseNumberGeneralRewardRateObject,
     getQiuseNumberSpecialRetainRateObject,

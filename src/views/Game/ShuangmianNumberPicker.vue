@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import BigNumber from 'bignumber.js'
 
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useGameStore } from '@/stores'
-import ChipSelector from './ChipSelector.vue'
 import type { ShuangmianSymbol } from '@/types/play'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+
+import ChipSelector from './ChipSelector.vue'
 
 const TEMP_CHIPS = [10, 100, 500]
 
@@ -12,9 +15,12 @@ interface Props {
   titleColor: string
   titleText: string
   symbol: ShuangmianSymbol
+  isZhengma?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  isZhengma: false,
+})
 const gameStore = useGameStore()
 
 const inputRef = ref<HTMLInputElement>()
@@ -26,6 +32,38 @@ const betUnits = computed(() => {
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
+
+const getRewardRateObj = (symbol: string) => {
+  if (gameStore.currentPlayId === 'ZHENGMA')
+    return gameStore.getZhengmaShuangmianRewardRateObject(gameStore.zhengmaBallIndex, symbol)
+  return gameStore.playControlShuangmianRenderOptionMap.get(symbol)?.reward_rate
+}
+
+const getRetainRateObj = (symbol: string) => {
+  if (gameStore.currentPlayId === 'ZHENGMA')
+    return gameStore.getZhengmaShuangmianRetainRateObject(gameStore.zhengmaBallIndex, symbol)
+  return gameStore.playControlShuangmianRenderOptionMap.get(symbol)?.retain_rate
+}
+
+const getRewardRate = (symbol: string) => {
+  const rewardRateObj = getRewardRateObj(symbol)
+  if (!rewardRateObj) return ''
+
+  const baseBn = new BigNumber(rewardRateObj.base)
+  const changeBn = new BigNumber(rewardRateObj.change0)
+
+  return baseBn.plus(changeBn).toString()
+}
+
+const getRetainRate = (symbol: string) => {
+  const retainRateObj = getRetainRateObj(symbol)
+  if (!retainRateObj) return ''
+
+  const baseBn = new BigNumber(retainRateObj.base)
+  const changeBn = new BigNumber(retainRateObj.change0)
+
+  return baseBn.plus(changeBn).toString()
+}
 
 const handleInputFocus = () => {
   isChipSelectorVisible.value = true
@@ -78,8 +116,12 @@ const handleChipClick = (chip: number) => {
     </div>
 
     <div class="flex items-center justify-center text-[16px] font-[700] text-txt-base">
-      <!-- TODO: Data from WS -->
-      1.98
+      {{
+        toFixedWithoutTrailingZero(
+          gameStore.isOddsGame ? getRewardRate(symbol) : getRetainRate(symbol),
+          2,
+        ) || '-'
+      }}
     </div>
   </div>
 </template>

@@ -53,10 +53,24 @@ export type CommonStepPlayData = {
         number: {
           [key: string]: PlayControlCommonOption
         }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
+        }
       }
       CGS: {
         number: {
           [key: string]: PlayControlCommonOption
+        }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
         }
       }
     }
@@ -65,10 +79,24 @@ export type CommonStepPlayData = {
         number: {
           [key: string]: PlayControlCommonOption
         }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
+        }
       }
       CGS: {
         number: {
           [key: string]: PlayControlCommonOption
+        }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
         }
       }
     }
@@ -79,10 +107,24 @@ export type CommonStepPlayData = {
         number: {
           [key: string]: PlayControlCommonOption
         }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
+        }
       }
       CGS: {
         number: {
           [key: string]: PlayControlCommonOption
+        }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
         }
       }
     }
@@ -91,10 +133,24 @@ export type CommonStepPlayData = {
         number: {
           [key: string]: PlayControlCommonOption
         }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
+        }
       }
       CGS: {
         number: {
           [key: string]: PlayControlCommonOption
+        }
+        play?: {
+          [key: string]: {
+            set: {
+              [key: string]: PlayControlCommonOption
+            }
+          }
         }
       }
     }

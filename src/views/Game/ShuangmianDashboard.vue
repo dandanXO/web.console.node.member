@@ -114,6 +114,7 @@ onBeforeUnmount(() => {
         :title-color="`wave-${item.color}`"
         :title-text="$t(`shuangmianDashboard.${item.label}`)"
         :symbol="item.symbol"
+        :is-zhengma="gameStore.currentPlayId === 'ZHENGMA'"
       />
     </div>
 

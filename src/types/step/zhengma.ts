@@ -3,9 +3,18 @@ import type { ControlMode, ControlType, ControlUserGroup } from '../user'
 
 export interface ZhengmaStepPlaySerialData<T> {
   [key: string]: {
-    number: {
-      [key: string]: T
-    }
+    number: Record<string, T>
+  }
+}
+
+type ShuangmianOption = {
+  SHUANGMIAN: {
+    serial: Record<
+      string,
+      {
+        set: Record<string, PlayControlCommonOption>
+      }
+    >
   }
 }
 
@@ -18,6 +27,7 @@ export type ZhengmaStepPlayData = {
     [key in ControlType]: {
       [key in ControlUserGroup]: {
         serial: ZhengmaStepPlaySerialData<PlayControlCommonOption>
+        play?: ShuangmianOption
       }
     }
   }

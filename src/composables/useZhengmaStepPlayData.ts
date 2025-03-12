@@ -35,6 +35,14 @@ export const useZhengmaStepPlayData = () => {
     return zhengmaControlModeData.value?.serial[serial].number[number].retain_rate
   }
 
+  const getZhengmaShuangmianRewardRateObject = (serial: string, symbol: string) => {
+    return zhengmaControlModeData.value?.play?.SHUANGMIAN.serial[serial].set[symbol].reward_rate
+  }
+
+  const getZhengmaShuangmianRetainRateObject = (serial: string, symbol: string) => {
+    return zhengmaControlModeData.value?.play?.SHUANGMIAN.serial[serial].set[symbol].retain_rate
+  }
+
   return {
     zhengmaStepPlayData,
     zhengmaControlModeData,
@@ -42,5 +50,7 @@ export const useZhengmaStepPlayData = () => {
     isZhengmaNumberEnabled,
     getZhengmaNumberRewardRateObject,
     getZhengmaNumberRetainRateObject,
+    getZhengmaShuangmianRewardRateObject,
+    getZhengmaShuangmianRetainRateObject,
   }
 }
