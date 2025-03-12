@@ -123,9 +123,5 @@ export type ShuangmianSymbol =
 export interface MobileShuangmianBetItem {
   label: string
   symbol: ShuangmianSymbol
-  oddsObject: {
-    changeBn: BigNumber
-    odds: number
-  }
   color: string
 }

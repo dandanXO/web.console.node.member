@@ -295,16 +295,14 @@ watch(quancheNavId, (newVal) => {
           />
         </template>
         <template v-else>
-          <!-- TODO: Handle rate from WS span steps -->
           <MobileShuangmianBetInput
-            :symbol="symbol"
-            :focused="focusedSymbol === symbol"
-            @input-focus="focusSymbol(symbol)"
-            @input-click="focusSymbol(symbol)"
             v-for="symbol in gameStore.sortedSelectedSymbols"
             :key="symbol"
-            :rate="'1.98'"
+            :symbol="symbol"
+            :focused="focusedSymbol === symbol"
             :bet-units="gameStore.shuangmianBetsMap.get(symbol as ShuangmianSymbol) || 0"
+            @input-focus="focusSymbol(symbol)"
+            @input-click="focusSymbol(symbol)"
           />
         </template>
       </div>

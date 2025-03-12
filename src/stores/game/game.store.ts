@@ -36,7 +36,7 @@ import {
   qiuseBetTypeToSymbolMap,
   zhupengPlayIdMap,
 } from '@/utils/constants'
-import { padLeadingZero } from '@/utils/numbers'
+import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isPlayTypeWithSymbol, isShuangmianPlayType } from '@/utils/play'
@@ -447,6 +447,52 @@ export const useGameStore = defineStore('game', () => {
         playControlShuangmianRenderOptionMap.value.set(key, { ...value, number: key })
       })
     }
+  }
+
+  // TODO: Should gather into Shuangmian composable (SL-628)
+  const getShuangmianRewardRateObj = (symbol: string) => {
+    if (currentPlayId.value === 'ZHENGMA')
+      return getZhengmaShuangmianRewardRateObject(zhengmaBallIndex.value, symbol)
+    return playControlShuangmianRenderOptionMap.value.get(symbol)?.reward_rate
+  }
+
+  // TODO: Should gather into Shuangmian composable (SL-628)
+  const getShuangmianRetainRateObj = (symbol: string) => {
+    if (currentPlayId.value === 'ZHENGMA')
+      return getZhengmaShuangmianRetainRateObject(zhengmaBallIndex.value, symbol)
+    return playControlShuangmianRenderOptionMap.value.get(symbol)?.retain_rate
+  }
+
+  // TODO: Should gather into Shuangmian composable (SL-628)
+  const getShuangmianRewardRate = (symbol: string) => {
+    const rewardRateObj = getShuangmianRewardRateObj(symbol)
+    if (!rewardRateObj) return ''
+
+    const baseBn = new BigNumber(rewardRateObj.base)
+    const changeBn = new BigNumber(rewardRateObj.change0)
+
+    return baseBn.plus(changeBn).toString()
+  }
+
+  // TODO: Should gather into Shuangmian composable (SL-628)
+  const getShuangmianRetainRate = (symbol: string) => {
+    const retainRateObj = getShuangmianRetainRateObj(symbol)
+    if (!retainRateObj) return ''
+
+    const baseBn = new BigNumber(retainRateObj.base)
+    const changeBn = new BigNumber(retainRateObj.change0)
+
+    return baseBn.plus(changeBn).toString()
+  }
+
+  // TODO: Should gather into Shuangmian composable (SL-628)
+  const getShuangmianRateDisplay = (symbol: string) => {
+    return (
+      toFixedWithoutTrailingZero(
+        isOddsGame.value ? getShuangmianRewardRate(symbol) : getShuangmianRetainRate(symbol),
+        2,
+      ) || '-'
+    )
   }
 
   const updateGameOrders = (orders: Order[]) => {
@@ -1751,5 +1797,8 @@ export const useGameStore = defineStore('game', () => {
     addPillarNumbers,
     clearPillarNumbers,
     clearAllPillarsNumbers,
+    getShuangmianRewardRateObj,
+    getShuangmianRetainRateObj,
+    getShuangmianRateDisplay,
   }
 })

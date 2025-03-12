@@ -21,9 +21,13 @@ const isSelected = (symbol: string) => {
 }
 
 // TODO: add to utils and reuse in other components
-const getOddsTextColorClass = (changeBn: BigNumber) => {
-  if (!BigNumber.isBigNumber(changeBn)) {
-    changeBn = new BigNumber(changeBn)
+const getOddsTextColorClass = (symbol: string) => {
+  let changeBn: BigNumber
+
+  if (gameStore.isOddsGame) {
+    changeBn = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change0 || '')
+  } else {
+    changeBn = new BigNumber(gameStore.getShuangmianRetainRateObj(symbol)?.change0 || '')
   }
 
   return changeBn.isZero()
@@ -58,10 +62,10 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
       <span
         :class="[
           'font-arial text-[15px] font-[700]',
-          isSelected(item.symbol) ? 'text-white' : getOddsTextColorClass(item.oddsObject.changeBn),
+          isSelected(item.symbol) ? 'text-white' : getOddsTextColorClass(item.symbol),
         ]"
       >
-        {{ item.oddsObject.odds }}
+        {{ gameStore.getShuangmianRateDisplay(item.symbol) }}
       </span>
     </div>
   </div>

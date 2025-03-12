@@ -1,14 +1,17 @@
 <script setup lang="ts">
+import { useGameStore } from '@/stores'
+
 interface Props {
   symbol: string
   focused: boolean
-  rate: string
   betUnits: number
 }
 
 defineProps<Props>()
 
 defineEmits(['input-focus', 'input-click'])
+
+const gameStore = useGameStore()
 </script>
 
 <template>
@@ -21,7 +24,7 @@ defineEmits(['input-focus', 'input-click'])
       <span class="text-txt-card-base">@</span>
 
       <span class="text-wave-red">
-        {{ rate }}
+        {{ gameStore.getShuangmianRateDisplay(symbol) }}
       </span>
     </div>
 
