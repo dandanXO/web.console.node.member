@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
+import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
 import dayjs from 'dayjs'
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 
 import { SpanStatus, type Order, type Slip, type OrderDataType } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 const props = defineProps<{
@@ -13,12 +13,11 @@ const props = defineProps<{
 }>()
 
 const gameStore = useGameStore()
-const socketStore = useSocketStore()
 const { t } = useI18n()
 
 const activeRowId = ref<string | undefined>(undefined)
 const orders = ref<Order<OrderDataType>[]>([])
-const currentPage = ref(1)
+const currentPage = ref(0)
 const hasMore = ref(true)
 const isLoading = ref(false)
 const loadingTarget = ref<HTMLDivElement | null>(null)
@@ -58,56 +57,16 @@ const observer = new IntersectionObserver(
     }
   },
   {
-    threshold: 0.1,
+    threshold: 0.5,
     rootMargin: '100px',
   },
 )
 
 const loadNextPage = async () => {
+  if (isLoading.value || !hasMore.value) return
+
   isLoading.value = true
-
-  try {
-    const spanId = gameStore.currentSpanInfo?.id
-    const status = props.spanStatus === 'ALL' ? undefined : props.spanStatus
-    socketStore.emit({
-      action: 'REQ.GET.user.orders',
-      data: {
-        route: {
-          user_id: 'me',
-        },
-        query: {
-          game_id: gameStore.currentGameId,
-          span_id: spanId,
-          status,
-          page: currentPage.value,
-          size: pageSize,
-          fields:
-            'game|span|slips|refund_amount|reward_amount|rebate_amount|remain_amount|expect_reward_amount_1|expect_reward_amount_2',
-        },
-      },
-    })
-  } finally {
-    isLoading.value = false
-  }
-}
-
-const bindEvents = () => {
-  socketStore.on('RSP.GET.user.orders', (data) => {
-    if (data.err === 0 && data.msg?.orders) {
-      // 因為需要滾動載入資料, 所以不使用 gameStore.gameOrders, 改用 ref 的 orders
-      if (currentPage.value === 1) {
-        orders.value = data.msg.orders
-      } else {
-        orders.value = [...orders.value, ...data.msg.orders]
-      }
-
-      if (data.msg.orders.length < pageSize) {
-        hasMore.value = false
-      } else {
-        currentPage.value++
-      }
-    }
-  })
+  currentPage.value++
 }
 
 const getOrderBetResultObject = (order: Order<OrderDataType>) => {
@@ -124,26 +83,72 @@ const getOrderBetResultObject = (order: Order<OrderDataType>) => {
 }
 
 watch(
-  () => [
-    currentPage.value,
-    gameStore.currentGameId,
-    props.spanStatus,
-    gameStore.currentSpanInfo?.id,
-  ],
-  () => {
-    if (currentPage.value !== 1) {
+  () => [gameStore.currentGameId, gameStore.currentSpanInfo],
+  ([newGameId, newSpanInfo], [oldGameId, oldSpanInfo]) => {
+    if (newSpanInfo !== oldSpanInfo || !newGameId || newGameId !== oldGameId) {
       currentPage.value = 1
-    } else {
-      hasMore.value = true
       orders.value = []
-      loadNextPage()
+      hasMore.value = true
+      isLoading.value = false
+      return
     }
+  },
+  { deep: true },
+)
+
+watch(
+  () => [currentPage.value, pageSize, gameStore.currentGameId, gameStore.currentSpanInfo],
+  ([newPage, newPageSize, newGameId, newSpanInfo]) => {
+    if (!newGameId) return
+
+    const status = props.spanStatus === 'ALL' ? undefined : props.spanStatus
+
+    gameStore.getOrdersFromWs({
+      page: newPage,
+      size: newPageSize,
+      gameId: newGameId,
+      spanId: typeof newSpanInfo === 'number' ? String(newSpanInfo) : newSpanInfo?.id,
+      status,
+    })
+  },
+  { deep: true },
+)
+
+watch(
+  () => gameStore.gameOrders,
+  (newOrders) => {
+    if (!newOrders) {
+      isLoading.value = false
+      return
+    }
+
+    if (currentPage.value === 1) {
+      orders.value = newOrders
+    } else {
+      orders.value = [...orders.value, ...newOrders]
+    }
+
+    hasMore.value = newOrders.length >= pageSize
+    isLoading.value = false
+  },
+  {
+    immediate: true,
   },
 )
 
-onMounted(() => {
-  bindEvents()
-  loadNextPage()
+const resetBasicCondition = () => {
+  // 如果已經有資料，去其他頁面再回來，會發生資料無法重載的問題， 所以需要重置
+  currentPage.value = 0
+  orders.value = []
+  hasMore.value = true
+  isLoading.value = false
+}
+
+onMounted(async () => {
+  resetBasicCondition()
+
+  await nextTick()
+  gameStore.getGamesFromWs()
   if (loadingTarget.value) {
     observer.observe(loadingTarget.value)
   }
@@ -168,7 +173,7 @@ const getOrderStatusText = (status: number) => {
     case SpanStatus.closedAndRedeemed:
       return t('gameOrders.settled')
     default:
-      return ''
+      return '-'
   }
 }
 
@@ -216,7 +221,9 @@ const getSlipBallText = (slip: Slip) => {
         <span class="text-[11px] font-[500] text-white">
           {{ $t('gameOrders.potentialWin') }}
         </span>
-        <span class="font-roboto text-[12px] font-[500] text-white">{{ summaryPotentialWin }}</span>
+        <span class="text-right font-roboto text-[12px] font-[500] text-white"
+          >{{ summaryPotentialWin }}
+        </span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center">
         <span class="text-[11px] font-[500] text-white">{{ $t('gameOrders.return') }} </span>
@@ -276,24 +283,24 @@ const getSlipBallText = (slip: Slip) => {
                 <div class="flex items-center justify-between">
                   <div class="text-[#FFEC87]">{{ order.amount }}</div>
                   <div class="text-right text-bw-100">
-                    {{ order.balance_after_created }}
+                    {{ order.balance_after_created ?? '-' }}
                   </div>
                 </div>
               </td>
 
               <td>
                 <div class="pt-[18px] text-right text-bw-100">
-                  {{ getOrderBetResultObject(order).potentialWin }}
+                  {{ getOrderBetResultObject(order).potentialWin ?? '-' }}
                 </div>
               </td>
               <td>
                 <div class="pt-[18px] text-right text-txt-plateB">
-                  {{ getOrderBetResultObject(order).returnAmount }}
+                  {{ getOrderBetResultObject(order).returnAmount ?? '-' }}
                 </div>
               </td>
               <td class="pr-[5px]">
                 <div class="min-w-[100px] pt-[18px] text-right text-txt-plateB">
-                  {{ getOrderBetResultObject(order).result }}
+                  {{ getOrderBetResultObject(order).result ?? '-' }}
                 </div>
               </td>
             </tr>
@@ -336,7 +343,7 @@ const getSlipBallText = (slip: Slip) => {
                               {{
                                 slip.reward_rate
                                   ? toFixedWithoutTrailingZero(slip.reward_rate, 2)
-                                  : ''
+                                  : '-'
                               }}
                             </span>
                             <span class="text-white"> ${{ slip.amount }}</span>
@@ -358,6 +365,12 @@ const getSlipBallText = (slip: Slip) => {
           </template>
         </tbody>
       </table>
+
+      <div ref="loadingTarget" class="w-[100vw] py-4 text-center text-white">
+        <template v-if="hasMore">
+          <span class="loading loading-spinner loading-xs"></span>
+        </template>
+      </div>
     </div>
   </div>
 </template>
