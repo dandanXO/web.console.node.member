@@ -7,6 +7,7 @@ import { MobileModal } from '@/components/MobileModal'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isShuangmianPlayType } from '@/utils/play'
 import type { DetailPlayType } from '@/types/play'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
@@ -66,7 +67,7 @@ defineExpose({ showModal, close })
             <span class="text-txt-card-base">@</span>
 
             <span class="text-wave-red">
-              {{ slip.reward_rate }}
+              {{ toFixedWithoutTrailingZero(slip.reward_rate, 2) }}
             </span>
           </div>
 
