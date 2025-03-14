@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, toRef } from 'vue'
+import { computed, ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { useXingpengBetResult } from '@/composables'
@@ -19,7 +19,7 @@ const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 const gameStore = useGameStore()
 
 const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
-  toRef(() => props.betReqMsg),
+  props.betReqMsg,
 )
 
 const playTitleKey = computed(() => {

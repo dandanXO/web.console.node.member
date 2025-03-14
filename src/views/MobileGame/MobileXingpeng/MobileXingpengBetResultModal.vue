@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, toRef } from 'vue'
+import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { useXingpengBetResult } from '@/composables'
@@ -15,7 +15,7 @@ const open = ref(false)
 const gameStore = useGameStore()
 
 const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
-  toRef(() => props.betReqMsg),
+  props.betReqMsg,
 )
 
 // 開啟彈窗
