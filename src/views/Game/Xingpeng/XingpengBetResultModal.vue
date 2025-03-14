@@ -83,7 +83,7 @@ defineExpose({ showModal, close, addRspData })
       <div class="px-[5px]">
         <template v-if="gameStore.isLianpeng">
           <div
-            class="text-lg font-bold text-wave-blue"
+            class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue"
             v-for="(set, setIndex) in sets"
             :key="setIndex"
           >
