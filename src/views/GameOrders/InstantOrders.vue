@@ -1,21 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import BigNumber from 'bignumber.js'
 import dayjs from 'dayjs'
 import { useI18n } from 'vue-i18n'
 
-import { SpanStatus, type Order } from '@/types'
+import { SpanStatus, type Order, type OrderDataType } from '@/types'
 import { useGameStore } from '@/stores'
 
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
 const { t } = useI18n()
-const mockSummary = {
-  betAmount: 35,
-  return: '0.00',
-  result: '0.00',
-}
 
-const getPlayTypeText = (order: Order) => {
+const getPlayTypeText = (order: Order<{ game_id: string; play_id: string; span_id: string }>) => {
   if (order.slips.length === 0) return ''
 
   const playId = order.slips[0].play_id
@@ -23,6 +20,32 @@ const getPlayTypeText = (order: Order) => {
 
   return `${t(`play.${playId}`)} - ${t(`gameOrders.serial.${order.slips[0].data?.data?.serial}`)}`
 }
+
+const getOrderBetResultObject = (order: Order<OrderDataType>) => {
+  const expectRewardAmount2 = new BigNumber(order.expect_reward_amount_2 || 0)
+  const remainAmount = new BigNumber(order.remain_amount || 0)
+  const rewardAmount = new BigNumber(order.reward_amount || 0)
+  const refundAmount = new BigNumber(order.refund_amount || 0)
+
+  return {
+    potentialWin: expectRewardAmount2.minus(remainAmount).toString(), // 可贏
+    returnAmount: rewardAmount.toString(), // 返還
+    result: refundAmount.minus(remainAmount).toString(), // 結果
+  }
+}
+
+const summaryResult = computed(() => {
+  if (
+    !gameStore.gameOrderTotalSummary ||
+    !gameStore.gameOrderTotalSummary.amount ||
+    !gameStore.gameOrderTotalSummary.refund_amount
+  )
+    return '-'
+
+  return new BigNumber(gameStore.gameOrderTotalSummary?.amount || 0).minus(
+    new BigNumber(gameStore.gameOrderTotalSummary?.remain_amount || 0),
+  )
+})
 </script>
 
 <template>
@@ -38,7 +61,7 @@ const getPlayTypeText = (order: Order) => {
           {{ $t('gameOrders.betAmount') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ mockSummary.betAmount }}
+          {{ gameStore.gameOrderTotalSummary?.amount }}
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
@@ -46,7 +69,7 @@ const getPlayTypeText = (order: Order) => {
           {{ $t('gameOrders.return') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ mockSummary.return }}
+          {{ gameStore.gameOrderTotalSummary?.reward_amount }}
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
@@ -54,7 +77,7 @@ const getPlayTypeText = (order: Order) => {
           {{ $t('gameOrders.result') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ mockSummary.result }}
+          {{ summaryResult }}
         </div>
       </div>
     </div>
@@ -138,15 +161,21 @@ const getPlayTypeText = (order: Order) => {
                 <CollapsibleSlips :order="order" />
               </template>
             </th>
-            <td class="w-[150px] text-right text-[15px] font-[700] text-txt-tit">1234567890.00</td>
-            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-card-base">
-              1234567890
+            <td class="w-[150px] text-right text-[15px] font-[700] text-txt-tit">
+              {{ order.amount }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-[500] text-txt-card-base">
-              1234567890.00
+              {{ order.amount }}
             </td>
-            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-link">1234567890.00</td>
-            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-tit">1234567890.00</td>
+            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-card-base">
+              {{ getOrderBetResultObject(order).potentialWin }}
+            </td>
+            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-link">
+              {{ getOrderBetResultObject(order).returnAmount }}
+            </td>
+            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-tit">
+              {{ getOrderBetResultObject(order).result }}
+            </td>
             <td>
               <div class="delete-icon text-red h-[18px] w-[18px] cursor-pointer"></div>
             </td>

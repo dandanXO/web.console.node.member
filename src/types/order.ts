@@ -13,6 +13,9 @@ export interface Slip {
   retain_amount?: string
   retain_rate?: string
   reward_amount?: string
+  expect_reward_amount_1?: string
+  expect_reward_amount_2?: string
+  remain_amount?: string
   data: {
     number?: string
     serial?: string
@@ -46,11 +49,41 @@ export interface Order<D = string> {
   balance_after_redeemed?: string
   balance_before_created?: string
   balance_before_redeemed?: string
+  expect_reward_amount_1?: string // 預期中獎金額最小值
+  expect_reward_amount_2?: string // 預期中獎金額最大值
+  rebate_amount?: string
+  remain_amount?: string
+  retain_amount?: string
+  reward_amount?: string
+  refund_amount?: string
   game?: {
     id: string
     name: string
   }
+  span?: {
+    id: string
+    code: string
+  }
   status?: SpanStatus
+}
+
+export interface OrderDataType {
+  // Order 的 data 型別  default: String, WS也會傳 Object, 這是其結構
+  game_id: string
+  play_id: string
+  span_id: string
+  slips: { data: Slip[] }
+}
+
+export interface GameOrderTotalSummary {
+  amount: string
+  rebate_amount: string
+  refund_amount: string
+  remain_amount: string
+  retain_amount: string
+  reward_amount: string
+  expect_reward_amount_1?: string
+  expect_reward_amount_2?: string
 }
 
 /* 暫定分類項目 */

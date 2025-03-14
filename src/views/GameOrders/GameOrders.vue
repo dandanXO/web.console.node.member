@@ -22,26 +22,22 @@ const activeOrderTab = ref('instantOrders')
 const spanStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 const currentDetail = ref<CategorizedItem | null>(null)
-const gameFilterId = ref<GameTypeId | 'ALL'>('ALL')
+const gameFilterId = ref<GameTypeId | 'ALL'>(
+  route.name === 'lobby-orders' ? 'ALL' : (route.params.gameId as GameTypeId),
+)
 
 const isShowingDetail = computed(() => currentDetail.value !== null)
 watchEffect(() => {
-  if (gameFilterId.value === 'ALL') {
-    gameStore.getAllOrdersFromWs({
-      page: currentPage.value,
-      size: pageSize.value,
-      ...(spanStatusTab.value !== 'ALL' && { status: spanStatusTab.value }),
-    })
-  }
-  if (gameStore.currentSpanInfo?.id && gameFilterId.value !== 'ALL') {
-    gameStore.getOrdersFromWs({
-      page: currentPage.value,
-      size: pageSize.value,
-      gameId: gameFilterId.value,
-      spanId: gameStore.currentSpanInfo.id,
-      ...(spanStatusTab.value !== 'ALL' && { status: spanStatusTab.value }),
-    })
-  }
+  const spanId = route.name === 'lobby-orders' ? undefined : gameStore.currentSpanInfo?.id
+  const status = spanStatusTab.value === 'ALL' ? undefined : spanStatusTab.value
+
+  gameStore.getOrdersFromWs({
+    page: currentPage.value,
+    size: pageSize.value,
+    gameId: gameFilterId.value === 'ALL' ? undefined : gameFilterId.value,
+    spanId,
+    status,
+  })
 })
 
 const gameFilterList = computed(() => {
@@ -94,13 +90,6 @@ const handleClickStatusTab = (tab: {
   spanStatusTab.value = tab.value
 }
 
-const handleClickFilter = () => {
-  const filterValue = {
-    pageSize: pageSize.value,
-    currentPage: currentPage.value,
-  }
-}
-
 const handleChangePageSize = (size: number) => {
   pageSize.value = size
   currentPage.value = 1 // 換頁後回到第一頁
@@ -108,8 +97,8 @@ const handleChangePageSize = (size: number) => {
   elm?.blur()
 }
 
-const handlePageChange = (page: number) => {
-  // 處理換頁事件, 串接 WS 取得資料
+const handleClickFilter = () => {
+  // 點擊 filter
 }
 
 const handleRefresh = () => {
@@ -123,29 +112,12 @@ const updateGameFilter = (game: { id: string; name: string }) => {
   elm?.blur()
 }
 
-watch(currentPage, (newVal: number) => {
-  handlePageChange(newVal)
-})
-
 watch(activeOrderTab, (newVal: string) => {
   if (newVal === 'instantOrders') {
     currentDetail.value = null
   }
 })
 
-watch(
-  () => route.params,
-  (newVal) => {
-    if (newVal.gameId) {
-      gameFilterId.value = newVal.gameId as GameTypeId
-    } else {
-      gameFilterId.value = 'ALL'
-    }
-  },
-  {
-    immediate: true,
-  },
-)
 onMounted(() => {
   gameStore.getGamesFromWs()
 })

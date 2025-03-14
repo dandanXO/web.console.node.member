@@ -16,6 +16,8 @@ import {
   type StepData,
   type Slip,
   type Order,
+  type OrderDataType,
+  type GameOrderTotalSummary,
   type SpanStatus,
   type QiuseColors,
   type SpanInfo,
@@ -168,8 +170,12 @@ export const useGameStore = defineStore('game', () => {
   const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
-  const gameOrders = ref<Order[]>()
+  const gameOrders = ref<Order<OrderDataType>[]>()
+  const gameOrderTotalSummary = ref<GameOrderTotalSummary>()
+
+  // 遊戲開獎結果
   const gameResults = ref<GameResult[]>([])
+
   const gameInfoList = ref<GameInfo[]>([])
   const qiuseSelectedBetTypesSet = ref(new Set<string>())
   const warningNumbersSet = ref(new Set<number>())
@@ -495,8 +501,9 @@ export const useGameStore = defineStore('game', () => {
     )
   }
 
-  const updateGameOrders = (orders: Order[]) => {
+  const updateGameOrders = (orders: Order<OrderDataType>[], summary: GameOrderTotalSummary) => {
     gameOrders.value = orders
+    gameOrderTotalSummary.value = summary
   }
 
   const updateGameResults = (results: GameResult[]) => {
@@ -763,11 +770,24 @@ export const useGameStore = defineStore('game', () => {
     })
 
     // WS: 01.03
-    socketStore.on('RSP.GET.user.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
-      if (data.err === ErrorCode.success) {
-        updateGameOrders(data.msg.orders)
-      }
-    })
+    socketStore.on(
+      'RSP.GET.user.orders',
+      (
+        data: SocketResponseData<{
+          orders: Order<{
+            game_id: string
+            play_id: string
+            span_id: string
+            slips: { data: Slip[] }
+          }>[]
+          total: GameOrderTotalSummary
+        }>,
+      ) => {
+        if (data.err === ErrorCode.success) {
+          updateGameOrders(data.msg.orders, data.msg.total)
+        }
+      },
+    )
 
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
@@ -829,13 +849,6 @@ export const useGameStore = defineStore('game', () => {
     socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       if (data.err === ErrorCode.success) {
         updatePlayControlOptionsForPlayType(data.msg.step)
-      }
-    })
-
-    // WS: 05.01
-    socketStore.on('RSP.GET.game.span.orders', (data: SocketResponseData<{ orders: Order[] }>) => {
-      if (data.err === ErrorCode.success) {
-        updateGameOrders(data.msg.orders)
       }
     })
   }
@@ -1434,14 +1447,18 @@ export const useGameStore = defineStore('game', () => {
     getGamePlayStep({ gameId: newGameId, playId: newPlayId })
   })
 
-  const getAllOrdersFromWs = ({
+  const getOrdersFromWs = ({
     page = 1,
-    size = 20,
+    size = 1002,
     status,
+    gameId,
+    spanId,
   }: {
     page?: number
     size?: number
     status?: SpanStatus
+    gameId?: GameTypeId
+    spanId?: string
   }) => {
     // WS: 01.03
     socketStore.emit({
@@ -1451,42 +1468,15 @@ export const useGameStore = defineStore('game', () => {
           user_id: 'me',
         },
         query: {
-          page,
-          size,
-          status,
-          fields:
-            'game|span|slips|retain_amount|rabate_amount|reward_amount|remain_amount|refund_amount|expect_reward_ampunt_1|expect_reward_ampunt_2',
-        },
-      },
-    })
-  }
-
-  const getOrdersFromWs = ({
-    page = 1,
-    size = 20,
-    status,
-    gameId,
-    spanId,
-  }: {
-    page?: number
-    size?: number
-    status?: SpanStatus
-    gameId: GameTypeId
-    spanId: string
-  }) => {
-    // WS: 05.01
-    socketStore.emit({
-      action: 'REQ.GET.game.span.orders',
-      data: {
-        route: {
           game_id: gameId,
           span_id: spanId,
-        },
-        query: {
           page,
           size,
           status,
-          fields: 'game|span|slips',
+          claimed_at: '',
+          created_at: '',
+          fields:
+            'game|span|slips|refund_amount|reward_amount|rebate_amount|remain_amount|expect_reward_amount_1|expect_reward_amount_2',
         },
       },
     })
@@ -1679,6 +1669,7 @@ export const useGameStore = defineStore('game', () => {
     playControlSetRenderOptionMap,
     gameOrders,
     gameResults,
+    gameOrderTotalSummary,
     gameInfoList,
     selectedNumbersSet,
     selectedSymbolsSet,
@@ -1734,7 +1725,6 @@ export const useGameStore = defineStore('game', () => {
     postCurrentXingpengBetsToWs,
     postCurrentQiuseBetsToWs,
     getGamePlayStep,
-    getAllOrdersFromWs,
     getOrdersFromWs,
     getGameResultsFromWs,
     hasSelectedNumbers,
