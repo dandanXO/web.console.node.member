@@ -28,7 +28,13 @@ const emit = defineEmits<{
 defineExpose({
   showModal() {
     if (dialogRef.value) {
-      dialogRef.value.showModal()
+      /**
+       * NOTE (SL-562):
+       * 當  dialog 開啟時同時可能會有 toast 訊息時，要使用 show() 而非 showModal(),
+       * 因為 showModal() 會導致 dialog 被瀏覽器注入到 #top-level, 此時 toast 訊息的 z-index
+       * 便無法顯示在最上層。（Ref: https://github.com/saadeghi/daisyui/issues/2858#issuecomment-2722128665）
+       */
+      dialogRef.value.show()
     }
   },
   close() {
@@ -39,7 +45,7 @@ defineExpose({
 })
 </script>
 <template>
-  <dialog ref="dialogRef" class="modal">
+  <dialog ref="dialogRef" class="modal bg-[#00000066]">
     <div
       class="modal-box px-[20px] py-[10px] text-[14px] font-[400] text-txt-card-base"
       v-bind="$attrs"
