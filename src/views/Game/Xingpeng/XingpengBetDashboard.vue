@@ -4,7 +4,12 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
-import { type XingpengBetRspData, ErrorCode, type XingpengBetCountType } from '@/types'
+import {
+  type XingpengBetRspData,
+  ErrorCode,
+  type XingpengBetCountType,
+  type XingpengBetReqMsg,
+} from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -21,6 +26,7 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betReqMsg = ref<XingpengBetReqMsg>()
 
 const title = computed(() => {
   if (gameStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
@@ -54,8 +60,8 @@ const handleClearBetAmounts = () => {
 }
 
 const handleTestConfirmBet = () => {
-  const reqMsg = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
-  reqMsg && betResultModalRef.value?.showModal(reqMsg)
+  betReqMsg.value = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
@@ -173,6 +179,7 @@ onMounted(() => {
 
     <XingpengBetResultModal
       ref="betResultModalRef"
+      :bet-req-msg="betReqMsg"
       :on-confirm="handleConfirmBet"
       :on-cancel="() => betResultModalRef?.close()"
     />

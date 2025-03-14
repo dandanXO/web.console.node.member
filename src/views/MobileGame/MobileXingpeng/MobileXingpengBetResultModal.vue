@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, toRef } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { useXingpengBetResult } from '@/composables'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
+
+const props = defineProps<{ betReqMsg?: XingpengBetReqMsg }>()
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
@@ -12,14 +14,14 @@ const open = ref(false)
 
 const gameStore = useGameStore()
 
-const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } =
-  useXingpengBetResult()
+const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
+  toRef(() => props.betReqMsg),
+)
 
 // 開啟彈窗
 // 因為星碰下注是一次送多個 Order，所以能預先知道總共要收到幾個RSP
-const showModal = (reqMsg: XingpengBetReqMsg) => {
+const showModal = () => {
   // 先依照星碰玩法排序
-  reqOrders.value = reqMsg.data.orders
   rspOrders.value = []
   open.value = true
 }
