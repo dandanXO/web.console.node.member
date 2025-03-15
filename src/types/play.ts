@@ -67,6 +67,14 @@ export type TiandipengSubPlayType =
   | 'TECHUANLIANPENG' // 特串連碰
   | 'TECHUANZHUPENG' // 特串柱碰
 
+/** 天地碰 WS 下注 Play ID */
+export type TiandipengPlayId =
+  | 'TIANDIPENG2' // 天地 2 單碰
+  | 'TIANDIPENG2_LIANPENG' // 天地 2 連碰
+  | 'TIANDIPENG3' // 天地 3 單碰
+  | 'TIANDIPENG3_LIANPENG' // 天地 3 連碰
+  | 'TIANDIPENG3_ZHUPENG' // 天地 3 柱碰
+
 /** 天碰碰數計算類型 */
 export type TiandipengBetCountType =
   | TiandipengPlayType
