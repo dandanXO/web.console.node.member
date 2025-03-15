@@ -166,7 +166,7 @@ const summaryResult = computed(() => {
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
               {{ getOrderBetResultObject(order).returnAmount }}
             </td>
-            <td class="w-[150px] text-right text-[13px] font-medium text-txt-tit">
+            <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
               {{ getOrderBetResultObject(order).result }}
             </td>
             <td>

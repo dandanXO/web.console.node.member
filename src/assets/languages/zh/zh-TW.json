@@ -71,17 +71,24 @@
     "BUZHONG_FUXUAN": "多選不中 - 複選",
     "BUZHONG_DUOZU": "多選不中 - 多組",
     "QUANCHE_SHUANGMIAN": "全車 - 雙面",
-    "TEMA_SHUANGMIAN": "特碼 - 雙面",
-    "ZHENGMA_SHUANGMIAN": "正碼 - 雙面",
+    "TEMA_SHUANGMIAN": "雙面 - 特碼",
+    "ZHENGMA_SHUANGMIAN": "雙面",
     "XINGPENG2": "二星",
     "XINGPENG3": "三星",
     "XINGPENG4": "四星",
-    "XINGPENG5": "五星"
+    "XINGPENG5": "五星",
+    "TIANDIPENG2": "天碰二",
+    "TIANDIPENG3": "天碰三",
+    "TIANDIPENG4": "天碰四"
+  },
+  "subPlay": {
+    "LIANPENG": "連碰",
+    "ZHUPENG": "柱碰",
+    "LIANZHUPENG": "雙星連柱碰"
   },
   "xingpengSubPlay": {
     "LIANPENG": "連碰",
     "ZHUPENG": "柱碰",
-    "LIANZHUPENG": "雙星連柱碰",
     "SHUANGXINGLIANZHUPENG": "雙星連柱碰",
     "SHUANGLIANPENG": "雙連碰",
     "THREE_ZHONG_TWO": "三中二",
