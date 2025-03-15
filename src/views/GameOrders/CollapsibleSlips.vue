@@ -7,10 +7,10 @@ import {
   DefaultSlipsContent,
   QiuseSlipsContent,
   ShuangmianSlipsContent,
+  LianpengSlipsContent,
   LianzhupengSlipsContent,
+  ZhupengSlipsContent,
 } from './SlipsContent'
-import LianpengSlipsContent from './SlipsContent/LianpengSlipsContent.vue'
-import ZhupengSlipsContent from './SlipsContent/ZhupengSlipsContent.vue'
 
 interface Props {
   order: Order<OrderDataType>
