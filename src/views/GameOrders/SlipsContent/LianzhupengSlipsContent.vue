@@ -9,20 +9,20 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const reqSlips = computed(() => props.order.data?.slips[0])
+const reqSlip = computed(() => props.order.data?.slips[0])
 </script>
 <template>
   <div class="flex items-center gap-1">
     <span class="font-medium text-txt-card-base">連二星/</span>
-    <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
-      {{ reqSlips?.data.sets[0].join(', ') }}
+    <span class="min-w-[20px] font-medium text-wave-blue">
+      {{ reqSlip?.data.sets[0].join(', ') }}
     </span>
   </div>
 
   <div class="flex items-center gap-1">
     <span class="font-medium text-txt-card-base">組三星/</span>
-    <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
-      {{ reqSlips?.data.sets[0].join(', ') }}
+    <span class="min-w-[20px] font-medium text-wave-blue">
+      {{ reqSlip?.data.sets[0].join(', ') }}
     </span>
   </div>
 </template>

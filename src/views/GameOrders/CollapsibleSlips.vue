@@ -9,6 +9,8 @@ import {
   ShuangmianSlipsContent,
   LianzhupengSlipsContent,
 } from './SlipsContent'
+import LianpengSlipsContent from './SlipsContent/LianpengSlipsContent.vue'
+import ZhupengSlipsContent from './SlipsContent/ZhupengSlipsContent.vue'
 
 interface Props {
   order: Order<OrderDataType>
@@ -20,9 +22,27 @@ const MIN_SLIPS_COUNT = 5
 
 const SlipsContentComponentMap: Partial<Record<string, Component>> = {
   QIUSE: markRaw(QiuseSlipsContent),
+  // Shuangmian
   QUANCHE_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
   TEMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
   ZHENGMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
+  // Lianpeng
+  XINGPENG2_LIANPENG: markRaw(LianpengSlipsContent),
+  XINGPENG3_LIANPENG: markRaw(LianpengSlipsContent),
+  XINGPENG4_LIANPENG: markRaw(LianpengSlipsContent),
+  XINGPENG5_LIANPENG: markRaw(LianpengSlipsContent),
+  TIANDIPENG2_LIANPENG: markRaw(LianpengSlipsContent),
+  TIANDIPENG3_LIANPENG: markRaw(LianpengSlipsContent),
+  TIANDIPENG4_LIANPENG: markRaw(LianpengSlipsContent),
+  // Zhupeng
+  XINGPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
+  XINGPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
+  XINGPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
+  XINGPENG5_ZHUPENG: markRaw(ZhupengSlipsContent),
+  TIANDIPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
+  TIANDIPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
+  TIANDIPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
+  // Lianzhupeng
   XINGPENG3_LIANZHUPENG: markRaw(LianzhupengSlipsContent),
 }
 
@@ -43,33 +63,19 @@ const visibleSlips = computed(() =>
 const showAllSlips = () => {
   showAll.value = true
 }
-
-// const getSlipBallText = (slip: Slip) => {
-//   const playId = props.order.slips[0].play_id
-//   const slipData = slip.data?.data
-//   switch (playId) {
-//     case 'QIUSE':
-//       return t(`qiuse.${slipData?.symbol}`)
-//     case 'QUANCHE_SHUANGMIAN':
-//     case 'TEMA_SHUANGMIAN':
-//     case 'ZHENGMA_SHUANGMIAN':
-//       return t(`shuangmian.${slipData?.symbol}`)
-//     case 'XINGPENG3':
-//     default:
-//       return slipData?.number
-//   }
-// }
 </script>
 
 <template>
   <div class="flex flex-col">
     <component :is="currentComponent" :order="order" :slips="visibleSlips" />
+
     <button
       v-if="showMoreButton"
       @click="showAllSlips"
-      class="more-icon mt-[5px] h-[14px] w-[28px] bg-white"
+      class="more-icon mt-[5px] h-[14px] w-7 bg-white"
     ></button>
-    <div class="mt-[15px] text-[13px] font-[700] text-wave-blue">
+
+    <div class="mt-[15px] font-bold text-wave-blue">
       {{ $t('gameOrders.total') }} {{ order.slips.length }} {{ $t('gameOrders.bets') }}
     </div>
   </div>

@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 import BigNumber from 'bignumber.js'
 import {
   BetResultOrderStatus,
@@ -7,7 +7,7 @@ import {
   type XingpengRspOrder,
 } from '@/types'
 
-export const useXingpengBetResult = (reqMsg: XingpengBetReqMsg | undefined) => {
+export const useXingpengBetResult = (reqMsg: Ref<XingpengBetReqMsg | undefined>) => {
   const playInOrders: string[] = [
     'XINGPENG2_LIANPENG',
     'XINGPENG3_LIANPENG',
@@ -23,7 +23,7 @@ export const useXingpengBetResult = (reqMsg: XingpengBetReqMsg | undefined) => {
 
   const rspOrders = ref<XingpengRspOrder[]>([])
 
-  const reqOrders = computed(() => reqMsg?.data.orders ?? [])
+  const reqOrders = computed(() => reqMsg.value?.data.orders ?? [])
 
   /** 按照預定順序排列下注玩法 */
   const sortedPlayIds = computed(() =>
