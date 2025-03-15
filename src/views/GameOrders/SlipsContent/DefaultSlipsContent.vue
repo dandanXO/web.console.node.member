@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { Slip } from '@/types'
+import type { Order, OrderDataType, Slip } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
+  order: Order<OrderDataType>
   slips: Slip[]
 }
 
@@ -12,7 +13,7 @@ defineProps<Props>()
   <div v-for="slip in slips" :key="slip.id" class="flex items-center gap-[3px]">
     <!-- 球號 -->
     <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
-      {{ slip.data.data?.number }}
+      {{ slip.data.data!.number }}
     </span>
 
     <!-- 分隔符 -->

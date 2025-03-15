@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import { ref, computed, markRaw } from 'vue'
 
 import type { Order, OrderDataType } from '@/types'
 
-import { DefaultSlipsContent } from './SlipsContent'
+import {
+  DefaultSlipsContent,
+  QiuseSlipsContent,
+  ShuangmianSlipsContent,
+  LianzhupengSlipsContent,
+} from './SlipsContent'
 
 interface Props {
   order: Order<OrderDataType>
@@ -12,17 +16,19 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const { t } = useI18n()
-
 const MIN_SLIPS_COUNT = 5
 
-const SlipsContentComponentMap: Record<string, typeof DefaultSlipsContent> = {
-  XINGPENG3: markRaw(DefaultSlipsContent),
+const SlipsContentComponentMap: Partial<Record<string, typeof DefaultSlipsContent>> = {
+  QIUSE: markRaw(QiuseSlipsContent),
+  QUANCHE_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
+  TEMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
+  ZHENGMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
+  XINGPENG3_LIANZHUPENG: markRaw(LianzhupengSlipsContent),
 }
 
 const showAll = ref(false)
 
-const playId = computed(() => props.order.slips[0].play_id!)
+const playId = computed(() => props.order.data!.play_id)
 
 const currentComponent = computed(
   () => SlipsContentComponentMap[playId.value] ?? markRaw(DefaultSlipsContent),
@@ -57,7 +63,7 @@ const showAllSlips = () => {
 
 <template>
   <div class="flex flex-col">
-    <component :is="currentComponent" :slips="visibleSlips" />
+    <component :is="currentComponent" :order="order" :slips="visibleSlips" />
     <button
       v-if="showMoreButton"
       @click="showAllSlips"
