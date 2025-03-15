@@ -16,16 +16,16 @@ const { t } = useI18n()
 
 const MIN_SLIPS_COUNT = 5
 
-const SlipsContentComponentMap = {
+const SlipsContentComponentMap: Record<string, typeof DefaultSlipsContent> = {
   XINGPENG3: markRaw(DefaultSlipsContent),
 }
 
 const showAll = ref(false)
 
-const playId = computed(() => props.order.slips[0].play_id)
+const playId = computed(() => props.order.slips[0].play_id!)
 
 const currentComponent = computed(
-  () => SlipsContentComponentMap[playId] ?? markRaw(DefaultSlipsContent),
+  () => SlipsContentComponentMap[playId.value] ?? markRaw(DefaultSlipsContent),
 )
 
 const showMoreButton = computed(() => props.order.slips.length > MIN_SLIPS_COUNT && !showAll.value)
