@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, markRaw } from 'vue'
+import { ref, computed, markRaw, type Component } from 'vue'
 
 import type { Order, OrderDataType } from '@/types'
 
@@ -18,7 +18,7 @@ const props = defineProps<Props>()
 
 const MIN_SLIPS_COUNT = 5
 
-const SlipsContentComponentMap: Partial<Record<string, typeof DefaultSlipsContent>> = {
+const SlipsContentComponentMap: Partial<Record<string, Component>> = {
   QIUSE: markRaw(QiuseSlipsContent),
   QUANCHE_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
   TEMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
