@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { ref, computed, markRaw } from 'vue'
 
-import type { Order, Slip, OrderDataType } from '@/types'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import type { Order, OrderDataType } from '@/types'
+
+import { DefaultSlipsContent } from './SlipsContent'
 
 interface Props {
   order: Order<OrderDataType>
@@ -14,44 +15,49 @@ const props = defineProps<Props>()
 const { t } = useI18n()
 
 const MIN_SLIPS_COUNT = 5
+
+const SlipsContentComponentMap = {
+  XINGPENG3: markRaw(DefaultSlipsContent),
+}
+
+const showAll = ref(false)
+
+const playId = computed(() => props.order.slips[0].play_id)
+
+const currentComponent = computed(
+  () => SlipsContentComponentMap[playId] ?? markRaw(DefaultSlipsContent),
+)
+
+const showMoreButton = computed(() => props.order.slips.length > MIN_SLIPS_COUNT && !showAll.value)
+
 const visibleSlips = computed(() =>
   showMoreButton.value ? props.order.slips.slice(0, MIN_SLIPS_COUNT) : props.order.slips,
 )
-const showAll = ref(false)
-const showMoreButton = computed(() => props.order.slips.length > MIN_SLIPS_COUNT && !showAll.value)
 
 const showAllSlips = () => {
   showAll.value = true
 }
 
-const getSlipBallText = (slip: Slip) => {
-  const playId = props.order.slips[0].play_id
-  const slipData = slip.data?.data
-  switch (playId) {
-    case 'QIUSE':
-      return t(`qiuse.${slipData?.symbol}`)
-    case 'QUANCHE_SHUANGMIAN':
-    case 'TEMA_SHUANGMIAN':
-    case 'ZHENGMA_SHUANGMIAN':
-      return t(`shuangmian.${slipData?.symbol}`)
-    default:
-      return slipData?.number
-  }
-}
+// const getSlipBallText = (slip: Slip) => {
+//   const playId = props.order.slips[0].play_id
+//   const slipData = slip.data?.data
+//   switch (playId) {
+//     case 'QIUSE':
+//       return t(`qiuse.${slipData?.symbol}`)
+//     case 'QUANCHE_SHUANGMIAN':
+//     case 'TEMA_SHUANGMIAN':
+//     case 'ZHENGMA_SHUANGMIAN':
+//       return t(`shuangmian.${slipData?.symbol}`)
+//     case 'XINGPENG3':
+//     default:
+//       return slipData?.number
+//   }
+// }
 </script>
 
 <template>
   <div class="flex flex-col">
-    <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px]">
-      <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
-        {{ getSlipBallText(slip) }}
-      </span>
-      <span class="">@</span>
-      <span class="text-[15px] font-[500] text-wave-red">{{
-        slip.reward_rate && toFixedWithoutTrailingZero(slip.reward_rate, 2)
-      }}</span>
-      <span class="text-[14px] font-[500] text-txt-base"> ${{ slip.amount }} </span>
-    </div>
+    <component :is="currentComponent" :slips="visibleSlips" />
     <button
       v-if="showMoreButton"
       @click="showAllSlips"
