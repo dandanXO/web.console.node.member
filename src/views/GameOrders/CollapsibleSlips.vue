@@ -54,8 +54,16 @@ const currentComponent = computed(
   <div class="flex flex-col">
     <component :is="currentComponent" :order="order" />
 
-    <div class="font-bold text-wave-blue">
-      {{ $t('gameOrders.total') }} {{ order.slips.length }} {{ $t('gameOrders.bets') }}
+    <div class="font-bold">
+      <span class="mr-1 text-wave-blue">
+        {{ $t('gameOrders.total') }}
+        <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
+        <span class="underline underline-offset-2">{{ order.slips.length }}</span>
+        {{ $t('gameOrders.bets') }}
+      </span>
+      <span class="text-txt-attention">
+        ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
+      </span>
     </div>
   </div>
 </template>
