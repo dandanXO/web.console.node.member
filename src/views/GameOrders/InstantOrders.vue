@@ -7,6 +7,7 @@ import { useGameStore } from '@/stores'
 import { usePlayTypeText } from '@/composables'
 import { SpanStatus, type Order, type OrderDataType } from '@/types'
 
+import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
@@ -106,7 +107,7 @@ const summaryResult = computed(() => {
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody v-if="gameStore.gameOrders.length">
           <tr
             v-for="(order, index) in gameStore.gameOrders"
             :key="order.id"
@@ -171,6 +172,19 @@ const summaryResult = computed(() => {
             </td>
             <td>
               <div class="delete-icon text-red h-[18px] w-[18px] cursor-pointer"></div>
+            </td>
+          </tr>
+        </tbody>
+        <!-- 無投注紀錄 placeholder -->
+        <tbody v-else>
+          <tr>
+            <td colspan="999" class="h-[400px] bg-white">
+              <div class="flex items-center justify-center">
+                <div class="text-center">
+                  <img :src="EmptySlipsIcon" />
+                  <div class="mt-1 text-xs font-bold text-txt-attention">尚未有任何投注</div>
+                </div>
+              </div>
             </td>
           </tr>
         </tbody>
