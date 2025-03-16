@@ -21,7 +21,7 @@ const reqSlip = computed(() => props.order.data?.slips[0])
   <div class="flex items-center gap-1">
     <span class="font-medium text-txt-card-base">組三星/</span>
     <span class="min-w-[20px] font-medium text-wave-blue">
-      {{ reqSlip?.data.sets[0].join(', ') }}
+      {{ reqSlip?.data.sets[1].join(', ') }}
     </span>
   </div>
 </template>
