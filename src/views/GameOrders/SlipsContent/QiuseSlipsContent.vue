@@ -44,6 +44,6 @@ const visibleSlips = computed(() =>
     @click="showAll = !showAll"
     class="my-1 flex h-[25px] w-fit items-center rounded-[20px] bg-wave-gray px-3 py-1.5 text-white"
   >
-    {{ showAll ? '收合' : '展開' }}
+    {{ showAll ? $t('actions.collapse') : $t('actions.expand') }}
   </button>
 </template>

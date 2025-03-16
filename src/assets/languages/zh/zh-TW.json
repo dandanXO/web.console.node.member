@@ -409,6 +409,7 @@
   },
   "xingpengBetDashboard": {
     "peng": "碰",
+    "zhu": "柱",
     "amountPerPeng": "每碰金額",
     "ballCount": "球數",
     "ball": "球",
@@ -543,7 +544,8 @@
       "general_5": "第五球",
       "general_6": "第六球",
       "special_1": "特碼"
-    }
+    },
+    "emptyOrders": "尚未有任何投注"
   },
   "gameResults": {
     "results": "開球結果",
@@ -598,6 +600,10 @@
     "8": "八",
     "9": "九",
     "10": "十"
+  },
+  "actions": {
+    "expand": "展開",
+    "collapse": "收合"
   },
   "errorCode": {
     "-1": "未定義的錯誤",

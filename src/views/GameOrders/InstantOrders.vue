@@ -107,7 +107,7 @@ const summaryResult = computed(() => {
             </th>
           </tr>
         </thead>
-        <tbody v-if="gameStore.gameOrders.length">
+        <tbody v-if="gameStore.gameOrders?.length">
           <tr
             v-for="(order, index) in gameStore.gameOrders"
             :key="order.id"
@@ -182,7 +182,9 @@ const summaryResult = computed(() => {
               <div class="flex items-center justify-center">
                 <div class="text-center">
                   <img :src="EmptySlipsIcon" />
-                  <div class="mt-1 text-xs font-bold text-txt-attention">尚未有任何投注</div>
+                  <div class="mt-1 text-xs font-bold text-txt-attention">
+                    {{ $t('gameOrders.emptyOrders') }}
+                  </div>
                 </div>
               </div>
             </td>

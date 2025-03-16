@@ -25,7 +25,9 @@ const visibleSets = computed(() =>
 </script>
 <template>
   <div class="flex items-center gap-1" v-for="(set, setIdx) in visibleSets" :key="setIdx">
-    <span class="font-medium text-txt-card-base">柱{{ setIdx + 1 }}/</span>
+    <span class="font-medium text-txt-card-base"
+      >{{ $t('xingpengBetDashboard.zhu') }}{{ setIdx + 1 }}/</span
+    >
     <span class="text-[13px] font-medium text-wave-blue">
       {{ set.join(', ') }}
     </span>
@@ -36,6 +38,6 @@ const visibleSets = computed(() =>
     @click="showAll = !showAll"
     class="my-1 flex h-[25px] w-fit items-center rounded-[20px] bg-wave-gray px-3 py-1.5 text-white"
   >
-    {{ showAll ? '收合' : '展開' }}
+    {{ showAll ? $t('actions.collapse') : $t('actions.expand') }}
   </button>
 </template>
