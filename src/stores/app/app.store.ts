@@ -28,10 +28,11 @@ const playNavTabs: {
       { title: '球色', id: 'QIUSE' },
       { title: '台號', id: 'TAIHAO' },
       { title: '特尾三', id: 'TEWEI3' },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '過關', id: Math.random() },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '七碼位數', id: Math.random() },
+
+      // NOTE: Hide below 2 plays for demo purpose
+      // { title: '過關', id: Math.random() },
+      // { title: '七碼位數', id: Math.random() },
+
       // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
       { title: '生肖雙面', id: Math.random() },
       // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
