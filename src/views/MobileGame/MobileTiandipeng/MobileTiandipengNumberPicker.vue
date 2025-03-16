@@ -1,21 +1,35 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import BigNumber from 'bignumber.js'
+import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
+import type {
+  TiandipengBetCountType,
+  PlayControlRewardOption,
+  PlayControlRetainOption,
+} from '@/types'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
   number: number
+  activeOdds: TiandipengBetCountType
 }
 
 const props = defineProps<Props>()
 
 const gameStore = useGameStore()
+const { isOddsGame } = storeToRefs(gameStore)
 
 // TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
+
+const currentPillarType = computed(() =>
+  gameStore.currentPillarIndex === 0 ? 'special' : 'general',
+)
 
 const isSelected = computed<boolean>(() => {
   if (gameStore.isTianZhupengLike) {
@@ -72,10 +86,6 @@ const ballClass = computed(() => {
   ]
 })
 
-const rateClass = computed(() => {
-  return ['text-wave-blue', { '!bg-txt-attention-disable ': isDisabled.value }]
-})
-
 const handleToggleNumber = (idx: number) => {
   if (gameStore.isTianZhupengLike) {
     gameStore.togglePillarNumber(idx)
@@ -83,17 +93,71 @@ const handleToggleNumber = (idx: number) => {
     gameStore.toggleSelectedNumber(idx)
   }
 }
+
+const rewardRateOpt = computed(() => {
+  const rewardOptionMap = gameStore.getTiandipengNumberRewardOptionMap(
+    paddedNumber.value,
+    currentPillarType.value,
+  ) as any
+  return rewardOptionMap[props.activeOdds] as PlayControlRewardOption | undefined
+})
+
+const retainRateOpt = computed(() => {
+  const retainOptionMap = gameStore.getTiandipengNumberRetainOptionMap(
+    paddedNumber.value,
+    currentPillarType.value,
+  ) as any
+  return retainOptionMap[props.activeOdds] as PlayControlRetainOption | undefined
+})
+
+const rewardRate = computed(() => {
+  const baseBn = new BigNumber(rewardRateOpt.value?.base ?? '0')
+  const changeBn = new BigNumber(rewardRateOpt.value?.change0 ?? '0')
+
+  if (baseBn.isZero()) return '--'
+  return baseBn.plus(changeBn).toString()
+})
+
+const retainRate = computed(() => {
+  if (!retainRateOpt.value) return ''
+  const baseBn = new BigNumber(retainRateOpt.value.base ?? '0')
+  const changeBn = new BigNumber(retainRateOpt.value.change0 ?? '0')
+
+  if (baseBn.isZero()) return '--'
+  return baseBn.plus(changeBn).toString()
+})
+
+const noRateOpt = computed(() => {
+  return !!rewardRateOpt.value || !!retainRateOpt.value
+})
+
+const change = computed(() => {
+  const v = gameStore.isOddsGame
+    ? rewardRateOpt.value?.change0 ?? '0'
+    : retainRateOpt.value?.change0 ?? '0'
+  return new BigNumber(v)
+})
+
+const changeClass = computed(() => {
+  if (isDisabled.value) return '!bg-txt-attention-disable'
+  if (!noRateOpt.value) return 'text-wave-gray'
+  return change.value.isZero()
+    ? 'text-wave-blue'
+    : (gameStore.isOddsGame ? change.value.isNegative() : change.value.isPositive())
+      ? 'text-wave-red'
+      : 'text-wave-green'
+})
 </script>
 
 <template>
   <MobileNumberPicker
-    :rate="'76.4'"
+    :rate="toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2)"
     :disabled="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"
     :ball-class="ballClass"
-    :rate-class="rateClass"
+    :rate-class="changeClass"
     @click="handleToggleNumber(number)"
   />
 </template>

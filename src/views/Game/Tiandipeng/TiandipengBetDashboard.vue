@@ -5,8 +5,6 @@ import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
 import { useGameStore, useSocketStore } from '@/stores'
 import {
-  type SocketResponseData,
-  type Order,
   ErrorCode,
   type TiandipengBetCountType,
   type XingpengBetReqMsg,

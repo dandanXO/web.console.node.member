@@ -786,6 +786,8 @@ export const useGameStore = defineStore('game', () => {
       setQiuseStepPlayData(step.data.option.play.QIUSE)
     } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
       setXingpengStepPlayDataMap(step.data.option.play)
+    } else if (step.play_id === 'TIANDIPENG' && step.data.option.play) {
+      setTiandipengStepPlayDataMap(step.data.option.play)
     } else {
       setPlayControlRenderOptionMap(step.data)
       setPlayControlShuangmianRenderOptionMap(step.data)

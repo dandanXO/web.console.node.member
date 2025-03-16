@@ -5,9 +5,9 @@ import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 
 import {
   ErrorCode,
-  type Order,
-  type SocketResponseData,
   type TiandipengBetCountType,
+  type XingpengBetReqMsg,
+  type XingpengBetRspData,
 } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
@@ -16,12 +16,11 @@ import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
-import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileTiandipengBetInput from '../MobileTiandipengBetInput.vue'
 import MobileTiandipengPillarNumberList from '../MobileTiandipengPillarNumberList.vue'
 import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue'
+import MobileTiandipengBetConfirmModal from '../MobileTiandipengBetConfirmModal.vue'
 
 const { t } = useI18n()
 
@@ -35,9 +34,7 @@ const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
-const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
-
-const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
+const tiandipengBetResultModal = ref<InstanceType<typeof MobileTiandipengBetConfirmModal>>()
 
 const betBottomModalOpen = ref(false)
 
@@ -45,9 +42,14 @@ const activeOdds = ref<TiandipengBetCountType>('TIANDIPENG2')
 
 const focusedBetType = ref<TiandipengBetCountType>()
 
+const betReqMsg = ref<XingpengBetReqMsg>()
+
 const activeBetTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
-  return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
+  if (gameStore.isTianZhupeng) {
+    return ['TIANDIPENG3']
+  }
+  return ['TIANDIPENG2', 'TIANDIPENG3']
 })
 
 const focusedValue = computed(() => {
@@ -115,8 +117,10 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  tiandipengBetResultModal.value?.resetRspOrders()
+  betReqMsg.value = gameStore.postCurrentTiandipengBetsToWs({ isTest: true })
+  betReqMsg.value?.data.orders.length && tiandipengBetResultModal.value?.showModal()
+  betBottomModalOpen.value = false
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -138,16 +142,18 @@ const toastError = () => {
 
 const showBetConfirmModal = () => {
   betBottomModalOpen.value = false
-  betConfirmModalRef.value?.showModal()
+  tiandipengBetResultModal.value?.showModal()
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentTiandipengBetsToWs({
+    isTest: false,
+  })
 }
 
 const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
-  betConfirmModalRef.value?.close()
+  tiandipengBetResultModal.value?.close()
 }
 
 const closeConfirmModal = () => {
@@ -155,26 +161,17 @@ const closeConfirmModal = () => {
   toggleBetBottomModal(false)
 }
 
-const showBetErrorModal = () => {
-  betBottomModalOpen.value = false
-  betErrorModalRef.value?.showModal()
-}
-
-const closeBetErrorModal = () => {
-  betBottomModalOpen.value = true
-  betErrorModalRef.value?.close()
-}
-
 const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
     if (!isComponentActive.value) return
 
     if (data.msg.test) {
       // 測試單
-      if (data.err === ErrorCode.success) {
+      const isSuccess = data.err === ErrorCode.success
+      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
+      if (isSuccess || isBetError) {
+        tiandipengBetResultModal.value?.addRspData(data)
         showBetConfirmModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        showBetErrorModal()
       } else {
         toastError()
       }
@@ -182,9 +179,9 @@ const bindEvents = () => {
       // 正式單
       if (data.err === ErrorCode.success) {
         toastSuccess()
-        toggleBetBottomModal(false)
-        gameStore.clearSelectedNumbers()
         closeConfirmModal()
+        gameStore.resetNumberPickers()
+        tiandipengBetResultModal.value?.close()
       } else {
         toastError()
       }
@@ -214,7 +211,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div :class="pickerWrapperClass">
-    <MobileZhupengLikeNumberPickers />
+    <MobileZhupengLikeNumberPickers :active-odds="activeOdds" />
   </div>
 
   <MobileBetBottomSheet
@@ -225,7 +222,6 @@ onBeforeUnmount(() => {
     @clear="gameStore.clearAllPillarsNumbers()"
     @confirm="openBetBottomModal()"
   />
-
   <MobileBetBottomSheet
     :open="gameStore.hasCurrentPillar"
     :number-count="gameStore.getPillarNumbers().length"
@@ -262,8 +258,7 @@ onBeforeUnmount(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
-      -
+      {{ $t(`play.${gameStore.currentPlayId}`) }} -
       {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
     </template>
 
@@ -280,6 +275,11 @@ onBeforeUnmount(() => {
           v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
+          :title="
+            n === 1
+              ? $t('tiandipengPillarPicker.tema')
+              : `${$t('tiandipengPillarPicker.zhu')}${n - 1}`
+          "
         />
       </div>
     </template>
@@ -310,8 +310,9 @@ onBeforeUnmount(() => {
     </template>
   </MobileBetBottomModal>
 
-  <MobileBetConfirmModal
-    ref="betConfirmModalRef"
+  <MobileTiandipengBetConfirmModal
+    ref="tiandipengBetResultModal"
+    :bet-req-msg="betReqMsg"
     @confirm="confirmBetConfirmModal"
     @cancel="cancelBetConfirmModal"
   >
@@ -326,7 +327,5 @@ onBeforeUnmount(() => {
       -
       {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
     </template>
-  </MobileBetConfirmModal>
-
-  <MobileBetErrorModal ref="betErrorModalRef" @close="closeBetErrorModal" />
+  </MobileTiandipengBetConfirmModal>
 </template>

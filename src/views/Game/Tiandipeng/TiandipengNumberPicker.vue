@@ -78,7 +78,7 @@ const containerBgColor = computed(() => {
 
 const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
-  return ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
+  return ['TIANDIPENG2', 'TIANDIPENG3']
 })
 
 const handleToggleNumber = (idx: number) => {
