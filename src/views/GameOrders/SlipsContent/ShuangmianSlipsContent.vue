@@ -1,16 +1,15 @@
 <script setup lang="ts">
-import type { Order, OrderDataType, Slip } from '@/types'
+import type { Order, OrderDataType } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   order: Order<OrderDataType>
-  slips: Slip[]
 }
 
 defineProps<Props>()
 </script>
 <template>
-  <div v-for="slip in slips" :key="slip.id" class="flex items-center gap-[3px]">
+  <div v-for="slip in order.slips" :key="slip.id" class="flex items-center gap-[3px]">
     <!-- 球號 -->
     <span class="min-w-[20px] font-medium text-wave-blue">
       {{ $t(`shuangmian.${slip.data.data!.symbol}`) }}

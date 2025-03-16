@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Order, OrderDataType, Slip } from '@/types'
+import type { Order, OrderDataType } from '@/types'
 
 interface Props {
   order: Order<OrderDataType<Array<{ data: { sets: string[][]; amount: string } }>>>
-  slips: Slip[]
 }
 
 const props = defineProps<Props>()
