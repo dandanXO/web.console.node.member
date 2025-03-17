@@ -16,7 +16,7 @@ const { t } = useI18n()
 const gameStore = useGameStore()
 
 const activeRowId = ref<string | undefined>(undefined)
-const orders = ref<Order<OrderDataType>[]>([])
+const orders = ref<Order<OrderDataType<any>>[]>([])
 const currentPage = ref(0)
 const hasMore = ref(true)
 const isLoading = ref(false)
@@ -303,9 +303,12 @@ const getOrderStatusText = (status: number) => {
                     <MobileSlipsContent :order="order" />
 
                     <!-- 碰類玩法顯示 下注金額*注數 -->
-                    <div v-if="order.data.slips[0]?.data.sets?.length" class="pt-[5px] font-medium">
+                    <div
+                      v-if="order.data?.slips[0]?.data.sets?.length"
+                      class="pt-[5px] font-medium"
+                    >
                       <span>$</span>
-                      <span>{{ order.data.slips[0].data.amount }}</span>
+                      <span>{{ order.data?.slips[0].data.amount ?? '-' }}</span>
                       <span class="mx-0.5">X</span>
                       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
                       <span class="text-[#E4D37B]">
