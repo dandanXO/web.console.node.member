@@ -9,8 +9,9 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
   'ZHUPENG',
   'SHUANGXINGLIANZHUPENG',
   'SHUANGLIANPENG',
-  'THREE_ZHONG_TWO',
-  'TWO_ZHONG_TE',
+  // NOTE: Hide below 2 plays for demo purpose
+  // 'THREE_ZHONG_TWO',
+  // 'TWO_ZHONG_TE',
 ]
 </script>
 

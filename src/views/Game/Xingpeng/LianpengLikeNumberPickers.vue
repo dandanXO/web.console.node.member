@@ -3,14 +3,12 @@ import { computed, type StyleValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore } from '@/stores'
-import BetActions from '@/components/BetActions'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
 const { t } = useI18n()
 const gameStore = useGameStore()
-const { resetNumberPickers, resetXingpengBetAmounts, postCurrentXingpengBetsToWs } = gameStore
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -24,20 +22,11 @@ const headerTitle = computed(() => {
   if (gameStore.isTwoZhongTe) return t('xingpengNumberPickers.twoZhongTe')
   return t('xingpengNumberPickers.lianpeng')
 })
-
-const handleClearNumberPickers = () => {
-  resetNumberPickers()
-  resetXingpengBetAmounts()
-}
-
-const handleTestConfirmBet = () => {
-  postCurrentXingpengBetsToWs({ isTest: true })
-}
 </script>
 
 <template>
   <div class="flex flex-1 flex-col">
-    <div class="flex-1 bg-white">
+    <div class="flex-1 rounded-br-[20px] bg-white">
       <!-- 選號器組件 -->
       <div class="flex flex-col">
         <!-- headers -->
@@ -61,11 +50,6 @@ const handleTestConfirmBet = () => {
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Buttons -->
-    <div class="flex items-center justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
-      <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
     </div>
   </div>
 </template>
