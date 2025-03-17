@@ -23,6 +23,7 @@ export interface Slip {
     amount?: string // 現金版 Cash game
     symbol?: string
     data?: {
+      sets: string[][]
       number?: string
       serial?: string
       amount?: string
@@ -67,12 +68,12 @@ export interface Order<D = string> {
   status?: SpanStatus
 }
 
-export interface OrderDataType {
+export interface OrderDataType<S = { data: Slip[] }> {
   // Order 的 data 型別  default: String, WS也會傳 Object, 這是其結構
   game_id: string
   play_id: string
   span_id: string
-  slips: { data: Slip[] }
+  slips: S
 }
 
 export interface GameOrderTotalSummary {

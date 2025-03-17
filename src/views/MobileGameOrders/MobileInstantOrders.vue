@@ -4,16 +4,18 @@ import dayjs from 'dayjs'
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 
-import { SpanStatus, type Order, type Slip, type OrderDataType } from '@/types'
 import { useGameStore } from '@/stores'
+import { usePlayTypeText } from '@/composables'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { SpanStatus, type Order, type Slip, type OrderDataType } from '@/types'
 
 const props = defineProps<{
   spanStatus: SpanStatus | 'ALL'
 }>()
 
-const gameStore = useGameStore()
 const { t } = useI18n()
+const gameStore = useGameStore()
+const { getPlayTypeText } = usePlayTypeText()
 
 const activeRowId = ref<string | undefined>(undefined)
 const orders = ref<Order<OrderDataType>[]>([])
@@ -175,15 +177,6 @@ const getOrderStatusText = (status: number) => {
     default:
       return '-'
   }
-}
-
-const getPlayTypeText = (order: Order<OrderDataType>) => {
-  if (order.slips.length === 0) return ''
-
-  const playId = order.slips[0].play_id
-  if (!order.slips[0].data?.data?.serial) return t(`play.${playId}`)
-
-  return `${t(`play.${playId}`)} - ${t(`gameOrders.serial.${order.slips[0].data?.data?.serial}`)}`
 }
 
 const getSlipBallText = (slip: Slip) => {

@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { computed, markRaw, type Component } from 'vue'
+import type { Order, OrderDataType } from '@/types'
 
-import type { Order, Slip, OrderDataType } from '@/types'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import {
+  DefaultSlipsContent,
+  QiuseSlipsContent,
+  ShuangmianSlipsContent,
+  LianpengSlipsContent,
+  LianzhupengSlipsContent,
+  ZhupengSlipsContent,
+} from './SlipsContent'
 
 interface Props {
   order: Order<OrderDataType>
@@ -11,67 +17,55 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const { t } = useI18n()
+const SlipsContentComponentMap: Partial<Record<string, Component>> = {
+  QIUSE: markRaw(QiuseSlipsContent),
+  // Shuangmian
+  QUANCHE_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
+  TEMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
+  ZHENGMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
+  // Lianpeng
+  XINGPENG2_LIANPENG: markRaw(LianpengSlipsContent),
+  XINGPENG3_LIANPENG: markRaw(LianpengSlipsContent),
+  XINGPENG4_LIANPENG: markRaw(LianpengSlipsContent),
+  XINGPENG5_LIANPENG: markRaw(LianpengSlipsContent),
+  TIANDIPENG2_LIANPENG: markRaw(LianpengSlipsContent),
+  TIANDIPENG3_LIANPENG: markRaw(LianpengSlipsContent),
+  TIANDIPENG4_LIANPENG: markRaw(LianpengSlipsContent),
+  // Zhupeng
+  XINGPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
+  XINGPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
+  XINGPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
+  XINGPENG5_ZHUPENG: markRaw(ZhupengSlipsContent),
+  TIANDIPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
+  TIANDIPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
+  TIANDIPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
+  // Lianzhupeng
+  XINGPENG3_LIANZHUPENG: markRaw(LianzhupengSlipsContent),
+}
 
-const MIN_SLIPS_COUNT = 5
-const visibleSlips = computed(() =>
-  showMoreButton.value ? props.order.slips.slice(0, MIN_SLIPS_COUNT) : props.order.slips,
+const playId = computed(() => props.order.data!.play_id)
+
+const currentComponent = computed(
+  () => SlipsContentComponentMap[playId.value] ?? markRaw(DefaultSlipsContent),
 )
-const showAll = ref(false)
-const showMoreButton = computed(() => props.order.slips.length > MIN_SLIPS_COUNT && !showAll.value)
-
-const showAllSlips = () => {
-  showAll.value = true
-}
-
-const getSlipBallText = (slip: Slip) => {
-  const playId = props.order.slips[0].play_id
-  const slipData = slip.data?.data
-  switch (playId) {
-    case 'QIUSE':
-      return t(`qiuse.${slipData?.symbol}`)
-    case 'QUANCHE_SHUANGMIAN':
-    case 'TEMA_SHUANGMIAN':
-    case 'ZHENGMA_SHUANGMIAN':
-      return t(`shuangmian.${slipData?.symbol}`)
-    default:
-      return slipData?.number
-  }
-}
 </script>
 
 <template>
   <div class="flex flex-col">
-    <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px]">
-      <span class="min-w-[20px] text-[15px] font-[500] text-wave-blue">
-        {{ getSlipBallText(slip) }}
+    <component :is="currentComponent" :order="order" />
+
+    <div class="font-bold">
+      <span class="mr-1 text-wave-blue">
+        {{ $t('gameOrders.total') }}
+        <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
+        <span class="underline underline-offset-2">{{ order.slips.length }}</span>
+        {{ $t('gameOrders.bets') }}
       </span>
-      <span class="">@</span>
-      <span class="text-[15px] font-[500] text-wave-red">{{
-        slip.reward_rate && toFixedWithoutTrailingZero(slip.reward_rate, 2)
-      }}</span>
-      <span class="text-[14px] font-[500] text-txt-base"> ${{ slip.amount }} </span>
-    </div>
-    <button
-      v-if="showMoreButton"
-      @click="showAllSlips"
-      class="more-icon mt-[5px] h-[14px] w-[28px] bg-white"
-    ></button>
-    <div class="mt-[7px] text-[13px] font-[700] text-wave-blue">
-      {{ $t('gameOrders.total') }} {{ order.slips.length }} {{ $t('gameOrders.bets') }}
+      <span class="text-txt-attention">
+        ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
+      </span>
     </div>
   </div>
 </template>
 
-<style lang="scss" scoped>
-.more-icon {
-  background-image: url('@/assets/images/more-icon.svg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  &:hover {
-    background-image: url('@/assets/images/more-icon-hover.svg');
-  }
-}
-</style>
+<style lang="scss" scoped></style>

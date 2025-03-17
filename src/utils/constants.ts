@@ -30,6 +30,8 @@ export const TIANZHUPENG_PILLAR_COUNT = 9
 
 export const BUZHONG_DUOZU_PILLAR_COUNT = 8
 
+export const MIN_SHOWING_SLIPS_COUNT = 5
+
 export const zodiacSets = {
   dragon: new Set([1, 13, 25, 37, 49]),
   rabbit: new Set([2, 14, 26, 38]),

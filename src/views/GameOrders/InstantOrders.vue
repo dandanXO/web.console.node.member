@@ -1,25 +1,18 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
-import dayjs from 'dayjs'
-import { useI18n } from 'vue-i18n'
 
-import { SpanStatus, type Order, type OrderDataType } from '@/types'
 import { useGameStore } from '@/stores'
+import { usePlayTypeText } from '@/composables'
+import { SpanStatus, type Order, type OrderDataType } from '@/types'
 
+import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const gameStore = useGameStore()
-const { t } = useI18n()
 
-const getPlayTypeText = (order: Order<{ game_id: string; play_id: string; span_id: string }>) => {
-  if (order.slips.length === 0) return ''
-
-  const playId = order.slips[0].play_id
-  if (!order.slips[0].data?.data?.serial) return t(`play.${playId}`)
-
-  return `${t(`play.${playId}`)} - ${t(`gameOrders.serial.${order.slips[0].data?.data?.serial}`)}`
-}
+const { getPlayTypeText } = usePlayTypeText()
 
 const getOrderBetResultObject = (order: Order<OrderDataType>) => {
   const expectRewardAmount2 = new BigNumber(order.expect_reward_amount_2 || 0)
@@ -57,7 +50,7 @@ const summaryResult = computed(() => {
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-medium text-white">
           {{ $t('gameOrders.betAmount') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
@@ -65,7 +58,7 @@ const summaryResult = computed(() => {
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-medium text-white">
           {{ $t('gameOrders.return') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
@@ -73,7 +66,7 @@ const summaryResult = computed(() => {
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
-        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-[500] text-white">
+        <div class="mr-[15px] font-noto-sans-tc text-[11px] font-medium text-white">
           {{ $t('gameOrders.result') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
@@ -88,25 +81,25 @@ const summaryResult = computed(() => {
             <th>
               <!-- Order -->
             </th>
-            <th class="text-[13px] font-[500] text-txt-tit">
+            <th class="text-[13px] font-medium text-txt-tit">
               {{ $t('gameOrders.betInfo') }}
             </th>
-            <th class="text-[13px] font-[500] text-txt-tit">
+            <th class="text-[13px] font-medium text-txt-tit">
               {{ $t('gameOrders.betContent') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-medium text-txt-tit">
               {{ $t('gameOrders.betAmount') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-medium text-txt-tit">
               {{ $t('gameOrders.balanceAfterBet') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-medium text-txt-tit">
               {{ $t('gameOrders.potentialWin') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-medium text-txt-tit">
               {{ $t('gameOrders.return') }}
             </th>
-            <th class="text-right text-[13px] font-[500] text-txt-tit">
+            <th class="text-right text-[13px] font-medium text-txt-tit">
               {{ $t('gameOrders.result') }}
             </th>
             <th>
@@ -114,7 +107,7 @@ const summaryResult = computed(() => {
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody v-if="gameStore.gameOrders?.length">
           <tr
             v-for="(order, index) in gameStore.gameOrders"
             :key="order.id"
@@ -124,7 +117,7 @@ const summaryResult = computed(() => {
 
             <!-- 注單訊息 -->
             <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
-            <th class="w-[260px] text-nowrap pr-[60px] text-[13px] font-[500] text-txt-card-base">
+            <th class="w-[260px] text-nowrap pr-[60px] text-[13px] font-medium text-txt-card-base">
               <div>
                 {{ $t('gameOrders.bet') }}:
                 {{ dayjs(order.slips[0]?.created_at || '').format('MM-DD HH:mm:ss') }}
@@ -149,12 +142,13 @@ const summaryResult = computed(() => {
             </th>
 
             <!-- 投注內容 -->
-            <th class="w-[290px] text-[13px] font-[500] text-txt-tit">
+            <th class="w-[290px] text-[13px] font-medium text-txt-tit">
               <template v-if="order.slips.length > 0">
-                <div class="font-[500] text-txt-card-tit">
-                  {{ $t(`games.${order.game?.id}`) }}
+                <div class="font-bold text-txt-card-tit">
+                  {{ $t(`games.${order.game?.id}`) }} {{ order.span?.code }} 期
                 </div>
-                <div class="font-[500] text-txt-card-base">
+
+                <div class="font-medium text-txt-card-base">
                   {{ getPlayTypeText(order) }}
                 </div>
 
@@ -164,20 +158,35 @@ const summaryResult = computed(() => {
             <td class="w-[150px] text-right text-[15px] font-[700] text-txt-tit">
               {{ order.amount }}
             </td>
-            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-card-base">
+            <td class="w-[150px] text-right text-[13px] font-medium text-txt-card-base">
               {{ order.amount }}
             </td>
-            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-card-base">
+            <td class="w-[150px] text-right text-[13px] font-medium text-txt-card-base">
               {{ getOrderBetResultObject(order).potentialWin }}
             </td>
-            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-link">
+            <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
               {{ getOrderBetResultObject(order).returnAmount }}
             </td>
-            <td class="w-[150px] text-right text-[13px] font-[500] text-txt-tit">
+            <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
               {{ getOrderBetResultObject(order).result }}
             </td>
             <td>
               <div class="delete-icon text-red h-[18px] w-[18px] cursor-pointer"></div>
+            </td>
+          </tr>
+        </tbody>
+        <!-- 無投注紀錄 placeholder -->
+        <tbody v-else>
+          <tr>
+            <td colspan="999" class="h-[400px] bg-white">
+              <div class="flex items-center justify-center">
+                <div class="text-center">
+                  <img :src="EmptySlipsIcon" />
+                  <div class="mt-1 text-xs font-bold text-txt-attention">
+                    {{ $t('gameOrders.emptyOrders') }}
+                  </div>
+                </div>
+              </div>
             </td>
           </tr>
         </tbody>

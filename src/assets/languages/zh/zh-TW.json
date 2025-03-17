@@ -71,12 +71,20 @@
     "BUZHONG_FUXUAN": "多選不中 - 複選",
     "BUZHONG_DUOZU": "多選不中 - 多組",
     "QUANCHE_SHUANGMIAN": "全車 - 雙面",
-    "TEMA_SHUANGMIAN": "特碼 - 雙面",
-    "ZHENGMA_SHUANGMIAN": "正碼 - 雙面",
+    "TEMA_SHUANGMIAN": "雙面 - 特碼",
+    "ZHENGMA_SHUANGMIAN": "雙面",
     "XINGPENG2": "二星",
     "XINGPENG3": "三星",
     "XINGPENG4": "四星",
-    "XINGPENG5": "五星"
+    "XINGPENG5": "五星",
+    "TIANDIPENG2": "天碰二",
+    "TIANDIPENG3": "天碰三",
+    "TIANDIPENG4": "天碰四"
+  },
+  "subPlay": {
+    "LIANPENG": "連碰",
+    "ZHUPENG": "柱碰",
+    "LIANZHUPENG": "雙星連柱碰"
   },
   "xingpengSubPlay": {
     "LIANPENG": "連碰",
@@ -401,6 +409,7 @@
   },
   "xingpengBetDashboard": {
     "peng": "碰",
+    "zhu": "柱",
     "amountPerPeng": "每碰金額",
     "ballCount": "球數",
     "ball": "球",
@@ -522,20 +531,21 @@
     "goBack": "返回",
     "totalBetsCount": "共 {count} 注",
     "serial": {
-      "1": "第 一 球",
-      "2": "第 二 球",
-      "3": "第 三 球",
-      "4": "第 四 球",
-      "5": "第 五 球",
-      "6": "第 六 球",
-      "general_1": "第 一 球",
-      "general_2": "第 二 球",
-      "general_3": "第 三 球",
-      "general_4": "第 四 球",
-      "general_5": "第 五 球",
-      "general_6": "第 六 球",
+      "1": "第一球",
+      "2": "第二球",
+      "3": "第三球",
+      "4": "第四球",
+      "5": "第五球",
+      "6": "第六球",
+      "general_1": "第一球",
+      "general_2": "第二球",
+      "general_3": "第三球",
+      "general_4": "第四球",
+      "general_5": "第五球",
+      "general_6": "第六球",
       "special_1": "特碼"
-    }
+    },
+    "emptyOrders": "尚未有任何投注"
   },
   "gameResults": {
     "results": "開球結果",
@@ -590,6 +600,10 @@
     "8": "八",
     "9": "九",
     "10": "十"
+  },
+  "actions": {
+    "expand": "展開",
+    "collapse": "收合"
   },
   "errorCode": {
     "-1": "未定義的錯誤",
