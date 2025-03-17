@@ -4,7 +4,6 @@ import { ref } from 'vue'
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { type ColorCategory } from '@/types'
-import BetActions from '@/components/BetActions'
 import { useGameStore } from '@/stores'
 import QiuseTypeList from './QiuseTypeList.vue'
 import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
@@ -16,7 +15,6 @@ const props = defineProps<{
 
 const gameStore = useGameStore()
 
-const { clearQiuseBets } = gameStore
 const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
 
@@ -75,26 +73,18 @@ const colorCategories: Record<string, ColorCategory> = {
   },
 }
 
-const handleClearQiuseBets = () => {
-  clearQiuseBets()
-}
-
 const handleConfirmBet = () => {
   gameStore.postCurrentQiuseBetsToWs({ ballIndex: props.tabIndex })
 }
-
-const handleTestConfirmBet = () => {
-  gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: props.tabIndex })
-}
 </script>
 <template>
-  <div class="min-w-[250px] font-noto-sans-tc text-txt-base">
+  <div class="flex min-w-[250px] flex-col font-noto-sans-tc text-txt-base">
     <div class="flex items-center justify-start rounded-t-[20px] bg-bw-800 px-4 py-[8px]">
       <span class="text-[14px] font-[700] leading-[23px] text-white">
         {{ $t('qiuse.betTypeTitle') }}
       </span>
     </div>
-    <div class="overflow-hidden rounded-b-[20px] bg-bw-100 shadow-md">
+    <div class="flex-1 overflow-hidden rounded-b-[20px] bg-bw-100 shadow-md">
       <div class="base max-h-[607px] overflow-y-auto bg-white p-4">
         <div class="space-y-4">
           <div v-for="(color, colorKey) in colorCategories" :key="colorKey">
@@ -117,16 +107,6 @@ const handleTestConfirmBet = () => {
           <QiuseTypeList :colorCategories="colorCategories" :betType="'oddEven'" />
           <QiuseTypeList :colorCategories="colorCategories" :betType="'multiple'" />
         </div>
-      </div>
-
-      <!-- 按钮 -->
-      <div class="flex items-center justify-center bg-bw-100 px-[10px] py-[8px]">
-        <BetActions
-          @clearAll="handleClearQiuseBets"
-          @placeBet="handleTestConfirmBet"
-          clearAllClass="w-[102px]"
-          placeBetClass="w-[102px]"
-        />
       </div>
     </div>
     <QiuseBetConfirmModal

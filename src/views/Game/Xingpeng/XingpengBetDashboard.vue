@@ -102,7 +102,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="flex h-[680px] w-[250px] flex-col font-noto-sans-tc text-txt-base">
+  <div class="flex h-[680px] w-[260px] flex-col font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
@@ -139,8 +139,8 @@ onMounted(() => {
         v-for="play in activeBetCountTypes"
         :key="play"
       >
-        <div class="flex w-[90px] gap-[5px]">
-          <span class="text-txt-card-tit">{{ $t(`xingpengBetCountType.${play}`) }}</span>
+        <div class="flex w-[100px] gap-[5px]">
+          <span class="min-w-7 text-txt-card-tit">{{ $t(`xingpengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
             {{ gameStore.activeXingpengBetCounts[play] }}
           </span>
