@@ -44,6 +44,7 @@ export default {
         'bw-300': '#ACACAC',
         'bw-600': '#929292',
         'bw-800': '#363636',
+        'bw-900': '#202020',
       },
       fontFamily: {
         roboto: ['Roboto'],

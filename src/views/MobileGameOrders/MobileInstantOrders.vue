@@ -15,7 +15,7 @@ const props = defineProps<{
 const { t } = useI18n()
 const gameStore = useGameStore()
 
-const activeRowId = ref<string | undefined>(undefined)
+const activeRowIds = ref<Set<string>>(new Set())
 const orders = ref<Order<OrderDataType<any>>[]>([])
 const currentPage = ref(0)
 const hasMore = ref(true)
@@ -158,12 +158,8 @@ onUnmounted(() => {
   observer.disconnect()
 })
 
-const handleRowClick = (index: string | undefined) => {
-  if (activeRowId.value === index) {
-    activeRowId.value = undefined
-  } else {
-    activeRowId.value = index
-  }
+const handleRowClick = (id: string) => {
+  activeRowIds.value.has(id) ? activeRowIds.value.delete(id) : activeRowIds.value.add(id)
 }
 
 const getOrderStatusText = (status: number) => {
@@ -241,7 +237,14 @@ const getOrderStatusText = (status: number) => {
 
         <tbody class="bg-[#494949] px-[5px] font-roboto text-[12px] text-white">
           <template v-for="(order, index) in orders" :key="order.id">
-            <tr class="border-b border-[#646464] bg-black/20" @click="handleRowClick(order.id)">
+            <tr
+              class="border-t border-[#646464] last:border-b"
+              :class="{
+                'bg-bw-900': activeRowIds.has(order.id!),
+                ' bg-black/20': !activeRowIds.has(order.id!),
+              }"
+              @click="handleRowClick(order.id!)"
+            >
               <td class="min-w-[24px] py-[8px] text-center text-bw-300">
                 {{ index + 1 }}
               </td>
@@ -282,8 +285,7 @@ const getOrderStatusText = (status: number) => {
             </tr>
 
             <!-- 展開的詳細資訊行 -->
-
-            <tr v-show="activeRowId === order?.id">
+            <tr v-if="activeRowIds.has(order.id!)" class="last:border-b last:border-[#646464]">
               <td class="bg-[#262626] font-noto-sans-tc text-[12px]" colspan="6">
                 <div class="py-[8px] pl-[27px] pr-[8px]">
                   <div class="flex flex-col">
@@ -310,7 +312,6 @@ const getOrderStatusText = (status: number) => {
                       <span>$</span>
                       <span>{{ order.data?.slips[0].data.amount ?? '-' }}</span>
                       <span class="mx-0.5">X</span>
-                      <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
                       <span class="text-[#E4D37B]">
                         {{ order.slips.length }}
                       </span>
