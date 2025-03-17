@@ -12,16 +12,16 @@ const props = defineProps<Props>()
 const reqSlip = computed(() => props.order.data?.slips[0])
 </script>
 <template>
-  <div class="flex items-center gap-1">
-    <span class="font-medium text-txt-card-base">連二星/</span>
-    <span class="min-w-[20px] font-medium text-wave-blue">
+  <div class="flex items-center gap-1 font-medium">
+    <span>{{ $t('xingpengBetDashboard.lian2xing') }}/</span>
+    <span class="min-w-[20px] flex-1 text-txt-plateB">
       {{ reqSlip?.data.sets[0].join(', ') }}
     </span>
   </div>
 
-  <div class="flex items-center gap-1">
-    <span class="font-medium text-txt-card-base">組三星/</span>
-    <span class="min-w-[20px] font-medium text-wave-blue">
+  <div class="flex items-center gap-1 font-medium">
+    <span>{{ $t('xingpengBetDashboard.zhu3xing') }}/</span>
+    <span class="min-w-[20px] flex-1 text-txt-plateB">
       {{ reqSlip?.data.sets[0].join(', ') }}
     </span>
   </div>

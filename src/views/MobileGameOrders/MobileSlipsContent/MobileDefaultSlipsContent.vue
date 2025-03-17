@@ -29,7 +29,7 @@ defineProps<Props>()
       </span>
 
       <!-- 下注金額 -->
-      <span class="text-white"> ${{ slip.amount }}</span>
+      <span>${{ slip.amount ?? '-' }}</span>
     </div>
   </div>
 </template>

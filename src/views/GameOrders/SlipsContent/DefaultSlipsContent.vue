@@ -21,9 +21,9 @@ const visibleSlips = computed(() =>
 )
 </script>
 <template>
-  <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px]">
+  <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px] font-medium">
     <!-- 球號 -->
-    <span class="min-w-[20px] font-medium text-wave-blue">
+    <span class="min-w-[20px] text-wave-blue">
       {{ slip.data.data!.number }}
     </span>
 
@@ -31,12 +31,12 @@ const visibleSlips = computed(() =>
     <span>@</span>
 
     <!-- 中獎倍率 -->
-    <span class="font-medium text-wave-red">
+    <span class="text-wave-red">
       {{ slip.reward_rate ? toFixedWithoutTrailingZero(slip.reward_rate, 2) : '-' }}
     </span>
 
     <!-- 下注金額 -->
-    <span class="font-medium text-txt-base"> ${{ slip.amount ?? '-' }} </span>
+    <span class="text-txt-base">${{ slip.amount ?? '-' }}</span>
   </div>
 
   <button

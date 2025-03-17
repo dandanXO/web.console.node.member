@@ -1,30 +1,35 @@
 <script setup lang="ts">
-import type { Order, OrderDataType, Slip } from '@/types'
+import type { Order, OrderDataType } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   order: Order<OrderDataType>
-  slips: Slip[]
 }
 
 defineProps<Props>()
 </script>
 <template>
-  <div v-for="slip in slips" :key="slip.id" class="flex items-center gap-[3px]">
-    <!-- 球號 -->
-    <span class="min-w-[20px] font-medium text-wave-blue">
-      {{ $t(`shuangmian.${slip.data.data!.symbol}`) }}
-    </span>
+  <div class="inline-grid w-full grid-cols-3 py-[5px]">
+    <div
+      v-for="(slip, slipIndex) in order.slips"
+      :key="slipIndex"
+      class="flex items-center gap-0.5 whitespace-nowrap font-medium"
+    >
+      <!-- 球號 -->
+      <span class="text-txt-plateB">
+        {{ $t(`shuangmian.${slip.data.data!.symbol}`) }}
+      </span>
 
-    <!-- 分隔符 -->
-    <span>@</span>
+      <!-- 分隔符 -->
+      <span>@</span>
 
-    <!-- 中獎倍率 -->
-    <span class="font-medium text-wave-red">
-      {{ slip.reward_rate ? toFixedWithoutTrailingZero(slip.reward_rate, 2) : '-' }}
-    </span>
+      <!-- 中獎倍率 -->
+      <span class="text-wave-red">
+        {{ slip.reward_rate ? toFixedWithoutTrailingZero(slip.reward_rate, 2) : '-' }}
+      </span>
 
-    <!-- 下注金額 -->
-    <span class="font-medium text-txt-base"> ${{ slip.amount ?? '-' }} </span>
+      <!-- 下注金額 -->
+      <span>${{ slip.amount ?? '-' }}</span>
+    </div>
   </div>
 </template>
