@@ -3,7 +3,12 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData, type BuzhongSubPlayType } from '@/types'
+import {
+  ErrorCode,
+  type Order,
+  type SocketResponseData,
+  type DuoXuanBuZhongPlayType,
+} from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -17,7 +22,7 @@ import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileBuzhongBetInput from '../MobileBuzhongBetInput.vue'
 import MobileBuzhongFuxuanNumberPickers from './MobileBuzhongFuxuanNumberPickers.vue'
 
-const activeBetTypes = computed<BuzhongSubPlayType[]>(() => [gameStore.currentBuzhongId])
+const activeBetTypes = computed<DuoXuanBuZhongPlayType[]>(() => [gameStore.currentBuzhongId])
 
 const { t } = useI18n()
 
@@ -39,14 +44,14 @@ const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
 
-const focusedBetType = ref<BuzhongSubPlayType>()
+const focusedBetType = ref<DuoXuanBuZhongPlayType>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
   return gameStore.buzhongAmountBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
-const focusBetType = (betType?: BuzhongSubPlayType) => {
+const focusBetType = (betType?: DuoXuanBuZhongPlayType) => {
   focusedBetType.value = betType
 }
 

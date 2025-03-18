@@ -1,15 +1,15 @@
 import { ref } from 'vue'
 import BigNumber from 'bignumber.js'
-import type { BuzhongSubPlayType } from '@/types'
+import type { DuoXuanBuZhongPlayType } from '@/types'
 
 export const useBuzhongBetAmounts = () => {
-  const buzhongAmountBetsMap = ref(new Map<BuzhongSubPlayType, number>())
+  const buzhongAmountBetsMap = ref(new Map<DuoXuanBuZhongPlayType, number>())
 
   const updateBuzhongBetAmount = ({
     play,
     amount,
   }: {
-    play: BuzhongSubPlayType
+    play: DuoXuanBuZhongPlayType
     amount: number
   }) => {
     // TODO: Need to validate both number & units (SL-100)
@@ -20,7 +20,7 @@ export const useBuzhongBetAmounts = () => {
     play,
     incrementAmount,
   }: {
-    play: BuzhongSubPlayType
+    play: DuoXuanBuZhongPlayType
     incrementAmount: number
   }) => {
     const currentAmount = buzhongAmountBetsMap.value.get(play) || 0

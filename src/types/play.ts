@@ -1,5 +1,3 @@
-import { type BigNumber } from 'bignumber.js'
-
 export type MainPlayType =
   | 'QUANCHE' // 全車
   | 'TEMA' // 特碼
@@ -73,7 +71,7 @@ export type TiandipengBetCountType =
   | 'TECHUAN2' // 特串二
   | 'TECHUAN3' // 特串三
 
-export type BuzhongSubPlayType =
+export type DuoXuanBuZhongPlayType =
   | 'DUOXUANBUZHONG05' // 多選不中五
   | 'DUOXUANBUZHONG06' // 多選不中六
   | 'DUOXUANBUZHONG07' // 多選不中七
@@ -99,7 +97,7 @@ export type DetailPlayType =
   | PeibiPlayType
   | XingpengPlayType
   | TiandipengPlayType
-  | BuzhongSubPlayType
+  | DuoXuanBuZhongPlayType
 
 export interface PeibiSet {
   symbol: number

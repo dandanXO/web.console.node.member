@@ -1,11 +1,10 @@
-import { BigNumber } from 'bignumber.js'
-
 import { QiuseTypes } from '@/types'
+
 import type {
   GameTypeId,
   XingpengPlayType,
   TiandipengPlayType,
-  BuzhongSubPlayType,
+  DuoXuanBuZhongPlayType,
   XingpengPlayId,
   MobileShuangmianBetItem,
 } from '@/types'
@@ -110,7 +109,7 @@ export const xingpengPlays: XingpengPlayType[] = [
 
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
-export const buzhongSubPlays: BuzhongSubPlayType[] = [
+export const buzhongSubPlays: DuoXuanBuZhongPlayType[] = [
   'DUOXUANBUZHONG05',
   'DUOXUANBUZHONG06',
   'DUOXUANBUZHONG07',

@@ -2,9 +2,9 @@
 import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
-import type { BuzhongSubPlayType } from '@/types'
+import type { DuoXuanBuZhongPlayType } from '@/types'
 
-const props = defineProps<{ betType: BuzhongSubPlayType; focused: boolean }>()
+const props = defineProps<{ betType: DuoXuanBuZhongPlayType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 

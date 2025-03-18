@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores'
-import type { BuzhongSubPlayType } from '@/types'
+import type { DuoXuanBuZhongPlayType } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
 const gameStore = useGameStore()
 
 const open = defineModel<boolean>()
 
-const BUZHONG_SUB_PLAYS: BuzhongSubPlayType[] = [
+const BUZHONG_SUB_PLAYS: DuoXuanBuZhongPlayType[] = [
   'DUOXUANBUZHONG05',
   'DUOXUANBUZHONG06',
   'DUOXUANBUZHONG07',
@@ -16,7 +16,7 @@ const BUZHONG_SUB_PLAYS: BuzhongSubPlayType[] = [
   'DUOXUANBUZHONG10',
 ]
 
-const handleClickSubPlay = (subPlay: BuzhongSubPlayType) => {
+const handleClickSubPlay = (subPlay: DuoXuanBuZhongPlayType) => {
   gameStore.currentBuzhongId = subPlay
   open.value = false
 }

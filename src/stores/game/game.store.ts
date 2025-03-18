@@ -22,7 +22,7 @@ import {
   type QiuseColors,
   type SpanInfo,
   type XingpengBetCountType,
-  type BuzhongSubPlayType,
+  type DuoXuanBuZhongPlayType,
   type ShuangmianSymbol,
   type DetailPlayType,
   type ShuangmianPlayType,
@@ -188,7 +188,7 @@ export const useGameStore = defineStore('game', () => {
   const isBuzhongFuxuan = computed(() => currentPlayId.value === 'BUZHONG_FUXUAN')
   const isBuzhongDuozu = computed(() => currentPlayId.value === 'BUZHONG_DUOZU')
   const zhengmaBallIndex = ref<string>('1')
-  const currentBuzhongId = ref<BuzhongSubPlayType>('DUOXUANBUZHONG05')
+  const currentBuzhongId = ref<DuoXuanBuZhongPlayType>('DUOXUANBUZHONG05')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
