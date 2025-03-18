@@ -8,9 +8,9 @@ export type MainPlayType =
   | 'TIANDIPENG' // 天地碰
   | 'TEWEI3' // 特尾三
   | 'TAOCAN' // 套餐
-  | 'BUZHONG' // 多選不中
-  | 'BUZHONG_FUXUAN' // 多選不中- 複選(前端暫定)
-  | 'BUZHONG_DUOZU' // 多選不中-多組(前端暫定)
+  | 'DUOXUANBUZHONG' // 多選不中
+  | 'DUOXUAN_FUXUAN' // 多選不中- 複選(前端暫定)
+  | 'DUOXUAN_DUOZU' // 多選不中-多組(前端暫定)
   | 'EXPRESS_INPUT' // 快速輸入
   | 'GUOGUAN' // 過關
 
@@ -71,7 +71,7 @@ export type TiandipengBetCountType =
   | 'TECHUAN2' // 特串二
   | 'TECHUAN3' // 特串三
 
-export type DuoXuanBuZhongPlayType =
+export type DuoxuanBuzhongPlayType =
   | 'DUOXUANBUZHONG05' // 多選不中五
   | 'DUOXUANBUZHONG06' // 多選不中六
   | 'DUOXUANBUZHONG07' // 多選不中七
@@ -97,7 +97,7 @@ export type DetailPlayType =
   | PeibiPlayType
   | XingpengPlayType
   | TiandipengPlayType
-  | DuoXuanBuZhongPlayType
+  | DuoxuanBuzhongPlayType
 
 export interface PeibiSet {
   symbol: number

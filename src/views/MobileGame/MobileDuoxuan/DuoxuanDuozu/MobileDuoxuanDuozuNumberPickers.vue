@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { BUZHONG_DUOZU_PILLAR_COUNT } from '@/utils/constants'
+import { DUOXUAN_DUOZU_PILLAR_COUNT } from '@/utils/constants'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
@@ -23,7 +23,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
     class="flex flex-col gap-4 p-2.5"
   >
     <MobileXingpengPillarPicker
-      v-for="n in BUZHONG_DUOZU_PILLAR_COUNT"
+      v-for="n in DUOXUAN_DUOZU_PILLAR_COUNT"
       :key="n"
       clearable
       :index="n - 1"

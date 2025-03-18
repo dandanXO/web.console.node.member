@@ -45,7 +45,7 @@ const playNavTabs: {
     children: [
       { title: '星碰', id: 'XINGPENG' },
       { title: '天地碰', id: 'TIANDIPENG' },
-      { title: '多選不中', id: 'BUZHONG' },
+      { title: '多選不中', id: 'DUOXUANBUZHONG' },
       // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
       { title: '多選中一', id: Math.random() },
       // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
@@ -56,7 +56,7 @@ const playNavTabs: {
     title: '多選',
     id: 'DUOXUAN',
     children: [
-      { title: '多選不中', id: 'BUZHONG' },
+      { title: '多選不中', id: 'DUOXUANBUZHONG' },
       // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
       { title: '多選中一', id: Math.random() },
     ],
@@ -85,8 +85,8 @@ const mobileDefaultPlays: MainPlayType[] = [
   'TAIHAO',
   'TIANDIPENG',
   'TEWEI3',
-  'BUZHONG_FUXUAN',
-  'BUZHONG_DUOZU',
+  'DUOXUAN_FUXUAN',
+  'DUOXUAN_DUOZU',
 ]
 
 export const useAppStore = defineStore('app', () => {

@@ -1,21 +1,28 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, h, onMounted, ref } from 'vue'
 
-import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
+import {
+  ErrorCode,
+  type Order,
+  type SocketResponseData,
+  type DuoxuanBuzhongPlayType,
+} from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
-import { BUZHONG_DUOZU_PILLAR_COUNT } from '@/utils/constants'
+import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
-import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
+import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
-import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
-import MobileBuzhongDuozuNumberPickers from './MobileBuzhongDuozuNumberPickers.vue'
+import MobileDuoxuanBetInput from '../MobileDuoxuanBetInput.vue'
+import MobileDuoxuanFuxuanNumberPickers from './MobileDuoxuanFuxuanNumberPickers.vue'
+
+const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [gameStore.currentDuoxuanId])
 
 const { t } = useI18n()
 
@@ -33,51 +40,30 @@ const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
 
 const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
 
+const betBottomSheetOpen = ref(true)
+
 const betBottomModalOpen = ref(false)
 
-const focusedBetType = ref<XingpengBetCountType>()
-
-const activeBetTypes = computed<XingpengBetCountType[]>(() => {
-  return []
-})
+const focusedBetType = ref<DuoxuanBuzhongPlayType>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return gameStore.duoxuanAmountBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
-const pickerWrapperClass = computed(() => {
-  if (gameStore.isBuzhongDuozu)
-    return {
-      'pb-24': gameStore.hasCurrentPillar,
-      'pb-16': !gameStore.hasCurrentPillar,
-    }
-
-  return {
-    'pb-16': gameStore.hasCurrentPillar,
-    'h-[calc(100%-64px)]': !gameStore.hasCurrentPillar && !gameStore.selectedPillarNumbers.length,
-    'h-full pb-16': !gameStore.hasCurrentPillar && gameStore.selectedPillarNumbers.length,
-  }
-})
-
-const pillarBetModalOpen = computed(() => {
-  if (gameStore.isBuzhongDuozu) return !gameStore.hasCurrentPillar
-  return !!gameStore.selectedPillarNumbers.length
-})
-
-const focusBetType = (betType?: XingpengBetCountType) => {
+const focusBetType = (betType?: DuoxuanBuzhongPlayType) => {
   focusedBetType.value = betType
 }
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateXingpengBetAmount({
+    gameStore.updateDuoxuanBetAmount({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
     activeBetTypes.value.forEach((betType) =>
-      gameStore.updateXingpengBetAmount({
+      gameStore.updateDuoxuanBetAmount({
         play: betType,
         amount: Number(value),
       }),
@@ -86,27 +72,17 @@ const handleBetNumpadUpdate = (value: string) => {
 }
 
 const openBetBottomModal = () => {
-  if (!gameStore.isPillarsContinuous) {
-    const index = gameStore.getFirstEmptyPillarIndex(BUZHONG_DUOZU_PILLAR_COUNT)
-    if (index < 0) return
-    toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
-      closeButton: h('img', { src: toastCloseIcon }),
-    })
-    return
-  }
-
   betBottomModalOpen.value = true
   focusBetType(activeBetTypes.value[0])
 }
 
 const clearBetBottomModal = () => {
-  gameStore.xingpengAmountBetsMap.clear()
+  gameStore.duoxuanAmountBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
   gameStore.postCurrentBetsToWs({ isTest: true })
 }
 
@@ -128,6 +104,7 @@ const toastError = () => {
 }
 
 const showBetConfirmModal = () => {
+  betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
   betConfirmModalRef.value?.showModal()
 }
@@ -138,6 +115,7 @@ const confirmBetConfirmModal = () => {
 
 const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
+  betBottomSheetOpen.value = true
   betConfirmModalRef.value?.close()
 }
 
@@ -147,11 +125,13 @@ const closeConfirmModal = () => {
 }
 
 const showBetErrorModal = () => {
+  betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
   betErrorModalRef.value?.showModal()
 }
 
 const closeBetErrorModal = () => {
+  betBottomSheetOpen.value = true
   betBottomModalOpen.value = true
   betErrorModalRef.value?.close()
 }
@@ -183,47 +163,29 @@ const bindEvents = () => {
   })
 }
 
-watch(
-  () => gameStore.currentXingpengNavId,
-  () => {
-    gameStore.clearAllPillarsNumbers()
-    gameStore.xingpengAmountBetsMap.clear()
-    gameStore.resetCurrentPillarIndex()
-  },
-)
-
 onMounted(() => {
   bindEvents()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.xingpengAmountBetsMap.clear()
-})
-
-onBeforeUnmount(() => {
-  gameStore.resetCurrentPillarIndex()
+  gameStore.clearSelectedNumbers()
+  gameStore.duoxuanAmountBetsMap.clear()
 })
 </script>
 
 <template>
-  <div :class="pickerWrapperClass">
-    <MobileBuzhongDuozuNumberPickers />
+  <div class="pb-24">
+    <MobileDuoxuanFuxuanNumberPickers />
   </div>
 
   <MobileBetBottomSheet
-    :open="pillarBetModalOpen"
-    :number-count="gameStore.selectedPillarNumbers.length"
-    :disable-clear="gameStore.selectedPillarNumbers.length === 0"
-    :show-confirm="gameStore.selectedPillarNumbers.length > 0"
-    @clear="gameStore.clearAllPillarsNumbers()"
+    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
+    :number-count="gameStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
-  />
-
-  <MobileBetBottomSheet
-    :open="gameStore.hasCurrentPillar"
-    :number-count="gameStore.getPillarNumbers().length"
-    :confirm-text="$t('mobileSheet.confirmToAddPillar')"
-    @clear="gameStore.clearPillarNumbers()"
-    @confirm="gameStore.resetCurrentPillarIndex()"
-  />
+  >
+    <template #prepend-show>
+      <div class="bg-[#494949] p-1.5 text-center font-[Arial] text-[13px] font-bold text-white">
+        一次最多選擇<span class="mx-1 text-main-400">8</span>個號碼
+      </div>
+    </template>
+  </MobileBetBottomSheet>
 
   <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal
@@ -237,14 +199,25 @@ onBeforeUnmount(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}
     </template>
 
-    <template #bet-number-list> </template>
+    <template #bet-number-list>
+      <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
+        <div
+          v-for="(number, index) in gameStore.sortedSelectedNumbers"
+          :key="number"
+          class="font-arial text-[16px] font-bold text-[#FFEC87]"
+        >
+          <span>{{ padLeadingZero(number, 2) }}</span>
+          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
+        </div>
+      </div>
+    </template>
 
     <template #bet-input-list>
       <div class="grid gap-2.5 p-2.5">
-        <MobileXingpengBetInput
+        <MobileDuoxuanBetInput
           :bet-type="betType"
           :focused="focusedBetType === betType"
           :class="{ 'border-b border-[#ECECEC]': idx < activeBetTypes.length - 1 }"
@@ -282,7 +255,7 @@ onBeforeUnmount(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}
     </template>
   </MobileBetConfirmModal>
 

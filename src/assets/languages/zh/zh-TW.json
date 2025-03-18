@@ -67,9 +67,9 @@
     "TAIHAO": "台號",
     "TIANDIPENG": "天地碰",
     "TEWEI3": "特尾三",
-    "BUZHONG": "多選不中",
-    "BUZHONG_FUXUAN": "多選不中 - 複選",
-    "BUZHONG_DUOZU": "多選不中 - 多組",
+    "DUOXUANBUZHONG": "多選不中",
+    "DUOXUAN_FUXUAN": "多選不中 - 複選",
+    "DUOXUAN_DUOZU": "多選不中 - 多組",
     "QUANCHE_SHUANGMIAN": "全車 - 雙面",
     "TEMA_SHUANGMIAN": "雙面 - 特碼",
     "ZHENGMA_SHUANGMIAN": "雙面",
@@ -447,7 +447,7 @@
     "TIANDIPENG3": "天碰三",
     "TIANDIPENG4": "天碰四"
   },
-  "buzhongSubPlay": {
+  "duoxuanPlay": {
     "DUOXUANBUZHONG05": "五不中",
     "DUOXUANBUZHONG06": "六不中",
     "DUOXUANBUZHONG07": "七不中",
@@ -462,7 +462,7 @@
     "number": "號碼",
     "count": "碼"
   },
-  "buzhongBetDashboard": {
+  "duoxuanBetDashboard": {
     "multiSelectionBet": "複選投注",
     "ballCount": "球數",
     "ball": "球",

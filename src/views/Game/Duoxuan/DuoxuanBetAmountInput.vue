@@ -13,7 +13,7 @@ const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  gameStore.buzhongBetAmount = amount
+  gameStore.duoxuanBetAmount = amount
 }
 
 const handleInputFocus = () => {
@@ -21,7 +21,7 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  gameStore.buzhongBetAmount += chip
+  gameStore.duoxuanBetAmount += chip
 }
 </script>
 
@@ -36,7 +36,7 @@ const handleChipClick = (chip: number) => {
         ref="inputRef"
         type="number"
         class="focus:border-1 input h-6 w-[168px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
-        :value="gameStore.buzhongBetAmount"
+        :value="gameStore.duoxuanBetAmount"
         :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
         @input="handleInput"
         @keydown="preventNonNumberKeyDown"
