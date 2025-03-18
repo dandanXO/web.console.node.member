@@ -439,6 +439,10 @@
     "TIANDIPENG3": "天碰三",
     "TIANDIPENG4": "天碰四"
   },
+  "tiandipengBetCountTypeBrief": {
+    "TIANDIPENG2": "天二",
+    "TIANDIPENG3": "天三"
+  },
   "buzhongSubPlay": {
     "5BUZHONG": "五不中",
     "6BUZHONG": "六不中",

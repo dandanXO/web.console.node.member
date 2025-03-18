@@ -30,7 +30,6 @@ import {
   type XingpengBetReqMsg,
   type GameResult,
   type TiandipengBetCountType,
-  type TiandipengPlayId,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -1481,11 +1480,6 @@ export const useGameStore = defineStore('game', () => {
 
       if (pengCount === 0) return
 
-      if (params.playType === 'ZHUPENG' && betType === 'TIANDIPENG2') {
-        // 天地碰柱碰只有天碰3
-        return
-      }
-
       if (BigNumber(amount).gt(0)) {
         const sets = Object.values(params.pillarNumbersMap).map((n) =>
           n.map((n) => padLeadingZero(n, 2)),
@@ -1515,7 +1509,7 @@ export const useGameStore = defineStore('game', () => {
         amountBetsMap: tiandipengAmountBetsMap.value,
       }
 
-      if (pillarNumberCounts.length >= 3) {
+      if (isTianZhupeng.value) {
         // 柱碰
         return generateTiandipengOrders({
           ...baseParams,
@@ -1524,7 +1518,7 @@ export const useGameStore = defineStore('game', () => {
         })
       }
 
-      if (pillarNumberCounts.length === 2) {
+      if (isTianLianpeng.value) {
         // 單碰 or 連碰,  可以用連碰下注即可
         return generateTiandipengOrders({
           ...baseParams,
