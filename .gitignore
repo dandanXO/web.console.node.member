@@ -1,4 +1,5 @@
 .env
+.cursor
 
 # Logs
 logs
