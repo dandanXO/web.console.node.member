@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
-import MobileDuoxuanFuxuanDashboard from './BuzhongFuxuan/MobileDuoxuanFuxuanDashboard.vue'
-// import MobileDuoxuanDuozuDashboard from './BuzhongDuozu/MobileDuoxuanDuozuDashboard.vue'
+import MobileDuoxuanFuxuanDashboard from './DuoxuanFuxuan/MobileDuoxuanFuxuanDashboard.vue'
+// import MobileDuoxuanDuozuDashboard from './DuoxuanDuozu/MobileDuoxuanDuozuDashboard.vue'
 import MobileDuoxuanNavbar from './MobileDuoxuanNavbar.vue'
 import MobileDuoxuanSubPlayPickerModal from './MobileDuoxuanSubPlayPickerModal.vue'
 
