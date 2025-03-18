@@ -7,6 +7,7 @@ import ApiLoginView from '@/views/ApiLogin/ApiLoginView.vue'
 import MobileLoginView from '@/views/MobileLogin/MobileLoginView.vue'
 import { createTimeoutPromise } from '@/utils/time'
 import { useAuthStore, useSocketStore } from '@/stores'
+import { MAX_RECONNECT_ATTEMPTS, RECONNECT_INTERVAL } from '@/utils/constants'
 
 /**
  * Use route level code-splitting when a route is not necessary visited.
@@ -159,7 +160,10 @@ router.beforeEach(async (to) => {
     try {
       await Promise.race([
         socketStore.waitForWsConnection(),
-        createTimeoutPromise(5000, 'WebSocket connection timeout'),
+        createTimeoutPromise(
+          MAX_RECONNECT_ATTEMPTS * RECONNECT_INTERVAL,
+          'WebSocket connection timeout',
+        ),
       ])
     } catch (error) {
       authStore.logout()
