@@ -5,7 +5,7 @@ import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
-import { DUOXUAN_DUOZU_PILLAR_COUNT } from '@/utils/constants'
+import { DUOXUANBUZHONG_DUOZU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -87,7 +87,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!gameStore.isPillarsContinuous) {
-    const index = gameStore.getFirstEmptyPillarIndex(DUOXUAN_DUOZU_PILLAR_COUNT)
+    const index = gameStore.getFirstEmptyPillarIndex(DUOXUANBUZHONG_DUOZU_PILLAR_COUNT)
     if (index < 0) return
     toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
       closeButton: h('img', { src: toastCloseIcon }),

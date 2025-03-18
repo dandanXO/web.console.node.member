@@ -185,8 +185,12 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
-  const isDuoxuanFuxuan = computed(() => currentPlayId.value === 'DUOXUAN_FUXUAN')
-  const isDuoxuanDuozu = computed(() => currentPlayId.value === 'DUOXUAN_DUOZU')
+  const isDuoxuanFuxuan = computed(() =>
+    ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(currentPlayId.value),
+  )
+  const isDuoxuanDuozu = computed(() =>
+    ['DUOXUANBUZHONG_DUOZU', 'DUOXUANZHONG_DUOZU'].includes(currentPlayId.value),
+  )
   const zhengmaBallIndex = ref<string>('1')
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)

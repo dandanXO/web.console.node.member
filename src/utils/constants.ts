@@ -7,6 +7,7 @@ import type {
   DuoxuanBuzhongPlayType,
   XingpengPlayId,
   MobileShuangmianBetItem,
+  MainPlayType,
 } from '@/types'
 
 export const localStorageKeys = {
@@ -27,7 +28,7 @@ export const ZHUPENG_PILLAR_COUNT = 10
 
 export const TIANZHUPENG_PILLAR_COUNT = 9
 
-export const DUOXUAN_DUOZU_PILLAR_COUNT = 8
+export const DUOXUANBUZHONG_DUOZU_PILLAR_COUNT = 8
 
 export const MIN_SHOWING_SLIPS_COUNT = 5
 
@@ -108,6 +109,13 @@ export const xingpengPlays: XingpengPlayType[] = [
 ]
 
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
+
+export const duoxuanPlayNav: MainPlayType[] = [
+  'DUOXUANBUZHONG_FUXUAN',
+  'DUOXUANBUZHONG_DUOZU',
+  'DUOXUANZHONG_FUXUAN',
+  'DUOXUANZHONG_DUOZU',
+]
 
 export const duoxuanBuzhongPlays: DuoxuanBuzhongPlayType[] = [
   'DUOXUANBUZHONG05',

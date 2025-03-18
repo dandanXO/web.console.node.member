@@ -2,6 +2,7 @@
 import { watch } from 'vue'
 
 import { useGameStore } from '@/stores'
+import { duoxuanPlayNav } from '@/utils/constants'
 import MobileQuancheDashboard from './MobileQuanche/MobileQuancheDashboard.vue'
 import MobileTemaDashboard from './MobileTema/MobileTemaDashboard.vue'
 import MobileXingpengDashboard from './MobileXingpeng/MobileXingpengDashboard.vue'
@@ -31,8 +32,6 @@ watch(
   <MobileQiuseDashboard v-else-if="gameStore.currentPlayId === 'QIUSE'" />
   <MobileTaihaoDashboard v-else-if="gameStore.currentPlayId === 'TAIHAO'" />
   <MobileTewei3Dashboard v-else-if="gameStore.currentPlayId === 'TEWEI3'" />
-  <MobileDuoxuanDashboard
-    v-else-if="['DUOXUAN_FUXUAN', 'DUOXUAN_DUOZU'].includes(gameStore.currentPlayId)"
-  />
+  <MobileDuoxuanDashboard v-else-if="duoxuanPlayNav.includes(gameStore.currentPlayId)" />
   <span v-else class="text-white">Coming soon</span>
 </template>

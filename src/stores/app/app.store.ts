@@ -45,9 +45,10 @@ const playNavTabs: {
     children: [
       { title: '星碰', id: 'XINGPENG' },
       { title: '天地碰', id: 'TIANDIPENG' },
-      { title: '多選不中', id: 'DUOXUANBUZHONG' },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '多選中一', id: Math.random() },
+      { title: '多選不中 - 複選', id: 'DUOXUANBUZHONG_FUXUAN' },
+      { title: '多選不中 - 多組', id: 'DUOXUANBUZHONG_DUOZU' },
+      { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
+      { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
       // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
       { title: '生肖連', id: Math.random() },
     ],
@@ -56,9 +57,10 @@ const playNavTabs: {
     title: '多選',
     id: 'DUOXUAN',
     children: [
-      { title: '多選不中', id: 'DUOXUANBUZHONG' },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '多選中一', id: Math.random() },
+      { title: '多選不中 - 複選', id: 'DUOXUANBUZHONG_FUXUAN' },
+      { title: '多選不中 - 多組', id: 'DUOXUANBUZHONG_DUOZU' },
+      { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
+      { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
     ],
   },
   {
@@ -85,8 +87,10 @@ const mobileDefaultPlays: MainPlayType[] = [
   'TAIHAO',
   'TIANDIPENG',
   'TEWEI3',
-  'DUOXUAN_FUXUAN',
-  'DUOXUAN_DUOZU',
+  'DUOXUANBUZHONG_FUXUAN',
+  'DUOXUANBUZHONG_DUOZU',
+  'DUOXUANZHONG_FUXUAN',
+  'DUOXUANZHONG_DUOZU',
 ]
 
 export const useAppStore = defineStore('app', () => {

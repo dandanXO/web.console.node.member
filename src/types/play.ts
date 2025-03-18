@@ -9,8 +9,11 @@ export type MainPlayType =
   | 'TEWEI3' // 特尾三
   | 'TAOCAN' // 套餐
   | 'DUOXUANBUZHONG' // 多選不中
-  | 'DUOXUAN_FUXUAN' // 多選不中- 複選(前端暫定)
-  | 'DUOXUAN_DUOZU' // 多選不中-多組(前端暫定)
+  | 'DUOXUANBUZHONG_FUXUAN' // 多選不中- 複選(前端暫定)
+  | 'DUOXUANBUZHONG_DUOZU' // 多選不中-多組(前端暫定)
+  | 'DUOXUANZHONG' // 多選中一
+  | 'DUOXUANZHONG_FUXUAN' // 多選不中- 複選(前端暫定)
+  | 'DUOXUANZHONG_DUOZU' // 多選不中-多組(前端暫定)
   | 'EXPRESS_INPUT' // 快速輸入
   | 'GUOGUAN' // 過關
 
@@ -71,6 +74,16 @@ export type TiandipengBetCountType =
   | 'TECHUAN2' // 特串二
   | 'TECHUAN3' // 特串三
 
+export type DuoxuanZhongPlayType =
+  | 'DUOXUANZHONG05' // 多選中五
+  | 'DUOXUANZHONG06' // 多選中六
+  | 'DUOXUANZHONG07' // 多選中七
+  | 'DUOXUANZHONG08' // 多選中八
+  | 'DUOXUANZHONG09' // 多選中九
+  | 'DUOXUANZHONG10' // 多選中十
+  | 'DUOXUANZHONG11' // 多選中十一
+  | 'DUOXUANZHONG12' // 多選中十二
+
 export type DuoxuanBuzhongPlayType =
   | 'DUOXUANBUZHONG05' // 多選不中五
   | 'DUOXUANBUZHONG06' // 多選不中六
@@ -80,6 +93,8 @@ export type DuoxuanBuzhongPlayType =
   | 'DUOXUANBUZHONG10' // 多選不中十
   | 'DUOXUANBUZHONG11' // 多選不中十一
   | 'DUOXUANBUZHONG12' // 多選不中十二
+
+export type DuoxuanPlayId = DuoxuanZhongPlayType & DuoxuanBuzhongPlayType
 
 export type ShuangmianPlayType =
   | 'QUANCHE_SHUANGMIAN' // 全車雙面
