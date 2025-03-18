@@ -111,14 +111,14 @@ export const xingpengPlays: XingpengPlayType[] = [
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
 export const buzhongSubPlays: BuzhongSubPlayType[] = [
-  '5BUZHONG',
-  '6BUZHONG',
-  '7BUZHONG',
-  '8BUZHONG',
-  '9BUZHONG',
-  '10BUZHONG',
-  // '11BUZHONG',
-  // '12BUZHONG',
+  'DUOXUANBUZHONG05',
+  'DUOXUANBUZHONG06',
+  'DUOXUANBUZHONG07',
+  'DUOXUANBUZHONG08',
+  'DUOXUANBUZHONG09',
+  'DUOXUANBUZHONG10',
+  // 'DUOXUANBUZHONG11',
+  // 'DUOXUANBUZHONG12',
 ]
 
 export const quancheShuangmianPickerItems: MobileShuangmianBetItem[] = [

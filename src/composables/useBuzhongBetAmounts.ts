@@ -1,6 +1,6 @@
 import { ref } from 'vue'
-import type { BuzhongSubPlayType } from '@/types'
 import BigNumber from 'bignumber.js'
+import type { BuzhongSubPlayType } from '@/types'
 
 export const useBuzhongBetAmounts = () => {
   const buzhongAmountBetsMap = ref(new Map<BuzhongSubPlayType, number>())

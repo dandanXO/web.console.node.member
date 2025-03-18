@@ -188,7 +188,7 @@ export const useGameStore = defineStore('game', () => {
   const isBuzhongFuxuan = computed(() => currentPlayId.value === 'BUZHONG_FUXUAN')
   const isBuzhongDuozu = computed(() => currentPlayId.value === 'BUZHONG_DUOZU')
   const zhengmaBallIndex = ref<string>('1')
-  const currentBuzhongId = ref<BuzhongSubPlayType>('5BUZHONG')
+  const currentBuzhongId = ref<BuzhongSubPlayType>('DUOXUANBUZHONG05')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
@@ -368,7 +368,7 @@ export const useGameStore = defineStore('game', () => {
 
   watch(currentPlayId, () => {
     zhengmaBallIndex.value = '1'
-    currentBuzhongId.value = '5BUZHONG'
+    currentBuzhongId.value = 'DUOXUANBUZHONG05'
     resetSymbolPickers()
   })
 

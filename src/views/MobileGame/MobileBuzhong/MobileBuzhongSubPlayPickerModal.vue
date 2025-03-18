@@ -8,12 +8,12 @@ const gameStore = useGameStore()
 const open = defineModel<boolean>()
 
 const BUZHONG_SUB_PLAYS: BuzhongSubPlayType[] = [
-  '5BUZHONG',
-  '6BUZHONG',
-  '7BUZHONG',
-  '8BUZHONG',
-  '9BUZHONG',
-  '10BUZHONG',
+  'DUOXUANBUZHONG05',
+  'DUOXUANBUZHONG06',
+  'DUOXUANBUZHONG07',
+  'DUOXUANBUZHONG08',
+  'DUOXUANBUZHONG09',
+  'DUOXUANBUZHONG10',
 ]
 
 const handleClickSubPlay = (subPlay: BuzhongSubPlayType) => {

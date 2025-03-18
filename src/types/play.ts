@@ -74,14 +74,14 @@ export type TiandipengBetCountType =
   | 'TECHUAN3' // 特串三
 
 export type BuzhongSubPlayType =
-  | '5BUZHONG' // 五不中
-  | '6BUZHONG' // 六不中
-  | '7BUZHONG' // 七不中
-  | '8BUZHONG' // 八不中
-  | '9BUZHONG' // 九不中
-  | '10BUZHONG' // 十不中
-  | '11BUZHONG' // 十一不中
-  | '12BUZHONG' // 十二不中
+  | 'DUOXUANBUZHONG05' // 多選不中五
+  | 'DUOXUANBUZHONG06' // 多選不中六
+  | 'DUOXUANBUZHONG07' // 多選不中七
+  | 'DUOXUANBUZHONG08' // 多選不中八
+  | 'DUOXUANBUZHONG09' // 多選不中九
+  | 'DUOXUANBUZHONG10' // 多選不中十
+  | 'DUOXUANBUZHONG11' // 多選不中十一
+  | 'DUOXUANBUZHONG12' // 多選不中十二
 
 export type ShuangmianPlayType =
   | 'QUANCHE_SHUANGMIAN' // 全車雙面

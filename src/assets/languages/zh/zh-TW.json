@@ -448,14 +448,14 @@
     "TIANDIPENG4": "天碰四"
   },
   "buzhongSubPlay": {
-    "5BUZHONG": "五不中",
-    "6BUZHONG": "六不中",
-    "7BUZHONG": "七不中",
-    "8BUZHONG": "八不中",
-    "9BUZHONG": "九不中",
-    "10BUZHONG": "十不中",
-    "11BUZHONG": "十一不中",
-    "12BUZHONG": "十二不中"
+    "DUOXUANBUZHONG05": "五不中",
+    "DUOXUANBUZHONG06": "六不中",
+    "DUOXUANBUZHONG07": "七不中",
+    "DUOXUANBUZHONG08": "八不中",
+    "DUOXUANBUZHONG09": "九不中",
+    "DUOXUANBUZHONG10": "十不中",
+    "DUOXUANBUZHONG11": "十一不中",
+    "DUOXUANBUZHONG12": "十二不中"
   },
   "taihaoBetDashboard": {
     "expressOrder": "快速下單",
