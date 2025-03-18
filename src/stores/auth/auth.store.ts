@@ -33,12 +33,12 @@ export const useAuthStore = defineStore('auth', () => {
   const router = useRouter()
   const toast = useToast()
   const { t } = useI18n()
-  const { initSocket } = useSocketStore()
+  const socketStore = useSocketStore()
   const gameStore = useGameStore()
 
   onMounted(() => {
     // 若本地已有 authToken 直接初始化 ws
-    authToken.value && initSocket(authToken.value)
+    authToken.value && socketStore.connect()
   })
 
   const handleLoginError = (errorMessage?: string) => {
@@ -78,7 +78,7 @@ export const useAuthStore = defineStore('auth', () => {
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
         gameStore.resetPlayId()
-        initSocket(authToken.value)
+        socketStore.connect()
         router.push({ name: 'lobby' })
       } else {
         handleLoginError()
@@ -108,7 +108,7 @@ export const useAuthStore = defineStore('auth', () => {
           localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
           gameStore.resetPlayId()
-          initSocket(authToken.value)
+          socketStore.connect()
           router.push({ name: 'lobby' })
         }
       } else {

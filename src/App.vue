@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue'
+import { onMounted, watch, onBeforeUnmount } from 'vue'
 
 import {
   useGameStore,
+  useSocketStore,
   // useSiteSettingsStore
 } from '@/stores'
 import { useIsMobile } from '@/composables/useIsMobile'
@@ -11,6 +12,7 @@ import { setRootFontSize } from '@/utils/viewport'
 import { MobileLayout } from '@/layouts'
 
 const gameStore = useGameStore()
+const socketStore = useSocketStore()
 // const { initSiteSettings } = useSiteSettingsStore()
 
 const { isMobile } = useIsMobile()
@@ -28,6 +30,10 @@ onMounted(() => {
 
   // FIXME: reenable when API is ready
   // initSiteSettings()
+})
+
+onBeforeUnmount(() => {
+  socketStore.disconnect()
 })
 </script>
 

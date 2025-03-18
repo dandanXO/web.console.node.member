@@ -3,24 +3,68 @@ import { defineStore } from 'pinia'
 
 import type { SocketRequestMsg, SocketResponseMsg, SocketResponseData } from '@/types'
 import Events from '@/utils/events'
+import { useAuthStore } from '@/stores'
+import {
+  MAX_RECONNECT_ATTEMPTS,
+  RECONNECT_INTERVAL,
+  PING_INTERVAL,
+  PONG_TIMEOUT,
+} from '@/utils/constants'
 
 export const useSocketStore = defineStore('socket', () => {
   const socket = ref<WebSocket>()
-  const pingInterval = ref<number>()
-  const reconnectInterval = ref<number>()
   const events = ref<Events>(new Events())
   const isConnected = ref<boolean>(false)
-  const isReconnecting = ref<boolean>(false)
+  const reconnectAttempts = ref(0)
 
-  const initSocket = (token: string) => {
-    // Auth token is only needed once when establishing init connection
-    socket.value = new WebSocket(`${import.meta.env.VITE_WS_HOST}?token=${token}`)
-    listenConnectOpen()
-    listenConnectClose()
-    listenConnectError()
-    listenSocketMessage()
+  const authStore = useAuthStore()
 
-    return socket
+  // Timers
+  let pingTimer: number | null = null
+  let pongTimer: number | null = null
+  let reconnectTimer: number | null = null
+
+  const connect = () => {
+    disconnect()
+
+    try {
+      // Auth token is only needed once when establishing init connection
+      socket.value = new WebSocket(`${import.meta.env.VITE_WS_HOST}?token=${authStore.authToken}`)
+      listenConnectOpen()
+      listenConnectClose()
+      listenConnectError()
+      listenSocketMessage()
+
+      return socket.value
+    } catch (error) {
+      console.error('Failed to create WebSocket connection:', error)
+    }
+  }
+
+  const disconnect = () => {
+    if (socket.value?.readyState !== WebSocket.CLOSED) {
+      // Only manually close socket when it's not closed/closing
+      if (socket.value?.readyState !== WebSocket.CLOSING) {
+        socket.value?.close()
+      }
+    }
+
+    clearAllTimers()
+    isConnected.value = false
+  }
+
+  const reconnect = () => {
+    if (reconnectTimer) {
+      clearInterval(reconnectTimer)
+    }
+
+    reconnectAttempts.value++
+
+    if (reconnectAttempts.value > MAX_RECONNECT_ATTEMPTS) {
+      throw new Error('Maximum reconnection attempts reached')
+    }
+
+    reconnectTimer = window.setInterval(() => connect(), RECONNECT_INTERVAL)
   }
 
   const listenConnectOpen = () => {
@@ -28,7 +72,6 @@ export const useSocketStore = defineStore('socket', () => {
 
     socket.value.onopen = (e) => {
       clearAllTimers()
-      isReconnecting.value = false
       events.value.emit('open', e)
     }
   }
@@ -36,17 +79,16 @@ export const useSocketStore = defineStore('socket', () => {
   const listenConnectClose = () => {
     if (!socket.value) return
 
-    socket.value.onclose = () => {
+    socket.value.onclose = (e) => {
       clearAllTimers()
       isConnected.value = false
-      // reconnect() // TODO: Need to confirm reconnect mechanism
     }
   }
 
   const listenConnectError = () => {
     if (!socket.value) return
 
-    socket.value.onerror = () => {
+    socket.value.onerror = (e) => {
       // TODO: Handle ws connect error
     }
   }
@@ -54,19 +96,33 @@ export const useSocketStore = defineStore('socket', () => {
   /**
    * Web socket will disconnect if not ping in 15 sec.
    */
-  const setupPingInterval = () => {
-    if (pingInterval.value) {
-      clearInterval(pingInterval.value)
+  const handlePing = () => {
+    if (pingTimer) {
+      clearInterval(pingTimer)
     }
 
-    pingInterval.value = setInterval(() => {
+    pingTimer = window.setInterval(() => {
       if (socket.value?.readyState === WebSocket.OPEN) {
         const msg = {
           action: 'REQ.PING',
         }
         socket.value.send(JSON.stringify(msg))
+
+        if (pongTimer) {
+          clearTimeout(pongTimer)
+        }
+
+        pongTimer = window.setTimeout(() => {
+          reconnect()
+        }, PONG_TIMEOUT)
       }
-    }, 15 * 1000)
+    }, PING_INTERVAL)
+  }
+
+  const handlePong = () => {
+    if (pongTimer) {
+      clearTimeout(pongTimer)
+    }
   }
 
   const listenSocketMessage = () => {
@@ -81,7 +137,13 @@ export const useSocketStore = defineStore('socket', () => {
 
         if (action === 'CONNECTED') {
           isConnected.value = true
-          setupPingInterval()
+          reconnectAttempts.value = 0
+
+          handlePing()
+        }
+
+        if (action === 'RSP.PONG') {
+          handlePong()
         }
 
         events.value.emit(action, data)
@@ -96,6 +158,7 @@ export const useSocketStore = defineStore('socket', () => {
       socket.value.send(JSON.stringify(msg))
     } else {
       // TODO: Throw error when trying to send message when not connected (SL-145)
+      console.error('Trying to send message when not connected.', msg)
     }
   }
 
@@ -105,35 +168,29 @@ export const useSocketStore = defineStore('socket', () => {
     events.value.on(action, cb)
   }
 
-  const close = () => {
-    socket.value?.close()
-  }
-
-  const reconnect = (token: string) => {
-    if (isReconnecting.value) return
-
-    isReconnecting.value = true
-    reconnectInterval.value ? clearInterval(reconnectInterval.value) : initSocket(token)
-    reconnectInterval.value = setInterval(() => initSocket(token), 15 * 1000)
-  }
-
   const clearAllTimers = () => {
-    pingInterval.value && clearInterval(pingInterval.value)
-    reconnectInterval.value && clearInterval(reconnectInterval.value)
+    pingTimer && clearInterval(pingTimer)
+    pongTimer && clearTimeout(pongTimer)
+    reconnectTimer && clearInterval(reconnectTimer)
   }
 
   const waitForWsConnection = () => {
-    return new Promise((res) => on('CONNECTED', res))
+    if (socket.value?.readyState === WebSocket.CONNECTING) {
+      return new Promise((res) => on('CONNECTED', res))
+    } else if (socket.value?.readyState === WebSocket.CLOSED) {
+      reconnect()
+      return new Promise((res) => on('CONNECTED', res))
+    }
   }
 
   return {
     socket,
     isConnected,
-    initSocket,
+    connect,
+    disconnect,
+    reconnect,
     emit,
     on,
-    close,
-    reconnect,
     waitForWsConnection,
   }
 })

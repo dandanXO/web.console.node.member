@@ -203,3 +203,8 @@ export const gameHistoryDetailTitleMap = {
   teweisan: 'gameResults.teweisan', //特尾三
   total: 'gameResults.total', //總分
 }
+
+export const MAX_RECONNECT_ATTEMPTS = 3
+export const RECONNECT_INTERVAL = 3 * 1000
+export const PING_INTERVAL = 15 * 1000
+export const PONG_TIMEOUT = 15 * 1000
