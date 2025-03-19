@@ -87,6 +87,7 @@ export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
   [QiuseTypes.smallEven]: '_S_E',
 }
 
+// 這是星碰下注命名沒確認的 tech debt
 export const lianpengPlayIdMap: Record<string, XingpengPlayId> = {
   XINGPENG2: 'XINGPENG2_LIANPENG',
   XINGPENG3: 'XINGPENG3_LIANPENG',
@@ -94,6 +95,7 @@ export const lianpengPlayIdMap: Record<string, XingpengPlayId> = {
   XINGPENG5: 'XINGPENG5_LIANPENG',
 }
 
+// 這是星碰下注命名沒確認的 tech debt
 export const zhupengPlayIdMap: Record<string, XingpengPlayId> = {
   XINGPENG2: 'XINGPENG2_ZHUPENG',
   XINGPENG3: 'XINGPENG3_ZHUPENG',
