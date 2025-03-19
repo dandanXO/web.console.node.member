@@ -31,6 +31,7 @@ import {
   type GameResult,
   type DuoxuanReqOrder,
   type DuoxuanReqSlip,
+  type DuoxuanBetReqMsg,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -1461,11 +1462,15 @@ export const useGameStore = defineStore('game', () => {
     })
     if (!orders.length) return
 
-    // WS: 03.99
-    socketStore.emit({
+    const reqMsg: DuoxuanBetReqMsg = {
       action: 'REQ.POST.bet',
       data: { test: isTest, orders },
-    })
+    }
+
+    // WS: 03.99
+    socketStore.emit(reqMsg)
+
+    return reqMsg
   }
 
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {

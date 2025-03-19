@@ -1,11 +1,9 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import Toast, { type PluginOptions, POSITION } from 'vue-toastification'
-import { createI18n } from 'vue-i18n'
 
 import App from './App.vue'
 import router from './router'
-import { messages, locales } from '@/assets/languages'
 
 /**
  * Global CSS & 3rd party libraries CSS
@@ -13,6 +11,7 @@ import { messages, locales } from '@/assets/languages'
 import './assets/styles/base.css'
 import 'vue-toastification/dist/index.css'
 import 'overlayscrollbars/overlayscrollbars.css'
+import { i18n } from './utils/i18n'
 
 const app = createApp(App)
 
@@ -36,15 +35,7 @@ app.use(Toast, toastOptions)
 /**
  * i18n plugin
  */
-app.use(
-  createI18n({
-    legacy: false, // Set to false to enable composition api
-    locale: locales['zh-TW'],
-    fallbackLocale: locales['zh-TW'],
-    globalInjection: true,
-    messages: messages,
-  }),
-)
+app.use(i18n)
 
 /**
  * Pinia plugin

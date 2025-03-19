@@ -55,7 +55,8 @@ const bindEvents = () => {
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
-        betConfirmModal.value?.close()
+        betResultModalRef.value?.close()
+        gameStore.resetNumberPickers()
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }

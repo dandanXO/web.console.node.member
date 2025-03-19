@@ -2,12 +2,13 @@
 import { computed, ref, toRef } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { useXingpengBetResult } from '@/composables'
-import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
+import { tKey } from '@/utils/i18n'
+import { useDuoxuanBetResult } from '@/composables'
+import { BetResultOrderStatus, type DuoxuanBetReqMsg, type DuoxuanBetRspData } from '@/types'
 import BaseModal from '@/components/BaseModal'
 
 interface Props {
-  betReqMsg?: XingpengBetReqMsg
+  betReqMsg?: DuoxuanBetReqMsg
   onConfirm: () => void
   onCancel: () => void
 }
@@ -18,17 +19,12 @@ const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const gameStore = useGameStore()
 
-const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
+const { reqOrders, rspOrders, set, totalAmount, resultOrders, isAbleToBet } = useDuoxuanBetResult(
   toRef(() => props.betReqMsg),
 )
 
 const playTitleKey = computed(() => {
-  if (gameStore.isLianpeng) return 'xingpengBetDashboard.lianpengExpress'
-  if (gameStore.isThreeZhongTwo) return 'xingpengBetDashboard.threeZhongTwo'
-  if (gameStore.isTwoZhongTe) return 'xingpengBetDashboard.twoZhongTe'
-  if (gameStore.isZhupeng) return 'xingpengBetDashboard.zhupeng'
-  if (gameStore.isShuangxingLianzhupeng) return 'xingpengBetDashboard.shuangxinglianzhupeng'
-  if (gameStore.isShuanglianpeng) return 'xingpengBetDashboard.shuanglianpeng'
+  if (gameStore.isDuoxuanFuxuan) return tKey('duoxuanBetDashboard.fuxuanBet')
   return ''
 })
 
@@ -41,7 +37,7 @@ const showModal = () => {
 }
 
 // 將後端回傳的 RSP 加進彈窗內容
-const addRspData = (rspData: XingpengBetRspData) => {
+const addRspData = (rspData: DuoxuanBetRspData) => {
   rspOrders.value.push(...rspData.msg.orders)
 }
 
@@ -77,65 +73,16 @@ defineExpose({ showModal, close, addRspData })
     <!-- 下注內容 -->
     <div class="flex flex-col gap-[10px] py-[15px]">
       <div class="font-bold text-txt-card-tit">
-        {{ $t('play.XINGPENG') }} - {{ $t(playTitleKey) }}
+        {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} - {{ $t(playTitleKey) }}
       </div>
 
-      <!-- TODO: refactor with <ZhupengLikeSelectedNumberList /> -->
       <div class="px-[5px]">
-        <template v-if="gameStore.isLianpeng">
-          <div
-            class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue"
-            v-for="(set, setIndex) in sets"
-            :key="setIndex"
-          >
+        <template v-if="gameStore.isDuoxuanFuxuan">
+          <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
             <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
               <span>{{ num }}</span>
               <span v-if="numIndex < set.length - 1">,</span>
             </span>
-          </div>
-        </template>
-
-        <template v-if="gameStore.isZhupeng">
-          <div
-            class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
-            v-for="(set, setIndex) in sets"
-            :key="setIndex"
-          >
-            <div
-              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#727272] text-[11px] text-white"
-            >
-              {{ setIndex + 1 }}
-            </div>
-            <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
-              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
-                <span>{{ num }}</span>
-                <span v-if="numIndex < set.length - 1">,</span>
-              </span>
-            </div>
-          </div>
-        </template>
-
-        <template v-if="gameStore.isShuangxingLianzhupeng">
-          <div
-            class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
-            v-for="(set, setIndex) in sets"
-            :key="setIndex"
-          >
-            <div
-              class="flex h-[18px] items-center justify-center rounded-full bg-[#727272] px-2 text-[11px] text-white"
-            >
-              {{
-                setIndex === 0
-                  ? $t('xingpengBetDashboard.lian2xing')
-                  : $t('xingpengBetDashboard.zhu3xing')
-              }}
-            </div>
-            <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
-              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
-                <span>{{ num }}</span>
-                <span v-if="numIndex < set.length - 1">,</span>
-              </span>
-            </div>
           </div>
         </template>
       </div>
@@ -146,14 +93,16 @@ defineExpose({ showModal, close, addRspData })
           v-for="order in resultOrders"
           :key="order.playId"
         >
-          <span class="mr-2">{{ $t(`xingpengBetCountType.${order.playId.split('_')[0]}`) }}</span>
+          <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span>
           <template v-if="order.status === BetResultOrderStatus.success">
-            <span>(每碰</span>
-            <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
-            <span>元 x</span>
-            <span class="px-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
-            <span>碰)=</span>
-            <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
+            <span class="mx-px">(每碰</span>
+            <span class="mx-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
+            <span class="mx-px">元</span>
+            <span class="mx-px">x</span>
+            <span class="mx-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
+            <span class="mx-px">碰)</span>
+            <span class="mx-px">=</span>
+            <span class="mx-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
           </template>
 
           <template v-else-if="order.status === BetResultOrderStatus.error">
