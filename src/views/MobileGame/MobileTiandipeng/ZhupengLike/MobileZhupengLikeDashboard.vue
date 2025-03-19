@@ -195,6 +195,7 @@ watch(
     gameStore.clearAllPillarsNumbers()
     gameStore.tiandipengAmountBetsMap.clear()
     gameStore.resetCurrentPillarIndex()
+    gameStore.resetTiandipengBetAmounts()
   },
 )
 
