@@ -61,7 +61,7 @@ export const useSocketStore = defineStore('socket', () => {
     reconnectAttempts.value++
 
     if (reconnectAttempts.value > MAX_RECONNECT_ATTEMPTS) {
-      throw new Error('Maximum reconnection attempts reached')
+      authStore.logout()
     }
 
     reconnectTimer = window.setInterval(() => connect(), RECONNECT_INTERVAL)
