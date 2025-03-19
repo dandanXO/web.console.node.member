@@ -90,8 +90,8 @@ defineExpose({ showModal, close, addRspData })
       <div class="flex flex-col gap-px">
         <div
           class="px-[5px] text-[14px] font-medium text-bw-800"
-          v-for="order in resultOrders"
-          :key="order.playId"
+          v-for="(order, orderIdx) in resultOrders"
+          :key="orderIdx"
         >
           <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span>
           <template v-if="order.status === BetResultOrderStatus.success">
