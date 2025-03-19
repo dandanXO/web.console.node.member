@@ -281,13 +281,6 @@ export const useGameStore = defineStore('game', () => {
   } = useTiandipengBetAmounts()
 
   const {
-    duoxuanAmountBetsMap,
-    updateDuoxuanBetAmount,
-    incrementSuoXuanBetAmount,
-    resetDuoxuanBetAmounts,
-  } = useDuoxuanBetAmounts()
-
-  const {
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -305,6 +298,13 @@ export const useGameStore = defineStore('game', () => {
     clearPillarNumbers,
     clearAllPillarsNumbers,
   } = useZhupengPicker()
+
+  const {
+    duoxuanAmountBetsMap,
+    updateDuoxuanBetAmount,
+    incrementDuoxuanBetAmount,
+    resetDuoxuanBetAmounts,
+  } = useDuoxuanBetAmounts()
 
   // 星碰下注碰數
   const activeXingpengBetCounts = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
@@ -357,8 +357,6 @@ export const useGameStore = defineStore('game', () => {
   })
 
   const taihaoBetAmount = ref(0)
-
-  const duoxuanBetAmount = ref(0)
 
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
@@ -1418,10 +1416,10 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
-  const generateDuoxuanSlip = (params: { sets: string[]; amount: number }): DuoxuanReqSlip => {
+  const generateDuoxuanSlip = (params: { set: string[]; amount: number }): DuoxuanReqSlip => {
     return {
       data: {
-        sets: params.sets,
+        set: params.set,
         amount: String(params.amount),
       },
     }
@@ -1439,12 +1437,12 @@ export const useGameStore = defineStore('game', () => {
 
     params.amountBetsMap.forEach((amount, betType) => {
       if (BigNumber(amount).gt(0)) {
-        const sets = params.numbers.map((n) => padLeadingZero(n, 2))
+        const set = params.numbers.map((n) => padLeadingZero(n, 2))
         orders.push({
           game_id: params.gameId,
           play_id: betType,
           span_id: params.spanId,
-          slips: [generateDuoxuanSlip({ sets, amount })],
+          slips: [generateDuoxuanSlip({ set, amount })],
         })
       }
     })
@@ -1611,15 +1609,16 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const resetNumberPickers = ({ isMobile = false } = {}) => {
+    // clear selection
     clearSelectedNumbers()
     clearAllPillarsNumbers()
     isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
-    resetXingpengBetAmounts()
 
-    numberPickerBetsMap.value.clear()
+    // clear amounts
     taihaoBetAmount.value = 0
-    duoxuanBetAmount.value = 0
-    selectedNumbersSet.value.clear()
+    numberPickerBetsMap.value.clear()
+    resetXingpengBetAmounts()
+    resetDuoxuanBetAmounts()
   }
 
   const resetSymbolPickers = () => {
@@ -1740,7 +1739,6 @@ export const useGameStore = defineStore('game', () => {
     zhengmaBallIndex,
     currentDuoxuanId,
     taihaoBetAmount,
-    duoxuanBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
     isOddsGame,
@@ -1816,7 +1814,7 @@ export const useGameStore = defineStore('game', () => {
     incrementTiandipengBetAmount,
     resetTiandipengBetAmounts,
     updateDuoxuanBetAmount,
-    incrementSuoXuanBetAmount,
+    incrementDuoxuanBetAmount,
     resetDuoxuanBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,

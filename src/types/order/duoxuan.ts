@@ -3,7 +3,7 @@ import type { ReqOrder, ReqSlip, RspOrder, RspSlip } from './common'
 
 export type DuoxuanRspSlipData = {
   data: {
-    sets: string[]
+    set: string[]
     amount: string
   }
 }
@@ -11,7 +11,7 @@ export type DuoxuanRspSlipData = {
 export type DuoxuanRspSlip = RspSlip<DuoxuanRspSlipData>
 
 export type DuoxuanReqSlip = ReqSlip<{
-  sets: string[]
+  set: string[]
   amount: string
 }>
 

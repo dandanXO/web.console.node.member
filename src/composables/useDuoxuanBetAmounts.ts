@@ -16,7 +16,7 @@ export const useDuoxuanBetAmounts = () => {
     duoxuanAmountBetsMap.value.set(play, amount)
   }
 
-  const incrementSuoXuanBetAmount = ({
+  const incrementDuoxuanBetAmount = ({
     play,
     incrementAmount,
   }: {
@@ -36,7 +36,7 @@ export const useDuoxuanBetAmounts = () => {
   return {
     duoxuanAmountBetsMap,
     updateDuoxuanBetAmount,
-    incrementSuoXuanBetAmount,
+    incrementDuoxuanBetAmount,
     resetDuoxuanBetAmounts,
   }
 }

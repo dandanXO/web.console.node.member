@@ -474,7 +474,8 @@
     "count": "碼"
   },
   "duoxuanBetDashboard": {
-    "multiSelectionBet": "複選投注",
+    "fuxuanBet": "複選投注",
+    "onceMaxNumberSelection": "一次最多選擇{count}個號碼",
     "ballCount": "球數",
     "ball": "球",
     "pengCount": "碰數",

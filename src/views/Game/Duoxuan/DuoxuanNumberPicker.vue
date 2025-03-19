@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { qiuseSets } from '@/utils/constants'
+import { qiuseSets, DUOXUAN_MAX_PENG } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
@@ -71,8 +71,8 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  // TODO: 確認 limit 是不是固定 8
-  const reachLimit = gameStore.selectedNumbersSet.size >= 8
+  const maxPeng = DUOXUAN_MAX_PENG[gameStore.currentDuoxuanId]
+  const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
   const hasNumber = gameStore.selectedNumbersSet.has(idx)
   if (reachLimit && !hasNumber) return
 

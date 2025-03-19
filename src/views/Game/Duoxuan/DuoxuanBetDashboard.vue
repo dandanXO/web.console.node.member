@@ -1,58 +1,54 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ref, onMounted, computed } from 'vue'
 import { useToast } from 'vue-toastification'
+import { computed, ref, onMounted, watch } from 'vue'
 
 import { useIsComponentActive } from '@/composables'
 import { useGameStore, useSocketStore } from '@/stores'
-import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { getLianpengCount } from '@/utils/peng'
 import { padLeadingZero } from '@/utils/numbers'
+import { DUOXUAN_MAX_PENG } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
+
 import BetActions from '@/components/BetActions'
-import BetConfirmModal from '../BetConfirmModal.vue'
-import BetErrorModal from '../BetErrorModal.vue'
+import DuoxuanBetResultModal from './DuoxuanBetResultModal.vue'
 import DuoxuanBetAmountInput from './DuoxuanBetAmountInput.vue'
+
+const betResultModalRef = ref<InstanceType<typeof DuoxuanBetResultModal> | null>(null)
 
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
-
-const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+const betReqMsg = ref<DuoxuanBetReqMsg>()
 
 const pengCount = computed(() => {
   const total = gameStore.selectedNumbersSet.size
-  const selection = parseInt(gameStore.currentDuoxuanId.slice(0, 1))
+  const selection = parseInt(gameStore.currentDuoxuanId.slice(2))
   return getLianpengCount(total, selection)
 })
 
-const handleClearNumberPickers = () => {
-  gameStore.resetNumberPickers()
-  gameStore.duoxuanBetAmount = 0
-}
-
 const handleTestConfirmBet = () => {
-  // TODO: 使用 Duoxuan 自己的 post bet function
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betReqMsg.value = gameStore.postCurrentDuoxuanBetsToWs({ isTest: true })
+  betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
-  // TODO: 使用 Duoxuan 自己的 post bet function
-  gameStore.postCurrentBetsToWs()
+  gameStore.postCurrentDuoxuanBetsToWs()
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+  socketStore.on('RSP.POST.bet', (data: DuoxuanBetRspData) => {
     if (!isComponentActive.value) return
 
     if (data.msg.test) {
-      if (data.err === ErrorCode.success) {
-        betConfirmModal.value?.showModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        betErrorModal.value?.showModal()
+      // 測試單
+      const isSuccess = data.err === ErrorCode.success
+      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
+      if (isSuccess || isBetError) {
+        betResultModalRef.value?.addRspData(data)
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
@@ -67,6 +63,14 @@ const bindEvents = () => {
   })
 }
 
+watch(
+  () => gameStore.currentDuoxuanId,
+  () => {
+    gameStore.resetNumberPickers()
+  },
+  { immediate: true },
+)
+
 onMounted(() => {
   bindEvents()
 })
@@ -77,7 +81,7 @@ onMounted(() => {
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
         {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} -
-        <span class="text-main-700">{{ $t('duoxuanBetDashboard.multiSelectionBet') }}</span>
+        <span class="text-main-700">{{ $t('duoxuanBetDashboard.fuxuanBet') }}</span>
       </div>
     </div>
 
@@ -86,7 +90,11 @@ onMounted(() => {
       <div
         class="rounded-[3px] bg-[#FFEDEE] text-center text-[13px] font-medium leading-[29px] text-txt-attention"
       >
-        一次最多選擇8個號碼
+        {{
+          $t('duoxuanBetDashboard.onceMaxNumberSelection', {
+            count: DUOXUAN_MAX_PENG[gameStore.currentDuoxuanId],
+          })
+        }}
       </div>
 
       <div class="flex flex-wrap px-[10px] py-[5px]">
@@ -110,10 +118,10 @@ onMounted(() => {
       <div class="flex-1"></div>
 
       <div>
-        <span class="font-bold">{{ $t('duoxuanBetDashboard.ballCount') }}</span>
+        <span class="font-bold">{{ $t('duoxuanBetDashboard.pengCount') }}</span>
         <span class="mx-1 text-txt-base">|</span>
         <span class="mr-1 font-bold text-main-400">{{ pengCount }}</span>
-        <span class="font-bold">{{ $t('duoxuanBetDashboard.ball') }}</span>
+        <span class="font-bold">{{ $t('duoxuanBetDashboard.peng') }}</span>
       </div>
     </div>
 
@@ -124,19 +132,18 @@ onMounted(() => {
       <DuoxuanBetAmountInput />
 
       <BetActions
-        @clearAll="handleClearNumberPickers"
+        @clearAll="gameStore.resetNumberPickers()"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"
       />
     </div>
 
-    <BetConfirmModal
-      ref="betConfirmModal"
+    <DuoxuanBetResultModal
+      ref="betResultModalRef"
+      :bet-req-msg="betReqMsg"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
+      :on-cancel="() => betResultModalRef?.close()"
     />
-
-    <BetErrorModal ref="betErrorModal" />
   </div>
 </template>
