@@ -156,3 +156,9 @@ export type CommonStepPlayData = {
     }
   }
 }
+
+export interface PageInfo {
+  index: number
+  size: number
+  total: number
+}
