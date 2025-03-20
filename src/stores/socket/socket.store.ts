@@ -49,7 +49,7 @@ export const useSocketStore = defineStore('socket', () => {
       }
     }
 
-    clearAllTimers()
+    clearPingPongTimers()
     isConnected.value = false
   }
 
@@ -71,7 +71,6 @@ export const useSocketStore = defineStore('socket', () => {
     if (!socket.value) return
 
     socket.value.onopen = (e) => {
-      clearAllTimers()
       events.value.emit('open', e)
     }
   }
@@ -80,7 +79,7 @@ export const useSocketStore = defineStore('socket', () => {
     if (!socket.value) return
 
     socket.value.onclose = (e) => {
-      clearAllTimers()
+      clearPingPongTimers()
       isConnected.value = false
     }
   }
@@ -138,6 +137,7 @@ export const useSocketStore = defineStore('socket', () => {
         if (action === 'CONNECTED') {
           isConnected.value = true
           reconnectAttempts.value = 0
+          reconnectTimer && clearInterval(reconnectTimer)
 
           handlePing()
         }
@@ -168,10 +168,9 @@ export const useSocketStore = defineStore('socket', () => {
     events.value.on(action, cb)
   }
 
-  const clearAllTimers = () => {
+  const clearPingPongTimers = () => {
     pingTimer && clearInterval(pingTimer)
     pongTimer && clearTimeout(pongTimer)
-    reconnectTimer && clearInterval(reconnectTimer)
   }
 
   const waitForWsConnection = () => {
