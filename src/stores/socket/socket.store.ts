@@ -56,6 +56,7 @@ export const useSocketStore = defineStore('socket', () => {
   const reconnect = () => {
     if (reconnectTimer) {
       clearInterval(reconnectTimer)
+      reconnectTimer = null
     }
 
     reconnectAttempts.value++
@@ -121,6 +122,7 @@ export const useSocketStore = defineStore('socket', () => {
   const handlePong = () => {
     if (pongTimer) {
       clearTimeout(pongTimer)
+      pongTimer = null
     }
   }
 
@@ -138,6 +140,7 @@ export const useSocketStore = defineStore('socket', () => {
           isConnected.value = true
           reconnectAttempts.value = 0
           reconnectTimer && clearInterval(reconnectTimer)
+          reconnectTimer = null
 
           handlePing()
         }
@@ -170,7 +173,10 @@ export const useSocketStore = defineStore('socket', () => {
 
   const clearPingPongTimers = () => {
     pingTimer && clearInterval(pingTimer)
+    pingTimer = null
+
     pongTimer && clearTimeout(pongTimer)
+    pongTimer = null
   }
 
   const waitForWsConnection = () => {
