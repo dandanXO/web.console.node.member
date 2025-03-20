@@ -175,7 +175,7 @@ onMounted(() => {
 
 <template>
   <div class="pb-24">
-    <MobileLianpengNumberPickers />
+    <MobileLianpengNumberPickers :active-odds="activeOdds" />
   </div>
 
   <!-- FIXME: number-count source need to update to Tiandipeng's count -->

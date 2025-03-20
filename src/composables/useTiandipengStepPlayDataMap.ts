@@ -34,10 +34,11 @@ export const useTiandipengStepPlayDataMap = () => {
     tiandipengStepPlayDataMap.value = data
   }
 
-  const getTiandipengNumberRewardOptionMap = (number: string) => {
+  const getTiandipengNumberRewardOptionMap = (number: string, pengType: 'general' | 'special') => {
     return tiandipengPlays.reduce<{ [key in TiandipengPlayType]?: PlayControlRewardOption }>(
       (acc, play) => {
-        const numberData = tiandipengControlModeDataMap.value?.[play]?.number[number]
+        const target = `${pengType}_${number}`
+        const numberData = tiandipengControlModeDataMap.value?.[play]?.number[target]
         const hasRewardRate = numberData && 'reward_rate' in numberData
         const rewardRate = hasRewardRate ? numberData.reward_rate : undefined
         return { ...acc, [play]: rewardRate }
@@ -46,13 +47,14 @@ export const useTiandipengStepPlayDataMap = () => {
     )
   }
 
-  const getTiandipengNumberRetainOptionMap = (number: string) => {
+  const getTiandipengNumberRetainOptionMap = (number: string, pengType: 'general' | 'special') => {
     return tiandipengPlays.reduce<{ [key in TiandipengPlayType]?: PlayControlRetainOption }>(
       (acc, play) => {
-        const numberData = tiandipengControlModeDataMap.value?.[play]?.number[number]
-        const hasRewardRate = numberData && 'reward_rate' in numberData
-        const rewardRate = hasRewardRate ? numberData.reward_rate : undefined
-        return { ...acc, [play]: rewardRate }
+        const target = `${pengType}_${number}`
+        const numberData = tiandipengControlModeDataMap.value?.[play]?.number[target]
+        const hasRetainRate = numberData && 'retain_rate' in numberData
+        const retainRate = hasRetainRate ? numberData.retain_rate : undefined
+        return { ...acc, [play]: retainRate }
       },
       {},
     )
