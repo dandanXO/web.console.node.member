@@ -2,7 +2,7 @@
 
 Dev site: https://lottery-member.wincore.io
 
-- USERNAME: member-1111111
+- USERNAME: (Ask Sean or Dave for latest username for each user group)
 - PASSWORD: P@ssw0rd
 
 ## Recommended IDE Setup
@@ -22,6 +22,8 @@ npm install
 
 ### Compile and Hot-Reload for Development
 
+Get the latest `.env` from Dave, reference the format of `.env.example`
+
 ```sh
 npm run dev
 ```
@@ -30,6 +32,12 @@ npm run dev
 
 ```sh
 npm run build
+npm run preview
+
+# or
+npm run build:develop
+npm run build:stating
+npm run build:release
 ```
 
 ### Lint with [ESLint](https://eslint.org/)

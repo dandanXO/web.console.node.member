@@ -21,8 +21,10 @@ const betUnits = computed(() => {
     <div class="flex items-center gap-[3px] p-[5px] font-arial">
       {{ $t(`tiandipengBetCountType.${betType}`) }}
       <!-- TODO: 碰數算法 -->
-      <span class="font-bold text-wave-blue">6</span>
-      碰
+      <span class="font-bold text-wave-blue">
+        {{ gameStore.activeTiandipengBetCounts[betType] }}
+      </span>
+      {{ $t('tiandipengBetDashboard.peng') }}
     </div>
 
     <div class="flex-1"></div>

@@ -29,6 +29,7 @@ import {
   type XingpengReqOrder,
   type XingpengBetReqMsg,
   type GameResult,
+  type TiandipengBetCountType,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -60,6 +61,7 @@ import {
   getShuangLianpengCount,
   getShuangxingLianzhupengCount,
   getZhupengCount,
+  getTiandiZhupengCount,
 } from '@/utils/peng'
 
 interface TestBetConfirmSlipInfo {
@@ -346,11 +348,41 @@ export const useGameStore = defineStore('game', () => {
     return {}
   })
 
+  const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
+    () => {
+      const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
+
+      if (isTianLianpeng.value) {
+        return {
+          TIANDIPENG2: getZhupengCount(pillarNumberCounts, 2),
+          TIANDIPENG3:
+            pillarNumberCounts.length === 2
+              ? pillarNumberCounts[0] * getLianpengCount(pillarNumberCounts[1], 2)
+              : 0,
+        }
+      }
+
+      if (isTianZhupeng.value) {
+        return {
+          TIANDIPENG3: getTiandiZhupengCount(pillarNumberCounts),
+        }
+      }
+      return {}
+    },
+  )
+
   // 當任一碰數為0時，將對應下注金額重置
   watch(activeXingpengBetCounts, (counts) => {
     const plays = Object.keys(counts) as XingpengBetCountType[]
     for (const play of plays) {
       !counts[play] && xingpengAmountBetsMap.value.delete(play)
+    }
+  })
+
+  watch(activeTiandipengBetCounts, (counts) => {
+    const plays = Object.keys(counts) as TiandipengBetCountType[]
+    for (const play of plays) {
+      !counts[play] && tiandipengAmountBetsMap.value.delete(play)
     }
   })
 
@@ -757,6 +789,8 @@ export const useGameStore = defineStore('game', () => {
       setQiuseStepPlayData(step.data.option.play.QIUSE)
     } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
       setXingpengStepPlayDataMap(step.data.option.play)
+    } else if (step.play_id === 'TIANDIPENG' && step.data.option.play) {
+      setTiandipengStepPlayDataMap(step.data.option.play)
     } else {
       setPlayControlRenderOptionMap(step.data)
       setPlayControlShuangmianRenderOptionMap(step.data)
@@ -1436,6 +1470,88 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
+  const generateTiandipengOrders = (params: {
+    gameId: string
+    spanId: string
+    amountBetsMap: Map<string, number>
+    pillarNumbersMap: Record<number, string[]>
+    playType: 'ZHUPENG' | 'LIANPENG'
+  }) => {
+    const orders: XingpengReqOrder[] = [] // 星碰與天地碰有同樣的結構
+
+    params.amountBetsMap.forEach((amount, betType) => {
+      const pengCount = activeTiandipengBetCounts.value[betType as TiandipengBetCountType]
+
+      if (pengCount === 0) return
+
+      if (BigNumber(amount).gt(0)) {
+        const sets = Object.values(params.pillarNumbersMap).map((n) =>
+          n.map((n) => padLeadingZero(n, 2)),
+        )
+        orders.push({
+          game_id: params.gameId,
+          play_id: `${betType}_${params.playType}`,
+          span_id: params.spanId,
+          slips: generateXingpengSlips({ sets, amount }),
+        })
+      }
+    })
+
+    return orders
+  }
+
+  const postCurrentTiandipengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
+    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+
+    const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
+    if (pillarNumberCounts.length <= 1) return
+
+    const generateOrdersForCurrentMode = () => {
+      const baseParams = {
+        gameId: currentGameId.value,
+        spanId: currentGameInfo.value?.span?.id || '',
+        amountBetsMap: tiandipengAmountBetsMap.value,
+      }
+
+      if (isTianZhupeng.value) {
+        // 柱碰
+        return generateTiandipengOrders({
+          ...baseParams,
+          pillarNumbersMap: pillarNumbersMap.value,
+          playType: 'ZHUPENG',
+        })
+      }
+
+      if (isTianLianpeng.value) {
+        // 單碰 or 連碰,  可以用連碰下注即可
+        return generateTiandipengOrders({
+          ...baseParams,
+          pillarNumbersMap: pillarNumbersMap.value,
+          playType: 'LIANPENG',
+        })
+      }
+
+      return []
+    }
+
+    const orders = generateOrdersForCurrentMode()
+    if (!orders.length) return
+
+    const reqMsg: XingpengBetReqMsg = {
+      // 與星碰下注共用同一個 Interface, 未來有需要可以拆開
+      action: 'REQ.POST.bet',
+      data: {
+        test: isTest,
+        orders,
+      },
+    }
+
+    // WS: 03.99
+    socketStore.emit(reqMsg)
+
+    return reqMsg
+  }
+
   const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
     // WS: 04.02
     socketStore.emit({
@@ -1721,6 +1837,7 @@ export const useGameStore = defineStore('game', () => {
     selectedPillarNumbers,
     isPillarsContinuous,
     activeXingpengBetCounts,
+    activeTiandipengBetCounts,
     resetPlayId,
     bindEvents,
     subscribeGamesFromWs,
@@ -1729,6 +1846,7 @@ export const useGameStore = defineStore('game', () => {
     postQuancheTemaZhengmaBetsToWs,
     postShuangmianBetsToWs,
     postCurrentXingpengBetsToWs,
+    postCurrentTiandipengBetsToWs,
     postCurrentQiuseBetsToWs,
     getGamePlayStep,
     getOrdersFromWs,
