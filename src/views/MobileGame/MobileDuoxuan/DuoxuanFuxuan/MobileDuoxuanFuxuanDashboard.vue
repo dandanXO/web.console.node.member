@@ -5,8 +5,8 @@ import { computed, h, onMounted, ref } from 'vue'
 
 import {
   ErrorCode,
-  type Order,
-  type SocketResponseData,
+  type DuoxuanBetRspData,
+  type DuoxuanBetReqMsg,
   type DuoxuanBuzhongPlayType,
 } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -15,10 +15,9 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
-import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
+import MobileDuoxuanBetResultModal from '../MobileDuoxuanBetResultModal.vue'
 import MobileDuoxuanBetInput from '../MobileDuoxuanBetInput.vue'
 import MobileDuoxuanFuxuanNumberPickers from './MobileDuoxuanFuxuanNumberPickers.vue'
 
@@ -36,15 +35,15 @@ const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
-const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
-
-const betErrorModalRef = ref<InstanceType<typeof MobileBetErrorModal>>()
+const betResultModalRef = ref<InstanceType<typeof MobileDuoxuanBetResultModal>>()
 
 const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
 
 const focusedBetType = ref<DuoxuanBuzhongPlayType>()
+
+const betReqMsg = ref<DuoxuanBetReqMsg>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
@@ -83,7 +82,10 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betReqMsg.value = gameStore.postCurrentDuoxuanBetsToWs({ isTest: true })
+  if (!betReqMsg.value?.data.orders.length) return
+  betBottomModalOpen.value = false
+  betResultModalRef.value?.showModal()
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -103,49 +105,26 @@ const toastError = () => {
   })
 }
 
-const showBetConfirmModal = () => {
-  betBottomSheetOpen.value = false
-  betBottomModalOpen.value = false
-  betConfirmModalRef.value?.showModal()
+const confirmBetResultModal = () => {
+  gameStore.postCurrentXingpengBetsToWs()
 }
 
-const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
-}
-
-const cancelBetConfirmModal = () => {
+const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betBottomSheetOpen.value = true
-  betConfirmModalRef.value?.close()
-}
-
-const closeConfirmModal = () => {
-  cancelBetConfirmModal()
-  toggleBetBottomModal(false)
-}
-
-const showBetErrorModal = () => {
-  betBottomSheetOpen.value = false
-  betBottomModalOpen.value = false
-  betErrorModalRef.value?.showModal()
-}
-
-const closeBetErrorModal = () => {
-  betBottomSheetOpen.value = true
-  betBottomModalOpen.value = true
-  betErrorModalRef.value?.close()
+  betResultModalRef.value?.close()
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+  socketStore.on('RSP.POST.bet', (data: DuoxuanBetRspData) => {
     if (!isComponentActive.value) return
 
     if (data.msg.test) {
       // 測試單
-      if (data.err === ErrorCode.success) {
-        showBetConfirmModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        showBetErrorModal()
+      const isSuccess = data.err === ErrorCode.success
+      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
+      if (isSuccess || isBetError) {
+        betResultModalRef.value?.addRspData(data)
       } else {
         toastError()
       }
@@ -153,9 +132,9 @@ const bindEvents = () => {
       // 正式單
       if (data.err === ErrorCode.success) {
         toastSuccess()
+        cancelBetResultModal()
         toggleBetBottomModal(false)
-        gameStore.clearSelectedNumbers()
-        closeConfirmModal()
+        gameStore.resetNumberPickers({ isMobile: true })
       } else {
         toastError()
       }
@@ -165,8 +144,7 @@ const bindEvents = () => {
 
 onMounted(() => {
   bindEvents()
-  gameStore.clearSelectedNumbers()
-  gameStore.duoxuanAmountBetsMap.clear()
+  gameStore.resetNumberPickers({ isMobile: true })
 })
 </script>
 
@@ -241,10 +219,11 @@ onMounted(() => {
     </template>
   </MobileBetBottomModal>
 
-  <MobileBetConfirmModal
-    ref="betConfirmModalRef"
-    @confirm="confirmBetConfirmModal"
-    @cancel="cancelBetConfirmModal"
+  <MobileDuoxuanBetResultModal
+    ref="betResultModalRef"
+    :bet-req-msg="betReqMsg"
+    @confirm="confirmBetResultModal"
+    @cancel="cancelBetResultModal"
   >
     <template #title>
       {{ gameStore.currentGameInfo?.name }}
@@ -257,7 +236,5 @@ onMounted(() => {
       -
       {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}
     </template>
-  </MobileBetConfirmModal>
-
-  <MobileBetErrorModal ref="betErrorModalRef" @close="closeBetErrorModal" />
+  </MobileDuoxuanBetResultModal>
 </template>

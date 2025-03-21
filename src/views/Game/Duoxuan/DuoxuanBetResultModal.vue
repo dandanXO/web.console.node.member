@@ -94,6 +94,7 @@ defineExpose({ showModal, close, addRspData })
           :key="orderIdx"
         >
           <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span>
+
           <template v-if="order.status === BetResultOrderStatus.success">
             <span class="mx-px">(每碰</span>
             <span class="mx-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
