@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
+    "build:testing": "run-p type-check \"build-only:testing {@}\" --",
     "build:develop": "run-p type-check \"build-only:develop {@}\" --",
     "build:staging": "run-p type-check \"build-only:staging {@}\" --",
     "build:release": "run-p type-check \"build-only:release {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
+    "build-only:testing": "vite build --mode testing",
     "build-only:develop": "vite build --mode develop",
     "build-only:staging": "vite build --mode staging",
     "build-only:release": "vite build --mode release",

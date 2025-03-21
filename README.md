@@ -35,9 +35,10 @@ npm run build
 npm run preview
 
 # or
-npm run build:develop
-npm run build:stating
-npm run build:release
+npm run build:testing # 公司內測
+npm run build:develop # 工程團隊內測
+npm run build:stating # 真實資料測試環境
+npm run build:release # 正式環境
 ```
 
 ### Lint with [ESLint](https://eslint.org/)
