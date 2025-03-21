@@ -1,11 +1,14 @@
+shell:
+	@docker exec -it super-lottery-web-console-node-member bash
+
 up:
 	@docker compose -p super-lottery-web-console-node-member up -d
 
 down:
 	@docker compose -p super-lottery-web-console-node-member down
 
-init:
-	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm update'
+install:
+	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm install'
 
 build:
 	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build'
