@@ -44,7 +44,6 @@ onBeforeUnmount(() => {
     </template>
 
     <template v-else>
-      <!-- TODO: 實作 mobile 版 layout -->
       <MobileLayout />
     </template>
   </div>

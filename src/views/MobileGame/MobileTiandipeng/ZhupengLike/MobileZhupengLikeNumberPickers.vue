@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
+import type { TiandipengBetCountType } from '@/types'
 import { useGameStore } from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import MobileTiandipengPillarPicker from '../MobileTiandipengPillarPicker.vue'
 import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
+defineProps<{ activeOdds: TiandipengBetCountType }>()
 
 const gameStore = useGameStore()
 
@@ -72,7 +74,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :key="index"
       class="flex items-center justify-center text-white"
     >
-      <MobileTiandipengNumberPicker :number="index" />
+      <MobileTiandipengNumberPicker :number="index" :active-odds="activeOdds" />
     </div>
   </div>
 </template>

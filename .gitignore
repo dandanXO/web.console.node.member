@@ -1,4 +1,7 @@
 .env
+.env.develop
+.env.staging
+.env.release
 .cursor
 
 # Logs

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
+import { storeToRefs } from 'pinia'
+
 import { useGameStore } from '@/stores'
 import starSvg from '@/assets/images/star.svg'
-import { padLeadingZero } from '@/utils/numbers'
+import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
@@ -18,17 +20,44 @@ interface Props {
 const props = defineProps<Props>()
 
 const gameStore = useGameStore()
+const { isOddsGame } = storeToRefs(gameStore)
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+const currentPillarType = computed(() =>
+  gameStore.currentPillarIndex === 0 ? 'special' : 'general',
+)
 
 const rewardRateOpt = computed(() => {
-  const rewardOptionMap = gameStore.getTiandipengNumberRewardOptionMap(paddedNumber.value) as any
+  const rewardOptionMap = gameStore.getTiandipengNumberRewardOptionMap(
+    paddedNumber.value,
+    currentPillarType.value,
+  ) as any
   return rewardOptionMap[props.play] as PlayControlRewardOption | undefined
 })
 
 const retainRateOpt = computed(() => {
-  const retainOptionMap = gameStore.getTiandipengNumberRetainOptionMap(paddedNumber.value) as any
+  const retainOptionMap = gameStore.getTiandipengNumberRetainOptionMap(
+    paddedNumber.value,
+    currentPillarType.value,
+  ) as any
   return retainOptionMap[props.play] as PlayControlRetainOption | undefined
+})
+
+const rewardRate = computed(() => {
+  const baseBn = new BigNumber(rewardRateOpt.value?.base ?? '0')
+  const changeBn = new BigNumber(rewardRateOpt.value?.change0 ?? '0')
+
+  if (baseBn.isZero()) return '--'
+  return baseBn.plus(changeBn).toString()
+})
+
+const retainRate = computed(() => {
+  if (!retainRateOpt.value) return ''
+  const baseBn = new BigNumber(retainRateOpt.value.base ?? '0')
+  const changeBn = new BigNumber(retainRateOpt.value.change0 ?? '0')
+
+  if (baseBn.isZero()) return '--'
+  return baseBn.plus(changeBn).toString()
 })
 
 const noRateOpt = computed(() => {
@@ -40,12 +69,6 @@ const change = computed(() => {
     ? rewardRateOpt.value?.change0 ?? '0'
     : retainRateOpt.value?.change0 ?? '0'
   return new BigNumber(v)
-})
-
-const changeText = computed(() => {
-  if (!noRateOpt.value) return '--'
-  const prefix = change.value.isPositive() || change.value.isZero() ? '+' : ''
-  return prefix + change.value.toFixed(1) // 取到小數點後一位(toFixed會做四捨五入)
 })
 
 const changeClass = computed(() => {
@@ -62,7 +85,9 @@ const changeClass = computed(() => {
   <div class="item-center flex gap-2">
     <img :src="starSvg" :alt="starSvg.toString()" />
     <span class="text-txt-card-base">{{ $t(`tiandipengBetCountType.${play}`) }}</span>
-    <span class="text-txt-card-base">{{ $t('tiandipengNumberPicker.baseAdjust') }}</span>
-    <span class="font-roboto font-bold" :class="changeClass">{{ changeText }}</span>
+    <span class="text-txt-card-base">{{ $t('numberPicker.odds') }}</span>
+    <span class="font-roboto font-bold" :class="changeClass">{{
+      toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2)
+    }}</span>
   </div>
 </template>

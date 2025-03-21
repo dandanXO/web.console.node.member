@@ -17,7 +17,10 @@ const {
   isTianZhupengLike,
 } = storeToRefs(gameStore)
 
-watch(currentTiandipengNavId, () => gameStore.resetNumberPickers())
+watch(currentTiandipengNavId, () => {
+  gameStore.resetNumberPickers()
+  gameStore.resetTiandipengBetAmounts()
+})
 
 onBeforeMount(() => {
   gameStore.currentTiandipengNavId = 'TIANLIANPENG'

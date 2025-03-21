@@ -217,7 +217,7 @@ export const gameHistoryDetailTitleMap = {
 export const MAX_RECONNECT_ATTEMPTS = 3
 export const RECONNECT_INTERVAL = 3 * 1000
 export const PING_INTERVAL = 15 * 1000
-export const PONG_TIMEOUT = 15 * 1000
+export const PONG_TIMEOUT = 3 * 1000
 
 /**
  * 競品顯示：

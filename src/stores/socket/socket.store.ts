@@ -49,19 +49,20 @@ export const useSocketStore = defineStore('socket', () => {
       }
     }
 
-    clearAllTimers()
+    clearPingPongTimers()
     isConnected.value = false
   }
 
   const reconnect = () => {
     if (reconnectTimer) {
       clearInterval(reconnectTimer)
+      reconnectTimer = null
     }
 
     reconnectAttempts.value++
 
     if (reconnectAttempts.value > MAX_RECONNECT_ATTEMPTS) {
-      throw new Error('Maximum reconnection attempts reached')
+      authStore.logout()
     }
 
     reconnectTimer = window.setInterval(() => connect(), RECONNECT_INTERVAL)
@@ -71,7 +72,6 @@ export const useSocketStore = defineStore('socket', () => {
     if (!socket.value) return
 
     socket.value.onopen = (e) => {
-      clearAllTimers()
       events.value.emit('open', e)
     }
   }
@@ -80,7 +80,7 @@ export const useSocketStore = defineStore('socket', () => {
     if (!socket.value) return
 
     socket.value.onclose = (e) => {
-      clearAllTimers()
+      clearPingPongTimers()
       isConnected.value = false
     }
   }
@@ -122,6 +122,7 @@ export const useSocketStore = defineStore('socket', () => {
   const handlePong = () => {
     if (pongTimer) {
       clearTimeout(pongTimer)
+      pongTimer = null
     }
   }
 
@@ -138,6 +139,8 @@ export const useSocketStore = defineStore('socket', () => {
         if (action === 'CONNECTED') {
           isConnected.value = true
           reconnectAttempts.value = 0
+          reconnectTimer && clearInterval(reconnectTimer)
+          reconnectTimer = null
 
           handlePing()
         }
@@ -168,10 +171,12 @@ export const useSocketStore = defineStore('socket', () => {
     events.value.on(action, cb)
   }
 
-  const clearAllTimers = () => {
+  const clearPingPongTimers = () => {
     pingTimer && clearInterval(pingTimer)
+    pingTimer = null
+
     pongTimer && clearTimeout(pongTimer)
-    reconnectTimer && clearInterval(reconnectTimer)
+    pongTimer = null
   }
 
   const waitForWsConnection = () => {

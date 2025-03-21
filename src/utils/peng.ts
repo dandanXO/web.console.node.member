@@ -62,6 +62,30 @@ export const getZhupengCount = (ns: number[], s: number): number => {
 }
 
 /**
+ * 取得天地柱碰組數
+ * @param ns 每柱球數
+ * @return 組數
+ */
+export const getTiandiZhupengCount = (ns: number[]): number => {
+  if (ns.length < 3) return 0
+
+  const specialNumber = ns[0]
+  const regularNumbers = ns.slice(1)
+
+  let sum = 0
+
+  // 此段可用演算法優化, 但為了可讀性, 先不優化 ((Ex)^2 - Ex^2)/2
+  for (let i = 0; i < regularNumbers.length - 1; i++) {
+    for (let j = i + 1; j < regularNumbers.length; j++) {
+      sum += regularNumbers[i] * regularNumbers[j]
+    }
+  }
+
+  // formula: Tema * 所有正碼兩兩相乘的總和
+  return specialNumber * sum
+}
+
+/**
  * 取得雙星連柱碰組數
  * @param l 連二星球數
  * @param z 組三星球數
