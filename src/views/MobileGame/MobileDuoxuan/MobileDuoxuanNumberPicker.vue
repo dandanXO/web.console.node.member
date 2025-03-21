@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { qiuseSets } from '@/utils/constants'
+import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
@@ -77,6 +77,11 @@ const handleToggleNumber = (idx: number) => {
   if (gameStore.isDuoxuanDuozu) {
     gameStore.togglePillarNumber(idx)
   } else {
+    const maxPeng = DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId]
+    const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
+    const hasNumber = gameStore.selectedNumbersSet.has(idx)
+    if (reachLimit && !hasNumber) return
+
     gameStore.toggleSelectedNumber(idx)
   }
 }

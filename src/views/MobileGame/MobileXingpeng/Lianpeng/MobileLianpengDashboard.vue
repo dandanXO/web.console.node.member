@@ -164,6 +164,7 @@ onMounted(() => {
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
     :number-count="gameStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
+    @clear="gameStore.resetNumberPickers()"
   >
     <template #prepend-show>
       <div class="flex items-center justify-between bg-[#494949] p-1.5">

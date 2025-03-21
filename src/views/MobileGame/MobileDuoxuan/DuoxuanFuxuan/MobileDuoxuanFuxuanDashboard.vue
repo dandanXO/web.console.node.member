@@ -11,6 +11,7 @@ import {
 } from '@/types'
 import { useGameStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
+import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -61,6 +62,9 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
+    const isDisabled = !gameStore.duoxuanBetCount
+    if (isDisabled) return
+
     activeBetTypes.value.forEach((betType) =>
       gameStore.updateDuoxuanBetAmount({
         play: betType,
@@ -72,6 +76,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
+  if (!gameStore.duoxuanBetCount) return
   focusBetType(activeBetTypes.value[0])
 }
 
@@ -106,7 +111,7 @@ const toastError = () => {
 }
 
 const confirmBetResultModal = () => {
-  gameStore.postCurrentXingpengBetsToWs()
+  gameStore.postCurrentDuoxuanBetsToWs()
 }
 
 const cancelBetResultModal = () => {
@@ -157,10 +162,13 @@ onMounted(() => {
     :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
     :number-count="gameStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
+    @clear="gameStore.resetNumberPickers()"
   >
     <template #prepend-show>
       <div class="bg-[#494949] p-1.5 text-center font-[Arial] text-[13px] font-bold text-white">
-        一次最多選擇<span class="mx-1 text-main-400">8</span>個號碼
+        {{ $t('duoxuanBetDashboard.onceMaxSelection') }}
+        <span class="mx-1 text-main-400">{{ DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId] }}</span>
+        {{ $t('duoxuanBetDashboard.ofNumbers') }}
       </div>
     </template>
   </MobileBetBottomSheet>

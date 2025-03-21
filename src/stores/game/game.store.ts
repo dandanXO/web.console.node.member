@@ -37,6 +37,7 @@ import {
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
+  DUOXUAN_MIN_NUMS,
   gameTypeIdTitleMap,
   lianpengPlayIdMap,
   qiuseBetTypeToSymbolMap,
@@ -374,6 +375,12 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
+  const duoxuanBetCount = computed(() => {
+    const total = selectedNumbersSet.value.size
+    const selection = DUOXUAN_MIN_NUMS[currentDuoxuanId.value]
+    return getLianpengCount(total, selection)
+  })
+
   // 當任一碰數為0時，將對應下注金額重置
   watch(activeXingpengBetCounts, (counts) => {
     const plays = Object.keys(counts) as XingpengBetCountType[]
@@ -388,6 +395,15 @@ export const useGameStore = defineStore('game', () => {
       !counts[play] && tiandipengAmountBetsMap.value.delete(play)
     }
   })
+
+  watch(
+    () => selectedNumbersSet.value.size,
+    (size) => {
+      if (size < DUOXUAN_MIN_NUMS[currentDuoxuanId.value]) {
+        duoxuanAmountBetsMap.value.clear()
+      }
+    },
+  )
 
   const taihaoBetAmount = ref(0)
 
@@ -407,6 +423,10 @@ export const useGameStore = defineStore('game', () => {
     zhengmaBallIndex.value = '1'
     currentDuoxuanId.value = 'DUOXUANBUZHONG05'
     resetSymbolPickers()
+  })
+
+  watch(currentDuoxuanId, () => {
+    resetNumberPickers()
   })
 
   const updateGameInfoList = (games: GameInfo[]) => {
@@ -1875,6 +1895,7 @@ export const useGameStore = defineStore('game', () => {
     isPillarsContinuous,
     activeXingpengBetCounts,
     activeTiandipengBetCounts,
+    duoxuanBetCount,
     resetPlayId,
     bindEvents,
     subscribeGamesFromWs,
