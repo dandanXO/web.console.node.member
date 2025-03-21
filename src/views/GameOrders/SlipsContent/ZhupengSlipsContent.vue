@@ -24,11 +24,13 @@ const visibleSets = computed(() =>
 )
 </script>
 <template>
-  <div class="flex items-center gap-1" v-for="(set, setIdx) in visibleSets" :key="setIdx">
-    <span class="font-medium text-txt-card-base"
-      >{{ $t('xingpengBetDashboard.zhu') }}{{ setIdx + 1 }}/</span
-    >
-    <span class="text-[13px] font-medium text-wave-blue">
+  <div
+    class="flex items-center gap-1 font-medium"
+    v-for="(set, setIdx) in visibleSets"
+    :key="setIdx"
+  >
+    <span class="text-txt-card-base">{{ $t('xingpengBetDashboard.zhu') }}{{ setIdx + 1 }}/</span>
+    <span class="flex-1 text-[13px] text-wave-blue">
       {{ set.join(', ') }}
     </span>
   </div>

@@ -1,0 +1,6 @@
+export { default as MobileDefaultSlipsContent } from './MobileDefaultSlipsContent.vue'
+export { default as MobileShuangmianSlipsContent } from './MobileShuangmianSlipsContent.vue'
+export { default as MobileQiuseSlipsContent } from './MobileQiuseSlipsContent.vue'
+export { default as MobileLianpengSlipsContent } from './MobileLianpengSlipsContent.vue'
+export { default as MobileZhupengSlipsContent } from './MobileZhupengSlipsContent.vue'
+export { default as MobileLianzhupengSlipsContent } from './MobileLianzhupengSlipsContent.vue'

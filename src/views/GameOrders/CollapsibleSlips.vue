@@ -12,7 +12,7 @@ import {
 } from './SlipsContent'
 
 interface Props {
-  order: Order<OrderDataType>
+  order: Order<OrderDataType<any>>
 }
 
 const props = defineProps<Props>()
@@ -54,7 +54,21 @@ const currentComponent = computed(
   <div class="flex flex-col">
     <component :is="currentComponent" :order="order" />
 
-    <div class="font-bold">
+    <!-- 碰類玩法顯示 下注金額*注數 -->
+    <div v-if="order.data?.slips[0]?.data.sets?.length" class="font-bold">
+      <span class="text-txt-base">$</span>
+      <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
+      <span class="mx-0.5 text-txt-base">X</span>
+      <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
+      <span class="text-wave-blue underline underline-offset-2">{{ order.slips.length }}</span>
+      <span class="text-wave-blue">{{ $t('gameOrders.bets') }}</span>
+      <span class="mx-0.5 text-txt-base">=</span>
+      <span class="text-txt-attention">
+        ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
+      </span>
+    </div>
+
+    <div v-else class="font-bold">
       <span class="mr-1 text-wave-blue">
         {{ $t('gameOrders.total') }}
         <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
