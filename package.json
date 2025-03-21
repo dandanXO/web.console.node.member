@@ -24,6 +24,7 @@
   "dependencies": {
     "@chenfengyuan/vue-countdown": "^2.1.2",
     "@vee-validate/yup": "^4.13.2",
+    "@vueuse/core": "^13.0.0",
     "axios": "^1.6.7",
     "bignumber.js": "^9.1.2",
     "dayjs": "^1.11.13",
