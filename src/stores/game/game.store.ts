@@ -544,33 +544,33 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const updateGameResults = (results: GameResult[]) => {
-    const partialMockData = {
-      tedanshuang: '雙',
-      tedaxiao: '小',
-      zhengyi: ['雙', '大'],
-      zhenger: ['雙', '小'],
-      zhengsan: ['單', '小'],
-      zhengsi: ['雙', '小'],
-      zhengwu: ['雙', '小'],
-      zhengliu: ['雙', '小'],
-      taiyi: '56',
-      taier: '60',
-      taisan: '12',
-      taisi: '12',
-      taiwu: '28',
-      teweisan: '012',
-      total: '123',
-    }
-    gameResults.value = results.map((data) => ({
-      ...data,
-      result: data.result
-        ? {
-            general: data.result.general || [],
-            special: data.result.special || [],
-            ...partialMockData,
-          }
-        : undefined,
-    }))
+    gameResults.value = results.map((data) => {
+      return {
+        ...data,
+        result: {
+          general: data.result?.general || [],
+          special: data.result?.special || [],
+          QUANCHE_NS_OE: data.result?.QUANCHE_NS_OE || '',
+          QUANCHE_NS_LS: data.result?.QUANCHE_NS_LS || '',
+          ZHENGMA_OE: data.result?.ZHENGMA_OE || [],
+          ZHENGMA_LS: data.result?.ZHENGMA_LS || [],
+          ZHENGMA_DS_OE: data.result?.ZHENGMA_DS_OE || [],
+          ZHENGMA_DS_LS: data.result?.ZHENGMA_DS_LS || [],
+          TEMA_OE: data.result?.TEMA_OE || [],
+          TEMA_LS: data.result?.TEMA_LS || [],
+          TEMA_DS_OE: data.result?.TEMA_DS_OE || [],
+          TEMA_DS_LS: data.result?.TEMA_DS_LS || [],
+          TAIHAO: data.result?.TAIHAO || [],
+          TEWEI3: data.result?.TEWEI3 || '',
+          QIUSE_GENERAL: data.result?.QIUSE_GENERAL || [],
+          QIUSE_SPECIAL: data.result?.QIUSE_SPECIAL || [],
+          QIUSE_RGB: data.result?.QIUSE_RGB || [],
+          SHENGXIAO_GENERAL: data.result?.SHENGXIAO_GENERAL || [],
+          SHENGXIAO_SPECIAL: data.result?.SHENGXIAO_SPECIAL || [],
+          TOTAL: data.result?.TOTAL || '',
+        },
+      }
+    })
   }
 
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
