@@ -10,13 +10,22 @@ down:
 install:
 	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm install'
 
-build:
-	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build'
+build-develop:
+	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build:develop'
 
-publish:
-	@BRANCH=$(shell git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/\1/'); \
-	docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build'; \
+build-testing:
+	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build:testing'
+
+publish-develop:
+	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build:develop'; \
 	cd ../../deploy.web.console.node.member; \
-	git checkout $$BRANCH; \
+	git checkout develop; \
+	rm -rf ./dist; \
+	mv ../web.console.node.member/dist .
+
+publish-testing:
+	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build:testing'; \
+	cd ../../deploy.web.console.node.member; \
+	git checkout testing; \
 	rm -rf ./dist; \
 	mv ../web.console.node.member/dist .
