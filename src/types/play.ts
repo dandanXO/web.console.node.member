@@ -1,5 +1,3 @@
-import { type BigNumber } from 'bignumber.js'
-
 export type MainPlayType =
   | 'QUANCHE' // 全車
   | 'TEMA' // 特碼
@@ -10,9 +8,12 @@ export type MainPlayType =
   | 'TIANDIPENG' // 天地碰
   | 'TEWEI3' // 特尾三
   | 'TAOCAN' // 套餐
-  | 'BUZHONG' // 多選不中
-  | 'BUZHONG_FUXUAN' // 多選不中- 複選(前端暫定)
-  | 'BUZHONG_DUOZU' // 多選不中-多組(前端暫定)
+  | 'DUOXUANBUZHONG' // 多選不中
+  | 'DUOXUANBUZHONG_FUXUAN' // 多選不中- 複選(前端暫定)
+  | 'DUOXUANBUZHONG_DUOZU' // 多選不中-多組(前端暫定)
+  | 'DUOXUANZHONG' // 多選中一
+  | 'DUOXUANZHONG_FUXUAN' // 多選不中- 複選(前端暫定)
+  | 'DUOXUANZHONG_DUOZU' // 多選不中-多組(前端暫定)
   | 'EXPRESS_INPUT' // 快速輸入
   | 'GUOGUAN' // 過關
 
@@ -81,15 +82,27 @@ export type TiandipengBetCountType =
   | 'TECHUAN2' // 特串二
   | 'TECHUAN3' // 特串三
 
-export type BuzhongSubPlayType =
-  | '5BUZHONG' // 五不中
-  | '6BUZHONG' // 六不中
-  | '7BUZHONG' // 七不中
-  | '8BUZHONG' // 八不中
-  | '9BUZHONG' // 九不中
-  | '10BUZHONG' // 十不中
-  | '11BUZHONG' // 十一不中
-  | '12BUZHONG' // 十二不中
+export type DuoxuanZhongPlayType =
+  | 'DUOXUANZHONG05' // 多選中五
+  | 'DUOXUANZHONG06' // 多選中六
+  | 'DUOXUANZHONG07' // 多選中七
+  | 'DUOXUANZHONG08' // 多選中八
+  | 'DUOXUANZHONG09' // 多選中九
+  | 'DUOXUANZHONG10' // 多選中十
+  | 'DUOXUANZHONG11' // 多選中十一
+  | 'DUOXUANZHONG12' // 多選中十二
+
+export type DuoxuanBuzhongPlayType =
+  | 'DUOXUANBUZHONG05' // 多選不中五
+  | 'DUOXUANBUZHONG06' // 多選不中六
+  | 'DUOXUANBUZHONG07' // 多選不中七
+  | 'DUOXUANBUZHONG08' // 多選不中八
+  | 'DUOXUANBUZHONG09' // 多選不中九
+  | 'DUOXUANBUZHONG10' // 多選不中十
+  | 'DUOXUANBUZHONG11' // 多選不中十一
+  | 'DUOXUANBUZHONG12' // 多選不中十二
+
+export type DuoxuanPlayId = DuoxuanZhongPlayType & DuoxuanBuzhongPlayType
 
 export type ShuangmianPlayType =
   | 'QUANCHE_SHUANGMIAN' // 全車雙面
@@ -107,7 +120,7 @@ export type DetailPlayType =
   | PeibiPlayType
   | XingpengPlayType
   | TiandipengPlayType
-  | BuzhongSubPlayType
+  | DuoxuanBuzhongPlayType
 
 export interface PeibiSet {
   symbol: number

@@ -2,16 +2,16 @@
 import { computed } from 'vue'
 
 import { useGameStore } from '@/stores'
-import type { BuzhongSubPlayType } from '@/types'
+import type { DuoxuanBuzhongPlayType } from '@/types'
 
-const props = defineProps<{ betType: BuzhongSubPlayType; focused: boolean }>()
+const props = defineProps<{ betType: DuoxuanBuzhongPlayType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
 const gameStore = useGameStore()
 
 const betUnits = computed(() => {
-  const v = gameStore.buzhongAmountBetsMap.get(props.betType)
+  const v = gameStore.duoxuanAmountBetsMap.get(props.betType)
   return v !== 0 ? v : undefined
 })
 </script>
@@ -19,7 +19,7 @@ const betUnits = computed(() => {
 <template>
   <div class="flex h-9 items-center gap-[5px] p-[5px] font-arial text-[15px]">
     <div class="flex items-center gap-[3px] p-[5px] font-arial">
-      {{ $t(`buzhongSubPlay.${betType}`) }}
+      {{ $t(`duoxuanPlay.${betType}`) }}
       <!-- TODO: 碰數算法 -->
       <span class="font-bold text-wave-blue">6</span>
       碰

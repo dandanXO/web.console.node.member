@@ -4,16 +4,16 @@ import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { buzhongSubPlays } from '@/utils/constants'
+import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
-import BuzhongNumberPickers from './BuzhongNumberPickers.vue'
+import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
 
 const { t } = useI18n()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
-const { currentGameId, currentPlayId, currentBuzhongId } = storeToRefs(gameStore)
+const { currentGameId, currentPlayId, currentDuoxuanId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
@@ -26,14 +26,14 @@ const handleTestConfirmBet = () => {
 }
 
 // TODO: refactor tabs component
-const buzhongTabs = buzhongSubPlays.map((play, index) => ({
+const duoxuanTabs = duoxuanBuzhongPlays.map((play, index) => ({
   id: index,
-  title: t(`buzhongSubPlay.${play}`),
+  title: t(`duoxuanPlay.${play}`),
   value: play,
 }))
 
 watch(tabIndex, () => {
-  currentBuzhongId.value = buzhongTabs[tabIndex.value].value
+  currentDuoxuanId.value = duoxuanTabs[tabIndex.value].value
 })
 
 onBeforeUnmount(() => {
@@ -81,11 +81,11 @@ onBeforeUnmount(() => {
       <div class="flex flex-col">
         <!-- 正碼 tabs -->
 
-        <NumberPickerTabs v-model="tabIndex" :tabList="buzhongTabs" />
+        <NumberPickerTabs v-model="tabIndex" :tabList="duoxuanTabs" />
 
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->
-          <BuzhongNumberPickers />
+          <DuoxuanNumberPickers />
         </div>
 
         <!-- Buttons -->

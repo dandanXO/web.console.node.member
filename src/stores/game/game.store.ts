@@ -22,7 +22,7 @@ import {
   type QiuseColors,
   type SpanInfo,
   type XingpengBetCountType,
-  type BuzhongSubPlayType,
+  type DuoxuanBuzhongPlayType,
   type ShuangmianSymbol,
   type DetailPlayType,
   type ShuangmianPlayType,
@@ -54,7 +54,7 @@ import {
   useTiandipengNavId,
   useTiandipengBetAmounts,
   useTiandipengStepPlayDataMap,
-  useBuzhongBetAmounts,
+  useDuoxuanBetAmounts,
 } from '@/composables'
 import {
   getLianpengCount,
@@ -187,10 +187,14 @@ export const useGameStore = defineStore('game', () => {
   const currentGameId = ref()
   const currentGameInfo = ref<GameInfo | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
-  const isBuzhongFuxuan = computed(() => currentPlayId.value === 'BUZHONG_FUXUAN')
-  const isBuzhongDuozu = computed(() => currentPlayId.value === 'BUZHONG_DUOZU')
+  const isDuoxuanFuxuan = computed(() =>
+    ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(currentPlayId.value),
+  )
+  const isDuoxuanDuozu = computed(() =>
+    ['DUOXUANBUZHONG_DUOZU', 'DUOXUANZHONG_DUOZU'].includes(currentPlayId.value),
+  )
   const zhengmaBallIndex = ref<string>('1')
-  const currentBuzhongId = ref<BuzhongSubPlayType>('5BUZHONG')
+  const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
@@ -277,11 +281,11 @@ export const useGameStore = defineStore('game', () => {
   } = useTiandipengBetAmounts()
 
   const {
-    buzhongAmountBetsMap,
-    updateBuzhongBetAmount,
-    incrementBuzhongBetAmount,
-    resetBuzhongBetAmounts,
-  } = useBuzhongBetAmounts()
+    duoxuanAmountBetsMap,
+    updateDuoxuanBetAmount,
+    incrementSuoXuanBetAmount,
+    resetDuoxuanBetAmounts,
+  } = useDuoxuanBetAmounts()
 
   const {
     currentPillarIndex,
@@ -384,7 +388,7 @@ export const useGameStore = defineStore('game', () => {
 
   const taihaoBetAmount = ref(0)
 
-  const buzhongBetAmount = ref(0)
+  const duoxuanBetAmount = ref(0)
 
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
@@ -400,7 +404,7 @@ export const useGameStore = defineStore('game', () => {
 
   watch(currentPlayId, () => {
     zhengmaBallIndex.value = '1'
-    currentBuzhongId.value = '5BUZHONG'
+    currentDuoxuanId.value = 'DUOXUANBUZHONG05'
     resetSymbolPickers()
   })
 
@@ -1696,7 +1700,7 @@ export const useGameStore = defineStore('game', () => {
 
     numberPickerBetsMap.value.clear()
     taihaoBetAmount.value = 0
-    buzhongBetAmount.value = 0
+    duoxuanBetAmount.value = 0
     selectedNumbersSet.value.clear()
   }
 
@@ -1799,8 +1803,8 @@ export const useGameStore = defineStore('game', () => {
     currentGameId,
     currentGameInfo,
     currentPlayId,
-    isBuzhongFuxuan,
-    isBuzhongDuozu,
+    isDuoxuanFuxuan,
+    isDuoxuanDuozu,
     currentXingpengNavId,
     isLianpeng,
     isThreeZhongTwo,
@@ -1816,9 +1820,9 @@ export const useGameStore = defineStore('game', () => {
     isTianZhupeng,
     isTianZhupengLike,
     zhengmaBallIndex,
-    currentBuzhongId,
+    currentDuoxuanId,
     taihaoBetAmount,
-    buzhongBetAmount,
+    duoxuanBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
     isOddsGame,
@@ -1826,7 +1830,7 @@ export const useGameStore = defineStore('game', () => {
     sortedSelectedSymbols,
     xingpengAmountBetsMap,
     tiandipengAmountBetsMap,
-    buzhongAmountBetsMap,
+    duoxuanAmountBetsMap,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -1894,9 +1898,9 @@ export const useGameStore = defineStore('game', () => {
     updateTiandipengBetAmount,
     incrementTiandipengBetAmount,
     resetTiandipengBetAmounts,
-    updateBuzhongBetAmount,
-    incrementBuzhongBetAmount,
-    resetBuzhongBetAmounts,
+    updateDuoxuanBetAmount,
+    incrementSuoXuanBetAmount,
+    resetDuoxuanBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,

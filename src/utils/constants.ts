@@ -1,13 +1,13 @@
-import { BigNumber } from 'bignumber.js'
-
 import { QiuseTypes } from '@/types'
+
 import type {
   GameTypeId,
   XingpengPlayType,
   TiandipengPlayType,
-  BuzhongSubPlayType,
+  DuoxuanBuzhongPlayType,
   XingpengPlayId,
   MobileShuangmianBetItem,
+  MainPlayType,
 } from '@/types'
 
 export const localStorageKeys = {
@@ -28,7 +28,7 @@ export const ZHUPENG_PILLAR_COUNT = 10
 
 export const TIANZHUPENG_PILLAR_COUNT = 9
 
-export const BUZHONG_DUOZU_PILLAR_COUNT = 8
+export const DUOXUANBUZHONG_DUOZU_PILLAR_COUNT = 8
 
 export const MIN_SHOWING_SLIPS_COUNT = 5
 
@@ -110,15 +110,22 @@ export const xingpengPlays: XingpengPlayType[] = [
 
 export const tiandipengPlays: TiandipengPlayType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
-export const buzhongSubPlays: BuzhongSubPlayType[] = [
-  '5BUZHONG',
-  '6BUZHONG',
-  '7BUZHONG',
-  '8BUZHONG',
-  '9BUZHONG',
-  '10BUZHONG',
-  // '11BUZHONG',
-  // '12BUZHONG',
+export const duoxuanPlayNav: MainPlayType[] = [
+  'DUOXUANBUZHONG_FUXUAN',
+  'DUOXUANBUZHONG_DUOZU',
+  'DUOXUANZHONG_FUXUAN',
+  'DUOXUANZHONG_DUOZU',
+]
+
+export const duoxuanBuzhongPlays: DuoxuanBuzhongPlayType[] = [
+  'DUOXUANBUZHONG05',
+  'DUOXUANBUZHONG06',
+  'DUOXUANBUZHONG07',
+  'DUOXUANBUZHONG08',
+  'DUOXUANBUZHONG09',
+  'DUOXUANBUZHONG10',
+  // 'DUOXUANBUZHONG11',
+  // 'DUOXUANBUZHONG12',
 ]
 
 export const quancheShuangmianPickerItems: MobileShuangmianBetItem[] = [

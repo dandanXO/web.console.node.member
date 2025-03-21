@@ -8,7 +8,7 @@ import OddsXingpengDashboards from './Xingpeng/OddsXingpengDashboards.vue'
 import OddsTiandipengDashboards from './Tiandipeng/OddsTiandipengDashboards.vue'
 import OddsTaihaoDashboards from './Taihao/OddsTaihaoDashboards.vue'
 import OddsQiuseDashboards from './Qiuse/OddsQiuseDashboards.vue'
-import OddsBuzhongDashboards from './Buzhong/OddsBuzhongDashboards.vue'
+import OddsDuoxuanDashboards from './Duoxuan/OddsDuoxuanDashboards.vue'
 import OddsTewei3Dashboards from './Tewei3/OddsTewei3Dashboard.vue'
 
 const gameStore = useGameStore()
@@ -19,14 +19,15 @@ const gameStore = useGameStore()
     <template v-if="gameStore.isOddsGame">
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
       <OddsQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />
-      <OddsTemaDashboards v-if="gameStore.currentPlayId === 'TEMA'" />
-      <OddsZhengmaDashboards v-if="gameStore.currentPlayId === 'ZHENGMA'" />
-      <OddsXingpengDashboards v-if="gameStore.currentPlayId === 'XINGPENG'" />
-      <OddsTiandipengDashboards v-if="gameStore.currentPlayId === 'TIANDIPENG'" />
-      <OddsTaihaoDashboards v-if="gameStore.currentPlayId === 'TAIHAO'" />
-      <OddsQiuseDashboards v-if="gameStore.currentPlayId === 'QIUSE'" />
-      <OddsBuzhongDashboards v-if="gameStore.currentPlayId === 'BUZHONG'" />
-      <OddsTewei3Dashboards v-if="gameStore.currentPlayId === 'TEWEI3'" />
+      <OddsTemaDashboards v-else-if="gameStore.currentPlayId === 'TEMA'" />
+      <OddsZhengmaDashboards v-else-if="gameStore.currentPlayId === 'ZHENGMA'" />
+      <OddsXingpengDashboards v-else-if="gameStore.currentPlayId === 'XINGPENG'" />
+      <OddsTiandipengDashboards v-else-if="gameStore.currentPlayId === 'TIANDIPENG'" />
+      <OddsTaihaoDashboards v-else-if="gameStore.currentPlayId === 'TAIHAO'" />
+      <OddsQiuseDashboards v-else-if="gameStore.currentPlayId === 'QIUSE'" />
+      <OddsTewei3Dashboards v-else-if="gameStore.currentPlayId === 'TEWEI3'" />
+      <OddsDuoxuanDashboards v-else-if="gameStore.currentPlayId === 'DUOXUANBUZHONG_FUXUAN'" />
+      <div v-else class="text-white">Coming Soon</div>
     </template>
 
     <!-- 成本盤 -->

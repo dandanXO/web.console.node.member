@@ -16,12 +16,12 @@ const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 const gameStore = useGameStore()
 
 const rewardRate = computed(() => {
-  // TODO: get from Buzhong step data
+  // TODO: get from Duoxuan step data
   return '2.19'
 })
 
 const retainRate = computed(() => {
-  // TODO: get from Buzhong step data
+  // TODO: get from Duoxuan step data
   return '2.19'
 })
 
@@ -44,7 +44,7 @@ const rateDisplayClasses = computed(() => {
 const isSelected = computed(() => gameStore.selectedNumbersSet.has(props.number))
 
 const isLocked = computed(() => {
-  // TODO: get from Buzhong step data
+  // TODO: get from Duoxuan step data
   return false
 })
 
