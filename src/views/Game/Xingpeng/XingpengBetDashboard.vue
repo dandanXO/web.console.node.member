@@ -48,7 +48,6 @@ const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
 
 const selectedNumberCount = computed(() => {
   if (gameStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
-
   return gameStore.selectedNumbersSet.size
 })
 

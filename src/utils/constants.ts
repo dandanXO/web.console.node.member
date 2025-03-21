@@ -8,6 +8,7 @@ import type {
   XingpengPlayId,
   MobileShuangmianBetItem,
   MainPlayType,
+  DuoxuanPlayId,
 } from '@/types'
 
 export const localStorageKeys = {
@@ -87,6 +88,7 @@ export const qiuseBetTypeToSymbolMap: Record<QiuseTypes, string> = {
   [QiuseTypes.smallEven]: '_S_E',
 }
 
+// 這是星碰下注命名沒確認的 tech debt
 export const lianpengPlayIdMap: Record<string, XingpengPlayId> = {
   XINGPENG2: 'XINGPENG2_LIANPENG',
   XINGPENG3: 'XINGPENG3_LIANPENG',
@@ -94,6 +96,7 @@ export const lianpengPlayIdMap: Record<string, XingpengPlayId> = {
   XINGPENG5: 'XINGPENG5_LIANPENG',
 }
 
+// 這是星碰下注命名沒確認的 tech debt
 export const zhupengPlayIdMap: Record<string, XingpengPlayId> = {
   XINGPENG2: 'XINGPENG2_ZHUPENG',
   XINGPENG3: 'XINGPENG3_ZHUPENG',
@@ -215,3 +218,32 @@ export const MAX_RECONNECT_ATTEMPTS = 3
 export const RECONNECT_INTERVAL = 3 * 1000
 export const PING_INTERVAL = 15 * 1000
 export const PONG_TIMEOUT = 3 * 1000
+
+/**
+ * 競品顯示：
+ * 五不中最多8球
+ * 六不中最多8球
+ * 七不中最多9球
+ * 八不中最多10球
+ * 九不中最多11球
+ * 十不中最多12球
+ * 十一不中、十二不中未出現在競品畫面上
+ */
+export const DUOXUAN_MAX_PENG: Record<DuoxuanPlayId, number> = {
+  ['DUOXUANZHONG05']: 8,
+  ['DUOXUANZHONG06']: 8,
+  ['DUOXUANZHONG07']: 9,
+  ['DUOXUANZHONG08']: 10,
+  ['DUOXUANZHONG09']: 11,
+  ['DUOXUANZHONG10']: 12,
+  ['DUOXUANZHONG11']: 13, // 不確定
+  ['DUOXUANZHONG12']: 14, // 不確定
+  ['DUOXUANBUZHONG05']: 8,
+  ['DUOXUANBUZHONG06']: 8,
+  ['DUOXUANBUZHONG07']: 9,
+  ['DUOXUANBUZHONG08']: 10,
+  ['DUOXUANBUZHONG09']: 11,
+  ['DUOXUANBUZHONG10']: 12,
+  ['DUOXUANBUZHONG11']: 13, // 不確定
+  ['DUOXUANBUZHONG12']: 14, // 不確定
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
@@ -11,9 +11,14 @@ const isChipSelectorVisible = ref(false)
 
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
+const betAmount = computed(() => {
+  const amount = gameStore.duoxuanAmountBetsMap.get(gameStore.currentDuoxuanId)
+  return amount !== 0 ? amount : undefined
+})
+
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  gameStore.duoxuanBetAmount = amount
+  gameStore.updateDuoxuanBetAmount({ play: gameStore.currentDuoxuanId, amount })
 }
 
 const handleInputFocus = () => {
@@ -21,7 +26,10 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  gameStore.duoxuanBetAmount += chip
+  gameStore.incrementDuoxuanBetAmount({
+    play: gameStore.currentDuoxuanId,
+    incrementAmount: chip,
+  })
 }
 </script>
 
@@ -36,7 +44,7 @@ const handleChipClick = (chip: number) => {
         ref="inputRef"
         type="number"
         class="focus:border-1 input h-6 w-[168px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
-        :value="gameStore.duoxuanBetAmount"
+        :value="betAmount"
         :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
         @input="handleInput"
         @keydown="preventNonNumberKeyDown"

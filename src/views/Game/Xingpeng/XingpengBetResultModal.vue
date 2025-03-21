@@ -146,14 +146,16 @@ defineExpose({ showModal, close, addRspData })
           v-for="order in resultOrders"
           :key="order.playId"
         >
-          <span class="mr-2">{{ $t(`xingpengBetCountType.${order.playId.split('_')[0]}`) }}</span>
+          <span class="mr-px">{{ $t(`xingpengBetCountType.${order.playId.split('_')[0]}`) }}</span>
           <template v-if="order.status === BetResultOrderStatus.success">
-            <span>(每碰</span>
-            <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
-            <span>元 x</span>
-            <span class="px-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
-            <span>碰)=</span>
-            <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
+            <span class="mx-px">(每碰</span>
+            <span class="mx-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
+            <span class="mx-px">元</span>
+            <span class="mx-px">x</span>
+            <span class="mx-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
+            <span class="mx-px">碰)</span>
+            <span class="mx-px">=</span>
+            <span class="mx-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
           </template>
 
           <template v-else-if="order.status === BetResultOrderStatus.error">
