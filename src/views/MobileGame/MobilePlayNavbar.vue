@@ -21,7 +21,7 @@ const handleTogglePlaysModal = () => {
   <div class="relative">
     <div
       role="tablist"
-      class="mobile-play-navbar tabs relative w-full overflow-x-auto whitespace-nowrap pr-[67px] text-white"
+      class="mobile-play-navbar tabs relative h-[40px] w-full overflow-x-auto whitespace-nowrap pr-[67px] text-white"
     >
       <button
         v-for="playType in appStore.mobilePlayNavList"

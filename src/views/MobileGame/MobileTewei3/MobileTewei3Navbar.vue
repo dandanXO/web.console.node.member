@@ -7,7 +7,7 @@ const handleExpandLinePanel = () => {
 </script>
 
 <template>
-  <div class="flex h-[29px] items-center justify-between bg-[#373737] px-[4px] py-[4px] pl-[12px]">
+  <div class="flex h-[40px] items-center justify-between bg-[#373737] px-[4px] py-[4px] pl-[12px]">
     <span class="font-noto-sans-tc text-[16px] font-[700] text-white">
       {{ $t('play.TEWEI3') }}
     </span>

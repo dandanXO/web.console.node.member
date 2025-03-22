@@ -35,7 +35,7 @@ watch(selectedTab, (newVal) => {
       :class="{ 'bg-gradient-to-b from-[#E89900] to-[#E89900] !text-white': selectedTab === tab }"
       @click="handleTabClick(tab)"
       role="tab"
-      class="tab h-[29px] w-1/2 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
+      class="tab h-[40px] w-1/2 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
     >
       <span>{{ $t(`taihao.${tab}`) }}</span>
       <span v-if="tab === 'express'" class="flex h-[18px] w-[18px] items-center justify-center">

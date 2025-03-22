@@ -10,7 +10,7 @@ const announcementText = ref(
 
 <template>
   <Vue3Marquee>
-    <div class="flex w-full items-center justify-start bg-main-900 px-6 py-1 text-[13px]">
+    <div class="flex h-[35px] w-full items-center justify-start bg-main-900 px-6 text-[13px]">
       <div class="font-arial text-[13px] font-bold text-[#FDFFAB]">
         {{ announcementTitle }}
       </div>
