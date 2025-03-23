@@ -60,10 +60,8 @@ const focusedValue = computed(() => {
 
 const amount = computed(() => {
   const total = activeBetTypes.value.reduce((total, betType) => {
-    console.log(gameStore.activeTiandipengBetCounts, gameStore.tiandipengAmountBetsMap)
-    const pengCount = gameStore.activeTiandipengBetCounts[betType]
+    const pengCount = gameStore.activeTiandipengBetCounts[betType] ?? 0
     const amount = gameStore.tiandipengAmountBetsMap.get(betType) ?? 0
-    console.log(pengCount, amount)
     const calc = new BigNumber(amount).times(pengCount)
     return total.plus(calc)
   }, new BigNumber(0))

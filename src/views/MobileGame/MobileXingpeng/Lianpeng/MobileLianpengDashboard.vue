@@ -55,7 +55,7 @@ const focusedValue = computed(() => {
 
 const amount = computed(() => {
   const total = activeBetTypes.reduce((total, betType) => {
-    const pengCount = gameStore.activeXingpengBetCounts[betType]
+    const pengCount = gameStore.activeXingpengBetCounts[betType] ?? 0
     const amount = gameStore.xingpengAmountBetsMap.get(betType) ?? 0
     const calc = new BigNumber(amount).times(pengCount)
     return total.plus(calc)
