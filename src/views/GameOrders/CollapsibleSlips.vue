@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, markRaw, type Component } from 'vue'
+import { computed, markRaw } from 'vue'
 import type { Order, OrderDataType } from '@/types'
 
 import {
@@ -9,6 +9,7 @@ import {
   LianpengSlipsContent,
   LianzhupengSlipsContent,
   ZhupengSlipsContent,
+  DuoxuanSlipsContent,
 } from './SlipsContent'
 
 interface Props {
@@ -17,37 +18,32 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const SlipsContentComponentMap: Partial<Record<string, Component>> = {
-  QIUSE: markRaw(QiuseSlipsContent),
-  // Shuangmian
-  QUANCHE_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
-  TEMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
-  ZHENGMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
-  // Lianpeng
-  XINGPENG2_LIANPENG: markRaw(LianpengSlipsContent),
-  XINGPENG3_LIANPENG: markRaw(LianpengSlipsContent),
-  XINGPENG4_LIANPENG: markRaw(LianpengSlipsContent),
-  XINGPENG5_LIANPENG: markRaw(LianpengSlipsContent),
-  TIANDIPENG2_LIANPENG: markRaw(LianpengSlipsContent),
-  TIANDIPENG3_LIANPENG: markRaw(LianpengSlipsContent),
-  TIANDIPENG4_LIANPENG: markRaw(LianpengSlipsContent),
-  // Zhupeng
-  XINGPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
-  XINGPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
-  XINGPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
-  XINGPENG5_ZHUPENG: markRaw(ZhupengSlipsContent),
-  TIANDIPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
-  TIANDIPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
-  TIANDIPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
-  // Lianzhupeng
-  XINGPENG3_LIANZHUPENG: markRaw(LianzhupengSlipsContent),
-}
-
 const playId = computed(() => props.order.data!.play_id)
 
-const currentComponent = computed(
-  () => SlipsContentComponentMap[playId.value] ?? markRaw(DefaultSlipsContent),
-)
+const currentComponent = computed(() => {
+  switch (true) {
+    case playId.value === 'QIUSE':
+      return markRaw(QiuseSlipsContent)
+
+    case playId.value.endsWith('_SHUANGMIAN'):
+      return markRaw(ShuangmianSlipsContent)
+
+    case playId.value.endsWith('_LIANPENG'):
+      return markRaw(LianpengSlipsContent)
+
+    case playId.value.endsWith('_ZHUPENG'):
+      return markRaw(ZhupengSlipsContent)
+
+    case playId.value.endsWith('_LIANZHUPENG'):
+      return markRaw(LianzhupengSlipsContent)
+
+    case playId.value.startsWith('DUOXUAN'):
+      return markRaw(DuoxuanSlipsContent)
+
+    default:
+      return markRaw(DefaultSlipsContent)
+  }
+})
 </script>
 
 <template>
