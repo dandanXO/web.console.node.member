@@ -4,3 +4,4 @@ export { default as MobileQiuseSlipsContent } from './MobileQiuseSlipsContent.vu
 export { default as MobileLianpengSlipsContent } from './MobileLianpengSlipsContent.vue'
 export { default as MobileZhupengSlipsContent } from './MobileZhupengSlipsContent.vue'
 export { default as MobileLianzhupengSlipsContent } from './MobileLianzhupengSlipsContent.vue'
+export { default as MobileDuoxuanFuxuanSlipsContent } from './MobileDuoxuanFuxuanSlipsContent.vue'

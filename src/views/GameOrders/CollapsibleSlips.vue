@@ -9,7 +9,7 @@ import {
   LianpengSlipsContent,
   LianzhupengSlipsContent,
   ZhupengSlipsContent,
-  DuoxuanSlipsContent,
+  DuoxuanFuxuanSlipsContent,
 } from './SlipsContent'
 
 interface Props {
@@ -25,6 +25,9 @@ const currentComponent = computed(() => {
     case playId.value === 'QIUSE':
       return markRaw(QiuseSlipsContent)
 
+    case playId.value.startsWith('DUOXUAN'):
+      return markRaw(DuoxuanFuxuanSlipsContent)
+
     case playId.value.endsWith('_SHUANGMIAN'):
       return markRaw(ShuangmianSlipsContent)
 
@@ -37,12 +40,15 @@ const currentComponent = computed(() => {
     case playId.value.endsWith('_LIANZHUPENG'):
       return markRaw(LianzhupengSlipsContent)
 
-    case playId.value.startsWith('DUOXUAN'):
-      return markRaw(DuoxuanSlipsContent)
-
     default:
       return markRaw(DefaultSlipsContent)
   }
+})
+
+const isSameSlipAmount = computed(() => {
+  const hasSets = props.order.data?.slips[0]?.data.sets?.length
+  const hasSet = props.order.data?.slips[0]?.data.set?.length
+  return hasSets || hasSet
 })
 </script>
 
@@ -51,8 +57,9 @@ const currentComponent = computed(() => {
     <component :is="currentComponent" :order="order" />
 
     <!-- 碰類玩法顯示 下注金額*注數 -->
-    <div v-if="order.data?.slips[0]?.data.sets?.length" class="font-bold">
+    <div v-if="isSameSlipAmount" class="font-bold">
       <span class="text-txt-base">$</span>
+      <!-- 每注的下注金額都相同 -->
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
       <span class="mx-0.5 text-txt-base">X</span>
       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
