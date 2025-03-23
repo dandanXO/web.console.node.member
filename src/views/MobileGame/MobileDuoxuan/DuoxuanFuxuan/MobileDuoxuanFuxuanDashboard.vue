@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import BigNumber from 'bignumber.js'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref } from 'vue'
 
@@ -49,6 +50,12 @@ const betReqMsg = ref<DuoxuanBetReqMsg>()
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
   return gameStore.duoxuanAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+})
+
+const amount = computed(() => {
+  const pengCount = gameStore.duoxuanBetCount
+  const amount = gameStore.duoxuanAmountBetsMap.get(gameStore.currentDuoxuanId) ?? 0
+  return new BigNumber(amount).times(pengCount).toString()
 })
 
 const focusBetType = (betType?: DuoxuanBuzhongPlayType) => {
@@ -173,9 +180,8 @@ onMounted(() => {
     </template>
   </MobileBetBottomSheet>
 
-  <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal
-    :amount="0"
+    :amount="amount"
     :open="betBottomModalOpen"
     :count="activeBetTypes.length"
     @clear="clearBetBottomModal()"
