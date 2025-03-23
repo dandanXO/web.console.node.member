@@ -5,9 +5,8 @@ import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
-import { usePlayTypeText } from '@/composables'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { SpanStatus, type Order, type Slip, type OrderDataType } from '@/types'
+import { SpanStatus, type Order, type OrderDataType } from '@/types'
+import MobileSlipsContent from './MobileSlipsContent.vue'
 
 const props = defineProps<{
   spanStatus: SpanStatus | 'ALL'
@@ -15,10 +14,9 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const gameStore = useGameStore()
-const { getPlayTypeText } = usePlayTypeText()
 
-const activeRowId = ref<string | undefined>(undefined)
-const orders = ref<Order<OrderDataType>[]>([])
+const activeRowIds = ref<Set<string>>(new Set())
+const orders = ref<Order<OrderDataType<any>>[]>([])
 const currentPage = ref(0)
 const hasMore = ref(true)
 const isLoading = ref(false)
@@ -160,12 +158,8 @@ onUnmounted(() => {
   observer.disconnect()
 })
 
-const handleRowClick = (index: string | undefined) => {
-  if (activeRowId.value === index) {
-    activeRowId.value = undefined
-  } else {
-    activeRowId.value = index
-  }
+const handleRowClick = (id: string) => {
+  activeRowIds.value.has(id) ? activeRowIds.value.delete(id) : activeRowIds.value.add(id)
 }
 
 const getOrderStatusText = (status: number) => {
@@ -176,21 +170,6 @@ const getOrderStatusText = (status: number) => {
       return t('gameOrders.settled')
     default:
       return '-'
-  }
-}
-
-const getSlipBallText = (slip: Slip) => {
-  const playId = slip.play_id
-  const slipData = slip.data?.data
-  switch (playId) {
-    case 'QIUSE':
-      return t(`qiuse.${slipData?.symbol}`)
-    case 'QUANCHE_SHUANGMIAN':
-    case 'TEMA_SHUANGMIAN':
-    case 'ZHENGMA_SHUANGMIAN':
-      return t(`shuangmian.${slipData?.symbol}`)
-    default:
-      return slipData?.number
   }
 }
 </script>
@@ -258,7 +237,14 @@ const getSlipBallText = (slip: Slip) => {
 
         <tbody class="bg-[#494949] px-[5px] font-roboto text-[12px] text-white">
           <template v-for="(order, index) in orders" :key="order.id">
-            <tr class="border-b border-[#646464] bg-black/20" @click="handleRowClick(order.id)">
+            <tr
+              class="border-t border-[#646464] last:border-b"
+              :class="{
+                'bg-bw-900': activeRowIds.has(order.id!),
+                ' bg-black/20': !activeRowIds.has(order.id!),
+              }"
+              @click="handleRowClick(order.id!)"
+            >
               <td class="min-w-[24px] py-[8px] text-center text-bw-300">
                 {{ index + 1 }}
               </td>
@@ -299,8 +285,7 @@ const getSlipBallText = (slip: Slip) => {
             </tr>
 
             <!-- 展開的詳細資訊行 -->
-
-            <tr v-show="activeRowId === order?.id">
+            <tr v-if="activeRowIds.has(order.id!)" class="last:border-b last:border-[#646464]">
               <td class="bg-[#262626] font-noto-sans-tc text-[12px]" colspan="6">
                 <div class="py-[8px] pl-[27px] pr-[8px]">
                   <div class="flex flex-col">
@@ -317,39 +302,37 @@ const getSlipBallText = (slip: Slip) => {
                       </div>
                     </div>
 
-                    <div class="text-bw-100">
-                      <div class="flex justify-start">
-                        {{ getPlayTypeText(order) }}
-                      </div>
-                      <div class="inline-grid w-full grid-cols-3 py-[5px]">
-                        <div
-                          v-for="(slip, slipIndex) in order.slips"
-                          :key="slipIndex"
-                          class="flex items-center"
-                        >
-                          <div class="whitespace-nowrap font-roboto text-[12px] font-semibold">
-                            <span class="text-txt-plateB">
-                              {{ getSlipBallText(slip) }}
-                            </span>
-                            @
-                            <span class="text-wave-red">
-                              {{
-                                slip.reward_rate
-                                  ? toFixedWithoutTrailingZero(slip.reward_rate, 2)
-                                  : '-'
-                              }}
-                            </span>
-                            <span class="text-white"> ${{ slip.amount }}</span>
-                          </div>
-                        </div>
-                      </div>
+                    <MobileSlipsContent :order="order" />
+
+                    <!-- 碰類玩法顯示 下注金額*注數 -->
+                    <div
+                      v-if="order.data?.slips[0]?.data.sets?.length"
+                      class="pt-[5px] font-medium"
+                    >
+                      <span>$</span>
+                      <span>{{ order.data?.slips[0].data.amount ?? '-' }}</span>
+                      <span class="mx-0.5">X</span>
+                      <span class="text-[#E4D37B]">
+                        {{ order.slips.length }}
+                      </span>
+                      <span class="mx-0.5 text-[#E4D37B]">{{ $t('gameOrders.bets') }}</span>
+                      <span class="mx-0.5">=</span>
+                      <span>
+                        ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
+                      </span>
                     </div>
-                    <div class="pt-[5px] font-[700] text-[#E4D37B]">
-                      {{
-                        $t('gameOrders.totalBetsCount', {
-                          count: order.slips.length,
-                        })
-                      }}
+
+                    <div v-else class="pt-[5px]">
+                      <span class="mr-1 font-bold text-[#E4D37B]">
+                        {{
+                          $t('gameOrders.totalBetsCount', {
+                            count: order.slips.length,
+                          })
+                        }}
+                      </span>
+                      <span>
+                        ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
+                      </span>
                     </div>
                   </div>
                 </div>

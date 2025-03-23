@@ -1,5 +1,6 @@
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { useWebSocket } from '@vueuse/core'
 
 import type { SocketRequestMsg, SocketResponseMsg, SocketResponseData } from '@/types'
 import Events from '@/utils/events'
@@ -12,153 +13,41 @@ import {
 } from '@/utils/constants'
 
 export const useSocketStore = defineStore('socket', () => {
-  const socket = ref<WebSocket>()
   const events = ref<Events>(new Events())
   const isConnected = ref<boolean>(false)
-  const reconnectAttempts = ref(0)
 
   const authStore = useAuthStore()
 
-  // Timers
-  let pingTimer: number | null = null
-  let pongTimer: number | null = null
-  let reconnectTimer: number | null = null
-
-  const connect = () => {
-    disconnect()
-
-    try {
-      // Auth token is only needed once when establishing init connection
-      socket.value = new WebSocket(`${import.meta.env.VITE_WS_HOST}?token=${authStore.authToken}`)
-      listenConnectOpen()
-      listenConnectClose()
-      listenConnectError()
-      listenSocketMessage()
-
-      return socket.value
-    } catch (error) {
-      console.error('Failed to create WebSocket connection:', error)
-    }
-  }
-
-  const disconnect = () => {
-    if (socket.value?.readyState !== WebSocket.CLOSED) {
-      // Only manually close socket when it's not closed/closing
-      if (socket.value?.readyState !== WebSocket.CLOSING) {
-        socket.value?.close()
-      }
-    }
-
-    clearPingPongTimers()
-    isConnected.value = false
-  }
-
-  const reconnect = () => {
-    if (reconnectTimer) {
-      clearInterval(reconnectTimer)
-      reconnectTimer = null
-    }
-
-    reconnectAttempts.value++
-
-    if (reconnectAttempts.value > MAX_RECONNECT_ATTEMPTS) {
-      authStore.logout()
-    }
-
-    reconnectTimer = window.setInterval(() => connect(), RECONNECT_INTERVAL)
-  }
-
-  const listenConnectOpen = () => {
-    if (!socket.value) return
-
-    socket.value.onopen = (e) => {
-      events.value.emit('open', e)
-    }
-  }
-
-  const listenConnectClose = () => {
-    if (!socket.value) return
-
-    socket.value.onclose = (e) => {
-      clearPingPongTimers()
-      isConnected.value = false
-    }
-  }
-
-  const listenConnectError = () => {
-    if (!socket.value) return
-
-    socket.value.onerror = (e) => {
-      // TODO: Handle ws connect error
-    }
-  }
-
-  /**
-   * Web socket will disconnect if not ping in 15 sec.
-   */
-  const handlePing = () => {
-    if (pingTimer) {
-      clearInterval(pingTimer)
-    }
-
-    pingTimer = window.setInterval(() => {
-      if (socket.value?.readyState === WebSocket.OPEN) {
-        const msg = {
-          action: 'REQ.PING',
-        }
-        socket.value.send(JSON.stringify(msg))
-
-        if (pongTimer) {
-          clearTimeout(pongTimer)
-        }
-
-        pongTimer = window.setTimeout(() => {
-          reconnect()
-        }, PONG_TIMEOUT)
-      }
-    }, PING_INTERVAL)
-  }
-
-  const handlePong = () => {
-    if (pongTimer) {
-      clearTimeout(pongTimer)
-      pongTimer = null
-    }
-  }
-
-  const listenSocketMessage = () => {
-    if (!socket.value) return
-
-    socket.value.onmessage = (e: MessageEvent) => {
-      events.value.emit('message', e)
-
-      try {
-        const msg = JSON.parse(e.data) as SocketResponseMsg
-        const { action, data } = msg
-
-        if (action === 'CONNECTED') {
-          isConnected.value = true
-          reconnectAttempts.value = 0
-          reconnectTimer && clearInterval(reconnectTimer)
-          reconnectTimer = null
-
-          handlePing()
-        }
-
-        if (action === 'RSP.PONG') {
-          handlePong()
-        }
-
-        events.value.emit(action, data)
-      } catch (err) {
-        // TODO: Handle ws message parse error
-      }
-    }
-  }
+  const socketUrl = computed(() => `${import.meta.env.VITE_WS_HOST}?token=${authStore.authToken}`)
+  const {
+    open: connect,
+    status,
+    data: wsData,
+    send,
+    close: disconnect,
+  } = useWebSocket(socketUrl, {
+    immediate: false, // 需要等待 authStore.authToken 有值才進行連線
+    autoConnect: false, // 於登入時主動連線
+    autoReconnect: {
+      retries: MAX_RECONNECT_ATTEMPTS,
+      delay: RECONNECT_INTERVAL,
+      onFailed: () => authStore.logout(),
+    },
+    heartbeat: {
+      message: JSON.stringify({
+        action: 'REQ.PING',
+      }),
+      responseMessage: JSON.stringify({
+        action: 'RSP.PONG',
+      }),
+      interval: PING_INTERVAL,
+      pongTimeout: PONG_TIMEOUT,
+    },
+  })
 
   const emit = (msg: SocketRequestMsg) => {
-    if (socket.value?.readyState === WebSocket.OPEN) {
-      socket.value.send(JSON.stringify(msg))
+    if (status.value === 'OPEN') {
+      send(JSON.stringify(msg))
     } else {
       // TODO: Throw error when trying to send message when not connected (SL-145)
       console.error('Trying to send message when not connected.', msg)
@@ -171,29 +60,38 @@ export const useSocketStore = defineStore('socket', () => {
     events.value.on(action, cb)
   }
 
-  const clearPingPongTimers = () => {
-    pingTimer && clearInterval(pingTimer)
-    pingTimer = null
+  watch(wsData, (newWsData) => {
+    try {
+      /**
+       * Regular WS message event broadcast
+       */
+      events.value.emit('message', newWsData)
 
-    pongTimer && clearTimeout(pongTimer)
-    pongTimer = null
-  }
+      /**
+       * Our self-defined WS interface handling below
+       */
+      const msg = JSON.parse(newWsData) as SocketResponseMsg
+      const { action, data } = msg
+
+      if (action === 'CONNECTED') {
+        isConnected.value = true
+      }
+
+      events.value.emit(action, data)
+    } catch (err) {
+      // TODO: Handle ws message parse error
+    }
+  })
 
   const waitForWsConnection = () => {
-    if (socket.value?.readyState === WebSocket.CONNECTING) {
-      return new Promise((res) => on('CONNECTED', res))
-    } else if (socket.value?.readyState === WebSocket.CLOSED) {
-      reconnect()
-      return new Promise((res) => on('CONNECTED', res))
-    }
+    return new Promise((res) => on('CONNECTED', res))
   }
 
   return {
-    socket,
+    status,
     isConnected,
     connect,
     disconnect,
-    reconnect,
     emit,
     on,
     waitForWsConnection,
