@@ -23,7 +23,7 @@ const visibleSlips = computed(() =>
 <template>
   <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px] font-medium">
     <!-- 組合 -->
-    <div class="flex items-center font-medium text-wave-blue">
+    <div class="flex items-center font-medium text-txt-plateB">
       {{ slip.data.data?.set?.join(',') }}
     </div>
 
