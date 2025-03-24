@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useGameStore } from '@/stores'
 import BigNumber from 'bignumber.js'
+
+import { useGameStore } from '@/stores'
+import { getErrorMessageKey } from '@/utils/error'
 import {
   BetResultOrderStatus,
   type XingpengBetReqMsg,
@@ -215,7 +217,9 @@ defineExpose({ showModal, close, addRspData })
           </template>
 
           <template v-else-if="order.status === BetResultOrderStatus.error">
-            <span class="text-txt-card-base">{{ $t(`errorCode.${order.errorCode}`) }}</span>
+            <span class="text-txt-card-base">
+              {{ $t(`errorCode.${getErrorMessageKey(order.errorCode)}`) }}
+            </span>
           </template>
 
           <template v-else>

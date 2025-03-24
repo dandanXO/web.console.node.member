@@ -5,6 +5,7 @@ import { useGameStore } from '@/stores'
 import { useXingpengBetResult } from '@/composables'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
+import { getErrorMessageKey } from '@/utils/error'
 
 const props = defineProps<{ betReqMsg?: XingpengBetReqMsg }>()
 
@@ -139,7 +140,7 @@ defineExpose({ showModal, addRspData, close })
 
           <template v-else-if="order.status === BetResultOrderStatus.error">
             <span class="text-txt-card-base">
-              {{ $t(`errorCode.${order.errorCode}`) }}
+              {{ $t(`errorCode.${getErrorMessageKey(order.errorCode)}`) }}
             </span>
           </template>
 

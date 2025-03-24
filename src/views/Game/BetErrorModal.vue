@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import BaseModal from '@/components/BaseModal'
 import { useGameStore } from '@/stores'
-import { betErrorMap } from '@/utils/constants'
+import { getErrorMessageKey } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
 
 const gameStore = useGameStore()
@@ -47,8 +47,7 @@ defineExpose({
     >
       <div class="text-txt-card-title text-[14px] font-[700]">
         {{
-          betErrorMap[error.code] ||
-          $t(`errorCode.${error.code}`) ||
+          $t(`errorCode.${getErrorMessageKey(error.code)}`) ||
           $t('shuangmianDashboard.betErrorPlaceholder')
         }}
       </div>

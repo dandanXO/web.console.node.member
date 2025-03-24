@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { betErrorMap } from '@/utils/constants'
+import { getErrorMessageKey } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
 import { MobileModal } from '@/components/MobileModal'
 
@@ -46,8 +46,7 @@ defineExpose({ showModal, close })
       >
         <div class="text-txt-card-title font-noto-sans-tc font-bold">
           {{
-            betErrorMap[error.code] ||
-            $t(`errorCode.${error.code}`) ||
+            $t(`errorCode.${getErrorMessageKey(error.code)}`) ||
             $t('mobileModal.betErrorPlaceholder')
           }}
         </div>
