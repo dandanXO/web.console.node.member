@@ -6,11 +6,13 @@ import { useToast } from 'vue-toastification'
 
 import { authenticate, getUserInfo } from '@/api'
 import {
+  ErrorCode,
   ControlMode,
   ControlType,
   ControlUserGroup,
   type UserCredentials,
   type UserInfo,
+  type SocketResponseData,
 } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -35,11 +37,6 @@ export const useUserStore = defineStore('user', () => {
   const { t } = useI18n()
   const socketStore = useSocketStore()
   const gameStore = useGameStore()
-
-  onMounted(() => {
-    // 若本地已有 authToken 直接初始化 ws
-    authToken.value && socketStore.connect()
-  })
 
   const handleLoginError = (errorMessage?: string) => {
     router.push({ name: 'login' })
@@ -127,6 +124,44 @@ export const useUserStore = defineStore('user', () => {
     router.push({ name: 'login' })
   }
 
+  const getUserInfoFromWs = () => {
+    // WS: 01.02
+    socketStore.emit({
+      action: 'REQ.GET.user',
+      data: {
+        route: {
+          user_id: 'me',
+        },
+      },
+    })
+  }
+
+  const updateUserInfo = (user: UserInfo) => {
+    userInfo.value = user
+    localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
+  }
+
+  const bindEvents = () => {
+    socketStore.on('RSP.GET.user', (data: SocketResponseData<{ user: UserInfo }>) => {
+      if (data.err === ErrorCode.success) {
+        updateUserInfo(data.msg.user)
+      }
+    })
+
+    socketStore.on('PUSH.user', (data: SocketResponseData<{ user: UserInfo }>) => {
+      if (data.err === ErrorCode.success) {
+        updateUserInfo(data.msg.user)
+      }
+    })
+  }
+
+  onMounted(() => {
+    bindEvents()
+
+    // 若本地已有 authToken, 直接初始化 ws
+    authToken.value && socketStore.connect()
+  })
+
   return {
     userInfo,
     authToken,
@@ -138,5 +173,6 @@ export const useUserStore = defineStore('user', () => {
     login,
     apiModeLogin,
     logout,
+    getUserInfoFromWs,
   }
 })
