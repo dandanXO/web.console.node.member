@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import dayjs from 'dayjs'
 
 import { useAuthStore } from '@/stores'
 
-const authStore = useAuthStore()
+let timer: ReturnType<typeof setInterval>
+
+const currentTime = ref(dayjs().format('YYYY-MM-DD HH:mm:ss'))
+
+const announcementText = ref(
+  '樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元',
+)
 
 const userData = ref({
   usedBetAmount: 0,
@@ -21,6 +28,8 @@ const userData = ref({
   usedDeposit: 0,
   deposit: 0,
 })
+
+const authStore = useAuthStore()
 
 const userDataItems = computed(() => [
   {
@@ -63,14 +72,19 @@ const userDataItems = computed(() => [
   },
 ])
 
-const announcementText = ref(
-  '樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元',
-)
-const currentTime = ref('2024-03-03 20:09:33')
-
 const handleLogout = () => {
   authStore.logout()
 }
+
+onMounted(() => {
+  timer = setInterval(() => {
+    currentTime.value = dayjs().format('YYYY-MM-DD HH:mm:ss')
+  }, 1000)
+})
+
+onUnmounted(() => {
+  clearInterval(timer)
+})
 </script>
 
 <template>
