@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import dayjs from 'dayjs'
 
-import { useAuthStore } from '@/stores'
+import { useUserStore } from '@/stores'
 
 let timer: ReturnType<typeof setInterval>
 
@@ -29,7 +29,7 @@ const userData = ref({
   deposit: 0,
 })
 
-const authStore = useAuthStore()
+const userStore = useUserStore()
 
 const userDataItems = computed(() => [
   {
@@ -73,7 +73,7 @@ const userDataItems = computed(() => [
 ])
 
 const handleLogout = () => {
-  authStore.logout()
+  userStore.logout()
 }
 
 onMounted(() => {
@@ -96,7 +96,7 @@ onUnmounted(() => {
 
     <div class="flex items-center gap-[5px] font-medium">
       <img src="@/assets/images/topbar-user-icon.svg" />
-      <span class="font-normal">{{ authStore.userInfo?.username }}</span>
+      <span class="font-normal">{{ userStore.userInfo?.username }}</span>
     </div>
 
     <div class="dropdown dropdown-bottom">

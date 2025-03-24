@@ -4,7 +4,7 @@ import { useWebSocket } from '@vueuse/core'
 
 import type { SocketRequestMsg, SocketResponseMsg, SocketResponseData } from '@/types'
 import Events from '@/utils/events'
-import { useAuthStore } from '@/stores'
+import { useUserStore } from '@/stores'
 import {
   MAX_RECONNECT_ATTEMPTS,
   RECONNECT_INTERVAL,
@@ -16,9 +16,9 @@ export const useSocketStore = defineStore('socket', () => {
   const events = ref<Events>(new Events())
   const isConnected = ref<boolean>(false)
 
-  const authStore = useAuthStore()
+  const userStore = useUserStore()
 
-  const socketUrl = computed(() => `${import.meta.env.VITE_WS_HOST}?token=${authStore.authToken}`)
+  const socketUrl = computed(() => `${import.meta.env.VITE_WS_HOST}?token=${userStore.authToken}`)
   const {
     open: connect,
     status,
@@ -26,12 +26,12 @@ export const useSocketStore = defineStore('socket', () => {
     send,
     close: disconnect,
   } = useWebSocket(socketUrl, {
-    immediate: false, // 需要等待 authStore.authToken 有值才進行連線
+    immediate: false, // 需要等待 userStore.authToken 有值才進行連線
     autoConnect: false, // 於登入時主動連線
     autoReconnect: {
       retries: MAX_RECONNECT_ATTEMPTS,
       delay: RECONNECT_INTERVAL,
-      onFailed: () => authStore.logout(),
+      onFailed: () => userStore.logout(),
     },
     heartbeat: {
       message: JSON.stringify({

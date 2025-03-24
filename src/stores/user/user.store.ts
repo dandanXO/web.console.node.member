@@ -15,7 +15,7 @@ import {
 import { localStorageKeys } from '@/utils/constants'
 import { useGameStore, useSocketStore } from '@/stores'
 
-export const useAuthStore = defineStore('auth', () => {
+export const useUserStore = defineStore('user', () => {
   const userInfo = ref<UserInfo | null>(
     JSON.parse(localStorage.getItem(localStorageKeys.userInfo) ?? '{}'),
   )

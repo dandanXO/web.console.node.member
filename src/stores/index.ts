@@ -1,5 +1,5 @@
 export * from './app/app.store'
-export * from './auth/auth.store'
+export * from './user/user.store'
 export * from './game/game.store'
 export * from './user-settings/user-settings.store'
 export * from './site-settings/site-settings.store'

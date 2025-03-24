@@ -6,7 +6,7 @@ import LoginView from '@/views/Login/LoginView.vue'
 import ApiLoginView from '@/views/ApiLogin/ApiLoginView.vue'
 import MobileLoginView from '@/views/MobileLogin/MobileLoginView.vue'
 import { createTimeoutPromise } from '@/utils/time'
-import { useAuthStore, useSocketStore } from '@/stores'
+import { useUserStore, useSocketStore } from '@/stores'
 import { MAX_RECONNECT_ATTEMPTS, RECONNECT_INTERVAL } from '@/utils/constants'
 
 /**
@@ -144,13 +144,13 @@ const router = createRouter({
 
 // Navigation guard
 router.beforeEach(async (to) => {
-  const authStore = useAuthStore()
+  const userStore = useUserStore()
   const socketStore = useSocketStore()
 
-  if (to.meta.requiresAuth && !authStore.isLogin) {
-    authStore.returnUrl = to.fullPath
+  if (to.meta.requiresAuth && !userStore.isLogin) {
+    userStore.returnUrl = to.fullPath
     return '/login'
-  } else if (to.meta.requiresAuth && authStore.isLogin && !socketStore.isConnected) {
+  } else if (to.meta.requiresAuth && userStore.isLogin && !socketStore.isConnected) {
     /**
      * 若導向之頁面 requiresAuth 且當前 WebSocket 處於斷線狀態，等候 WebSocket CONNECTED
      * 再進行跳轉，以確保每個頁面在 mounted 時都是 WebSocket 已連線狀態。
@@ -166,7 +166,7 @@ router.beforeEach(async (to) => {
         ),
       ])
     } catch (error) {
-      authStore.logout()
+      userStore.logout()
     }
   }
 
@@ -176,7 +176,7 @@ router.beforeEach(async (to) => {
   if (to.name === 'start') {
     const token = to.query.token
     if (token) {
-      await authStore.apiModeLogin(token as string)
+      await userStore.apiModeLogin(token as string)
     } else {
       return '/login'
     }
