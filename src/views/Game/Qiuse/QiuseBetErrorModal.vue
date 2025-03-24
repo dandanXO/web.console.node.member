@@ -58,7 +58,7 @@ defineExpose({
 
         <div
           v-for="(errorInfo, index) in error.errorInfo"
-          :key="errorInfo.number"
+          :key="errorInfo.symbol"
           class="font-[roboto] font-[500]"
         >
           {{ $t(`qiuse.${errorInfo.symbol}`) }}

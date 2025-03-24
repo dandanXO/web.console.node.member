@@ -57,7 +57,7 @@ defineExpose({ showModal, close })
           <div class="flex flex-wrap gap-[2px]">
             <span
               v-for="(errorInfo, index) in error.errorInfo"
-              :key="errorInfo.number"
+              :key="errorInfo.symbol"
               class="pt-0.5 font-roboto font-medium"
             >
               {{ $t(`qiuse.${errorInfo.symbol}`)

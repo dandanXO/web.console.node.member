@@ -129,9 +129,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<TestBetError[]>([])
-  const qiuseTestBetErrors = ref<
-    { code: number; errorInfo: { number: string; symbol: string }[] }[]
-  >([])
+  const qiuseTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
@@ -619,18 +617,15 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const getQiuseTestBetErrors = (orders: Order[]) => {
-    const errorMap = new Map<number, { number: string; symbol: string }[]>()
+    const errorMap = new Map<number, { symbol: string }[]>()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
         if (slip.error) {
           const errorCode = slip.error.code
           const existingErrors = errorMap.get(errorCode) || []
-          slip.data?.data?.number &&
-            errorMap.set(errorCode, [
-              ...existingErrors,
-              { number: slip.data.data.number, symbol: slip.data.data.symbol || '' },
-            ])
+          slip.data?.data?.symbol &&
+            errorMap.set(errorCode, [...existingErrors, { symbol: slip.data.data.symbol || '' }])
         }
       })
     })
