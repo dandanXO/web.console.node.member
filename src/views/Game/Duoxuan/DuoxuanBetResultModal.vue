@@ -3,6 +3,7 @@ import { computed, ref, toRef } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { tKey } from '@/utils/i18n'
+import { getErrorMessageKey } from '@/utils/error'
 import { useDuoxuanBetResult } from '@/composables'
 import { BetResultOrderStatus, type DuoxuanBetReqMsg, type DuoxuanBetRspData } from '@/types'
 import BaseModal from '@/components/BaseModal'
@@ -107,7 +108,9 @@ defineExpose({ showModal, close, addRspData })
           </template>
 
           <template v-else-if="order.status === BetResultOrderStatus.error">
-            <span class="text-txt-card-base">{{ $t(`errorCode.${order.errorCode}`) }}</span>
+            <span class="text-txt-card-base">
+              {{ $t(`errorCode.${getErrorMessageKey(order.errorCode)}`) }}
+            </span>
           </template>
 
           <template v-else>
