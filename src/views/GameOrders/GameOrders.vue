@@ -17,7 +17,7 @@ const route = useRoute()
 
 const currentPage = ref(1) // 之後要串接WS
 const pageSize = ref(20) // 之後要串接WS
-const total = ref(50) // 之後要串接WS
+const total = ref(0) // 之後要串接WS
 const activeOrderTab = ref('instantOrders')
 const spanStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
@@ -117,6 +117,16 @@ watch(activeOrderTab, (newVal: string) => {
     currentDetail.value = null
   }
 })
+
+watch(
+  () => gameStore.gameOrderPageInfo,
+  (newVal) => {
+    if (newVal) {
+      total.value = newVal.total
+    }
+  },
+  { immediate: true, deep: true },
+)
 
 onMounted(() => {
   gameStore.getGamesFromWs()
@@ -246,7 +256,7 @@ onMounted(() => {
 
     <template #footer>
       <TablePagination
-        v-if="activeOrderTab === 'instantOrders'"
+        v-if="activeOrderTab === 'instantOrders' && total > 0"
         v-model:currentPage="currentPage"
         :pageSize="pageSize"
         :totalCount="total"

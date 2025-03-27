@@ -33,6 +33,7 @@ import {
   type DuoxuanReqSlip,
   type DuoxuanBetReqMsg,
   type TiandipengBetCountType,
+  type PageInfo,
 } from '@/types'
 import { useSocketStore, useUserStore, useAppStore } from '@/stores'
 import {
@@ -175,9 +176,10 @@ export const useGameStore = defineStore('game', () => {
   // 遊戲下注明細
   const gameOrders = ref<Order<OrderDataType>[]>()
   const gameOrderTotalSummary = ref<GameOrderTotalSummary>()
-
+  const gameOrderPageInfo = ref<PageInfo>()
   // 遊戲開獎結果
   const gameResults = ref<GameResult[]>([])
+  const gameResultPageInfo = ref<PageInfo>()
 
   const gameInfoList = ref<GameInfo[]>([])
   const qiuseSelectedBetTypesSet = ref(new Set<string>())
@@ -536,12 +538,27 @@ export const useGameStore = defineStore('game', () => {
     )
   }
 
-  const updateGameOrders = (orders: Order<OrderDataType>[], summary: GameOrderTotalSummary) => {
+  const updateGameOrders = ({
+    orders,
+    summary,
+    pageInfo,
+  }: {
+    orders: Order<OrderDataType>[]
+    summary: GameOrderTotalSummary
+    pageInfo: PageInfo
+  }) => {
     gameOrders.value = orders
     gameOrderTotalSummary.value = summary
+    gameOrderPageInfo.value = pageInfo
   }
 
-  const updateGameResults = (results: GameResult[]) => {
+  const updateGameResults = ({
+    results,
+    pageInfo,
+  }: {
+    results: GameResult[]
+    pageInfo: PageInfo
+  }) => {
     const partialMockData = {
       tedanshuang: '雙',
       tedaxiao: '小',
@@ -569,6 +586,7 @@ export const useGameStore = defineStore('game', () => {
           }
         : undefined,
     }))
+    gameResultPageInfo.value = pageInfo
   }
 
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
@@ -815,10 +833,15 @@ export const useGameStore = defineStore('game', () => {
             slips: { data: Slip[] }
           }>[]
           total: GameOrderTotalSummary
+          page: PageInfo
         }>,
       ) => {
         if (data.err === ErrorCode.success) {
-          updateGameOrders(data.msg.orders, data.msg.total)
+          updateGameOrders({
+            orders: data.msg.orders,
+            summary: data.msg.total,
+            pageInfo: data.msg.page,
+          })
         }
       },
     )
@@ -852,11 +875,17 @@ export const useGameStore = defineStore('game', () => {
     })
 
     // WS: 03.01
-    socketStore.on('RSP.GET.game.spans', (data: SocketResponseData<{ spans: GameResult[] }>) => {
-      if (data.err === ErrorCode.success) {
-        updateGameResults(data.msg.spans)
-      }
-    })
+    socketStore.on(
+      'RSP.GET.game.spans',
+      (data: SocketResponseData<{ spans: GameResult[]; page: PageInfo }>) => {
+        if (data.err === ErrorCode.success) {
+          updateGameResults({
+            results: data.msg.spans,
+            pageInfo: data.msg.page,
+          })
+        }
+      },
+    )
 
     // TODO: handle 03.01 PUSH after backend ready
 
@@ -1823,8 +1852,10 @@ export const useGameStore = defineStore('game', () => {
     playControlShuangmianRenderOptionMap,
     playControlSetRenderOptionMap,
     gameOrders,
+    gameOrderPageInfo,
     gameResults,
     gameOrderTotalSummary,
+    gameResultPageInfo,
     gameInfoList,
     selectedNumbersSet,
     selectedSymbolsSet,
