@@ -552,7 +552,13 @@ export const useGameStore = defineStore('game', () => {
     gameOrderPageInfo.value = pageInfo
   }
 
-  const updateGameResults = (results: GameResult[]) => {
+  const updateGameResults = ({
+    results,
+    pageInfo,
+  }: {
+    results: GameResult[]
+    pageInfo: PageInfo
+  }) => {
     gameResults.value = results.map((data) => {
       return {
         ...data,
@@ -580,6 +586,8 @@ export const useGameStore = defineStore('game', () => {
         },
       }
     })
+
+    gameResultPageInfo.value = pageInfo
   }
 
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
