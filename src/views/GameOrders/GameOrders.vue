@@ -15,9 +15,9 @@ const gameStore = useGameStore()
 const { t } = useI18n()
 const route = useRoute()
 
-const currentPage = ref(1) // 之後要串接WS
-const pageSize = ref(20) // 之後要串接WS
-const total = ref(0) // 之後要串接WS
+const currentPage = ref(1)
+const pageSize = ref(20)
+const total = ref(0)
 const activeOrderTab = ref('instantOrders')
 const spanStatusTab = ref<SpanStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
