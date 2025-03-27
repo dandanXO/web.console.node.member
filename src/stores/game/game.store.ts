@@ -33,8 +33,9 @@ import {
   type DuoxuanReqSlip,
   type DuoxuanBetReqMsg,
   type TiandipengBetCountType,
+  type PageInfo,
 } from '@/types'
-import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
+import { useSocketStore, useUserStore, useAppStore } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
   gameTypeIdTitleMap,
@@ -119,7 +120,7 @@ export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
   const appStore = useAppStore()
-  const authStore = useAuthStore()
+  const userStore = useUserStore()
   const socketStore = useSocketStore()
 
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
@@ -129,9 +130,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<TestBetError[]>([])
-  const qiuseTestBetErrors = ref<
-    { code: number; errorInfo: { number: string; symbol: string }[] }[]
-  >([])
+  const qiuseTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
@@ -177,9 +176,10 @@ export const useGameStore = defineStore('game', () => {
   // 遊戲下注明細
   const gameOrders = ref<Order<OrderDataType>[]>()
   const gameOrderTotalSummary = ref<GameOrderTotalSummary>()
-
+  const gameOrderPageInfo = ref<PageInfo>()
   // 遊戲開獎結果
   const gameResults = ref<GameResult[]>([])
+  const gameResultPageInfo = ref<PageInfo>()
 
   const gameInfoList = ref<GameInfo[]>([])
   const qiuseSelectedBetTypesSet = ref(new Set<string>())
@@ -201,7 +201,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
-  const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
+  const isOddsGame = computed<boolean>(() => userStore.userControlMode === ControlMode.odds)
 
   const {
     currentXingpengNavId,
@@ -418,7 +418,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const setPlayControlSetRenderOptionMap = (data: StepData) => {
-    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
+    if (!userStore.userControlMode || !userStore.userControlType || !userStore.userControlGroup)
       return
 
     const playData = data.option.play[currentPlayId.value as 'TEWEI3' | 'TAIHAO']
@@ -428,7 +428,7 @@ export const useGameStore = defineStore('game', () => {
     playControlSetRenderOptionMap.value.clear()
 
     const userPlayData =
-      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+      playData[userStore.userControlMode][userStore.userControlType][userStore.userControlGroup]
         ?.set
 
     if (userPlayData) {
@@ -440,7 +440,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 更新全車、特碼，一般玩法盤面
   const setPlayControlRenderOptionMap = (data: StepData) => {
-    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
+    if (!userStore.userControlMode || !userStore.userControlType || !userStore.userControlGroup)
       return
 
     // 當前玩法的盤面資料 (全用戶組)
@@ -455,7 +455,7 @@ export const useGameStore = defineStore('game', () => {
 
     // 當前用戶組的玩法盤面資料
     const userPlayData =
-      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+      playData[userStore.userControlMode][userStore.userControlType][userStore.userControlGroup]
         .number
     if (userPlayData) {
       Object.entries(userPlayData).forEach(([key, value]) => {
@@ -469,7 +469,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 更新全車、特碼，雙面玩法盤面
   const setPlayControlShuangmianRenderOptionMap = (data: StepData) => {
-    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
+    if (!userStore.userControlMode || !userStore.userControlType || !userStore.userControlGroup)
       return
 
     const playData =
@@ -482,7 +482,7 @@ export const useGameStore = defineStore('game', () => {
     playControlShuangmianRenderOptionMap.value.clear()
 
     const userShuangmianPlayData =
-      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
+      playData[userStore.userControlMode][userStore.userControlType][userStore.userControlGroup]
         .play?.SHUANGMIAN.set
 
     if (userShuangmianPlayData) {
@@ -538,9 +538,18 @@ export const useGameStore = defineStore('game', () => {
     )
   }
 
-  const updateGameOrders = (orders: Order<OrderDataType>[], summary: GameOrderTotalSummary) => {
+  const updateGameOrders = ({
+    orders,
+    summary,
+    pageInfo,
+  }: {
+    orders: Order<OrderDataType>[]
+    summary: GameOrderTotalSummary
+    pageInfo: PageInfo
+  }) => {
     gameOrders.value = orders
     gameOrderTotalSummary.value = summary
+    gameOrderPageInfo.value = pageInfo
   }
 
   const updateGameResults = (results: GameResult[]) => {
@@ -619,18 +628,15 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const getQiuseTestBetErrors = (orders: Order[]) => {
-    const errorMap = new Map<number, { number: string; symbol: string }[]>()
+    const errorMap = new Map<number, { symbol: string }[]>()
 
     orders.forEach((order) => {
       order.slips.forEach((slip) => {
         if (slip.error) {
           const errorCode = slip.error.code
           const existingErrors = errorMap.get(errorCode) || []
-          slip.data?.data?.number &&
-            errorMap.set(errorCode, [
-              ...existingErrors,
-              { number: slip.data.data.number, symbol: slip.data.data.symbol || '' },
-            ])
+          slip.data?.data?.symbol &&
+            errorMap.set(errorCode, [...existingErrors, { symbol: slip.data.data.symbol || '' }])
         }
       })
     })
@@ -820,10 +826,15 @@ export const useGameStore = defineStore('game', () => {
             slips: { data: Slip[] }
           }>[]
           total: GameOrderTotalSummary
+          page: PageInfo
         }>,
       ) => {
         if (data.err === ErrorCode.success) {
-          updateGameOrders(data.msg.orders, data.msg.total)
+          updateGameOrders({
+            orders: data.msg.orders,
+            summary: data.msg.total,
+            pageInfo: data.msg.page,
+          })
         }
       },
     )
@@ -857,11 +868,17 @@ export const useGameStore = defineStore('game', () => {
     })
 
     // WS: 03.01
-    socketStore.on('RSP.GET.game.spans', (data: SocketResponseData<{ spans: GameResult[] }>) => {
-      if (data.err === ErrorCode.success) {
-        updateGameResults(data.msg.spans)
-      }
-    })
+    socketStore.on(
+      'RSP.GET.game.spans',
+      (data: SocketResponseData<{ spans: GameResult[]; page: PageInfo }>) => {
+        if (data.err === ErrorCode.success) {
+          updateGameResults({
+            results: data.msg.spans,
+            pageInfo: data.msg.page,
+          })
+        }
+      },
+    )
 
     // TODO: handle 03.01 PUSH after backend ready
 
@@ -1828,8 +1845,10 @@ export const useGameStore = defineStore('game', () => {
     playControlShuangmianRenderOptionMap,
     playControlSetRenderOptionMap,
     gameOrders,
+    gameOrderPageInfo,
     gameResults,
     gameOrderTotalSummary,
+    gameResultPageInfo,
     gameInfoList,
     selectedNumbersSet,
     selectedSymbolsSet,

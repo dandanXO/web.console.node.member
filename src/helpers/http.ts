@@ -6,7 +6,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios'
 
-import { useAuthStore } from '@/stores'
+import { useUserStore } from '@/stores'
 
 /**
  * 狀態代碼除了非服務管理代碼 (404, 500), 其餘皆回覆 (200);
@@ -29,11 +29,11 @@ const baseConfig: AxiosRequestConfig = {
 
 const injectToken = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
   try {
-    const authStore = useAuthStore()
+    const userStore = useUserStore()
     const isApiUrl = config.url?.startsWith('/api')
 
-    if (authStore.authToken && isApiUrl) {
-      config.headers.Authorization = `Bearer ${authStore.authToken}`
+    if (userStore.authToken && isApiUrl) {
+      config.headers.Authorization = `Bearer ${userStore.authToken}`
     }
 
     return config

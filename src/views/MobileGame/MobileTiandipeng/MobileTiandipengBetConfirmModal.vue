@@ -3,8 +3,8 @@ import { ref, computed } from 'vue'
 
 import { useGameStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { getErrorMessageKey } from '@/utils/error'
 import { MobileModal } from '@/components/MobileModal'
-
 import {
   BetResultOrderStatus,
   type TiandipengPlayId,
@@ -158,7 +158,9 @@ defineExpose({
             <span class="font-arial font-bold text-txt-base">{{ order.totalAmount }}</span>
           </template>
           <template v-else-if="order.status === BetResultOrderStatus.error">
-            <div class="text-txt-card-base">{{ $t(`errorCode.${order.errorCode}`) }}</div>
+            <div class="text-txt-card-base">
+              {{ $t(`errorCode.${getErrorMessageKey(order.errorCode)}`) }}
+            </div>
           </template>
           <template v-else>
             <div>

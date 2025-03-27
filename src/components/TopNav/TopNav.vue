@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import dayjs from 'dayjs'
 
-import { useAuthStore } from '@/stores'
+import { useUserStore, useSocketStore } from '@/stores'
 
-const authStore = useAuthStore()
+let timer: ReturnType<typeof setInterval>
 
+const currentTime = ref(dayjs().format('YYYY-MM-DD HH:mm:ss'))
+
+const announcementText = ref(
+  '樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元',
+)
+
+// TODO: fetch from WS
 const userData = ref({
   usedBetAmount: 0,
   betAmount: 997350,
@@ -20,6 +28,14 @@ const userData = ref({
   gameAllowance: 0,
   usedDeposit: 0,
   deposit: 0,
+})
+
+const userStore = useUserStore()
+const socketStore = useSocketStore()
+
+const userBalance = computed(() => {
+  // TODO: 未來新增用戶多組 wallets 時, 判別要取哪個 wallet 的邏輯
+  return userStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0
 })
 
 const userDataItems = computed(() => [
@@ -63,14 +79,36 @@ const userDataItems = computed(() => [
   },
 ])
 
-const announcementText = ref(
-  '樂刮尋寶接鈔趣！刮刮樂「海底大尋寶」頭獎300萬元、「鈔票滿天飛」頭獎200萬元',
-)
-const currentTime = ref('2024-03-03 20:09:33')
-
 const handleLogout = () => {
-  authStore.logout()
+  userStore.logout()
 }
+
+/**
+ * NOTE:
+ * 這邊選擇使用 watch 而非 onMounted 原因在於, TopNav 是在 RouterView 外層的 SFC,
+ * 不受 router navigation guard WS connection state 的判別影響, 所以必須在此自行判別 WS 連線狀態。
+ */
+watch(
+  () => socketStore.status,
+  (newStatus) => {
+    if (newStatus === 'OPEN') {
+      userStore.getUserInfoFromWs()
+    }
+  },
+  {
+    immediate: true,
+  },
+)
+
+onMounted(() => {
+  timer = setInterval(() => {
+    currentTime.value = dayjs().format('YYYY-MM-DD HH:mm:ss')
+  }, 1000)
+})
+
+onUnmounted(() => {
+  clearInterval(timer)
+})
 </script>
 
 <template>
@@ -82,13 +120,13 @@ const handleLogout = () => {
 
     <div class="flex items-center gap-[5px] font-medium">
       <img src="@/assets/images/topbar-user-icon.svg" />
-      <span class="font-normal">{{ authStore.userInfo?.username }}</span>
+      <span class="font-normal">{{ userStore.userInfo?.username }}</span>
     </div>
 
     <div class="dropdown dropdown-bottom">
       <div tabindex="0" class="flex cursor-pointer items-center gap-[5px] font-medium">
         <img src="@/assets/images/topbar-dollar-icon.svg" />
-        <span class="font-normal">45338</span>
+        <span class="font-normal">{{ userBalance }}</span>
       </div>
 
       <div
@@ -122,7 +160,7 @@ const handleLogout = () => {
     <!-- TODO: Fetch host UTC and transfer from local Date -->
     <div class="flex items-center gap-1">
       <img src="@/assets/images/clock-icon.svg" alt="Clock" />
-      <div class="font-[500]">
+      <div class="min-w-[145px] font-[500]">
         {{ currentTime }}
       </div>
     </div>

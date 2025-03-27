@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import BaseModal from '@/components/BaseModal'
 import { useGameStore } from '@/stores'
-import { betErrorMap } from '@/utils/constants'
+import { getErrorMessageKey } from '@/utils/error'
 
 const gameStore = useGameStore()
 
@@ -45,7 +45,10 @@ defineExpose({
       class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
     >
       <div class="text-txt-card-title text-[14px] font-[700]">
-        {{ betErrorMap[error.code] || $t('shuangmianDashboard.betErrorPlaceholder') }}
+        {{
+          $t(`errorCode.${getErrorMessageKey(error.code)}`) ||
+          $t('shuangmianDashboard.betErrorPlaceholder')
+        }}
       </div>
 
       <div v-if="error.errorInfo.length > 0" class="text-[14px]] flex items-center gap-[5px]">
@@ -55,7 +58,7 @@ defineExpose({
 
         <div
           v-for="(errorInfo, index) in error.errorInfo"
-          :key="errorInfo.number"
+          :key="errorInfo.symbol"
           class="font-[roboto] font-[500]"
         >
           {{ $t(`qiuse.${errorInfo.symbol}`) }}

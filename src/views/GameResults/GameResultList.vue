@@ -11,7 +11,7 @@ const props = defineProps<{
   gameFilterId: string
 }>()
 
-const gameFilterIdRef = toRef(props, 'gameFilterId')
+const gameFilterIdRef = toRef(() => props.gameFilterId)
 const { currentBallCount, gameResults, getEvenSmallClass, getOtherInfoColumnsMap } =
   useGameResults(gameFilterIdRef)
 

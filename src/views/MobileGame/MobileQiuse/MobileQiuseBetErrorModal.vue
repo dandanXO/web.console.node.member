@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { betErrorMap } from '@/utils/constants'
+import { getErrorMessageKey } from '@/utils/error'
 import { MobileModal } from '@/components/MobileModal'
 
 defineEmits<{ (e: 'close'): void }>()
@@ -44,7 +44,10 @@ defineExpose({ showModal, close })
         :key="error.code"
       >
         <div class="font-noto-sans-tc font-bold text-txt-card-tit">
-          {{ betErrorMap[error.code] || $t('mobileModal.betErrorPlaceholder') }}
+          {{
+            $t(`errorCode.${getErrorMessageKey(error.code)}`) ||
+            $t('mobileModal.betErrorPlaceholder')
+          }}
         </div>
 
         <div class="flex items-center gap-[5px] text-txt-card-base">
@@ -54,7 +57,7 @@ defineExpose({ showModal, close })
           <div class="flex flex-wrap gap-[2px]">
             <span
               v-for="(errorInfo, index) in error.errorInfo"
-              :key="errorInfo.number"
+              :key="errorInfo.symbol"
               class="pt-0.5 font-roboto font-medium"
             >
               {{ $t(`qiuse.${errorInfo.symbol}`)

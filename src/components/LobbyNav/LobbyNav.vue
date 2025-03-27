@@ -3,7 +3,7 @@ import { ref, type StyleValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
-import { useAuthStore } from '@/stores'
+import { useUserStore } from '@/stores'
 import kickOffIcon from '@/assets/images/kickoff-icon.svg'
 import reportsIcon from '@/assets/images/reports-icon.svg'
 import ledgerIcon from '@/assets/images/ledger-icon.svg'
@@ -59,7 +59,7 @@ const NAV_LINKS: NavLink[] = [
   },
 ]
 
-const authStore = useAuthStore()
+const userStore = useUserStore()
 const route = useRoute()
 
 const navLinks = ref<NavLink[]>(NAV_LINKS)
@@ -119,9 +119,9 @@ const getIconStyles = (iconUrl: string): StyleValue => {
         ref="memberPanel"
         class="flex flex-col items-end justify-center gap-[5px] text-right font-noto-sans-tc text-sm font-[700]"
       >
-        <div v-if="authStore.userInfo">
-          <span class="font-[700]">{{ authStore.userInfo.username }}</span>
-          <span class="font-[400]"> [{{ authStore.userInfo.name }}]</span>
+        <div v-if="userStore.userInfo">
+          <span class="font-[700]">{{ userStore.userInfo.username }}</span>
+          <span class="font-[400]"> [{{ userStore.userInfo.name }}]</span>
         </div>
         <div class="font-[700]">
           {{ $t('lobbyNav.totalAllowance') }}
