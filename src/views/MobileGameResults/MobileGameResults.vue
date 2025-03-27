@@ -9,7 +9,7 @@ import MobileGameResultBall from './MobileGameResultBall.vue'
 const gameStore = useGameStore()
 
 const gameFilterIdRef = toRef(gameStore, 'currentGameId')
-const { gameResults, getMobileEvenSmallClass, getOtherInfoColumnsMap } =
+const { formattedGameResults, getMobileEvenSmallClass, getGameResultColumnHeaders } =
   useGameResults(gameFilterIdRef)
 
 watch(
@@ -59,7 +59,7 @@ watch(
                 {{ $t('gameResults.openResult') }}
               </th>
               <th
-                v-for="title in getOtherInfoColumnsMap"
+                v-for="title in getGameResultColumnHeaders"
                 :key="title"
                 class="sticky top-0 z-[1] w-[63px] min-w-[63px] bg-[#646464] px-0 text-center text-[13px] font-[500]"
               >
@@ -68,7 +68,7 @@ watch(
             </tr>
           </thead>
           <tbody class="relative z-[1]">
-            <tr v-for="spanInfo in gameResults" :key="spanInfo.id">
+            <tr v-for="spanInfo in formattedGameResults" :key="spanInfo.id">
               <td
                 class="sticky left-0 z-[2] w-[92px] min-w-[92px] border-r-2 border-r-[#494949] bg-bw-800 px-[5px]"
               >

@@ -257,3 +257,26 @@ export const gameResultCountFallbackMap: Record<
     taihao: 5,
   },
 }
+
+export const DEFAULT_GAME_RESULT = {
+  general: [],
+  special: [],
+  QUANCHE_NS_OE: '',
+  QUANCHE_NS_LS: '',
+  ZHENGMA_OE: [],
+  ZHENGMA_LS: [],
+  ZHENGMA_DS_OE: [],
+  ZHENGMA_DS_LS: [],
+  TEMA_OE: [],
+  TEMA_LS: [],
+  TEMA_DS_OE: [],
+  TEMA_DS_LS: [],
+  TAIHAO: [],
+  TEWEI3: '',
+  QIUSE_GENERAL: [],
+  QIUSE_SPECIAL: [],
+  QIUSE_RGB: [],
+  SHENGXIAO_GENERAL: [],
+  SHENGXIAO_SPECIAL: [],
+  TOTAL: '',
+}

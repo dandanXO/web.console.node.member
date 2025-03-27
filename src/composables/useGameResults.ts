@@ -25,7 +25,7 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
     }
   })
 
-  const getOtherInfoColumnsMap = computed(() => {
+  const getGameResultColumnHeaders = computed(() => {
     const zhengmaCount = currentBallCount.value.general
     const taihaoCount = currentBallCount.value.taihao
 
@@ -52,7 +52,7 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
 
   const createDefaultArray = (length: number) => Array.from({ length }, () => '')
 
-  const gameResults = computed(() => {
+  const formattedGameResults = computed(() => {
     const ballCounts = gameResultCountFallbackMap[gameFilterId.value as GameTypeId]
     return gameStore.gameResults.map((gameResult) => {
       const result = gameResult.result
@@ -94,9 +94,9 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
 
   return {
     currentBallCount,
-    gameResults,
+    formattedGameResults,
     getEvenSmallClass,
     getMobileEvenSmallClass,
-    getOtherInfoColumnsMap,
+    getGameResultColumnHeaders,
   }
 }

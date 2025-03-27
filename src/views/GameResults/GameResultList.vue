@@ -12,7 +12,7 @@ const props = defineProps<{
 }>()
 
 const gameFilterIdRef = toRef(() => props.gameFilterId)
-const { currentBallCount, gameResults, getEvenSmallClass, getOtherInfoColumnsMap } =
+const { currentBallCount, formattedGameResults, getEvenSmallClass, getGameResultColumnHeaders } =
   useGameResults(gameFilterIdRef)
 
 const getLeftPosition = (index: number, offset = 0) => {
@@ -50,7 +50,7 @@ const getLeftPosition = (index: number, offset = 0) => {
             {{ $t('gameResults.tema') }}
           </th>
           <th
-            v-for="title in getOtherInfoColumnsMap"
+            v-for="title in getGameResultColumnHeaders"
             :key="title"
             class="sticky top-0 z-[0] w-[54px] max-w-[54px] bg-bw-100 px-0 text-center font-medium"
           >
@@ -58,8 +58,8 @@ const getLeftPosition = (index: number, offset = 0) => {
           </th>
         </tr>
       </thead>
-      <tbody v-if="gameResults.length > 0">
-        <tr v-for="spanInfo in gameResults" :key="spanInfo.id" class="group h-[52px]">
+      <tbody v-if="formattedGameResults.length > 0">
+        <tr v-for="spanInfo in formattedGameResults" :key="spanInfo.id" class="group h-[52px]">
           <td
             class="sticky left-0 w-[80px] bg-white py-[5px] group-hover:bg-txt-attention-lightest"
           >

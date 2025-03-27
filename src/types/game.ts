@@ -111,7 +111,7 @@ type BaseGameResultInfo = {
   special?: string[]
 }
 
-export type GameResultOtherInfo = {
+export type DetailGameResultInfo = {
   QUANCHE_NS_OE: string // UI目前無使用
   QUANCHE_NS_LS: string // UI目前無使用
   ZHENGMA_OE: string[] // 正碼單雙
@@ -136,7 +136,7 @@ export interface GameResult {
   id: string
   game_id: GameTypeId
   code: string
-  result?: BaseGameResultInfo & GameResultOtherInfo
+  result?: BaseGameResultInfo & DetailGameResultInfo
   claimed_at_1?: string
 }
 
