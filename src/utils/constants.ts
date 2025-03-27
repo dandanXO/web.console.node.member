@@ -183,23 +183,6 @@ export const temaZhengmaShuangmianPickerItems: MobileShuangmianBetItem[] = [
     color: 'blue',
   },
 ]
-export const gameHistoryDetailTitleMap = {
-  tedanshuang: 'gameResults.tedanshuang', //特單雙
-  tedaxiao: 'gameResults.tedaxiao', //特大小
-  zhengyi: 'gameResults.zhengyi', //正一
-  zhenger: 'gameResults.zhenger', //正二
-  zhengsan: 'gameResults.zhengsan', //正三
-  zhengsi: 'gameResults.zhengsi', //正四
-  zhengwu: 'gameResults.zhengwu', //正五
-  zhengliu: 'gameResults.zhengliu', //正六
-  taiyi: 'gameResults.taiyi', //台一
-  taier: 'gameResults.taier', //台二
-  taisan: 'gameResults.taisan', //台三
-  taisi: 'gameResults.taisi', //台四
-  taiwu: 'gameResults.taiwu', //台五
-  teweisan: 'gameResults.teweisan', //特尾三
-  total: 'gameResults.total', //總分
-}
 
 export const MAX_RECONNECT_ATTEMPTS = 3
 export const RECONNECT_INTERVAL = 3 * 1000
@@ -233,4 +216,44 @@ export const DUOXUAN_MAX_PENG: Record<DuoxuanPlayId, number> = {
   ['DUOXUANBUZHONG10']: 12,
   ['DUOXUANBUZHONG11']: 13, // 不確定
   ['DUOXUANBUZHONG12']: 14, // 不確定
+}
+
+export const gameResultCountFallbackMap: Record<
+  GameTypeId,
+  {
+    general: number
+    special: number
+    taihao: number
+  }
+> = {
+  LOTTOSIX: {
+    general: 6,
+    special: 1,
+    taihao: 5,
+  },
+  LOTTO649: {
+    general: 6,
+    special: 1,
+    taihao: 5,
+  },
+  LOTTO539: {
+    general: 5,
+    special: 0,
+    taihao: 4,
+  },
+  LOTTOCA5: {
+    general: 5,
+    special: 0,
+    taihao: 4,
+  },
+  LOTTO638: {
+    general: 6,
+    special: 1,
+    taihao: 5,
+  },
+  SYUANRD: {
+    general: 6,
+    special: 1,
+    taihao: 5,
+  },
 }

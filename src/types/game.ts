@@ -106,46 +106,63 @@ export interface GameInfo {
   span?: SpanInfo
 }
 
-export type DoubleResultKeys =
-  | 'zhengyi'
-  | 'zhenger'
-  | 'zhengsan'
-  | 'zhengsi'
-  | 'zhengwu'
-  | 'zhengliu'
-
-export type SingleResultKeys =
-  | 'taiyi'
-  | 'taier'
-  | 'taisan'
-  | 'taisi'
-  | 'taiwu'
-  | 'teweisan'
-  | 'total'
-
-export type TemaResultKeys = 'tedanshuang' | 'tedaxiao'
-
-type BaseResult = {
-  general: string[]
-  special: string[]
+type BaseGameResultInfo = {
+  general?: string[]
+  special?: string[]
 }
 
-type DoubleResult = {
-  [key in DoubleResultKeys]: string[]
-}
-
-type SingleResult = {
-  [key in SingleResultKeys]: string
-}
-
-type TemaResult = {
-  [key in TemaResultKeys]: string
+export type GameResultOtherInfo = {
+  QUANCHE_NS_OE: string // UI目前無使用
+  QUANCHE_NS_LS: string // UI目前無使用
+  ZHENGMA_OE: string[] // 正碼單雙
+  ZHENGMA_LS: string[] // 正碼大小
+  ZHENGMA_DS_OE: string[] // UI目前無使用
+  ZHENGMA_DS_LS: string[] // UI目前無使用
+  TEMA_OE: string[] // 特碼單雙
+  TEMA_LS: string[] // 特碼大小
+  TEMA_DS_OE: string[] // UI目前無使用
+  TEMA_DS_LS: string[] // UI目前無使用
+  TAIHAO: string[]
+  TEWEI3: string
+  TOTAL: string // 總分(未定義)
+  QIUSE_GENERAL: string[] // UI目前無使用
+  QIUSE_SPECIAL: string[] // UI目前無使用
+  QIUSE_RGB: string[] // UI目前無使用
+  SHENGXIAO_GENERAL: string[] // UI目前無使用
+  SHENGXIAO_SPECIAL: string[] // UI目前無使用
 }
 
 export interface GameResult {
   id: string
   game_id: GameTypeId
   code: string
-  result?: BaseResult & DoubleResult & SingleResult & TemaResult
+  result?: BaseGameResultInfo & GameResultOtherInfo
   claimed_at_1?: string
 }
+
+/**
+ * 開獎結果範例
+ * {
+ *   "general": ["05", "07", "15", "17", "25", "27"],
+ *   "special": ["35"],
+ *   "QUANCHE_NS_OE": "E",
+ *   "QUANCHE_NS_LS": "S",
+ *   "ZHENGMA_OE": ["O", "O", "O", "O", "O", "O"],
+ *   "ZHENGMA_LS": ["S", "S", "S", "S", "L", "L"],
+ *   "ZHENGMA_DS_OE": ["O", "O", "E", "E", "O", "O"],
+ *   "ZHENGMA_DS_LS": ["S", "L", "S", "L", "L", "L"],
+ *   "ZHENGMA_DT_LS": ["L", "L", "L", "L", "L", "L"],
+ *   "TEMA_OE": ["O"],
+ *   "TEMA_LS": ["L"],
+ *   "TEMA_DS_OE": ["E"],
+ *   "TEMA_DS_LS": ["L"],
+ *   "TEMA_DT_LS": ["L"],
+ *   "TAIHAO": ["50", "71", "51", "72", "52"],
+ *   "TEWEI3": "112",
+ *   "QIUSE_GENERAL": ["G", "R", "B", "G", "R", "B"],
+ *   "QIUSE_SPECIAL": ["G"],
+ *   "QIUSE_RGB": [],
+ *   "SHENGXIAO_GENERAL": ["NIU", "ZHU", "TU", "NIU", "SHE", "TU"],
+ *   "SHENGXIAO_SPECIAL": ["YANG"]
+ * }
+ */
