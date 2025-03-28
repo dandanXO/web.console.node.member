@@ -34,6 +34,7 @@ import {
   type DuoxuanBetReqMsg,
   type TiandipengBetCountType,
   type PageInfo,
+  type DuoxuanPlayType,
 } from '@/types'
 import { useSocketStore, useUserStore, useAppStore } from '@/stores'
 import {
@@ -1617,7 +1618,13 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
-  const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
+  const getGamePlayStep = ({
+    gameId,
+    playId,
+  }: {
+    gameId: GameTypeId
+    playId: MainPlayType | DuoxuanPlayType
+  }) => {
     // WS: 04.02
     socketStore.emit({
       action: 'REQ.GET.game.step.play',
