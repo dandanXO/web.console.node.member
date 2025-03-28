@@ -12,9 +12,9 @@ import GameResultList from './GameResultList.vue'
 const { t } = useI18n()
 const route = useRoute()
 const gameStore = useGameStore()
-const currentPage = ref(1) // 之後要串接WS
-const pageSize = ref(20) // 之後要串接WS
-const total = ref(50) // 之後要串接WS
+const currentPage = ref(1)
+const pageSize = ref(20)
+const total = ref(0)
 const orderFilterType = ref('newest')
 const gameFilterId = ref<GameTypeId>((route.params.gameId as GameTypeId) ?? 'LOTTOSIX')
 
@@ -30,11 +30,12 @@ const orderFilterList = [
 ]
 
 const handleClickFilter = () => {
-  const filterValue = {
-    pageSize: pageSize.value,
-    currentPage: currentPage.value,
-  }
-  console.log('filter event here...', filterValue)
+  // TODO: 串接期數 input 的值
+  gameStore.getGameResultsFromWs({
+    page: currentPage.value,
+    size: pageSize.value,
+    gameId: gameFilterId.value || gameStore.currentGameId,
+  })
 }
 
 const updateOrderFilter = (value: string) => {
@@ -82,6 +83,16 @@ watch(
   {
     immediate: true,
   },
+)
+
+watch(
+  () => gameStore.gameResultPageInfo,
+  (newVal) => {
+    if (newVal) {
+      total.value = newVal.total
+    }
+  },
+  { immediate: true, deep: true },
 )
 
 onMounted(() => {

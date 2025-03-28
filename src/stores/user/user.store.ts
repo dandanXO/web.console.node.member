@@ -13,6 +13,7 @@ import {
   type UserCredentials,
   type UserInfo,
   type SocketResponseData,
+  type WalletInfo,
 } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -141,6 +142,16 @@ export const useUserStore = defineStore('user', () => {
     localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
   }
 
+  const updateUserWallets = (wallets: WalletInfo[]) => {
+    if (!userInfo.value) return
+
+    userInfo.value = {
+      ...userInfo.value,
+      wallets,
+    }
+    localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(userInfo.value))
+  }
+
   const bindEvents = () => {
     socketStore.on('RSP.GET.user', (data: SocketResponseData<{ user: UserInfo }>) => {
       if (data.err === ErrorCode.success) {
@@ -148,9 +159,10 @@ export const useUserStore = defineStore('user', () => {
       }
     })
 
+    // For PUSH event, only user's wallets info in the WS PUSH message instead of the full UserInfo
     socketStore.on('PUSH.user', (data: SocketResponseData<{ user: UserInfo }>) => {
       if (data.err === ErrorCode.success) {
-        updateUserInfo(data.msg.user)
+        updateUserWallets(data.msg.user.wallets)
       }
     })
   }
