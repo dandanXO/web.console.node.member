@@ -1631,6 +1631,9 @@ export const useGameStore = defineStore('game', () => {
   }
 
   watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
+    if (newPlayId === 'DUOXUANBUZHONG_FUXUAN') {
+      getGamePlayStep({ gameId: newGameId, playId: currentDuoxuanId.value })
+    }
     getGamePlayStep({ gameId: newGameId, playId: newPlayId })
   })
 

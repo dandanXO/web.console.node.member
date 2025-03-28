@@ -16,6 +16,7 @@ export type MainPlayType =
   | 'DUOXUANZHONG_DUOZU' // 多選不中-多組(前端暫定)
   | 'EXPRESS_INPUT' // 快速輸入
   | 'GUOGUAN' // 過關
+  | DuoxuanPlayId
 
 /** 星碰玩法類型 */
 export type XingpengPlayType =
