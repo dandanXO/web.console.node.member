@@ -1,12 +1,6 @@
 import { computed, ref } from 'vue'
 import { useUserStore } from '@/stores'
-import type {
-  PlayControlRetainOption,
-  PlayControlRewardOption,
-  DuoxuanPlayType,
-  DuoxuanStepPlayData,
-  DuoxuanStepPlayDataMap,
-} from '@/types'
+import type { DuoxuanPlayType, DuoxuanStepPlayData, DuoxuanStepPlayDataMap } from '@/types'
 
 export const useDuoxuanStepPlayDataMap = () => {
   const userStore = useUserStore()
@@ -39,28 +33,18 @@ export const useDuoxuanStepPlayDataMap = () => {
     duoxuanStepPlayDataMap.value = data
   }
 
-  const getDuoxuanNumberRewardOptionMap = (number: string) => {
-    return activeDuoxuanPlays.value.reduce<{ [key in DuoxuanPlayType]?: PlayControlRewardOption }>(
-      (acc, play) => {
-        const numberData = duoxuanControlModeDataMap.value?.[play]?.number[number]
-        const hasRewardRate = numberData && 'reward_rate' in numberData
-        const rewardRate = hasRewardRate ? numberData.reward_rate : undefined
-        return { ...acc, [play]: rewardRate }
-      },
-      {},
-    )
+  const getDuoxuanNumberRewardOptionMap = (play: DuoxuanPlayType, number: string) => {
+    const numberData = duoxuanControlModeDataMap.value?.[play]?.number[number]
+    const hasRewardRate = numberData && 'reward_rate' in numberData
+    const rewardRate = hasRewardRate ? numberData.reward_rate : undefined
+    return rewardRate
   }
 
-  const getDuoxuanNumberRetainOptionMap = (number: string) => {
-    return activeDuoxuanPlays.value.reduce<{ [key in DuoxuanPlayType]?: PlayControlRetainOption }>(
-      (acc, play) => {
-        const numberData = duoxuanControlModeDataMap.value?.[play]?.number[number]
-        const hasRewardRate = numberData && 'reward_rate' in numberData
-        const rewardRate = hasRewardRate ? numberData.reward_rate : undefined
-        return { ...acc, [play]: rewardRate }
-      },
-      {},
-    )
+  const getDuoxuanNumberRetainOptionMap = (play: DuoxuanPlayType, number: string) => {
+    const numberData = duoxuanControlModeDataMap.value?.[play]?.number[number]
+    const hasRetainRate = numberData && 'retain_rate' in numberData
+    const retainRate = hasRetainRate ? numberData.retain_rate : undefined
+    return retainRate
   }
 
   const isDuoxuanNumberEnabled = (play: DuoxuanPlayType, number: string) => {

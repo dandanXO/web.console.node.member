@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import BigNumber from 'bignumber.js'
 
 import { useGameStore } from '@/stores'
 import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
@@ -15,37 +16,42 @@ const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const gameStore = useGameStore()
 
-const rewardRate = computed(() => {
-  // TODO: get from Duoxuan step data
-  return '2.19'
-})
+const rewardRateOpt = computed(() =>
+  gameStore.getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
+)
 
-const retainRate = computed(() => {
-  // TODO: get from Duoxuan step data
-  return '2.19'
-})
+const rewardRate = computed(() => rewardRateOpt.value?.base)
+
+const retainRateOpt = computed(() =>
+  gameStore.getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
+)
+
+const retainRate = computed(() => retainRateOpt.value?.base)
 
 const rateDisplayClasses = computed(() => {
-  return 'text-wave-blue'
-  // if ((isOddsGame.value && !rewardRateObj.value) || (!isOddsGame.value && !retainRateObj.value))
-  //   return ''
+  if (
+    (gameStore.isOddsGame && !rewardRateOpt.value) ||
+    (!gameStore.isOddsGame && !retainRateOpt.value)
+  )
+    return ''
 
-  // const changeBn = new BigNumber(
-  //   isOddsGame.value ? rewardRateObj.value?.change0 || '0' : retainRateObj.value?.change0 || '0',
-  // )
+  const changeBn = new BigNumber(
+    gameStore.isOddsGame
+      ? rewardRateOpt.value?.change0 || '0'
+      : retainRateOpt.value?.change0 || '0',
+  )
 
-  // return changeBn.isZero()
-  //   ? 'text-wave-blue'
-  //   : (isOddsGame.value ? !changeBn.isPositive() : changeBn.isPositive())
-  //     ? 'text-wave-red'
-  //     : 'text-wave-green'
+  return changeBn.isZero()
+    ? 'text-wave-blue'
+    : (gameStore.isOddsGame ? !changeBn.isPositive() : changeBn.isPositive())
+      ? 'text-wave-red'
+      : 'text-wave-green'
 })
 
 const isSelected = computed(() => gameStore.selectedNumbersSet.has(props.number))
 
 const isLocked = computed(() => {
-  // TODO: get from Duoxuan step data
-  return false
+  return !gameStore.isDuoxuanNumberEnabled(gameStore.currentDuoxuanId, paddedNumber.value)
 })
 
 const isWarning = computed(() => gameStore.warningNumbersSet.has(props.number))

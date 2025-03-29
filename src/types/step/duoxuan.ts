@@ -34,7 +34,7 @@ export type DuoxuanStepPlayData = {
         number: {
           [key: string]: {
             enabled: boolean
-            retain_rate: PlayControlRewardOption
+            reward_rate: PlayControlRewardOption
             summary: PlayControlSummaryOption
           }
         }
