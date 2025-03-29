@@ -20,13 +20,25 @@ const rewardRateOpt = computed(() =>
   gameStore.getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
 )
 
-const rewardRate = computed(() => rewardRateOpt.value?.base)
+const rewardRate = computed(() => {
+  if (!rewardRateOpt.value) return ''
+
+  const baseBn = new BigNumber(rewardRateOpt.value.base)
+  const changeBn = new BigNumber(rewardRateOpt.value.change0)
+  return baseBn.plus(changeBn).toString()
+})
 
 const retainRateOpt = computed(() =>
   gameStore.getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
 )
 
-const retainRate = computed(() => retainRateOpt.value?.base)
+const retainRate = computed(() => {
+  if (!retainRateOpt.value) return ''
+
+  const baseBn = new BigNumber(retainRateOpt.value.base)
+  const changeBn = new BigNumber(retainRateOpt.value.change0)
+  return baseBn.plus(changeBn).toString()
+})
 
 const rateDisplayClasses = computed(() => {
   if (
