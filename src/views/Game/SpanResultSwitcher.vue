@@ -28,6 +28,26 @@ const currentResult = computed(() => {
   return gameResultsInAscOrder.value[currentResultIndex.value]
 })
 
+const taihaoDisplay = computed(() => {
+  if (!currentResult.value) return '-'
+  const taihao = currentResult.value.result.TAIHAO
+  return taihao.filter((item) => item === '').length === 0 ? taihao.join(',') : '-'
+})
+
+const tesanDisplay = computed(() => {
+  return currentResult.value?.result?.TEWEI3 || '-'
+})
+
+const sumBigSmall = computed(() => {
+  if (!sum.value) return '-'
+  return isBigNumbers(sum.value) ? 'L' : 'S'
+})
+
+const sumOddEven = computed(() => {
+  if (!sum.value) return '-'
+  return isOddNumbers(sum.value) ? 'O' : 'E'
+})
+
 const getBallStyles = (number: number): string[] => {
   const borderColorMap = {
     red: '#FF7171',
@@ -39,20 +59,25 @@ const getBallStyles = (number: number): string[] => {
   return [`border-[${borderColorMap[ballColor]}]`, `bg-wave-${ballColor}`]
 }
 
+const parseNumbers = (items: string[]): number[] => {
+  return items.filter((item) => !isNaN(parseInt(item))).map((item) => parseInt(item))
+}
+
 const sum = computed(() => {
   if (!currentResult.value) return null
 
+  const generalNumbers = currentResult.value.result.general
+  const specialNumbers = currentResult.value.result.special
+
   if (
-    currentResult.value.result.general.filter((item) => isNaN(parseInt(item))).length ||
-    currentResult.value.result.special.filter((item) => isNaN(parseInt(item))).length
+    generalNumbers.some((item) => isNaN(parseInt(item))) ||
+    specialNumbers.some((item) => isNaN(parseInt(item)))
   ) {
     return null
   }
 
-  const currentGeneralNumbers = currentResult.value.result.general.map((item) => parseInt(item))
-  const currentSpecialNumbers = currentResult.value.result.special.map((item) => parseInt(item))
-
-  return getSumByNumbers([...currentGeneralNumbers, ...currentSpecialNumbers])
+  const allNumbers = [...parseNumbers(generalNumbers), ...parseNumbers(specialNumbers)]
+  return getSumByNumbers(allNumbers)
 })
 
 const handleClickPrevResult = () => {
@@ -64,11 +89,10 @@ const handleClickNextResult = () => {
 }
 
 const fetchGameResults = () => {
-  if (!gameStore.currentGameId) return
+  const gameId = gameStore.currentGameId
+  if (!gameId) return
 
-  gameStore.getGameResultsFromWs({
-    gameId: gameStore.currentGameId,
-  })
+  gameStore.getGameResultsFromWs({ gameId })
 }
 
 watch(
@@ -174,12 +198,12 @@ onMounted(() => {
         <b>{{ $t('gameResults.sum') }} &nbsp;</b>
         <span> {{ sum ? sum : '-' }}</span>
         <span class="text-[#707070]">/</span>
-        <span :class="sum ? getEvenSmallClass(isBigNumbers(sum) ? 'L' : 'S') : 'text-white'">{{
-          sum ? (isBigNumbers(sum) ? $t('gameResults.L') : $t('gameResults.S')) : '-'
+        <span :class="sum ? getEvenSmallClass(sumBigSmall) : 'text-white'">{{
+          sum ? (sumBigSmall === 'L' ? $t('gameResults.L') : $t('gameResults.S')) : '-'
         }}</span>
         <span class="text-[#707070]">/</span>
-        <span :class="sum ? getEvenSmallClass(isOddNumbers(sum) ? 'O' : 'E') : 'text-white'">{{
-          sum ? (isOddNumbers(sum) ? $t('gameResults.O') : $t('gameResults.E')) : '-'
+        <span :class="sum ? getEvenSmallClass(sumOddEven) : 'text-white'">{{
+          sum ? (sumOddEven === 'O' ? $t('gameResults.O') : $t('gameResults.E')) : '-'
         }}</span>
       </span>
 
@@ -187,18 +211,14 @@ onMounted(() => {
 
       <span>
         <b>{{ $t('gameResults.taihao') }} &nbsp;</b>
-        <span class="text-[#FF999E]">{{
-          currentResult?.result?.TAIHAO.filter((item) => item === '').length === 0
-            ? currentResult.result.TAIHAO?.join(',')
-            : '-'
-        }}</span>
+        <span class="text-[#FF999E]">{{ taihaoDisplay }}</span>
       </span>
 
       <span class="mx-3 h-[18px] self-stretch border-l border-[#E8E8E8] opacity-30"></span>
 
       <span>
         <b>{{ $t('gameResults.tesan') }} &nbsp;</b>
-        <span class="text-[#FF999E]">{{ currentResult?.result?.TEWEI3 || '-' }}</span>
+        <span class="text-[#FF999E]">{{ tesanDisplay }}</span>
       </span>
     </div>
   </div>
