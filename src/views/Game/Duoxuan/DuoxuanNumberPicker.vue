@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import BigNumber from 'bignumber.js'
+import { computed, toRef } from 'vue'
 
 import { useGameStore } from '@/stores'
+import { useDuoxuanRateOptions } from '@/composables'
 import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
-import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   number: number
@@ -12,59 +11,20 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const paddedNumber = computed(() => padLeadingZero(props.number, 2))
-
 const gameStore = useGameStore()
 
-const rewardRateOpt = computed(() =>
-  gameStore.getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
+const { paddedNumber, rateChange, displayRate, isDisabled } = useDuoxuanRateOptions(
+  toRef(() => props.number),
 )
-
-const rewardRate = computed(() => {
-  if (!rewardRateOpt.value) return ''
-
-  const baseBn = new BigNumber(rewardRateOpt.value.base)
-  const changeBn = new BigNumber(rewardRateOpt.value.change0)
-  return baseBn.plus(changeBn).toString()
-})
-
-const retainRateOpt = computed(() =>
-  gameStore.getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
-)
-
-const retainRate = computed(() => {
-  if (!retainRateOpt.value) return ''
-
-  const baseBn = new BigNumber(retainRateOpt.value.base)
-  const changeBn = new BigNumber(retainRateOpt.value.change0)
-  return baseBn.plus(changeBn).toString()
-})
 
 const rateDisplayClasses = computed(() => {
-  if (
-    (gameStore.isOddsGame && !rewardRateOpt.value) ||
-    (!gameStore.isOddsGame && !retainRateOpt.value)
-  )
-    return ''
-
-  const changeBn = new BigNumber(
-    gameStore.isOddsGame
-      ? rewardRateOpt.value?.change0 || '0'
-      : retainRateOpt.value?.change0 || '0',
-  )
-
-  return changeBn.isZero()
-    ? 'text-wave-blue'
-    : (gameStore.isOddsGame ? !changeBn.isPositive() : changeBn.isPositive())
-      ? 'text-wave-red'
-      : 'text-wave-green'
+  if (rateChange.value.isZero()) return 'text-wave-blue'
+  const isOddsGamePositive = gameStore.isOddsGame && !rateChange.value.isPositive()
+  const isCostGamePositive = !gameStore.isOddsGame && rateChange.value.isPositive()
+  return isOddsGamePositive || isCostGamePositive ? 'text-wave-red' : 'text-wave-green'
 })
 
 const isSelected = computed(() => gameStore.selectedNumbersSet.has(props.number))
-
-const isLocked = computed(() => {
-  return !gameStore.isDuoxuanNumberEnabled(gameStore.currentDuoxuanId, paddedNumber.value)
-})
 
 const isWarning = computed(() => gameStore.warningNumbersSet.has(props.number))
 
@@ -79,7 +39,7 @@ const color = computed<string>(() => {
 })
 
 const containerBgColor = computed(() => {
-  if (isLocked.value) {
+  if (isDisabled.value) {
     return 'bg-txt-attention-disable'
   } else if (isSelected.value) {
     return 'bg-txt-attention-light'
@@ -103,8 +63,8 @@ const handleToggleNumber = (idx: number) => {
     :class="[
       `${containerBgColor}`,
       {
-        'pointer-events-none': isLocked,
-        'hover:bg-txt-attention-normal': !isLocked,
+        'pointer-events-none': isDisabled,
+        'hover:bg-txt-attention-normal': !isDisabled,
       },
     ]"
     @click="handleToggleNumber(number)"
@@ -131,7 +91,7 @@ const handleToggleNumber = (idx: number) => {
       class="flex min-w-[148px] items-center justify-center p-1 text-[16px] font-[700]"
       :class="rateDisplayClasses"
     >
-      {{ toFixedWithoutTrailingZero(gameStore.isOddsGame ? rewardRate : retainRate, 2) }}
+      {{ displayRate }}
     </div>
   </div>
 </template>
