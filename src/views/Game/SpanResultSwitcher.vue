@@ -1,0 +1,205 @@
+<script setup lang="ts">
+import { computed, ref, onMounted, watch, toRef } from 'vue'
+
+import { useGameStore } from '@/stores'
+import { padLeadingZero } from '@/utils/numbers'
+import { useGameResults } from '@/composables/useGameResults'
+import {
+  getBallColorByNumber,
+  getZodiacByNumber,
+  getSumByNumbers,
+  isBigNumbers,
+  isOddNumbers,
+} from '@/utils/game'
+
+const gameStore = useGameStore()
+const gameFilterIdRef = toRef(() => gameStore.currentGameId)
+const { formattedGameResults, getEvenSmallClass } = useGameResults(gameFilterIdRef)
+
+const currentResultIndex = ref(0)
+
+const gameResultsInAscOrder = computed(() => {
+  return [...formattedGameResults.value].reverse()
+})
+
+const currentResult = computed(() => {
+  if (!gameResultsInAscOrder.value.length) return null
+
+  return gameResultsInAscOrder.value[currentResultIndex.value]
+})
+
+const getBallStyles = (number: number): string[] => {
+  const borderColorMap = {
+    red: '#FF7171',
+    blue: '#4A9BF9',
+    green: '#60B39F',
+  }
+
+  const ballColor = getBallColorByNumber(number) as keyof typeof borderColorMap
+  return [`border-[${borderColorMap[ballColor]}]`, `bg-wave-${ballColor}`]
+}
+
+const sum = computed(() => {
+  if (!currentResult.value) return null
+
+  if (
+    currentResult.value.result.general.filter((item) => isNaN(parseInt(item))).length ||
+    currentResult.value.result.special.filter((item) => isNaN(parseInt(item))).length
+  ) {
+    return null
+  }
+
+  const currentGeneralNumbers = currentResult.value.result.general.map((item) => parseInt(item))
+  const currentSpecialNumbers = currentResult.value.result.special.map((item) => parseInt(item))
+
+  return getSumByNumbers([...currentGeneralNumbers, ...currentSpecialNumbers])
+})
+
+const handleClickPrevResult = () => {
+  currentResultIndex.value = currentResultIndex.value - 1
+}
+
+const handleClickNextResult = () => {
+  currentResultIndex.value = currentResultIndex.value + 1
+}
+
+const fetchGameResults = () => {
+  if (!gameStore.currentGameId) return
+
+  gameStore.getGameResultsFromWs({
+    gameId: gameStore.currentGameId,
+  })
+}
+
+watch(
+  () => gameStore.currentGameId,
+  () => fetchGameResults(),
+  {
+    immediate: true,
+  },
+)
+
+onMounted(() => {
+  fetchGameResults()
+})
+</script>
+
+<template>
+  <div
+    v-if="gameResultsInAscOrder.length"
+    class="w-[370px] rounded-[8px] border-[1px] border-[#494949] bg-[#282828] font-[arial] text-white"
+  >
+    <div
+      class="flex h-6 items-center justify-between bg-gradient-to-b from-[#282828] to-[#191919] px-3 py-1 text-[12px] font-semibold"
+    >
+      <img
+        v-if="currentResultIndex > 0"
+        @click="handleClickPrevResult"
+        src="@/assets/images/mobile/arrow-left-active-icon.svg"
+      />
+      <img v-else src="@/assets/images/mobile/arrow-left-icon.svg" />
+
+      <div class="flex flex-row font-[700]">
+        {{ $t(`games.${gameStore.currentGameId}`)?.substring(0, 2) }}
+        <div class="mx-0.5 font-[700] text-[#FDFFAB]">
+          {{ currentResult?.code }}
+        </div>
+        {{ $t('playNav.span') }}
+      </div>
+
+      <img
+        v-if="currentResultIndex < gameResultsInAscOrder.length - 1"
+        @click="handleClickNextResult"
+        src="@/assets/images/mobile/arrow-right-active-icon.svg"
+      />
+      <img v-else src="@/assets/images/mobile/arrow-right-icon.svg" />
+    </div>
+    <div class="flex items-center gap-[10px] px-4 py-3 font-arial-black">
+      <div v-for="number in currentResult?.result?.general" :key="number" class="flex items-center">
+        <template v-if="number">
+          <div
+            :class="[
+              'flex h-[25px] w-[25px] items-center justify-center rounded-full border px-[1px] py-[3px] text-[16px] font-[900]',
+              getBallStyles(parseInt(number)),
+            ]"
+          >
+            {{ padLeadingZero(number, 2) }}
+          </div>
+          <div class="ml-1 text-[11px]">
+            {{ $t(`zodiac.${getZodiacByNumber(parseInt(number))}`) }}
+          </div>
+        </template>
+        <template v-else>
+          <div
+            class="mx-2 flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+          >
+            <img
+              class="h-[18px] w-[18px]"
+              src="@/assets/images/question-mark-icon.svg"
+              alt="question-mark"
+            />
+          </div>
+        </template>
+      </div>
+      <div class="h-6 self-stretch border-l border-[#E8E8E8] opacity-30"></div>
+      <div v-for="number in currentResult?.result?.special" :key="number" class="flex items-center">
+        <template v-if="number">
+          <div
+            :class="[
+              'flex h-[25px] w-[25px] items-center justify-center rounded-full border px-[1px] py-[3px] text-[16px] font-[900]',
+              getBallStyles(parseInt(number)),
+            ]"
+          >
+            {{ padLeadingZero(number, 2) }}
+          </div>
+          <div class="ml-1 text-[11px] text-[#FF999E]">
+            {{ $t(`zodiac.${getZodiacByNumber(parseInt(number))}`) }}
+          </div>
+        </template>
+        <template v-else>
+          <div
+            class="ml-1 flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+          >
+            <img
+              class="h-[18px] w-[18px]"
+              src="@/assets/images/question-mark-icon.svg"
+              alt="question-mark"
+            />
+          </div>
+        </template>
+      </div>
+    </div>
+    <div class="mb-1 text-center text-[12px]">
+      <span class="inline-flex gap-1">
+        <b>{{ $t('gameResults.sum') }} &nbsp;</b>
+        <span> {{ sum ? sum : '-' }}</span>
+        <span class="text-[#707070]">/</span>
+        <span :class="sum ? getEvenSmallClass(isBigNumbers(sum) ? 'L' : 'S') : 'text-white'">{{
+          sum ? (isBigNumbers(sum) ? $t('gameResults.L') : $t('gameResults.S')) : '-'
+        }}</span>
+        <span class="text-[#707070]">/</span>
+        <span :class="sum ? getEvenSmallClass(isOddNumbers(sum) ? 'O' : 'E') : 'text-white'">{{
+          sum ? (isOddNumbers(sum) ? $t('gameResults.O') : $t('gameResults.E')) : '-'
+        }}</span>
+      </span>
+
+      <span class="mx-3 h-[18px] self-stretch border-l border-[#E8E8E8] opacity-30"></span>
+
+      <span>
+        <b>{{ $t('gameResults.taihao') }} &nbsp;</b>
+        <span class="text-[#FF999E]">{{
+          currentResult?.result?.TAIHAO.filter((item) => item === '').length === 0
+            ? currentResult.result.TAIHAO?.join(',')
+            : '-'
+        }}</span>
+      </span>
+
+      <span class="mx-3 h-[18px] self-stretch border-l border-[#E8E8E8] opacity-30"></span>
+
+      <span>
+        <b>{{ $t('gameResults.tesan') }} &nbsp;</b>
+        <span class="text-[#FF999E]">{{ currentResult?.result?.TEWEI3 || '-' }}</span>
+      </span>
+    </div>
+  </div>
+</template>
