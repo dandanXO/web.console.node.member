@@ -25,17 +25,28 @@ const gameResultsInAscOrder = computed(() => {
 const currentResult = computed(() => {
   if (!gameResultsInAscOrder.value.length) return null
 
+  // for display UI
+  // return {
+  //   ...gameResultsInAscOrder.value[currentResultIndex.value],
+  //   result: {
+  //     ...gameResultsInAscOrder.value[currentResultIndex.value].result,
+  //     special: ['08'],
+  //     general: ['03', '02', '35', '24', '48', '25'],
+  //     TAIHAO: ['01', '02', '03', '04'],
+  //     TEWEI3: '718',
+  //   },
+  // }
   return gameResultsInAscOrder.value[currentResultIndex.value]
 })
 
 const taihaoDisplay = computed(() => {
   if (!currentResult.value) return '-'
   const taihao = currentResult.value.result.TAIHAO
-  return taihao.filter((item) => item === '').length === 0 ? taihao.join(',') : '-'
+  return taihao.filter((item) => item === '').length === 0 ? taihao.join(',') : '?'
 })
 
 const tesanDisplay = computed(() => {
-  return currentResult.value?.result?.TEWEI3 || '-'
+  return currentResult.value?.result?.TEWEI3 || '?'
 })
 
 const sumBigSmall = computed(() => {
@@ -111,10 +122,10 @@ onMounted(() => {
 <template>
   <div
     v-if="gameResultsInAscOrder.length"
-    class="w-[370px] rounded-[8px] border-[1px] border-[#494949] bg-[#282828] font-[arial] text-white"
+    class="min-w-[370px] rounded-[8px] border-[1px] border-[#494949] bg-[#282828] font-[arial] text-white"
   >
     <div
-      class="flex h-6 items-center justify-between bg-gradient-to-b from-[#282828] to-[#191919] px-3 py-1 text-[12px] font-semibold"
+      class="flex h-6 items-center justify-between bg-gradient-to-b from-[#282828] to-[#191919] px-[7px] py-1 text-[12px] font-semibold"
     >
       <img
         v-if="currentResultIndex > 0"
@@ -138,24 +149,24 @@ onMounted(() => {
       />
       <img v-else src="@/assets/images/mobile/arrow-right-icon.svg" />
     </div>
-    <div class="flex items-center gap-[10px] px-4 py-3 font-arial-black">
+    <div class="flex items-center gap-[10px] px-[17px] py-3 font-arial-black">
       <div v-for="number in currentResult?.result?.general" :key="number" class="flex items-center">
         <template v-if="number">
           <div
             :class="[
-              'flex h-[25px] w-[25px] items-center justify-center rounded-full border px-[1px] py-[3px] text-[16px] font-[900]',
+              'flex h-[24px] w-[24px] items-center justify-center rounded-full border text-[16px] font-[900]',
               getBallStyles(parseInt(number)),
             ]"
           >
             {{ padLeadingZero(number, 2) }}
           </div>
-          <div class="ml-1 text-[11px]">
+          <div class="ml-[3px] text-[11px]">
             {{ $t(`zodiac.${getZodiacByNumber(parseInt(number))}`) }}
           </div>
         </template>
         <template v-else>
           <div
-            class="mx-2 flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
+            class="mr-[14px] flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
           >
             <img
               class="h-[18px] w-[18px]"
@@ -170,20 +181,18 @@ onMounted(() => {
         <template v-if="number">
           <div
             :class="[
-              'flex h-[25px] w-[25px] items-center justify-center rounded-full border px-[1px] py-[3px] text-[16px] font-[900]',
+              'flex h-[24px] w-[24px] items-center justify-center rounded-full border text-[16px] font-[900]',
               getBallStyles(parseInt(number)),
             ]"
           >
             {{ padLeadingZero(number, 2) }}
           </div>
-          <div class="ml-1 text-[11px] text-[#FF999E]">
+          <div class="ml-[3px] text-[11px] text-[#FF999E]">
             {{ $t(`zodiac.${getZodiacByNumber(parseInt(number))}`) }}
           </div>
         </template>
         <template v-else>
-          <div
-            class="ml-1 flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600"
-          >
+          <div class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-bw-600">
             <img
               class="h-[18px] w-[18px]"
               src="@/assets/images/question-mark-icon.svg"
@@ -193,32 +202,41 @@ onMounted(() => {
         </template>
       </div>
     </div>
-    <div class="mb-1 text-center text-[12px]">
+    <div class="mb-1 text-center font-noto-sans-tc text-[12px]">
       <span class="inline-flex gap-1">
         <b>{{ $t('gameResults.sum') }} &nbsp;</b>
-        <span> {{ sum ? sum : '-' }}</span>
-        <span class="text-[#707070]">/</span>
-        <span :class="sum ? getEvenSmallClass(sumBigSmall) : 'text-white'">{{
-          sum ? (sumBigSmall === 'L' ? $t('gameResults.L') : $t('gameResults.S')) : '-'
-        }}</span>
-        <span class="text-[#707070]">/</span>
-        <span :class="sum ? getEvenSmallClass(sumOddEven) : 'text-white'">{{
-          sum ? (sumOddEven === 'O' ? $t('gameResults.O') : $t('gameResults.E')) : '-'
-        }}</span>
+        <template v-if="sum">
+          <span> {{ sum }}</span>
+          <span class="text-[#707070]">/</span>
+          <span :class="getEvenSmallClass(sumBigSmall)">{{
+            sumBigSmall === 'L' ? $t('gameResults.L') : $t('gameResults.S')
+          }}</span>
+          <span class="text-[#707070]">/</span>
+          <span :class="getEvenSmallClass(sumOddEven)">{{
+            sumOddEven === 'O' ? $t('gameResults.O') : $t('gameResults.E')
+          }}</span>
+        </template>
+        <template v-else>
+          <span>?</span>
+        </template>
       </span>
 
       <span class="mx-3 h-[18px] self-stretch border-l border-[#E8E8E8] opacity-30"></span>
 
       <span>
         <b>{{ $t('gameResults.taihao') }} &nbsp;</b>
-        <span class="text-[#FF999E]">{{ taihaoDisplay }}</span>
+        <span :class="taihaoDisplay === '?' ? 'text-white' : 'text-[#FF999E]'">{{
+          taihaoDisplay
+        }}</span>
       </span>
 
       <span class="mx-3 h-[18px] self-stretch border-l border-[#E8E8E8] opacity-30"></span>
 
       <span>
         <b>{{ $t('gameResults.tesan') }} &nbsp;</b>
-        <span class="text-[#FF999E]">{{ tesanDisplay }}</span>
+        <span :class="tesanDisplay === '?' ? 'text-white' : 'text-[#FF999E]'">{{
+          tesanDisplay
+        }}</span>
       </span>
     </div>
   </div>
