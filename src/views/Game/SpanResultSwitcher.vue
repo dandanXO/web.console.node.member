@@ -60,18 +60,18 @@ const sumOddEven = computed(() => {
 })
 
 const getBallStyles = (number: number): string[] => {
-  const borderColorMap = {
-    red: '#FF7171',
-    blue: '#4A9BF9',
-    green: '#60B39F',
+  const styleMap = {
+    red: ['border-[#FF7171]', 'bg-wave-red'],
+    blue: ['border-[#4A9BF9]', 'bg-wave-blue'],
+    green: ['border-[#60B39F]', 'bg-wave-green'],
   }
 
-  const ballColor = getBallColorByNumber(number) as keyof typeof borderColorMap
-  return [`border-[${borderColorMap[ballColor]}]`, `bg-wave-${ballColor}`]
+  const ballColor = getBallColorByNumber(number) as keyof typeof styleMap
+  return styleMap[ballColor]
 }
 
 const parseNumbers = (items: string[]): number[] => {
-  return items.filter((item) => !isNaN(parseInt(item))).map((item) => parseInt(item))
+  return items.map((item) => parseInt(item)).filter((item) => !isNaN(item))
 }
 
 const sum = computed(() => {
@@ -128,11 +128,11 @@ onMounted(() => {
       class="flex h-6 items-center justify-between bg-gradient-to-b from-[#282828] to-[#191919] px-[7px] py-1 text-[12px] font-semibold"
     >
       <img
-        v-if="currentResultIndex > 0"
+        v-show="currentResultIndex > 0"
         @click="handleClickPrevResult"
         src="@/assets/images/mobile/arrow-left-active-icon.svg"
       />
-      <img v-else src="@/assets/images/mobile/arrow-left-icon.svg" />
+      <img v-show="currentResultIndex === 0" src="@/assets/images/mobile/arrow-left-icon.svg" />
 
       <div class="flex flex-row font-[700]">
         {{ $t(`games.${gameStore.currentGameId}`)?.substring(0, 2) }}
@@ -143,11 +143,14 @@ onMounted(() => {
       </div>
 
       <img
-        v-if="currentResultIndex < gameResultsInAscOrder.length - 1"
+        v-show="currentResultIndex < gameResultsInAscOrder.length - 1"
         @click="handleClickNextResult"
         src="@/assets/images/mobile/arrow-right-active-icon.svg"
       />
-      <img v-else src="@/assets/images/mobile/arrow-right-icon.svg" />
+      <img
+        v-show="currentResultIndex === gameResultsInAscOrder.length - 1"
+        src="@/assets/images/mobile/arrow-right-icon.svg"
+      />
     </div>
     <div class="flex items-center gap-[10px] px-[17px] py-3 font-arial-black">
       <div v-for="number in currentResult?.result?.general" :key="number" class="flex items-center">
