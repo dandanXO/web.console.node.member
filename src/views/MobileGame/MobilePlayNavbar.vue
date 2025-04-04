@@ -27,7 +27,7 @@ const handleTogglePlaysModal = () => {
         v-for="playType in appStore.mobilePlayNavList"
         :key="playType.id"
         role="tab"
-        class="tab bg-gradient-to-b from-[#1010101a] to-[#ffec875e] px-3"
+        class="tab h-[100%] bg-gradient-to-b from-[#1010101a] to-[#ffec875e] px-3"
         :class="getTabClass(playType.id)"
         @click="gameStore.currentPlayId = playType.id"
       >
@@ -36,7 +36,7 @@ const handleTogglePlaysModal = () => {
     </div>
     <div
       @click="handleTogglePlaysModal"
-      class="absolute right-0 top-0 flex h-[100%] items-center justify-center bg-[#6E6E6E] px-[10px] font-noto-sans-tc text-[15px] text-white"
+      class="absolute right-0 top-0 flex h-[40px] items-center justify-center bg-[#6E6E6E] px-[10px] font-noto-sans-tc text-[15px] text-white"
     >
       {{ $t('playNav.other') }}
       <img class="ml-[3px] h-[14px] w-[14px]" src="@/assets/images/expand-icon.svg" />
