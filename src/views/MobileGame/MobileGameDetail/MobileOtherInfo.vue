@@ -36,11 +36,11 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
         </div>
         /
         <div class="ml-1 mr-1 text-[#83B4FF]">
-          {{ t(`gameResults.${isBig ? 'big' : 'small'}`) }}
+          {{ t(`gameResults.${isBig ? 'L' : 'S'}`) }}
         </div>
         /
         <div class="ml-1 text-txt-attention-normal">
-          {{ t(`gameResults.${isOdd ? 'odd' : 'even'}`) }}
+          {{ t(`gameResults.${isOdd ? 'O' : 'E'}`) }}
         </div>
       </div>
       <div class="mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
