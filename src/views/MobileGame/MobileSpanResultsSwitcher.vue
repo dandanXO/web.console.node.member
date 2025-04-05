@@ -106,6 +106,7 @@ const currentResult = computed(() => dataSource[currentIndex.value])
     <div
       class="relative flex w-full items-center justify-center bg-[#282828] transition-all duration-500 ease-in-out"
       :class="isDetailOpen ? 'min-h-[102px] pb-[5px] pt-[10px]' : 'min-h-[35px]'"
+      @click="isDetailOpen = !isDetailOpen"
     >
       <div class="flex w-full flex-col items-center justify-center">
         <MobileGameBalls :result="currentResult.result" :is-detail-open="isDetailOpen" />
@@ -113,7 +114,6 @@ const currentResult = computed(() => dataSource[currentIndex.value])
         <div
           class="absolute right-[10px] flex h-[14px] w-[14px] items-center justify-center rounded-full bg-[#6e6e6e]"
           :class="isDetailOpen ? 'bottom-[7px]' : 'top-1/4'"
-          @click="isDetailOpen = !isDetailOpen"
         >
           <img
             src="@/assets/images/mobile/arrow-close.svg"

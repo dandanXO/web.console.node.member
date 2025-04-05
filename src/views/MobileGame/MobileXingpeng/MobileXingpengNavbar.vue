@@ -19,7 +19,7 @@ const expressPickerShow = computed(() => {
     <a
       v-if="!gameStore.isZhupengLike || !gameStore.hasCurrentPillar"
       role="tab"
-      class="tab h-[29px] w-full justify-between gap-[3px] bg-black/25 pl-3 pr-1 font-noto-sans-tc text-[15px] font-bold text-bw-200"
+      class="tab h-[40px] w-full justify-between gap-[3px] bg-black/25 pl-3 pr-1 font-noto-sans-tc text-[15px] font-bold text-bw-200"
       @click="$emit('openSubPlayPickerModal')"
     >
       <span>
@@ -47,7 +47,7 @@ const expressPickerShow = computed(() => {
     <a
       v-if="gameStore.isLianpeng || gameStore.hasCurrentPillar"
       role="tab"
-      class="tab h-[29px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
+      class="tab h-[40px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'flex-1': gameStore.hasCurrentPillar,
         'min-w-[100px]': gameStore.isLianpeng,

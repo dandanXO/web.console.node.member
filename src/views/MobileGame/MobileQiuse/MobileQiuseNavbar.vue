@@ -51,7 +51,7 @@ const betTypeNumberLabelClass = (color: QiuseNavId, isActive: boolean) => {
   <div role="tablist" class="mobile-quanche-nav tabs flex bg-[#494949] px-0 py-0">
     <a
       role="tab"
-      class="tab h-[29px] w-1/4 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
+      class="tab h-[40px] w-1/4 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="[
         {
           'tab-active !text-white': navId === tabId,

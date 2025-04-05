@@ -43,7 +43,7 @@ const tabs = [
   >
     <a
       role="tab"
-      class="tab h-[29px] gap-[3px] font-noto-sans-tc text-[15px] font-medium text-bw-200"
+      class="tab h-[40px] gap-[3px] font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           navId === tab.id,
