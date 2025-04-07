@@ -16,7 +16,7 @@
     "build-only:develop": "vite build --mode develop",
     "build-only:staging": "vite build --mode staging",
     "build-only:release": "vite build --mode release",
-    "type-check": "vue-tsc --build --force",
+    "type-check": "vue-tsc --build",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "format": "prettier --write src/",
     "postinstall": "simple-git-hooks"
