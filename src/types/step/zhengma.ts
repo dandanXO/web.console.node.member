@@ -1,5 +1,5 @@
-import type { PlayControlCommonOption } from './common'
 import type { ControlMode, ControlType, ControlUserGroup } from '../user'
+import type { PlayControlCommonOption } from './common'
 
 export interface ZhengmaStepPlaySerialData<T> {
   [key: string]: {

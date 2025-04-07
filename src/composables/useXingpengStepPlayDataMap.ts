@@ -50,9 +50,9 @@ export const useXingpengStepPlayDataMap = () => {
     return xingpengPlays.reduce<{ [key in XingpengPlayType]?: PlayControlRetainOption }>(
       (acc, play) => {
         const numberData = xingpengControlModeDataMap.value?.[play]?.number[number]
-        const hasRewardRate = numberData && 'reward_rate' in numberData
-        const rewardRate = hasRewardRate ? numberData.reward_rate : undefined
-        return { ...acc, [play]: rewardRate }
+        const hasRetainRate = numberData && 'retain_rate' in numberData
+        const retainRate = hasRetainRate ? numberData.retain_rate : undefined
+        return { ...acc, [play]: retainRate }
       },
       {},
     )

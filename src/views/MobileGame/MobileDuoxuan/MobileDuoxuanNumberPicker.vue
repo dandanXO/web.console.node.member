@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 
 import { useGameStore } from '@/stores'
+import { useDuoxuanRateOptions } from '@/composables'
 import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
-import { useNumberRateObject } from '@/composables'
+
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
@@ -14,7 +15,9 @@ const props = defineProps<Props>()
 
 const gameStore = useGameStore()
 
-const { paddedNumber } = useNumberRateObject(computed(() => props.number))
+const { paddedNumber, rateChange, displayRate, isDisabled } = useDuoxuanRateOptions(
+  toRef(() => props.number),
+)
 
 const isSelected = computed<boolean>(() => {
   if (gameStore.isDuoxuanDuozu) {
@@ -24,22 +27,15 @@ const isSelected = computed<boolean>(() => {
   }
 })
 
+// TODO:
 const isLocked = computed<boolean>(() => {
   return false
 })
 
-const isDisabled = computed<boolean>(() => {
-  if (gameStore.isDuoxuanDuozu) {
-    const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
-    const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
-    return hasPillarIndex && !isPillarNumber
-  }
-
+// TODO:
+const isMarked = computed(() => {
   return false
 })
-
-// TODO: 從後端取得被特殊標記的球號
-const isMarked = computed(() => props.number === 2)
 
 const ballBgColor = computed<string>(() => {
   if (qiuseSets.red.has(props.number)) {
@@ -69,8 +65,15 @@ const ballClass = computed(() => {
   ]
 })
 
+const rateColorClass = computed(() => {
+  if (rateChange.value.isZero()) return 'text-wave-blue'
+  const isOddsGamePositive = gameStore.isOddsGame && !rateChange.value.isPositive()
+  const isCostGamePositive = !gameStore.isOddsGame && rateChange.value.isPositive()
+  return isOddsGamePositive || isCostGamePositive ? 'text-wave-red' : 'text-wave-green'
+})
+
 const rateClass = computed(() => {
-  return ['text-wave-blue', { '!bg-txt-attention-disable ': isDisabled.value }]
+  return [rateColorClass.value, { '!bg-txt-attention-disable ': isDisabled.value }]
 })
 
 const handleToggleNumber = (idx: number) => {
@@ -89,7 +92,7 @@ const handleToggleNumber = (idx: number) => {
 
 <template>
   <MobileNumberPicker
-    :rate="'76.4'"
+    :rate="displayRate"
     :locked="isLocked"
     :marked="isMarked"
     :number="paddedNumber"

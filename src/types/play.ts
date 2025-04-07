@@ -102,7 +102,7 @@ export type DuoxuanBuzhongPlayType =
   | 'DUOXUANBUZHONG11' // 多選不中十一
   | 'DUOXUANBUZHONG12' // 多選不中十二
 
-export type DuoxuanPlayId = DuoxuanZhongPlayType | DuoxuanBuzhongPlayType
+export type DuoxuanPlayType = DuoxuanZhongPlayType | DuoxuanBuzhongPlayType
 
 export type ShuangmianPlayType =
   | 'QUANCHE_SHUANGMIAN' // 全車雙面
@@ -115,7 +115,7 @@ export type PeibiPlayType =
   | 'TEMA_PEIBI' // 特碼配比包牌
 
 export type DetailPlayType =
-  | Partial<MainPlayType>
+  | MainPlayType
   | ShuangmianPlayType
   | PeibiPlayType
   | XingpengPlayType

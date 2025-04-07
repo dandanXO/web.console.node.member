@@ -34,6 +34,7 @@ import {
   type DuoxuanBetReqMsg,
   type TiandipengBetCountType,
   type PageInfo,
+  type DuoxuanPlayType,
 } from '@/types'
 import { useSocketStore, useUserStore, useAppStore } from '@/stores'
 import {
@@ -61,6 +62,7 @@ import {
   useTiandipengBetAmounts,
   useTiandipengStepPlayDataMap,
   useDuoxuanBetAmounts,
+  useDuoxuanStepPlayDataMap,
 } from '@/composables'
 import {
   getLianpengCount,
@@ -261,6 +263,13 @@ export const useGameStore = defineStore('game', () => {
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
   } = useTiandipengStepPlayDataMap()
+
+  const {
+    setDuoxuanStepPlayDataMap,
+    getDuoxuanNumberRewardOptionMap,
+    getDuoxuanNumberRetainOptionMap,
+    isDuoxuanNumberEnabled,
+  } = useDuoxuanStepPlayDataMap()
 
   const {
     getQiuseOddsObject,
@@ -809,6 +818,8 @@ export const useGameStore = defineStore('game', () => {
       setXingpengStepPlayDataMap(step.data.option.play)
     } else if (step.play_id === 'TIANDIPENG' && step.data.option.play) {
       setTiandipengStepPlayDataMap(step.data.option.play)
+    } else if (step.play_id.startsWith('DUOXUAN') && step.data.option.play) {
+      setDuoxuanStepPlayDataMap(step.data.option.play)
     } else {
       setPlayControlRenderOptionMap(step.data)
       setPlayControlShuangmianRenderOptionMap(step.data)
@@ -1617,7 +1628,13 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
-  const getGamePlayStep = ({ gameId, playId }: { gameId: GameTypeId; playId: MainPlayType }) => {
+  const getGamePlayStep = ({
+    gameId,
+    playId,
+  }: {
+    gameId: GameTypeId
+    playId: MainPlayType | DuoxuanPlayType
+  }) => {
     // WS: 04.02
     socketStore.emit({
       action: 'REQ.GET.game.step.play',
@@ -1630,9 +1647,15 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
-    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
-  })
+  watch(
+    [currentGameId, currentPlayId, currentDuoxuanId],
+    ([newGameId, newPlayId, newDuoxuanId]) => {
+      if (newPlayId === 'DUOXUANBUZHONG_FUXUAN') {
+        getGamePlayStep({ gameId: newGameId, playId: newDuoxuanId })
+      }
+      getGamePlayStep({ gameId: newGameId, playId: newPlayId })
+    },
+  )
 
   const getOrdersFromWs = ({
     page = 1,
@@ -1947,6 +1970,10 @@ export const useGameStore = defineStore('game', () => {
     getTiandipengNumberRewardOptionMap,
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
+    setDuoxuanStepPlayDataMap,
+    getDuoxuanNumberRewardOptionMap,
+    getDuoxuanNumberRetainOptionMap,
+    isDuoxuanNumberEnabled,
     getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
