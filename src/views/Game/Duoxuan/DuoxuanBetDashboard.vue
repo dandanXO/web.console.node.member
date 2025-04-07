@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, ref, onMounted, watch } from 'vue'
+import { ref, onMounted } from 'vue'
 
 import { useIsComponentActive } from '@/composables'
 import { useGameStore, useSocketStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
-import { getLianpengCount } from '@/utils/peng'
 import { padLeadingZero } from '@/utils/numbers'
-import { DUOXUAN_MAX_PENG } from '@/utils/constants'
+import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 
 import BetActions from '@/components/BetActions'
@@ -23,12 +22,6 @@ const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betReqMsg = ref<DuoxuanBetReqMsg>()
-
-const pengCount = computed(() => {
-  const total = gameStore.selectedNumbersSet.size
-  const selection = parseInt(gameStore.currentDuoxuanId.slice(2))
-  return getLianpengCount(total, selection)
-})
 
 const handleTestConfirmBet = () => {
   betReqMsg.value = gameStore.postCurrentDuoxuanBetsToWs({ isTest: true })
@@ -64,14 +57,6 @@ const bindEvents = () => {
   })
 }
 
-watch(
-  () => gameStore.currentDuoxuanId,
-  () => {
-    gameStore.resetNumberPickers()
-  },
-  { immediate: true },
-)
-
 onMounted(() => {
   bindEvents()
 })
@@ -93,7 +78,7 @@ onMounted(() => {
       >
         {{
           $t('duoxuanBetDashboard.onceMaxNumberSelection', {
-            count: DUOXUAN_MAX_PENG[gameStore.currentDuoxuanId],
+            count: DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId],
           })
         }}
       </div>
@@ -121,7 +106,7 @@ onMounted(() => {
       <div>
         <span class="font-bold">{{ $t('duoxuanBetDashboard.pengCount') }}</span>
         <span class="mx-1 text-txt-base">|</span>
-        <span class="mr-1 font-bold text-main-400">{{ pengCount }}</span>
+        <span class="mr-1 font-bold text-main-400">{{ gameStore.duoxuanBetCount }}</span>
         <span class="font-bold">{{ $t('duoxuanBetDashboard.peng') }}</span>
       </div>
     </div>

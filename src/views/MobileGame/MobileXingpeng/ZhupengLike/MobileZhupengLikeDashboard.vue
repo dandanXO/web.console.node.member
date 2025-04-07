@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import BigNumber from 'bignumber.js'
 import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, ref, watch } from 'vue'
 
@@ -54,6 +55,16 @@ const activeBetTypes = computed<XingpengBetCountType[]>(() => {
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
   return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+})
+
+const amount = computed(() => {
+  const total = activeBetTypes.value.reduce((total, betType) => {
+    const pengCount = gameStore.activeXingpengBetCounts[betType] ?? 0
+    const amount = gameStore.xingpengAmountBetsMap.get(betType) ?? 0
+    const calc = new BigNumber(amount).times(pengCount)
+    return total.plus(calc)
+  }, new BigNumber(0))
+  return total.toString()
 })
 
 const pickerWrapperClass = computed(() => {
@@ -233,9 +244,8 @@ onMounted(() => {
     </template>
   </MobileBetBottomSheet>
 
-  <!-- TODO: count, amount 需要計算 -->
   <MobileBetBottomModal
-    :amount="0"
+    :amount="amount"
     :open="betBottomModalOpen"
     :count="activeBetTypes.length"
     @clear="clearBetBottomModal()"

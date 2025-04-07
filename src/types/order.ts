@@ -23,6 +23,7 @@ export interface Slip {
     amount?: string // 現金版 Cash game
     symbol?: string
     data?: {
+      set?: string[]
       sets: string[][]
       number?: string
       serial?: string

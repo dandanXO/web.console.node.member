@@ -189,7 +189,29 @@ export const RECONNECT_INTERVAL = 2 * 1000
 export const PING_INTERVAL = 15 * 1000
 export const PONG_TIMEOUT = 3 * 1000
 
+/** 多選玩法最少的球數才能計算碰數 */
+export const DUOXUAN_MIN_NUMS: Record<DuoxuanPlayId, number> = {
+  ['DUOXUANZHONG05']: 5,
+  ['DUOXUANZHONG06']: 6,
+  ['DUOXUANZHONG07']: 7,
+  ['DUOXUANZHONG08']: 8,
+  ['DUOXUANZHONG09']: 9,
+  ['DUOXUANZHONG10']: 10,
+  ['DUOXUANZHONG11']: 11,
+  ['DUOXUANZHONG12']: 12,
+  ['DUOXUANBUZHONG05']: 5,
+  ['DUOXUANBUZHONG06']: 6,
+  ['DUOXUANBUZHONG07']: 7,
+  ['DUOXUANBUZHONG08']: 8,
+  ['DUOXUANBUZHONG09']: 9,
+  ['DUOXUANBUZHONG10']: 10,
+  ['DUOXUANBUZHONG11']: 11,
+  ['DUOXUANBUZHONG12']: 12,
+}
+
 /**
+ * 多選玩法最多球數
+ *
  * 競品顯示：
  * 五不中最多8球
  * 六不中最多8球
@@ -199,7 +221,7 @@ export const PONG_TIMEOUT = 3 * 1000
  * 十不中最多12球
  * 十一不中、十二不中未出現在競品畫面上
  */
-export const DUOXUAN_MAX_PENG: Record<DuoxuanPlayId, number> = {
+export const DUOXUAN_MAX_NUMS: Record<DuoxuanPlayId, number> = {
   ['DUOXUANZHONG05']: 8,
   ['DUOXUANZHONG06']: 8,
   ['DUOXUANZHONG07']: 9,

@@ -49,6 +49,12 @@ const summaryPotentialWin = computed(() => {
   )
 })
 
+const isSameSlipAmount = (order: Order<OrderDataType<any>>) => {
+  const hasSets = order.data?.slips[0]?.data.sets?.length
+  const hasSet = order.data?.slips[0]?.data.set?.length
+  return hasSets || hasSet
+}
+
 const observer = new IntersectionObserver(
   (entries) => {
     const target = entries[0]
@@ -305,10 +311,7 @@ const getOrderStatusText = (status: number) => {
                     <MobileSlipsContent :order="order" />
 
                     <!-- 碰類玩法顯示 下注金額*注數 -->
-                    <div
-                      v-if="order.data?.slips[0]?.data.sets?.length"
-                      class="pt-[5px] font-medium"
-                    >
+                    <div v-if="isSameSlipAmount(order)" class="pt-[5px] font-medium">
                       <span>$</span>
                       <span>{{ order.data?.slips[0].data.amount ?? '-' }}</span>
                       <span class="mx-0.5">X</span>

@@ -11,7 +11,7 @@ const props = defineProps<Props>()
 const reqSlip = computed(() => props.order.data?.slips[0])
 </script>
 <template>
-  <div class="flex items-center gap-1 font-medium text-wave-blue">
+  <div class="flex items-center font-medium text-wave-blue">
     {{ reqSlip?.data.sets[0].join(', ') }}
   </div>
 </template>

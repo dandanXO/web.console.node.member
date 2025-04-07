@@ -481,6 +481,8 @@
   "duoxuanBetDashboard": {
     "fuxuanBet": "複選投注",
     "onceMaxNumberSelection": "一次最多選擇{count}個號碼",
+    "onceMaxSelection": "一次最多選擇",
+    "ofNumbers": "個號碼",
     "ballCount": "球數",
     "ball": "球",
     "pengCount": "碰數",

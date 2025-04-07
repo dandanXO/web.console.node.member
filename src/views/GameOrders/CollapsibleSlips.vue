@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, markRaw, type Component } from 'vue'
+import { computed, markRaw } from 'vue'
 import type { Order, OrderDataType } from '@/types'
 
 import {
@@ -9,6 +9,7 @@ import {
   LianpengSlipsContent,
   LianzhupengSlipsContent,
   ZhupengSlipsContent,
+  DuoxuanFuxuanSlipsContent,
 } from './SlipsContent'
 
 interface Props {
@@ -17,37 +18,38 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const SlipsContentComponentMap: Partial<Record<string, Component>> = {
-  QIUSE: markRaw(QiuseSlipsContent),
-  // Shuangmian
-  QUANCHE_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
-  TEMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
-  ZHENGMA_SHUANGMIAN: markRaw(ShuangmianSlipsContent),
-  // Lianpeng
-  XINGPENG2_LIANPENG: markRaw(LianpengSlipsContent),
-  XINGPENG3_LIANPENG: markRaw(LianpengSlipsContent),
-  XINGPENG4_LIANPENG: markRaw(LianpengSlipsContent),
-  XINGPENG5_LIANPENG: markRaw(LianpengSlipsContent),
-  TIANDIPENG2_LIANPENG: markRaw(LianpengSlipsContent),
-  TIANDIPENG3_LIANPENG: markRaw(LianpengSlipsContent),
-  TIANDIPENG4_LIANPENG: markRaw(LianpengSlipsContent),
-  // Zhupeng
-  XINGPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
-  XINGPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
-  XINGPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
-  XINGPENG5_ZHUPENG: markRaw(ZhupengSlipsContent),
-  TIANDIPENG2_ZHUPENG: markRaw(ZhupengSlipsContent),
-  TIANDIPENG3_ZHUPENG: markRaw(ZhupengSlipsContent),
-  TIANDIPENG4_ZHUPENG: markRaw(ZhupengSlipsContent),
-  // Lianzhupeng
-  XINGPENG3_LIANZHUPENG: markRaw(LianzhupengSlipsContent),
-}
-
 const playId = computed(() => props.order.data!.play_id)
 
-const currentComponent = computed(
-  () => SlipsContentComponentMap[playId.value] ?? markRaw(DefaultSlipsContent),
-)
+const currentComponent = computed(() => {
+  switch (true) {
+    case playId.value === 'QIUSE':
+      return markRaw(QiuseSlipsContent)
+
+    case playId.value.startsWith('DUOXUAN'):
+      return markRaw(DuoxuanFuxuanSlipsContent)
+
+    case playId.value.endsWith('_SHUANGMIAN'):
+      return markRaw(ShuangmianSlipsContent)
+
+    case playId.value.endsWith('_LIANPENG'):
+      return markRaw(LianpengSlipsContent)
+
+    case playId.value.endsWith('_ZHUPENG'):
+      return markRaw(ZhupengSlipsContent)
+
+    case playId.value.endsWith('_LIANZHUPENG'):
+      return markRaw(LianzhupengSlipsContent)
+
+    default:
+      return markRaw(DefaultSlipsContent)
+  }
+})
+
+const isSameSlipAmount = computed(() => {
+  const hasSets = props.order.data?.slips[0]?.data.sets?.length
+  const hasSet = props.order.data?.slips[0]?.data.set?.length
+  return hasSets || hasSet
+})
 </script>
 
 <template>
@@ -55,8 +57,9 @@ const currentComponent = computed(
     <component :is="currentComponent" :order="order" />
 
     <!-- 碰類玩法顯示 下注金額*注數 -->
-    <div v-if="order.data?.slips[0]?.data.sets?.length" class="font-bold">
+    <div v-if="isSameSlipAmount" class="font-bold">
       <span class="text-txt-base">$</span>
+      <!-- 每注的下注金額都相同 -->
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
       <span class="mx-0.5 text-txt-base">X</span>
       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
