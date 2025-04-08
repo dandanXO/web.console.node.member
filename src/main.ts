@@ -1,9 +1,10 @@
-import { createApp } from 'vue'
+import { createApp, h } from 'vue'
 import { createPinia } from 'pinia'
 import Toast, { type PluginOptions, POSITION } from 'vue-toastification'
 
 import App from './App.vue'
 import router from './router'
+import toastCloseIcon from './assets/images/toast-close-icon.svg'
 
 /**
  * Global CSS & 3rd party libraries CSS
@@ -27,7 +28,7 @@ const toastOptions: PluginOptions = {
   position: POSITION.TOP_CENTER, // global default position
   timeout: 2000, // global default timeout
   hideProgressBar: true,
-  closeButton: false,
+  closeButton: h('img', { src: toastCloseIcon }),
   icon: false,
 }
 app.use(Toast, toastOptions)
