@@ -854,5 +854,11 @@
     "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_NUMBER_DISABLED": "下注相關異常：多選中一 十選：號碼已停用（封號）",
     "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_BET_AMOUNT_NOT_IN_RANGE": "下注相關異常：多選中一 十選：號碼下注金額超出系統限額範圍",
     "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_NUMBER_REPEATED": "下注相關異常：多選中一 十選：號碼已重複"
+  },
+  "reconnectModal": {
+    "title": "斷線提示",
+    "reconnecting": "目前與伺服器重新連線中⋯⋯",
+    "disconnected": "目前與伺服器斷線",
+    "confirm": "確認"
   }
 }

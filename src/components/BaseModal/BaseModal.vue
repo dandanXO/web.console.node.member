@@ -12,10 +12,12 @@ interface Props {
   showCloseButton?: boolean
   showConfirmButton?: boolean
   showCancelButton?: boolean
+  disableBackdrop?: boolean
 }
 withDefaults(defineProps<Props>(), {
   showConfirmButton: true,
   showCancelButton: true,
+  disableBackdrop: false,
 })
 
 const dialogRef = ref<HTMLDialogElement | null>(null)
@@ -82,7 +84,7 @@ defineExpose({
         </button>
       </div>
     </div>
-    <form method="dialog" class="modal-backdrop">
+    <form v-if="!disableBackdrop" method="dialog" class="modal-backdrop">
       <button class="cursor-default" @click="emit('onCloseModal')">Close</button>
     </form>
   </dialog>

@@ -106,6 +106,8 @@ export const useUserStore = defineStore('user', () => {
           localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
           gameStore.resetPlayId()
+
+          console.log('New login auth token init WS') // FIXME: Temp debug purpose, remove later  (SL-672)
           socketStore.connect()
           router.push({ name: 'lobby' })
         }
@@ -122,6 +124,7 @@ export const useUserStore = defineStore('user', () => {
     authToken.value = ''
     localStorage.removeItem(localStorageKeys.userInfo)
     localStorage.removeItem(localStorageKeys.authToken)
+    socketStore.disconnect()
     router.push({ name: 'login' })
   }
 
@@ -169,9 +172,6 @@ export const useUserStore = defineStore('user', () => {
 
   onMounted(() => {
     bindEvents()
-
-    // 若本地已有 authToken, 直接初始化 ws
-    authToken.value && socketStore.connect()
   })
 
   return {

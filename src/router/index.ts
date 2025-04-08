@@ -167,6 +167,7 @@ router.beforeEach(async (to) => {
       ])
     } catch (error) {
       userStore.logout()
+      console.log('Logout due to connection timeout.') // FIXME: Temp debug purpose, remove later. (SL-672)
     }
   }
 

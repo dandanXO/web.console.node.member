@@ -24,14 +24,25 @@ export const useSocketStore = defineStore('socket', () => {
     status,
     data: wsData,
     send,
-    close: disconnect,
+    close,
   } = useWebSocket(socketUrl, {
     immediate: false, // 需要等待 userStore.authToken 有值才進行連線
     autoConnect: false, // 於登入時主動連線
+    onDisconnected: () => {
+      // NOTE: 需要監測是否 show console (token = null)
+      console.log('WS disconnected') // FIXME: Temp debug purpose, remove later  (SL-672)
+    },
+    onError: (ws, event) => {
+      isConnected.value = false
+      console.log('WS error', event) // FIXME: Temp debug purpose, remove later  (SL-672)
+    },
     autoReconnect: {
       retries: MAX_RECONNECT_ATTEMPTS,
       delay: RECONNECT_INTERVAL,
-      onFailed: () => userStore.logout(),
+      onFailed: () => {
+        isConnected.value = false
+        console.log('WS reconnect maximum retry times reached.') // FIXME: Temp debug purpose, remove later  (SL-672)
+      },
     },
     heartbeat: {
       message: JSON.stringify({
@@ -84,7 +95,24 @@ export const useSocketStore = defineStore('socket', () => {
   })
 
   const waitForWsConnection = () => {
+    if (status.value === 'CLOSED' && userStore.authToken) {
+      console.log('waitForWsConnection, re-connect using token:', userStore.authToken) // FIXME: Temp debug purpose, remove later  (SL-672)
+      connect()
+    } else {
+      console.log('waitForWsConnection, status:', status.value)
+      console.log('waitForWsConnection, token:', userStore.authToken)
+    }
+
     return new Promise((res) => on('CONNECTED', res))
+  }
+
+  const disconnect = () => {
+    if (status.value === 'OPEN' || status.value === 'CONNECTING') {
+      console.log('Active disconnect while', status.value) // FIXME: Temp debug purpose, remove later  (SL-672)
+      close()
+    }
+
+    isConnected.value = false
   }
 
   return {

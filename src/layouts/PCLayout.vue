@@ -3,6 +3,7 @@ import TopNav from '@/components/TopNav'
 import BaseFooter from '@/components/BaseFooter'
 import LoadingBlock from '@/components/LoadingBlock'
 import { useSocketStore } from '@/stores'
+import WsReconnectModal from '@/components/WsReconnectModal'
 
 const socketStore = useSocketStore()
 </script>
@@ -17,4 +18,5 @@ const socketStore = useSocketStore()
     <RouterView name="pc" />
   </template>
   <BaseFooter v-show="!$route.meta.hideFooter" />
+  <WsReconnectModal />
 </template>
