@@ -15,6 +15,7 @@ import {
 export const useSocketStore = defineStore('socket', () => {
   const events = ref<Events>(new Events())
   const isConnected = ref<boolean>(false)
+  const reconnectCount = ref(0)
 
   const userStore = useUserStore()
 
@@ -28,6 +29,9 @@ export const useSocketStore = defineStore('socket', () => {
   } = useWebSocket(socketUrl, {
     immediate: false, // 需要等待 userStore.authToken 有值才進行連線
     autoConnect: false, // 於登入時主動連線
+    onConnected: () => {
+      console.log('WS connected') // FIXME: Temp debug purpose, remove later  (SL-672)
+    },
     onDisconnected: () => {
       // NOTE: 需要監測是否 show console (token = null)
       console.log('WS disconnected') // FIXME: Temp debug purpose, remove later  (SL-672)
@@ -37,7 +41,17 @@ export const useSocketStore = defineStore('socket', () => {
       console.log('WS error', event) // FIXME: Temp debug purpose, remove later  (SL-672)
     },
     autoReconnect: {
-      retries: MAX_RECONNECT_ATTEMPTS,
+      retries: (retired: number) => {
+        console.log('WS reconnect retired:', retired)
+        console.log('WS reconnect reconnectCount:', reconnectCount.value)
+        reconnectCount.value++
+
+        if (reconnectCount.value > MAX_RECONNECT_ATTEMPTS) {
+          return false
+        }
+
+        return true
+      },
       delay: RECONNECT_INTERVAL,
       onFailed: () => {
         isConnected.value = false
@@ -86,6 +100,7 @@ export const useSocketStore = defineStore('socket', () => {
 
       if (action === 'CONNECTED') {
         isConnected.value = true
+        reconnectCount.value = 0
       }
 
       events.value.emit(action, data)
