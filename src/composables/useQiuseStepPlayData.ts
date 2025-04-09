@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import BigNumber from 'bignumber.js'
-import { useUserStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 import {
   QiuseColors,
   QiuseTypes,
@@ -12,15 +12,15 @@ import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useQiuseStepPlayData = () => {
-  const userStore = useUserStore()
+  const authStore = useAuthStore()
   const qiuseStepPlayData = ref<QiuseStepPlayData>()
 
   const qiuseControlModeData = computed(() => {
     const [data, mode, type, group] = [
       qiuseStepPlayData.value,
-      userStore.userControlMode,
-      userStore.userControlType,
-      userStore.userControlGroup,
+      authStore.userControlMode,
+      authStore.userControlType,
+      authStore.userControlGroup,
     ]
 
     if (!data || !mode || !type || !group) return undefined

@@ -1,9 +1,9 @@
 import { computed, ref } from 'vue'
-import { useUserStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 import type { DuoxuanPlayType, DuoxuanStepPlayData, DuoxuanStepPlayDataMap } from '@/types'
 
 export const useDuoxuanStepPlayDataMap = () => {
-  const userStore = useUserStore()
+  const authStore = useAuthStore()
 
   const duoxuanStepPlayDataMap = ref<DuoxuanStepPlayDataMap>()
 
@@ -15,9 +15,9 @@ export const useDuoxuanStepPlayDataMap = () => {
 
   const duoxuanControlModeDataMap = computed(() => {
     const [mode, type, group] = [
-      userStore.userControlMode,
-      userStore.userControlType,
-      userStore.userControlGroup,
+      authStore.userControlMode,
+      authStore.userControlType,
+      authStore.userControlGroup,
     ]
 
     if (!mode || !type || !group) return undefined

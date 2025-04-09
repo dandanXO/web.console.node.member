@@ -4,7 +4,7 @@ import { useWebSocket } from '@vueuse/core'
 
 import type { SocketRequestMsg, SocketResponseMsg, SocketResponseData } from '@/types'
 import Events from '@/utils/events'
-import { useUserStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 import {
   MAX_RECONNECT_ATTEMPTS,
   RECONNECT_INTERVAL,
@@ -17,10 +17,10 @@ export const useSocketStore = defineStore('socket', () => {
   const isConnected = ref<boolean>(false)
   const reconnectCount = ref(0)
 
-  const userStore = useUserStore()
+  const authStore = useAuthStore()
 
   const socketUrl = computed(
-    () => `${import.meta.env.VITE_WS_HOST}?token=${userStore.authToken}&reconnect=${Date.now()}`,
+    () => `${import.meta.env.VITE_WS_HOST}?token=${authStore.authToken}&reconnect=${Date.now()}`,
   )
 
   const isReconnectFailed = computed(() => reconnectCount.value > MAX_RECONNECT_ATTEMPTS)
@@ -32,7 +32,7 @@ export const useSocketStore = defineStore('socket', () => {
     send,
     close,
   } = useWebSocket(socketUrl, {
-    immediate: false, // 需要等待 userStore.authToken 有值才進行連線
+    immediate: false, // 需要等待 authStore.authToken 有值才進行連線
     autoConnect: false, // 於登入時主動連線
     onConnected: () => {
       console.log('WS connected') // FIXME: Temp debug purpose, remove later  (SL-672)
@@ -120,12 +120,12 @@ export const useSocketStore = defineStore('socket', () => {
   })
 
   const waitForWsConnection = () => {
-    if (status.value === 'CLOSED' && userStore.authToken) {
-      console.log('waitForWsConnection, re-connect using token:', userStore.authToken) // FIXME: Temp debug purpose, remove later  (SL-672)
+    if (status.value === 'CLOSED' && authStore.authToken) {
+      console.log('waitForWsConnection, re-connect using token:', authStore.authToken) // FIXME: Temp debug purpose, remove later  (SL-672)
       connect()
     } else {
       console.log('waitForWsConnection, status:', status.value)
-      console.log('waitForWsConnection, token:', userStore.authToken)
+      console.log('waitForWsConnection, token:', authStore.authToken)
     }
 
     return new Promise((res) => on('CONNECTED', res))

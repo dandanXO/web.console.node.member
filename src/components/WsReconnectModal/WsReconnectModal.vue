@@ -3,18 +3,18 @@ import { ref, watchEffect } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute } from 'vue-router'
 
-import { useSocketStore, useUserStore } from '@/stores'
+import { useSocketStore, useAuthStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
 
 const modalRef = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const socketStore = useSocketStore()
-const userStore = useUserStore()
+const authStore = useAuthStore()
 const { status, isReconnectFailed } = storeToRefs(socketStore)
 const route = useRoute()
 
 const handleLogout = () => {
-  userStore.logout()
+  authStore.logout()
   modalRef.value?.close()
 }
 
