@@ -19,7 +19,12 @@ export const useSocketStore = defineStore('socket', () => {
 
   const userStore = useUserStore()
 
-  const socketUrl = computed(() => `${import.meta.env.VITE_WS_HOST}?token=${userStore.authToken}`)
+  const socketUrl = computed(
+    () => `${import.meta.env.VITE_WS_HOST}?token=${userStore.authToken}&reconnect=${Date.now()}`,
+  )
+
+  const isReconnectFailed = computed(() => reconnectCount.value > MAX_RECONNECT_ATTEMPTS)
+
   const {
     open: connect,
     status,
@@ -41,16 +46,21 @@ export const useSocketStore = defineStore('socket', () => {
       console.log('WS error', event) // FIXME: Temp debug purpose, remove later  (SL-672)
     },
     autoReconnect: {
+      /**
+       * 不使用 useWebSocket 內建的 retries: number 設定，而是改用 retries: Function 並自行計算重連次數，原因如下：
+       *
+       * 當發生以下情況時：
+       * 1. 前端重連成功
+       * 2. 後端主動斷開連接
+       *
+       * useWebSocket 會將此視為新的連接嘗試，重置重連計數器，這可能導致無限重連的問題。
+       * 因此，我們需要在前端自行維護 reconnectCount 計數器，以確保重連次數的正確控制。
+       */
       retries: (retired: number) => {
         console.log('WS reconnect retired:', retired)
-        console.log('WS reconnect reconnectCount:', reconnectCount.value)
+        console.log('WS reconnect reconnectCount:', reconnectCount.value, status.value)
         reconnectCount.value++
-
-        if (reconnectCount.value > MAX_RECONNECT_ATTEMPTS) {
-          return false
-        }
-
-        return true
+        return !isReconnectFailed.value
       },
       delay: RECONNECT_INTERVAL,
       onFailed: () => {
@@ -133,6 +143,7 @@ export const useSocketStore = defineStore('socket', () => {
   return {
     status,
     isConnected,
+    isReconnectFailed,
     connect,
     disconnect,
     emit,

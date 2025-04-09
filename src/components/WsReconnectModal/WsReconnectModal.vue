@@ -10,7 +10,7 @@ const modalRef = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const socketStore = useSocketStore()
 const userStore = useUserStore()
-const { status } = storeToRefs(socketStore)
+const { status, isReconnectFailed } = storeToRefs(socketStore)
 const route = useRoute()
 
 const handleLogout = () => {
@@ -39,7 +39,7 @@ watchEffect(() => {
     model-class="w-[500px] max-w-[initial]"
     :confirm-button-text="$t('reconnectModal.confirm')"
     :show-cancel-button="false"
-    :show-confirm-button="status === 'CLOSED'"
+    :show-confirm-button="status === 'CLOSED' && isReconnectFailed"
     :disable-backdrop="true"
     @on-confirm-modal="handleLogout()"
   >
@@ -55,10 +55,13 @@ watchEffect(() => {
     </template>
 
     <div class="flex min-h-[80px] items-center justify-center text-txt-card-tit">
-      <div v-show="status === 'CONNECTING'" class="font-[700]">
+      <div
+        v-show="status === 'CONNECTING' || (status === 'CLOSED' && !isReconnectFailed)"
+        class="font-[700]"
+      >
         {{ $t('reconnectModal.reconnecting') }}
       </div>
-      <div v-show="status === 'CLOSED'" class="font-[700]">
+      <div v-show="status === 'CLOSED' && isReconnectFailed" class="font-[700]">
         {{ $t('reconnectModal.disconnected') }}
       </div>
     </div>
