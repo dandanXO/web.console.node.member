@@ -3,12 +3,12 @@ import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
 import dayjs from 'dayjs'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useUserStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import SwitchLang from '@/assets/images/mobile/switch-lang.svg'
 import SwitchMobile from '@/assets/images/mobile/switch-mobile.svg'
 import Logout from '@/assets/images/mobile/mobile-logout.svg'
 
-const userStore = useUserStore()
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 const route = useRoute()
 const router = useRouter()
@@ -31,7 +31,7 @@ const hideDrawer = () => {
 
 const handleLogout = () => {
   hideDrawer()
-  userStore.logout()
+  authStore.logout()
 }
 
 const handleClickMenu = (item: MenuItem) => {
@@ -137,7 +137,7 @@ onUnmounted(() => {
       </div>
 
       <div
-        v-if="userStore.userInfo"
+        v-if="authStore.userInfo"
         class="flex flex-col items-center border-b border-b-[#646464] bg-bw-800 px-[15px] py-[10px]"
       >
         <div class="mb-[8px] flex w-full items-center justify-center">
@@ -147,8 +147,8 @@ onUnmounted(() => {
           />
         </div>
         <div class="mb-[10px] h-[40px]">
-          <div class="mt-2 text-sm font-bold text-main-400">{{ userStore.userInfo.username }}</div>
-          <div class="text-sm text-[#D2D2D2]">[{{ userStore.userInfo.name }}]</div>
+          <div class="mt-2 text-sm font-bold text-main-400">{{ authStore.userInfo.username }}</div>
+          <div class="text-sm text-[#D2D2D2]">[{{ authStore.userInfo.name }}]</div>
         </div>
 
         <div class="mt-2 flex w-full text-sm">

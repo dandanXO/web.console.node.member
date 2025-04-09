@@ -1,18 +1,18 @@
 import { computed, ref } from 'vue'
-import { useUserStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 import type { ZhengmaStepPlayData } from '@/types'
 
 export const useZhengmaStepPlayData = () => {
-  const userStore = useUserStore()
+  const authStore = useAuthStore()
 
   const zhengmaStepPlayData = ref<ZhengmaStepPlayData>()
 
   const zhengmaControlModeData = computed(() => {
     const [data, mode, type, group] = [
       zhengmaStepPlayData.value,
-      userStore.userControlMode,
-      userStore.userControlType,
-      userStore.userControlGroup,
+      authStore.userControlMode,
+      authStore.userControlType,
+      authStore.userControlGroup,
     ]
 
     if (!data || !mode || !type || !group) return undefined

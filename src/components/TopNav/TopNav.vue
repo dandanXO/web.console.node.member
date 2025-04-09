@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import dayjs from 'dayjs'
 
-import { useUserStore, useSocketStore } from '@/stores'
+import { useAuthStore, useSocketStore } from '@/stores'
 
 let timer: ReturnType<typeof setInterval>
 
@@ -30,12 +30,12 @@ const userData = ref({
   deposit: 0,
 })
 
-const userStore = useUserStore()
+const authStore = useAuthStore()
 const socketStore = useSocketStore()
 
 const userBalance = computed(() => {
   // TODO: 未來新增用戶多組 wallets 時, 判別要取哪個 wallet 的邏輯
-  return userStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0
+  return authStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0
 })
 
 const userDataItems = computed(() => [
@@ -80,7 +80,7 @@ const userDataItems = computed(() => [
 ])
 
 const handleLogout = () => {
-  userStore.logout()
+  authStore.logout()
 }
 
 /**
@@ -92,7 +92,7 @@ watch(
   () => socketStore.status,
   (newStatus) => {
     if (newStatus === 'OPEN') {
-      userStore.getUserInfoFromWs()
+      authStore.getUserInfoFromWs()
     }
   },
   {
@@ -120,7 +120,7 @@ onUnmounted(() => {
 
     <div class="flex items-center gap-[5px] font-medium">
       <img src="@/assets/images/topbar-user-icon.svg" />
-      <span class="font-normal">{{ userStore.userInfo?.username }}</span>
+      <span class="font-normal">{{ authStore.userInfo?.username }}</span>
     </div>
 
     <div class="dropdown dropdown-bottom">

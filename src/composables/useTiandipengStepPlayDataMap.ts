@@ -1,5 +1,5 @@
 import { computed, ref } from 'vue'
-import { useUserStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 import { tiandipengPlays } from '@/utils/constants'
 import type {
   PlayControlRetainOption,
@@ -10,15 +10,15 @@ import type {
 } from '@/types'
 
 export const useTiandipengStepPlayDataMap = () => {
-  const userStore = useUserStore()
+  const authStore = useAuthStore()
 
   const tiandipengStepPlayDataMap = ref<TiandipengStepPlayDataMap>()
 
   const tiandipengControlModeDataMap = computed(() => {
     const [mode, type, group] = [
-      userStore.userControlMode,
-      userStore.userControlType,
-      userStore.userControlGroup,
+      authStore.userControlMode,
+      authStore.userControlType,
+      authStore.userControlGroup,
     ]
 
     if (!mode || !type || !group) return undefined

@@ -5,7 +5,7 @@ import { useForm } from 'vee-validate'
 import { object, string } from 'yup'
 import { toTypedSchema } from '@vee-validate/yup'
 
-import { useUserStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 
 const validationSchema = toTypedSchema(
   object({
@@ -20,11 +20,11 @@ const [username, usernameAttrs] = defineField('username')
 const [password, passwordAttrs] = defineField('password')
 
 const router = useRouter()
-const userStore = useUserStore()
+const authStore = useAuthStore()
 
 // Redirect to lobby if already login
 onMounted(() => {
-  if (userStore.isLogin) {
+  if (authStore.isLogin) {
     router.push({ name: 'lobby' })
   }
 })
@@ -32,7 +32,7 @@ onMounted(() => {
 // handleSubmit automatically prevent the default submission of the form
 const handleLogin = handleSubmit(
   (values) => {
-    userStore.login({
+    authStore.login({
       username: values.username,
       password: values.password,
     })

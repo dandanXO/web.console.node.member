@@ -36,7 +36,7 @@ import {
   type PageInfo,
   type DuoxuanPlayType,
 } from '@/types'
-import { useSocketStore, useUserStore, useAppStore } from '@/stores'
+import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
   DUOXUAN_MIN_NUMS,
@@ -124,7 +124,7 @@ export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
   const appStore = useAppStore()
-  const userStore = useUserStore()
+  const authStore = useAuthStore()
   const socketStore = useSocketStore()
 
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
@@ -205,7 +205,7 @@ export const useGameStore = defineStore('game', () => {
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
 
-  const isOddsGame = computed<boolean>(() => userStore.userControlMode === ControlMode.odds)
+  const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
 
   const {
     currentXingpengNavId,
@@ -448,7 +448,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const setPlayControlSetRenderOptionMap = (data: StepData) => {
-    if (!userStore.userControlMode || !userStore.userControlType || !userStore.userControlGroup)
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
     const playData = data.option.play[currentPlayId.value as 'TEWEI3' | 'TAIHAO']
@@ -458,7 +458,7 @@ export const useGameStore = defineStore('game', () => {
     playControlSetRenderOptionMap.value.clear()
 
     const userPlayData =
-      playData[userStore.userControlMode][userStore.userControlType][userStore.userControlGroup]
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
         ?.set
 
     if (userPlayData) {
@@ -470,7 +470,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 更新全車、特碼，一般玩法盤面
   const setPlayControlRenderOptionMap = (data: StepData) => {
-    if (!userStore.userControlMode || !userStore.userControlType || !userStore.userControlGroup)
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
     // 當前玩法的盤面資料 (全用戶組)
@@ -485,7 +485,7 @@ export const useGameStore = defineStore('game', () => {
 
     // 當前用戶組的玩法盤面資料
     const userPlayData =
-      playData[userStore.userControlMode][userStore.userControlType][userStore.userControlGroup]
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
         .number
     if (userPlayData) {
       Object.entries(userPlayData).forEach(([key, value]) => {
@@ -499,7 +499,7 @@ export const useGameStore = defineStore('game', () => {
 
   // 更新全車、特碼，雙面玩法盤面
   const setPlayControlShuangmianRenderOptionMap = (data: StepData) => {
-    if (!userStore.userControlMode || !userStore.userControlType || !userStore.userControlGroup)
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
       return
 
     const playData =
@@ -512,7 +512,7 @@ export const useGameStore = defineStore('game', () => {
     playControlShuangmianRenderOptionMap.value.clear()
 
     const userShuangmianPlayData =
-      playData[userStore.userControlMode][userStore.userControlType][userStore.userControlGroup]
+      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
         .play?.SHUANGMIAN.set
 
     if (userShuangmianPlayData) {

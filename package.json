@@ -6,12 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
+    "build:local": "run-p type-check \"build-only:local {@}\" --",
     "build:testing": "run-p type-check \"build-only:testing {@}\" --",
     "build:develop": "run-p type-check \"build-only:develop {@}\" --",
     "build:staging": "run-p type-check \"build-only:staging {@}\" --",
     "build:release": "run-p type-check \"build-only:release {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
+    "build-only:local": "vite build --mode local",
     "build-only:testing": "vite build --mode testing",
     "build-only:develop": "vite build --mode develop",
     "build-only:staging": "vite build --mode staging",
@@ -57,10 +59,11 @@
     "sass": "^1.72.0",
     "simple-git-hooks": "^2.11.1",
     "tailwindcss": "^3.4.1",
-    "typescript": "~5.3.0",
+    "typescript": "^5.8.2",
     "vite": "^5.0.11",
+    "vite-plugin-checker": "^0.9.1",
     "vite-plugin-vue-devtools": "^7.6.7",
-    "vue-tsc": "^1.8.27"
+    "vue-tsc": "^2.0.11"
   },
   "lint-staged": {
     "*.{css,html,json,md,yaml}": [
