@@ -22,6 +22,7 @@ const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betReqMsg = ref<DuoxuanBetReqMsg>()
+const showConfirmLoading = ref(false)
 
 const handleTestConfirmBet = () => {
   betReqMsg.value = gameStore.postCurrentDuoxuanBetsToWs({ isTest: true })
@@ -29,6 +30,7 @@ const handleTestConfirmBet = () => {
 }
 
 const handleConfirmBet = () => {
+  showConfirmLoading.value = true
   gameStore.postCurrentDuoxuanBetsToWs()
 }
 
@@ -50,6 +52,7 @@ const bindEvents = () => {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
+        showConfirmLoading.value = false
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
@@ -128,6 +131,7 @@ onMounted(() => {
     <DuoxuanBetResultModal
       ref="betResultModalRef"
       :bet-req-msg="betReqMsg"
+      :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="() => betResultModalRef?.close()"
     />
