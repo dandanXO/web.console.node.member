@@ -6,7 +6,7 @@ import { useDuoxuanBetResult } from '@/composables'
 import { BetResultOrderStatus, type DuoxuanBetReqMsg, type DuoxuanBetRspData } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
-const props = defineProps<{ betReqMsg?: DuoxuanBetReqMsg }>()
+const props = defineProps<{ betReqMsg?: DuoxuanBetReqMsg; showConfirmLoading?: boolean }>()
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
@@ -43,6 +43,7 @@ defineExpose({ showModal, addRspData, close })
     ref="modal"
     confirm-locale-key="confirmToBet"
     :show-confirm="isAbleToBet"
+    :show-confirm-loading="showConfirmLoading"
     v-model="open"
     @cancel="$emit('cancel')"
     @confirm="$emit('confirm')"
