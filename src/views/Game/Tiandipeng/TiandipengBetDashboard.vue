@@ -23,6 +23,7 @@ import TiandipengBetResultModal from './TiandipengBetResultModal.vue'
 const tiandipengBetResultModal = ref<InstanceType<typeof TiandipengBetResultModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 const betReqMsg = ref<XingpengBetReqMsg>()
+const showConfirmLoading = ref(false)
 
 const toast = useToast()
 const { t } = useI18n()
@@ -62,6 +63,7 @@ const handleTestConfirmBet = () => {
 }
 
 const handleConfirmBet = () => {
+  showConfirmLoading.value = true
   gameStore.postCurrentTiandipengBetsToWs()
 }
 
@@ -83,6 +85,7 @@ const bindEvents = () => {
         toast.success(t('shuangmianDashboard.betSuccess'))
         tiandipengBetResultModal.value?.close()
         gameStore.resetNumberPickers()
+        showConfirmLoading.value = false
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
@@ -178,6 +181,7 @@ onMounted(() => {
     <TiandipengBetResultModal
       ref="tiandipengBetResultModal"
       :bet-req-msg="betReqMsg"
+      :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="() => tiandipengBetResultModal?.close()"
     />
