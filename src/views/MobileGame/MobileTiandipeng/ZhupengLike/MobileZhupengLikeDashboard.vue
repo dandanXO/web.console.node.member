@@ -21,7 +21,7 @@ import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileTiandipengBetInput from '../MobileTiandipengBetInput.vue'
 import MobileTiandipengPillarNumberList from '../MobileTiandipengPillarNumberList.vue'
 import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue'
-import MobileTiandipengBetConfirmModal from '../MobileTiandipengBetConfirmModal.vue'
+import MobileTiandipengBetResultModal from '../MobileTiandipengBetResultModal.vue'
 
 const { t } = useI18n()
 
@@ -35,7 +35,7 @@ const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
-const tiandipengBetResultModal = ref<InstanceType<typeof MobileTiandipengBetConfirmModal>>()
+const betResultModalRef = ref<InstanceType<typeof MobileTiandipengBetResultModal>>()
 
 const betBottomModalOpen = ref(false)
 
@@ -44,6 +44,8 @@ const activeOdds = ref<TiandipengBetCountType>('TIANDIPENG2')
 const focusedBetType = ref<TiandipengBetCountType>()
 
 const betReqMsg = ref<XingpengBetReqMsg>()
+
+const showConfirmLoading = ref(false)
 
 const activeBetTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
@@ -128,9 +130,9 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  tiandipengBetResultModal.value?.resetRspOrders()
+  betResultModalRef.value?.resetRspOrders()
   betReqMsg.value = gameStore.postCurrentTiandipengBetsToWs({ isTest: true })
-  betReqMsg.value?.data.orders.length && tiandipengBetResultModal.value?.showModal()
+  betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
   betBottomModalOpen.value = false
 }
 
@@ -153,18 +155,17 @@ const toastError = () => {
 
 const showBetConfirmModal = () => {
   betBottomModalOpen.value = false
-  tiandipengBetResultModal.value?.showModal()
+  betResultModalRef.value?.showModal()
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentTiandipengBetsToWs({
-    isTest: false,
-  })
+  showConfirmLoading.value = true
+  gameStore.postCurrentTiandipengBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
-  tiandipengBetResultModal.value?.close()
+  betResultModalRef.value?.close()
 }
 
 const closeConfirmModal = () => {
@@ -181,7 +182,7 @@ const bindEvents = () => {
       const isSuccess = data.err === ErrorCode.success
       const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
       if (isSuccess || isBetError) {
-        tiandipengBetResultModal.value?.addRspData(data)
+        betResultModalRef.value?.addRspData(data)
         showBetConfirmModal()
       } else {
         toastError()
@@ -192,7 +193,8 @@ const bindEvents = () => {
         toastSuccess()
         closeConfirmModal()
         gameStore.resetNumberPickers()
-        tiandipengBetResultModal.value?.close()
+        betResultModalRef.value?.close()
+        showConfirmLoading.value = false
       } else {
         toastError()
       }
@@ -321,9 +323,10 @@ onBeforeUnmount(() => {
     </template>
   </MobileBetBottomModal>
 
-  <MobileTiandipengBetConfirmModal
-    ref="tiandipengBetResultModal"
+  <MobileTiandipengBetResultModal
+    ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
+    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetConfirmModal"
     @cancel="cancelBetConfirmModal"
   >
@@ -338,5 +341,5 @@ onBeforeUnmount(() => {
       -
       {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
     </template>
-  </MobileTiandipengBetConfirmModal>
+  </MobileTiandipengBetResultModal>
 </template>
