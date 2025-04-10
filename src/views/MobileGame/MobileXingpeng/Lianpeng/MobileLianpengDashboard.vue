@@ -48,6 +48,8 @@ const focusedBetType = ref<XingpengBetCountType>()
 
 const betReqMsg = ref<XingpengBetReqMsg>()
 
+const showConfirmLoading = ref(false)
+
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
   return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
@@ -124,6 +126,7 @@ const toastError = () => {
 }
 
 const confirmBetResultModal = () => {
+  showConfirmLoading.value = true
   gameStore.postCurrentXingpengBetsToWs()
 }
 
@@ -153,6 +156,7 @@ const bindEvents = () => {
         cancelBetResultModal()
         toggleBetBottomModal(false)
         gameStore.resetNumberPickers({ isMobile: true })
+        showConfirmLoading.value = false
       } else {
         toastError()
       }
@@ -248,6 +252,7 @@ onMounted(() => {
   <MobileXingpengBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
+    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >
