@@ -69,6 +69,11 @@ const handleConfirmBet = () => {
   gameStore.postCurrentXingpengBetsToWs()
 }
 
+const handleCancelBet = () => {
+  betResultModalRef.value?.close()
+  showConfirmLoading.value = false
+}
+
 const bindEvents = () => {
   socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
     if (!isComponentActive.value) return
@@ -87,10 +92,10 @@ const bindEvents = () => {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
-        showConfirmLoading.value = false
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
+      showConfirmLoading.value = false
     }
   })
 }
@@ -184,7 +189,7 @@ onMounted(() => {
       :bet-req-msg="betReqMsg"
       :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betResultModalRef?.close()"
+      :on-cancel="handleCancelBet"
     />
   </div>
 </template>

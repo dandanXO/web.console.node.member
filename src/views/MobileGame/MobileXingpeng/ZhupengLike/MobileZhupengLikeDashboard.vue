@@ -165,6 +165,7 @@ const confirmBetResultModal = () => {
 const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betResultModalRef.value?.close()
+  showConfirmLoading.value = false
 }
 
 const bindEvents = () => {
@@ -187,10 +188,10 @@ const bindEvents = () => {
         cancelBetResultModal()
         toggleBetBottomModal(false)
         gameStore.resetNumberPickers({ isMobile: true })
-        showConfirmLoading.value = false
       } else {
         toastError()
       }
+      showConfirmLoading.value = false
     }
   })
 }
