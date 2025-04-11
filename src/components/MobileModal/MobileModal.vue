@@ -6,6 +6,7 @@ interface Props {
   showCancel?: boolean
   cancelLocaleKey?: string
   showConfirm?: boolean
+  showConfirmLoading?: boolean
   confirmLocaleKey?: string
   showSubtitle?: boolean
 }
@@ -101,9 +102,14 @@ defineExpose({ close })
           <button
             v-if="showConfirm"
             class="btn h-10 min-h-10 rounded-lg border-none bg-main-700 px-[10px] font-noto-sans-tc font-bold text-white"
+            :class="{ 'pointer-events-none  bg-wave-gray': showConfirmLoading }"
             @click="$emit('confirm')"
           >
-            {{ $t(`mobileModal.${confirmLocaleKey}`) }}
+            <span v-if="showConfirmLoading" class="loading loading-spinner loading-xs absolute" />
+            <!-- 使用 invisible 維持 button 原有寬度 -->
+            <span :class="{ invisible: showConfirmLoading }">
+              {{ $t(`mobileModal.${confirmLocaleKey}`) }}
+            </span>
           </button>
         </div>
       </slot>

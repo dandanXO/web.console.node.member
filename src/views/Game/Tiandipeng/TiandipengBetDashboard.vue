@@ -20,9 +20,10 @@ import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
 import TiandipengBetAmountInput from './TiandipengBetAmountInput.vue'
 import TiandipengBetResultModal from './TiandipengBetResultModal.vue'
 
-const tiandipengBetResultModal = ref<InstanceType<typeof TiandipengBetResultModal> | null>(null)
+const betResultModalRef = ref<InstanceType<typeof TiandipengBetResultModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 const betReqMsg = ref<XingpengBetReqMsg>()
+const showConfirmLoading = ref(false)
 
 const toast = useToast()
 const { t } = useI18n()
@@ -58,11 +59,17 @@ const handleClearBetAmounts = () => {
 
 const handleTestConfirmBet = () => {
   betReqMsg.value = gameStore.postCurrentTiandipengBetsToWs({ isTest: true })
-  betReqMsg.value?.data.orders.length && tiandipengBetResultModal.value?.showModal()
+  betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
+  showConfirmLoading.value = true
   gameStore.postCurrentTiandipengBetsToWs()
+}
+
+const handleCancelBet = () => {
+  betResultModalRef.value?.close()
+  showConfirmLoading.value = false
 }
 
 const bindEvents = () => {
@@ -74,18 +81,19 @@ const bindEvents = () => {
       const isSuccess = data.err === ErrorCode.success
       const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
       if (isSuccess || isBetError) {
-        tiandipengBetResultModal.value?.addRspData(data)
+        betResultModalRef.value?.addRspData(data)
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
-        tiandipengBetResultModal.value?.close()
+        betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
+      showConfirmLoading.value = false
     }
   })
 }
@@ -176,10 +184,11 @@ onMounted(() => {
     </div>
 
     <TiandipengBetResultModal
-      ref="tiandipengBetResultModal"
+      ref="betResultModalRef"
       :bet-req-msg="betReqMsg"
+      :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => tiandipengBetResultModal?.close()"
+      :on-cancel="handleCancelBet"
     />
 
     <BetErrorModal ref="betErrorModal" />

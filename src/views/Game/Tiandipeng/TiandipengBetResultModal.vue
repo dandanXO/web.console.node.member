@@ -16,6 +16,7 @@ import BaseModal from '@/components/BaseModal'
 
 interface Props {
   betReqMsg?: XingpengBetReqMsg
+  showConfirmLoading?: boolean
   onConfirm: () => void
   onCancel: () => void
 }
@@ -125,6 +126,7 @@ defineExpose({ showModal, close, addRspData })
     ref="modal"
     :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
     show-close-button
+    :show-confirm-loading="showConfirmLoading"
     :show-confirm-button="isAbleToBet"
     @onConfirmModal="onConfirm"
     @onCloseModal="onCancel"

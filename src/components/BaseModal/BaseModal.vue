@@ -11,11 +11,13 @@ interface Props {
   cancelButtonText?: string
   showCloseButton?: boolean
   showConfirmButton?: boolean
+  showConfirmLoading?: boolean
   showCancelButton?: boolean
   disableBackdrop?: boolean
 }
 withDefaults(defineProps<Props>(), {
   showConfirmButton: true,
+  showConfirmLoading: false,
   showCancelButton: true,
   disableBackdrop: false,
 })
@@ -78,9 +80,14 @@ defineExpose({
         <button
           v-if="showConfirmButton"
           class="btn h-fit min-h-[30px] rounded-[20px] border-main-700 bg-main-700 px-[20px] py-[5px] text-[13px] font-[700] text-white hover:border-main-900 hover:bg-main-900"
+          :class="{ 'pointer-events-none border-wave-gray bg-wave-gray': showConfirmLoading }"
           @click="emit('onConfirmModal')"
         >
-          {{ confirmButtonText || $t('modal.confirm') }}
+          <span v-if="showConfirmLoading" class="loading loading-spinner loading-xs absolute" />
+          <!-- 使用 invisible 維持 button 原有寬度 -->
+          <span :class="{ invisible: showConfirmLoading }">
+            {{ confirmButtonText || $t('modal.confirm') }}
+          </span>
         </button>
       </div>
     </div>

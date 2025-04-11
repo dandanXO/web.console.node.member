@@ -7,7 +7,7 @@ import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData }
 import { MobileModal } from '@/components/MobileModal'
 import { getErrorMessageKey } from '@/utils/error'
 
-const props = defineProps<{ betReqMsg?: XingpengBetReqMsg }>()
+const props = defineProps<{ betReqMsg?: XingpengBetReqMsg; showConfirmLoading?: boolean }>()
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
@@ -44,6 +44,7 @@ defineExpose({ showModal, addRspData, close })
     ref="modal"
     confirm-locale-key="confirmToBet"
     :show-confirm="isAbleToBet"
+    :show-confirm-loading="showConfirmLoading"
     v-model="open"
     @cancel="$emit('cancel')"
     @confirm="$emit('confirm')"

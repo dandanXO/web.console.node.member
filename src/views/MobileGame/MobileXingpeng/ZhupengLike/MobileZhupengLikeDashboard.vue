@@ -45,6 +45,8 @@ const focusedBetType = ref<XingpengBetCountType>()
 
 const betReqMsg = ref<XingpengBetReqMsg>()
 
+const showConfirmLoading = ref(false)
+
 const activeBetTypes = computed<XingpengBetCountType[]>(() => {
   if (gameStore.isZhupeng) return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
   else if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
@@ -156,12 +158,14 @@ const toastError = () => {
 }
 
 const confirmBetResultModal = () => {
+  showConfirmLoading.value = true
   gameStore.postCurrentXingpengBetsToWs()
 }
 
 const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betResultModalRef.value?.close()
+  showConfirmLoading.value = false
 }
 
 const bindEvents = () => {
@@ -187,6 +191,7 @@ const bindEvents = () => {
       } else {
         toastError()
       }
+      showConfirmLoading.value = false
     }
   })
 }
@@ -301,6 +306,7 @@ onMounted(() => {
   <MobileXingpengBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
+    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >

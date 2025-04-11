@@ -16,6 +16,7 @@ import {
 
 interface Props {
   betReqMsg?: XingpengBetReqMsg
+  showConfirmLoading?: boolean
 }
 
 const props = defineProps<Props>()
@@ -117,6 +118,7 @@ defineExpose({
     confirm-locale-key="confirmToBet"
     v-model="open"
     :show-confirm="isAbleToBet"
+    :show-confirm-loading="showConfirmLoading"
     @cancel="$emit('cancel')"
     @confirm="$emit('confirm')"
     @after-close="$emit('cancel')"

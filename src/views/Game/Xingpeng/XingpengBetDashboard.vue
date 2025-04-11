@@ -27,6 +27,7 @@ const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betReqMsg = ref<XingpengBetReqMsg>()
+const showConfirmLoading = ref(false)
 
 const title = computed(() => {
   if (gameStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
@@ -64,7 +65,13 @@ const handleTestConfirmBet = () => {
 }
 
 const handleConfirmBet = () => {
+  showConfirmLoading.value = true
   gameStore.postCurrentXingpengBetsToWs()
+}
+
+const handleCancelBet = () => {
+  betResultModalRef.value?.close()
+  showConfirmLoading.value = false
 }
 
 const bindEvents = () => {
@@ -88,6 +95,7 @@ const bindEvents = () => {
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
+      showConfirmLoading.value = false
     }
   })
 }
@@ -179,8 +187,9 @@ onMounted(() => {
     <XingpengBetResultModal
       ref="betResultModalRef"
       :bet-req-msg="betReqMsg"
+      :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betResultModalRef?.close()"
+      :on-cancel="handleCancelBet"
     />
   </div>
 </template>
