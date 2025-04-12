@@ -10,6 +10,7 @@ import {
   LianzhupengSlipsContent,
   ZhupengSlipsContent,
   DuoxuanFuxuanSlipsContent,
+  TianlianpengSlipsContent,
 } from './SlipsContent'
 
 interface Props {
@@ -30,6 +31,9 @@ const currentComponent = computed(() => {
 
     case playId.value.endsWith('_SHUANGMIAN'):
       return markRaw(ShuangmianSlipsContent)
+
+    case playId.value.startsWith('TIANDIPENG'):
+      return markRaw(TianlianpengSlipsContent) // 天地碰二三有特碼正碼與柱, 不能用 LianpengSlipsContent 或 ZhupengSlipsContent 處理
 
     case playId.value.endsWith('_LIANPENG'):
       return markRaw(LianpengSlipsContent)
