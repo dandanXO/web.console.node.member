@@ -105,7 +105,7 @@ watch(
 watch(
   () => [currentPage.value, pageSize, gameStore.currentGameId, gameStore.currentSpanInfo],
   ([newPage, newPageSize, newGameId, newSpanInfo]) => {
-    if (!newGameId) return
+    if (!newGameId || !newSpanInfo) return
 
     const status = props.spanStatus === 'ALL' ? undefined : props.spanStatus
 
