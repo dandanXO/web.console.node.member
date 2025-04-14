@@ -29,10 +29,10 @@ const visibleSets = computed(() =>
     v-for="(set, setIdx) in visibleSets"
     :key="setIdx"
   >
-    <span class="text-txt-card-base">{{ $t('xingpengBetDashboard.zhu') }}{{ setIdx + 1 }}/</span>
-    <span class="flex-1 text-[13px] text-wave-blue">
-      {{ set.join(', ') }}
-    </span>
+    <div class="flex self-start text-txt-card-base">
+      {{ $t('xingpengBetDashboard.zhu') }}{{ setIdx + 1 }}/
+    </div>
+    <div class="flex-1 text-[13px] text-wave-blue">{{ set.join(', ') }}</div>
   </div>
 
   <button
