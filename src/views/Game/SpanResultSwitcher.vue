@@ -131,8 +131,13 @@ onMounted(() => {
         v-show="currentResultIndex > 0"
         @click="handleClickPrevResult"
         src="@/assets/images/mobile/arrow-left-active-icon.svg"
+        class="cursor-pointer"
       />
-      <img v-show="currentResultIndex === 0" src="@/assets/images/mobile/arrow-left-icon.svg" />
+      <img
+        v-show="currentResultIndex === 0"
+        src="@/assets/images/mobile/arrow-left-icon.svg"
+        class="cursor-not-allowed"
+      />
 
       <div class="flex flex-row font-[700]">
         {{ $t(`games.${gameStore.currentGameId}`)?.substring(0, 2) }}
@@ -146,10 +151,12 @@ onMounted(() => {
         v-show="currentResultIndex < gameResultsInAscOrder.length - 1"
         @click="handleClickNextResult"
         src="@/assets/images/mobile/arrow-right-active-icon.svg"
+        class="cursor-pointer"
       />
       <img
         v-show="currentResultIndex === gameResultsInAscOrder.length - 1"
         src="@/assets/images/mobile/arrow-right-icon.svg"
+        class="cursor-not-allowed"
       />
     </div>
     <div class="flex items-center gap-[10px] px-[17px] py-3 font-arial-black">
