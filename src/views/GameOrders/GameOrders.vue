@@ -27,7 +27,11 @@ const gameFilterId = ref<GameTypeId | 'ALL'>(
 )
 
 const isShowingDetail = computed(() => currentDetail.value !== null)
+
 watchEffect(() => {
+  if (route.name !== 'lobby-orders' && !gameStore.currentSpanInfo) {
+    return
+  }
   const spanId = route.name === 'lobby-orders' ? undefined : gameStore.currentSpanInfo?.id
   const status = spanStatusTab.value === 'ALL' ? undefined : spanStatusTab.value
 
