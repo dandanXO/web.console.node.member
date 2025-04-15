@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useWebSocket } from '@vueuse/core'
 
@@ -28,7 +28,6 @@ export const useSocketStore = defineStore('socket', () => {
   const {
     open: connect,
     status,
-    data: wsData,
     send,
     close,
   } = useWebSocket(socketUrl, {
@@ -44,6 +43,19 @@ export const useSocketStore = defineStore('socket', () => {
     onError: (ws, event) => {
       isConnected.value = false
       console.log('WS error', event) // FIXME: Temp debug purpose, remove later  (SL-672)
+    },
+    onMessage: (ws, event: MessageEvent) => {
+      events.value.emit('message', event.data)
+
+      const msg = JSON.parse(event.data) as SocketResponseMsg
+      const { action, data } = msg
+
+      if (action === 'CONNECTED') {
+        isConnected.value = true
+        reconnectCount.value = 0
+      }
+
+      events.value.emit(action, data)
     },
     autoReconnect: {
       /**
@@ -94,30 +106,6 @@ export const useSocketStore = defineStore('socket', () => {
 
     events.value.on(action, cb)
   }
-
-  watch(wsData, (newWsData) => {
-    try {
-      /**
-       * Regular WS message event broadcast
-       */
-      events.value.emit('message', newWsData)
-
-      /**
-       * Our self-defined WS interface handling below
-       */
-      const msg = JSON.parse(newWsData) as SocketResponseMsg
-      const { action, data } = msg
-
-      if (action === 'CONNECTED') {
-        isConnected.value = true
-        reconnectCount.value = 0
-      }
-
-      events.value.emit(action, data)
-    } catch (err) {
-      // TODO: Handle ws message parse error
-    }
-  })
 
   const waitForWsConnection = () => {
     if (status.value === 'CLOSED' && authStore.authToken) {
