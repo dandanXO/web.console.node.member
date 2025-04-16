@@ -4,8 +4,8 @@ import MobileDrawer from '@/components/MobileDrawer'
 import LoadingBlock from '@/components/LoadingBlock'
 import { useSocketStore } from '@/stores'
 import MobileWsReconnectModal from '@/components/MobileWsReconnectModal'
+
 const socketStore = useSocketStore()
-const open = ref(false)
 </script>
 
 <template>
@@ -21,6 +21,6 @@ const open = ref(false)
         <MobileDrawer />
       </template>
     </div>
-    <MobileWsReconnectModal :open="open" @update:open="open = $event" />
+    <MobileWsReconnectModal />
   </div>
 </template>
