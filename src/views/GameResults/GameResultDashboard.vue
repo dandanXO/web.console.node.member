@@ -13,7 +13,7 @@ const { t } = useI18n()
 const route = useRoute()
 const gameStore = useGameStore()
 const currentPage = ref(1)
-const pageSize = ref(20)
+const pageSize = ref(2)
 const total = ref(0)
 const orderFilterType = ref('newest')
 const gameFilterId = ref<GameTypeId>((route.params.gameId as GameTypeId) ?? 'LOTTOSIX')
@@ -67,7 +67,7 @@ watch(currentPage, (newVal: number) => {
   handlePageChange(newVal)
 })
 
-const pageSizeOptions = [20, 30, 50]
+const pageSizeOptions = [2, 30, 50]
 
 watch(
   [pageSize, currentPage, gameFilterId],
