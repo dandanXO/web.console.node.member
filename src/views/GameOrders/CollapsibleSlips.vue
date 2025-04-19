@@ -45,7 +45,8 @@ const currentComponent = computed(() => {
   }
 })
 
-const isSameSlipAmount = computed(() => {
+/** 每一小注的下注金額都相同 (目前是含 sets | set 的玩法) */
+const hasSameSlipAmount = computed(() => {
   const hasSets = props.order.data?.slips[0]?.data.sets?.length
   const hasSet = props.order.data?.slips[0]?.data.set?.length
   return hasSets || hasSet
@@ -57,7 +58,7 @@ const isSameSlipAmount = computed(() => {
     <component :is="currentComponent" :order="order" />
 
     <!-- 碰類玩法顯示 下注金額*注數 -->
-    <div v-if="isSameSlipAmount" class="font-bold">
+    <div v-if="hasSameSlipAmount" class="font-bold">
       <span class="text-txt-base">$</span>
       <!-- 每注的下注金額都相同 -->
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
