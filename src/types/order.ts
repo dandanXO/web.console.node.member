@@ -67,6 +67,8 @@ export interface Order<D = string> {
     code: string
   }
   status?: SpanStatus
+  /** 注單總筆數 */
+  slips_total?: number
 }
 
 export interface OrderDataType<S = { data: Slip[] }> {

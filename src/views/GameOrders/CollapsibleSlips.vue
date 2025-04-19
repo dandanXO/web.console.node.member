@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, markRaw } from 'vue'
 import type { Order, OrderDataType } from '@/types'
+import { MIN_SHOWING_SLIPS_COUNT } from '@/utils/constants'
 
 import {
   DefaultSlipsContent,
@@ -10,7 +11,7 @@ import {
   LianzhupengSlipsContent,
   ZhupengSlipsContent,
   DuoxuanFuxuanSlipsContent,
-  TianlianpengSlipsContent,
+  TiandipengSlipsContent,
 } from './SlipsContent'
 
 interface Props {
@@ -33,7 +34,7 @@ const currentComponent = computed(() => {
       return markRaw(ShuangmianSlipsContent)
 
     case playId.value.startsWith('TIANDIPENG'):
-      return markRaw(TianlianpengSlipsContent) // 天地碰二三有特碼正碼與柱, 不能用 LianpengSlipsContent 或 ZhupengSlipsContent 處理
+      return markRaw(TiandipengSlipsContent)
 
     case playId.value.endsWith('_LIANPENG'):
       return markRaw(LianpengSlipsContent)
@@ -60,6 +61,7 @@ const hasSameSlipAmount = computed(() => {
 <template>
   <div class="flex flex-col">
     <component :is="currentComponent" :order="order" />
+    <div v-if="(order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT">⋯</div>
 
     <!-- 碰類玩法顯示 下注金額*注數 -->
     <div v-if="hasSameSlipAmount" class="font-bold">
@@ -68,7 +70,7 @@ const hasSameSlipAmount = computed(() => {
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
       <span class="mx-0.5 text-txt-base">X</span>
       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-      <span class="text-wave-blue underline underline-offset-2">{{ order.slips.length }}</span>
+      <span class="text-wave-blue underline underline-offset-2">{{ order.slips_total }}</span>
       <span class="text-wave-blue">{{ $t('gameOrders.bets') }}</span>
       <span class="mx-0.5 text-txt-base">=</span>
       <span class="text-txt-attention">
@@ -80,7 +82,7 @@ const hasSameSlipAmount = computed(() => {
       <span class="mr-1 text-wave-blue">
         {{ $t('gameOrders.total') }}
         <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-        <span class="underline underline-offset-2">{{ order.slips.length }}</span>
+        <span class="underline underline-offset-2">{{ order.slips_total }}</span>
         {{ $t('gameOrders.bets') }}
       </span>
       <span class="text-txt-attention">
