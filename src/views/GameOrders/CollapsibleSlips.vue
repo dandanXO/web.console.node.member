@@ -50,7 +50,7 @@ const currentComponent = computed(() => {
   }
 })
 
-/** 每一小注的下注金額都相同 (目前是含 sets | set 的玩法) */
+/** 是否每一注單的下注金額都相同 (星碰、特串、多選等等) */
 const hasSameSlipAmount = computed(() => {
   const hasSets = props.order.data?.slips[0]?.data.sets?.length
   const hasSet = props.order.data?.slips[0]?.data.set?.length
@@ -61,10 +61,15 @@ const hasSameSlipAmount = computed(() => {
 <template>
   <div class="flex flex-col">
     <component :is="currentComponent" :order="order" />
-    <div v-if="(order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT">⋯</div>
+    <div
+      v-if="(order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT"
+      class="font-medium text-txt-card-base"
+    >
+      ⋯
+    </div>
 
     <!-- 碰類玩法顯示 下注金額*注數 -->
-    <div v-if="hasSameSlipAmount" class="font-bold">
+    <div v-if="hasSameSlipAmount" class="mt-[5px] font-bold">
       <span class="text-txt-base">$</span>
       <!-- 每注的下注金額都相同 -->
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
@@ -78,7 +83,7 @@ const hasSameSlipAmount = computed(() => {
       </span>
     </div>
 
-    <div v-else class="font-bold">
+    <div v-else class="mt-[5px] font-bold">
       <span class="mr-1 text-wave-blue">
         {{ $t('gameOrders.total') }}
         <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
