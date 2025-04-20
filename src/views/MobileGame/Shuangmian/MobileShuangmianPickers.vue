@@ -22,13 +22,18 @@ const isSelected = (symbol: string) => {
 
 // TODO: add to utils and reuse in other components
 const getOddsTextColorClass = (symbol: string) => {
-  let changeBn: BigNumber
+  let changeBn0: BigNumber
+  let changeBn1: BigNumber
 
   if (gameStore.isOddsGame) {
-    changeBn = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change0 || '')
+    changeBn0 = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change0 || '')
+    changeBn1 = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change1 || '')
   } else {
-    changeBn = new BigNumber(gameStore.getShuangmianRetainRateObj(symbol)?.change0 || '')
+    changeBn0 = new BigNumber(gameStore.getShuangmianRetainRateObj(symbol)?.change0 || '')
+    changeBn1 = new BigNumber(gameStore.getShuangmianRetainRateObj(symbol)?.change1 || '')
   }
+
+  const changeBn = changeBn0.plus(changeBn1)
 
   return changeBn.isZero()
     ? 'text-txt-base'

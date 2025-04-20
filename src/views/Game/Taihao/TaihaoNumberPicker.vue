@@ -51,7 +51,9 @@ const rewardRate = computed<string>(() => {
   if (!rewardRateObj.value) return ''
 
   const baseBn = new BigNumber(rewardRateObj.value.base)
-  const changeBn = new BigNumber(rewardRateObj.value.change0)
+  const changeBn0 = new BigNumber(rewardRateObj.value.change0)
+  const changeBn1 = new BigNumber(rewardRateObj.value.change1)
+  const changeBn = changeBn0.plus(changeBn1)
 
   return baseBn.plus(changeBn).toString()
 })
@@ -60,7 +62,9 @@ const retainRate = computed<string>(() => {
   if (!retainRateObj.value) return ''
 
   const baseBn = new BigNumber(retainRateObj.value.base)
-  const changeBn = new BigNumber(retainRateObj.value.change0)
+  const changeBn0 = new BigNumber(retainRateObj.value.change0)
+  const changeBn1 = new BigNumber(retainRateObj.value.change1)
+  const changeBn = changeBn0.plus(changeBn1)
 
   return baseBn.plus(changeBn).toString()
 })
