@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { useGameStore } from '@/stores'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 
-const DEFAULT_COLS_COUNT = 5
+const DEFAULT_COLS_COUNT = 10
 
 const { t } = useI18n()
 const gameStore = useGameStore()
