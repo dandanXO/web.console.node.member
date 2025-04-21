@@ -23,6 +23,7 @@ const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+const showConfirmLoading = ref(false)
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
@@ -33,7 +34,13 @@ const handleTestConfirmBet = () => {
 }
 
 const handleConfirmBet = () => {
+  showConfirmLoading.value = true
   gameStore.postShuangmianBetsToWs()
+}
+
+const handleCancelBet = () => {
+  betConfirmModal.value?.close()
+  showConfirmLoading.value = false
 }
 
 const bindEvents = () => {
@@ -61,6 +68,7 @@ const bindEvents = () => {
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
+      showConfirmLoading.value = false
     }
   })
 }
@@ -127,8 +135,9 @@ onBeforeUnmount(() => {
 
     <BetConfirmModal
       ref="betConfirmModal"
+      :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
+      :on-cancel="handleCancelBet"
     />
 
     <BetErrorModal ref="betErrorModal" />

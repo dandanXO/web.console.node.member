@@ -26,6 +26,7 @@ const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore
 const { isComponentActive } = useIsComponentActive()
 
 const tabIndex = ref(0)
+const showConfirmLoading = ref(false)
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
@@ -38,7 +39,13 @@ const handleTestConfirmBet = () => {
 }
 
 const handleConfirmBet = () => {
+  showConfirmLoading.value = true
   gameStore.postQuancheTemaZhengmaBetsToWs()
+}
+
+const handleCancelBet = () => {
+  betConfirmModal.value?.close()
+  showConfirmLoading.value = false
 }
 
 const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
@@ -74,6 +81,7 @@ const bindEvents = () => {
       } else {
         toast.error(t('numberPickerDashboard.betFailed'))
       }
+      showConfirmLoading.value = false
     }
   })
 }
@@ -137,8 +145,9 @@ onBeforeUnmount(() => {
 
     <BetConfirmModal
       ref="betConfirmModal"
+      :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
+      :on-cancel="handleCancelBet"
     />
 
     <BetErrorModal ref="betErrorModal" />
