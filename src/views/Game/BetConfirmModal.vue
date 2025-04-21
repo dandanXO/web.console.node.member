@@ -8,6 +8,7 @@ import { isShuangmianPlayType } from '@/utils/play'
 import type { DetailPlayType } from '@/types/play'
 
 interface Props {
+  showConfirmLoading?: boolean
   onConfirm: () => void
   onCancel: () => void
 }
@@ -30,6 +31,7 @@ defineExpose({ showModal, close })
   <BaseModal
     ref="modal"
     :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
+    :show-confirm-loading="showConfirmLoading"
     show-close-button
     @onConfirmModal="onConfirm"
     @onCloseModal="onCancel"
