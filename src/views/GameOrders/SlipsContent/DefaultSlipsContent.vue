@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import type { Order, OrderDataType } from '@/types'
 import { MIN_SHOWING_SLIPS_COUNT } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
@@ -10,15 +10,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const showAll = ref(false)
-
-const showMoreButton = computed(() => props.order.slips.length > MIN_SHOWING_SLIPS_COUNT)
-
-const visibleSlips = computed(() =>
-  showMoreButton.value && !showAll.value
-    ? props.order.slips.slice(0, MIN_SHOWING_SLIPS_COUNT)
-    : props.order.slips,
-)
+const visibleSlips = computed(() => props.order.slips.slice(0, MIN_SHOWING_SLIPS_COUNT))
 </script>
 <template>
   <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px] font-medium">
@@ -38,12 +30,4 @@ const visibleSlips = computed(() =>
     <!-- 下注金額 -->
     <span class="text-txt-base">${{ slip.amount ?? '-' }}</span>
   </div>
-
-  <button
-    v-if="showMoreButton"
-    @click="showAll = !showAll"
-    class="my-1 flex h-[25px] w-fit items-center rounded-[20px] bg-wave-gray px-3 py-1.5 text-white"
-  >
-    {{ showAll ? $t('actions.collapse') : $t('actions.expand') }}
-  </button>
 </template>

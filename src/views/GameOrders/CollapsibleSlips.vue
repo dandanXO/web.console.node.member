@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, markRaw } from 'vue'
 import type { Order, OrderDataType } from '@/types'
+import { MIN_SHOWING_SLIPS_COUNT } from '@/utils/constants'
 
 import {
   DefaultSlipsContent,
@@ -10,7 +11,7 @@ import {
   LianzhupengSlipsContent,
   ZhupengSlipsContent,
   DuoxuanFuxuanSlipsContent,
-  TianlianpengSlipsContent,
+  TiandipengSlipsContent,
 } from './SlipsContent'
 
 interface Props {
@@ -33,7 +34,7 @@ const currentComponent = computed(() => {
       return markRaw(ShuangmianSlipsContent)
 
     case playId.value.startsWith('TIANDIPENG'):
-      return markRaw(TianlianpengSlipsContent) // 天地碰二三有特碼正碼與柱, 不能用 LianpengSlipsContent 或 ZhupengSlipsContent 處理
+      return markRaw(TiandipengSlipsContent)
 
     case playId.value.endsWith('_LIANPENG'):
       return markRaw(LianpengSlipsContent)
@@ -49,7 +50,8 @@ const currentComponent = computed(() => {
   }
 })
 
-const isSameSlipAmount = computed(() => {
+/** 是否每一注單的下注金額都相同 (星碰、特串、多選等等) */
+const hasSameSlipAmount = computed(() => {
   const hasSets = props.order.data?.slips[0]?.data.sets?.length
   const hasSet = props.order.data?.slips[0]?.data.set?.length
   return hasSets || hasSet
@@ -59,15 +61,21 @@ const isSameSlipAmount = computed(() => {
 <template>
   <div class="flex flex-col">
     <component :is="currentComponent" :order="order" />
+    <div
+      v-if="(order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT"
+      class="font-medium text-txt-card-base"
+    >
+      ⋯
+    </div>
 
     <!-- 碰類玩法顯示 下注金額*注數 -->
-    <div v-if="isSameSlipAmount" class="font-bold">
+    <div v-if="hasSameSlipAmount" class="mt-[5px] font-bold">
       <span class="text-txt-base">$</span>
       <!-- 每注的下注金額都相同 -->
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
       <span class="mx-0.5 text-txt-base">X</span>
       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-      <span class="text-wave-blue underline underline-offset-2">{{ order.slips.length }}</span>
+      <span class="text-wave-blue underline underline-offset-2">{{ order.slips_total }}</span>
       <span class="text-wave-blue">{{ $t('gameOrders.bets') }}</span>
       <span class="mx-0.5 text-txt-base">=</span>
       <span class="text-txt-attention">
@@ -75,11 +83,11 @@ const isSameSlipAmount = computed(() => {
       </span>
     </div>
 
-    <div v-else class="font-bold">
+    <div v-else class="mt-[5px] font-bold">
       <span class="mr-1 text-wave-blue">
         {{ $t('gameOrders.total') }}
         <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-        <span class="underline underline-offset-2">{{ order.slips.length }}</span>
+        <span class="underline underline-offset-2">{{ order.slips_total }}</span>
         {{ $t('gameOrders.bets') }}
       </span>
       <span class="text-txt-attention">
