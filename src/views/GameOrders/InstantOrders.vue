@@ -1,18 +1,23 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
+import { computed, onMounted, ref } from 'vue'
 
-import { useGameStore } from '@/stores'
-import { usePlayTypeText } from '@/composables'
+import { useGameStore, useOrderStore, useSocketStore } from '@/stores'
 import { SpanStatus, type Order, type OrderDataType } from '@/types'
+import { usePlayTypeText, useIsComponentActive } from '@/composables'
 
 import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import CollapsibleSlips from './CollapsibleSlips.vue'
+import OrderDetailModal from './OrderDetailModal.vue'
 
+const socketStore = useSocketStore()
 const gameStore = useGameStore()
-
+const orderStore = useOrderStore()
 const { getPlayTypeText } = usePlayTypeText()
+const { isComponentActive } = useIsComponentActive()
+
+const orderDetailModalRef = ref<InstanceType<typeof OrderDetailModal> | null>(null)
 
 const getOrderBetResultObject = (order: Order<OrderDataType>) => {
   const expectRewardAmount2 = new BigNumber(order.expect_reward_amount_2 || 0)
@@ -38,6 +43,22 @@ const summaryResult = computed(() => {
   return new BigNumber(gameStore.gameOrderTotalSummary?.amount || 0).minus(
     new BigNumber(gameStore.gameOrderTotalSummary?.remain_amount || 0),
   )
+})
+
+const handleOpenOrderDetailModal = (orderId: string) => {
+  orderStore.getOrderDetailFromWs({ orderId })
+}
+
+const bindEvents = () => {
+  socketStore.on('RSP.GET.user.order', () => {
+    if (!isComponentActive.value) return
+    // order data 會從 store 取得
+    orderDetailModalRef.value?.showModal()
+  })
+}
+
+onMounted(() => {
+  bindEvents()
 })
 </script>
 
@@ -154,7 +175,10 @@ const summaryResult = computed(() => {
                   {{ getPlayTypeText(order) }}
                 </div>
 
-                <CollapsibleSlips :order="order" />
+                <CollapsibleSlips
+                  :order="order"
+                  @open-order-detail-modal="handleOpenOrderDetailModal"
+                />
               </template>
             </th>
             <td class="w-[150px] text-right text-[15px] font-[700] text-txt-tit">
@@ -195,6 +219,12 @@ const summaryResult = computed(() => {
       </table>
     </div>
   </div>
+
+  <OrderDetailModal
+    ref="orderDetailModalRef"
+    @confirm="orderDetailModalRef?.close()"
+    @cancel="orderDetailModalRef?.close()"
+  />
 </template>
 
 <style lang="scss" scoped>

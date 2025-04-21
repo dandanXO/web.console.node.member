@@ -20,6 +20,8 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const emit = defineEmits<{ (e: 'openOrderDetailModal', orderId: string): void }>()
+
 const playId = computed(() => props.order.data!.play_id)
 
 const currentComponent = computed(() => {
@@ -75,7 +77,12 @@ const hasSameSlipAmount = computed(() => {
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
       <span class="mx-0.5 text-txt-base">X</span>
       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-      <span class="text-wave-blue underline underline-offset-2">{{ order.slips_total }}</span>
+      <span
+        class="cursor-pointer text-wave-blue underline underline-offset-2"
+        @click="emit('openOrderDetailModal', props.order.id!)"
+      >
+        {{ order.slips_total }}
+      </span>
       <span class="text-wave-blue">{{ $t('gameOrders.bets') }}</span>
       <span class="mx-0.5 text-txt-base">=</span>
       <span class="text-txt-attention">
@@ -87,7 +94,12 @@ const hasSameSlipAmount = computed(() => {
       <span class="mr-1 text-wave-blue">
         {{ $t('gameOrders.total') }}
         <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-        <span class="underline underline-offset-2">{{ order.slips_total }}</span>
+        <span
+          class="cursor-pointer underline underline-offset-2"
+          @click="emit('openOrderDetailModal', props.order.id!)"
+        >
+          {{ order.slips_total }}
+        </span>
         {{ $t('gameOrders.bets') }}
       </span>
       <span class="text-txt-attention">
