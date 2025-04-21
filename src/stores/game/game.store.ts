@@ -542,7 +542,9 @@ export const useGameStore = defineStore('game', () => {
     if (!rewardRateObj) return ''
 
     const baseBn = new BigNumber(rewardRateObj.base)
-    const changeBn = new BigNumber(rewardRateObj.change0)
+    const changeBn0 = new BigNumber(rewardRateObj.change0)
+    const changeBn1 = new BigNumber(rewardRateObj.change1)
+    const changeBn = changeBn0.plus(changeBn1)
 
     return baseBn.plus(changeBn).toString()
   }
