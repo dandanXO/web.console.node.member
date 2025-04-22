@@ -80,10 +80,14 @@ export const useQiuseStepPlayData = () => {
         odds: '',
       }
 
-    const { base, change0 } = rateObject
+    const { base, change0, change1 } = rateObject
+    const changeBn0 = new BigNumber(change0 || '0')
+    const changeBn1 = new BigNumber(change1 || '0')
+    const changeBn = changeBn0.plus(changeBn1)
+
     return {
-      changeBn: new BigNumber(rateObject.change0 || '0'),
-      odds: toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).toString(), 2),
+      changeBn,
+      odds: toFixedWithoutTrailingZero(new BigNumber(base).plus(changeBn).toString(), 2),
     }
   }
 

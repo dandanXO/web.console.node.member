@@ -22,7 +22,7 @@ onBeforeMount(() => {
 onBeforeUnmount(gameStore.resetNumberPickers)
 </script>
 <template>
-  <div class="flex-1 font-noto-sans-tc text-txt-base">
+  <div class="max-w-[1140px] flex-1 font-noto-sans-tc text-txt-base">
     <!-- Title bar -->
     <div class="flex h-10 items-center justify-between rounded-t-[20px] bg-[#363636] px-4">
       <div>

@@ -19,6 +19,7 @@ const toast = useToast()
 const gameStore = useGameStore()
 
 const tabIndex = ref(0)
+const showConfirmLoading = ref(false)
 const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
 const { clearQiuseBets } = gameStore
@@ -42,6 +43,7 @@ const bindEvents = () => {
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
+      showConfirmLoading.value = false
     }
   })
 }
@@ -55,9 +57,15 @@ onMounted(() => {
 })
 
 const handleConfirmBet = () => {
+  showConfirmLoading.value = true
   gameStore.postCurrentQiuseBetsToWs({
     ballIndex: tabIndex.value,
   })
+}
+
+const handleCancelBet = () => {
+  betConfirmModal.value?.close()
+  showConfirmLoading.value = false
 }
 </script>
 <template>
@@ -73,8 +81,9 @@ const handleConfirmBet = () => {
 
     <QiuseBetConfirmModal
       ref="betConfirmModal"
+      :show-confirm-loading="showConfirmLoading"
       :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
+      :on-cancel="handleCancelBet"
     />
     <QiuseBetErrorModal ref="betErrorModal" />
   </div>

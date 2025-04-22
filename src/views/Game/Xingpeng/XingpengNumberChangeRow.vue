@@ -40,7 +40,9 @@ const noRateOpt = computed(() => {
 
 const rewardRate = computed(() => {
   const baseBn = new BigNumber(rewardRateOpt.value?.base ?? '0')
-  const changeBn = new BigNumber(rewardRateOpt.value?.change0 ?? '0')
+  const changeBn0 = new BigNumber(rewardRateOpt.value?.change0 ?? '0')
+  const changeBn1 = new BigNumber(rewardRateOpt.value?.change1 ?? '0')
+  const changeBn = changeBn0.plus(changeBn1)
 
   if (baseBn.isZero()) return '--'
   return baseBn.plus(changeBn).toString()
@@ -48,17 +50,23 @@ const rewardRate = computed(() => {
 
 const retainRate = computed(() => {
   const baseBn = new BigNumber(retainRateOpt.value?.base ?? '0')
-  const changeBn = new BigNumber(retainRateOpt.value?.change0 ?? '0')
+  const changeBn0 = new BigNumber(retainRateOpt.value?.change0 ?? '0')
+  const changeBn1 = new BigNumber(retainRateOpt.value?.change1 ?? '0')
+  const changeBn = changeBn0.plus(changeBn1)
 
   if (baseBn.isZero()) return '--'
   return baseBn.plus(changeBn).toString()
 })
 
 const change = computed(() => {
-  const v = gameStore.isOddsGame
+  const v0 = gameStore.isOddsGame
     ? rewardRateOpt.value?.change0 ?? '0'
     : retainRateOpt.value?.change0 ?? '0'
-  return new BigNumber(v)
+  const v1 = gameStore.isOddsGame
+    ? rewardRateOpt.value?.change1 ?? '0'
+    : retainRateOpt.value?.change1 ?? '0'
+
+  return new BigNumber(v0).plus(v1)
 })
 
 const changeClass = computed(() => {

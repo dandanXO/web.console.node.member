@@ -40,8 +40,8 @@ const getRateObject = (symbol: string) => {
 
   if (!rateObject) return ''
 
-  const { base, change0 } = rateObject
-  return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).toString(), 2)
+  const { base, change0, change1 } = rateObject
+  return toFixedWithoutTrailingZero(new BigNumber(base).plus(change0).plus(change1).toString(), 2)
 }
 
 const betUnits = computed(() => {

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import MobileDrawer from '@/components/MobileDrawer'
 import LoadingBlock from '@/components/LoadingBlock'
 import { useSocketStore } from '@/stores'
+import MobileWsReconnectModal from '@/components/MobileWsReconnectModal'
 
 const socketStore = useSocketStore()
 </script>
@@ -19,5 +21,6 @@ const socketStore = useSocketStore()
         <MobileDrawer />
       </template>
     </div>
+    <MobileWsReconnectModal />
   </div>
 </template>
