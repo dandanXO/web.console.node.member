@@ -18,9 +18,13 @@ interface Props {
   order: Order<OrderDataType<any>>
 }
 
+interface Emits {
+  (e: 'openOrderSlipsModal', order: Order<OrderDataType<any>>): void
+}
+
 const props = defineProps<Props>()
 
-const emit = defineEmits<{ (e: 'openOrderDetailModal', orderId: string): void }>()
+const emit = defineEmits<Emits>()
 
 const playId = computed(() => props.order.data!.play_id)
 
@@ -79,7 +83,7 @@ const hasSameSlipAmount = computed(() => {
       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
       <span
         class="cursor-pointer text-wave-blue underline underline-offset-2"
-        @click="emit('openOrderDetailModal', props.order.id!)"
+        @click="emit('openOrderSlipsModal', props.order)"
       >
         {{ order.slips_total }}
       </span>
@@ -96,7 +100,7 @@ const hasSameSlipAmount = computed(() => {
         <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
         <span
           class="cursor-pointer underline underline-offset-2"
-          @click="emit('openOrderDetailModal', props.order.id!)"
+          @click="emit('openOrderSlipsModal', props.order)"
         >
           {{ order.slips_total }}
         </span>

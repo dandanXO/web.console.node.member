@@ -9,7 +9,7 @@ import { usePlayTypeText, useIsComponentActive } from '@/composables'
 
 import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import CollapsibleSlips from './CollapsibleSlips.vue'
-import OrderDetailModal from './OrderDetailModal.vue'
+import OrderSlipsModal from './OrderSlipsModal.vue'
 
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
@@ -17,7 +17,7 @@ const orderStore = useOrderStore()
 const { getPlayTypeText } = usePlayTypeText()
 const { isComponentActive } = useIsComponentActive()
 
-const orderDetailModalRef = ref<InstanceType<typeof OrderDetailModal> | null>(null)
+const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
 
 const getOrderBetResultObject = (order: Order<OrderDataType>) => {
   const expectRewardAmount2 = new BigNumber(order.expect_reward_amount_2 || 0)
@@ -45,15 +45,20 @@ const summaryResult = computed(() => {
   )
 })
 
-const handleOpenOrderDetailModal = (orderId: string) => {
-  orderStore.getOrderDetailFromWs({ orderId })
+const handleOpenOrderDetailModal = (order: Order<OrderDataType<any>>) => {
+  orderStore.getOrderSlipsFromWs({ order })
+}
+
+const handleCloseOrderSlipsModal = () => {
+  orderSlipsModalRef.value?.close()
+  orderStore.clearOrderSlips()
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.GET.user.order', () => {
+  socketStore.on('RSP.GET.user.order.slips', () => {
     if (!isComponentActive.value) return
     // order data 會從 store 取得
-    orderDetailModalRef.value?.showModal()
+    orderSlipsModalRef.value?.showModal()
   })
 }
 
@@ -177,7 +182,7 @@ onMounted(() => {
 
                 <CollapsibleSlips
                   :order="order"
-                  @open-order-detail-modal="handleOpenOrderDetailModal"
+                  @open-order-slips-modal="handleOpenOrderDetailModal"
                 />
               </template>
             </th>
@@ -220,10 +225,10 @@ onMounted(() => {
     </div>
   </div>
 
-  <OrderDetailModal
-    ref="orderDetailModalRef"
-    @confirm="orderDetailModalRef?.close()"
-    @cancel="orderDetailModalRef?.close()"
+  <OrderSlipsModal
+    ref="orderSlipsModalRef"
+    @confirm="handleCloseOrderSlipsModal"
+    @cancel="handleCloseOrderSlipsModal"
   />
 </template>
 

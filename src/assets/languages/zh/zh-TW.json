@@ -492,8 +492,8 @@
     "cancel": "取消",
     "confirm": "確認"
   },
-  "orderDetailModal": {
-    "orderDetail": "注數列表"
+  "orderSlipsModal": {
+    "orderSlipList": "注數列表"
   },
   "mobileSheet": {
     "clearSelection": "清除選取",

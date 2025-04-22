@@ -1,40 +1,60 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useSocketStore } from '../socket/socket.store'
-import { ErrorCode, type OrderDetail, type SocketResponseData } from '@/types'
+import {
+  ErrorCode,
+  type Order,
+  type OrderDataType,
+  type OrderDetailSlip,
+  type SocketResponseData,
+} from '@/types'
 
 export const useOrderStore = defineStore('order', () => {
   const socketStore = useSocketStore()
 
-  const orderDetail = ref<OrderDetail>()
+  const currentOrder = ref<Order<OrderDataType<any>>>()
 
-  const getOrderDetailFromWs = ({ orderId }: { orderId: string }) => {
-    // WS: 01.03
+  const currentOrderSlips = ref<OrderDetailSlip[]>()
+
+  const getOrderSlipsFromWs = ({ order }: { order: Order<OrderDataType<any>> }) => {
+    console.log(order)
+    currentOrder.value = order
+
+    // WS: 01.10
     socketStore.emit({
-      action: 'REQ.GET.user.order',
+      action: 'REQ.GET.user.order.slips',
       data: {
         route: {
           user_id: 'me',
-          order_id: orderId,
+          order_id: order.id,
         },
         query: {
-          // option_values: game|span|slips|game_id|span_id|result|amount|retain_amount|rebate_amount|reward_amount|refund_amount|redeem_started_at|redeem_started_by|redeem_stopped_at|redeem_stopped_by|created_at|created_by
-          fields:
-            'game|span|slips|game_id|span_id|result|amount|retain_amount|rebate_amount|reward_amount|refund_amount|redeem_started_at|redeem_started_by|redeem_stopped_at|redeem_stopped_by|created_at|created_by',
+          page: 1,
+          size: 10,
         },
       },
     })
   }
 
+  const clearOrderSlips = () => {
+    currentOrder.value = undefined
+    currentOrderSlips.value = undefined
+  }
+
   // WS: 01.03
-  socketStore.on('RSP.GET.user.order', (data: SocketResponseData<{ order: OrderDetail }>) => {
-    if (data.err === ErrorCode.success) {
-      orderDetail.value = data.msg.order
-    }
-  })
+  socketStore.on(
+    'RSP.GET.user.order.slips',
+    (data: SocketResponseData<{ slips: OrderDetailSlip[] }>) => {
+      if (data.err === ErrorCode.success) {
+        currentOrderSlips.value = data.msg.slips
+      }
+    },
+  )
 
   return {
-    orderDetail,
-    getOrderDetailFromWs,
+    currentOrder,
+    currentOrderSlips,
+    clearOrderSlips,
+    getOrderSlipsFromWs,
   }
 })

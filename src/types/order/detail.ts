@@ -1,24 +1,12 @@
-import type { GameInfo } from '../game'
-import type { SpanInfo } from '../span'
+import type { RspSlipBase } from './common'
 
-export interface OrderDetail {
-  id: string
-  game_id: string
-  game?: GameInfo
-  span_id: string
-  span?: SpanInfo
-  data: {
-    // Todo: 使用更明確的 Slip type
-    slips: any[]
-    game_id: string
-    span_id: string
-    play_id: string
-  }
-  amount: string
-  retain_amount: string
-  rebate_amount: string
-  reward_amount: string
+export interface OrderDetailSlip<D = any> extends RspSlipBase {
+  data: D
   refund_amount: string
+  expect_reward_rate_1: string
+  expect_reward_rate_2: string
+  expect_reward_amount_1: string
+  expect_reward_amount_2: string
   status: number
   created_at: string
 }
