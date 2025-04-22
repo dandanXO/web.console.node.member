@@ -1,19 +1,12 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useSocketStore } from '../socket/socket.store'
-import { ErrorCode, type Order, type Slip, type SocketResponseData } from '@/types'
+import { ErrorCode, type OrderDetail, type SocketResponseData } from '@/types'
 
 export const useOrderStore = defineStore('order', () => {
   const socketStore = useSocketStore()
 
-  const orderDetail = ref<
-    Order<{
-      game_id: string
-      play_id: string
-      span_id: string
-      slips: { data: Slip[] }
-    }>
-  >()
+  const orderDetail = ref<OrderDetail>()
 
   const getOrderDetailFromWs = ({ orderId }: { orderId: string }) => {
     // WS: 01.03
@@ -34,23 +27,11 @@ export const useOrderStore = defineStore('order', () => {
   }
 
   // WS: 01.03
-  socketStore.on(
-    'RSP.GET.user.order',
-    (
-      data: SocketResponseData<{
-        order: Order<{
-          game_id: string
-          play_id: string
-          span_id: string
-          slips: { data: Slip[] }
-        }>
-      }>,
-    ) => {
-      if (data.err === ErrorCode.success) {
-        orderDetail.value = data.msg.order
-      }
-    },
-  )
+  socketStore.on('RSP.GET.user.order', (data: SocketResponseData<{ order: OrderDetail }>) => {
+    if (data.err === ErrorCode.success) {
+      orderDetail.value = data.msg.order
+    }
+  })
 
   return {
     orderDetail,

@@ -139,7 +139,7 @@ onMounted(() => {
             <!-- 注單訊息 -->
             <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
             <th
-              class="p-2.5align-top w-[250px] text-nowrap text-[13px] font-medium text-txt-card-base"
+              class="w-[250px] text-nowrap p-2.5 align-top text-[13px] font-medium text-txt-card-base"
             >
               <div class="font-bold text-txt-card-tit">
                 {{ $t(`games.${order.game?.id}`) }} {{ order.span?.code }} 期
