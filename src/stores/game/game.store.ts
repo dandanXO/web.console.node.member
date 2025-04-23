@@ -53,7 +53,6 @@ import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isPlayTypeWithSymbol, isShengxiaoPlayType, isShuangmianPlayType } from '@/utils/play'
 import {
-  useQiuseStepPlayData,
   useSelectedNumbers,
   useZhupengPicker,
   useXingpengNavId,
@@ -277,15 +276,6 @@ export const useGameStore = defineStore('game', () => {
     getDuoxuanNumberRetainOptionMap,
     isDuoxuanNumberEnabled,
   } = useDuoxuanStepPlayDataMap()
-
-  const {
-    getQiuseOddsObject,
-    setQiuseStepPlayData,
-    getQiuseNumberGeneralRetainRateObject,
-    getQiuseNumberGeneralRewardRateObject,
-    getQiuseNumberSpecialRetainRateObject,
-    getQiuseNumberSpecialRewardRateObject,
-  } = useQiuseStepPlayData()
 
   const {
     xingpengAmountBetsMap,
@@ -736,8 +726,6 @@ export const useGameStore = defineStore('game', () => {
       step.data.option.play[step.play_id as 'TEWEI3' | 'TAIHAO']
     ) {
       setPlayControlSetRenderOptionMap(step.data)
-    } else if (step.play_id === 'QIUSE' && step.data.option.play.QIUSE) {
-      setQiuseStepPlayData(step.data.option.play.QIUSE)
     } else if (step.play_id === 'XINGPENG' && step.data.option.play) {
       setXingpengStepPlayDataMap(step.data.option.play)
     } else if (step.play_id === 'TIANDIPENG' && step.data.option.play) {
@@ -1937,7 +1925,6 @@ export const useGameStore = defineStore('game', () => {
     getDuoxuanNumberRewardOptionMap,
     getDuoxuanNumberRetainOptionMap,
     isDuoxuanNumberEnabled,
-    getQiuseOddsObject,
     updateQiuseBet,
     incrementQiuseBet,
     clearQiuseBets,
@@ -1946,10 +1933,6 @@ export const useGameStore = defineStore('game', () => {
     incrementShengxiaoBet,
     clearShengxiaoBets,
     deleteShengxiaoBet,
-    getQiuseNumberGeneralRetainRateObject,
-    getQiuseNumberGeneralRewardRateObject,
-    getQiuseNumberSpecialRetainRateObject,
-    getQiuseNumberSpecialRewardRateObject,
     updateXingpengBetAmount,
     incrementXingpengBetAmount,
     resetXingpengBetAmounts,

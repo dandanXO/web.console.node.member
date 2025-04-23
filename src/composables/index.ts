@@ -1,5 +1,4 @@
 export * from './useIsComponentActive'
-export * from './useQiuseStepPlayData'
 export * from './useIsComponentActive'
 export * from './useNumberRateObject'
 export * from './useSelectedNumbers'

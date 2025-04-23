@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import { QiuseTypes } from '@/types'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useQiusePlayStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
@@ -17,25 +17,20 @@ const props = defineProps<{
 
 defineEmits(['input-focus', 'input-click'])
 
+const selfPlayStore = useQiusePlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
-const {
-  getQiuseNumberGeneralRewardRateObject,
-  getQiuseNumberSpecialRewardRateObject,
-  getQiuseNumberGeneralRetainRateObject,
-  getQiuseNumberSpecialRetainRateObject,
-} = gameStore
 
 const isSpecial = computed(() => props.selectedBall === 'tema')
 
 const getRateObject = (symbol: string) => {
   const rateObject = isSpecial.value
     ? authStore.isOddsMode
-      ? getQiuseNumberSpecialRewardRateObject(symbol)
-      : getQiuseNumberSpecialRetainRateObject(symbol)
+      ? selfPlayStore.getSpecialRewardRateObject(symbol)
+      : selfPlayStore.getSpecialRetainRateObject(symbol)
     : authStore.isOddsMode
-      ? getQiuseNumberGeneralRewardRateObject(props.selectedBall, symbol)
-      : getQiuseNumberGeneralRetainRateObject(props.selectedBall.toString(), symbol)
+      ? selfPlayStore.getGeneralRewardRateObject(props.selectedBall, symbol)
+      : selfPlayStore.getGeneralRetainRateObject(props.selectedBall, symbol)
 
   if (!rateObject) return ''
 
