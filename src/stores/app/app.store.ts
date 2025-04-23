@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
 import type { MainPlayType } from '@/types'
+import { localStorageKeys } from '@/utils/constants'
 
 const playNavTabs: {
   title: string
@@ -93,10 +94,18 @@ const mobileDefaultPlays: MainPlayType[] = [
   'DUOXUANZHONG_DUOZU',
 ]
 
-export const useAppStore = defineStore('app', () => {
-  const { t } = useI18n()
+enum DesignTheme {
+  modern = 'modern',
+  legacy = 'legacy',
+}
 
+export const useAppStore = defineStore('app', () => {
   const currentGameTab = ref('HOT')
+  const uiTheme = ref<DesignTheme>(
+    (localStorage.getItem(localStorageKeys.userSettingsTheme) as DesignTheme) || DesignTheme.modern,
+  )
+
+  const { t, locale } = useI18n()
 
   const playNavList = computed(() => {
     const tab = playNavTabs.find((tab) => tab.id === currentGameTab.value)
@@ -119,12 +128,24 @@ export const useAppStore = defineStore('app', () => {
     currentGameTab.value = value
   }
 
+  const updateLocale = (newLocale: string) => {
+    locale.value = newLocale
+  }
+
+  const toggleUiTheme = () => {
+    uiTheme.value = uiTheme.value === DesignTheme.modern ? DesignTheme.legacy : DesignTheme.modern
+    localStorage.setItem(localStorageKeys.userSettingsTheme, uiTheme.value)
+  }
+
   return {
     currentGameTab,
-    setCurrentGameTab,
+    uiTheme,
     playNavTabs,
     playNavList,
     mobilePlayNavList,
     getDefaultPlayId,
+    setCurrentGameTab,
+    updateLocale,
+    toggleUiTheme,
   }
 })
