@@ -131,7 +131,7 @@ const handleToggleNumber = (idx: number) => {
       class="dropdown-content pointer-events-none left-1/2 top-1/2 z-[1] flex w-max translate-x-1/3 flex-col gap-[2px] rounded bg-bw-100 px-[15px] py-[10px] text-[13px] shadow-[0_4px_16px_0_rgba(0,0,0,0.5)]"
     >
       <div class="mb-[5px] flex items-center">
-        <span class="font-bold text-txt-card-tit">{{ gameStore.currentGameInfo?.name }}</span>
+        <span class="font-bold text-txt-card-tit">{{ gameStore.currentGameSetting?.name }}</span>
         <span class="mx-1 font-bold text-txt-attention-disable">|</span>
         <span class="mr-1 font-bold text-txt-attention">{{ padLeadingZero(number, 2) }}</span>
       </div>

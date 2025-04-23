@@ -62,24 +62,24 @@ const navItems = computed<NavItem[]>(() => {
 })
 
 const spanStatus = computed(() => {
-  if (!gameStore.currentGameInfo?.span) return SpanStatus.closed
+  if (!gameStore.currentGameSetting?.span) return SpanStatus.closed
   return gameStore.isOddsGame
-    ? gameStore.currentGameInfo.span.status_2
-    : gameStore.currentGameInfo.span.status_1
+    ? gameStore.currentGameSetting.span.status_2
+    : gameStore.currentGameSetting.span.status_1
 })
 
 const spanOpenedAt = computed(() => {
-  if (!gameStore.currentGameInfo?.span) return null
+  if (!gameStore.currentGameSetting?.span) return null
   return gameStore.isOddsGame
-    ? gameStore.currentGameInfo.span.opened_at_2
-    : gameStore.currentGameInfo.span.opened_at_1
+    ? gameStore.currentGameSetting.span.opened_at_2
+    : gameStore.currentGameSetting.span.opened_at_1
 })
 
 const spanClosedAt = computed(() => {
-  if (!gameStore.currentGameInfo?.span) return null
+  if (!gameStore.currentGameSetting?.span) return null
   return gameStore.isOddsGame
-    ? gameStore.currentGameInfo.span.closed_at_2
-    : gameStore.currentGameInfo.span.closed_at_1
+    ? gameStore.currentGameSetting.span.closed_at_2
+    : gameStore.currentGameSetting.span.closed_at_1
 })
 
 const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
@@ -87,7 +87,7 @@ const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
 const showSpanCode = computed(() => !!spanStatus.value)
 
 const countDownTime = computed(() => {
-  if (!gameStore.currentGameInfo?.span || spanStatus.value === null) return 0
+  if (!gameStore.currentGameSetting?.span || spanStatus.value === null) return 0
 
   const targetTime =
     spanStatus.value === SpanStatus.opened ? spanClosedAt.value : spanOpenedAt.value
@@ -132,13 +132,13 @@ const countDownTime = computed(() => {
         :class="showSpanCode ? 'justify-between' : 'justify-center'"
       >
         <div class="text-[20px] font-[700] leading-[29px] tracking-[1px]">
-          {{ gameStore.currentGameInfo?.name }}
+          {{ gameStore.currentGameSetting?.name }}
         </div>
         <div
           v-if="showSpanCode"
           class="rounded-[20px] bg-wave-red px-2.5 py-0.5 text-[13px] tracking-[0.65px]"
         >
-          {{ gameStore.currentGameInfo?.span?.code + $t('gameNav.span') }}
+          {{ gameStore.currentGameSetting?.span?.code + $t('gameNav.span') }}
         </div>
       </div>
       <div v-if="countDownTime > 0" class="flex flex-row">

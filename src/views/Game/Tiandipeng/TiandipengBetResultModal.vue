@@ -137,9 +137,9 @@ defineExpose({ showModal, close, addRspData })
         class="absolute bottom-[-10px] left-[-20px] right-[-20px] border-b border-[#ECECEC]"
       ></div>
       <div class="flex items-center text-[16px] font-[700]">
-        {{ gameStore.currentGameInfo?.name }}
+        {{ gameStore.currentGameSetting?.name }}
         <span class="px-[5px] text-[16px] font-[700] text-wave-blue">
-          {{ gameStore.currentGameInfo?.span?.code }}
+          {{ gameStore.currentGameSetting?.span?.code }}
         </span>
         {{ $t('shuangmianDashboard.span') }}
       </div>

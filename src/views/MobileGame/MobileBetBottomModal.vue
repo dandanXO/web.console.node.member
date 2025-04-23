@@ -20,8 +20,10 @@ const betAmount = computed(() => props.amount ?? gameStore.numberPickerTotalBetU
 <template>
   <MobileModal type="bottom" class="bet-bottom-modal" v-model="open">
     <template #title>
-      {{ gameStore.currentGameInfo?.name }}
-      <span class="mx-1 font-bold text-wave-blue">{{ gameStore.currentGameInfo?.span?.code }}</span>
+      {{ gameStore.currentGameSetting?.name }}
+      <span class="mx-1 font-bold text-wave-blue">
+        {{ gameStore.currentGameSetting?.span?.code }}
+      </span>
       {{ $t('gameNav.span') }}
     </template>
 

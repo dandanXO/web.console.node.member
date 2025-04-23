@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 
-import { type GameInfo, SpanStatus, type GameTypeId } from '@/types'
+import { type GameSetting, SpanStatus, type GameTypeId } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore } from '@/stores'
 
@@ -24,7 +24,7 @@ const GAME_BACKGROUND_IMAGE_MAP: {
 }
 
 interface Props {
-  gameInfo: GameInfo
+  gameSetting: GameSetting
 }
 
 const props = defineProps<Props>()
@@ -32,20 +32,20 @@ const props = defineProps<Props>()
 const gameStore = useGameStore()
 
 const bgStyle = computed(() => ({
-  backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[props.gameInfo.id]})`,
+  backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[props.gameSetting.id]})`,
 }))
 
 const spanStatus = computed(() => {
-  if (!props.gameInfo.span) return SpanStatus.closed
-  return gameStore.isOddsGame ? props.gameInfo.span.status_2 : props.gameInfo.span.status_1
+  if (!props.gameSetting.span) return SpanStatus.closed
+  return gameStore.isOddsGame ? props.gameSetting.span.status_2 : props.gameSetting.span.status_1
 })
 
 const countDownTime = computed<number>(() => {
-  if (!props.gameInfo.span) return 0
+  if (!props.gameSetting.span) return 0
 
   const closedAt = gameStore.isOddsGame
-    ? props.gameInfo.span.closed_at_2
-    : props.gameInfo.span.closed_at_1
+    ? props.gameSetting.span.closed_at_2
+    : props.gameSetting.span.closed_at_1
 
   // TODO: need to confirm data structure with Sean wether there's started_at_2 & started_at_1
   // const startedAt = gameStore.isOddsGame
@@ -57,8 +57,8 @@ const countDownTime = computed<number>(() => {
     if (!closedAt) return 0
     timeDiff = Date.parse(closedAt) - Date.now()
   } else {
-    if (!props.gameInfo.span.started_at) return 0
-    timeDiff = Date.parse(props.gameInfo.span.started_at) - Date.now()
+    if (!props.gameSetting.span.started_at) return 0
+    timeDiff = Date.parse(props.gameSetting.span.started_at) - Date.now()
   }
   return timeDiff > 0 ? timeDiff : 0
 })
@@ -68,8 +68,8 @@ const countDownTime = computed<number>(() => {
     :to="{
       name: 'game',
       params: {
-        gameId: gameInfo.id,
-        spanId: gameInfo.span?.id,
+        gameId: gameSetting.id,
+        spanId: gameSetting.span?.id,
       },
     }"
   >
@@ -114,7 +114,7 @@ const countDownTime = computed<number>(() => {
       <div class="card-body flex w-full flex-col gap-[10px] p-0">
         <!-- 遊戲 Title -->
         <div class="py-[5px] text-center text-[16px]">
-          {{ $t(`games.${gameInfo.id}`) }}
+          {{ $t(`games.${gameSetting.id}`) }}
         </div>
 
         <!-- 遊戲跳轉按鈕 -->

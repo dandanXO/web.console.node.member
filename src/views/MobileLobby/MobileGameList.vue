@@ -23,9 +23,9 @@ onMounted(() => {
 
     <div class="grid grid-cols-2 gap-4">
       <GameCard
-        v-for="gameInfo in gameStore.gameInfoList"
-        :key="gameInfo.id"
-        :game-info="gameInfo"
+        v-for="game in gameStore.availableGames"
+        :key="game.id"
+        :game-setting="game"
         class="card bg-base-100 shadow-xl"
       />
     </div>
