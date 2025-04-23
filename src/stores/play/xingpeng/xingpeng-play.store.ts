@@ -1,38 +1,41 @@
-import { computed, ref } from 'vue'
-import { useAuthStore } from '@/stores'
-import { xingpengPlays } from '@/utils/constants'
+import { computed } from 'vue'
+import { defineStore } from 'pinia'
+
+import { usePlayStore, useAuthStore } from '@/stores'
 import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
   XingpengPlayType,
   XingpengStepPlayData,
-  XingpengStepPlayDataMap,
 } from '@/types'
+import { xingpengPlays } from '@/utils/constants'
 
-export const useXingpengStepPlayDataMap = () => {
+export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
-
-  const xingpengStepPlayDataMap = ref<XingpengStepPlayDataMap>()
+  const playStore = usePlayStore()
 
   const xingpengControlModeDataMap = computed(() => {
+    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
+      return
+    }
+
     const [mode, type, group] = [
       authStore.userControlMode,
       authStore.userControlType,
       authStore.userControlGroup,
     ]
 
-    if (!mode || !type || !group) return undefined
+    if (!mode || !type || !group) return
 
     return xingpengPlays.reduce<{
       [key in XingpengPlayType]?: XingpengStepPlayData[typeof mode][typeof type][typeof group]
     }>((acc, play) => {
-      return { ...acc, [play]: xingpengStepPlayDataMap.value?.[play]?.[mode][type][group] }
+      return {
+        ...acc,
+        [play]: playStore.currentStepData?.data.option.play?.[play]?.[mode][type][group],
+      }
     }, {})
   })
-
-  const setXingpengStepPlayDataMap = (data: XingpengStepPlayDataMap) => {
-    xingpengStepPlayDataMap.value = data
-  }
 
   const getXingpengNumberRewardOptionMap = (number: string) => {
     return xingpengPlays.reduce<{ [key in XingpengPlayType]?: PlayControlRewardOption }>(
@@ -63,11 +66,8 @@ export const useXingpengStepPlayDataMap = () => {
   }
 
   return {
-    xingpengStepPlayDataMap,
-    xingpengControlModeDataMap,
-    setXingpengStepPlayDataMap,
     getXingpengNumberRewardOptionMap,
     getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
   }
-}
+})

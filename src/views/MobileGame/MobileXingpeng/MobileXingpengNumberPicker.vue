@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
@@ -12,6 +12,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useXingpengPlayStore()
 const gameStore = useGameStore()
 
 // TODO: 根據狀態二三四五星之一賠率顯示
@@ -28,7 +29,7 @@ const isSelected = computed<boolean>(() => {
 const isNumberEnabled = computed<boolean>(() => {
   return true
   // TODO: SL-542
-  // return isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
+  // return selfPlayStore.isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
