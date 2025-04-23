@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
@@ -19,6 +19,7 @@ const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 
 const {
@@ -35,7 +36,6 @@ const {
   maxBetCap,
   maxBetUnits,
   minBetUnits,
-  isOddsGame,
   playControlSetRenderOptionMap,
 } = storeToRefs(gameStore)
 
@@ -145,12 +145,12 @@ const handleChipClick = (chip: number) => {
     <div class="flex w-7/12 flex-col gap-[3px] p-1">
       <!-- 本金 (信用版) or 賠率 (現金版) -->
       <div class="flex h-5 items-center justify-end text-[16px] font-[700] text-txt-attention">
-        {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
+        {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
       </div>
 
       <div class="flex flex-col gap-1">
         <!-- 每注金額 -->
-        <div v-show="!isOddsGame" class="text-[12px] font-bold text-txt-attention">
+        <div v-show="!authStore.isOddsMode" class="text-[12px] font-bold text-txt-attention">
           {{ maxBetCap }}
         </div>
 
@@ -166,7 +166,7 @@ const handleChipClick = (chip: number) => {
               @input="handleInput"
               @focus="handleInputFocus"
               @keydown="preventNonNumberKeyDown"
-              :placeholder="isOddsGame ? '0' : '0.00'"
+              :placeholder="authStore.isOddsMode ? '0' : '0.00'"
               :min="minBetUnits"
               :max="maxBetUnits"
               :step="minBetUnits"
@@ -179,7 +179,7 @@ const handleChipClick = (chip: number) => {
               v-model:isVisible="isChipSelectorVisible"
             />
           </div>
-          <template v-if="!isOddsGame">
+          <template v-if="!authStore.isOddsMode">
             {{ $t('numberPicker.creditGameUnit') }}
           </template>
         </div>

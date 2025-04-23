@@ -5,7 +5,7 @@ import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useAuthStore, useGameStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
@@ -21,6 +21,7 @@ import BetErrorModal from './BetErrorModal.vue'
 const toast = useToast()
 const { t } = useI18n()
 const socketStore = useSocketStore()
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
 const { isComponentActive } = useIsComponentActive()
@@ -104,7 +105,7 @@ onBeforeUnmount(() => {
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
       <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
 
-      <template v-if="!gameStore.isOddsGame">
+      <template v-if="!authStore.isOddsMode">
         <button
           class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
         >

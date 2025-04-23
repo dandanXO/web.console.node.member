@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import type { ShuangmianSymbol } from '@/types/play'
 
 import ChipSelector from './ChipSelector.vue'
@@ -20,6 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
   isZhengma: false,
 })
 const gameStore = useGameStore()
+const authStore = useAuthStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -67,7 +68,7 @@ const handleChipClick = (chip: number) => {
         :value="betUnits"
         @input="handleInput"
         @focus="handleInputFocus"
-        :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
+        :placeholder="authStore.isOddsMode ? '0' : '0.00'"
         @keydown="preventNonNumberKeyDown"
         :min="gameStore.minBetUnits"
         :max="gameStore.maxBetUnits"

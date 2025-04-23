@@ -4,13 +4,14 @@ import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 
 const props = defineProps<{
   number: number
   tabIndex: number
 }>()
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 
 const inputRef = ref<HTMLInputElement>()
@@ -20,7 +21,7 @@ const paddedNumber = computed(() => padLeadingZero(currentNumber.value, 3))
 
 const { toggleSelectedNumber } = gameStore
 
-const { selectedNumbersSet, playControlSetRenderOptionMap, isOddsGame } = storeToRefs(gameStore)
+const { selectedNumbersSet, playControlSetRenderOptionMap } = storeToRefs(gameStore)
 
 const handleToggleNumber = () => {
   toggleSelectedNumber(currentNumber.value)
@@ -72,7 +73,7 @@ const retainRate = computed<string>(() => {
       {{ padLeadingZero(currentNumber, 3) }}
     </div>
     <div class="font-montserrat text-[16px] font-[700] text-wave-red">
-      {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
+      {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
     </div>
   </div>
 </template>

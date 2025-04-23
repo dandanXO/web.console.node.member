@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 
 const inputRef = ref<HTMLInputElement>()
@@ -46,7 +47,7 @@ const handleChipClick = (chip: number) => {
         type="number"
         class="focus:border-1 input h-6 w-[168px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
         :value="gameStore.taihaoBetAmount"
-        :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
+        :placeholder="authStore.isOddsMode ? '0' : '0.00'"
         @input="handleInput"
         @keydown="preventNonNumberKeyDown"
         @focus="handleInputFocus"

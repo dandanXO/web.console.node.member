@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
 
 interface Props {
@@ -16,14 +15,13 @@ const props = defineProps<Props>()
 
 const { t } = useI18n()
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
-
-const { isOddsGame } = storeToRefs(gameStore)
 
 const getOddsForBetType = (betType: QiuseTypes) =>
   gameStore.getQiuseOddsObject({
     betType,
-    isOddsGame: isOddsGame.value,
+    isOddsMode: authStore.isOddsMode,
     color: props.color as QiuseColors,
     tabIndex: props.tabIndex,
     pickType: props.pickType,

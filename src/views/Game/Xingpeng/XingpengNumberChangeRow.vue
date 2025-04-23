@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
-import { storeToRefs } from 'pinia'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import starSvg from '@/assets/images/star.svg'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
@@ -19,8 +18,8 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
-const { isOddsGame } = storeToRefs(gameStore)
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
@@ -59,10 +58,10 @@ const retainRate = computed(() => {
 })
 
 const change = computed(() => {
-  const v0 = gameStore.isOddsGame
+  const v0 = authStore.isOddsMode
     ? rewardRateOpt.value?.change0 ?? '0'
     : retainRateOpt.value?.change0 ?? '0'
-  const v1 = gameStore.isOddsGame
+  const v1 = authStore.isOddsMode
     ? rewardRateOpt.value?.change1 ?? '0'
     : retainRateOpt.value?.change1 ?? '0'
 
@@ -73,7 +72,7 @@ const changeClass = computed(() => {
   if (!noRateOpt.value) return 'text-wave-gray'
   return change.value.isZero()
     ? 'text-wave-blue'
-    : (gameStore.isOddsGame ? change.value.isNegative() : change.value.isPositive())
+    : (authStore.isOddsMode ? change.value.isNegative() : change.value.isPositive())
       ? 'text-wave-red'
       : 'text-wave-green'
 })
@@ -85,7 +84,7 @@ const changeClass = computed(() => {
     <span class="text-txt-card-base">{{ $t(`xingpengBetCountType.${play}`) }}</span>
     <span class="text-txt-card-base">{{ $t('numberPicker.odds') }}</span>
     <span class="font-roboto font-bold" :class="changeClass">
-      {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
+      {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
     </span>
   </div>
 </template>

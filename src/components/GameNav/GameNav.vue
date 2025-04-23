@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useRoute } from 'vue-router'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useAuthStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { transformDaysToHours } from '@/utils/time'
@@ -12,6 +12,7 @@ import homeIconPath from '@/assets/images/home-icon.svg'
 import backToGameIconPath from '@/assets/images/back-to-game-icon.svg'
 
 const gameStore = useGameStore()
+const authStore = useAuthStore()
 const route = useRoute()
 
 interface NavItem {
@@ -63,23 +64,23 @@ const navItems = computed<NavItem[]>(() => {
 
 const spanStatus = computed(() => {
   if (!gameStore.currentGameSetting?.span) return SpanStatus.closed
-  return gameStore.isOddsGame
+  return authStore.isOddsMode
     ? gameStore.currentGameSetting.span.status_2
     : gameStore.currentGameSetting.span.status_1
 })
 
-const spanOpenedAt = computed(() => {
+const closedAt = computed(() => {
   if (!gameStore.currentGameSetting?.span) return null
-  return gameStore.isOddsGame
-    ? gameStore.currentGameSetting.span.opened_at_2
-    : gameStore.currentGameSetting.span.opened_at_1
-})
-
-const spanClosedAt = computed(() => {
-  if (!gameStore.currentGameSetting?.span) return null
-  return gameStore.isOddsGame
+  return authStore.isOddsMode
     ? gameStore.currentGameSetting.span.closed_at_2
     : gameStore.currentGameSetting.span.closed_at_1
+})
+
+const openedAt = computed(() => {
+  if (!gameStore.currentGameSetting?.span) return null
+  return authStore.isOddsMode
+    ? gameStore.currentGameSetting.span.opened_at_2
+    : gameStore.currentGameSetting.span.opened_at_1
 })
 
 const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
@@ -89,8 +90,7 @@ const showSpanCode = computed(() => !!spanStatus.value)
 const countDownTime = computed(() => {
   if (!gameStore.currentGameSetting?.span || spanStatus.value === null) return 0
 
-  const targetTime =
-    spanStatus.value === SpanStatus.opened ? spanClosedAt.value : spanOpenedAt.value
+  const targetTime = spanStatus.value === SpanStatus.opened ? closedAt.value : openedAt.value
   if (!targetTime) return 0
   const timeDiff = Date.parse(targetTime) - Date.now()
   return timeDiff > 0 ? timeDiff : 0

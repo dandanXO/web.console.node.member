@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
-import { storeToRefs } from 'pinia'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useAuthStore } from '@/stores'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
   TiandipengBetCountType,
   PlayControlRewardOption,
@@ -11,7 +11,6 @@ import type {
 } from '@/types'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
@@ -22,7 +21,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const gameStore = useGameStore()
-const { isOddsGame } = storeToRefs(gameStore)
+const authStore = useAuthStore()
 
 // TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
@@ -136,10 +135,10 @@ const noRateOpt = computed(() => {
 })
 
 const change = computed(() => {
-  const v0 = gameStore.isOddsGame
+  const v0 = authStore.isOddsMode
     ? rewardRateOpt.value?.change0 ?? '0'
     : retainRateOpt.value?.change0 ?? '0'
-  const v1 = gameStore.isOddsGame
+  const v1 = authStore.isOddsMode
     ? rewardRateOpt.value?.change1 ?? '0'
     : retainRateOpt.value?.change1 ?? '0'
   return new BigNumber(v0).plus(v1)
@@ -151,15 +150,19 @@ const changeClass = computed(() => {
 
   return change.value.isZero()
     ? 'text-wave-blue'
-    : (gameStore.isOddsGame ? change.value.isNegative() : change.value.isPositive())
+    : (authStore.isOddsMode ? change.value.isNegative() : change.value.isPositive())
       ? 'text-wave-red'
       : 'text-wave-green'
 })
+
+const rate = computed(() =>
+  toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate.value : retainRate.value, 2),
+)
 </script>
 
 <template>
   <MobileNumberPicker
-    :rate="toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2)"
+    :rate="rate"
     :disabled="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"

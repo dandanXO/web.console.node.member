@@ -2,13 +2,14 @@
 import { ref, watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import { padLeadingZero } from '@/utils/numbers'
 import Tewei3ExpressPicker from './Tewei3ExpressPicker.vue'
 import Tewei3NumberPickers from './Tewei3NumberPickers.vue'
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
 const { currentGameId, currentPlayId } = storeToRefs(gameStore)
@@ -47,7 +48,7 @@ onBeforeUnmount(() => {
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
       <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
 
-      <template v-if="!gameStore.isOddsGame">
+      <template v-if="!authStore.isOddsMode">
         <button
           class="btn btn-ghost ml-auto mr-2 h-fit min-h-fit rounded-[100px] border border-main-400 px-[12px] py-[4px] text-[13px] font-[700] text-white hover:border-main-400"
         >

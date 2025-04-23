@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 import TaihaoNumberPicker from './TaihaoNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 10
 
 const TAIHAO_NUMBERS = Array.from({ length: 100 }, (_, index) => index) // start from 0
 
-const gameStore = useGameStore()
+const authStore = useAuthStore()
 
 const gridHeaderStyle = computed<StyleValue>(() => ({
   gridTemplateColumns: `repeat(${DEFAULT_COLS_COUNT},minmax(0,1fr))`,
@@ -31,7 +31,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
         </div>
 
         <div class="w-7/12 text-center text-[12px] font-[500] text-txt-card-tit">
-          <template v-if="gameStore.isOddsGame">
+          <template v-if="authStore.isOddsMode">
             {{ $t('numberPicker.odds') }}
           </template>
           <template v-else>

@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
@@ -21,6 +21,7 @@ const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 const {
   updateNumberPickerBet,
@@ -39,7 +40,6 @@ const {
   maxBetCap,
   maxBetUnits,
   minBetUnits,
-  isOddsGame,
   playControlRenderOptionMap,
 } = storeToRefs(gameStore)
 
@@ -78,20 +78,27 @@ const retainRate = computed<string>(() => {
 })
 
 const rateDisplayClasses = computed(() => {
-  if ((isOddsGame.value && !rewardRateObj.value) || (!isOddsGame.value && !retainRateObj.value))
+  if (
+    (authStore.isOddsMode && !rewardRateObj.value) ||
+    (!authStore.isOddsMode && !retainRateObj.value)
+  )
     return ''
 
   const changeBn0 = new BigNumber(
-    isOddsGame.value ? rewardRateObj.value?.change0 || '0' : retainRateObj.value?.change0 || '0',
+    authStore.isOddsMode
+      ? rewardRateObj.value?.change0 || '0'
+      : retainRateObj.value?.change0 || '0',
   )
   const changeBn1 = new BigNumber(
-    isOddsGame.value ? rewardRateObj.value?.change1 || '0' : retainRateObj.value?.change1 || '0',
+    authStore.isOddsMode
+      ? rewardRateObj.value?.change1 || '0'
+      : retainRateObj.value?.change1 || '0',
   )
   const changeBn = changeBn0.plus(changeBn1)
 
   return changeBn.isZero()
     ? 'text-wave-blue'
-    : (isOddsGame.value ? !changeBn.isPositive() : changeBn.isPositive())
+    : (authStore.isOddsMode ? !changeBn.isPositive() : changeBn.isPositive())
       ? 'text-wave-red'
       : 'text-wave-green'
 })
@@ -191,12 +198,12 @@ const handleChipClick = (chip: number) => {
       class="flex min-w-[45px] items-center justify-center p-1 text-[16px] font-[700]"
       :class="rateDisplayClasses"
     >
-      {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
+      {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
     </div>
 
     <div class="ml-auto flex flex-col items-end gap-1 p-1">
       <!-- 每注金額 -->
-      <div v-show="!isOddsGame" class="text-[12px] font-[400] text-txt-attention">
+      <div v-show="!authStore.isOddsMode" class="text-[12px] font-[400] text-txt-attention">
         {{ maxBetCap }}
       </div>
 
@@ -211,7 +218,7 @@ const handleChipClick = (chip: number) => {
             :value="betUnits"
             @input="handleInput"
             @focus="handleInputFocus"
-            :placeholder="isOddsGame ? '0' : '0.00'"
+            :placeholder="authStore.isOddsMode ? '0' : '0.00'"
             @keydown="preventNonNumberKeyDown"
             :min="minBetUnits"
             :max="maxBetUnits"
@@ -225,7 +232,7 @@ const handleChipClick = (chip: number) => {
             v-model:isVisible="isChipSelectorVisible"
           />
         </div>
-        <template v-if="!isOddsGame">
+        <template v-if="!authStore.isOddsMode">
           {{ $t('numberPicker.creditGameUnit') }}
         </template>
       </div>

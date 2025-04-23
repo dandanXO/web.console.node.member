@@ -205,8 +205,6 @@ export const useGameStore = defineStore('game', () => {
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
-  const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
-
   const {
     currentXingpengNavId,
     isLianpeng,
@@ -564,7 +562,7 @@ export const useGameStore = defineStore('game', () => {
   const getShuangmianRateDisplay = (symbol: string) => {
     return (
       toFixedWithoutTrailingZero(
-        isOddsGame.value ? getShuangmianRewardRate(symbol) : getShuangmianRetainRate(symbol),
+        authStore.isOddsMode ? getShuangmianRewardRate(symbol) : getShuangmianRetainRate(symbol),
         2,
       ) || '-'
     )
@@ -979,13 +977,13 @@ export const useGameStore = defineStore('game', () => {
   )
 
   const generateSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     currentPlayId: MainPlayType,
     zhengmaBallIndex: string,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (numberPickerBetsMap.value.size === 0) return slips
 
       numberPickerBetsMap.value.forEach((unit, number) => {
@@ -1063,7 +1061,7 @@ export const useGameStore = defineStore('game', () => {
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
-    const slips = generateSlips(isOddsGame.value, currentPlayId.value, zhengmaBallIndex.value)
+    const slips = generateSlips(authStore.isOddsMode, currentPlayId.value, zhengmaBallIndex.value)
     if (slips.length === 0) return
 
     const orders = generateOrders(slips)
@@ -1085,13 +1083,13 @@ export const useGameStore = defineStore('game', () => {
    * 而此2 bets maps 也必須從 postQuancheTemaZhengmaBetsToWs 以 params 傳入
    */
   const generateQuancheTemaZhengmaSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     currentPlayId: MainPlayType,
     zhengmaBallIndex: string,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (numberPickerBetsMap.value.size === 0) return slips
 
       numberPickerBetsMap.value.forEach((unit, number) => {
@@ -1168,7 +1166,7 @@ export const useGameStore = defineStore('game', () => {
     if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
     const slips = generateQuancheTemaZhengmaSlips(
-      isOddsGame.value,
+      authStore.isOddsMode,
       currentPlayId.value,
       zhengmaBallIndex.value,
     )
@@ -1193,13 +1191,13 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const generateShuangmianSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     currentPlayId: MainPlayType,
     zhengmaBallIndex: string,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (shuangmianBetsMap.value.size === 0) return slips
 
       shuangmianBetsMap.value.forEach((unit, symbol) => {
@@ -1256,7 +1254,7 @@ export const useGameStore = defineStore('game', () => {
     if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
     const slips = generateShuangmianSlips(
-      isOddsGame.value,
+      authStore.isOddsMode,
       currentPlayId.value,
       zhengmaBallIndex.value,
     )
@@ -1278,13 +1276,13 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const generateQiuseSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     qiuseBetsMap: Map<string, number>,
     ballIndex: number = 0,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (qiuseBetsMap.size === 0) return slips
 
       const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
@@ -1318,7 +1316,7 @@ export const useGameStore = defineStore('game', () => {
   }: { isTest?: boolean; ballIndex?: number } = {}) => {
     if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
-    const slips = generateQiuseSlips(isOddsGame.value, qiuseBetsMap.value, ballIndex)
+    const slips = generateQiuseSlips(authStore.isOddsMode, qiuseBetsMap.value, ballIndex)
     if (slips.length === 0) return
 
     const order: Order = {
@@ -1824,7 +1822,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const clearBets = () => {
-    if (isOddsGame.value) {
+    if (authStore.isOddsMode) {
       resetNumberPickers()
     } else {
       betsMap.value.clear()
@@ -1918,7 +1916,6 @@ export const useGameStore = defineStore('game', () => {
     taihaoBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
-    isOddsGame,
     sortedSelectedNumbers,
     sortedSelectedSymbols,
     xingpengAmountBetsMap,

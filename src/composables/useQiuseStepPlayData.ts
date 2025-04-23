@@ -50,9 +50,9 @@ export const useQiuseStepPlayData = () => {
     betType: QiuseTypes
     tabIndex: string | number
     pickType: QiusePickType
-    isOddsGame: boolean
+    isOddsMode: boolean
   }): { changeBn: BigNumber; odds: string } => {
-    const { color, betType, tabIndex, pickType, isOddsGame } = params
+    const { color, betType, tabIndex, pickType, isOddsMode } = params
 
     if (!qiuseControlModeData.value)
       return {
@@ -67,10 +67,10 @@ export const useQiuseStepPlayData = () => {
     const isSpecial = pickType === QiusePickType.special
 
     const rateObject = isSpecial
-      ? isOddsGame
+      ? isOddsMode
         ? getQiuseNumberSpecialRewardRateObject(fullSymbol)
         : getQiuseNumberSpecialRetainRateObject(fullSymbol)
-      : isOddsGame
+      : isOddsMode
         ? getQiuseNumberGeneralRewardRateObject(tabIndex.toString(), fullSymbol)
         : getQiuseNumberGeneralRetainRateObject(tabIndex.toString(), fullSymbol)
 

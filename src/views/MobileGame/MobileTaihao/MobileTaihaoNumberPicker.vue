@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useAuthStore } from '@/stores'
 import { useNumberRateObject } from '@/composables'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
@@ -15,7 +15,8 @@ const props = defineProps<Props>()
 
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 const gameStore = useGameStore()
-const { isOddsGame, playControlSetRenderOptionMap } = storeToRefs(gameStore)
+const { playControlSetRenderOptionMap } = storeToRefs(gameStore)
+const authStore = useAuthStore()
 
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 
@@ -96,7 +97,7 @@ const handleToggleNumber = (index: number) => {
       class="h-[40px] w-full rounded-[3px] bg-white px-1 pb-[1px] pt-[20px] text-center font-roboto text-[15px] font-black shadow-[0_0_4px_0_#FFFFFFBD]"
       :class="rateClass"
     >
-      {{ toFixedWithoutTrailingZero(isOddsGame ? rewardRate : retainRate, 2) }}
+      {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
     </div>
   </div>
 </template>

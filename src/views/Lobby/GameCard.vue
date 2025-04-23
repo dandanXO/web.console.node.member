@@ -4,7 +4,7 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GameSetting, SpanStatus, type GameTypeId } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { useGameStore } from '@/stores'
+import { useAuthStore } from '@/stores'
 
 import lottoSixPath from '@/assets/images/lobby-lottosix.png'
 import lotto649Path from '@/assets/images/lobby-lotto649.png'
@@ -29,7 +29,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const gameStore = useGameStore()
+const authStore = useAuthStore()
 
 const bgStyle = computed(() => ({
   backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[props.gameSetting.id]})`,
@@ -37,17 +37,17 @@ const bgStyle = computed(() => ({
 
 const spanStatus = computed(() => {
   if (!props.gameSetting.span) return SpanStatus.closed
-  return gameStore.isOddsGame ? props.gameSetting.span.status_2 : props.gameSetting.span.status_1
+  return authStore.isOddsMode ? props.gameSetting.span.status_2 : props.gameSetting.span.status_1
 })
 
 const countDownTime = computed<number>(() => {
   if (!props.gameSetting.span) return 0
 
-  const closedAt = gameStore.isOddsGame
+  const closedAt = authStore.isOddsMode
     ? props.gameSetting.span.closed_at_2
     : props.gameSetting.span.closed_at_1
 
-  const openedAt = gameStore.isOddsGame
+  const openedAt = authStore.isOddsMode
     ? props.gameSetting.span.opened_at_2
     : props.gameSetting.span.opened_at_1
 

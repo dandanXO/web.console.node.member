@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import DuoxuanNumberPicker from './DuoxuanNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
 const gameStore = useGameStore()
+const authStore = useAuthStore()
 
 const gridHeaderStyle = computed<StyleValue>(() => ({
   gridTemplateColumns: `repeat(${DEFAULT_COLS_COUNT},minmax(0,1fr))`,
@@ -33,7 +34,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
         </div>
 
         <div class="flex-1">
-          <template v-if="gameStore.isOddsGame">
+          <template v-if="authStore.isOddsMode">
             {{ $t('numberPicker.odds') }}
           </template>
           <template v-else>
