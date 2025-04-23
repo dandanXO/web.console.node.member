@@ -5,7 +5,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 import {
   ErrorCode,
-  ControlMode,
   QiuseTypes,
   type GameSetting,
   type SocketResponseData,
@@ -928,16 +927,6 @@ export const useGameStore = defineStore('game', () => {
       if (data.err === ErrorCode.success) {
         updatePlayControlOptionsForPlayType(data.msg.step)
       }
-    })
-  }
-
-  const subscribeGamesFromWs = (games: { id: string }[]) => {
-    // WS: 00.02
-    socketStore.emit({
-      action: 'REQ.SUBSCRIBE.games',
-      data: {
-        games,
-      },
     })
   }
 
@@ -1931,7 +1920,6 @@ export const useGameStore = defineStore('game', () => {
     duoxuanBetCount,
     resetPlayId,
     bindEvents,
-    subscribeGamesFromWs,
     getGamesFromWs,
     postCurrentBetsToWs,
     postQuancheTemaZhengmaBetsToWs,

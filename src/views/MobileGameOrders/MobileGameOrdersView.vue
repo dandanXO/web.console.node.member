@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import MobileGameNavbar from '../MobileGame/MobileGameNavbar.vue'
 import MobileGameMarquee from '../MobileGame/MobileGameMarquee.vue'
@@ -10,22 +9,8 @@ import MobileInstantOrders from './MobileInstantOrders.vue'
 import MobileCategorizedOrders from './MobileCategorizedOrders.vue'
 import MobileGameOrdersTab from './MobileGameOrdersTab.vue'
 
-const gameStore = useGameStore()
-
 const currentOrderType = ref(0)
 const currentTab = ref<SpanStatus | 'ALL'>('ALL')
-
-const updateGameData = () => {
-  if (gameStore.currentGameId) {
-    gameStore.subscribeGamesFromWs([{ id: gameStore.currentGameId }])
-  } else {
-    // TODO: Redirect to lobby or show error when there's no gameId in url params
-  }
-}
-
-onMounted(() => {
-  updateGameData()
-})
 </script>
 <template>
   <div
