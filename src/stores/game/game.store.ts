@@ -210,9 +210,17 @@ export const useGameStore = defineStore('game', () => {
   )
 
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
+
+  // TODO: put into self custody play store
   const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
+
+  // TODO: put into self custody play store
   const currentShengxiaoTemaId = ref<ShengxiaoTemaPlayType>('ERXIAO')
-  const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
+
+  const currentGameNumbersCount = computed<number>(() => {
+    return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
+  })
+
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
   const {
@@ -663,10 +671,6 @@ export const useGameStore = defineStore('game', () => {
 
   const updateCurrentGameSetting = (game: GameSetting) => {
     currentGameSetting.value = game
-
-    if (game.data?.numbers.length) {
-      currentGameNumbersCount.value = game.data.numbers.length
-    }
   }
 
   const handleTestBetResponse = (
