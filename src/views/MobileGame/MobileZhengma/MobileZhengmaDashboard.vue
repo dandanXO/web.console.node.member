@@ -10,7 +10,7 @@ import {
   type SocketResponseData,
   type ShuangmianSymbol,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, useQuancheTemaZhengmaPlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -33,6 +33,7 @@ const toast = useToast()
 
 const socketStore = useSocketStore()
 
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 
 const { isComponentActive } = useIsComponentActive()
@@ -282,7 +283,7 @@ watch(zhengmaNavId, (newVal) => {
       -
       {{
         zhengmaNavId === ZhengmaNavId.ballPicker
-          ? $t(`zhengmaNav.nthBall`, { number: gameStore.zhengmaBallIndex })
+          ? $t(`zhengmaNav.nthBall`, { number: selfPlayStore.zhengmaBallIndex })
           : $t(`zhengmaNav.${zhengmaNavId}`)
       }}
     </template>
@@ -347,7 +348,7 @@ watch(zhengmaNavId, (newVal) => {
       -
       {{
         zhengmaNavId === ZhengmaNavId.ballPicker
-          ? $t(`zhengmaNav.nthBall`, { number: gameStore.zhengmaBallIndex })
+          ? $t(`zhengmaNav.nthBall`, { number: selfPlayStore.zhengmaBallIndex })
           : $t(`zhengmaNav.${zhengmaNavId}`)
       }}
     </template>

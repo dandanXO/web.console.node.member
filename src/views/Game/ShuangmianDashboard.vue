@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
 import { type SocketResponseData, type Order, type DetailPlayType, ErrorCode } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, useQuancheTemaZhengmaPlayStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -18,6 +18,7 @@ import BetErrorModal from './BetErrorModal.vue'
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
@@ -107,7 +108,7 @@ onBeforeUnmount(() => {
         <template v-if="gameStore.currentPlayId === 'ZHENGMA'">
           {{
             $t('shuangmianDashboard.number') +
-            gameStore.zhengmaBallIndex +
+            selfPlayStore.zhengmaBallIndex +
             $t('shuangmianDashboard.zhengmaTitle')
           }}
         </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -14,6 +14,7 @@ interface Props {
 }
 
 defineProps<Props>()
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
@@ -59,7 +60,7 @@ defineExpose({ showModal, close })
         {{ $t(`play.${slip.play_id}`) }}
 
         <span v-if="gameStore.currentPlayId === 'ZHENGMA'">
-          - {{ $t('shuangmianDashboard.numberOfBall', { number: gameStore.zhengmaBallIndex }) }}
+          - {{ $t('shuangmianDashboard.numberOfBall', { number: selfPlayStore.zhengmaBallIndex }) }}
         </span>
       </div>
 

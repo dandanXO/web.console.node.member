@@ -5,7 +5,12 @@ import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
-import { useAuthStore, useGameStore, useSocketStore } from '@/stores'
+import {
+  useAuthStore,
+  useGameStore,
+  useQuancheTemaZhengmaPlayStore,
+  useSocketStore,
+} from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
@@ -22,8 +27,9 @@ const toast = useToast()
 const { t } = useI18n()
 const socketStore = useSocketStore()
 const authStore = useAuthStore()
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
-const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
+const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 const { isComponentActive } = useIsComponentActive()
 
 const tabIndex = ref(0)
@@ -56,7 +62,7 @@ const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
 }))
 
 watch(tabIndex, (newTabIndex) => {
-  zhengmaBallIndex.value = zhengmaTabs[newTabIndex].value
+  selfPlayStore.updateZhengmaBallIndex(zhengmaTabs[newTabIndex].value)
 })
 
 const bindEvents = () => {

@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, readonly, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
@@ -11,6 +11,8 @@ import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-play', () => {
+  const zhengmaBallIndex = ref<string>('1')
+
   const authStore = useAuthStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
@@ -56,7 +58,7 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
       const currentModePlayStep =
         currentPlayStep?.[authStore.userControlMode][authStore.userControlType][
           authStore.userControlGroup
-        ].serial[gameStore.zhengmaBallIndex].number
+        ].serial[zhengmaBallIndex.value].number
 
       if (!currentModePlayStep) return {}
 
@@ -95,7 +97,7 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
         const currentModePlayStep =
           currentPlayStep?.[authStore.userControlMode][authStore.userControlType][
             authStore.userControlGroup
-          ].serial[gameStore.zhengmaBallIndex].play?.SHUANGMIAN.set
+          ].serial[zhengmaBallIndex.value].play?.SHUANGMIAN.set
 
         if (!currentModePlayStep) return {}
 
@@ -140,10 +142,23 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
     return toFixedWithoutTrailingZero(rate, 2) || '-'
   }
 
+  const updateZhengmaBallIndex = (index: string) => {
+    zhengmaBallIndex.value = index
+  }
+
+  watch(
+    () => gameStore.currentPlayId,
+    () => {
+      updateZhengmaBallIndex('1')
+    },
+  )
+
   return {
+    zhengmaBallIndex: readonly(zhengmaBallIndex),
     playStepMap,
     getShuangmianRewardRateObj,
     getShuangmianRetainRateObj,
     getShuangmianRateDisplay,
+    updateZhengmaBallIndex,
   }
 })

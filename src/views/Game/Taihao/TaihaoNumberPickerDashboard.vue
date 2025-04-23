@@ -1,21 +1,16 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
-import { ref, watch, onBeforeUnmount } from 'vue'
+import { onBeforeUnmount } from 'vue'
 
 import { useAuthStore, useGameStore } from '@/stores'
-import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
 import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
 
-const { t } = useI18n()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
-const { currentGameId, currentPlayId, zhengmaBallIndex } = storeToRefs(gameStore)
-
-const tabIndex = ref(0)
+const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 
 const handleClearNumberPickers = () => {
   resetNumberPickers()
@@ -24,16 +19,6 @@ const handleClearNumberPickers = () => {
 const handleTestConfirmBet = () => {
   postCurrentBetsToWs({ isTest: true })
 }
-
-const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
-  id: index,
-  title: t('numberPickerDashboard.nthBall', { number: index + 1 }),
-  value: (index + 1).toString(),
-}))
-
-watch(tabIndex, (newTabIndex) => {
-  zhengmaBallIndex.value = zhengmaTabs[newTabIndex].value
-})
 
 onBeforeUnmount(() => {
   resetNumberPickers()
