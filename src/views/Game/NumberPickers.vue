@@ -4,7 +4,7 @@ import { computed, type StyleValue } from 'vue'
 import { useAuthStore, useGameStore } from '@/stores'
 import NumberPicker from './NumberPicker.vue'
 
-const DEFAULT_COLS_COUNT = 5 // TODO: Need to determine from numbers (SL-618)
+const DEFAULT_COLS_COUNT = 5
 
 const authStore = useAuthStore()
 const gameStore = useGameStore()

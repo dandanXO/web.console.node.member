@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
@@ -21,6 +21,7 @@ const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 const {
@@ -40,19 +41,20 @@ const {
   maxBetCap,
   maxBetUnits,
   minBetUnits,
-  playControlRenderOptionMap,
 } = storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
   if (currentPlayId.value === 'ZHENGMA')
     return getZhengmaNumberRewardRateObject(zhengmaBallIndex.value, paddedNumber.value)
-  return playControlRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
+
+  return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
 })
 
 const retainRateObj = computed(() => {
   if (currentPlayId.value === 'ZHENGMA')
     return getZhengmaNumberRetainRateObject(zhengmaBallIndex.value, paddedNumber.value)
-  return playControlRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+
+  return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
 })
 
 const rewardRate = computed<string>(() => {
@@ -115,7 +117,8 @@ const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.nu
 const isNumberEnabled = computed<boolean>(() => {
   if (currentPlayId.value === 'ZHENGMA')
     return !!isZhengmaNumberEnabled(zhengmaBallIndex.value, paddedNumber.value)
-  return !!playControlRenderOptionMap.value.get(paddedNumber.value)?.enabled
+
+  return !!selfPlayStore.playStepMap[paddedNumber.value]?.enabled
 })
 
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))

@@ -174,15 +174,13 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
+  // TODO: put to bet store
   const shengxiaoPickerTotalBetUnits = computed(() => {
     return Array.from(shengxiaoBetsMap.value.values()).reduce(
       (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
       '0',
     )
   })
-
-  // 選號器每個號碼對應的 PlayControlRenderOption (賠率,退水,封號...etc., 聚合後的 PlayControl 資訊)
-  const playControlRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   const playControlShuangmianRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
@@ -478,35 +476,6 @@ export const useGameStore = defineStore('game', () => {
     if (userPlayData) {
       Object.entries(userPlayData).forEach(([key, value]) => {
         playControlSetRenderOptionMap.value.set(key, { ...value, number: key })
-      })
-    }
-  }
-
-  // 更新全車、特碼，一般玩法盤面
-  const setPlayControlRenderOptionMap = (data: StepData) => {
-    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
-      return
-
-    // 當前玩法的盤面資料 (全用戶組)
-    const playData =
-      data.option.play[
-        currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3' | 'TAIHAO'>
-      ]
-
-    if (!playData) return
-
-    playControlRenderOptionMap.value.clear()
-
-    // 當前用戶組的玩法盤面資料
-    const userPlayData =
-      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
-        .number
-    if (userPlayData) {
-      Object.entries(userPlayData).forEach(([key, value]) => {
-        playControlRenderOptionMap.value.set(key, {
-          ...value,
-          number: key,
-        })
       })
     }
   }
@@ -859,7 +828,6 @@ export const useGameStore = defineStore('game', () => {
     } else if (step.play_id.startsWith('DUOXUAN') && step.data.option.play) {
       setDuoxuanStepPlayDataMap(step.data.option.play)
     } else {
-      setPlayControlRenderOptionMap(step.data)
       setPlayControlShuangmianRenderOptionMap(step.data)
     }
   }
@@ -1936,7 +1904,6 @@ export const useGameStore = defineStore('game', () => {
     symbolPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     shengxiaoPickerTotalBetUnits,
-    playControlRenderOptionMap,
     playControlShuangmianRenderOptionMap,
     playControlSetRenderOptionMap,
     gameOrders,
@@ -2002,7 +1969,6 @@ export const useGameStore = defineStore('game', () => {
     postCurrentTiandipengBetsToWs,
     postCurrentQiuseBetsToWs,
     postCurrentDuoxuanBetsToWs,
-    getGamePlayStep,
     getOrdersFromWs,
     getGameResultsFromWs,
     hasSelectedNumbers,
