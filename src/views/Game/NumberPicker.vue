@@ -24,17 +24,8 @@ const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
+const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
 const {
-  updateNumberPickerBet,
-  incrementNumberPickerBet,
-  toggleSelectedNumber,
-  isZhengmaNumberEnabled,
-  getZhengmaNumberRetainRateObject,
-  getZhengmaNumberRewardRateObject,
-} = gameStore
-const {
-  currentPlayId,
-  zhengmaBallIndex,
   numberPickerBetsMap,
   selectedNumbersSet,
   warningNumbersSet,
@@ -44,16 +35,10 @@ const {
 } = storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
-  if (currentPlayId.value === 'ZHENGMA')
-    return getZhengmaNumberRewardRateObject(zhengmaBallIndex.value, paddedNumber.value)
-
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
 })
 
 const retainRateObj = computed(() => {
-  if (currentPlayId.value === 'ZHENGMA')
-    return getZhengmaNumberRetainRateObject(zhengmaBallIndex.value, paddedNumber.value)
-
   return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
 })
 
@@ -115,9 +100,6 @@ const betUnits = computed(() => {
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
 
 const isNumberEnabled = computed<boolean>(() => {
-  if (currentPlayId.value === 'ZHENGMA')
-    return !!isZhengmaNumberEnabled(zhengmaBallIndex.value, paddedNumber.value)
-
   return !!selfPlayStore.playStepMap[paddedNumber.value]?.enabled
 })
 

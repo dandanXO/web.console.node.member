@@ -251,14 +251,9 @@ export const useGameStore = defineStore('game', () => {
     addSelectedNumbers,
   } = useSelectedNumbers()
 
-  const {
-    setZhengmaStepPlayData,
-    isZhengmaNumberEnabled,
-    getZhengmaNumberRetainRateObject,
-    getZhengmaNumberRewardRateObject,
-    getZhengmaShuangmianRewardRateObject,
-    getZhengmaShuangmianRetainRateObject,
-  } = useZhengmaStepPlayData()
+  // TODO: move entire to self store
+  const { getZhengmaShuangmianRewardRateObject, getZhengmaShuangmianRetainRateObject } =
+    useZhengmaStepPlayData()
 
   const {
     setXingpengStepPlayDataMap,
@@ -812,9 +807,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const updatePlayControlOptionsForPlayType = (step: Step) => {
-    if (step.play_id === 'ZHENGMA' && step.data.option.play.ZHENGMA) {
-      setZhengmaStepPlayData(step.data.option.play.ZHENGMA)
-    } else if (
+    if (
       isTaihaoTewei3(step.play_id) &&
       step.data.option.play[step.play_id as 'TEWEI3' | 'TAIHAO']
     ) {
@@ -1825,6 +1818,7 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  // TODO: put into bet store
   const updateShengxiaoBet = ({
     zodiac,
     units,
@@ -1835,6 +1829,7 @@ export const useGameStore = defineStore('game', () => {
     shengxiaoBetsMap.value.set(zodiac, units)
   }
 
+  // TODO: put into bet store
   const incrementShengxiaoBet = ({
     zodiac,
     incrementUnits,
@@ -1847,10 +1842,12 @@ export const useGameStore = defineStore('game', () => {
     shengxiaoBetsMap.value.set(zodiac, newUnits)
   }
 
+  // TODO: put into bet store
   const clearShengxiaoBets = () => {
     shengxiaoBetsMap.value.clear()
   }
 
+  // TODO: put into bet store
   const deleteShengxiaoBet = ({ zodiac }: { zodiac: ZodiacType | ShuangmianSymbol }) => {
     shengxiaoBetsMap.value.delete(zodiac)
   }
@@ -2011,9 +2008,6 @@ export const useGameStore = defineStore('game', () => {
     incrementShengxiaoBet,
     clearShengxiaoBets,
     deleteShengxiaoBet,
-    isZhengmaNumberEnabled,
-    getZhengmaNumberRetainRateObject,
-    getZhengmaNumberRewardRateObject,
     getZhengmaShuangmianRewardRateObject,
     getZhengmaShuangmianRetainRateObject,
     getQiuseNumberGeneralRetainRateObject,

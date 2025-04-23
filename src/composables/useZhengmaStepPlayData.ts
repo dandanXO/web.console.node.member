@@ -19,22 +19,6 @@ export const useZhengmaStepPlayData = () => {
     return data[mode][type][group]
   })
 
-  const setZhengmaStepPlayData = (data: ZhengmaStepPlayData) => {
-    zhengmaStepPlayData.value = data
-  }
-
-  const isZhengmaNumberEnabled = (serial: string, number: string) => {
-    return zhengmaControlModeData.value?.serial[serial].number[number].enabled
-  }
-
-  const getZhengmaNumberRewardRateObject = (serial: string, number: string) => {
-    return zhengmaControlModeData.value?.serial[serial].number[number].reward_rate
-  }
-
-  const getZhengmaNumberRetainRateObject = (serial: string, number: string) => {
-    return zhengmaControlModeData.value?.serial[serial].number[number].retain_rate
-  }
-
   const getZhengmaShuangmianRewardRateObject = (serial: string, symbol: string) => {
     return zhengmaControlModeData.value?.play?.SHUANGMIAN.serial[serial].set[symbol].reward_rate
   }
@@ -46,10 +30,6 @@ export const useZhengmaStepPlayData = () => {
   return {
     zhengmaStepPlayData,
     zhengmaControlModeData,
-    setZhengmaStepPlayData,
-    isZhengmaNumberEnabled,
-    getZhengmaNumberRewardRateObject,
-    getZhengmaNumberRetainRateObject,
     getZhengmaShuangmianRewardRateObject,
     getZhengmaShuangmianRetainRateObject,
   }
