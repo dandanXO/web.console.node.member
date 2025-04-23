@@ -8,7 +8,7 @@ import {
 } from '@/types'
 import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
 
-export const useQuancheTemaZhengmaPlayStore = defineStore('quancheTemaZhengma-play', () => {
+export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-play', () => {
   const authStore = useAuthStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
@@ -54,11 +54,13 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quancheTemaZhengma-pl
       const currentModePlayStep =
         currentPlayStep?.[authStore.userControlMode][authStore.userControlType][
           authStore.userControlGroup
-        ].serial[gameStore.zhengmaBallIndex]
+        ].serial[gameStore.zhengmaBallIndex].number
 
       if (!currentModePlayStep) return {}
 
-      return createPlayControlMap(currentModePlayStep)
+      const res = createPlayControlMap(currentModePlayStep)
+
+      return res
     }
 
     return {}
