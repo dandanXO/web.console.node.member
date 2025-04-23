@@ -48,12 +48,11 @@ import {
   qiuseBetTypeToSymbolMap,
   zhupengPlayIdMap,
 } from '@/utils/constants'
-import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { padLeadingZero } from '@/utils/numbers'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isPlayTypeWithSymbol, isShengxiaoPlayType, isShuangmianPlayType } from '@/utils/play'
 import {
-  useZhengmaStepPlayData,
   useQiuseStepPlayData,
   useSelectedNumbers,
   useZhupengPicker,
@@ -182,8 +181,6 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
-  const playControlShuangmianRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
-
   // For TAIHAO & TEWEI3
   const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
@@ -250,10 +247,6 @@ export const useGameStore = defineStore('game', () => {
     toggleSelectedSymbol,
     addSelectedNumbers,
   } = useSelectedNumbers()
-
-  // TODO: move entire to self store
-  const { getZhengmaShuangmianRewardRateObject, getZhengmaShuangmianRetainRateObject } =
-    useZhengmaStepPlayData()
 
   const {
     setXingpengStepPlayDataMap,
@@ -473,79 +466,6 @@ export const useGameStore = defineStore('game', () => {
         playControlSetRenderOptionMap.value.set(key, { ...value, number: key })
       })
     }
-  }
-
-  // 更新全車、特碼，雙面玩法盤面
-  const setPlayControlShuangmianRenderOptionMap = (data: StepData) => {
-    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
-      return
-
-    const playData =
-      data.option.play[
-        currentPlayId.value as Exclude<MainPlayType, 'ZHENGMA' | 'QIUSE' | 'TEWEI3' | 'TAIHAO'>
-      ]
-
-    if (!playData) return
-
-    playControlShuangmianRenderOptionMap.value.clear()
-
-    const userShuangmianPlayData =
-      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
-        .play?.SHUANGMIAN.set
-
-    if (userShuangmianPlayData) {
-      Object.entries(userShuangmianPlayData).forEach(([key, value]) => {
-        playControlShuangmianRenderOptionMap.value.set(key, { ...value, number: key })
-      })
-    }
-  }
-
-  // TODO: Should gather into Shuangmian composable (SL-628)
-  const getShuangmianRewardRateObj = (symbol: string) => {
-    if (currentPlayId.value === 'ZHENGMA')
-      return getZhengmaShuangmianRewardRateObject(zhengmaBallIndex.value, symbol)
-    return playControlShuangmianRenderOptionMap.value.get(symbol)?.reward_rate
-  }
-
-  // TODO: Should gather into Shuangmian composable (SL-628)
-  const getShuangmianRetainRateObj = (symbol: string) => {
-    if (currentPlayId.value === 'ZHENGMA')
-      return getZhengmaShuangmianRetainRateObject(zhengmaBallIndex.value, symbol)
-    return playControlShuangmianRenderOptionMap.value.get(symbol)?.retain_rate
-  }
-
-  // TODO: Should gather into Shuangmian composable (SL-628)
-  const getShuangmianRewardRate = (symbol: string) => {
-    const rewardRateObj = getShuangmianRewardRateObj(symbol)
-    if (!rewardRateObj) return ''
-
-    const baseBn = new BigNumber(rewardRateObj.base)
-    const changeBn0 = new BigNumber(rewardRateObj.change0)
-    const changeBn1 = new BigNumber(rewardRateObj.change1)
-    const changeBn = changeBn0.plus(changeBn1)
-
-    return baseBn.plus(changeBn).toString()
-  }
-
-  // TODO: Should gather into Shuangmian composable (SL-628)
-  const getShuangmianRetainRate = (symbol: string) => {
-    const retainRateObj = getShuangmianRetainRateObj(symbol)
-    if (!retainRateObj) return ''
-
-    const baseBn = new BigNumber(retainRateObj.base)
-    const changeBn = new BigNumber(retainRateObj.change0)
-
-    return baseBn.plus(changeBn).toString()
-  }
-
-  // TODO: Should gather into Shuangmian composable (SL-628)
-  const getShuangmianRateDisplay = (symbol: string) => {
-    return (
-      toFixedWithoutTrailingZero(
-        authStore.isOddsMode ? getShuangmianRewardRate(symbol) : getShuangmianRetainRate(symbol),
-        2,
-      ) || '-'
-    )
   }
 
   const updateGameOrders = ({
@@ -820,8 +740,6 @@ export const useGameStore = defineStore('game', () => {
       setTiandipengStepPlayDataMap(step.data.option.play)
     } else if (step.play_id.startsWith('DUOXUAN') && step.data.option.play) {
       setDuoxuanStepPlayDataMap(step.data.option.play)
-    } else {
-      setPlayControlShuangmianRenderOptionMap(step.data)
     }
   }
 
@@ -1901,7 +1819,6 @@ export const useGameStore = defineStore('game', () => {
     symbolPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     shengxiaoPickerTotalBetUnits,
-    playControlShuangmianRenderOptionMap,
     playControlSetRenderOptionMap,
     gameOrders,
     gameOrderPageInfo,
@@ -2008,8 +1925,6 @@ export const useGameStore = defineStore('game', () => {
     incrementShengxiaoBet,
     clearShengxiaoBets,
     deleteShengxiaoBet,
-    getZhengmaShuangmianRewardRateObject,
-    getZhengmaShuangmianRetainRateObject,
     getQiuseNumberGeneralRetainRateObject,
     getQiuseNumberGeneralRewardRateObject,
     getQiuseNumberSpecialRetainRateObject,
@@ -2033,8 +1948,5 @@ export const useGameStore = defineStore('game', () => {
     addPillarNumbers,
     clearPillarNumbers,
     clearAllPillarsNumbers,
-    getShuangmianRewardRateObj,
-    getShuangmianRetainRateObj,
-    getShuangmianRateDisplay,
   }
 })

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { BigNumber } from 'bignumber.js'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useGameStore, useAuthStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import type { MobileShuangmianBetItem } from '@/types'
 
 interface Props {
@@ -10,6 +10,7 @@ interface Props {
 
 defineProps<Props>()
 
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
 
@@ -27,11 +28,11 @@ const getOddsTextColorClass = (symbol: string) => {
   let changeBn1: BigNumber
 
   if (authStore.isOddsMode) {
-    changeBn0 = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change0 || '')
-    changeBn1 = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change1 || '')
+    changeBn0 = new BigNumber(selfPlayStore.getShuangmianRewardRateObj(symbol)?.change0 || '')
+    changeBn1 = new BigNumber(selfPlayStore.getShuangmianRewardRateObj(symbol)?.change1 || '')
   } else {
-    changeBn0 = new BigNumber(gameStore.getShuangmianRetainRateObj(symbol)?.change0 || '')
-    changeBn1 = new BigNumber(gameStore.getShuangmianRetainRateObj(symbol)?.change1 || '')
+    changeBn0 = new BigNumber(selfPlayStore.getShuangmianRetainRateObj(symbol)?.change0 || '')
+    changeBn1 = new BigNumber(selfPlayStore.getShuangmianRetainRateObj(symbol)?.change1 || '')
   }
 
   const changeBn = changeBn0.plus(changeBn1)
@@ -71,7 +72,7 @@ const getOddsTextColorClass = (symbol: string) => {
           isSelected(item.symbol) ? 'text-white' : getOddsTextColorClass(item.symbol),
         ]"
       >
-        {{ gameStore.getShuangmianRateDisplay(item.symbol) }}
+        {{ selfPlayStore.getShuangmianRateDisplay(item.symbol) }}
       </span>
     </div>
   </div>

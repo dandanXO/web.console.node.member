@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import type { ShuangmianSymbol } from '@/types/play'
 
 import ChipSelector from './ChipSelector.vue'
@@ -19,6 +19,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   isZhengma: false,
 })
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
 
@@ -83,7 +84,7 @@ const handleChipClick = (chip: number) => {
     </div>
 
     <div class="flex items-center justify-center text-[16px] font-[700] text-txt-base">
-      {{ gameStore.getShuangmianRateDisplay(symbol) }}
+      {{ selfPlayStore.getShuangmianRateDisplay(symbol) }}
     </div>
   </div>
 </template>

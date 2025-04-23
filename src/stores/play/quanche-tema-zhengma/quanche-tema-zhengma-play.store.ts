@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import { defineStore } from 'pinia'
+import BigNumber from 'bignumber.js'
 
 import {
   type QuancheTemaPlayData,
@@ -7,6 +8,7 @@ import {
   type ZhengmaStepPlayData,
 } from '@/types'
 import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-play', () => {
   const authStore = useAuthStore()
@@ -66,5 +68,82 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
     return {}
   })
 
-  return { playStepMap }
+  const shuangMianPlayStepMap = computed<Record<string, PlayControlRenderOption | undefined>>(
+    () => {
+      if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
+        return {}
+      }
+
+      if (gameStore.currentPlayId === 'QUANCHE' || gameStore.currentPlayId === 'TEMA') {
+        const currentPlayStep = playStore.currentStepData?.data.option.play[
+          gameStore.currentPlayId
+        ] as QuancheTemaPlayData
+
+        const currentModePlayStep =
+          currentPlayStep?.[authStore.userControlMode][authStore.userControlType][
+            authStore.userControlGroup
+          ].play?.SHUANGMIAN.set
+
+        if (!currentModePlayStep) return {}
+
+        return createPlayControlMap(currentModePlayStep)
+      } else if (gameStore.currentPlayId === 'ZHENGMA') {
+        const currentPlayStep = playStore.currentStepData?.data.option.play[
+          gameStore.currentPlayId
+        ] as ZhengmaStepPlayData
+
+        const currentModePlayStep =
+          currentPlayStep?.[authStore.userControlMode][authStore.userControlType][
+            authStore.userControlGroup
+          ].serial[gameStore.zhengmaBallIndex].play?.SHUANGMIAN.set
+
+        if (!currentModePlayStep) return {}
+
+        const res = createPlayControlMap(currentModePlayStep)
+
+        return res
+      }
+
+      return {}
+    },
+  )
+
+  const getShuangmianRewardRateObj = (symbol: string) => {
+    return shuangMianPlayStepMap.value?.[symbol]?.reward_rate
+  }
+
+  const getShuangmianRetainRateObj = (symbol: string) => {
+    return shuangMianPlayStepMap.value?.[symbol]?.retain_rate
+  }
+
+  const calculateRate = (
+    rateObj: { base: string; change0: string; change1: string } | undefined,
+  ) => {
+    if (!rateObj) return ''
+
+    const { base, change0, change1 } = rateObj
+    const baseBn = new BigNumber(base)
+    const changeBn0 = new BigNumber(change0)
+    const changeBn1 = new BigNumber(change1)
+
+    return baseBn.plus(changeBn0).plus(changeBn1).toString()
+  }
+
+  const getShuangmianRate = (symbol: string) => {
+    return authStore.isOddsMode
+      ? calculateRate(getShuangmianRewardRateObj(symbol))
+      : calculateRate(getShuangmianRetainRateObj(symbol))
+  }
+
+  const getShuangmianRateDisplay = (symbol: string) => {
+    const rate = getShuangmianRate(symbol)
+    return toFixedWithoutTrailingZero(rate, 2) || '-'
+  }
+
+  return {
+    playStepMap,
+    getShuangmianRewardRateObj,
+    getShuangmianRetainRateObj,
+    getShuangmianRateDisplay,
+  }
 })
