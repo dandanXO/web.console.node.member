@@ -61,7 +61,6 @@ import {
   useTiandipengBetAmounts,
   useTiandipengStepPlayDataMap,
   useDuoxuanBetAmounts,
-  useDuoxuanStepPlayDataMap,
 } from '@/composables'
 import {
   getLianpengCount,
@@ -261,13 +260,6 @@ export const useGameStore = defineStore('game', () => {
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
   } = useTiandipengStepPlayDataMap()
-
-  const {
-    setDuoxuanStepPlayDataMap,
-    getDuoxuanNumberRewardOptionMap,
-    getDuoxuanNumberRetainOptionMap,
-    isDuoxuanNumberEnabled,
-  } = useDuoxuanStepPlayDataMap()
 
   const {
     xingpengAmountBetsMap,
@@ -720,8 +712,6 @@ export const useGameStore = defineStore('game', () => {
       setPlayControlSetRenderOptionMap(step.data)
     } else if (step.play_id === 'TIANDIPENG' && step.data.option.play) {
       setTiandipengStepPlayDataMap(step.data.option.play)
-    } else if (step.play_id.startsWith('DUOXUAN') && step.data.option.play) {
-      setDuoxuanStepPlayDataMap(step.data.option.play)
     }
   }
 
@@ -1907,10 +1897,6 @@ export const useGameStore = defineStore('game', () => {
     getTiandipengNumberRewardOptionMap,
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
-    setDuoxuanStepPlayDataMap,
-    getDuoxuanNumberRewardOptionMap,
-    getDuoxuanNumberRetainOptionMap,
-    isDuoxuanNumberEnabled,
     updateQiuseBet,
     incrementQiuseBet,
     clearQiuseBets,

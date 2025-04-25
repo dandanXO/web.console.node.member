@@ -1,16 +1,18 @@
-import { computed, ref } from 'vue'
-import { useAuthStore } from '@/stores'
-import type { DuoxuanPlayType, DuoxuanStepPlayData, DuoxuanStepPlayDataMap } from '@/types'
+import { computed } from 'vue'
+import { defineStore } from 'pinia'
 
-export const useDuoxuanStepPlayDataMap = () => {
+import { usePlayStore, useAuthStore } from '@/stores'
+import { type DuoxuanPlayType, type DuoxuanStepPlayData } from '@/types'
+
+export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const authStore = useAuthStore()
+  const playStore = usePlayStore()
 
-  const duoxuanStepPlayDataMap = ref<DuoxuanStepPlayDataMap>()
-
-  // 目前只會一次取一個多選玩法盤面
-  // 所以通常只會啟動一個多選玩法
+  /**
+   * 目前只會一次取一個多選玩法盤面, 所以通常只會啟動一個多選玩法
+   */
   const activeDuoxuanPlays = computed(() => {
-    return Object.keys(duoxuanStepPlayDataMap.value ?? {}) as DuoxuanPlayType[]
+    return Object.keys(playStore.currentStepData?.data.option.play ?? {}) as DuoxuanPlayType[]
   })
 
   const duoxuanControlModeDataMap = computed(() => {
@@ -25,13 +27,12 @@ export const useDuoxuanStepPlayDataMap = () => {
     return activeDuoxuanPlays.value.reduce<{
       [key in DuoxuanPlayType]?: DuoxuanStepPlayData[typeof mode][typeof type][typeof group]
     }>((acc, play) => {
-      return { ...acc, [play]: duoxuanStepPlayDataMap.value?.[play]?.[mode][type][group] }
+      return {
+        ...acc,
+        [play]: playStore.currentStepData?.data.option.play?.[play]?.[mode][type][group],
+      }
     }, {})
   })
-
-  const setDuoxuanStepPlayDataMap = (data: DuoxuanStepPlayDataMap) => {
-    duoxuanStepPlayDataMap.value = data
-  }
 
   const getDuoxuanNumberRewardOptionMap = (play: DuoxuanPlayType, number: string) => {
     const numberData = duoxuanControlModeDataMap.value?.[play]?.number[number]
@@ -52,11 +53,8 @@ export const useDuoxuanStepPlayDataMap = () => {
   }
 
   return {
-    duoxuanStepPlayDataMap,
-    duoxuanControlModeDataMap,
-    setDuoxuanStepPlayDataMap,
     getDuoxuanNumberRewardOptionMap,
     getDuoxuanNumberRetainOptionMap,
     isDuoxuanNumberEnabled,
   }
-}
+})

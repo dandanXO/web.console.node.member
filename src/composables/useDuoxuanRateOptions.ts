@@ -1,22 +1,22 @@
 import BigNumber from 'bignumber.js'
 import { computed, type Ref } from 'vue'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useGameStore, useAuthStore, useDuoxuanPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useDuoxuanRateOptions = (number: Ref<number>) => {
+  const selfPlayStore = useDuoxuanPlayStore()
   const gameStore = useGameStore()
   const authStore = useAuthStore()
-  const { getDuoxuanNumberRewardOptionMap, getDuoxuanNumberRetainOptionMap } = gameStore
 
   const paddedNumber = computed(() => padLeadingZero(number.value, 2))
 
   const rewardRateOpt = computed(() =>
-    getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
+    selfPlayStore.getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
   )
 
   const retainRateOpt = computed(() =>
-    getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
+    selfPlayStore.getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
   )
 
   const rateChange = computed(() => {
