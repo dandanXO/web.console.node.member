@@ -10,7 +10,7 @@ import {
   type XingpengBetReqMsg,
   type XingpengBetRspData,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -28,7 +28,7 @@ const { t } = useI18n()
 const toast = useToast()
 
 const socketStore = useSocketStore()
-
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
 const { isComponentActive } = useIsComponentActive()
@@ -49,7 +49,7 @@ const showConfirmLoading = ref(false)
 
 const activeBetTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
-  if (gameStore.isTianZhupeng) {
+  if (selfPlayStore.isTianZhupeng) {
     return ['TIANDIPENG3']
   }
   return ['TIANDIPENG2', 'TIANDIPENG3']
@@ -71,7 +71,7 @@ const amount = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  if (gameStore.isTianZhupeng)
+  if (selfPlayStore.isTianZhupeng)
     return {
       'pb-24': gameStore.hasCurrentPillar,
       'pb-16': !gameStore.hasCurrentPillar,
@@ -85,7 +85,7 @@ const pickerWrapperClass = computed(() => {
 })
 
 const pillarBetModalOpen = computed(() => {
-  if (gameStore.isTianZhupengLike) return !gameStore.hasCurrentPillar
+  if (selfPlayStore.isTianZhupengLike) return !gameStore.hasCurrentPillar
   return !!gameStore.selectedPillarNumbers.length
 })
 
@@ -204,7 +204,7 @@ const bindEvents = () => {
 }
 
 watch(
-  () => gameStore.currentTiandipengNavId,
+  () => selfPlayStore.currentTiandipengNavId,
   () => {
     gameStore.clearAllPillarsNumbers()
     gameStore.tiandipengAmountBetsMap.clear()
@@ -246,7 +246,7 @@ onBeforeUnmount(() => {
   >
     <template #prepend-show>
       <div
-        v-if="gameStore.isTianZhupengLike"
+        v-if="selfPlayStore.isTianZhupengLike"
         v-show="gameStore.hasCurrentPillar"
         class="flex items-center justify-center gap-[30px] bg-[#494949] p-1.5"
       >
@@ -273,18 +273,18 @@ onBeforeUnmount(() => {
   >
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }} -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
 
     <template #bet-number-list>
-      <div v-if="gameStore.isTianLianpeng" class="bg-[#494949] p-2">
+      <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#494949] p-2">
         <MobileTiandipengPillarNumberList :index="0" :title="$t('tiandipengPillarPicker.tema')" />
         <MobileTiandipengPillarNumberList
           :index="1"
           :title="$t('tiandipengPillarPicker.zhengma')"
         />
       </div>
-      <div v-else-if="gameStore.isTianZhupeng" class="bg-[#494949] p-2">
+      <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#494949] p-2">
         <MobileTiandipengPillarNumberList
           v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"
@@ -342,7 +342,7 @@ onBeforeUnmount(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
   </MobileTiandipengBetResultModal>
 </template>

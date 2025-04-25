@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import {
   ErrorCode,
   type TiandipengBetCountType,
@@ -28,24 +28,25 @@ const showConfirmLoading = ref(false)
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 
 const title = computed(() => {
-  if (gameStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
-  if (gameStore.isTianZhupeng) return t('tiandipengBetDashboard.tianzhupeng')
+  if (selfPlayStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
+  if (selfPlayStore.isTianZhupeng) return t('tiandipengBetDashboard.tianzhupeng')
   return ''
 })
 
 const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
-  if (gameStore.isTianZhupeng) {
+  if (selfPlayStore.isTianZhupeng) {
     return ['TIANDIPENG3']
   }
   return ['TIANDIPENG2', 'TIANDIPENG3']
 })
 
 const selectedNumberCount = computed(() => {
-  if (gameStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
+  if (selfPlayStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
 
   return gameStore.selectedNumbersSet.size
 })
@@ -116,19 +117,19 @@ onMounted(() => {
     </div>
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div v-if="gameStore.isTianLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="selfPlayStore.isTianLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
 
-      <div v-if="gameStore.isTianLianpeng" class="flex flex-col px-[10px]">
+      <div v-if="selfPlayStore.isTianLianpeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
         <ZhupengLikeSelectedNumberList :index="1" :title="$t('tiandipengBetDashboard.zhengma')" />
       </div>
 
-      <div v-if="gameStore.isTianZhupeng" class="flex flex-col px-[10px]">
+      <div v-if="selfPlayStore.isTianZhupeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
         <ZhupengLikeSelectedNumberList
           v-for="n in TIANZHUPENG_PILLAR_COUNT"

@@ -43,6 +43,7 @@ import {
   useAppStore,
   useQuancheTemaZhengmaPlayStore,
   useDuoxuanPlayStore,
+  useTiandipengPlayStore,
 } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
@@ -62,7 +63,6 @@ import {
   useZhupengPicker,
   useXingpengNavId,
   useXingpengBetAmounts,
-  useTiandipengNavId,
   useTiandipengBetAmounts,
   useDuoxuanBetAmounts,
 } from '@/composables'
@@ -130,6 +130,7 @@ export const useGameStore = defineStore('game', () => {
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
   const duoxuanPlayStore = useDuoxuanPlayStore()
+  const tiandipengPlayStore = useTiandipengPlayStore()
 
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
@@ -236,14 +237,6 @@ export const useGameStore = defineStore('game', () => {
   } = useXingpengNavId()
 
   const {
-    currentTiandipengNavId,
-    isTianLianpeng,
-    isTianLianpengLike,
-    isTianZhupeng,
-    isTianZhupengLike,
-  } = useTiandipengNavId()
-
-  const {
     selectedNumbersSet,
     selectedSymbolsSet,
     sortedSelectedNumbers,
@@ -343,7 +336,7 @@ export const useGameStore = defineStore('game', () => {
     () => {
       const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
 
-      if (isTianLianpeng.value) {
+      if (tiandipengPlayStore.isTianLianpeng) {
         return {
           TIANDIPENG2: getZhupengCount(pillarNumberCounts, 2),
           TIANDIPENG3:
@@ -353,7 +346,7 @@ export const useGameStore = defineStore('game', () => {
         }
       }
 
-      if (isTianZhupeng.value) {
+      if (tiandipengPlayStore.isTianZhupeng) {
         return {
           TIANDIPENG3: getTiandiZhupengCount(pillarNumberCounts),
         }
@@ -1473,7 +1466,7 @@ export const useGameStore = defineStore('game', () => {
         amountBetsMap: tiandipengAmountBetsMap.value,
       }
 
-      if (isTianZhupeng.value) {
+      if (tiandipengPlayStore.isTianZhupeng) {
         // 柱碰
         return generateTiandipengOrders({
           ...baseParams,
@@ -1482,7 +1475,7 @@ export const useGameStore = defineStore('game', () => {
         })
       }
 
-      if (isTianLianpeng.value) {
+      if (tiandipengPlayStore.isTianLianpeng) {
         // 單碰 or 連碰,  可以用連碰下注即可
         return generateTiandipengOrders({
           ...baseParams,
@@ -1818,11 +1811,6 @@ export const useGameStore = defineStore('game', () => {
     isShuangxingLianzhupeng,
     isShuanglianpeng,
     isZhupengLike,
-    currentTiandipengNavId,
-    isTianLianpeng,
-    isTianLianpengLike,
-    isTianZhupeng,
-    isTianZhupengLike,
     currentShengxiaoShuangmianId,
     currentShengxiaoTemaId,
     taihaoBetAmount,

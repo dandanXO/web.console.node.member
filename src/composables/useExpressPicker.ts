@@ -1,10 +1,11 @@
-import { useGameStore } from '@/stores'
+import { useGameStore, useTiandipengPlayStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
 import { qiuseSets, zodiacSets } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
 export const useExpressPicker = () => {
   const gameStore = useGameStore()
+  const tiandipengPlayStore = useTiandipengPlayStore()
 
   const getNumbersByLine = (digit: number) => {
     // digit = 0 => arr = [00, 11, 22, ..., 77, 88, 99]
@@ -184,7 +185,7 @@ export const useExpressPicker = () => {
   const quickSelect = (arr: number[]) => {
     if (gameStore.currentPlayId === 'XINGPENG' && gameStore.isZhupengLike) {
       zhupengLikeQuickSelect(arr)
-    } else if (gameStore.currentPlayId === 'TIANDIPENG' && gameStore.isTianZhupengLike) {
+    } else if (gameStore.currentPlayId === 'TIANDIPENG' && tiandipengPlayStore.isTianZhupengLike) {
       zhupengLikeQuickSelect(arr)
     } else if (gameStore.currentPlayId === 'TAIHAO') {
       taihaoQuickSelect(arr)

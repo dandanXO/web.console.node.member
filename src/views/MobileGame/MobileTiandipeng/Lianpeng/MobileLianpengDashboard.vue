@@ -9,7 +9,7 @@ import {
   type SocketResponseData,
   type TiandipengBetCountType,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -29,7 +29,7 @@ const { t } = useI18n()
 const toast = useToast()
 
 const socketStore = useSocketStore()
-
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
 const { isComponentActive } = useIsComponentActive()
@@ -211,7 +211,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
 
     <template #bet-number-list>
@@ -269,7 +269,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
   </MobileBetConfirmModal>
 
