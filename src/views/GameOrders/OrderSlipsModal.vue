@@ -7,6 +7,7 @@ import { useOrderStore } from '@/stores'
 import { usePlayTypeText } from '@/composables'
 
 import BaseModal from '@/components/BaseModal'
+import { DynamicSlipsContent } from './SlipsContent'
 
 interface Props {
   onConfirm: () => void
@@ -51,32 +52,40 @@ defineExpose({ showModal, close })
       ></div>
     </template>
 
-    <div v-if="currentOrder && currentOrderSlips" class="flex flex-col px-5 py-4">
+    <div v-if="currentOrder && currentOrderSlips" class="flex flex-col py-4">
       <!-- 注單內容 -->
-      <table class="table table-sm">
+      <table class="table table-sm table-fixed">
+        <colgroup>
+          <col class="w-[250px]" />
+          <col class="w-[480px]" />
+          <col class="w-[115px]" />
+          <col class="w-[115px]" />
+        </colgroup>
+
         <thead>
-          <tr class="border-none bg-bw-100">
-            <th class="w-[250px] text-[13px] font-medium text-txt-tit">
+          <tr class="border-none bg-bw-100 text-[13px] text-txt-tit">
+            <th class="font-medium">
               {{ $t('gameOrders.betInfo') }}
             </th>
-            <th class="w-[480px] text-[13px] font-medium text-txt-tit">
+            <th class="font-medium">
               {{ $t('gameOrders.betContent') }}
             </th>
-            <th class="w-[115px] text-right text-[13px] font-medium text-txt-tit">
+            <th class="text-right font-medium">
               {{ $t('gameOrders.slipsTotal') }}
             </th>
-            <th class="w-[115px] text-right text-[13px] font-medium text-txt-tit">
+            <th class="text-right font-medium">
               {{ $t('gameOrders.betAmount') }}
             </th>
           </tr>
         </thead>
 
         <tbody>
-          <tr>
+          <tr class="border-b-[#ECECEC] text-[13px] font-medium">
             <!-- 注單訊息 -->
-            <td
-              class="w-[250px] text-nowrap p-2.5 align-top text-[13px] font-medium text-txt-card-base"
-            >
+            <td class="text-nowrap p-2.5 align-top text-txt-card-base">
+              <div class="font-bold text-txt-card-tit">
+                {{ $t(`games.${currentOrder.game?.id}`) }} {{ currentOrder.span?.code }} 期
+              </div>
               <div>
                 {{ $t('gameOrders.bet') }}:
                 {{ dayjs(currentOrderSlips[0].created_at || '').format('MM-DD HH:mm:ss') }}
@@ -101,20 +110,18 @@ defineExpose({ showModal, close })
             </td>
 
             <!-- 投注內容 -->
-            <td class="w-[480px] align-top text-[13px] font-medium">
-              <div class="font-bold text-txt-card-tit">
-                {{ $t(`games.${currentOrder.game?.id}`) }} {{ currentOrder.span?.code }} 期
-              </div>
+            <td class="align-top">
               <div class="text-txt-card-base">
                 {{ getPlayTypeText(currentOrder) }}
               </div>
               <div class="text-[13px] text-wave-blue">
                 {{ currentOrder.data!.slips.map((slip: any) => slip.data.number).join(', ') }}
               </div>
+              <DynamicSlipsContent :order="currentOrder" show-all />
             </td>
 
             <!-- 注數 -->
-            <td class="w-[115px] text-right text-[13px] font-medium">
+            <td class="text-right">
               {{ $t('gameOrders.total') }}
               <span class="text-wave-blue">
                 {{ currentOrder.data!.slips.length }}
@@ -123,7 +130,7 @@ defineExpose({ showModal, close })
             </td>
 
             <!-- 投注額 -->
-            <td class="w-[115px] text-right text-[13px] font-bold text-txt-attention">
+            <td class="text-right text-txt-attention">
               ${{ currentOrder.amount ? parseFloat(currentOrder.amount).toLocaleString() : '-' }}
             </td>
           </tr>
@@ -131,6 +138,51 @@ defineExpose({ showModal, close })
       </table>
 
       <!-- 注單明細 -->
+      <table class="table table-sm mt-[30px] table-fixed">
+        <colgroup>
+          <col class="w-[45px]" />
+          <col class="w-[342px]" />
+          <col class="w-[342px]" />
+          <col class="w-[115px]" />
+          <col class="w-[115px]" />
+        </colgroup>
+
+        <thead>
+          <tr class="border-none bg-bw-100 text-[13px] text-txt-tit">
+            <th />
+            <th class="font-medium">
+              {{ $t('gameOrders.odds') }}
+            </th>
+            <th class="font-medium">
+              {{ $t('gameOrders.betContent') }}
+            </th>
+            <th class="text-right font-medium">
+              {{ $t('gameOrders.bet') }}
+            </th>
+            <th class="text-right font-medium">
+              {{ $t('gameOrders.potentialWin') }}
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr class="border-none text-[13px] font-medium">
+            <td></td>
+
+            <!-- 賠率 -->
+            <td></td>
+
+            <!-- 投注內容 -->
+            <td></td>
+
+            <!-- 投注 -->
+            <td></td>
+
+            <!-- 可贏 -->
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </BaseModal>
 </template>
