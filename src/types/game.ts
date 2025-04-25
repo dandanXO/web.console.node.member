@@ -97,7 +97,7 @@ export interface GameData {
   option: GameOption
 }
 
-export interface GameInfo {
+export interface GameSetting {
   id: GameTypeId
   gametype_id: GameTypeId
   name: string

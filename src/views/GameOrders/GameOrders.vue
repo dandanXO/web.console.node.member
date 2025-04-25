@@ -50,7 +50,7 @@ const gameFilterList = computed(() => {
       id: 'ALL',
       name: t('games.ALL'),
     },
-    ...gameStore.gameInfoList,
+    ...gameStore.availableGames,
   ]
 })
 

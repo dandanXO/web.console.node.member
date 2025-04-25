@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
@@ -30,17 +30,12 @@ const quickSelectionList = Object.keys(QuickSelectionType)
 const zodiacList = Object.keys(ZodiacType)
 const sumSelectionList = Object.keys(SumSelectionType)
 const gameStore = useGameStore()
+const authStore = useAuthStore()
 
 const { updateNumberPickerBet, incrementSelectedNumbersBetUnits, addSelectedNumbers } = gameStore
 
-const {
-  numberPickerBetsMap,
-  minBetUnits,
-  maxBetUnits,
-  isOddsGame,
-  currentGameNumbersCount,
-  currentPlayId,
-} = storeToRefs(gameStore)
+const { numberPickerBetsMap, minBetUnits, maxBetUnits, currentGameNumbersCount, currentPlayId } =
+  storeToRefs(gameStore)
 
 const {
   getNumbersByLine,
@@ -57,7 +52,7 @@ const expressEnterUnits = ref()
 const expressAddUnits = ref()
 
 const featureFlags = computed<FeatureFlags>(() => ({
-  quickInput: !isOddsGame.value,
+  quickInput: !authStore.isOddsMode,
   lineSelect: false,
   tensSelect: true,
   onesSelect: true,
@@ -65,8 +60,8 @@ const featureFlags = computed<FeatureFlags>(() => ({
   zodiacSelect: true,
   zodiacSelectHr: true,
   quickSelect: true,
-  quickSelectHr: !isOddsGame.value,
-  sumSelect: !isOddsGame.value,
+  quickSelectHr: !authStore.isOddsMode,
+  sumSelect: !authStore.isOddsMode,
   addBets: true,
   ...props.featureFlagsOverride,
 }))
@@ -312,7 +307,7 @@ const handleAddUnitsButtonClick = () => {
     <div v-if="featureFlags.addBets" class="flex flex-col gap-3">
       <div class="flex items-center justify-between">
         <div class="text-[13px] font-[700] text-white">
-          {{ isOddsGame ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}
+          {{ authStore.isOddsMode ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}
         </div>
         <div class="text-[12px] font-[400] text-white opacity-80">
           {{ $t('expressPicker.addUnitsHint') }}
@@ -332,7 +327,7 @@ const handleAddUnitsButtonClick = () => {
           :step="minBetUnits"
         />
         <div class="text-[13px] font-[400]">
-          {{ isOddsGame ? $t('expressPicker.yuan') : $t('expressPicker.unit') }}
+          {{ authStore.isOddsMode ? $t('expressPicker.yuan') : $t('expressPicker.unit') }}
         </div>
       </div>
 
@@ -340,7 +335,7 @@ const handleAddUnitsButtonClick = () => {
         class="btn btn-primary h-fit min-h-fit w-full rounded-[100px] px-[12px] py-[4px] text-[13px] font-[700] text-white"
         @click="handleAddUnitsButtonClick"
       >
-        {{ isOddsGame ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}
+        {{ authStore.isOddsMode ? $t('expressPicker.addAmount') : $t('expressPicker.addUnits') }}
       </button>
     </div>
   </div>

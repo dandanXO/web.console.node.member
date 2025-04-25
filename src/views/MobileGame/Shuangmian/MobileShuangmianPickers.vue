@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { BigNumber } from 'bignumber.js'
 
-import { useGameStore } from '@/stores'
-import type { MobileShuangmianBetItem } from '@/types/play'
+import { useGameStore, useAuthStore } from '@/stores'
+import type { MobileShuangmianBetItem } from '@/types'
 
 interface Props {
   items: MobileShuangmianBetItem[]
@@ -11,6 +11,7 @@ interface Props {
 defineProps<Props>()
 
 const gameStore = useGameStore()
+const authStore = useAuthStore()
 
 const handleToggleShuangmianBetType = (betType: string) => {
   gameStore.toggleSelectedSymbol(betType)
@@ -25,7 +26,7 @@ const getOddsTextColorClass = (symbol: string) => {
   let changeBn0: BigNumber
   let changeBn1: BigNumber
 
-  if (gameStore.isOddsGame) {
+  if (authStore.isOddsMode) {
     changeBn0 = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change0 || '')
     changeBn1 = new BigNumber(gameStore.getShuangmianRewardRateObj(symbol)?.change1 || '')
   } else {

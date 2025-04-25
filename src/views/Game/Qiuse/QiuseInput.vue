@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { QiuseTypes, QiuseColors } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
@@ -24,9 +24,10 @@ const props = defineProps<Props>()
 
 const TEMP_CHIPS = [10, 100, 500]
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { updateQiuseBet, incrementQiuseBet } = gameStore
-const { qiuseBetsMap, maxBetUnits, minBetUnits, isOddsGame } = storeToRefs(gameStore)
+const { qiuseBetsMap, maxBetUnits, minBetUnits } = storeToRefs(gameStore)
 const currentBetType = ref<QiuseTypes>(QiuseTypes.single)
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -71,7 +72,7 @@ const handleChipClick = (chip: number) => {
       @focus="() => handleInputFocus(betItem.betType)"
       @keydown="preventNonNumberKeyDown"
       :value="betUnits(betItem.betType)"
-      :placeholder="isOddsGame ? '0' : '0.00'"
+      :placeholder="authStore.isOddsMode ? '0' : '0.00'"
       :min="minBetUnits"
       :max="maxBetUnits"
       :step="minBetUnits"

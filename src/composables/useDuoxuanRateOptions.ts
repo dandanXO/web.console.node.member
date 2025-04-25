@@ -1,29 +1,31 @@
 import BigNumber from 'bignumber.js'
 import { computed, type Ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useAuthStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useDuoxuanRateOptions = (number: Ref<number>) => {
   const gameStore = useGameStore()
+  const authStore = useAuthStore()
+  const { getDuoxuanNumberRewardOptionMap, getDuoxuanNumberRetainOptionMap } = gameStore
 
   const paddedNumber = computed(() => padLeadingZero(number.value, 2))
 
   const rewardRateOpt = computed(() =>
-    gameStore.getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
+    getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
   )
 
   const retainRateOpt = computed(() =>
-    gameStore.getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
+    getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber.value),
   )
 
   const rateChange = computed(() => {
-    const oddsGameAndNoRewardRateOpt = gameStore.isOddsGame && !rewardRateOpt.value
-    const costGameAndNoRetainRateOpt = gameStore.isOddsGame && !retainRateOpt.value
+    const oddsGameAndNoRewardRateOpt = authStore.isOddsMode && !rewardRateOpt.value
+    const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt.value
     if (oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt) return new BigNumber('0')
 
     return new BigNumber(
-      gameStore.isOddsGame
+      authStore.isOddsMode
         ? rewardRateOpt.value?.change0 || '0'
         : retainRateOpt.value?.change0 || '0',
     )
@@ -46,12 +48,30 @@ export const useDuoxuanRateOptions = (number: Ref<number>) => {
   })
 
   const displayRate = computed(() =>
-    toFixedWithoutTrailingZero(gameStore.isOddsGame ? rewardRate.value : retainRate.value, 2),
+    toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate.value : retainRate.value, 2),
   )
 
   const isDisabled = computed(() => {
-    return !gameStore.isDuoxuanNumberEnabled(gameStore.currentDuoxuanId, paddedNumber.value)
+    const oddsGameAndNoRewardRateOpt = authStore.isOddsMode && !rewardRateOpt.value
+    const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt.value
+    return oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt
   })
+
+  const rateTextColor = computed(() => {
+    if (!rateChange.value) return ''
+
+    return authStore.isOddsMode
+      ? !rateChange.value.isPositive()
+        ? 'text-wave-red'
+        : 'text-wave-green'
+      : rateChange.value.isPositive()
+        ? 'text-wave-red'
+        : 'text-wave-green'
+  })
+
+  const rate = computed(() =>
+    toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate.value : retainRate.value, 2),
+  )
 
   return {
     paddedNumber,
@@ -62,5 +82,7 @@ export const useDuoxuanRateOptions = (number: Ref<number>) => {
     retainRate,
     displayRate,
     isDisabled,
+    rateTextColor,
+    rate,
   }
 }

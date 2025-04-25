@@ -128,7 +128,7 @@ onMounted(() => {
               tabindex="0"
               class="menu dropdown-content z-10 w-full min-w-[80px] rounded-[3px] bg-base-100 px-0 shadow"
             >
-              <li v-for="game in gameStore.gameInfoList" :key="game.id">
+              <li v-for="game in gameStore.availableGames" :key="game.id">
                 <a @click="updateGameFilter(game.id)"> {{ game.name }} </a>
               </li>
             </ul>

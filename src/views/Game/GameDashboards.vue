@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
+import { useGameStore, useAuthStore } from '@/stores'
 import OddsQuancheDashboards from './Quanche/OddsQuancheDashboards.vue'
 import CostQuancheDashboards from './Quanche/CostQuancheDashboards.vue'
 import OddsTemaDashboards from './Tema/OddsTemaDashboards.vue'
@@ -12,11 +12,12 @@ import OddsDuoxuanDashboards from './Duoxuan/OddsDuoxuanDashboards.vue'
 import OddsTewei3Dashboards from './Tewei3/OddsTewei3Dashboard.vue'
 
 const gameStore = useGameStore()
+const authStore = useAuthStore()
 </script>
 <template>
   <div class="min-h-[658px] w-full flex-1 px-[20px] pb-[20px]">
     <!-- 賠率盤 -->
-    <template v-if="gameStore.isOddsGame">
+    <template v-if="authStore.isOddsMode">
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
       <OddsQuancheDashboards v-if="gameStore.currentPlayId === 'QUANCHE'" />
       <OddsTemaDashboards v-else-if="gameStore.currentPlayId === 'TEMA'" />

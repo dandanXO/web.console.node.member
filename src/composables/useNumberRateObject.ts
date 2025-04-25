@@ -1,11 +1,13 @@
 import BigNumber from 'bignumber.js'
 import { computed, type Ref } from 'vue'
+import { storeToRefs } from 'pinia'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useAuthStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useNumberRateObject = (number: Ref<number>) => {
   const gameStore = useGameStore()
+  const authStore = useAuthStore()
   const { getZhengmaNumberRetainRateObject, getZhengmaNumberRewardRateObject } = gameStore
 
   const paddedNumber = computed(() => padLeadingZero(number.value, 2))
@@ -43,24 +45,24 @@ export const useNumberRateObject = (number: Ref<number>) => {
   })
 
   const rate = computed(() =>
-    toFixedWithoutTrailingZero(gameStore.isOddsGame ? rewardRate.value : retainRate.value, 2),
+    toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate.value : retainRate.value, 2),
   )
 
   const rateTextColor = computed(() => {
     if (
-      (gameStore.isOddsGame && !rewardRateObj.value) ||
-      (!gameStore.isOddsGame && !retainRateObj.value)
+      (authStore.isOddsMode && !rewardRateObj.value) ||
+      (!authStore.isOddsMode && !retainRateObj.value)
     )
       return ''
 
     const changeBn0 = new BigNumber(
-      gameStore.isOddsGame
+      authStore.isOddsMode
         ? rewardRateObj.value?.change0 || '0'
         : retainRateObj.value?.change0 || '0',
     )
 
     const changeBn1 = new BigNumber(
-      gameStore.isOddsGame
+      authStore.isOddsMode
         ? rewardRateObj.value?.change1 || '0'
         : retainRateObj.value?.change1 || '0',
     )
@@ -69,9 +71,33 @@ export const useNumberRateObject = (number: Ref<number>) => {
 
     return changeBn.isZero()
       ? 'text-wave-blue'
-      : (gameStore.isOddsGame ? !changeBn.isPositive() : changeBn.isPositive())
+      : (authStore.isOddsMode ? !changeBn.isPositive() : changeBn.isPositive())
         ? 'text-wave-red'
         : 'text-wave-green'
+  })
+
+  const isDisabled = computed(
+    () =>
+      (authStore.isOddsMode && !rewardRateObj.value) ||
+      (!authStore.isOddsMode && !retainRateObj.value),
+  )
+
+  const isRatePositive = computed(() => {
+    const changeBn0 = new BigNumber(
+      authStore.isOddsMode
+        ? rewardRateObj.value?.change0 || '0'
+        : retainRateObj.value?.change0 || '0',
+    )
+
+    const changeBn1 = new BigNumber(
+      authStore.isOddsMode
+        ? rewardRateObj.value?.change1 || '0'
+        : retainRateObj.value?.change1 || '0',
+    )
+
+    const changeBn = changeBn0.plus(changeBn1)
+
+    return authStore.isOddsMode ? !changeBn.isPositive() : changeBn.isPositive()
   })
 
   return {
@@ -80,5 +106,7 @@ export const useNumberRateObject = (number: Ref<number>) => {
     retainRate,
     rate,
     rateTextColor,
+    isDisabled,
+    isRatePositive,
   }
 }

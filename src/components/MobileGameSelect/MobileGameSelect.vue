@@ -2,22 +2,22 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { type GameInfo } from '@/types'
+import { type GameSetting } from '@/types'
 
 const gameStore = useGameStore()
 const isOpen = ref(false)
 const dropdownRef = ref<HTMLElement | null>(null)
 
 const selectedOption = computed(() =>
-  gameStore.gameInfoList.find((option) => option.id === gameStore.currentGameId),
+  gameStore.availableGames.find((game) => game.id === gameStore.currentGameId),
 )
 
 const toggleDropdown = () => {
   isOpen.value = !isOpen.value
 }
 
-const selectOption = (option: GameInfo) => {
-  gameStore.currentGameId = option.id
+const selectOption = (setting: GameSetting) => {
+  gameStore.currentGameId = setting.id
   isOpen.value = false
 }
 
@@ -59,7 +59,7 @@ onUnmounted(() => {
         class="absolute left-0 top-full z-10 mt-1 w-full rounded-lg bg-[#2e2e2e] shadow-lg"
       >
         <div
-          v-for="option in gameStore.gameInfoList"
+          v-for="option in gameStore.availableGames"
           :key="option.id"
           @click="selectOption(option)"
           class="cursor-pointer p-2 hover:bg-[#3e3e3e]"

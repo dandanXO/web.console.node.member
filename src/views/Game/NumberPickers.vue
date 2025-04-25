@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import NumberPicker from './NumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5 // TODO: Need to determine from numbers (SL-618)
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 
 const gridHeaderStyle = computed<StyleValue>(() => ({
@@ -33,7 +34,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
         </div>
 
         <div class="ml-[30px] text-[12px] font-[500] text-txt-card-tit">
-          <template v-if="gameStore.isOddsGame">
+          <template v-if="authStore.isOddsMode">
             {{ $t('numberPicker.odds') }}
           </template>
           <template v-else>

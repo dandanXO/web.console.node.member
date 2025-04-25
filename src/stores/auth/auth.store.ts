@@ -29,6 +29,7 @@ export const useAuthStore = defineStore('auth', () => {
   const userControlMode = computed<ControlMode | undefined>(() => userInfo.value?.cf)
   const userControlType = computed<ControlType | undefined>(() => userInfo.value?.ct)
   const userControlGroup = computed<ControlUserGroup | undefined>(() => userInfo.value?.cg)
+  const isOddsMode = computed<boolean>(() => userControlMode.value === ControlMode.odds)
 
   // The url user was at before getting forced logout
   const returnUrl = ref('')
@@ -181,6 +182,7 @@ export const useAuthStore = defineStore('auth', () => {
     userControlMode,
     userControlType,
     userControlGroup,
+    isOddsMode,
     returnUrl,
     login,
     apiModeLogin,

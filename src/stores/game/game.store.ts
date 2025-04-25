@@ -5,9 +5,8 @@ import { useRoute, useRouter } from 'vue-router'
 
 import {
   ErrorCode,
-  ControlMode,
   QiuseTypes,
-  type GameInfo,
+  type GameSetting,
   type SocketResponseData,
   type MainPlayType,
   type GameTypeId,
@@ -185,14 +184,14 @@ export const useGameStore = defineStore('game', () => {
   const gameResults = ref<GameResult[]>([])
   const gameResultPageInfo = ref<PageInfo>()
 
-  const gameInfoList = ref<GameInfo[]>([])
+  const availableGames = ref<GameSetting[]>([])
   const qiuseSelectedBetTypesSet = ref(new Set<string>())
   const warningNumbersSet = ref(new Set<number>())
   const maxBetCap = ref<number>(2400000)
   const maxBetUnits = ref<number>(10)
   const minBetUnits = ref<number>(0.01)
   const currentGameId = ref()
-  const currentGameInfo = ref<GameInfo | undefined>()
+  const currentGameSetting = ref<GameSetting | undefined>()
   const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
   const isDuoxuanFuxuan = computed(() =>
     ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(currentPlayId.value),
@@ -203,9 +202,7 @@ export const useGameStore = defineStore('game', () => {
   const zhengmaBallIndex = ref<string>('1')
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
-  const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameInfo.value?.span)
-
-  const isOddsGame = computed<boolean>(() => authStore.userControlMode === ControlMode.odds)
+  const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
   const {
     currentXingpengNavId,
@@ -439,8 +436,8 @@ export const useGameStore = defineStore('game', () => {
     resetNumberPickers()
   })
 
-  const updateGameInfoList = (games: GameInfo[]) => {
-    gameInfoList.value = games
+  const updateAvailableGames = (games: GameSetting[]) => {
+    availableGames.value = games
   }
 
   const resetPlayId = () => {
@@ -564,7 +561,7 @@ export const useGameStore = defineStore('game', () => {
   const getShuangmianRateDisplay = (symbol: string) => {
     return (
       toFixedWithoutTrailingZero(
-        isOddsGame.value ? getShuangmianRewardRate(symbol) : getShuangmianRetainRate(symbol),
+        authStore.isOddsMode ? getShuangmianRewardRate(symbol) : getShuangmianRetainRate(symbol),
         2,
       ) || '-'
     )
@@ -743,8 +740,8 @@ export const useGameStore = defineStore('game', () => {
     return orders.reduce((total, order) => total + order.slips.length, 0)
   }
 
-  const updateCurrentGame = (game: GameInfo) => {
-    currentGameInfo.value = game
+  const updateCurrentGameSetting = (game: GameSetting) => {
+    currentGameSetting.value = game
 
     if (game.data?.numbers.length) {
       currentGameNumbersCount.value = game.data.numbers.length
@@ -864,30 +861,30 @@ export const useGameStore = defineStore('game', () => {
     )
 
     // WS: 02.03
-    socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
+    socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameSetting[] }>) => {
       if (data.err === ErrorCode.success) {
-        updateGameInfoList(data.msg.games)
+        updateAvailableGames(data.msg.games)
       }
     })
 
     // WS: 02.03
-    socketStore.on('PUSH.games', (data: SocketResponseData<{ games: GameInfo[] }>) => {
+    socketStore.on('PUSH.games', (data: SocketResponseData<{ games: GameSetting[] }>) => {
       if (data.err === ErrorCode.success) {
-        updateGameInfoList(data.msg.games)
+        updateAvailableGames(data.msg.games)
       }
     })
 
     // WS: 02.04
-    socketStore.on('RSP.GET.game', (data: SocketResponseData<{ game: GameInfo }>) => {
+    socketStore.on('RSP.GET.game', (data: SocketResponseData<{ game: GameSetting }>) => {
       if (data.err === ErrorCode.success) {
-        updateCurrentGame(data.msg.game)
+        updateCurrentGameSetting(data.msg.game)
       }
     })
 
     // WS: 02.04
-    socketStore.on('PUSH.game', (data: SocketResponseData<{ game: GameInfo }>) => {
+    socketStore.on('PUSH.game', (data: SocketResponseData<{ game: GameSetting }>) => {
       if (data.err === ErrorCode.success) {
-        updateCurrentGame(data.msg.game)
+        updateCurrentGameSetting(data.msg.game)
       }
     })
 
@@ -933,16 +930,6 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const subscribeGamesFromWs = (games: { id: string }[]) => {
-    // WS: 00.02
-    socketStore.emit({
-      action: 'REQ.SUBSCRIBE.games',
-      data: {
-        games,
-      },
-    })
-  }
-
   const getGamesFromWs = () => {
     // WS: 02.03
     socketStore.emit({
@@ -979,13 +966,13 @@ export const useGameStore = defineStore('game', () => {
   )
 
   const generateSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     currentPlayId: MainPlayType,
     zhengmaBallIndex: string,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (numberPickerBetsMap.value.size === 0) return slips
 
       numberPickerBetsMap.value.forEach((unit, number) => {
@@ -1043,7 +1030,7 @@ export const useGameStore = defineStore('game', () => {
   })
 
   const generateOrders = (baseSlips: Slip[]): Order[] => {
-    const spanId = currentGameInfo.value?.span?.id
+    const spanId = currentGameSetting.value?.span?.id
     if (!spanId) return []
 
     const orders: Order[] = []
@@ -1061,9 +1048,9 @@ export const useGameStore = defineStore('game', () => {
 
   // TODO: 所有玩法有自己的 post bet function 後移除此 function, 命名太過 general (剩餘玩法: 不中、天地碰、台號、特尾三)
   const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
-    const slips = generateSlips(isOddsGame.value, currentPlayId.value, zhengmaBallIndex.value)
+    const slips = generateSlips(authStore.isOddsMode, currentPlayId.value, zhengmaBallIndex.value)
     if (slips.length === 0) return
 
     const orders = generateOrders(slips)
@@ -1085,13 +1072,13 @@ export const useGameStore = defineStore('game', () => {
    * 而此2 bets maps 也必須從 postQuancheTemaZhengmaBetsToWs 以 params 傳入
    */
   const generateQuancheTemaZhengmaSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     currentPlayId: MainPlayType,
     zhengmaBallIndex: string,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (numberPickerBetsMap.value.size === 0) return slips
 
       numberPickerBetsMap.value.forEach((unit, number) => {
@@ -1165,10 +1152,10 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const postQuancheTemaZhengmaBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
     const slips = generateQuancheTemaZhengmaSlips(
-      isOddsGame.value,
+      authStore.isOddsMode,
       currentPlayId.value,
       zhengmaBallIndex.value,
     )
@@ -1178,7 +1165,7 @@ export const useGameStore = defineStore('game', () => {
       slips,
       gameId: currentGameId.value,
       playId: currentPlayId.value,
-      spanId: currentGameInfo.value.span.id,
+      spanId: currentGameSetting.value.span.id,
     })
     if (orders.length === 0) return
 
@@ -1193,13 +1180,13 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const generateShuangmianSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     currentPlayId: MainPlayType,
     zhengmaBallIndex: string,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (shuangmianBetsMap.value.size === 0) return slips
 
       shuangmianBetsMap.value.forEach((unit, symbol) => {
@@ -1253,10 +1240,10 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const postShuangmianBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
     const slips = generateShuangmianSlips(
-      isOddsGame.value,
+      authStore.isOddsMode,
       currentPlayId.value,
       zhengmaBallIndex.value,
     )
@@ -1266,7 +1253,7 @@ export const useGameStore = defineStore('game', () => {
       slips,
       gameId: currentGameId.value,
       playId: currentPlayId.value,
-      spanId: currentGameInfo.value.span.id,
+      spanId: currentGameSetting.value.span.id,
     })
     if (orders.length === 0) return
 
@@ -1278,13 +1265,13 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const generateQiuseSlips = (
-    isOddsGame: boolean,
+    isOddsMode: boolean,
     qiuseBetsMap: Map<string, number>,
     ballIndex: number = 0,
   ) => {
     const slips: Slip[] = []
 
-    if (isOddsGame) {
+    if (isOddsMode) {
       if (qiuseBetsMap.size === 0) return slips
 
       const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
@@ -1316,15 +1303,15 @@ export const useGameStore = defineStore('game', () => {
     isTest = false,
     ballIndex = 0,
   }: { isTest?: boolean; ballIndex?: number } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
-    const slips = generateQiuseSlips(isOddsGame.value, qiuseBetsMap.value, ballIndex)
+    const slips = generateQiuseSlips(authStore.isOddsMode, qiuseBetsMap.value, ballIndex)
     if (slips.length === 0) return
 
     const order: Order = {
       game_id: currentGameId.value,
       play_id: currentPlayId.value,
-      span_id: currentGameInfo.value.span.id,
+      span_id: currentGameSetting.value.span.id,
       slips,
     }
 
@@ -1468,7 +1455,8 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const postCurrentXingpengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value || !currentSpanInfo.value) return
+    if (!currentGameSetting.value?.span?.id || !currentGameId.value || !currentSpanInfo.value)
+      return
 
     const orders = generateXingpengOrders({
       gameId: currentGameId.value,
@@ -1527,11 +1515,11 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const postCurrentDuoxuanBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
     const orders = generateDuoxuanFuxuanOrders({
       gameId: currentGameId.value,
-      spanId: currentGameInfo.value?.span?.id || '',
+      spanId: currentGameSetting.value?.span?.id || '',
       amountBetsMap: duoxuanAmountBetsMap.value,
       numbers: sortedSelectedNumbers.value,
     })
@@ -1579,7 +1567,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const postCurrentTiandipengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameInfo.value?.span?.id || !currentGameId.value) return
+    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
     const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
     if (pillarNumberCounts.length <= 1) return
@@ -1587,7 +1575,7 @@ export const useGameStore = defineStore('game', () => {
     const generateOrdersForCurrentMode = () => {
       const baseParams = {
         gameId: currentGameId.value,
-        spanId: currentGameInfo.value?.span?.id || '',
+        spanId: currentGameSetting.value?.span?.id || '',
         amountBetsMap: tiandipengAmountBetsMap.value,
       }
 
@@ -1823,7 +1811,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const clearBets = () => {
-    if (isOddsGame.value) {
+    if (authStore.isOddsMode) {
       resetNumberPickers()
     } else {
       betsMap.value.clear()
@@ -1885,7 +1873,7 @@ export const useGameStore = defineStore('game', () => {
     gameResults,
     gameOrderTotalSummary,
     gameResultPageInfo,
-    gameInfoList,
+    availableGames,
     selectedNumbersSet,
     selectedSymbolsSet,
     qiuseSelectedBetTypesSet,
@@ -1894,7 +1882,7 @@ export const useGameStore = defineStore('game', () => {
     maxBetUnits,
     minBetUnits,
     currentGameId,
-    currentGameInfo,
+    currentGameSetting,
     currentPlayId,
     isDuoxuanFuxuan,
     isDuoxuanDuozu,
@@ -1917,7 +1905,6 @@ export const useGameStore = defineStore('game', () => {
     taihaoBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
-    isOddsGame,
     sortedSelectedNumbers,
     sortedSelectedSymbols,
     xingpengAmountBetsMap,
@@ -1933,7 +1920,6 @@ export const useGameStore = defineStore('game', () => {
     duoxuanBetCount,
     resetPlayId,
     bindEvents,
-    subscribeGamesFromWs,
     getGamesFromWs,
     postCurrentBetsToWs,
     postQuancheTemaZhengmaBetsToWs,

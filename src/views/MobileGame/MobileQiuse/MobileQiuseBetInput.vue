@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { QiuseTypes } from '@/types'
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
@@ -18,6 +17,7 @@ const props = defineProps<{
 
 defineEmits(['input-focus', 'input-click'])
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 const {
   getQiuseNumberGeneralRewardRateObject,
@@ -26,15 +26,14 @@ const {
   getQiuseNumberSpecialRetainRateObject,
 } = gameStore
 
-const { isOddsGame } = storeToRefs(gameStore)
 const isSpecial = computed(() => props.selectedBall === 'tema')
 
 const getRateObject = (symbol: string) => {
   const rateObject = isSpecial.value
-    ? isOddsGame.value
+    ? authStore.isOddsMode
       ? getQiuseNumberSpecialRewardRateObject(symbol)
       : getQiuseNumberSpecialRetainRateObject(symbol)
-    : isOddsGame.value
+    : authStore.isOddsMode
       ? getQiuseNumberGeneralRewardRateObject(props.selectedBall, symbol)
       : getQiuseNumberGeneralRetainRateObject(props.selectedBall.toString(), symbol)
 

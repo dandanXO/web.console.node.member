@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, toRef } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import { useDuoxuanRateOptions } from '@/composables'
 import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
 
@@ -12,6 +12,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const gameStore = useGameStore()
+const authStore = useAuthStore()
 
 const { paddedNumber, rateChange, displayRate, isDisabled } = useDuoxuanRateOptions(
   toRef(() => props.number),
@@ -19,8 +20,8 @@ const { paddedNumber, rateChange, displayRate, isDisabled } = useDuoxuanRateOpti
 
 const rateDisplayClasses = computed(() => {
   if (rateChange.value.isZero()) return 'text-wave-blue'
-  const isOddsGamePositive = gameStore.isOddsGame && !rateChange.value.isPositive()
-  const isCostGamePositive = !gameStore.isOddsGame && rateChange.value.isPositive()
+  const isOddsGamePositive = authStore.isOddsMode && !rateChange.value.isPositive()
+  const isCostGamePositive = !authStore.isOddsMode && rateChange.value.isPositive()
   return isOddsGamePositive || isCostGamePositive ? 'text-wave-red' : 'text-wave-green'
 })
 

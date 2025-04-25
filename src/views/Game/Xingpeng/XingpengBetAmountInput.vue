@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useGameStore } from '@/stores'
+import { useAuthStore, useGameStore } from '@/stores'
 import type { XingpengBetCountType } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
 const props = defineProps<{ play: XingpengBetCountType }>()
 
+const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore
 
@@ -47,7 +48,7 @@ const handleChipClick = (chip: number) => {
       class="focus:border-1 input h-6 w-[68px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
       :class="{ 'pointer-events-none': isDisabled }"
       :value="betAmount"
-      :placeholder="gameStore.isOddsGame ? '0' : '0.00'"
+      :placeholder="authStore.isOddsMode ? '0' : '0.00'"
       @input="handleInput"
       @keydown="preventNonNumberKeyDown"
       @focus="handleInputFocus"

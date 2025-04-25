@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
 import MobileGameNavbar from './MobileGameNavbar.vue'
 import MobileGameMarquee from './MobileGameMarquee.vue'
 import MobileSpanResultsSwitcher from './MobileSpanResultsSwitcher.vue'
@@ -9,21 +8,7 @@ import MobilePlayNavbar from './MobilePlayNavbar.vue'
 import MobileGameDashboard from './MobileGameDashboard.vue'
 import MobilePlaysModal from './MobilePlaysModal.vue'
 
-const gameStore = useGameStore()
-
 const showPlaysModal = ref(false)
-
-const updateGameData = () => {
-  if (gameStore.currentGameId) {
-    gameStore.subscribeGamesFromWs([{ id: gameStore.currentGameId }])
-  } else {
-    // TODO: Redirect to lobby or show error when there's no gameId in url params
-  }
-}
-
-onMounted(() => {
-  updateGameData()
-})
 </script>
 <template>
   <div
