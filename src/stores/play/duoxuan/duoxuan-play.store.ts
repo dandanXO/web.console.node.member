@@ -1,12 +1,15 @@
 import { computed } from 'vue'
 import { defineStore } from 'pinia'
+import BigNumber from 'bignumber.js'
 
-import { usePlayStore, useAuthStore } from '@/stores'
+import { usePlayStore, useAuthStore, useGameStore } from '@/stores'
 import { type DuoxuanPlayType, type DuoxuanStepPlayData } from '@/types'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+  const gameStore = useGameStore()
 
   /**
    * 目前只會一次取一個多選玩法盤面, 所以通常只會啟動一個多選玩法
@@ -52,9 +55,53 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     return duoxuanControlModeDataMap.value?.[play]?.number[number].enabled
   }
 
+  const getNumberRateChange = (paddedNumber: string) => {
+    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+    const retainRateOpt = getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+
+    const oddsGameAndNoRewardRateOpt = authStore.isOddsMode && !rewardRateOpt
+    const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt
+    if (oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt) return new BigNumber('0')
+
+    return new BigNumber(
+      authStore.isOddsMode ? rewardRateOpt?.change0 || '0' : retainRateOpt?.change0 || '0',
+    )
+  }
+
+  const getNumberDisplayRate = (paddedNumber: string) => {
+    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+    const retainRateOpt = getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+
+    const calculateRate = (rateOpt?: { base: string; change0: string; change1: string }) => {
+      if (!rateOpt) return ''
+      const baseBn = new BigNumber(rateOpt.base)
+      const changeBn0 = new BigNumber(rateOpt.change0)
+      const changeBn1 = new BigNumber(rateOpt.change1)
+      const changeBn = changeBn0.plus(changeBn1)
+
+      return baseBn.plus(changeBn).toString()
+    }
+
+    const rate = authStore.isOddsMode ? calculateRate(rewardRateOpt) : calculateRate(retainRateOpt)
+
+    return toFixedWithoutTrailingZero(rate, 2)
+  }
+
+  const isNumberDisabled = (paddedNumber: string) => {
+    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+    const retainRateOpt = getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+
+    const oddsGameAndNoRewardRateOpt = authStore.isOddsMode && !rewardRateOpt
+    const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt
+    return oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt
+  }
+
   return {
     getDuoxuanNumberRewardOptionMap,
     getDuoxuanNumberRetainOptionMap,
     isDuoxuanNumberEnabled,
+    getNumberRateChange,
+    getNumberDisplayRate,
+    isNumberDisabled,
   }
 })
