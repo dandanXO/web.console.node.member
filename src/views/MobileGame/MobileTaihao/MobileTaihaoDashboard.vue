@@ -7,7 +7,7 @@ import { computed, h, onMounted } from 'vue'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { ErrorCode, type Order, type SocketResponseData } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
@@ -23,6 +23,7 @@ const { t } = useI18n()
 const toast = useToast()
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
@@ -176,7 +177,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
     </template>
 
     <template #bet-number-list>
@@ -232,7 +233,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
     </template>
   </MobileBetConfirmModal>
 

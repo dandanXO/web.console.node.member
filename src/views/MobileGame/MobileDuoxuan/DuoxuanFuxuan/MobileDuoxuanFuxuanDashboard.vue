@@ -10,7 +10,7 @@ import {
   type DuoxuanBetReqMsg,
   type DuoxuanBuzhongPlayType,
 } from '@/types'
-import { useDuoxuanPlayStore, useGameStore, useSocketStore } from '@/stores'
+import { useDuoxuanPlayStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -29,6 +29,7 @@ const toast = useToast()
 
 const socketStore = useSocketStore()
 const selfPlayStore = useDuoxuanPlayStore()
+const playStore = usePlayStore()
 const gameStore = useGameStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
@@ -194,7 +195,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
     </template>
@@ -254,7 +255,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
     </template>

@@ -6,7 +6,7 @@ import { useToast } from 'vue-toastification'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { ErrorCode, type Order, type SocketResponseData } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
@@ -22,6 +22,7 @@ import MobileTewei3BetInput from './MobileTewei3BetInput.vue'
 const { t } = useI18n()
 const toast = useToast()
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 const socketStore = useSocketStore()
 const { isComponentActive } = useIsComponentActive()
 
@@ -179,7 +180,7 @@ onMounted(() => {
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"
   >
-    <template #subtitle> {{ $t(`play.${gameStore.currentPlayId}`) }} </template>
+    <template #subtitle> {{ $t(`play.${playStore.currentPlayId}`) }} </template>
 
     <template #bet-number-list>
       <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
@@ -234,7 +235,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
     </template>
   </MobileBetConfirmModal>
 

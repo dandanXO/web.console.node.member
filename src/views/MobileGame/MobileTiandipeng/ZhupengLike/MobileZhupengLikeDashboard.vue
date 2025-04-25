@@ -10,7 +10,7 @@ import {
   type XingpengBetReqMsg,
   type XingpengBetRspData,
 } from '@/types'
-import { useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
+import { useGameStore, usePlayStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -29,6 +29,7 @@ const toast = useToast()
 
 const socketStore = useSocketStore()
 const selfPlayStore = useTiandipengPlayStore()
+const playStore = usePlayStore()
 const gameStore = useGameStore()
 
 const { isComponentActive } = useIsComponentActive()
@@ -272,7 +273,7 @@ onBeforeUnmount(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }} -
+      {{ $t(`play.${playStore.currentPlayId}`) }} -
       {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
 
@@ -340,7 +341,7 @@ onBeforeUnmount(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>

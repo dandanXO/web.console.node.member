@@ -7,14 +7,13 @@ import {
   type PlayControlRenderOption,
   type ZhengmaStepPlayData,
 } from '@/types'
-import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
+import { useAuthStore, usePlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-play', () => {
   const zhengmaBallIndex = ref<string>('1')
 
   const authStore = useAuthStore()
-  const gameStore = useGameStore()
   const playStore = usePlayStore()
 
   const createPlayControlMap = (data: Record<string, any>) => {
@@ -37,9 +36,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
       return {}
     }
 
-    if (gameStore.currentPlayId === 'QUANCHE' || gameStore.currentPlayId === 'TEMA') {
+    if (playStore.currentPlayId === 'QUANCHE' || playStore.currentPlayId === 'TEMA') {
       const currentPlayStep = playStore.currentStepData?.data.option.play[
-        gameStore.currentPlayId
+        playStore.currentPlayId
       ] as QuancheTemaPlayData
 
       const currentModePlayStep =
@@ -50,9 +49,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
       if (!currentModePlayStep) return {}
 
       return createPlayControlMap(currentModePlayStep)
-    } else if (gameStore.currentPlayId === 'ZHENGMA') {
+    } else if (playStore.currentPlayId === 'ZHENGMA') {
       const currentPlayStep = playStore.currentStepData?.data.option.play[
-        gameStore.currentPlayId
+        playStore.currentPlayId
       ] as ZhengmaStepPlayData
 
       const currentModePlayStep =
@@ -76,9 +75,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
         return {}
       }
 
-      if (gameStore.currentPlayId === 'QUANCHE' || gameStore.currentPlayId === 'TEMA') {
+      if (playStore.currentPlayId === 'QUANCHE' || playStore.currentPlayId === 'TEMA') {
         const currentPlayStep = playStore.currentStepData?.data.option.play[
-          gameStore.currentPlayId
+          playStore.currentPlayId
         ] as QuancheTemaPlayData
 
         const currentModePlayStep =
@@ -89,9 +88,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
         if (!currentModePlayStep) return {}
 
         return createPlayControlMap(currentModePlayStep)
-      } else if (gameStore.currentPlayId === 'ZHENGMA') {
+      } else if (playStore.currentPlayId === 'ZHENGMA') {
         const currentPlayStep = playStore.currentStepData?.data.option.play[
-          gameStore.currentPlayId
+          playStore.currentPlayId
         ] as ZhengmaStepPlayData
 
         const currentModePlayStep =
@@ -147,7 +146,7 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
   }
 
   watch(
-    () => gameStore.currentPlayId,
+    () => playStore.currentPlayId,
     () => {
       updateZhengmaBallIndex('1')
     },

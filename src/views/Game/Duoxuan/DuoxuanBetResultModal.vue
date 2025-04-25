@@ -27,7 +27,7 @@ const { reqOrders, rspOrders, set, totalAmount, resultOrders, isAbleToBet } = us
 )
 
 const playTitleKey = computed(() => {
-  if (gameStore.isDuoxuanFuxuan) return tKey('duoxuanBetDashboard.fuxuanBet')
+  if (selfPlayStore.isDuoxuanFuxuan) return tKey('duoxuanBetDashboard.fuxuanBet')
   return ''
 })
 
@@ -81,7 +81,7 @@ defineExpose({ showModal, close, addRspData })
       </div>
 
       <div class="px-[5px]">
-        <template v-if="gameStore.isDuoxuanFuxuan">
+        <template v-if="selfPlayStore.isDuoxuanFuxuan">
           <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
             <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
               <span>{{ num }}</span>

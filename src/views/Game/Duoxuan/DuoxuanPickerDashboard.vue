@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
-import { useAuthStore, useDuoxuanPlayStore, useGameStore } from '@/stores'
+import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
 import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
@@ -12,10 +12,11 @@ import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
 
 const { t } = useI18n()
 const selfPlayStore = useDuoxuanPlayStore()
+const playStore = usePlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
@@ -50,7 +51,9 @@ onBeforeUnmount(() => {
         {{ $t(`games.${currentGameId}`) }}
       </span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
+      <span class="text-[14px] font-[700] text-main-700"
+        >{{ $t(`play.${playStore.currentPlayId}`) }}
+      </span>
 
       <template v-if="!authStore.isOddsMode">
         <button

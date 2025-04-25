@@ -12,7 +12,7 @@ import {
   type SocketResponseData,
   type QiuseTypes,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -33,6 +33,7 @@ const toast = useToast()
 const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -226,7 +227,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{
         selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })
@@ -275,7 +276,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{
         selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })

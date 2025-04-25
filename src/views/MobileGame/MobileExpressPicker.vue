@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { usePlayStore } from '@/stores'
 import { QuickSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 
@@ -17,7 +17,7 @@ const props = defineProps<{ featureFlagsOverride?: Partial<FeatureFlags> }>()
 
 const open = defineModel({ default: false })
 
-const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 const {
   getNumbersByLine,
@@ -42,7 +42,7 @@ const featureFlags = computed<FeatureFlags>(() => ({
 }))
 
 const tensCount = computed(() => {
-  return gameStore.currentPlayId === 'TAIHAO' ? 10 : 5
+  return playStore.currentPlayId === 'TAIHAO' ? 10 : 5
 })
 
 const onesCount = 10

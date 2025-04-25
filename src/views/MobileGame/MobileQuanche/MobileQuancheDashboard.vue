@@ -10,7 +10,7 @@ import {
   type SocketResponseData,
   type ShuangmianSymbol,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -34,6 +34,7 @@ const toast = useToast()
 const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -277,7 +278,7 @@ watch(quancheNavId, (newVal) => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`quancheNav.${quancheNavId}`) }}
     </template>
@@ -338,7 +339,7 @@ watch(quancheNavId, (newVal) => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`quancheNav.${quancheNavId}`) }}
     </template>

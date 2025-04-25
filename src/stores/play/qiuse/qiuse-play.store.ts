@@ -9,13 +9,12 @@ import {
   type QiuseStepPlayData,
   type QiuseIndex,
 } from '@/types'
-import { usePlayStore, useGameStore, useAuthStore } from '@/stores'
+import { usePlayStore, useAuthStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useQiusePlayStore = defineStore('qiuse-play', () => {
   const authStore = useAuthStore()
-  const gameStore = useGameStore()
   const playStore = usePlayStore()
 
   const currentModePlayStep = computed(() => {
@@ -24,7 +23,7 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     }
 
     const currentPlayStep = playStore.currentStepData?.data.option.play[
-      gameStore.currentPlayId
+      playStore.currentPlayId
     ] as QiuseStepPlayData
 
     return currentPlayStep?.[authStore.userControlMode][authStore.userControlType][

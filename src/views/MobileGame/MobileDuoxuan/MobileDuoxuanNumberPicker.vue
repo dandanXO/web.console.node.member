@@ -23,7 +23,7 @@ const displayRate = computed(() => selfPlayStore.getNumberDisplayRate(paddedNumb
 const isDisabled = computed(() => selfPlayStore.isNumberDisabled(paddedNumber.value))
 
 const isSelected = computed<boolean>(() => {
-  if (gameStore.isDuoxuanDuozu) {
+  if (selfPlayStore.isDuoxuanDuozu) {
     return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
@@ -80,7 +80,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (gameStore.isDuoxuanDuozu) {
+  if (selfPlayStore.isDuoxuanDuozu) {
     gameStore.togglePillarNumber(idx)
   } else {
     const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]

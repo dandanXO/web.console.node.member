@@ -1,12 +1,11 @@
 import { computed } from 'vue'
 import { defineStore } from 'pinia'
 
-import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
+import { useAuthStore, usePlayStore } from '@/stores'
 import { type PlayControlRenderOption, type TaihaoStepPlayData } from '@/types'
 
 export const useTaihaoPlayStore = defineStore('taihao-play', () => {
   const authStore = useAuthStore()
-  const gameStore = useGameStore()
   const playStore = usePlayStore()
 
   const playStepMap = computed(() => {
@@ -15,7 +14,7 @@ export const useTaihaoPlayStore = defineStore('taihao-play', () => {
     }
 
     const currentPlayStep = playStore.currentStepData?.data.option.play[
-      gameStore.currentPlayId
+      playStore.currentPlayId
     ] as TaihaoStepPlayData
     const currentModePlayStep =
       currentPlayStep?.[authStore.userControlMode][authStore.userControlType][

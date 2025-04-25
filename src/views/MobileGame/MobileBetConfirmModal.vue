@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, usePlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { MobileModal } from '@/components/MobileModal'
 import { isTaihaoTewei3 } from '@/utils/game'
@@ -14,6 +14,7 @@ defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 const open = ref(false)
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 const showModal = () => {
   open.value = true
@@ -51,7 +52,7 @@ defineExpose({ showModal, close })
           :key="slip.number"
         >
           <div class="flex items-center gap-[3px] p-[5px] font-arial text-base">
-            <span v-if="isTaihaoTewei3(gameStore.currentPlayId)" class="font-bold text-wave-blue">
+            <span v-if="isTaihaoTewei3(playStore.currentPlayId)" class="font-bold text-wave-blue">
               {{ slip.symbol }}
             </span>
             <span

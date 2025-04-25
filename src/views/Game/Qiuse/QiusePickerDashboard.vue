@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, usePlayStore } from '@/stores'
 import { QiuseColors, QiusePickType } from '@/types'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
@@ -30,7 +30,8 @@ const tabs: {
   })),
 ]
 
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const playStore = usePlayStore()
+const { currentGameId } = storeToRefs(gameStore)
 const { clearQiuseBets } = gameStore
 
 const handleClearQiuseBets = () => {
@@ -50,7 +51,9 @@ const currentBallTab = computed(() => tabs[tabIndex.value])
         {{ $t(`games.${currentGameId}`) }}
       </span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
+      <span class="text-[14px] font-[700] text-main-700"
+        >{{ $t(`play.${playStore.currentPlayId}`) }}
+      </span>
     </div>
     <div class="flex">
       <div class="flex flex-col">

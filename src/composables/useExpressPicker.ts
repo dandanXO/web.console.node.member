@@ -1,10 +1,11 @@
-import { useGameStore, useTiandipengPlayStore } from '@/stores'
+import { useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
 import { qiuseSets, zodiacSets } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
 export const useExpressPicker = () => {
   const gameStore = useGameStore()
+  const playStore = usePlayStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
 
   const getNumbersByLine = (digit: number) => {
@@ -31,8 +32,8 @@ export const useExpressPicker = () => {
   const getNumbersByTens = (digit: number) => {
     const arr = []
     const numbersCount =
-      gameStore.currentPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
-    const initNumber = gameStore.currentPlayId === 'TAIHAO' ? 0 : 1
+      playStore.currentPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
+    const initNumber = playStore.currentPlayId === 'TAIHAO' ? 0 : 1
 
     for (let num = digit === 0 ? initNumber : digit * 10; num < digit * 10 + 10; num++) {
       if (num <= numbersCount) {
@@ -46,8 +47,8 @@ export const useExpressPicker = () => {
   const getNumbersByOnes = (digit: number) => {
     const arr = []
     const numbersCount =
-      gameStore.currentPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
-    const initNumber = gameStore.currentPlayId === 'TAIHAO' ? 0 : 10
+      playStore.currentPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
+    const initNumber = playStore.currentPlayId === 'TAIHAO' ? 0 : 10
 
     let num = digit === 0 ? initNumber : digit
     while (num <= numbersCount) {
@@ -183,11 +184,11 @@ export const useExpressPicker = () => {
   }
 
   const quickSelect = (arr: number[]) => {
-    if (gameStore.currentPlayId === 'XINGPENG' && gameStore.isZhupengLike) {
+    if (playStore.currentPlayId === 'XINGPENG' && gameStore.isZhupengLike) {
       zhupengLikeQuickSelect(arr)
-    } else if (gameStore.currentPlayId === 'TIANDIPENG' && tiandipengPlayStore.isTianZhupengLike) {
+    } else if (playStore.currentPlayId === 'TIANDIPENG' && tiandipengPlayStore.isTianZhupengLike) {
       zhupengLikeQuickSelect(arr)
-    } else if (gameStore.currentPlayId === 'TAIHAO') {
+    } else if (playStore.currentPlayId === 'TAIHAO') {
       taihaoQuickSelect(arr)
     } else {
       commonQuickSelect(arr)

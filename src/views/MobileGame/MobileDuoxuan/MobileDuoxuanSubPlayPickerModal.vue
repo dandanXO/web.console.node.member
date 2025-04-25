@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { useDuoxuanPlayStore, useGameStore } from '@/stores'
+import { useDuoxuanPlayStore, usePlayStore } from '@/stores'
 import type { DuoxuanBuzhongPlayType } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
 const selfPlayStore = useDuoxuanPlayStore()
-const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 const open = defineModel<boolean>()
 
@@ -25,7 +25,7 @@ const handleClickSubPlay = (subPlay: DuoxuanBuzhongPlayType) => {
 
 <template>
   <MobileModal v-model="open">
-    <template #title>{{ $t(`play.${gameStore.currentPlayId}`) }}</template>
+    <template #title>{{ $t(`play.${playStore.currentPlayId}`) }}</template>
 
     <div class="mt-[-36px] grid grid-cols-2 gap-[10px] bg-white p-4">
       <div

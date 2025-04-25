@@ -1,4 +1,4 @@
-import { ref, watch } from 'vue'
+import { readonly, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
 import {
@@ -9,15 +9,17 @@ import {
   type DuoxuanPlayType,
   type SocketResponseData,
 } from '@/types'
-import { useGameStore, useSocketStore, useDuoxuanPlayStore } from '@/stores'
+import { useGameStore, useSocketStore, useDuoxuanPlayStore, useAppStore } from '@/stores'
 
 export const usePlayStore = defineStore('play', () => {
-  const isEventsBinded = ref(false)
-  const currentStepData = ref<Step>()
-
   const socketStore = useSocketStore()
   const gameStore = useGameStore()
   const duoxuanPlayStore = useDuoxuanPlayStore()
+  const appStore = useAppStore()
+
+  const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
+  const isEventsBinded = ref(false)
+  const currentStepData = ref<Step>()
 
   const getGameStepOfPlay = ({
     gameId,
@@ -38,6 +40,14 @@ export const usePlayStore = defineStore('play', () => {
     })
   }
 
+  const updatePlayId = (id: MainPlayType) => {
+    currentPlayId.value = id
+  }
+
+  const resetPlayId = () => {
+    updatePlayId(appStore.getDefaultPlayId())
+  }
+
   const bindEvents = () => {
     isEventsBinded.value = true
 
@@ -54,7 +64,7 @@ export const usePlayStore = defineStore('play', () => {
       if (
         data.err === ErrorCode.success &&
         data.msg.step.game_id === gameStore.currentGameId &&
-        data.msg.step.play_id === gameStore.currentPlayId
+        data.msg.step.play_id === currentPlayId.value
       ) {
         currentStepData.value = data.msg.step
       }
@@ -66,11 +76,11 @@ export const usePlayStore = defineStore('play', () => {
   watch(
     [
       isEventsBinded,
+      currentPlayId,
       () => gameStore.currentGameId,
-      () => gameStore.currentPlayId,
       () => duoxuanPlayStore.currentDuoxuanId,
     ],
-    ([newEventBinded, newGameId, newPlayId, newDuoxuanId]) => {
+    ([newEventBinded, newPlayId, newGameId, newDuoxuanId]) => {
       if (!newEventBinded || !newGameId || !newPlayId) return
 
       if (newPlayId === 'DUOXUANBUZHONG_FUXUAN' && newDuoxuanId) {
@@ -81,8 +91,15 @@ export const usePlayStore = defineStore('play', () => {
     },
   )
 
+  watch(currentPlayId, () => {
+    gameStore.resetSymbolPickers()
+  })
+
   return {
+    currentPlayId: readonly(currentPlayId),
     currentStepData,
+    updatePlayId,
+    resetPlayId,
     bindEvents,
   }
 })

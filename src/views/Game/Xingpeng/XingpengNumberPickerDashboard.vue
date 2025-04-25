@@ -2,15 +2,16 @@
 import { storeToRefs } from 'pinia'
 import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, usePlayStore } from '@/stores'
 import ExpressPicker from '../ExpressPicker.vue'
 import XingpengNav from './XingpengNav.vue'
 import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 
-const { currentGameId, currentPlayId, currentXingpengNavId, isLianpengLike, isZhupengLike } =
+const { currentGameId, currentXingpengNavId, isLianpengLike, isZhupengLike } =
   storeToRefs(gameStore)
 
 watch(currentXingpengNavId, () => gameStore.resetNumberPickers())
@@ -30,7 +31,9 @@ onBeforeUnmount(gameStore.resetNumberPickers)
           {{ $t(`games.${currentGameId}`) }}
         </span>
         <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-        <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }}</span>
+        <span class="text-[14px] font-[700] text-main-700">{{
+          $t(`play.${playStore.currentPlayId}`)
+        }}</span>
       </div>
 
       <XingpengNav />

@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useDuoxuanPlayStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { DUOXUANBUZHONG_DUOZU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -24,6 +24,8 @@ const toast = useToast()
 const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
+const selfPlayStore = useDuoxuanPlayStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -47,7 +49,7 @@ const focusedValue = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  if (gameStore.isDuoxuanDuozu)
+  if (selfPlayStore.isDuoxuanDuozu)
     return {
       'pb-24': gameStore.hasCurrentPillar,
       'pb-16': !gameStore.hasCurrentPillar,
@@ -61,7 +63,7 @@ const pickerWrapperClass = computed(() => {
 })
 
 const pillarBetModalOpen = computed(() => {
-  if (gameStore.isDuoxuanDuozu) return !gameStore.hasCurrentPillar
+  if (selfPlayStore.isDuoxuanDuozu) return !gameStore.hasCurrentPillar
   return !!gameStore.selectedPillarNumbers.length
 })
 
@@ -235,7 +237,7 @@ onBeforeUnmount(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
     </template>
@@ -282,7 +284,7 @@ onBeforeUnmount(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
     </template>

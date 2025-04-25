@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
@@ -30,11 +30,12 @@ const quickSelectionList = Object.keys(QuickSelectionType)
 const zodiacList = Object.keys(ZodiacType)
 const sumSelectionList = Object.keys(SumSelectionType)
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 const authStore = useAuthStore()
 
 const { updateNumberPickerBet, incrementSelectedNumbersBetUnits, addSelectedNumbers } = gameStore
 
-const { numberPickerBetsMap, minBetUnits, maxBetUnits, currentGameNumbersCount, currentPlayId } =
+const { numberPickerBetsMap, minBetUnits, maxBetUnits, currentGameNumbersCount } =
   storeToRefs(gameStore)
 
 const {
@@ -67,12 +68,12 @@ const featureFlags = computed<FeatureFlags>(() => ({
 }))
 
 const tensCount = computed(() => {
-  return currentPlayId.value === 'TAIHAO' ? 10 : 5
+  return playStore.currentPlayId === 'TAIHAO' ? 10 : 5
 })
 
 const validateEnterNumber = (num: number) => {
-  const min = currentPlayId.value === 'TAIHAO' ? 0 : 1
-  const max = currentPlayId.value === 'TAIHAO' ? 99 : currentGameNumbersCount.value
+  const min = playStore.currentPlayId === 'TAIHAO' ? 0 : 1
+  const max = playStore.currentPlayId === 'TAIHAO' ? 99 : currentGameNumbersCount.value
   return num >= min && num <= max
 }
 
@@ -84,7 +85,7 @@ const handleEnterKeydown = () => {
   ) {
     const prevUnits = numberPickerBetsMap.value.get(expressEnterNumber.value) || 0
 
-    if (currentPlayId.value === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
+    if (playStore.currentPlayId === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
 
     updateNumberPickerBet({
       number: expressEnterNumber.value,
@@ -152,7 +153,7 @@ const handleAddUnitsButtonClick = () => {
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">
           {{
-            currentPlayId === 'TAIHAO'
+            playStore.currentPlayId === 'TAIHAO'
               ? $t('expressPicker.quickSelection')
               : $t('expressPicker.fullUnit')
           }}
@@ -177,7 +178,11 @@ const handleAddUnitsButtonClick = () => {
         />
 
         <div class="text-[13px]">
-          {{ currentPlayId === 'TAIHAO' ? $t('expressPicker.amount') : $t('expressPicker.units') }}
+          {{
+            playStore.currentPlayId === 'TAIHAO'
+              ? $t('expressPicker.amount')
+              : $t('expressPicker.units')
+          }}
         </div>
         <input
           class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"

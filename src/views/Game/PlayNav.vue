@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useAppStore, useGameStore } from '@/stores'
+import { useAppStore, usePlayStore } from '@/stores'
 import SpanResultSwitcher from './SpanResultSwitcher.vue'
 
 const appStore = useAppStore()
-const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 const getPlayButtonClass = (id: string, currentId: string) => {
   if (id === currentId) {
@@ -38,9 +38,9 @@ const getPlayButtonClass = (id: string, currentId: string) => {
             :key="playType.id"
             :class="[
               'cursor-pointer rounded-[20px] border px-[12px] py-[4px] text-txt-base-dark',
-              getPlayButtonClass(gameStore.currentPlayId, playType.id),
+              getPlayButtonClass(playStore.currentPlayId, playType.id),
             ]"
-            @click="gameStore.currentPlayId = playType.id"
+            @click="playStore.updatePlayId(playType.id)"
           >
             {{ playType.title }}
           </div>

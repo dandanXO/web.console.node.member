@@ -29,7 +29,6 @@ import {
   type DuoxuanBetReqMsg,
   type TiandipengBetCountType,
   type PageInfo,
-  type DuoxuanPlayType,
   type ShengxiaoShuangmianPlayType,
   type ShengxiaoTemaPlayType,
   type ZodiacType,
@@ -37,10 +36,10 @@ import {
 import {
   useSocketStore,
   useAuthStore,
-  useAppStore,
   useQuancheTemaZhengmaPlayStore,
   useDuoxuanPlayStore,
   useTiandipengPlayStore,
+  usePlayStore,
 } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
@@ -122,7 +121,7 @@ interface TestBetError {
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
-  const appStore = useAppStore()
+  const playStore = usePlayStore()
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
@@ -198,13 +197,6 @@ export const useGameStore = defineStore('game', () => {
   const minBetUnits = ref<number>(0.01)
   const currentGameId = ref()
   const currentGameSetting = ref<GameSetting | undefined>()
-  const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
-  const isDuoxuanFuxuan = computed(() =>
-    ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(currentPlayId.value),
-  )
-  const isDuoxuanDuozu = computed(() =>
-    ['DUOXUANBUZHONG_DUOZU', 'DUOXUANZHONG_DUOZU'].includes(currentPlayId.value),
-  )
 
   // TODO: put into self custody play store
   const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
@@ -387,21 +379,20 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  watch(currentPlayId, () => {
-    // TODO: put into self custody play store
-    currentShengxiaoShuangmianId.value = 'TEMA'
+  watch(
+    () => playStore.currentPlayId,
+    () => {
+      // TODO: put into self custody play store
+      currentShengxiaoShuangmianId.value = 'TEMA'
 
-    // TODO: put into self custody play store
-    currentShengxiaoTemaId.value = 'ERXIAO'
-    resetSymbolPickers()
-  })
+      // TODO: put into self custody play store
+      currentShengxiaoTemaId.value = 'ERXIAO'
+      resetSymbolPickers()
+    },
+  )
 
   const updateAvailableGames = (games: GameSetting[]) => {
     availableGames.value = games
-  }
-
-  const resetPlayId = () => {
-    currentPlayId.value = appStore.getDefaultPlayId()
   }
 
   const updateGameOrders = ({
@@ -467,7 +458,7 @@ export const useGameStore = defineStore('game', () => {
         code,
         numbers: numbers.sort((a, b) => (a.number || '').localeCompare(b.number || '')),
         symbols: [],
-        playId: currentPlayId.value,
+        playId: playStore.currentPlayId,
       }))
     }
 
@@ -476,7 +467,7 @@ export const useGameStore = defineStore('game', () => {
         code,
         numbers: [],
         symbols: symbols.sort((a, b) => (a.symbol?.length || 0) - (b.symbol?.length || 0)),
-        playId: currentPlayId.value,
+        playId: playStore.currentPlayId,
       }))
     }
 
@@ -659,15 +650,6 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const bindEvents = () => {
-    // WS: 00.02
-    socketStore.on('RSP.SUBSCRIBE.games', () => {
-      /**
-       * TODO:
-       * - 等候 0002 回傳資料完善, 目前資料不足
-       * - 這個 ws action 未來會監聽訂閱之遊戲內容資料更動, 這邊未來加上資料更動的 handler
-       */
-    })
-
     // WS: 01.03
     socketStore.on(
       'RSP.GET.user.orders',
@@ -741,9 +723,9 @@ export const useGameStore = defineStore('game', () => {
       'RSP.POST.bet',
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
-          handleTestBetResponse(currentPlayId.value, data)
+          handleTestBetResponse(playStore.currentPlayId, data)
         } else {
-          handleRealBetResponse(currentPlayId.value, data)
+          handleRealBetResponse(playStore.currentPlayId, data)
         }
       },
     )
@@ -784,7 +766,7 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const generateSlips = (isOddsMode: boolean, currentPlayId: MainPlayType, serial: string) => {
+  const generateSlips = (isOddsMode: boolean, playId: MainPlayType, serial: string) => {
     const slips: Slip[] = []
 
     if (isOddsMode) {
@@ -799,12 +781,12 @@ export const useGameStore = defineStore('game', () => {
 
           let slipData
 
-          if (isTaihaoTewei3(currentPlayId)) {
+          if (isTaihaoTewei3(playId)) {
             slipData = {
               ...slipBaseData,
               symbol: padLeadingZero(number, 2),
             }
-          } else if (currentPlayId === 'ZHENGMA') {
+          } else if (playId === 'ZHENGMA') {
             slipData = {
               ...slipBaseData,
               serial,
@@ -829,7 +811,7 @@ export const useGameStore = defineStore('game', () => {
           }
 
           const slipData =
-            currentPlayId === 'ZHENGMA'
+            playId === 'ZHENGMA'
               ? {
                   ...slipBaseData,
                   serial,
@@ -861,7 +843,7 @@ export const useGameStore = defineStore('game', () => {
 
     const baseOrder = createBaseOrder({
       gameId: currentGameId.value,
-      playId: currentPlayId.value,
+      playId: playStore.currentPlayId,
       spanId,
       slips: baseSlips,
     })
@@ -876,7 +858,7 @@ export const useGameStore = defineStore('game', () => {
 
     const slips = generateSlips(
       authStore.isOddsMode,
-      currentPlayId.value,
+      playStore.currentPlayId,
       quancheTemaZhengmaPlayStore.zhengmaBallIndex,
     )
     if (slips.length === 0) return
@@ -901,7 +883,7 @@ export const useGameStore = defineStore('game', () => {
    */
   const generateQuancheTemaZhengmaSlips = (
     isOddsMode: boolean,
-    currentPlayId: MainPlayType,
+    playId: MainPlayType,
     serial: string,
   ) => {
     const slips: Slip[] = []
@@ -918,7 +900,7 @@ export const useGameStore = defineStore('game', () => {
 
           let slipData
 
-          if (currentPlayId === 'ZHENGMA') {
+          if (playId === 'ZHENGMA') {
             slipData = {
               ...slipBaseData,
               serial,
@@ -943,7 +925,7 @@ export const useGameStore = defineStore('game', () => {
           }
 
           const slipData =
-            currentPlayId === 'ZHENGMA'
+            playId === 'ZHENGMA'
               ? {
                   ...slipBaseData,
                   serial,
@@ -990,7 +972,7 @@ export const useGameStore = defineStore('game', () => {
 
     const slips = generateQuancheTemaZhengmaSlips(
       authStore.isOddsMode,
-      currentPlayId.value,
+      playStore.currentPlayId,
       quancheTemaZhengmaPlayStore.zhengmaBallIndex,
     )
     if (slips.length === 0) return
@@ -998,7 +980,7 @@ export const useGameStore = defineStore('game', () => {
     const orders = generateQuancheTemaZhengmaOrders({
       slips,
       gameId: currentGameId.value,
-      playId: currentPlayId.value,
+      playId: playStore.currentPlayId,
       spanId: currentGameSetting.value.span.id,
     })
     if (orders.length === 0) return
@@ -1013,11 +995,7 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const generateShuangmianSlips = (
-    isOddsMode: boolean,
-    currentPlayId: MainPlayType,
-    serial: string,
-  ) => {
+  const generateShuangmianSlips = (isOddsMode: boolean, playId: MainPlayType, serial: string) => {
     const slips: Slip[] = []
 
     if (isOddsMode) {
@@ -1031,7 +1009,7 @@ export const useGameStore = defineStore('game', () => {
           }
 
           const slipData =
-            currentPlayId === 'ZHENGMA'
+            playId === 'ZHENGMA'
               ? {
                   ...slipBaseData,
                   serial,
@@ -1081,7 +1059,7 @@ export const useGameStore = defineStore('game', () => {
 
     const slips = generateShuangmianSlips(
       authStore.isOddsMode,
-      currentPlayId.value,
+      playStore.currentPlayId,
       quancheTemaZhengmaPlayStore.zhengmaBallIndex,
     )
     if (slips.length === 0) return
@@ -1089,7 +1067,7 @@ export const useGameStore = defineStore('game', () => {
     const orders = generateShuangmianOrders({
       slips,
       gameId: currentGameId.value,
-      playId: currentPlayId.value,
+      playId: playStore.currentPlayId,
       spanId: currentGameSetting.value.span.id,
     })
     if (orders.length === 0) return
@@ -1147,7 +1125,7 @@ export const useGameStore = defineStore('game', () => {
 
     const order: Order = {
       game_id: currentGameId.value,
-      play_id: currentPlayId.value,
+      play_id: playStore.currentPlayId,
       span_id: currentGameSetting.value.span.id,
       slips,
     }
@@ -1455,30 +1433,6 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
-  const getGamePlayStep = ({
-    gameId,
-    playId,
-  }: {
-    gameId: GameTypeId
-    playId: MainPlayType | DuoxuanPlayType
-  }) => {
-    // WS: 04.02
-    socketStore.emit({
-      action: 'REQ.GET.game.step.play',
-      data: {
-        route: {
-          game_id: gameId,
-          play_id: playId,
-        },
-      },
-    })
-  }
-
-  // TODO: remove this watch
-  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
-    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
-  })
-
   const getOrdersFromWs = ({
     page = 1,
     size = 1002,
@@ -1748,9 +1702,6 @@ export const useGameStore = defineStore('game', () => {
     minBetUnits,
     currentGameId,
     currentGameSetting,
-    currentPlayId,
-    isDuoxuanFuxuan,
-    isDuoxuanDuozu,
     currentXingpengNavId,
     isLianpeng,
     isThreeZhongTwo,
@@ -1777,7 +1728,6 @@ export const useGameStore = defineStore('game', () => {
     isPillarsContinuous,
     activeXingpengBetCounts,
     activeTiandipengBetCounts,
-    resetPlayId,
     bindEvents,
     getGamesFromWs,
     getGameFromWs,

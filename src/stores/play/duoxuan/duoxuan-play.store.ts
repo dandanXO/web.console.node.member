@@ -19,6 +19,13 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const playStore = usePlayStore()
   const gameStore = useGameStore()
 
+  const isDuoxuanFuxuan = computed(() =>
+    ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(playStore.currentPlayId),
+  )
+  const isDuoxuanDuozu = computed(() =>
+    ['DUOXUANBUZHONG_DUOZU', 'DUOXUANZHONG_DUOZU'].includes(playStore.currentPlayId),
+  )
+
   /**
    * 目前只會一次取一個多選玩法盤面, 所以通常只會啟動一個多選玩法
    */
@@ -115,7 +122,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   }
 
   watch(
-    () => gameStore.currentPlayId,
+    () => playStore.currentPlayId,
     () => {
       updateDuoxuanPlayId('DUOXUANBUZHONG05')
     },
@@ -124,6 +131,8 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   return {
     currentDuoxuanId: readonly(currentDuoxuanId),
     duoxuanBetCount,
+    isDuoxuanFuxuan,
+    isDuoxuanDuozu,
     getDuoxuanNumberRewardOptionMap,
     getDuoxuanNumberRetainOptionMap,
     isDuoxuanNumberEnabled,

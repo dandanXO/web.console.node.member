@@ -8,6 +8,7 @@ import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import {
   useAuthStore,
   useGameStore,
+  usePlayStore,
   useQuancheTemaZhengmaPlayStore,
   useSocketStore,
 } from '@/stores'
@@ -29,7 +30,8 @@ const socketStore = useSocketStore()
 const authStore = useAuthStore()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
+const playStore = usePlayStore()
+const { currentGameId } = storeToRefs(gameStore)
 const { isComponentActive } = useIsComponentActive()
 
 const tabIndex = ref(0)
@@ -109,7 +111,9 @@ onBeforeUnmount(() => {
         {{ $t(`games.${currentGameId}`) }}
       </span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
+      <span class="text-[14px] font-[700] text-main-700"
+        >{{ $t(`play.${playStore.currentPlayId}`) }}
+      </span>
 
       <template v-if="!authStore.isOddsMode">
         <button
@@ -134,7 +138,7 @@ onBeforeUnmount(() => {
         <!-- 正碼 tabs -->
 
         <NumberPickerTabs
-          v-if="currentPlayId === 'ZHENGMA'"
+          v-if="playStore.currentPlayId === 'ZHENGMA'"
           v-model="tabIndex"
           :tabList="zhengmaTabs"
         />

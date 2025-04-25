@@ -4,7 +4,12 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
 import { type SocketResponseData, type Order, type DetailPlayType, ErrorCode } from '@/types'
-import { useGameStore, useQuancheTemaZhengmaPlayStore, useSocketStore } from '@/stores'
+import {
+  useGameStore,
+  usePlayStore,
+  useQuancheTemaZhengmaPlayStore,
+  useSocketStore,
+} from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -20,6 +25,7 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
@@ -75,7 +81,7 @@ const bindEvents = () => {
 }
 
 const currentShuangmianPickerItems = computed(() => {
-  switch (gameStore.currentPlayId) {
+  switch (playStore.currentPlayId) {
     case 'QUANCHE':
       return quancheShuangmianPickerItems
     case 'TEMA':
@@ -99,13 +105,13 @@ onBeforeUnmount(() => {
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
-        <template v-if="gameStore.currentPlayId === 'QUANCHE'">
+        <template v-if="playStore.currentPlayId === 'QUANCHE'">
           {{ $t('shuangmianDashboard.quancheTitle') }}
         </template>
-        <template v-if="gameStore.currentPlayId === 'TEMA'">
+        <template v-if="playStore.currentPlayId === 'TEMA'">
           {{ $t('shuangmianDashboard.temaTitle') }}
         </template>
-        <template v-if="gameStore.currentPlayId === 'ZHENGMA'">
+        <template v-if="playStore.currentPlayId === 'ZHENGMA'">
           {{
             $t('shuangmianDashboard.number') +
             selfPlayStore.zhengmaBallIndex +
@@ -123,7 +129,7 @@ onBeforeUnmount(() => {
         :title-color="`wave-${item.color}`"
         :title-text="$t(`shuangmianDashboard.${item.label}`)"
         :symbol="item.symbol"
-        :is-zhengma="gameStore.currentPlayId === 'ZHENGMA'"
+        :is-zhengma="playStore.currentPlayId === 'ZHENGMA'"
       />
     </div>
 

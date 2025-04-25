@@ -9,7 +9,7 @@ import {
   type SocketResponseData,
   type TiandipengBetCountType,
 } from '@/types'
-import { useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
+import { useGameStore, usePlayStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -30,6 +30,7 @@ const toast = useToast()
 
 const socketStore = useSocketStore()
 const selfPlayStore = useTiandipengPlayStore()
+const playStore = usePlayStore()
 const gameStore = useGameStore()
 
 const { isComponentActive } = useIsComponentActive()
@@ -209,7 +210,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
@@ -267,7 +268,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentPlayId}`) }}
       -
       {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
