@@ -1,12 +1,20 @@
-import { computed } from 'vue'
+import { computed, readonly, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { usePlayStore, useAuthStore, useGameStore } from '@/stores'
-import { type DuoxuanPlayType, type DuoxuanStepPlayData } from '@/types'
+import {
+  type DuoxuanPlayType,
+  type DuoxuanStepPlayData,
+  type DuoxuanBuzhongPlayType,
+} from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
+import { getLianpengCount } from '@/utils/peng'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
+  const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
+
   const authStore = useAuthStore()
   const playStore = usePlayStore()
   const gameStore = useGameStore()
@@ -37,6 +45,12 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     }, {})
   })
 
+  const duoxuanBetCount = computed(() => {
+    const total = gameStore.selectedNumbersSet.size
+    const selection = DUOXUAN_MIN_NUMS[currentDuoxuanId.value]
+    return getLianpengCount(total, selection)
+  })
+
   const getDuoxuanNumberRewardOptionMap = (play: DuoxuanPlayType, number: string) => {
     const numberData = duoxuanControlModeDataMap.value?.[play]?.number[number]
     const hasRewardRate = numberData && 'reward_rate' in numberData
@@ -56,8 +70,8 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   }
 
   const getNumberRateChange = (paddedNumber: string) => {
-    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber)
-    const retainRateOpt = getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(currentDuoxuanId.value, paddedNumber)
+    const retainRateOpt = getDuoxuanNumberRetainOptionMap(currentDuoxuanId.value, paddedNumber)
 
     const oddsGameAndNoRewardRateOpt = authStore.isOddsMode && !rewardRateOpt
     const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt
@@ -69,8 +83,8 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   }
 
   const getNumberDisplayRate = (paddedNumber: string) => {
-    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber)
-    const retainRateOpt = getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(currentDuoxuanId.value, paddedNumber)
+    const retainRateOpt = getDuoxuanNumberRetainOptionMap(currentDuoxuanId.value, paddedNumber)
 
     const calculateRate = (rateOpt?: { base: string; change0: string; change1: string }) => {
       if (!rateOpt) return ''
@@ -88,20 +102,34 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   }
 
   const isNumberDisabled = (paddedNumber: string) => {
-    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(gameStore.currentDuoxuanId, paddedNumber)
-    const retainRateOpt = getDuoxuanNumberRetainOptionMap(gameStore.currentDuoxuanId, paddedNumber)
+    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(currentDuoxuanId.value, paddedNumber)
+    const retainRateOpt = getDuoxuanNumberRetainOptionMap(currentDuoxuanId.value, paddedNumber)
 
     const oddsGameAndNoRewardRateOpt = authStore.isOddsMode && !rewardRateOpt
     const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt
     return oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt
   }
 
+  const updateDuoxuanPlayId = (id: DuoxuanBuzhongPlayType) => {
+    currentDuoxuanId.value = id
+  }
+
+  watch(
+    () => gameStore.currentPlayId,
+    () => {
+      updateDuoxuanPlayId('DUOXUANBUZHONG05')
+    },
+  )
+
   return {
+    currentDuoxuanId: readonly(currentDuoxuanId),
+    duoxuanBetCount,
     getDuoxuanNumberRewardOptionMap,
     getDuoxuanNumberRetainOptionMap,
     isDuoxuanNumberEnabled,
     getNumberRateChange,
     getNumberDisplayRate,
     isNumberDisabled,
+    updateDuoxuanPlayId,
   }
 })

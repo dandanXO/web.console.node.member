@@ -75,7 +75,7 @@ defineExpose({ showModal, close, addRspData })
     <!-- 下注內容 -->
     <div class="flex flex-col gap-[10px] py-[15px]">
       <div class="font-bold text-txt-card-tit">
-        {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} - {{ $t(playTitleKey) }}
+        <!-- {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} - {{ $t(playTitleKey) }} -->
       </div>
 
       <div class="px-[5px]">
@@ -95,7 +95,7 @@ defineExpose({ showModal, close, addRspData })
           v-for="(order, orderIdx) in resultOrders"
           :key="orderIdx"
         >
-          <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span>
+          <!-- <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span> -->
           <template v-if="order.status === BetResultOrderStatus.success">
             <span class="mx-px">(每碰</span>
             <span class="mx-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>

@@ -9,7 +9,7 @@ import {
   type DuoxuanPlayType,
   type SocketResponseData,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, useSocketStore, useDuoxuanPlayStore } from '@/stores'
 
 export const usePlayStore = defineStore('play', () => {
   const isEventsBinded = ref(false)
@@ -17,6 +17,7 @@ export const usePlayStore = defineStore('play', () => {
 
   const socketStore = useSocketStore()
   const gameStore = useGameStore()
+  const duoxuanPlayStore = useDuoxuanPlayStore()
 
   const getGameStepOfPlay = ({
     gameId,
@@ -62,7 +63,7 @@ export const usePlayStore = defineStore('play', () => {
       isEventsBinded,
       () => gameStore.currentGameId,
       () => gameStore.currentPlayId,
-      () => gameStore.currentDuoxuanId,
+      () => duoxuanPlayStore.currentDuoxuanId,
     ],
     ([newEventBinded, newGameId, newPlayId, newDuoxuanId]) => {
       if (!newEventBinded || !newGameId || !newPlayId) return

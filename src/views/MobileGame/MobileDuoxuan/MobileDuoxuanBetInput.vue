@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useDuoxuanPlayStore, useGameStore } from '@/stores'
 import type { DuoxuanBuzhongPlayType } from '@/types'
 
 const props = defineProps<{ betType: DuoxuanBuzhongPlayType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
+const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 
 const betUnits = computed(() => {
@@ -15,14 +16,14 @@ const betUnits = computed(() => {
   return v !== 0 ? v : undefined
 })
 
-const isDisabled = computed(() => !gameStore.duoxuanBetCount)
+const isDisabled = computed(() => !selfPlayStore.duoxuanBetCount)
 </script>
 
 <template>
   <div class="flex h-9 items-center gap-[5px] p-[5px] font-arial text-[15px]">
     <div class="flex items-center gap-[3px] p-[5px] font-arial">
       {{ $t(`duoxuanPlay.${betType}`) }}
-      <span class="font-bold text-wave-blue">{{ gameStore.duoxuanBetCount }}</span>
+      <span class="font-bold text-wave-blue">{{ selfPlayStore.duoxuanBetCount }}</span>
       碰
     </div>
 

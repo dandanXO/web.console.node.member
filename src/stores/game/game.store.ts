@@ -21,7 +21,6 @@ import {
   type QiuseColors,
   type SpanInfo,
   type XingpengBetCountType,
-  type DuoxuanBuzhongPlayType,
   type ShuangmianSymbol,
   type DetailPlayType,
   type ShuangmianPlayType,
@@ -38,7 +37,13 @@ import {
   type ShengxiaoTemaPlayType,
   type ZodiacType,
 } from '@/types'
-import { useSocketStore, useAuthStore, useAppStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import {
+  useSocketStore,
+  useAuthStore,
+  useAppStore,
+  useQuancheTemaZhengmaPlayStore,
+  useDuoxuanPlayStore,
+} from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
   DUOXUAN_MIN_NUMS,
@@ -125,6 +130,7 @@ export const useGameStore = defineStore('game', () => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
+  const duoxuanPlayStore = useDuoxuanPlayStore()
 
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
@@ -205,8 +211,6 @@ export const useGameStore = defineStore('game', () => {
   const isDuoxuanDuozu = computed(() =>
     ['DUOXUANBUZHONG_DUOZU', 'DUOXUANZHONG_DUOZU'].includes(currentPlayId.value),
   )
-
-  const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
 
   // TODO: put into self custody play store
   const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
@@ -366,12 +370,6 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const duoxuanBetCount = computed(() => {
-    const total = selectedNumbersSet.value.size
-    const selection = DUOXUAN_MIN_NUMS[currentDuoxuanId.value]
-    return getLianpengCount(total, selection)
-  })
-
   // 當任一碰數為0時，將對應下注金額重置
   watch(activeXingpengBetCounts, (counts) => {
     const plays = Object.keys(counts) as XingpengBetCountType[]
@@ -390,7 +388,7 @@ export const useGameStore = defineStore('game', () => {
   watch(
     () => selectedNumbersSet.value.size,
     (size) => {
-      if (size < DUOXUAN_MIN_NUMS[currentDuoxuanId.value]) {
+      if (size < DUOXUAN_MIN_NUMS[duoxuanPlayStore.currentDuoxuanId]) {
         duoxuanAmountBetsMap.value.clear()
       }
     },
@@ -411,14 +409,12 @@ export const useGameStore = defineStore('game', () => {
   )
 
   watch(currentPlayId, () => {
-    currentDuoxuanId.value = 'DUOXUANBUZHONG05'
+    // TODO: put into self custody play store
     currentShengxiaoShuangmianId.value = 'TEMA'
+
+    // TODO: put into self custody play store
     currentShengxiaoTemaId.value = 'ERXIAO'
     resetSymbolPickers()
-  })
-
-  watch(currentDuoxuanId, () => {
-    resetNumberPickers()
   })
 
   const updateAvailableGames = (games: GameSetting[]) => {
@@ -1545,15 +1541,10 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  watch(
-    [currentGameId, currentPlayId, currentDuoxuanId],
-    ([newGameId, newPlayId, newDuoxuanId]) => {
-      if (newPlayId === 'DUOXUANBUZHONG_FUXUAN') {
-        getGamePlayStep({ gameId: newGameId, playId: newDuoxuanId })
-      }
-      getGamePlayStep({ gameId: newGameId, playId: newPlayId })
-    },
-  )
+  // TODO: remove this watch
+  watch([currentGameId, currentPlayId], ([newGameId, newPlayId]) => {
+    getGamePlayStep({ gameId: newGameId, playId: newPlayId })
+  })
 
   const getOrdersFromWs = ({
     page = 1,
@@ -1842,7 +1833,6 @@ export const useGameStore = defineStore('game', () => {
     isTianLianpengLike,
     isTianZhupeng,
     isTianZhupengLike,
-    currentDuoxuanId,
     currentShengxiaoShuangmianId,
     currentShengxiaoTemaId,
     taihaoBetAmount,
@@ -1860,7 +1850,6 @@ export const useGameStore = defineStore('game', () => {
     isPillarsContinuous,
     activeXingpengBetCounts,
     activeTiandipengBetCounts,
-    duoxuanBetCount,
     resetPlayId,
     bindEvents,
     getGamesFromWs,

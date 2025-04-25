@@ -10,7 +10,7 @@ import {
   type DuoxuanBetReqMsg,
   type DuoxuanBuzhongPlayType,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useDuoxuanPlayStore, useGameStore, useSocketStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -23,17 +23,13 @@ import MobileDuoxuanBetResultModal from '../MobileDuoxuanBetResultModal.vue'
 import MobileDuoxuanBetInput from '../MobileDuoxuanBetInput.vue'
 import MobileDuoxuanFuxuanNumberPickers from './MobileDuoxuanFuxuanNumberPickers.vue'
 
-const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [gameStore.currentDuoxuanId])
-
 const { t } = useI18n()
-
+const { isComponentActive } = useIsComponentActive()
 const toast = useToast()
 
 const socketStore = useSocketStore()
-
+const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
-
-const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -49,14 +45,16 @@ const betReqMsg = ref<DuoxuanBetReqMsg>()
 
 const showConfirmLoading = ref(false)
 
+const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [selfPlayStore.currentDuoxuanId])
+
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
   return gameStore.duoxuanAmountBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const amount = computed(() => {
-  const pengCount = gameStore.duoxuanBetCount
-  const amount = gameStore.duoxuanAmountBetsMap.get(gameStore.currentDuoxuanId) ?? 0
+  const pengCount = selfPlayStore.duoxuanBetCount
+  const amount = gameStore.duoxuanAmountBetsMap.get(selfPlayStore.currentDuoxuanId) ?? 0
   return new BigNumber(amount).times(pengCount).toString()
 })
 
@@ -71,7 +69,7 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
-    const isDisabled = !gameStore.duoxuanBetCount
+    const isDisabled = !selfPlayStore.duoxuanBetCount
     if (isDisabled) return
 
     activeBetTypes.value.forEach((betType) =>
@@ -85,7 +83,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
-  if (!gameStore.duoxuanBetCount) return
+  if (!selfPlayStore.duoxuanBetCount) return
   focusBetType(activeBetTypes.value[0])
 }
 
@@ -179,7 +177,9 @@ onMounted(() => {
     <template #prepend-show>
       <div class="bg-[#494949] p-1.5 text-center font-[Arial] text-[13px] font-bold text-white">
         {{ $t('duoxuanBetDashboard.onceMaxSelection') }}
-        <span class="mx-1 text-main-400">{{ DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId] }}</span>
+        <span class="mx-1 text-main-400">{{
+          DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
+        }}</span>
         {{ $t('duoxuanBetDashboard.ofNumbers') }}
       </div>
     </template>
@@ -196,7 +196,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}
+      {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
     </template>
 
     <template #bet-number-list>
@@ -256,7 +256,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${gameStore.currentPlayId}`) }}
       -
-      {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}
+      {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
     </template>
   </MobileDuoxuanBetResultModal>
 </template>

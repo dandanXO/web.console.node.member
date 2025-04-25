@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted } from 'vue'
 
 import { useIsComponentActive } from '@/composables'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useGameStore, useSocketStore, useDuoxuanPlayStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
@@ -19,6 +19,8 @@ const betResultModalRef = ref<InstanceType<typeof DuoxuanBetResultModal> | null>
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+
+const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betReqMsg = ref<DuoxuanBetReqMsg>()
@@ -74,7 +76,7 @@ onMounted(() => {
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
-        {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} -
+        {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }} -
         <span class="text-main-700">{{ $t('duoxuanBetDashboard.fuxuanBet') }}</span>
       </div>
     </div>
@@ -86,7 +88,7 @@ onMounted(() => {
       >
         {{
           $t('duoxuanBetDashboard.onceMaxNumberSelection', {
-            count: DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId],
+            count: DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId],
           })
         }}
       </div>
@@ -114,7 +116,7 @@ onMounted(() => {
       <div>
         <span class="font-bold">{{ $t('duoxuanBetDashboard.pengCount') }}</span>
         <span class="mx-1 text-txt-base">|</span>
-        <span class="mr-1 font-bold text-main-400">{{ gameStore.duoxuanBetCount }}</span>
+        <span class="mr-1 font-bold text-main-400">{{ selfPlayStore.duoxuanBetCount }}</span>
         <span class="font-bold">{{ $t('duoxuanBetDashboard.peng') }}</span>
       </div>
     </div>

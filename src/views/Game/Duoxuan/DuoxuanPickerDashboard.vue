@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useDuoxuanPlayStore, useGameStore } from '@/stores'
 import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
@@ -11,10 +11,11 @@ import ExpressPicker from '../ExpressPicker.vue'
 import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
 
 const { t } = useI18n()
+const selfPlayStore = useDuoxuanPlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
-const { currentGameId, currentPlayId, currentDuoxuanId } = storeToRefs(gameStore)
+const { currentGameId, currentPlayId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
@@ -34,7 +35,7 @@ const duoxuanTabs = duoxuanBuzhongPlays.map((play, index) => ({
 }))
 
 watch(tabIndex, () => {
-  currentDuoxuanId.value = duoxuanTabs[tabIndex.value].value
+  selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
 })
 
 onBeforeUnmount(() => {

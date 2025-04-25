@@ -83,7 +83,7 @@ const handleToggleNumber = (idx: number) => {
   if (gameStore.isDuoxuanDuozu) {
     gameStore.togglePillarNumber(idx)
   } else {
-    const maxPeng = DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId]
+    const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
     const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
     const hasNumber = gameStore.selectedNumbersSet.has(idx)
     if (reachLimit && !hasNumber) return

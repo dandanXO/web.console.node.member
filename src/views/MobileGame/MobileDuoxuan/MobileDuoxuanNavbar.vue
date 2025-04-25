@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useDuoxuanPlayStore, useGameStore } from '@/stores'
 import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 defineEmits(['openSubPlayPickerModal'])
@@ -9,6 +9,7 @@ defineEmits(['openSubPlayPickerModal'])
 const expressPickerOpen = ref(false)
 
 const gameStore = useGameStore()
+const selfPlayStore = useDuoxuanPlayStore()
 
 const expressPickerShow = computed(() => {
   return gameStore.isDuoxuanDuozu ? gameStore.hasCurrentPillar : true
@@ -25,7 +26,7 @@ const expressPickerShow = computed(() => {
     >
       <span>
         {{ $t(`play.${gameStore.currentPlayId}`) }} -
-        {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}
+        {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
       </span>
       <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E]">
         <img class="mt-px h-[14px] w-[14px]" src="@/assets/images/expand-icon.svg" />
