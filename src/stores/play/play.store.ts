@@ -50,7 +50,12 @@ export const usePlayStore = defineStore('play', () => {
 
     // WS: 04.02
     socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
-      if (data.err === ErrorCode.success) {
+      // 只接收當前 game_id & play_id 的 PUSH 訊號
+      if (
+        data.err === ErrorCode.success &&
+        data.msg.step.game_id === gameStore.currentGameId &&
+        data.msg.step.play_id === gameStore.currentPlayId
+      ) {
         currentStepData.value = data.msg.step
       }
     })
