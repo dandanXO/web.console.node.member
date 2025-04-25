@@ -13,6 +13,7 @@ export * from './common'
 // 單碼
 export * from './zhengma'
 export * from './qiuse'
+export * from './taihao'
 export * from './teiwei3'
 export * from './quanche-tema'
 // 連碼

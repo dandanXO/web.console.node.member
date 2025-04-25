@@ -10,9 +10,6 @@ import {
   type SocketResponseData,
   type MainPlayType,
   type GameTypeId,
-  type PlayControlRenderOption,
-  type Step,
-  type StepData,
   type Slip,
   type Order,
   type OrderDataType,
@@ -184,9 +181,6 @@ export const useGameStore = defineStore('game', () => {
       '0',
     )
   })
-
-  // For TAIHAO & TEWEI3
-  const playControlSetRenderOptionMap = ref(new Map<string, PlayControlRenderOption>())
 
   // 遊戲下注明細
   const gameOrders = ref<Order<OrderDataType>[]>()
@@ -408,27 +402,6 @@ export const useGameStore = defineStore('game', () => {
 
   const resetPlayId = () => {
     currentPlayId.value = appStore.getDefaultPlayId()
-  }
-
-  const setPlayControlSetRenderOptionMap = (data: StepData) => {
-    if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup)
-      return
-
-    const playData = data.option.play[currentPlayId.value as 'TEWEI3' | 'TAIHAO']
-
-    if (!playData) return
-
-    playControlSetRenderOptionMap.value.clear()
-
-    const userPlayData =
-      playData[authStore.userControlMode][authStore.userControlType][authStore.userControlGroup]
-        ?.set
-
-    if (userPlayData) {
-      Object.entries(userPlayData).forEach(([key, value]) => {
-        playControlSetRenderOptionMap.value.set(key, { ...value, number: key })
-      })
-    }
   }
 
   const updateGameOrders = ({
@@ -685,15 +658,6 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const updatePlayControlOptionsForPlayType = (step: Step) => {
-    if (
-      isTaihaoTewei3(step.play_id) &&
-      step.data.option.play[step.play_id as 'TEWEI3' | 'TAIHAO']
-    ) {
-      setPlayControlSetRenderOptionMap(step.data)
-    }
-  }
-
   const bindEvents = () => {
     // WS: 00.02
     socketStore.on('RSP.SUBSCRIBE.games', () => {
@@ -783,20 +747,6 @@ export const useGameStore = defineStore('game', () => {
         }
       },
     )
-
-    // WS: 04.02
-    socketStore.on('RSP.GET.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
-      if (data.err === ErrorCode.success) {
-        updatePlayControlOptionsForPlayType(data.msg.step)
-      }
-    })
-
-    // WS: 04.02
-    socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
-      if (data.err === ErrorCode.success) {
-        updatePlayControlOptionsForPlayType(data.msg.step)
-      }
-    })
   }
 
   const getGamesFromWs = () => {
@@ -1783,7 +1733,6 @@ export const useGameStore = defineStore('game', () => {
     symbolPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
     shengxiaoPickerTotalBetUnits,
-    playControlSetRenderOptionMap,
     gameOrders,
     gameOrderPageInfo,
     gameResults,

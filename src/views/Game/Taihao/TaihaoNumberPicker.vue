@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useTaihaoPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
@@ -19,6 +19,7 @@ const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
+const selfPlayStore = useTaihaoPlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 
@@ -36,15 +37,14 @@ const {
   maxBetCap,
   maxBetUnits,
   minBetUnits,
-  playControlSetRenderOptionMap,
 } = storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
 })
 
 const retainRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
 })
 
 const rewardRate = computed<string>(() => {
@@ -77,7 +77,7 @@ const betUnits = computed(() => {
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
 
 const isNumberEnabled = computed<boolean>(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.enabled || false
+  return selfPlayStore.playStepMap[paddedNumber.value]?.enabled || false
 })
 
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
