@@ -1,18 +1,9 @@
 <script setup lang="ts">
-import { computed, markRaw } from 'vue'
+import { computed } from 'vue'
 import type { Order, OrderDataType } from '@/types'
 import { MIN_SHOWING_SLIPS_COUNT } from '@/utils/constants'
 
-import {
-  DefaultSlipsContent,
-  QiuseSlipsContent,
-  ShuangmianSlipsContent,
-  LianpengSlipsContent,
-  LianzhupengSlipsContent,
-  ZhupengSlipsContent,
-  DuoxuanFuxuanSlipsContent,
-  TiandipengSlipsContent,
-} from './SlipsContent'
+import { DynamicSlipsContent } from './SlipsContent'
 
 interface Props {
   order: Order<OrderDataType<any>>
@@ -26,36 +17,6 @@ const props = defineProps<Props>()
 
 const emit = defineEmits<Emits>()
 
-const playId = computed(() => props.order.data!.play_id)
-
-const currentComponent = computed(() => {
-  switch (true) {
-    case playId.value === 'QIUSE':
-      return markRaw(QiuseSlipsContent)
-
-    case playId.value.startsWith('DUOXUAN'):
-      return markRaw(DuoxuanFuxuanSlipsContent)
-
-    case playId.value.endsWith('_SHUANGMIAN'):
-      return markRaw(ShuangmianSlipsContent)
-
-    case playId.value.startsWith('TIANDIPENG'):
-      return markRaw(TiandipengSlipsContent)
-
-    case playId.value.endsWith('_LIANPENG'):
-      return markRaw(LianpengSlipsContent)
-
-    case playId.value.endsWith('_ZHUPENG'):
-      return markRaw(ZhupengSlipsContent)
-
-    case playId.value.endsWith('_LIANZHUPENG'):
-      return markRaw(LianzhupengSlipsContent)
-
-    default:
-      return markRaw(DefaultSlipsContent)
-  }
-})
-
 /** 是否每一注單的下注金額都相同 (星碰、特串、多選等等) */
 const hasSameSlipAmount = computed(() => {
   const hasSets = props.order.data?.slips[0]?.data.sets?.length
@@ -66,7 +27,8 @@ const hasSameSlipAmount = computed(() => {
 
 <template>
   <div class="flex flex-col">
-    <component :is="currentComponent" :order="order" />
+    <DynamicSlipsContent :order="order" />
+
     <div
       v-if="(order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT"
       class="font-medium text-txt-card-base"
