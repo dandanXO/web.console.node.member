@@ -3,9 +3,16 @@ import dayjs from 'dayjs'
 import BigNumber from 'bignumber.js'
 import { computed, onMounted, ref } from 'vue'
 
-import { useGameStore, useOrderStore, useSocketStore } from '@/stores'
-import { SpanStatus, type Order, type OrderDataType } from '@/types'
-import { usePlayTypeText, useIsComponentActive } from '@/composables'
+import { useGameStore, useSocketStore } from '@/stores'
+import {
+  ErrorCode,
+  SpanStatus,
+  type Order,
+  type OrderDataType,
+  type OrderDetailSlip,
+  type SocketResponseData,
+} from '@/types'
+import { usePlayTypeText, useIsComponentActive, useOrderSlips } from '@/composables'
 
 import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import CollapsibleSlips from './CollapsibleSlips.vue'
@@ -13,9 +20,9 @@ import OrderSlipsModal from './OrderSlipsModal.vue'
 
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
-const orderStore = useOrderStore()
 const { getPlayTypeText } = usePlayTypeText()
 const { isComponentActive } = useIsComponentActive()
+const { order, orderSlips, clearOrderSlips, getOrderSlipsFromWs } = useOrderSlips()
 
 const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
 
@@ -46,20 +53,27 @@ const summaryResult = computed(() => {
 })
 
 const handleOpenOrderDetailModal = (order: Order<OrderDataType<any>>) => {
-  orderStore.getOrderSlipsFromWs({ order })
+  getOrderSlipsFromWs({ order })
 }
 
 const handleCloseOrderSlipsModal = () => {
   orderSlipsModalRef.value?.close()
-  orderStore.clearOrderSlips()
+  clearOrderSlips()
 }
 
 const bindEvents = () => {
-  socketStore.on('RSP.GET.user.order.slips', () => {
-    if (!isComponentActive.value) return
-    // order data 會從 store 取得
-    orderSlipsModalRef.value?.showModal()
-  })
+  // WS: 01.03
+  socketStore.on(
+    'RSP.GET.user.order.slips',
+    (data: SocketResponseData<{ slips: OrderDetailSlip[] }>) => {
+      if (!isComponentActive.value) return
+
+      if (data.err === ErrorCode.success) {
+        orderSlips.value = data.msg.slips
+        orderSlipsModalRef.value?.showModal()
+      }
+    },
+  )
 }
 
 onMounted(() => {
@@ -227,6 +241,8 @@ onMounted(() => {
 
   <OrderSlipsModal
     ref="orderSlipsModalRef"
+    :order="order"
+    :order-slips="orderSlips"
     @confirm="handleCloseOrderSlipsModal"
     @cancel="handleCloseOrderSlipsModal"
   />

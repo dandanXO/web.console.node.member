@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { ref } from 'vue'
-import { storeToRefs } from 'pinia'
-import { SpanStatus } from '@/types'
-import { useOrderStore } from '@/stores'
+import { SpanStatus, type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
 import { usePlayTypeText } from '@/composables'
 
 import BaseModal from '@/components/BaseModal'
@@ -12,12 +10,11 @@ import { DynamicSlipsContent } from './SlipsContent'
 interface Props {
   onConfirm: () => void
   onCancel: () => void
+  order?: Order<OrderDataType<any>>
+  orderSlips?: OrderDetailSlip[]
 }
 
 defineProps<Props>()
-
-const orderStore = useOrderStore()
-const { currentOrder, currentOrderSlips } = storeToRefs(orderStore)
 
 const { getPlayTypeText } = usePlayTypeText()
 
@@ -52,7 +49,7 @@ defineExpose({ showModal, close })
       ></div>
     </template>
 
-    <div v-if="currentOrder && currentOrderSlips" class="flex flex-col py-4">
+    <div v-if="order && orderSlips" class="flex flex-col py-4">
       <!-- 注單內容 -->
       <table class="table table-sm table-fixed">
         <colgroup>
@@ -84,54 +81,54 @@ defineExpose({ showModal, close })
             <!-- 注單訊息 -->
             <td class="text-nowrap p-2.5 align-top text-txt-card-base">
               <div class="font-bold text-txt-card-tit">
-                {{ $t(`games.${currentOrder.game?.id}`) }} {{ currentOrder.span?.code }} 期
+                {{ $t(`games.${order.game?.id}`) }} {{ order.span?.code }} 期
               </div>
               <div>
                 {{ $t('gameOrders.bet') }}:
-                {{ dayjs(currentOrderSlips[0].created_at || '').format('MM-DD HH:mm:ss') }}
+                {{ dayjs(orderSlips[0].created_at || '').format('MM-DD HH:mm:ss') }}
               </div>
               <div>
                 {{ $t('gameOrders.payout') }}:
                 <span
                   :class="
-                    currentOrder.status !== SpanStatus.closedAndRedeemed
+                    order.status !== SpanStatus.closedAndRedeemed
                       ? 'text-txt-attention'
                       : 'text-wave-green'
                   "
                 >
                   {{
-                    currentOrder.status !== SpanStatus.closedAndRedeemed
+                    order.status !== SpanStatus.closedAndRedeemed
                       ? $t('gameOrders.unsettled')
                       : $t('gameOrders.settled')
                   }}
                 </span>
               </div>
-              <div>{{ $t('gameOrders.orderNumber') }}: {{ currentOrder.id }}</div>
+              <div>{{ $t('gameOrders.orderNumber') }}: {{ order.id }}</div>
             </td>
 
             <!-- 投注內容 -->
             <td class="align-top">
               <div class="text-txt-card-base">
-                {{ getPlayTypeText(currentOrder) }}
+                {{ getPlayTypeText(order) }}
               </div>
               <div class="text-[13px] text-wave-blue">
-                {{ currentOrder.data!.slips.map((slip: any) => slip.data.number).join(', ') }}
+                {{ order.data!.slips.map((slip: any) => slip.data.number).join(', ') }}
               </div>
-              <DynamicSlipsContent :order="currentOrder" show-all />
+              <DynamicSlipsContent :order="order" show-all />
             </td>
 
             <!-- 注數 -->
             <td class="text-right">
               {{ $t('gameOrders.total') }}
               <span class="text-wave-blue">
-                {{ currentOrder.data!.slips.length }}
+                {{ order.data!.slips.length }}
               </span>
               {{ $t('gameOrders.bets') }}
             </td>
 
             <!-- 投注額 -->
             <td class="text-right text-txt-attention">
-              ${{ currentOrder.amount ? parseFloat(currentOrder.amount).toLocaleString() : '-' }}
+              ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
             </td>
           </tr>
         </tbody>
