@@ -1,18 +1,18 @@
-import { computed, ref } from 'vue'
-import { useAuthStore } from '@/stores'
-import { tiandipengPlays } from '@/utils/constants'
-import type {
-  PlayControlRetainOption,
-  PlayControlRewardOption,
-  TiandipengPlayType,
-  TiandipengStepPlayData,
-  TiandipengStepPlayDataMap,
+import { computed } from 'vue'
+import { defineStore } from 'pinia'
+
+import { usePlayStore, useAuthStore } from '@/stores'
+import {
+  type PlayControlRetainOption,
+  type PlayControlRewardOption,
+  type TiandipengPlayType,
+  type TiandipengStepPlayData,
 } from '@/types'
+import { tiandipengPlays } from '@/utils/constants'
 
-export const useTiandipengStepPlayDataMap = () => {
+export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   const authStore = useAuthStore()
-
-  const tiandipengStepPlayDataMap = ref<TiandipengStepPlayDataMap>()
+  const playStore = usePlayStore()
 
   const tiandipengControlModeDataMap = computed(() => {
     const [mode, type, group] = [
@@ -26,13 +26,12 @@ export const useTiandipengStepPlayDataMap = () => {
     return tiandipengPlays.reduce<{
       [key in TiandipengPlayType]?: TiandipengStepPlayData[typeof mode][typeof type][typeof group]
     }>((acc, play) => {
-      return { ...acc, [play]: tiandipengStepPlayDataMap.value?.[play]?.[mode][type][group] }
+      return {
+        ...acc,
+        [play]: playStore.currentStepData?.data.option.play?.[play]?.[mode][type][group],
+      }
     }, {})
   })
-
-  const setTiandipengStepPlayDataMap = (data: TiandipengStepPlayDataMap) => {
-    tiandipengStepPlayDataMap.value = data
-  }
 
   const getTiandipengNumberRewardOptionMap = (number: string, pengType: 'general' | 'special') => {
     return tiandipengPlays.reduce<{ [key in TiandipengPlayType]?: PlayControlRewardOption }>(
@@ -65,11 +64,8 @@ export const useTiandipengStepPlayDataMap = () => {
   }
 
   return {
-    tiandipengStepPlayDataMap,
-    tiandipengControlModeDataMap,
-    setTiandipengStepPlayDataMap,
     getTiandipengNumberRewardOptionMap,
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
   }
-}
+})

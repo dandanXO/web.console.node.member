@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useGameStore, useAuthStore, useTiandipengPlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
   TiandipengBetCountType,
@@ -20,6 +20,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
 
@@ -41,7 +42,7 @@ const isSelected = computed<boolean>(() => {
 const isNumberEnabled = computed<boolean>(() => {
   return true
   // TODO: SL-542
-  // return !isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
+  // return !selfPlayStore.isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
@@ -94,7 +95,7 @@ const handleToggleNumber = (idx: number) => {
 }
 
 const rewardRateOpt = computed(() => {
-  const rewardOptionMap = gameStore.getTiandipengNumberRewardOptionMap(
+  const rewardOptionMap = selfPlayStore.getTiandipengNumberRewardOptionMap(
     paddedNumber.value,
     currentPillarType.value,
   ) as any
@@ -102,7 +103,7 @@ const rewardRateOpt = computed(() => {
 })
 
 const retainRateOpt = computed(() => {
-  const retainOptionMap = gameStore.getTiandipengNumberRetainOptionMap(
+  const retainOptionMap = selfPlayStore.getTiandipengNumberRetainOptionMap(
     paddedNumber.value,
     currentPillarType.value,
   ) as any

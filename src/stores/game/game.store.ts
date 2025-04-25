@@ -64,7 +64,6 @@ import {
   useXingpengBetAmounts,
   useTiandipengNavId,
   useTiandipengBetAmounts,
-  useTiandipengStepPlayDataMap,
   useDuoxuanBetAmounts,
 } from '@/composables'
 import {
@@ -257,13 +256,6 @@ export const useGameStore = defineStore('game', () => {
     toggleSelectedSymbol,
     addSelectedNumbers,
   } = useSelectedNumbers()
-
-  const {
-    setTiandipengStepPlayDataMap,
-    getTiandipengNumberRewardOptionMap,
-    getTiandipengNumberRetainOptionMap,
-    isTiandipengNumberEnabled,
-  } = useTiandipengStepPlayDataMap()
 
   const {
     xingpengAmountBetsMap,
@@ -706,8 +698,6 @@ export const useGameStore = defineStore('game', () => {
       step.data.option.play[step.play_id as 'TEWEI3' | 'TAIHAO']
     ) {
       setPlayControlSetRenderOptionMap(step.data)
-    } else if (step.play_id === 'TIANDIPENG' && step.data.option.play) {
-      setTiandipengStepPlayDataMap(step.data.option.play)
     }
   }
 
@@ -1882,10 +1872,6 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
-    setTiandipengStepPlayDataMap,
-    getTiandipengNumberRewardOptionMap,
-    getTiandipengNumberRetainOptionMap,
-    isTiandipengNumberEnabled,
     updateQiuseBet,
     incrementQiuseBet,
     clearQiuseBets,

@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
-import { useGameStore } from '@/stores'
+import { useGameStore, useTiandipengPlayStore } from '@/stores'
 import type { TiandipengBetCountType } from '@/types'
 
 import TiandipengNumberChangeRow from './TiandipengNumberChangeRow.vue'
@@ -17,6 +17,7 @@ const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
 
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
 const { toggleSelectedNumber, togglePillarNumber } = gameStore
@@ -40,7 +41,7 @@ const isSelected = computed<boolean>(() => {
 const isNumberEnabled = computed<boolean>(() => {
   return true
   // TODO: SL-542
-  // return !isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
+  // return !selfPlayStore.isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
