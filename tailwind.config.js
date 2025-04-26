@@ -49,6 +49,7 @@ export default {
       fontFamily: {
         roboto: ['Roboto'],
         'noto-sans-tc': ['Noto Sans TC'],
+        'noto-serif-tc': ['Noto Serif TC'],
         arial: ['Arial'],
         'arial-black': ['Arial Black'],
         montserrat: ['Montserrat'],
