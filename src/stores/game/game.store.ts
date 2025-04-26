@@ -34,6 +34,9 @@ import {
   type TiandipengBetCountType,
   type PageInfo,
   type DuoxuanPlayType,
+  type ShengxiaoShuangmianPlayType,
+  type ShengxiaoTemaPlayType,
+  type ZodiacType,
 } from '@/types'
 import { useSocketStore, useAuthStore, useAppStore } from '@/stores'
 import {
@@ -48,7 +51,7 @@ import {
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { isPlayTypeWithSymbol, isShuangmianPlayType } from '@/utils/play'
+import { isPlayTypeWithSymbol, isShengxiaoPlayType, isShuangmianPlayType } from '@/utils/play'
 import {
   useZhengmaStepPlayData,
   useQiuseStepPlayData,
@@ -130,10 +133,13 @@ export const useGameStore = defineStore('game', () => {
   const betsMap = ref(new Map<number, number>())
   // 球色下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const qiuseBetsMap = ref(new Map<string, number>())
+  // 生肖下注明細: 用以呼叫"送出注單 API" 的 raw data object
+  const shengxiaoBetsMap = ref(new Map<string, number>())
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<TestBetError[]>([])
   const qiuseTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
+  const shengxiaoTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
@@ -163,6 +169,13 @@ export const useGameStore = defineStore('game', () => {
 
   const qiuseNumberPickerTotalBetUnits = computed(() => {
     return Array.from(qiuseBetsMap.value.values()).reduce(
+      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
+      '0',
+    )
+  })
+
+  const shengxiaoPickerTotalBetUnits = computed(() => {
+    return Array.from(shengxiaoBetsMap.value.values()).reduce(
       (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
       '0',
     )
@@ -201,6 +214,8 @@ export const useGameStore = defineStore('game', () => {
   )
   const zhengmaBallIndex = ref<string>('1')
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
+  const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
+  const currentShengxiaoTemaId = ref<ShengxiaoTemaPlayType>('ERXIAO')
   const currentGameNumbersCount = ref<number>(DEFAULT_NUMBERS_COUNT)
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
@@ -429,6 +444,8 @@ export const useGameStore = defineStore('game', () => {
   watch(currentPlayId, () => {
     zhengmaBallIndex.value = '1'
     currentDuoxuanId.value = 'DUOXUANBUZHONG05'
+    currentShengxiaoShuangmianId.value = 'TEMA'
+    currentShengxiaoTemaId.value = 'ERXIAO'
     resetSymbolPickers()
   })
 
@@ -666,6 +683,26 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
+  const getShengxiaoTestBetErrors = (orders: Order[]) => {
+    const errorMap = new Map<number, { symbol: string }[]>()
+
+    orders.forEach((order) => {
+      order.slips.forEach((slip) => {
+        if (slip.error) {
+          const errorCode = slip.error.code
+          const existingErrors = errorMap.get(errorCode) || []
+          slip.data?.data?.symbol &&
+            errorMap.set(errorCode, [...existingErrors, { symbol: slip.data.data.symbol || '' }])
+        }
+      })
+    })
+
+    return Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
+      code,
+      errorInfo: errorInfo.sort(),
+    }))
+  }
+
   const getTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {
     const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
@@ -755,6 +792,8 @@ export const useGameStore = defineStore('game', () => {
     if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
       if (playId === 'QIUSE') {
         qiuseTestBetErrors.value = getQiuseTestBetErrors(data.msg.orders)
+      } else if (isShengxiaoPlayType(playId)) {
+        shengxiaoTestBetErrors.value = getShengxiaoTestBetErrors(data.msg.orders)
       } else {
         testBetErrors.value = getTestBetErrors(data.msg.orders)
       }
@@ -1818,6 +1857,36 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const updateShengxiaoBet = ({
+    zodiac,
+    units,
+  }: {
+    zodiac: ZodiacType | ShuangmianSymbol
+    units: number
+  }) => {
+    shengxiaoBetsMap.value.set(zodiac, units)
+  }
+
+  const incrementShengxiaoBet = ({
+    zodiac,
+    incrementUnits,
+  }: {
+    zodiac: ZodiacType | ShuangmianSymbol
+    incrementUnits: number
+  }) => {
+    const currentUnits = shengxiaoBetsMap.value.get(zodiac) || 0
+    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
+    shengxiaoBetsMap.value.set(zodiac, newUnits)
+  }
+
+  const clearShengxiaoBets = () => {
+    shengxiaoBetsMap.value.clear()
+  }
+
+  const deleteShengxiaoBet = ({ zodiac }: { zodiac: ZodiacType | ShuangmianSymbol }) => {
+    shengxiaoBetsMap.value.delete(zodiac)
+  }
+
   const updateQiuseBet = ({
     color,
     betType,
@@ -1855,6 +1924,7 @@ export const useGameStore = defineStore('game', () => {
   return {
     betsMap,
     qiuseBetsMap,
+    shengxiaoBetsMap,
     testBetErrors,
     qiuseTestBetErrors,
     testBetConfirmSlips,
@@ -1865,6 +1935,7 @@ export const useGameStore = defineStore('game', () => {
     numberPickerTotalBetUnits,
     symbolPickerTotalBetUnits,
     qiuseNumberPickerTotalBetUnits,
+    shengxiaoPickerTotalBetUnits,
     playControlRenderOptionMap,
     playControlShuangmianRenderOptionMap,
     playControlSetRenderOptionMap,
@@ -1902,6 +1973,8 @@ export const useGameStore = defineStore('game', () => {
     isTianZhupengLike,
     zhengmaBallIndex,
     currentDuoxuanId,
+    currentShengxiaoShuangmianId,
+    currentShengxiaoTemaId,
     taihaoBetAmount,
     currentGameNumbersCount,
     currentSpanInfo,
@@ -1967,6 +2040,10 @@ export const useGameStore = defineStore('game', () => {
     incrementQiuseBet,
     clearQiuseBets,
     deleteQiuseBet,
+    updateShengxiaoBet,
+    incrementShengxiaoBet,
+    clearShengxiaoBets,
+    deleteShengxiaoBet,
     isZhengmaNumberEnabled,
     getZhengmaNumberRetainRateObject,
     getZhengmaNumberRewardRateObject,
