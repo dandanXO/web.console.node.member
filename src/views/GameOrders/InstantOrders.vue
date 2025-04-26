@@ -10,6 +10,7 @@ import {
   type Order,
   type OrderDataType,
   type OrderDetailSlip,
+  type Pagination,
   type SocketResponseData,
 } from '@/types'
 import { usePlayTypeText, useIsComponentActive, useOrderSlips } from '@/composables'
@@ -22,7 +23,7 @@ const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const { getPlayTypeText } = usePlayTypeText()
 const { isComponentActive } = useIsComponentActive()
-const { order, orderSlips, clearOrderSlips, getOrderSlipsFromWs } = useOrderSlips()
+const { order, orderSlips, currentPage, clearOrderSlips, getOrderSlipsFromWs } = useOrderSlips()
 
 const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
 
@@ -65,11 +66,12 @@ const bindEvents = () => {
   // WS: 01.03
   socketStore.on(
     'RSP.GET.user.order.slips',
-    (data: SocketResponseData<{ slips: OrderDetailSlip[] }>) => {
+    (data: SocketResponseData<{ slips: OrderDetailSlip[]; page: Pagination }>) => {
       if (!isComponentActive.value) return
 
       if (data.err === ErrorCode.success) {
         orderSlips.value = data.msg.slips
+        currentPage.value = data.msg.page.index || 1
         orderSlipsModalRef.value?.showModal()
       }
     },
@@ -245,6 +247,8 @@ onMounted(() => {
     :order-slips="orderSlips"
     @confirm="handleCloseOrderSlipsModal"
     @cancel="handleCloseOrderSlipsModal"
+    :current-page="currentPage"
+    @update:current-page="getOrderSlipsFromWs({ order: order!, page: $event })"
   />
 </template>
 

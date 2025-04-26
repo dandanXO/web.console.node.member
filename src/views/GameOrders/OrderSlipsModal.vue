@@ -7,6 +7,7 @@ import { usePlayTypeText } from '@/composables'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
+import TablePagination from '@/components/TablePagination'
 import { DynamicSlipsContent } from './SlipsContent'
 
 interface Props {
@@ -17,6 +18,8 @@ interface Props {
 }
 
 defineProps<Props>()
+
+const currentPage = defineModel<number>('currentPage')
 
 const { getPlayTypeText } = usePlayTypeText()
 
@@ -172,7 +175,7 @@ defineExpose({ showModal, close })
 
         <tbody>
           <tr
-            class="border-b-[#ECECEC] text-[13px] font-medium text-txt-card-base"
+            class="border-b border-b-[#ECECEC] text-[13px] font-medium text-txt-card-base"
             v-for="(slip, index) in orderSlips"
             :key="slip.id"
           >
@@ -210,6 +213,15 @@ defineExpose({ showModal, close })
           </tr>
         </tbody>
       </table>
+
+      <!-- 注單明細分頁 -->
+      <TablePagination
+        class="mt-4 px-2.5"
+        show-rows-per-page
+        :total-count="100"
+        v-model:current-page="currentPage"
+        :page-size="10"
+      />
     </div>
   </BaseModal>
 </template>
