@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { ref } from 'vue'
+import BigNumber from 'bignumber.js'
 import { SpanStatus, type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
 import { usePlayTypeText } from '@/composables'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
 import { DynamicSlipsContent } from './SlipsContent'
@@ -26,6 +28,12 @@ const showModal = () => {
 
 const close = () => {
   modal.value?.close()
+}
+
+const getSlipPotentialWin = (slip: OrderDetailSlip) => {
+  const potentialWin = new BigNumber(slip.expect_reward_amount_1).minus(slip.remain_amount)
+  if (potentialWin.isNaN()) return '-'
+  return potentialWin.toNumber().toLocaleString('en', { maximumFractionDigits: 2 })
 }
 
 defineExpose({ showModal, close })
@@ -163,20 +171,42 @@ defineExpose({ showModal, close })
         </thead>
 
         <tbody>
-          <tr class="border-none text-[13px] font-medium">
-            <td></td>
+          <tr
+            class="border-b-[#ECECEC] text-[13px] font-medium text-txt-card-base"
+            v-for="(slip, index) in orderSlips"
+            :key="slip.id"
+          >
+            <td>
+              {{ index + 1 }}
+            </td>
 
             <!-- 賠率 -->
-            <td></td>
+            <td>
+              <span>{{ $t(`play.${slip.play_id}`) }}</span>
+              <span class="mx-0.5">@</span>
+              <span class="text-txt-attention">
+                {{ slip.reward_rate ? toFixedWithoutTrailingZero(slip.reward_rate) : '-' }}
+              </span>
+            </td>
 
             <!-- 投注內容 -->
-            <td></td>
+            <td class="text-wave-blue">
+              {{ slip.data.data.number }}
+            </td>
 
             <!-- 投注 -->
-            <td></td>
+            <td class="text-right">
+              {{
+                slip.data.data.amount
+                  ? parseFloat(toFixedWithoutTrailingZero(slip.data.data.amount)).toLocaleString()
+                  : '-'
+              }}
+            </td>
 
             <!-- 可贏 -->
-            <td></td>
+            <td class="text-right">
+              {{ getSlipPotentialWin(slip) }}
+            </td>
           </tr>
         </tbody>
       </table>
