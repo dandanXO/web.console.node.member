@@ -16,8 +16,8 @@ import {
 import { usePlayTypeText, useIsComponentActive, useOrderSlips } from '@/composables'
 
 import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
+import { OrderSlipsModal } from './OrderSlipsModal'
 import CollapsibleSlips from './CollapsibleSlips.vue'
-import OrderSlipsModal from './OrderSlipsModal.vue'
 
 const socketStore = useSocketStore()
 const gameStore = useGameStore()

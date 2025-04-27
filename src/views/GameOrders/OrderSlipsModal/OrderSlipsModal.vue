@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { ref } from 'vue'
-import BigNumber from 'bignumber.js'
 import { SpanStatus, type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
 import { usePlayTypeText } from '@/composables'
+import { getSlipPotentialWin } from '@/utils/slip'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
 import TablePagination from '@/components/TablePagination'
-import { DynamicSlipsContent } from './SlipsContent'
+import { DynamicSlipsContent } from '../SlipsContent'
+import OrderSlipsModalBetContentCell from './OrderSlipsModalBetContentCell.vue'
 
 interface Props {
   onConfirm: () => void
@@ -31,12 +32,6 @@ const showModal = () => {
 
 const close = () => {
   modal.value?.close()
-}
-
-const getSlipPotentialWin = (slip: OrderDetailSlip) => {
-  const potentialWin = new BigNumber(slip.expect_reward_amount_1).minus(slip.remain_amount)
-  if (potentialWin.isNaN()) return '-'
-  return potentialWin.toNumber().toLocaleString('en', { maximumFractionDigits: 2 })
 }
 
 defineExpose({ showModal, close })
@@ -96,7 +91,7 @@ defineExpose({ showModal, close })
               </div>
               <div>
                 {{ $t('gameOrders.bet') }}:
-                {{ dayjs(orderSlips[0].created_at || '').format('MM-DD HH:mm:ss') }}
+                {{ dayjs(orderSlips[0]?.created_at || '').format('MM-DD HH:mm:ss') }}
               </div>
               <div>
                 {{ $t('gameOrders.payout') }}:
@@ -122,9 +117,6 @@ defineExpose({ showModal, close })
               <div class="text-txt-card-base">
                 {{ getPlayTypeText(order) }}
               </div>
-              <div class="text-[13px] text-wave-blue">
-                {{ order.data!.slips.map((slip: any) => slip.data.number).join(', ') }}
-              </div>
               <DynamicSlipsContent :order="order" show-all />
             </td>
 
@@ -132,7 +124,7 @@ defineExpose({ showModal, close })
             <td class="text-right">
               {{ $t('gameOrders.total') }}
               <span class="text-wave-blue">
-                {{ order.data!.slips.length }}
+                {{ order.slips_total }}
               </span>
               {{ $t('gameOrders.bets') }}
             </td>
@@ -183,9 +175,8 @@ defineExpose({ showModal, close })
               {{ index + 1 }}
             </td>
 
-            <!-- 賠率 -->
             <td>
-              <span>{{ $t(`play.${slip.play_id}`) }}</span>
+              <span>{{ getPlayTypeText(order) }}</span>
               <span class="mx-0.5">@</span>
               <span class="text-txt-attention">
                 {{ slip.reward_rate ? toFixedWithoutTrailingZero(slip.reward_rate) : '-' }}
@@ -193,9 +184,7 @@ defineExpose({ showModal, close })
             </td>
 
             <!-- 投注內容 -->
-            <td class="text-wave-blue">
-              {{ slip.data.data.number }}
-            </td>
+            <OrderSlipsModalBetContentCell :slip="slip" />
 
             <!-- 投注 -->
             <td class="text-right">
