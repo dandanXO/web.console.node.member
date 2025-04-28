@@ -34,10 +34,8 @@ const playNavTabs: {
       // { title: '過關', id: Math.random() },
       // { title: '七碼位數', id: Math.random() },
 
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '生肖雙面', id: Math.random() },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '生肖特碼', id: Math.random() },
+      { title: '生肖雙面', id: 'SHENGXIAO_SHUANGMIAN' },
+      { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
     ],
   },
   {
@@ -50,8 +48,7 @@ const playNavTabs: {
       { title: '多選不中 - 多組', id: 'DUOXUANBUZHONG_DUOZU' },
       { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
       { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '生肖連', id: Math.random() },
+      { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
     ],
   },
   {
@@ -68,12 +65,9 @@ const playNavTabs: {
     title: '生肖',
     id: 'SHENGXIAO',
     children: [
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '生肖雙面', id: Math.random() },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '生肖特碼', id: Math.random() },
-      // @ts-expect-error TODO: 之後串接 API 這邊就不會 hardcode
-      { title: '生肖連中/不中', id: Math.random() },
+      { title: '生肖/雙面', id: 'SHENGXIAO_SHUANGMIAN' },
+      { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
+      { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
     ],
   },
 ]
