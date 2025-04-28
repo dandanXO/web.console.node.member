@@ -42,7 +42,7 @@ const featureFlags = computed<FeatureFlags>(() => ({
 }))
 
 const tensCount = computed(() => {
-  return playStore.currentPlayId === 'TAIHAO' ? 10 : 5
+  return playStore.currentMainPlayId === 'TAIHAO' ? 10 : 5
 })
 
 const onesCount = 10

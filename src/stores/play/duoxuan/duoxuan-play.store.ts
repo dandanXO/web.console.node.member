@@ -20,10 +20,10 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const gameStore = useGameStore()
 
   const isDuoxuanFuxuan = computed(() =>
-    ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(playStore.currentPlayId),
+    ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(playStore.currentMainPlayId),
   )
   const isDuoxuanDuozu = computed(() =>
-    ['DUOXUANBUZHONG_DUOZU', 'DUOXUANZHONG_DUOZU'].includes(playStore.currentPlayId),
+    ['DUOXUANBUZHONG_DUOZU', 'DUOXUANZHONG_DUOZU'].includes(playStore.currentMainPlayId),
   )
 
   /**
@@ -122,7 +122,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   }
 
   watch(
-    () => playStore.currentPlayId,
+    () => playStore.currentMainPlayId,
     () => {
       updateDuoxuanPlayId('DUOXUANBUZHONG05')
     },

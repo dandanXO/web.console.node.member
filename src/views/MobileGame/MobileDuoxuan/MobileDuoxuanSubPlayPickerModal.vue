@@ -25,7 +25,7 @@ const handleClickSubPlay = (subPlay: DuoxuanBuzhongPlayType) => {
 
 <template>
   <MobileModal v-model="open">
-    <template #title>{{ $t(`play.${playStore.currentPlayId}`) }}</template>
+    <template #title>{{ $t(`play.${playStore.currentMainPlayId}`) }}</template>
 
     <div class="mt-[-36px] grid grid-cols-2 gap-[10px] bg-white p-4">
       <div

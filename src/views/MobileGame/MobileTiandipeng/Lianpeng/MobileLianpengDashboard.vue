@@ -210,7 +210,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
@@ -268,7 +268,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>

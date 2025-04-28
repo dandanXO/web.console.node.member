@@ -17,7 +17,8 @@ export const usePlayStore = defineStore('play', () => {
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const appStore = useAppStore()
 
-  const currentPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
+  // 主玩法 ID（對應 PlayNav 第一層的 id）
+  const currentMainPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
   const isEventsBinded = ref(false)
   const currentStepData = ref<Step>()
 
@@ -40,12 +41,12 @@ export const usePlayStore = defineStore('play', () => {
     })
   }
 
-  const updatePlayId = (id: MainPlayType) => {
-    currentPlayId.value = id
+  const updateMainPlayId = (id: MainPlayType) => {
+    currentMainPlayId.value = id
   }
 
   const resetPlayId = () => {
-    updatePlayId(appStore.getDefaultPlayId())
+    updateMainPlayId(appStore.getDefaultPlayId())
   }
 
   const bindEvents = () => {
@@ -64,7 +65,7 @@ export const usePlayStore = defineStore('play', () => {
       if (
         data.err === ErrorCode.success &&
         data.msg.step.game_id === gameStore.currentGameId &&
-        data.msg.step.play_id === currentPlayId.value
+        data.msg.step.play_id === currentMainPlayId.value
       ) {
         currentStepData.value = data.msg.step
       }
@@ -91,14 +92,14 @@ export const usePlayStore = defineStore('play', () => {
     },
   )
 
-  watch(currentPlayId, () => {
+  watch(currentMainPlayId, () => {
     gameStore.resetSymbolPickers()
   })
 
   return {
-    currentPlayId: readonly(currentPlayId),
+    currentMainPlayId: readonly(currentMainPlayId),
     currentStepData,
-    updatePlayId,
+    updateMainPlayId,
     resetPlayId,
     bindEvents,
   }

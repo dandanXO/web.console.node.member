@@ -81,7 +81,7 @@ const bindEvents = () => {
 }
 
 const currentShuangmianPickerItems = computed(() => {
-  switch (playStore.currentPlayId) {
+  switch (playStore.currentMainPlayId) {
     case 'QUANCHE':
       return quancheShuangmianPickerItems
     case 'TEMA':
@@ -105,13 +105,13 @@ onBeforeUnmount(() => {
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
-        <template v-if="playStore.currentPlayId === 'QUANCHE'">
+        <template v-if="playStore.currentMainPlayId === 'QUANCHE'">
           {{ $t('shuangmianDashboard.quancheTitle') }}
         </template>
-        <template v-if="playStore.currentPlayId === 'TEMA'">
+        <template v-if="playStore.currentMainPlayId === 'TEMA'">
           {{ $t('shuangmianDashboard.temaTitle') }}
         </template>
-        <template v-if="playStore.currentPlayId === 'ZHENGMA'">
+        <template v-if="playStore.currentMainPlayId === 'ZHENGMA'">
           {{
             $t('shuangmianDashboard.number') +
             selfPlayStore.zhengmaBallIndex +
@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
         :title-color="`wave-${item.color}`"
         :title-text="$t(`shuangmianDashboard.${item.label}`)"
         :symbol="item.symbol"
-        :is-zhengma="playStore.currentPlayId === 'ZHENGMA'"
+        :is-zhengma="playStore.currentMainPlayId === 'ZHENGMA'"
       />
     </div>
 

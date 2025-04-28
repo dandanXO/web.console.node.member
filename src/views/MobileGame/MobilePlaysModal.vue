@@ -9,13 +9,13 @@ const playStore = usePlayStore()
 const appStore = useAppStore()
 
 const getActivePlayClass = (playTypeId: string) => {
-  return playStore.currentPlayId === playTypeId
+  return playStore.currentMainPlayId === playTypeId
     ? 'border-main-700 bg-[#FFFFDC] text-txt-card-tit'
     : 'border-bw-200 bg-[#EDEDED] text-txt-card-base'
 }
 
 const handlePlayClick = (playTypeId: string) => {
-  playStore.currentPlayId = playTypeId as MainPlayType
+  playStore.currentMainPlayId = playTypeId as MainPlayType
   open.value = false
 }
 </script>

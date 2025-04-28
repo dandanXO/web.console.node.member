@@ -285,7 +285,7 @@ watch(zhengmaNavId, (newVal) => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
         zhengmaNavId === ZhengmaNavId.ballPicker
@@ -350,7 +350,7 @@ watch(zhengmaNavId, (newVal) => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
         zhengmaNavId === ZhengmaNavId.ballPicker

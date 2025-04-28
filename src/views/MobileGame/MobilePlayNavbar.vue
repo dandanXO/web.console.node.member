@@ -6,7 +6,7 @@ const gameStore = useGameStore()
 const playStore = usePlayStore()
 
 const getTabClass = (playTypeId: string) => {
-  return playStore.currentPlayId === playTypeId
+  return playStore.currentMainPlayId === playTypeId
     ? 'border-b-[3px] border-main-400 pt-[3px]'
     : 'border-0'
 }
@@ -30,7 +30,7 @@ const handleTogglePlaysModal = () => {
         role="tab"
         class="tab h-[100%] bg-gradient-to-b from-[#1010101a] to-[#ffec875e] px-3"
         :class="getTabClass(playType.id)"
-        @click="playStore.updatePlayId(playType.id)"
+        @click="playStore.updateMainPlayId(playType.id)"
       >
         {{ playType.title }}
       </button>

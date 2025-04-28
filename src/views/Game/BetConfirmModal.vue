@@ -60,7 +60,7 @@ defineExpose({ showModal, close })
       <div class="text-txt-card-title text-[14px] font-[700]">
         {{ $t(`play.${slip.play_id}`) }}
 
-        <span v-if="playStore.currentPlayId === 'ZHENGMA'">
+        <span v-if="playStore.currentMainPlayId === 'ZHENGMA'">
           - {{ $t('shuangmianDashboard.numberOfBall', { number: selfPlayStore.zhengmaBallIndex }) }}
         </span>
       </div>

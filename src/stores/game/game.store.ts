@@ -458,7 +458,7 @@ export const useGameStore = defineStore('game', () => {
         code,
         numbers: numbers.sort((a, b) => (a.number || '').localeCompare(b.number || '')),
         symbols: [],
-        playId: playStore.currentPlayId,
+        playId: playStore.currentMainPlayId,
       }))
     }
 
@@ -467,7 +467,7 @@ export const useGameStore = defineStore('game', () => {
         code,
         numbers: [],
         symbols: symbols.sort((a, b) => (a.symbol?.length || 0) - (b.symbol?.length || 0)),
-        playId: playStore.currentPlayId,
+        playId: playStore.currentMainPlayId,
       }))
     }
 
@@ -723,9 +723,9 @@ export const useGameStore = defineStore('game', () => {
       'RSP.POST.bet',
       (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
         if (data.msg.test) {
-          handleTestBetResponse(playStore.currentPlayId, data)
+          handleTestBetResponse(playStore.currentMainPlayId, data)
         } else {
-          handleRealBetResponse(playStore.currentPlayId, data)
+          handleRealBetResponse(playStore.currentMainPlayId, data)
         }
       },
     )
@@ -843,7 +843,7 @@ export const useGameStore = defineStore('game', () => {
 
     const baseOrder = createBaseOrder({
       gameId: currentGameId.value,
-      playId: playStore.currentPlayId,
+      playId: playStore.currentMainPlayId,
       spanId,
       slips: baseSlips,
     })
@@ -858,7 +858,7 @@ export const useGameStore = defineStore('game', () => {
 
     const slips = generateSlips(
       authStore.isOddsMode,
-      playStore.currentPlayId,
+      playStore.currentMainPlayId,
       quancheTemaZhengmaPlayStore.zhengmaBallIndex,
     )
     if (slips.length === 0) return
@@ -972,7 +972,7 @@ export const useGameStore = defineStore('game', () => {
 
     const slips = generateQuancheTemaZhengmaSlips(
       authStore.isOddsMode,
-      playStore.currentPlayId,
+      playStore.currentMainPlayId,
       quancheTemaZhengmaPlayStore.zhengmaBallIndex,
     )
     if (slips.length === 0) return
@@ -980,7 +980,7 @@ export const useGameStore = defineStore('game', () => {
     const orders = generateQuancheTemaZhengmaOrders({
       slips,
       gameId: currentGameId.value,
-      playId: playStore.currentPlayId,
+      playId: playStore.currentMainPlayId,
       spanId: currentGameSetting.value.span.id,
     })
     if (orders.length === 0) return
@@ -1059,7 +1059,7 @@ export const useGameStore = defineStore('game', () => {
 
     const slips = generateShuangmianSlips(
       authStore.isOddsMode,
-      playStore.currentPlayId,
+      playStore.currentMainPlayId,
       quancheTemaZhengmaPlayStore.zhengmaBallIndex,
     )
     if (slips.length === 0) return
@@ -1067,7 +1067,7 @@ export const useGameStore = defineStore('game', () => {
     const orders = generateShuangmianOrders({
       slips,
       gameId: currentGameId.value,
-      playId: playStore.currentPlayId,
+      playId: playStore.currentMainPlayId,
       spanId: currentGameSetting.value.span.id,
     })
     if (orders.length === 0) return
@@ -1125,7 +1125,7 @@ export const useGameStore = defineStore('game', () => {
 
     const order: Order = {
       game_id: currentGameId.value,
-      play_id: playStore.currentPlayId,
+      play_id: playStore.currentMainPlayId,
       span_id: currentGameSetting.value.span.id,
       slips,
     }

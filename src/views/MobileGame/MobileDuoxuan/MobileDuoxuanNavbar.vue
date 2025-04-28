@@ -26,7 +26,7 @@ const expressPickerShow = computed(() => {
       @click="$emit('openSubPlayPickerModal')"
     >
       <span>
-        {{ $t(`play.${playStore.currentPlayId}`) }} -
+        {{ $t(`play.${playStore.currentMainPlayId}`) }} -
         {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
       </span>
       <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#6E6E6E]">

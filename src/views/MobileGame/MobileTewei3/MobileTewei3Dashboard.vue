@@ -180,7 +180,7 @@ onMounted(() => {
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"
   >
-    <template #subtitle> {{ $t(`play.${playStore.currentPlayId}`) }} </template>
+    <template #subtitle> {{ $t(`play.${playStore.currentMainPlayId}`) }} </template>
 
     <template #bet-number-list>
       <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
@@ -235,7 +235,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
     </template>
   </MobileBetConfirmModal>
 

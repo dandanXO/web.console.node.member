@@ -21,20 +21,20 @@ const showShengxiao = false
     <!-- 賠率盤 -->
     <template v-if="authStore.isOddsMode">
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
-      <OddsQuancheDashboards v-if="playStore.currentPlayId === 'QUANCHE'" />
-      <OddsTemaDashboards v-else-if="playStore.currentPlayId === 'TEMA'" />
-      <OddsZhengmaDashboards v-else-if="playStore.currentPlayId === 'ZHENGMA'" />
-      <OddsXingpengDashboards v-else-if="playStore.currentPlayId === 'XINGPENG'" />
-      <OddsTiandipengDashboards v-else-if="playStore.currentPlayId === 'TIANDIPENG'" />
-      <OddsTaihaoDashboards v-else-if="playStore.currentPlayId === 'TAIHAO'" />
-      <OddsQiuseDashboards v-else-if="playStore.currentPlayId === 'QIUSE'" />
-      <OddsTewei3Dashboards v-else-if="playStore.currentPlayId === 'TEWEI3'" />
-      <OddsDuoxuanDashboards v-else-if="playStore.currentPlayId === 'DUOXUANBUZHONG_FUXUAN'" />
+      <OddsQuancheDashboards v-if="playStore.currentMainPlayId === 'QUANCHE'" />
+      <OddsTemaDashboards v-else-if="playStore.currentMainPlayId === 'TEMA'" />
+      <OddsZhengmaDashboards v-else-if="playStore.currentMainPlayId === 'ZHENGMA'" />
+      <OddsXingpengDashboards v-else-if="playStore.currentMainPlayId === 'XINGPENG'" />
+      <OddsTiandipengDashboards v-else-if="playStore.currentMainPlayId === 'TIANDIPENG'" />
+      <OddsTaihaoDashboards v-else-if="playStore.currentMainPlayId === 'TAIHAO'" />
+      <OddsQiuseDashboards v-else-if="playStore.currentMainPlayId === 'QIUSE'" />
+      <OddsTewei3Dashboards v-else-if="playStore.currentMainPlayId === 'TEWEI3'" />
+      <OddsDuoxuanDashboards v-else-if="playStore.currentMainPlayId === 'DUOXUANBUZHONG_FUXUAN'" />
       <OddsShengxiaoDashboards
-        v-else-if="playStore.currentPlayId === 'SHENGXIAO_SHUANGMIAN' && showShengxiao"
+        v-else-if="playStore.currentMainPlayId === 'SHENGXIAO_SHUANGMIAN' && showShengxiao"
       />
       <OddsShengxiaoDashboards
-        v-else-if="playStore.currentPlayId === 'SHENGXIAO_TEMA' && showShengxiao"
+        v-else-if="playStore.currentMainPlayId === 'SHENGXIAO_TEMA' && showShengxiao"
       />
       <div v-else class="text-white">Coming Soon</div>
     </template>
@@ -42,7 +42,7 @@ const showShengxiao = false
     <!-- 成本盤 -->
     <template v-else>
       <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
-      <CostQuancheDashboards v-if="playStore.currentPlayId === 'QUANCHE'" />
+      <CostQuancheDashboards v-if="playStore.currentMainPlayId === 'QUANCHE'" />
     </template>
   </div>
 </template>

@@ -38,9 +38,9 @@ const getPlayButtonClass = (id: string, currentId: string) => {
             :key="playType.id"
             :class="[
               'cursor-pointer rounded-[20px] border px-[12px] py-[4px] text-txt-base-dark',
-              getPlayButtonClass(playStore.currentPlayId, playType.id),
+              getPlayButtonClass(playStore.currentMainPlayId, playType.id),
             ]"
-            @click="playStore.updatePlayId(playType.id)"
+            @click="playStore.updateMainPlayId(playType.id)"
           >
             {{ playType.title }}
           </div>

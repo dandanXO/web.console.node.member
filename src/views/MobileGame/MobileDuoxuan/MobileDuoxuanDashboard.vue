@@ -16,6 +16,6 @@ const subPlayPickerModalOpen = ref(false)
 
   <MobileDuoxuanSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
-  <MobileDuoxuanFuxuanDashboard v-if="playStore.currentPlayId === 'DUOXUANBUZHONG_FUXUAN'" />
+  <MobileDuoxuanFuxuanDashboard v-if="playStore.currentMainPlayId === 'DUOXUANBUZHONG_FUXUAN'" />
   <div v-else class="text-white">Coming Soon</div>
 </template>

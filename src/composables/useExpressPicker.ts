@@ -32,8 +32,8 @@ export const useExpressPicker = () => {
   const getNumbersByTens = (digit: number) => {
     const arr = []
     const numbersCount =
-      playStore.currentPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
-    const initNumber = playStore.currentPlayId === 'TAIHAO' ? 0 : 1
+      playStore.currentMainPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
+    const initNumber = playStore.currentMainPlayId === 'TAIHAO' ? 0 : 1
 
     for (let num = digit === 0 ? initNumber : digit * 10; num < digit * 10 + 10; num++) {
       if (num <= numbersCount) {
@@ -47,8 +47,8 @@ export const useExpressPicker = () => {
   const getNumbersByOnes = (digit: number) => {
     const arr = []
     const numbersCount =
-      playStore.currentPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
-    const initNumber = playStore.currentPlayId === 'TAIHAO' ? 0 : 10
+      playStore.currentMainPlayId === 'TAIHAO' ? 99 : gameStore.currentGameNumbersCount
+    const initNumber = playStore.currentMainPlayId === 'TAIHAO' ? 0 : 10
 
     let num = digit === 0 ? initNumber : digit
     while (num <= numbersCount) {
@@ -184,11 +184,14 @@ export const useExpressPicker = () => {
   }
 
   const quickSelect = (arr: number[]) => {
-    if (playStore.currentPlayId === 'XINGPENG' && gameStore.isZhupengLike) {
+    if (playStore.currentMainPlayId === 'XINGPENG' && gameStore.isZhupengLike) {
       zhupengLikeQuickSelect(arr)
-    } else if (playStore.currentPlayId === 'TIANDIPENG' && tiandipengPlayStore.isTianZhupengLike) {
+    } else if (
+      playStore.currentMainPlayId === 'TIANDIPENG' &&
+      tiandipengPlayStore.isTianZhupengLike
+    ) {
       zhupengLikeQuickSelect(arr)
-    } else if (playStore.currentPlayId === 'TAIHAO') {
+    } else if (playStore.currentMainPlayId === 'TAIHAO') {
       taihaoQuickSelect(arr)
     } else {
       commonQuickSelect(arr)

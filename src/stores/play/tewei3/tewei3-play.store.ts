@@ -14,7 +14,7 @@ export const useTewei3PlayStore = defineStore('tewei3-play', () => {
     }
 
     const currentPlayStep = playStore.currentStepData?.data.option.play[
-      playStore.currentPlayId
+      playStore.currentMainPlayId
     ] as TaihaoStepPlayData
     const currentModePlayStep =
       currentPlayStep?.[authStore.userControlMode][authStore.userControlType][

@@ -68,12 +68,12 @@ const featureFlags = computed<FeatureFlags>(() => ({
 }))
 
 const tensCount = computed(() => {
-  return playStore.currentPlayId === 'TAIHAO' ? 10 : 5
+  return playStore.currentMainPlayId === 'TAIHAO' ? 10 : 5
 })
 
 const validateEnterNumber = (num: number) => {
-  const min = playStore.currentPlayId === 'TAIHAO' ? 0 : 1
-  const max = playStore.currentPlayId === 'TAIHAO' ? 99 : currentGameNumbersCount.value
+  const min = playStore.currentMainPlayId === 'TAIHAO' ? 0 : 1
+  const max = playStore.currentMainPlayId === 'TAIHAO' ? 99 : currentGameNumbersCount.value
   return num >= min && num <= max
 }
 
@@ -85,7 +85,7 @@ const handleEnterKeydown = () => {
   ) {
     const prevUnits = numberPickerBetsMap.value.get(expressEnterNumber.value) || 0
 
-    if (playStore.currentPlayId === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
+    if (playStore.currentMainPlayId === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
 
     updateNumberPickerBet({
       number: expressEnterNumber.value,
@@ -153,7 +153,7 @@ const handleAddUnitsButtonClick = () => {
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">
           {{
-            playStore.currentPlayId === 'TAIHAO'
+            playStore.currentMainPlayId === 'TAIHAO'
               ? $t('expressPicker.quickSelection')
               : $t('expressPicker.fullUnit')
           }}
@@ -179,7 +179,7 @@ const handleAddUnitsButtonClick = () => {
 
         <div class="text-[13px]">
           {{
-            playStore.currentPlayId === 'TAIHAO'
+            playStore.currentMainPlayId === 'TAIHAO'
               ? $t('expressPicker.amount')
               : $t('expressPicker.units')
           }}

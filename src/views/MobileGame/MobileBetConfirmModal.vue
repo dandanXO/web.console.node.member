@@ -52,7 +52,10 @@ defineExpose({ showModal, close })
           :key="slip.number"
         >
           <div class="flex items-center gap-[3px] p-[5px] font-arial text-base">
-            <span v-if="isTaihaoTewei3(playStore.currentPlayId)" class="font-bold text-wave-blue">
+            <span
+              v-if="isTaihaoTewei3(playStore.currentMainPlayId)"
+              class="font-bold text-wave-blue"
+            >
               {{ slip.symbol }}
             </span>
             <span

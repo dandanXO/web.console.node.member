@@ -36,9 +36,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
       return {}
     }
 
-    if (playStore.currentPlayId === 'QUANCHE' || playStore.currentPlayId === 'TEMA') {
+    if (playStore.currentMainPlayId === 'QUANCHE' || playStore.currentMainPlayId === 'TEMA') {
       const currentPlayStep = playStore.currentStepData?.data.option.play[
-        playStore.currentPlayId
+        playStore.currentMainPlayId
       ] as QuancheTemaPlayData
 
       const currentModePlayStep =
@@ -49,9 +49,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
       if (!currentModePlayStep) return {}
 
       return createPlayControlMap(currentModePlayStep)
-    } else if (playStore.currentPlayId === 'ZHENGMA') {
+    } else if (playStore.currentMainPlayId === 'ZHENGMA') {
       const currentPlayStep = playStore.currentStepData?.data.option.play[
-        playStore.currentPlayId
+        playStore.currentMainPlayId
       ] as ZhengmaStepPlayData
 
       const currentModePlayStep =
@@ -75,9 +75,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
         return {}
       }
 
-      if (playStore.currentPlayId === 'QUANCHE' || playStore.currentPlayId === 'TEMA') {
+      if (playStore.currentMainPlayId === 'QUANCHE' || playStore.currentMainPlayId === 'TEMA') {
         const currentPlayStep = playStore.currentStepData?.data.option.play[
-          playStore.currentPlayId
+          playStore.currentMainPlayId
         ] as QuancheTemaPlayData
 
         const currentModePlayStep =
@@ -88,9 +88,9 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
         if (!currentModePlayStep) return {}
 
         return createPlayControlMap(currentModePlayStep)
-      } else if (playStore.currentPlayId === 'ZHENGMA') {
+      } else if (playStore.currentMainPlayId === 'ZHENGMA') {
         const currentPlayStep = playStore.currentStepData?.data.option.play[
-          playStore.currentPlayId
+          playStore.currentMainPlayId
         ] as ZhengmaStepPlayData
 
         const currentModePlayStep =
@@ -146,7 +146,7 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
   }
 
   watch(
-    () => playStore.currentPlayId,
+    () => playStore.currentMainPlayId,
     () => {
       updateZhengmaBallIndex('1')
     },

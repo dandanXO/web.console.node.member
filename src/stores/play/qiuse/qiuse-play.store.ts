@@ -23,7 +23,7 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     }
 
     const currentPlayStep = playStore.currentStepData?.data.option.play[
-      playStore.currentPlayId
+      playStore.currentMainPlayId
     ] as QiuseStepPlayData
 
     return currentPlayStep?.[authStore.userControlMode][authStore.userControlType][

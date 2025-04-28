@@ -31,9 +31,9 @@ onBeforeUnmount(gameStore.resetNumberPickers)
           {{ $t(`games.${currentGameId}`) }}
         </span>
         <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-        <span class="text-[14px] font-[700] text-main-700">{{
-          $t(`play.${playStore.currentPlayId}`)
-        }}</span>
+        <span class="text-[14px] font-[700] text-main-700">
+          {{ $t(`play.${playStore.currentMainPlayId}`) }}
+        </span>
       </div>
 
       <XingpengNav />

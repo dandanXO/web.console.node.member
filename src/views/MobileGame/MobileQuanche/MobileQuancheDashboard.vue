@@ -278,7 +278,7 @@ watch(quancheNavId, (newVal) => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{ $t(`quancheNav.${quancheNavId}`) }}
     </template>
@@ -339,7 +339,7 @@ watch(quancheNavId, (newVal) => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{ $t(`quancheNav.${quancheNavId}`) }}
     </template>

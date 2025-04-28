@@ -227,7 +227,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
         selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })
@@ -276,7 +276,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${playStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
         selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })

@@ -17,7 +17,7 @@ const playStore = usePlayStore()
 const gameStore = useGameStore()
 
 watch(
-  () => playStore.currentPlayId,
+  () => playStore.currentMainPlayId,
   () => {
     gameStore.resetNumberPickers()
   },
@@ -25,14 +25,14 @@ watch(
 </script>
 
 <template>
-  <MobileQuancheDashboard v-if="playStore.currentPlayId === 'QUANCHE'" />
-  <MobileTemaDashboard v-else-if="playStore.currentPlayId === 'TEMA'" />
-  <MobileXingpengDashboard v-else-if="playStore.currentPlayId === 'XINGPENG'" />
-  <MobileTiandipengDashboard v-else-if="playStore.currentPlayId === 'TIANDIPENG'" />
-  <MobileZhengmaDashboard v-else-if="playStore.currentPlayId === 'ZHENGMA'" />
-  <MobileQiuseDashboard v-else-if="playStore.currentPlayId === 'QIUSE'" />
-  <MobileTaihaoDashboard v-else-if="playStore.currentPlayId === 'TAIHAO'" />
-  <MobileTewei3Dashboard v-else-if="playStore.currentPlayId === 'TEWEI3'" />
-  <MobileDuoxuanDashboard v-else-if="duoxuanPlayNav.includes(playStore.currentPlayId)" />
+  <MobileQuancheDashboard v-if="playStore.currentMainPlayId === 'QUANCHE'" />
+  <MobileTemaDashboard v-else-if="playStore.currentMainPlayId === 'TEMA'" />
+  <MobileXingpengDashboard v-else-if="playStore.currentMainPlayId === 'XINGPENG'" />
+  <MobileTiandipengDashboard v-else-if="playStore.currentMainPlayId === 'TIANDIPENG'" />
+  <MobileZhengmaDashboard v-else-if="playStore.currentMainPlayId === 'ZHENGMA'" />
+  <MobileQiuseDashboard v-else-if="playStore.currentMainPlayId === 'QIUSE'" />
+  <MobileTaihaoDashboard v-else-if="playStore.currentMainPlayId === 'TAIHAO'" />
+  <MobileTewei3Dashboard v-else-if="playStore.currentMainPlayId === 'TEWEI3'" />
+  <MobileDuoxuanDashboard v-else-if="duoxuanPlayNav.includes(playStore.currentMainPlayId)" />
   <span v-else class="text-white">Coming soon</span>
 </template>
