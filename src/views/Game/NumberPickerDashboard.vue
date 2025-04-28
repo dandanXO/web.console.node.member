@@ -11,6 +11,7 @@ import {
   usePlayStore,
   useQuancheTemaZhengmaPlayStore,
   useSocketStore,
+  useBetStore,
 } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
@@ -29,13 +30,13 @@ const { t } = useI18n()
 const socketStore = useSocketStore()
 const authStore = useAuthStore()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
-const gameStore = useGameStore()
 const playStore = usePlayStore()
+const betStore = useBetStore()
+const gameStore = useGameStore()
 const { currentGameId } = storeToRefs(gameStore)
 const { isComponentActive } = useIsComponentActive()
 
 const tabIndex = ref(0)
-const showConfirmLoading = ref(false)
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
@@ -44,17 +45,18 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postQuancheTemaZhengmaBetsToWs({ isTest: true })
+  betStore.postBetsToWs({
+    isTest: true,
+  })
 }
 
 const handleConfirmBet = () => {
-  showConfirmLoading.value = true
-  gameStore.postQuancheTemaZhengmaBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
   betConfirmModal.value?.close()
-  showConfirmLoading.value = false
+  betStore.updateConfirmBetLoading(false)
 }
 
 const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
@@ -90,7 +92,8 @@ const bindEvents = () => {
       } else {
         toast.error(t('numberPickerDashboard.betFailed'))
       }
-      showConfirmLoading.value = false
+
+      betStore.updateConfirmBetLoading(false)
     }
   })
 }
@@ -111,8 +114,8 @@ onBeforeUnmount(() => {
         {{ $t(`games.${currentGameId}`) }}
       </span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700"
-        >{{ $t(`play.${playStore.currentPlayId}`) }}
+      <span class="text-[14px] font-[700] text-main-700">
+        {{ $t(`play.${playStore.currentMainPlayId}`) }}
       </span>
 
       <template v-if="!authStore.isOddsMode">
@@ -138,7 +141,7 @@ onBeforeUnmount(() => {
         <!-- 正碼 tabs -->
 
         <NumberPickerTabs
-          v-if="playStore.currentPlayId === 'ZHENGMA'"
+          v-if="playStore.currentMainPlayId === 'ZHENGMA'"
           v-model="tabIndex"
           :tabList="zhengmaTabs"
         />
@@ -156,7 +159,7 @@ onBeforeUnmount(() => {
 
     <BetConfirmModal
       ref="betConfirmModal"
-      :show-confirm-loading="showConfirmLoading"
+      :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />
