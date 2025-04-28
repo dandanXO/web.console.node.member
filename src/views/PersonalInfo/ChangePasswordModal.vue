@@ -22,7 +22,7 @@ const validationSchema = toTypedSchema(
   }),
 )
 
-const { defineField, handleSubmit, errors } = useForm({
+const { defineField, handleSubmit, errors, resetForm } = useForm({
   validationSchema,
 })
 const [oldPassword, oldPasswordAttrs] = defineField('oldPassword')
@@ -33,9 +33,7 @@ const dialogRef = ref<HTMLDialogElement | null>(null)
 const showErrors = ref(false)
 
 const handleClearInputs = () => {
-  oldPassword.value = ''
-  newPassword.value = ''
-  confirmPassword.value = ''
+  resetForm()
   showErrors.value = false
 }
 
