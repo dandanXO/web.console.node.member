@@ -12,7 +12,7 @@ const validationSchema = toTypedSchema(
     newPassword: string()
       .required(t('personalInfo.pleaseEnterNewPassword'))
       .min(4, t('personalInfo.passwordRequirementsDescription'))
-      .matches(/[A-Z]/, t('personalInfo.passwordRequirementsDescription'))
+      .matches(/[A-Za-z]/, t('personalInfo.passwordRequirementsDescription'))
       .matches(/[0-9]/, t('personalInfo.passwordRequirementsDescription')),
     confirmPassword: string()
       .required(t('personalInfo.pleaseEnterConfirmPassword'))
@@ -67,7 +67,7 @@ defineExpose({
       <div
         class="flex h-[50px] items-center justify-between border-b border-[#E8E8E8] pl-5 pr-[5px]"
       >
-        <div class="text-txt-card-title font-700 flex items-center font-noto-sans-tc text-[16px]">
+        <div class="text-txt-card-title flex items-center font-noto-sans-tc text-[16px] font-bold">
           {{ $t('personalInfo.changePassword') }}
         </div>
         <img
@@ -82,7 +82,7 @@ defineExpose({
       >
         <div class="flex h-[47px] flex-col gap-1">
           <div class="flex items-center gap-2.5">
-            <label for="oldPassword" class="min-w-[91px]">
+            <label for="oldPassword" class="min-w-[91px] font-medium">
               {{ $t('personalInfo.enterOldPassword') }}
             </label>
             <input
@@ -95,14 +95,14 @@ defineExpose({
           </div>
           <div
             v-show="showErrors && errors.oldPassword"
-            class="pl-[100px] text-xs text-txt-attention"
+            class="pl-[100px] text-xs font-medium text-txt-attention"
           >
             {{ errors.oldPassword }}
           </div>
         </div>
         <div class="flex h-[47px] flex-col gap-1">
           <div class="flex items-center gap-2.5">
-            <label for="newPassword" class="min-w-[91px]">
+            <label for="newPassword" class="min-w-[91px] font-medium">
               {{ $t('personalInfo.enterNewPassword') }}
             </label>
             <input
@@ -115,14 +115,14 @@ defineExpose({
           </div>
           <div
             v-show="showErrors && errors.newPassword"
-            class="pl-[100px] text-xs text-txt-attention"
+            class="pl-[100px] text-xs font-medium text-txt-attention"
           >
             {{ errors.newPassword }}
           </div>
         </div>
         <div class="flex h-[47px] flex-col gap-1">
           <div class="flex items-center gap-2.5">
-            <label for="confirmPassword" class="min-w-[91px]">
+            <label for="confirmPassword" class="min-w-[91px] font-medium">
               {{ $t('personalInfo.confirmNewPassword') }}
             </label>
             <input
@@ -135,7 +135,7 @@ defineExpose({
           </div>
           <div
             v-show="showErrors && errors.confirmPassword"
-            class="pl-[100px] text-xs text-txt-attention"
+            class="pl-[100px] text-xs font-medium text-txt-attention"
           >
             {{ errors.confirmPassword }}
           </div>
