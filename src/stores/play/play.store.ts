@@ -1,4 +1,4 @@
-import { readonly, ref, watch } from 'vue'
+import { readonly, ref, watch, computed, type Ref, type ComputedRef } from 'vue'
 import { defineStore } from 'pinia'
 
 import {
@@ -6,12 +6,21 @@ import {
   type Step,
   type GameTypeId,
   type MainPlayType,
-  type DuoxuanPlayType,
   type SocketResponseData,
+  type DetailPlayType,
 } from '@/types'
 import { useGameStore, useSocketStore, useDuoxuanPlayStore, useAppStore } from '@/stores'
 
-export const usePlayStore = defineStore('play', () => {
+interface PlayStoreReturn {
+  currentMainPlayId: Ref<MainPlayType>
+  currentDetailPlayId: ComputedRef<DetailPlayType>
+  currentStepData: Ref<Step | undefined>
+  updateMainPlayId: (id: MainPlayType) => void
+  resetPlayId: () => void
+  bindEvents: () => void
+}
+
+export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
   const socketStore = useSocketStore()
   const gameStore = useGameStore()
   const duoxuanPlayStore = useDuoxuanPlayStore()
@@ -19,6 +28,14 @@ export const usePlayStore = defineStore('play', () => {
 
   // 主玩法 ID（對應 PlayNav 第一層的 id）
   const currentMainPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
+
+  // WS 請求用的子玩法 ID（如星碰下有分為連碰or柱碰；若無子玩法之玩法，則同主玩法 ID）
+  const currentDetailPlayId = computed<DetailPlayType>(() => {
+    if (currentMainPlayId.value === 'DUOXUANZHONG_FUXUAN') {
+      return duoxuanPlayStore.currentDuoxuanId
+    }
+    return currentMainPlayId.value
+  })
   const isEventsBinded = ref(false)
   const currentStepData = ref<Step>()
 
@@ -27,7 +44,7 @@ export const usePlayStore = defineStore('play', () => {
     playId,
   }: {
     gameId: GameTypeId
-    playId: MainPlayType | DuoxuanPlayType
+    playId: DetailPlayType
   }) => {
     // WS: 04.02
     socketStore.emit({
@@ -72,23 +89,13 @@ export const usePlayStore = defineStore('play', () => {
     })
   }
 
-  // TODO: 需要有一個聚合的 playId source of truth, 不需要同時監控 currentPlayId & currentDuoxuanId
   // 每當切換遊戲 (Game) 或 玩法 (Play) 時，更新當前玩法之盤面 (Step)
   watch(
-    [
-      isEventsBinded,
-      currentPlayId,
-      () => gameStore.currentGameId,
-      () => duoxuanPlayStore.currentDuoxuanId,
-    ],
-    ([newEventBinded, newPlayId, newGameId, newDuoxuanId]) => {
-      if (!newEventBinded || !newGameId || !newPlayId) return
+    [isEventsBinded, currentDetailPlayId, () => gameStore.currentGameId],
+    ([newEventBinded, newPlayId, newGameId]) => {
+      if (!newEventBinded || !newPlayId || !newGameId) return
 
-      if (newPlayId === 'DUOXUANBUZHONG_FUXUAN' && newDuoxuanId) {
-        getGameStepOfPlay({ gameId: newGameId, playId: newDuoxuanId })
-      } else {
-        getGameStepOfPlay({ gameId: newGameId, playId: newPlayId })
-      }
+      getGameStepOfPlay({ gameId: newGameId, playId: newPlayId })
     },
   )
 
@@ -98,6 +105,7 @@ export const usePlayStore = defineStore('play', () => {
 
   return {
     currentMainPlayId: readonly(currentMainPlayId),
+    currentDetailPlayId,
     currentStepData,
     updateMainPlayId,
     resetPlayId,
