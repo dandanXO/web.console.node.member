@@ -23,3 +23,11 @@ export const isPlayTypeWithSymbol = (playId: DetailPlayType) => {
     playId === 'ZHENGMA_SHUANGMIAN'
   )
 }
+
+export const isShengxiaoPlayType = (playId: DetailPlayType) => {
+  return (
+    playId === 'SHENGXIAO_SHUANGMIAN' ||
+    playId === 'SHENGXIAO_TEMA' ||
+    playId === 'SHENGXIAO_LIANZHONG_BUZHONG'
+  )
+}

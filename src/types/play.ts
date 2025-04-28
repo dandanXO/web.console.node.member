@@ -16,6 +16,9 @@ export type MainPlayType =
   | 'DUOXUANZHONG_DUOZU' // 多選不中-多組(前端暫定)
   | 'EXPRESS_INPUT' // 快速輸入
   | 'GUOGUAN' // 過關
+  | 'SHENGXIAO_SHUANGMIAN' // 生肖雙面(前端暫定)
+  | 'SHENGXIAO_TEMA' // 生肖特碼(前端暫定)
+  | 'SHENGXIAO_LIANZHONG_BUZHONG' // 生肖連中/不中(前端暫定)
 
 /** 星碰玩法類型 */
 export type XingpengPlayType =
@@ -103,6 +106,25 @@ export type DuoxuanBuzhongPlayType =
   | 'DUOXUANBUZHONG12' // 多選不中十二
 
 export type DuoxuanPlayType = DuoxuanZhongPlayType | DuoxuanBuzhongPlayType
+
+export type ShengxiaoPlayType =
+  | 'SHENGXIAO_SHUANGMIAN' // 生肖雙面
+  | 'SHENGXIAO_TEMA' // 生肖特碼
+  | 'SHENGXIAO_LIANZHONG_BUZHONG' // 生肖連中/不中
+
+export type ShengxiaoShuangmianPlayType =
+  | 'TEMA'
+  | '1stBALL'
+  | '2ndBALL'
+  | '3rdBALL'
+  | '4thBALL'
+  | '5thBALL'
+  | '6thBALL'
+  | 'ONE_TO_SIX_BALL'
+  | 'PINGTEYIXIAO'
+  | 'YIXIAOBUZHONG'
+
+export type ShengxiaoTemaPlayType = 'ERXIAO' | 'SANXIAO' | 'SIXIAO' | 'WUXIAO' | 'LIUXIAO'
 
 export type ShuangmianPlayType =
   | 'QUANCHE_SHUANGMIAN' // 全車雙面

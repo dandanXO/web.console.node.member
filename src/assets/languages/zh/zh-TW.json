@@ -82,7 +82,10 @@
     "XINGPENG5": "五星",
     "TIANDIPENG2": "天碰二",
     "TIANDIPENG3": "天碰三",
-    "TIANDIPENG4": "天碰四"
+    "TIANDIPENG4": "天碰四",
+    "SHENGXIAO_SHUANGMIAN": "生肖/雙面",
+    "SHENGXIAO_TEMA": "生肖特碼",
+    "SHENGXIAO_LIANZHONG_BUZHONG": "生肖連中/不中"
   },
   "subPlay": {
     "LIANPENG": "連碰",
@@ -224,6 +227,40 @@
     "betCount": "注數",
     "bet": "注",
     "lineNumber": "線號"
+  },
+  "shengxiao": {
+    "TEMA": "特碼",
+    "1stBALL": "第1球",
+    "2ndBALL": "第2球",
+    "3rdBALL": "第3球",
+    "4thBALL": "第4球",
+    "5thBALL": "第5球",
+    "6thBALL": "第6球",
+    "ONE_TO_SIX_BALL": "第1至6球",
+    "PINGTEYIXIAO": "平特一肖",
+    "YIXIAOBUZHONG": "一肖不中",
+    "L": "大",
+    "S": "小",
+    "O": "單數",
+    "E": "双數",
+    "SHU": "鼠",
+    "NIU": "牛",
+    "HU": "虎",
+    "TU": "兔",
+    "LONG": "龍",
+    "SHE": "蛇",
+    "MA": "馬",
+    "YANG": "羊",
+    "HOU": "猴",
+    "JI": "雞",
+    "GOU": "狗",
+    "ZHU": "豬",
+    "expressBetTitle": "七球總和雙面 (正碼+特碼)",
+    "ERXIAO": "二肖",
+    "SANXIAO": "三肖",
+    "SIXIAO": "四肖",
+    "WUXIAO": "五肖",
+    "LIUXIAO": "六肖"
   },
   "footer": {
     "copyright": "Copyright © 2024 This site. All rights reserved."
