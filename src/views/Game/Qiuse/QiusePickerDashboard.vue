@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
-import { useGameStore, usePlayStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore } from '@/stores'
 import { QiuseColors, QiusePickType } from '@/types'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
@@ -12,6 +12,7 @@ import QiuseGroupBox from './QiuseGroupBox.vue'
 const { t } = useI18n()
 
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const tabIndex = defineModel<number>('tabIndex', { required: true })
 
@@ -38,8 +39,8 @@ const handleClearQiuseBets = () => {
   clearQiuseBets()
 }
 
-const handleTestConfirmBet = () => {
-  gameStore.postCurrentQiuseBetsToWs({ isTest: true, ballIndex: currentBallTab.value.value })
+const handleTestBet = () => {
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const currentBallTab = computed(() => tabs[tabIndex.value])
@@ -80,7 +81,7 @@ const currentBallTab = computed(() => tabs[tabIndex.value])
           <div
             class="flex h-[40px] items-center justify-end rounded-b-[20px] bg-bw-100 px-[15px] py-[8px]"
           >
-            <BetActions @clearAll="handleClearQiuseBets" @placeBet="handleTestConfirmBet" />
+            <BetActions @clearAll="handleClearQiuseBets" @placeBet="handleTestBet" />
           </div>
         </div>
       </div>

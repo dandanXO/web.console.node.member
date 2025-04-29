@@ -47,7 +47,6 @@ import {
   DEFAULT_GAME_RESULT,
   gameTypeIdTitleMap,
   lianpengPlayIdMap,
-  qiuseBetTypeToSymbolMap,
   zhupengPlayIdMap,
 } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
@@ -960,67 +959,6 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const generateQiuseSlips = (
-    isOddsMode: boolean,
-    qiuseBetsMap: Map<string, number>,
-    ballIndex: number = 0,
-  ) => {
-    const slips: Slip[] = []
-
-    if (isOddsMode) {
-      if (qiuseBetsMap.size === 0) return slips
-
-      const serial = ballIndex === 0 ? 'special_1' : `general_${ballIndex}`
-
-      qiuseBetsMap.forEach((unit, betTypeKey) => {
-        if (!BigNumber(unit).gt(0)) return
-
-        const [color, betType] = betTypeKey.split('-')
-        const baseSymbol = color.toUpperCase()[0]
-        const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
-        const symbol = `${baseSymbol}${suffix}`
-
-        slips.push({
-          data: {
-            serial,
-            amount: unit.toString(),
-            symbol,
-          },
-        })
-      })
-    } else {
-      // TODO: 信用版下注
-    }
-
-    return slips
-  }
-
-  const postCurrentQiuseBetsToWs = ({
-    isTest = false,
-    ballIndex = 0,
-  }: { isTest?: boolean; ballIndex?: number } = {}) => {
-    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
-
-    const slips = generateQiuseSlips(authStore.isOddsMode, qiuseBetsMap.value, ballIndex)
-    if (slips.length === 0) return
-
-    const order: Order = {
-      game_id: currentGameId.value,
-      play_id: playStore.currentMainPlayId,
-      span_id: currentGameSetting.value.span.id,
-      slips,
-    }
-
-    // WS: 03.99
-    socketStore.emit({
-      action: 'REQ.POST.bet',
-      data: {
-        test: isTest,
-        orders: [order],
-      },
-    })
-  }
-
   const generateXingpengSlips = (params: { sets: string[][]; amount: number }) => {
     return [
       {
@@ -1616,7 +1554,6 @@ export const useGameStore = defineStore('game', () => {
     postShuangmianBetsToWs,
     postCurrentXingpengBetsToWs,
     postCurrentTiandipengBetsToWs,
-    postCurrentQiuseBetsToWs,
     postCurrentDuoxuanBetsToWs,
     getOrdersFromWs,
     getGameResultsFromWs,

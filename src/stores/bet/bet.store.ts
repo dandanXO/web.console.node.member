@@ -2,12 +2,14 @@ import { ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { type Order, type Slip, type MainPlayType } from '@/types'
+import { QiuseTypes, type Order, type Slip, type MainPlayType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
+import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import {
   useAuthStore,
   useGameStore,
   usePlayStore,
+  useQiusePlayStore,
   useQuancheTemaZhengmaPlayStore,
   useSocketStore,
 } from '@/stores'
@@ -18,6 +20,7 @@ export const useBetStore = defineStore('bet', () => {
   const gameStore = useGameStore()
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
+  const qiusePlayStore = useQiusePlayStore()
 
   const isConfirmBetLoading = ref(false)
 
@@ -51,6 +54,29 @@ export const useBetStore = defineStore('bet', () => {
             slips,
           },
         ]
+
+        break
+      }
+
+      case 'QIUSE': {
+        slips = generateQiuseSlips({
+          isOddsMode: authStore.isOddsMode,
+          serial: qiusePlayStore.ballIndex,
+          oddsModeBetsMap: gameStore.qiuseBetsMap,
+        })
+
+        if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
+
+        orders = [
+          {
+            game_id: gameStore.currentGameId,
+            play_id: playStore.currentMainPlayId,
+            span_id: gameStore.currentGameSetting.span.id,
+            slips,
+          },
+        ]
+
+        break
       }
     }
 
@@ -139,6 +165,43 @@ export function generateQuancheTemaZhengmaSlips({
         slips.push({ data: slipData })
       }
     })
+  }
+
+  return slips
+}
+
+const generateQiuseSlips = ({
+  isOddsMode,
+  serial = 0,
+  oddsModeBetsMap,
+}: {
+  isOddsMode: boolean
+  serial: number
+  oddsModeBetsMap: Map<string, number>
+}) => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (oddsModeBetsMap.size === 0) return slips
+
+    oddsModeBetsMap.forEach((unit, betTypeKey) => {
+      if (!BigNumber(unit).gt(0)) return
+
+      const [color, betType] = betTypeKey.split('-')
+      const baseSymbol = color.toUpperCase()[0]
+      const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
+      const symbol = `${baseSymbol}${suffix}`
+
+      slips.push({
+        data: {
+          serial: serial === 0 ? 'special_1' : `general_${serial}`,
+          amount: unit.toString(),
+          symbol,
+        },
+      })
+    })
+  } else {
+    // TODO: 信用版下注
   }
 
   return slips

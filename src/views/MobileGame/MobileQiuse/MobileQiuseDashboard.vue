@@ -12,7 +12,7 @@ import {
   type SocketResponseData,
   type QiuseTypes,
 } from '@/types'
-import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -34,6 +34,7 @@ const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const betStore = useBetStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -111,7 +112,7 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentQiuseBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -138,7 +139,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentQiuseBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {

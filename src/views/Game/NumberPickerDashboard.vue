@@ -44,7 +44,7 @@ const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
 }
 
-const handleTestConfirmBet = () => {
+const handleTestBet = () => {
   betStore.postBetsToWs({
     isTest: true,
   })
@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
 
         <!-- Buttons -->
         <div class="flex justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
-          <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+          <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestBet" />
         </div>
       </div>
     </div>
