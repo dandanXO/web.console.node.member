@@ -158,13 +158,6 @@ export const useGameStore = defineStore('game', () => {
   // 雙面選號器(ShuangmianNumberPicker)下注狀態
   const shuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
 
-  const numberPickerTotalBetUnits = computed(() => {
-    return Array.from(numberPickerBetsMap.value.values()).reduce(
-      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
-      '0',
-    )
-  })
-
   const symbolPickerTotalBetUnits = computed(() => {
     return Array.from(shuangmianBetsMap.value.values()).reduce(
       (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
@@ -629,8 +622,7 @@ export const useGameStore = defineStore('game', () => {
           if (isRspFromShuangmian) {
             resetSymbolPickers()
           } else {
-            // TODO: 這邊應該根據全特正玩法來做對應的 clearing
-            clearBets()
+            betStore.clearBetsMap()
           }
 
           break
@@ -1353,20 +1345,6 @@ export const useGameStore = defineStore('game', () => {
     shuangmianBetsMap.value.set(symbol, newUnits)
   }
 
-  const incrementSelectedNumbersBetUnits = (incrementUnits: number) => {
-    selectedNumbersSet.value.forEach((num) => {
-      // 1. 此 number 已有 units 數據存在於 numberPickerBetsMap
-      if (numberPickerBetsMap.value.has(num)) {
-        const originalBetUnits = numberPickerBetsMap.value.get(num) || 0
-        numberPickerBetsMap.value.set(num, originalBetUnits + incrementUnits)
-      }
-      // 2. 此 number 尚未有 units 數據存在於 numberPickerBetsMap
-      else {
-        numberPickerBetsMap.value.set(num, incrementUnits)
-      }
-    })
-  }
-
   const toggleQiuseSelectedBetType = (color: QiuseColors, type: QiuseTypes) => {
     if (qiuseSelectedBetTypesSet.value.has(getQiuseFullBetType({ color, type }))) {
       qiuseSelectedBetTypesSet.value.delete(getQiuseFullBetType({ color, type }))
@@ -1391,24 +1369,6 @@ export const useGameStore = defineStore('game', () => {
   const resetSymbolPickers = () => {
     clearSelectedSymbols()
     shuangmianBetsMap.value.clear()
-  }
-
-  // FIXME: 舊版信用版有購物車概念時的下注 function, 實作信用版時需要判別是否仍需要此 function
-  // 將選號器輸入狀態加入注單, 並且清空選號器狀態
-  const placeNumberPickerBets = () => {
-    numberPickerBetsMap.value.forEach((units, num) => {
-      // 1. 此 number 已有 units 數據存在於 betsMap
-      if (betsMap.value.has(num)) {
-        const originalBetUnits = betsMap.value.get(num) || 0
-        betsMap.value.set(num, originalBetUnits + units)
-      }
-      // 2. 此 number 尚未有 units 數據存在於 betsMap
-      else {
-        betsMap.value.set(num, units)
-      }
-    })
-
-    resetNumberPickers()
   }
 
   const deleteBet = (betNumber: number) => {
@@ -1467,7 +1427,6 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
     shuangmianBetsMap,
-    numberPickerTotalBetUnits,
     symbolPickerTotalBetUnits,
     shengxiaoPickerTotalBetUnits,
     gameOrders,
@@ -1530,14 +1489,12 @@ export const useGameStore = defineStore('game', () => {
     updateShuangmianBet,
     incrementNumberPickerBet,
     incrementShuangmianBet,
-    incrementSelectedNumbersBetUnits,
     toggleSelectedNumber,
     toggleSelectedSymbol,
     toggleQiuseSelectedBetType,
     addSelectedNumbers,
     resetNumberPickers,
     resetSymbolPickers,
-    placeNumberPickerBets,
     deleteBet,
     clearBets,
     updateShengxiaoBet,

@@ -10,7 +10,7 @@ import {
   type SocketResponseData,
   type ShuangmianSymbol,
 } from '@/types'
-import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -35,6 +35,7 @@ const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const betStore = useBetStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -57,7 +58,7 @@ const focusedSymbol = ref<string>()
 const focusedValue = computed(() => {
   if (temaNavId.value === TemaNavId.numbers) {
     if (focusedNumber.value === undefined) return ''
-    return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+    return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
   } else {
     if (focusedSymbol.value === undefined) return ''
     return (
@@ -77,16 +78,10 @@ const focusSymbol = (symbol?: string) => {
 const handleBetNumpadUpdate = (value: string) => {
   if (temaNavId.value === TemaNavId.numbers) {
     if (focusedNumber.value !== undefined) {
-      gameStore.updateNumberPickerBet({
-        number: focusedNumber.value,
-        units: Number(value),
-      })
+      betStore.updateBetsMap(focusedNumber.value.toString(), Number(value))
     } else {
       gameStore.sortedSelectedNumbers.forEach((number) =>
-        gameStore.updateNumberPickerBet({
-          number,
-          units: Number(value),
-        }),
+        betStore.updateBetsMap(number.toString(), Number(value)),
       )
     }
   } else {
@@ -271,8 +266,8 @@ watch(temaNavId, (newVal) => {
     "
     :amount="
       temaNavId === TemaNavId.numbers
-        ? gameStore.numberPickerTotalBetUnits
-        : gameStore.symbolPickerTotalBetUnits
+        ? betStore.totalBetsUnits
+        : gameStore.symbolPickerTotalBetUnits // TODO:
     "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"

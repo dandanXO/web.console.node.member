@@ -11,6 +11,7 @@ import {
   type ShuangmianSymbol,
 } from '@/types'
 import {
+  useBetStore,
   useGameStore,
   usePlayStore,
   useQuancheTemaZhengmaPlayStore,
@@ -41,6 +42,7 @@ const socketStore = useSocketStore()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const playStore = usePlayStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -63,7 +65,7 @@ const focusedSymbol = ref<string>()
 const focusedValue = computed(() => {
   if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
     if (focusedNumber.value === undefined) return ''
-    return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+    return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
   } else {
     if (focusedSymbol.value === undefined) return ''
     return (
@@ -83,16 +85,10 @@ const focusSymbol = (symbol?: string) => {
 const handleBetNumpadUpdate = (value: string) => {
   if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
     if (focusedNumber.value !== undefined) {
-      gameStore.updateNumberPickerBet({
-        number: focusedNumber.value,
-        units: Number(value),
-      })
+      betStore.updateBetsMap(focusedNumber.value.toString(), Number(value))
     } else {
       gameStore.sortedSelectedNumbers.forEach((number) =>
-        gameStore.updateNumberPickerBet({
-          number,
-          units: Number(value),
-        }),
+        betStore.updateBetsMap(number.toString(), Number(value)),
       )
     }
   } else {
@@ -277,8 +273,8 @@ watch(zhengmaNavId, (newVal) => {
     "
     :amount="
       zhengmaNavId === ZhengmaNavId.ballPicker
-        ? gameStore.numberPickerTotalBetUnits
-        : gameStore.symbolPickerTotalBetUnits
+        ? betStore.totalBetsUnits
+        : gameStore.symbolPickerTotalBetUnits // TODO
     "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"

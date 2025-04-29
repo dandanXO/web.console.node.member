@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, usePlayStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, ZodiacType } from '@/types'
 import { useExpressPicker } from '@/composables'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
@@ -32,11 +32,11 @@ const sumSelectionList = Object.keys(SumSelectionType)
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const authStore = useAuthStore()
+const betStore = useBetStore()
 
-const { updateNumberPickerBet, incrementSelectedNumbersBetUnits, addSelectedNumbers } = gameStore
+const { addSelectedNumbers } = gameStore
 
-const { numberPickerBetsMap, minBetUnits, maxBetUnits, currentGameNumbersCount } =
-  storeToRefs(gameStore)
+const { minBetUnits, maxBetUnits, currentGameNumbersCount } = storeToRefs(gameStore)
 
 const {
   getNumbersByLine,
@@ -83,14 +83,14 @@ const handleEnterKeydown = () => {
     validateEnterNumber(parseInt(expressEnterNumber.value)) &&
     expressEnterUnits.value
   ) {
-    const prevUnits = numberPickerBetsMap.value.get(expressEnterNumber.value) || 0
+    const prevUnits = betStore.betsMap.get(expressEnterNumber.value) || 0
 
     if (playStore.currentMainPlayId === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
 
-    updateNumberPickerBet({
-      number: expressEnterNumber.value,
-      units: Number(prevUnits) + Number(expressEnterUnits.value),
-    })
+    betStore.updateBetsMap(
+      expressEnterNumber.value,
+      Number(prevUnits) + Number(expressEnterUnits.value),
+    )
   }
 }
 
@@ -139,8 +139,15 @@ const handleAddSumSelection = (type: SumSelectionType) => {
 const handleAddUnitsButtonClick = () => {
   if (!expressAddUnits.value) return
 
-  // TODO: Format validation for expressAddUnits.value (should be positive integer) (SL-126)
-  incrementSelectedNumbersBetUnits(expressAddUnits.value)
+  gameStore.selectedNumbersSet.forEach((num) => {
+    if (betStore.betsMap.has(num.toString())) {
+      const prevUnits = betStore.betsMap.get(num.toString()) || 0
+      betStore.updateBetsMap(num.toString(), prevUnits + expressAddUnits.value)
+    } else {
+      betStore.updateBetsMap(num.toString(), expressAddUnits.value)
+    }
+  })
+
   expressAddUnits.value = 0
 }
 </script>

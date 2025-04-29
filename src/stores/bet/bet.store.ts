@@ -59,8 +59,7 @@ export const useBetStore = defineStore('bet', () => {
           isOddsMode: authStore.isOddsMode,
           playId: playStore.currentMainPlayId,
           serial: quancheTemaZhengmaPlayStore.zhengmaBallIndex,
-          oddsModeBetsMap: gameStore.numberPickerBetsMap,
-          costModeBetsMap: gameStore.betsMap,
+          betsMap: betsMap.value,
         })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
@@ -133,21 +132,19 @@ export function generateQuancheTemaZhengmaSlips({
   isOddsMode,
   playId,
   serial,
-  oddsModeBetsMap,
-  costModeBetsMap,
+  betsMap,
 }: {
   isOddsMode: boolean
   playId: MainPlayType
   serial: string
-  oddsModeBetsMap?: Map<number, number>
-  costModeBetsMap?: Map<number, number>
+  betsMap: Map<string, number>
 }): Slip[] {
   const slips: Slip[] = []
 
   if (isOddsMode) {
-    if (oddsModeBetsMap?.size === 0) return slips
+    if (betsMap?.size === 0) return slips
 
-    oddsModeBetsMap?.forEach((unit, number) => {
+    betsMap.forEach((unit, number) => {
       if (BigNumber(unit).gt(0)) {
         const slipBaseData = {
           number: padLeadingZero(number, 2),
@@ -168,9 +165,9 @@ export function generateQuancheTemaZhengmaSlips({
       }
     })
   } else {
-    if (costModeBetsMap?.size === 0) return slips
+    if (betsMap?.size === 0) return slips
 
-    costModeBetsMap?.forEach((unit, number) => {
+    betsMap.forEach((unit, number) => {
       if (BigNumber(unit).gt(0)) {
         const slipBaseData = {
           number: padLeadingZero(number, 2),

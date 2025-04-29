@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
@@ -23,16 +23,11 @@ const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const authStore = useAuthStore()
+const betStore = useBetStore()
 const gameStore = useGameStore()
-const { updateNumberPickerBet, incrementNumberPickerBet, toggleSelectedNumber } = gameStore
-const {
-  numberPickerBetsMap,
-  selectedNumbersSet,
-  warningNumbersSet,
-  maxBetCap,
-  maxBetUnits,
-  minBetUnits,
-} = storeToRefs(gameStore)
+const { toggleSelectedNumber } = gameStore
+const { selectedNumbersSet, warningNumbersSet, maxBetCap, maxBetUnits, minBetUnits } =
+  storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
@@ -91,7 +86,7 @@ const rateDisplayClasses = computed(() => {
 })
 
 const betUnits = computed(() => {
-  const units = numberPickerBetsMap.value.get(props.number)
+  const units = betStore.betsMap.get(props.number.toString())
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
@@ -135,10 +130,7 @@ const handleToggleNumber = (idx: number) => {
 }
 
 const handleInput = (e: Event) => {
-  updateNumberPickerBet({
-    number: props.number,
-    units: +(e.target as HTMLInputElement).value,
-  })
+  betStore.updateBetsMap(props.number.toString(), +(e.target as HTMLInputElement).value)
 }
 
 const handleInputFocus = () => {
@@ -146,10 +138,9 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  incrementNumberPickerBet({
-    number: props.number,
-    incrementUnits: chip,
-  })
+  const currentUnits = betStore.betsMap.get(props.number.toString())
+  const newUnits = new BigNumber(currentUnits || 0).plus(chip).toNumber()
+  betStore.updateBetsMap(props.number.toString(), newUnits)
 }
 </script>
 <template>
