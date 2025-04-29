@@ -20,10 +20,10 @@ import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { isQuancheTemaZhengmaOrder } from '@/utils/play'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 
-import ExpressPicker from './ExpressPicker.vue'
+import ExpressPicker from '../ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
-import BetConfirmModal from './BetConfirmModal.vue'
-import BetErrorModal from './BetErrorModal.vue'
+import BetConfirmModal from '../BetConfirmModal.vue'
+import BetErrorModal from '../BetErrorModal.vue'
 
 const toast = useToast()
 const { t } = useI18n()

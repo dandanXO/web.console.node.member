@@ -17,8 +17,8 @@ import { isShuangmianPlayType } from '@/utils/play'
 import { quancheShuangmianPickerItems, temaZhengmaShuangmianPickerItems } from '@/utils/constants'
 
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
-import BetConfirmModal from './BetConfirmModal.vue'
-import BetErrorModal from './BetErrorModal.vue'
+import BetConfirmModal from '../BetConfirmModal.vue'
+import BetErrorModal from '../BetErrorModal.vue'
 
 const toast = useToast()
 const { t } = useI18n()

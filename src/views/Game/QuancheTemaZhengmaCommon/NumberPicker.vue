@@ -7,7 +7,7 @@ import { useAuthStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/st
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import ChipSelector from './ChipSelector.vue'
+import ChipSelector from '../ChipSelector.vue'
 
 const TEMP_CHIPS = [10, 100, 500]
 

@@ -40,7 +40,7 @@ const shengxiaoTemaTypes: ShengxiaoTemaPlayType[] = [
 ]
 
 const currentPlayTypeToRender = computed(() => {
-  if (playStore.currentPlayId === 'SHENGXIAO_TEMA') {
+  if (playStore.currentMainPlayId === 'SHENGXIAO_TEMA') {
     return shengxiaoTemaTypes
   }
   return shengxiaoShuangmianTypes
@@ -77,8 +77,8 @@ watch(
         {{ $t(`games.${currentGameId}`) }}
       </span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700"
-        >{{ $t(`play.${playStore.currentPlayId}`) }}
+      <span class="text-[14px] font-[700] text-main-700">
+        {{ $t(`play.${playStore.currentMainPlayId}`) }}
       </span>
 
       <template v-if="!authStore.isOddsMode">

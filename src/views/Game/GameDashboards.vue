@@ -20,7 +20,7 @@ const showShengxiao = false
   <div class="min-h-[658px] w-full flex-1 px-[20px] pb-[20px]">
     <!-- 賠率盤 -->
     <template v-if="authStore.isOddsMode">
-      <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
+      <!-- NOTE: Use v-if for each play's SFC to have unmounted process when switching plays -->
       <OddsQuancheDashboards v-if="playStore.currentMainPlayId === 'QUANCHE'" />
       <OddsTemaDashboards v-else-if="playStore.currentMainPlayId === 'TEMA'" />
       <OddsZhengmaDashboards v-else-if="playStore.currentMainPlayId === 'ZHENGMA'" />
@@ -41,7 +41,7 @@ const showShengxiao = false
 
     <!-- 成本盤 -->
     <template v-else>
-      <!-- NOTE: Use v-if for each play to have unmounted process within NumberPickerDashboard when switching plays -->
+      <!-- NOTE: Use v-if for each play's SFC to have unmounted process when switching plays -->
       <CostQuancheDashboards v-if="playStore.currentMainPlayId === 'QUANCHE'" />
     </template>
   </div>

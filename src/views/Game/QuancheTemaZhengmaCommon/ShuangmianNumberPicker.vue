@@ -5,7 +5,7 @@ import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { useAuthStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import type { ShuangmianSymbol } from '@/types/play'
 
-import ChipSelector from './ChipSelector.vue'
+import ChipSelector from '../ChipSelector.vue'
 
 const TEMP_CHIPS = [10, 100, 500]
 

@@ -379,7 +379,7 @@ export const useGameStore = defineStore('game', () => {
   )
 
   watch(
-    () => playStore.currentPlayId,
+    () => playStore.currentMainPlayId,
     () => {
       // TODO: put into self custody play store
       currentShengxiaoShuangmianId.value = 'TEMA'
