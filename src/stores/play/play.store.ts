@@ -18,6 +18,7 @@ interface PlayStoreReturn {
   updateMainPlayId: (id: MainPlayType) => void
   resetPlayId: () => void
   bindEvents: () => void
+  getGameStepOfPlay: ({ gameId, playId }: { gameId: GameTypeId; playId: DetailPlayType }) => void
 }
 
 export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
@@ -110,5 +111,6 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
     updateMainPlayId,
     resetPlayId,
     bindEvents,
+    getGameStepOfPlay,
   }
 })
