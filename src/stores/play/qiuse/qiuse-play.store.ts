@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, readonly, ref } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
@@ -14,6 +14,8 @@ import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useQiusePlayStore = defineStore('qiuse-play', () => {
+  const ballIndex = ref(0)
+
   const authStore = useAuthStore()
   const playStore = usePlayStore()
 
@@ -30,6 +32,10 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
       authStore.userControlGroup
     ].serial
   })
+
+  const updateBallIndex = (index: number) => {
+    ballIndex.value = index
+  }
 
   const getGeneralRewardRateObject = (serial: string, symbol: string) => {
     const index = `general_${serial}` as QiuseIndex
@@ -96,6 +102,8 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
   }
 
   return {
+    ballIndex: readonly(ballIndex),
+    updateBallIndex,
     getGeneralRewardRateObject,
     getSpecialRewardRateObject,
     getGeneralRetainRateObject,
