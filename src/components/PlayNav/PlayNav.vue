@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAppStore, usePlayStore } from '@/stores'
-import SpanResultSwitcher from './SpanResultSwitcher.vue'
+import SpanResultSwitcher from '@/components/SpanResultSwitcher'
 
 const appStore = useAppStore()
 const playStore = usePlayStore()

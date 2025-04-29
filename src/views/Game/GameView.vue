@@ -4,7 +4,7 @@ import { onMounted } from 'vue'
 import GameNav from '@/components/GameNav'
 import ScrollArea from '@/components/ScrollArea'
 import { useGameStore } from '@/stores'
-import PlayNav from './PlayNav.vue'
+import PlayNav from '@/components/PlayNav'
 import GameDashboards from './GameDashboards.vue'
 
 const gameStore = useGameStore()
