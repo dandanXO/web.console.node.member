@@ -1,4 +1,4 @@
-import { ref, readonly } from 'vue'
+import { ref, readonly, computed } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
@@ -23,7 +23,26 @@ export const useBetStore = defineStore('bet', () => {
   const qiusePlayStore = useQiusePlayStore()
 
   const isConfirmBetLoading = ref(false)
+  const oddsModeBetsMap = ref(new Map<string, number>())
+  const costModeBetsMap = ref(new Map<string, number>()) // TODO: 如果未來成本盤的下注模式跟賠率盤相同，則不需要分為兩個 betsMap, 獨立為一個即可
 
+  const betsMap = computed(() =>
+    authStore.isOddsMode ? oddsModeBetsMap.value : costModeBetsMap.value,
+  )
+
+  const totalBetsUnits = computed(() =>
+    Array.from(betsMap.value.values())
+      .reduce((total, units) => new BigNumber(total).plus(units || 0), BigNumber(0))
+      .toString(),
+  )
+
+  const updateBetsMap = (key: string, units: number) => {
+    betsMap.value.set(key, units)
+  }
+
+  const clearBetsMap = () => {
+    betsMap.value.clear()
+  }
   const postBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!isTest) {
       isConfirmBetLoading.value = true
@@ -62,7 +81,7 @@ export const useBetStore = defineStore('bet', () => {
         slips = generateQiuseSlips({
           isOddsMode: authStore.isOddsMode,
           serial: qiusePlayStore.ballIndex,
-          oddsModeBetsMap: gameStore.qiuseBetsMap,
+          betsMap: betsMap.value,
         })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
@@ -101,8 +120,12 @@ export const useBetStore = defineStore('bet', () => {
 
   return {
     isConfirmBetLoading: readonly(isConfirmBetLoading),
+    betsMap,
+    totalBetsUnits,
     postBetsToWs,
     updateConfirmBetLoading,
+    updateBetsMap,
+    clearBetsMap,
   }
 })
 
@@ -173,18 +196,18 @@ export function generateQuancheTemaZhengmaSlips({
 const generateQiuseSlips = ({
   isOddsMode,
   serial = 0,
-  oddsModeBetsMap,
+  betsMap,
 }: {
   isOddsMode: boolean
   serial: number
-  oddsModeBetsMap: Map<string, number>
+  betsMap: Map<string, number>
 }) => {
   const slips: Slip[] = []
 
   if (isOddsMode) {
-    if (oddsModeBetsMap.size === 0) return slips
+    if (betsMap.size === 0) return slips
 
-    oddsModeBetsMap.forEach((unit, betTypeKey) => {
+    betsMap.forEach((unit, betTypeKey) => {
       if (!BigNumber(unit).gt(0)) return
 
       const [color, betType] = betTypeKey.split('-')

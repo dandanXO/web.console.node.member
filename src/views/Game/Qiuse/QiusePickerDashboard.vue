@@ -33,10 +33,9 @@ const tabs: {
 
 const playStore = usePlayStore()
 const { currentGameId } = storeToRefs(gameStore)
-const { clearQiuseBets } = gameStore
 
 const handleClearQiuseBets = () => {
-  clearQiuseBets()
+  betStore.clearBetsMap()
 }
 
 const handleTestBet = () => {

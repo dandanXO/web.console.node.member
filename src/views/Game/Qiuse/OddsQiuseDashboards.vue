@@ -3,7 +3,7 @@ import { ref, onBeforeUnmount, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
-import { useSocketStore, useGameStore, useQiusePlayStore, useBetStore } from '@/stores'
+import { useSocketStore, useQiusePlayStore, useBetStore } from '@/stores'
 import { type SocketResponseData, ErrorCode, type Order } from '@/types'
 import { useIsComponentActive } from '@/composables'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -16,13 +16,11 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const socketStore = useSocketStore()
 const toast = useToast()
-const gameStore = useGameStore()
 const selfPlayStore = useQiusePlayStore()
 const betStore = useBetStore()
 
 const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
-const { clearQiuseBets } = gameStore
 
 const bindEvents = () => {
   socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
@@ -49,7 +47,7 @@ const bindEvents = () => {
 }
 
 onBeforeUnmount(() => {
-  clearQiuseBets()
+  betStore.clearBetsMap()
 })
 
 onMounted(() => {

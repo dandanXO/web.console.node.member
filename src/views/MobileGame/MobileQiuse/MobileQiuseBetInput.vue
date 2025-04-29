@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import { QiuseTypes } from '@/types'
-import { useAuthStore, useGameStore, useQiusePlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, useQiusePlayStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
@@ -20,6 +20,7 @@ defineEmits(['input-focus', 'input-click'])
 const selfPlayStore = useQiusePlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const isSpecial = computed(() => props.selectedBall === 'tema')
 
@@ -39,7 +40,7 @@ const getRateObject = (symbol: string) => {
 }
 
 const betUnits = computed(() => {
-  const v = gameStore.qiuseBetsMap.get(props.fullBetType)
+  const v = betStore.betsMap.get(props.fullBetType)
   return v !== 0 ? v : undefined
 })
 </script>

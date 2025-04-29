@@ -40,6 +40,7 @@ import {
   useDuoxuanPlayStore,
   useTiandipengPlayStore,
   usePlayStore,
+  useBetStore,
 } from '@/stores'
 import {
   DEFAULT_NUMBERS_COUNT,
@@ -52,7 +53,12 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { isTaihaoTewei3 } from '@/utils/game'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { isPlayTypeWithSymbol, isShengxiaoPlayType, isShuangmianPlayType } from '@/utils/play'
+import {
+  isPlayTypeWithSymbol,
+  isShengxiaoPlayType,
+  isShuangmianPlayType,
+  getQiuseFullBetType,
+} from '@/utils/play'
 import {
   useSelectedNumbers,
   useZhupengPicker,
@@ -121,6 +127,7 @@ export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
@@ -129,8 +136,8 @@ export const useGameStore = defineStore('game', () => {
 
   // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const betsMap = ref(new Map<number, number>())
-  // 球色下注明細: 用以呼叫"送出注單 API" 的 raw data object
-  const qiuseBetsMap = ref(new Map<string, number>())
+
+  // TODO: move to bet store
   // 生肖下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const shengxiaoBetsMap = ref(new Map<string, number>())
 
@@ -160,13 +167,6 @@ export const useGameStore = defineStore('game', () => {
 
   const symbolPickerTotalBetUnits = computed(() => {
     return Array.from(shuangmianBetsMap.value.values()).reduce(
-      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
-      '0',
-    )
-  })
-
-  const qiuseNumberPickerTotalBetUnits = computed(() => {
-    return Array.from(qiuseBetsMap.value.values()).reduce(
       (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
       '0',
     )
@@ -636,7 +636,7 @@ export const useGameStore = defineStore('game', () => {
           break
         }
         case 'QIUSE': {
-          clearQiuseBets()
+          betStore.clearBetsMap()
           break
         }
         default: {
@@ -1367,11 +1367,11 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
-  const toggleQiuseSelectedBetType = (qiuseColor: QiuseColors, qiuseType: QiuseTypes) => {
-    if (qiuseSelectedBetTypesSet.value.has(`${qiuseColor}-${qiuseType}`)) {
-      qiuseSelectedBetTypesSet.value.delete(`${qiuseColor}-${qiuseType}`)
+  const toggleQiuseSelectedBetType = (color: QiuseColors, type: QiuseTypes) => {
+    if (qiuseSelectedBetTypesSet.value.has(getQiuseFullBetType({ color, type }))) {
+      qiuseSelectedBetTypesSet.value.delete(getQiuseFullBetType({ color, type }))
     } else {
-      qiuseSelectedBetTypesSet.value.add(`${qiuseColor}-${qiuseType}`)
+      qiuseSelectedBetTypesSet.value.add(getQiuseFullBetType({ color, type }))
     }
   }
 
@@ -1457,43 +1457,8 @@ export const useGameStore = defineStore('game', () => {
     shengxiaoBetsMap.value.delete(zodiac)
   }
 
-  const updateQiuseBet = ({
-    color,
-    betType,
-    units,
-  }: {
-    color: QiuseColors
-    betType: QiuseTypes
-    units: number
-  }) => {
-    qiuseBetsMap.value.set(`${color}-${betType}`, units)
-  }
-
-  const incrementQiuseBet = ({
-    color,
-    betType,
-    incrementUnits,
-  }: {
-    color: QiuseColors
-    betType: QiuseTypes
-    incrementUnits: number
-  }) => {
-    const currentUnits = qiuseBetsMap.value.get(`${color}-${betType}`) || 0
-    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    qiuseBetsMap.value.set(`${color}-${betType}`, newUnits)
-  }
-
-  const clearQiuseBets = () => {
-    qiuseBetsMap.value.clear()
-  }
-
-  const deleteQiuseBet = ({ color, betType }: { color: QiuseColors; betType: QiuseTypes }) => {
-    qiuseBetsMap.value.delete(`${color}-${betType}`)
-  }
-
   return {
     betsMap,
-    qiuseBetsMap,
     shengxiaoBetsMap,
     testBetErrors,
     qiuseTestBetErrors,
@@ -1504,7 +1469,6 @@ export const useGameStore = defineStore('game', () => {
     shuangmianBetsMap,
     numberPickerTotalBetUnits,
     symbolPickerTotalBetUnits,
-    qiuseNumberPickerTotalBetUnits,
     shengxiaoPickerTotalBetUnits,
     gameOrders,
     gameOrderPageInfo,
@@ -1576,10 +1540,6 @@ export const useGameStore = defineStore('game', () => {
     placeNumberPickerBets,
     deleteBet,
     clearBets,
-    updateQiuseBet,
-    incrementQiuseBet,
-    clearQiuseBets,
-    deleteQiuseBet,
     updateShengxiaoBet,
     incrementShengxiaoBet,
     clearShengxiaoBets,

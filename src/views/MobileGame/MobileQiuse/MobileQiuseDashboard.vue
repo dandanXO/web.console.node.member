@@ -14,6 +14,7 @@ import {
 } from '@/types'
 import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
+import { getQiuseFullBetType } from '@/utils/play'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
@@ -63,7 +64,7 @@ const currentColor = computed(() => {
 
 const focusedValue = computed(() => {
   if (focusedQiuseBetType.value === undefined) return ''
-  return gameStore.qiuseBetsMap.get(focusedQiuseBetType.value)?.toString() || ''
+  return betStore.betsMap.get(focusedQiuseBetType.value)?.toString() || ''
 })
 
 const selectedPickType = computed(() => {
@@ -76,25 +77,29 @@ const tabIndex = computed(() => {
   return Number(selectedBall.value)
 })
 
-const focusQiuse = (fullBetType?: string) => {
-  focusedQiuseBetType.value = fullBetType
+const focusQiuse = (type?: string) => {
+  focusedQiuseBetType.value = type
 }
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedQiuseBetType.value !== undefined) {
     const [color, betType] = focusedQiuseBetType.value.split('-')
-    gameStore.updateQiuseBet({
-      color: color as QiuseColors,
-      betType: betType as QiuseTypes,
-      units: Number(value),
-    })
-  } else {
-    gameStore.qiuseSelectedBetTypesSet.forEach((fullBetType) =>
-      gameStore.updateQiuseBet({
-        color: fullBetType.split('-')[0] as QiuseColors,
-        betType: fullBetType.split('-')[1] as QiuseTypes,
-        units: Number(value),
+    betStore.updateBetsMap(
+      getQiuseFullBetType({
+        color: color as QiuseColors,
+        type: betType as QiuseTypes,
       }),
+      Number(value),
+    )
+  } else {
+    gameStore.qiuseSelectedBetTypesSet.forEach((type) =>
+      betStore.updateBetsMap(
+        getQiuseFullBetType({
+          color: type.split('-')[0] as QiuseColors,
+          type: type.split('-')[1] as QiuseTypes,
+        }),
+        Number(value),
+      ),
     )
   }
 }
@@ -106,7 +111,7 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.clearQiuseBets()
+  betStore.clearBetsMap()
   numpadRef.value?.clear()
   focusQiuse()
 }
@@ -165,8 +170,8 @@ const closeBetErrorModal = () => {
   betErrorModalRef.value?.close()
 }
 
-const parseBetType = (fullBetType: string) => {
-  const [color, betType] = fullBetType.split('-')
+const parseBetType = (type: string) => {
+  const [color, betType] = type.split('-')
   return { color: color as QiuseColors, betType: betType as QiuseTypes }
 }
 
