@@ -61,9 +61,7 @@ const focusedValue = computed(() => {
     return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
   } else {
     if (focusedSymbol.value === undefined) return ''
-    return (
-      gameStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
-    )
+    return betStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
   }
 })
 
@@ -86,16 +84,10 @@ const handleBetNumpadUpdate = (value: string) => {
     }
   } else {
     if (focusedSymbol.value !== undefined) {
-      gameStore.updateShuangmianBet({
-        symbol: focusedSymbol.value as ShuangmianSymbol,
-        units: Number(value),
-      })
+      betStore.updateShuangmianBetsMap(focusedSymbol.value as ShuangmianSymbol, Number(value))
     } else {
       gameStore.sortedSelectedSymbols.forEach((symbol) =>
-        gameStore.updateShuangmianBet({
-          symbol: symbol as ShuangmianSymbol,
-          units: Number(value),
-        }),
+        betStore.updateShuangmianBetsMap(symbol as ShuangmianSymbol, Number(value)),
       )
     }
   }
@@ -113,10 +105,10 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   if (temaNavId.value === TemaNavId.numbers) {
-    gameStore.resetNumberPickers()
+    betStore.clearBetsMap()
     focusNumber()
   } else {
-    gameStore.resetSymbolPickers()
+    betStore.clearShuangmianBetsMap()
     focusSymbol()
   }
 
@@ -126,9 +118,9 @@ const clearBetBottomModal = () => {
 
 const confirmBetBottomModal = () => {
   if (temaNavId.value === TemaNavId.numbers) {
-    gameStore.postCurrentBetsToWs({ isTest: true })
+    betStore.postBetsToWs({ isTest: true })
   } else if (temaNavId.value === TemaNavId.shuangmian) {
-    gameStore.postShuangmianBetsToWs({ isTest: true })
+    betStore.postBetsToWs({ isTest: true, isShuangmian: true })
   }
 }
 
@@ -157,9 +149,9 @@ const showBetConfirmModal = () => {
 
 const confirmBetConfirmModal = () => {
   if (temaNavId.value === TemaNavId.numbers) {
-    gameStore.postCurrentBetsToWs()
+    betStore.postBetsToWs()
   } else if (temaNavId.value === TemaNavId.shuangmian) {
-    gameStore.postShuangmianBetsToWs()
+    betStore.postBetsToWs({ isShuangmian: true })
   }
 }
 
@@ -265,9 +257,7 @@ watch(temaNavId, (newVal) => {
         : gameStore.selectedSymbolsSet.size
     "
     :amount="
-      temaNavId === TemaNavId.numbers
-        ? betStore.totalBetsUnits
-        : gameStore.symbolPickerTotalBetUnits // TODO:
+      temaNavId === TemaNavId.numbers ? betStore.totalBetsUnits : betStore.totalShuangmianBetsUnits
     "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
@@ -297,7 +287,7 @@ watch(temaNavId, (newVal) => {
             :key="symbol"
             :symbol="symbol"
             :focused="focusedSymbol === symbol"
-            :bet-units="gameStore.shuangmianBetsMap.get(symbol as ShuangmianSymbol) || 0"
+            :bet-units="betStore.shuangmianBetsMap.get(symbol as ShuangmianSymbol) || 0"
             @input-focus="focusSymbol(symbol)"
             @input-click="focusSymbol(symbol)"
           />

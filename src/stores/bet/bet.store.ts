@@ -2,7 +2,13 @@ import { ref, readonly, computed } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { QiuseTypes, type Order, type Slip, type MainPlayType } from '@/types'
+import {
+  QiuseTypes,
+  type Order,
+  type Slip,
+  type MainPlayType,
+  type ShuangmianSymbol,
+} from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import {
@@ -26,8 +32,15 @@ export const useBetStore = defineStore('bet', () => {
   const oddsModeBetsMap = ref(new Map<string, number>())
   const costModeBetsMap = ref(new Map<string, number>()) // TODO: 如果未來成本盤的下注模式跟賠率盤相同，則不需要分為兩個 betsMap, 獨立為一個即可
 
+  const oddsShuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
+  const costShuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
+
   const betsMap = computed(() =>
     authStore.isOddsMode ? oddsModeBetsMap.value : costModeBetsMap.value,
+  )
+
+  const shuangmianBetsMap = computed(() =>
+    authStore.isOddsMode ? oddsShuangmianBetsMap.value : costShuangmianBetsMap.value,
   )
 
   const totalBetsUnits = computed(() =>
@@ -36,14 +49,35 @@ export const useBetStore = defineStore('bet', () => {
       .toString(),
   )
 
+  const totalShuangmianBetsUnits = computed(() =>
+    Array.from(shuangmianBetsMap.value.values())
+      .reduce((total, units) => new BigNumber(total).plus(units || 0), BigNumber(0))
+      .toString(),
+  )
+
   const updateBetsMap = (key: string, units: number) => {
     betsMap.value.set(key, units)
+  }
+
+  const updateShuangmianBetsMap = (key: ShuangmianSymbol, units: number) => {
+    shuangmianBetsMap.value.set(key, units)
   }
 
   const clearBetsMap = () => {
     betsMap.value.clear()
   }
-  const postBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
+
+  const clearShuangmianBetsMap = () => {
+    shuangmianBetsMap.value.clear()
+  }
+
+  const postBetsToWs = ({
+    isTest = false,
+    isShuangmian = false,
+  }: {
+    isTest?: boolean
+    isShuangmian?: boolean
+  } = {}) => {
     if (!isTest) {
       isConfirmBetLoading.value = true
     }
@@ -55,19 +89,28 @@ export const useBetStore = defineStore('bet', () => {
       case 'QUANCHE':
       case 'TEMA':
       case 'ZHENGMA': {
-        slips = generateQuancheTemaZhengmaSlips({
-          isOddsMode: authStore.isOddsMode,
-          playId: playStore.currentMainPlayId,
-          serial: quancheTemaZhengmaPlayStore.zhengmaBallIndex,
-          betsMap: betsMap.value,
-        })
+        slips = isShuangmian
+          ? generateShuangmianSlips({
+              isOddsMode: authStore.isOddsMode,
+              playId: playStore.currentMainPlayId,
+              serial: quancheTemaZhengmaPlayStore.zhengmaBallIndex,
+              betsMap: shuangmianBetsMap.value,
+            })
+          : generateQuancheTemaZhengmaSlips({
+              isOddsMode: authStore.isOddsMode,
+              playId: playStore.currentMainPlayId,
+              serial: quancheTemaZhengmaPlayStore.zhengmaBallIndex,
+              betsMap: betsMap.value,
+            })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
 
         orders = [
           {
             game_id: gameStore.currentGameId,
-            play_id: playStore.currentMainPlayId,
+            play_id: isShuangmian
+              ? `${playStore.currentMainPlayId}_SHUANGMIAN`
+              : playStore.currentMainPlayId,
             span_id: gameStore.currentGameSetting.span.id,
             slips,
           },
@@ -120,11 +163,15 @@ export const useBetStore = defineStore('bet', () => {
   return {
     isConfirmBetLoading: readonly(isConfirmBetLoading),
     betsMap,
+    shuangmianBetsMap,
     totalBetsUnits,
+    totalShuangmianBetsUnits,
     postBetsToWs,
     updateConfirmBetLoading,
     updateBetsMap,
+    updateShuangmianBetsMap,
     clearBetsMap,
+    clearShuangmianBetsMap,
   }
 })
 
@@ -222,6 +269,49 @@ const generateQiuseSlips = ({
     })
   } else {
     // TODO: 信用版下注
+  }
+
+  return slips
+}
+
+const generateShuangmianSlips = ({
+  isOddsMode,
+  playId,
+  serial,
+  betsMap,
+}: {
+  isOddsMode: boolean
+  playId: MainPlayType
+  serial: string
+  betsMap: Map<string, number>
+}) => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (betsMap.size === 0) return slips
+
+    betsMap.forEach((unit, symbol) => {
+      if (BigNumber(unit).gt(0)) {
+        const slipBaseData = {
+          symbol,
+          amount: String(unit),
+        }
+
+        const slipData =
+          playId === 'ZHENGMA'
+            ? {
+                ...slipBaseData,
+                serial,
+              }
+            : slipBaseData
+
+        slips.push({
+          data: slipData,
+        })
+      }
+    })
+  } else {
+    // TODO: 信用版雙面 slips
   }
 
   return slips

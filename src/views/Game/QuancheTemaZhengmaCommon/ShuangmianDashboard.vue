@@ -4,12 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
 import { type SocketResponseData, type Order, type DetailPlayType, ErrorCode } from '@/types'
-import {
-  useGameStore,
-  usePlayStore,
-  useQuancheTemaZhengmaPlayStore,
-  useSocketStore,
-} from '@/stores'
+import { useBetStore, usePlayStore, useQuancheTemaZhengmaPlayStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -24,30 +19,28 @@ const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
-const gameStore = useGameStore()
+const betStore = useBetStore()
 const playStore = usePlayStore()
 const socketStore = useSocketStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
-const showConfirmLoading = ref(false)
 
 const handleClearNumberPickers = () => {
-  gameStore.resetNumberPickers()
+  betStore.clearShuangmianBetsMap()
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postShuangmianBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true, isShuangmian: true })
 }
 
 const handleConfirmBet = () => {
-  showConfirmLoading.value = true
-  gameStore.postShuangmianBetsToWs()
+  betStore.postBetsToWs({ isShuangmian: true })
 }
 
 const handleCancelBet = () => {
   betConfirmModal.value?.close()
-  showConfirmLoading.value = false
+  betStore.updateConfirmBetLoading(false)
 }
 
 const bindEvents = () => {
@@ -75,7 +68,8 @@ const bindEvents = () => {
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
-      showConfirmLoading.value = false
+
+      betStore.updateConfirmBetLoading(false)
     }
   })
 }
@@ -97,7 +91,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  gameStore.resetSymbolPickers()
+  betStore.clearShuangmianBetsMap()
 })
 </script>
 <template>
@@ -142,7 +136,7 @@ onBeforeUnmount(() => {
 
     <BetConfirmModal
       ref="betConfirmModal"
-      :show-confirm-loading="showConfirmLoading"
+      :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />

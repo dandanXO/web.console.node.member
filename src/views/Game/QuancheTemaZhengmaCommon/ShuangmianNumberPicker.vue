@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import BigNumber from 'bignumber.js'
 
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useAuthStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import type { ShuangmianSymbol } from '@/types/play'
 
 import ChipSelector from '../ChipSelector.vue'
@@ -22,12 +23,13 @@ const props = withDefaults(defineProps<Props>(), {
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
+const betStore = useBetStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 
 const betUnits = computed(() => {
-  const units = gameStore.shuangmianBetsMap.get(props.symbol)
+  const units = betStore.shuangmianBetsMap.get(props.symbol)
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
@@ -38,17 +40,13 @@ const handleInputFocus = () => {
 }
 
 const handleInput = (e: Event) => {
-  gameStore.updateShuangmianBet({
-    symbol: props.symbol,
-    units: +(e.target as HTMLInputElement).value,
-  })
+  betStore.updateShuangmianBetsMap(props.symbol, +(e.target as HTMLInputElement).value)
 }
 
 const handleChipClick = (chip: number) => {
-  gameStore.incrementShuangmianBet({
-    symbol: props.symbol,
-    incrementUnits: chip,
-  })
+  const currentUnits = betStore.shuangmianBetsMap.get(props.symbol)
+  const newUnits = new BigNumber(currentUnits || 0).plus(chip).toNumber()
+  betStore.updateShuangmianBetsMap(props.symbol, newUnits)
 }
 </script>
 <template>

@@ -18,9 +18,7 @@ import {
   type QiuseColors,
   type SpanInfo,
   type XingpengBetCountType,
-  type ShuangmianSymbol,
   type DetailPlayType,
-  type ShuangmianPlayType,
   type XingpengReqOrder,
   type XingpengBetReqMsg,
   type GameResult,
@@ -32,6 +30,7 @@ import {
   type ShengxiaoShuangmianPlayType,
   type ShengxiaoTemaPlayType,
   type ZodiacType,
+  type ShuangmianSymbol,
 } from '@/types'
 import {
   useSocketStore,
@@ -154,16 +153,6 @@ export const useGameStore = defineStore('game', () => {
   // TODO: 此 numberPickerBetsMap 應該獨立為全車特碼正碼來使用，其餘玩法要有自己的 mpa instance, 並且 rename
   // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
   const numberPickerBetsMap = ref(new Map<number, number>())
-
-  // 雙面選號器(ShuangmianNumberPicker)下注狀態
-  const shuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
-
-  const symbolPickerTotalBetUnits = computed(() => {
-    return Array.from(shuangmianBetsMap.value.values()).reduce(
-      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
-      '0',
-    )
-  })
 
   // TODO: put to bet store
   const shengxiaoPickerTotalBetUnits = computed(() => {
@@ -620,7 +609,7 @@ export const useGameStore = defineStore('game', () => {
             isShuangmianPlayType(order.play_id as DetailPlayType),
           )
           if (isRspFromShuangmian) {
-            resetSymbolPickers()
+            betStore.clearShuangmianBetsMap()
           } else {
             betStore.clearBetsMap()
           }
@@ -864,90 +853,6 @@ export const useGameStore = defineStore('game', () => {
         test: isTest,
         orders,
       },
-    })
-  }
-
-  const generateShuangmianSlips = (isOddsMode: boolean, playId: MainPlayType, serial: string) => {
-    const slips: Slip[] = []
-
-    if (isOddsMode) {
-      if (shuangmianBetsMap.value.size === 0) return slips
-
-      shuangmianBetsMap.value.forEach((unit, symbol) => {
-        if (BigNumber(unit).gt(0)) {
-          const slipBaseData = {
-            symbol,
-            amount: String(unit),
-          }
-
-          const slipData =
-            playId === 'ZHENGMA'
-              ? {
-                  ...slipBaseData,
-                  serial,
-                }
-              : slipBaseData
-
-          slips.push({
-            data: slipData,
-          })
-        }
-      })
-    } else {
-      // TODO: 信用版雙面 slips
-    }
-
-    return slips
-  }
-
-  const generateShuangmianOrders = ({
-    slips,
-    gameId,
-    playId,
-    spanId,
-  }: {
-    slips: Slip[]
-    gameId: GameTypeId
-    playId: MainPlayType
-    spanId: string
-  }): Order[] => {
-    if (!spanId || !gameId || !playId || slips.length === 0) return []
-
-    const orders: Order[] = []
-
-    const shuangmianOrder = createBaseOrder({
-      gameId,
-      playId: `${playId}_SHUANGMIAN` as ShuangmianPlayType,
-      spanId,
-      slips,
-    })
-    orders.push(shuangmianOrder)
-
-    return orders
-  }
-
-  const postShuangmianBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
-
-    const slips = generateShuangmianSlips(
-      authStore.isOddsMode,
-      playStore.currentMainPlayId,
-      quancheTemaZhengmaPlayStore.zhengmaBallIndex,
-    )
-    if (slips.length === 0) return
-
-    const orders = generateShuangmianOrders({
-      slips,
-      gameId: currentGameId.value,
-      playId: playStore.currentMainPlayId,
-      spanId: currentGameSetting.value.span.id,
-    })
-    if (orders.length === 0) return
-
-    // WS: 03.99
-    socketStore.emit({
-      action: 'REQ.POST.bet',
-      data: { test: isTest, orders },
     })
   }
 
@@ -1313,11 +1218,6 @@ export const useGameStore = defineStore('game', () => {
     numberPickerBetsMap.value.set(number, units)
   }
 
-  const updateShuangmianBet = ({ symbol, units }: { symbol: ShuangmianSymbol; units: number }) => {
-    // TODO: Need to validate both symbol & units (SL-100)
-    shuangmianBetsMap.value.set(symbol, units)
-  }
-
   // 增加單一選號器 NumberPicker 下注單位
   const incrementNumberPickerBet = ({
     number,
@@ -1330,19 +1230,6 @@ export const useGameStore = defineStore('game', () => {
     const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
     // TODO: Need to validate both number & newUnits (SL-100)
     numberPickerBetsMap.value.set(number, newUnits)
-  }
-
-  const incrementShuangmianBet = ({
-    symbol,
-    incrementUnits,
-  }: {
-    symbol: ShuangmianSymbol
-    incrementUnits: number
-  }) => {
-    const currentUnits = shuangmianBetsMap.value.get(symbol) || 0
-    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    // TODO: Need to validate both symbol & newUnits (SL-100)
-    shuangmianBetsMap.value.set(symbol, newUnits)
   }
 
   const toggleQiuseSelectedBetType = (color: QiuseColors, type: QiuseTypes) => {
@@ -1368,7 +1255,6 @@ export const useGameStore = defineStore('game', () => {
 
   const resetSymbolPickers = () => {
     clearSelectedSymbols()
-    shuangmianBetsMap.value.clear()
   }
 
   const deleteBet = (betNumber: number) => {
@@ -1426,8 +1312,6 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     numberPickerBetsMap,
-    shuangmianBetsMap,
-    symbolPickerTotalBetUnits,
     shengxiaoPickerTotalBetUnits,
     gameOrders,
     gameOrderPageInfo,
@@ -1474,7 +1358,6 @@ export const useGameStore = defineStore('game', () => {
     getGamesFromWs,
     getGameFromWs,
     postCurrentBetsToWs,
-    postShuangmianBetsToWs,
     postCurrentXingpengBetsToWs,
     postCurrentTiandipengBetsToWs,
     postCurrentDuoxuanBetsToWs,
@@ -1486,9 +1369,7 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedSymbols,
     clearQiuseSelectedBetTypes,
     updateNumberPickerBet,
-    updateShuangmianBet,
     incrementNumberPickerBet,
-    incrementShuangmianBet,
     toggleSelectedNumber,
     toggleSelectedSymbol,
     toggleQiuseSelectedBetType,
