@@ -4,7 +4,13 @@ import { useToast } from 'vue-toastification'
 import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 
 import { ErrorCode, type Order, type SocketResponseData, type XingpengBetCountType } from '@/types'
-import { useDuoxuanPlayStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useDuoxuanPlayStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+} from '@/stores'
 import { DUOXUANBUZHONG_DUOZU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -26,6 +32,7 @@ const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useDuoxuanPlayStore()
+const betStore = useBetStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -108,8 +115,7 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -135,7 +141,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {

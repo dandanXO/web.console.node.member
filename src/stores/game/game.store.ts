@@ -35,7 +35,6 @@ import {
 import {
   useSocketStore,
   useAuthStore,
-  useQuancheTemaZhengmaPlayStore,
   useDuoxuanPlayStore,
   useTiandipengPlayStore,
   usePlayStore,
@@ -88,13 +87,6 @@ interface TestBetConfirmSlip {
   slipInfo: TestBetConfirmSlipInfo[]
 }
 
-interface CreateOrderParams {
-  slips: Slip[]
-  spanId: string
-  gameId: GameTypeId
-  playId: DetailPlayType
-}
-
 interface TestBetErrorItem {
   number?: string
   symbol?: string
@@ -129,7 +121,6 @@ export const useGameStore = defineStore('game', () => {
   const betStore = useBetStore()
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
-  const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
 
@@ -146,10 +137,6 @@ export const useGameStore = defineStore('game', () => {
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
-
-  // TODO: 此 numberPickerBetsMap 應該獨立為全車特碼正碼來使用，其餘玩法要有自己的 mpa instance, 並且 rename
-  // 選號器(NumberPicker)下注狀態: 當選號器按下"加入注單"時, 加入 betsMap 並且清空選號器狀態
-  const numberPickerBetsMap = ref(new Map<number, number>())
 
   // TODO: put to bet store
   const shengxiaoPickerTotalBetUnits = computed(() => {
@@ -741,95 +728,6 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const generateSlips = (isOddsMode: boolean, playId: MainPlayType, serial: string) => {
-    const slips: Slip[] = []
-
-    if (isOddsMode) {
-      if (numberPickerBetsMap.value.size === 0) return slips
-
-      numberPickerBetsMap.value.forEach((unit, number) => {
-        if (BigNumber(unit).gt(0)) {
-          const slipBaseData = {
-            number: padLeadingZero(number, 2),
-            amount: String(unit),
-          }
-
-          let slipData
-
-          if (isTaihaoTewei3(playId)) {
-            slipData = {
-              ...slipBaseData,
-              symbol: padLeadingZero(number, 2),
-            }
-          } else if (playId === 'ZHENGMA') {
-            slipData = {
-              ...slipBaseData,
-              serial,
-            }
-          } else {
-            slipData = slipBaseData
-          }
-
-          slips.push({
-            data: slipData,
-          })
-        }
-      })
-    } else {
-      // TODO: 成本盤
-    }
-
-    return slips
-  }
-
-  const createBaseOrder = ({ gameId, playId, spanId, slips }: CreateOrderParams): Order => ({
-    game_id: gameId,
-    play_id: playId,
-    span_id: spanId,
-    slips,
-  })
-
-  const generateOrders = (baseSlips: Slip[]): Order[] => {
-    const spanId = currentGameSetting.value?.span?.id
-    if (!spanId) return []
-
-    const orders: Order[] = []
-
-    const baseOrder = createBaseOrder({
-      gameId: currentGameId.value,
-      playId: playStore.currentMainPlayId,
-      spanId,
-      slips: baseSlips,
-    })
-    orders.push(baseOrder)
-
-    return orders
-  }
-
-  // TODO: 所有玩法有自己的 post bet function 後移除此 function, 命名太過 general (剩餘玩法: 不中、天地碰、台號、特尾三)
-  const postCurrentBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
-
-    const slips = generateSlips(
-      authStore.isOddsMode,
-      playStore.currentMainPlayId,
-      quancheTemaZhengmaPlayStore.zhengmaBallIndex,
-    )
-    if (slips.length === 0) return
-
-    const orders = generateOrders(slips)
-    if (orders.length === 0) return
-
-    // WS: 03.99
-    socketStore.emit({
-      action: 'REQ.POST.bet',
-      data: {
-        test: isTest,
-        orders,
-      },
-    })
-  }
-
   const generateXingpengSlips = (params: { sets: string[][]; amount: number }) => {
     return [
       {
@@ -1200,7 +1098,6 @@ export const useGameStore = defineStore('game', () => {
     clearAllPillarsNumbers()
     isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
 
-    numberPickerBetsMap.value.clear()
     resetXingpengBetAmounts()
     resetDuoxuanBetAmounts()
   }
@@ -1258,7 +1155,6 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmSlips,
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
-    numberPickerBetsMap,
     shengxiaoPickerTotalBetUnits,
     gameOrders,
     gameOrderPageInfo,
@@ -1303,7 +1199,6 @@ export const useGameStore = defineStore('game', () => {
     bindEvents,
     getGamesFromWs,
     getGameFromWs,
-    postCurrentBetsToWs,
     postCurrentXingpengBetsToWs,
     postCurrentTiandipengBetsToWs,
     postCurrentDuoxuanBetsToWs,

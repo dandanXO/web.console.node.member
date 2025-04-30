@@ -14,7 +14,7 @@ const gameStore = useGameStore()
 const authStore = useAuthStore()
 const playStore = usePlayStore()
 const { currentGameId } = storeToRefs(gameStore)
-const { clearShengxiaoBets, postCurrentBetsToWs } = gameStore
+const { clearShengxiaoBets } = gameStore
 
 const tabIndex = ref(0)
 
@@ -59,7 +59,7 @@ const handleClearShengxiaoBets = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  // postCurrentBetsToWs({ isTest: true })
 }
 
 watch(

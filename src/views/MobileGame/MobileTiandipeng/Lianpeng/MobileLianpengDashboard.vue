@@ -9,7 +9,13 @@ import {
   type SocketResponseData,
   type TiandipengBetCountType,
 } from '@/types'
-import { useGameStore, usePlayStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useTiandipengPlayStore,
+} from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive } from '@/composables'
@@ -32,6 +38,7 @@ const socketStore = useSocketStore()
 const selfPlayStore = useTiandipengPlayStore()
 const playStore = usePlayStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -86,8 +93,7 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -114,7 +120,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {

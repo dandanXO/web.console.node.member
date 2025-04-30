@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useGameStore } from '@/stores'
+import { useBetStore, useGameStore } from '@/stores'
 import BetActions from '@/components/BetActions'
 import TiandipengNumberPicker from './TiandipengNumberPicker.vue'
 
@@ -10,7 +10,8 @@ const DEFAULT_COLS_COUNT = 5
 
 const { t } = useI18n()
 const gameStore = useGameStore()
-const { resetNumberPickers, resetTiandipengBetAmounts, postCurrentBetsToWs } = gameStore
+const betStore = useBetStore()
+const { resetNumberPickers, resetTiandipengBetAmounts } = gameStore
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -31,7 +32,7 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 </script>
 

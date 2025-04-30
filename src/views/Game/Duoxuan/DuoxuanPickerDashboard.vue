@@ -3,7 +3,13 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
-import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
+import {
+  useAuthStore,
+  useBetStore,
+  useDuoxuanPlayStore,
+  useGameStore,
+  usePlayStore,
+} from '@/stores'
 import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
@@ -14,8 +20,9 @@ const { t } = useI18n()
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
 const authStore = useAuthStore()
+const betStore = useBetStore()
 const gameStore = useGameStore()
-const { resetNumberPickers, postCurrentBetsToWs } = gameStore
+const { resetNumberPickers } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
@@ -25,7 +32,7 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 // TODO: refactor tabs component

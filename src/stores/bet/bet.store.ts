@@ -163,6 +163,12 @@ export const useBetStore = defineStore('bet', () => {
 
         break
       }
+
+      // TODO: 星碰子玩法
+
+      // TODO: 天地碰子玩法
+
+      // TODO: 多選子玩法
     }
 
     if (orders.length > 0) {
