@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
 const authStore = useAuthStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -17,7 +18,7 @@ const handleInput = (e: Event) => {
   gameStore.taihaoBetAmount = amount
 
   for (const number of gameStore.selectedNumbersSet) {
-    gameStore.updateNumberPickerBet({ number, units: amount })
+    betStore.updateBetsMap(number.toString(), amount)
   }
 }
 
@@ -30,7 +31,7 @@ const handleChipClick = (chip: number) => {
 
   for (const number of gameStore.selectedNumbersSet) {
     // 跟著 `gameStore.taihaoBetAmount` 更新，所以不使用 `incrementNumberPickerBet`
-    gameStore.updateNumberPickerBet({ number, units: gameStore.taihaoBetAmount })
+    betStore.updateBetsMap(number.toString(), gameStore.taihaoBetAmount)
   }
 }
 </script>

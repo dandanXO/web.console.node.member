@@ -7,7 +7,7 @@ import { computed, h, onMounted } from 'vue'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { ErrorCode, type Order, type SocketResponseData } from '@/types'
-import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
@@ -24,6 +24,7 @@ const toast = useToast()
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const betStore = useBetStore()
 const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
@@ -36,7 +37,7 @@ const focusedNumber = ref<number>()
 
 const focusedValue = computed(() => {
   if (focusedNumber.value === undefined) return ''
-  return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+  return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
 })
 
 const focusNumber = (number?: number) => {
@@ -45,16 +46,10 @@ const focusNumber = (number?: number) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedNumber.value !== undefined) {
-    gameStore.updateNumberPickerBet({
-      number: focusedNumber.value,
-      units: Number(value),
-    })
+    betStore.updateBetsMap(focusedNumber.value.toString(), Number(value))
   } else {
     gameStore.sortedSelectedNumbers.forEach((number) =>
-      gameStore.updateNumberPickerBet({
-        number,
-        units: Number(value),
-      }),
+      betStore.updateBetsMap(number.toString(), Number(value)),
     )
   }
 }
@@ -65,7 +60,7 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.resetNumberPickers()
+  betStore.clearBetsMap()
   numpadRef.value?.clear()
   focusNumber()
 }
