@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
-import { useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { padLeadingZero } from '@/utils/numbers'
@@ -18,27 +18,26 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betStore = useBetStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
-const showConfirmLoading = ref(false)
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
-  showConfirmLoading.value = true
-  gameStore.postCurrentBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
   betConfirmModal.value?.close()
-  showConfirmLoading.value = false
+  betStore.updateConfirmBetLoading(false)
 }
 
 const bindEvents = () => {
@@ -60,7 +59,8 @@ const bindEvents = () => {
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
-      showConfirmLoading.value = false
+
+      betStore.updateConfirmBetLoading(false)
     }
   })
 }
@@ -106,7 +106,7 @@ onMounted(() => {
 
     <BetConfirmModal
       ref="betConfirmModal"
-      :show-confirm-loading="showConfirmLoading"
+      :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />

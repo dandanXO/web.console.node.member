@@ -2,7 +2,7 @@
 import { ref, watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import { useAuthStore, useGameStore, usePlayStore, useTewei3PlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTewei3PlayStore } from '@/stores'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import { padLeadingZero } from '@/utils/numbers'
@@ -11,9 +11,10 @@ import Tewei3NumberPickers from './Tewei3NumberPickers.vue'
 
 const authStore = useAuthStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
 const playStore = usePlayStore()
 const selfPlayStore = useTewei3PlayStore()
-const { resetNumberPickers, postCurrentBetsToWs } = gameStore
+const { resetNumberPickers } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
@@ -24,7 +25,7 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const tewei3Tabs = Array.from({ length: 10 }, (_, index) => ({

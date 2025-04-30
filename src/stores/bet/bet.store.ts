@@ -78,12 +78,19 @@ export const useBetStore = defineStore('bet', () => {
     isTest?: boolean
     isShuangmian?: boolean
   } = {}) => {
+    const generateBaseOrder = (slips: Slip[]): Order => ({
+      game_id: gameStore.currentGameId,
+      play_id: playStore.currentMainPlayId,
+      span_id: gameStore.currentGameSetting?.span?.id!,
+      slips,
+    })
+
     if (!isTest) {
       isConfirmBetLoading.value = true
     }
 
     let slips: Slip[] = []
-    let orders: Order[] = []
+    const orders: Order[] = []
 
     switch (playStore.currentDetailPlayId) {
       case 'QUANCHE':
@@ -105,16 +112,14 @@ export const useBetStore = defineStore('bet', () => {
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
 
-        orders = [
-          {
-            game_id: gameStore.currentGameId,
-            play_id: isShuangmian
-              ? `${playStore.currentMainPlayId}_SHUANGMIAN`
-              : playStore.currentMainPlayId,
-            span_id: gameStore.currentGameSetting.span.id,
-            slips,
-          },
-        ]
+        orders.push({
+          game_id: gameStore.currentGameId,
+          play_id: isShuangmian
+            ? `${playStore.currentMainPlayId}_SHUANGMIAN`
+            : playStore.currentMainPlayId,
+          span_id: gameStore.currentGameSetting.span.id,
+          slips,
+        })
 
         break
       }
@@ -128,14 +133,33 @@ export const useBetStore = defineStore('bet', () => {
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
 
-        orders = [
-          {
-            game_id: gameStore.currentGameId,
-            play_id: playStore.currentMainPlayId,
-            span_id: gameStore.currentGameSetting.span.id,
-            slips,
-          },
-        ]
+        orders.push(generateBaseOrder(slips))
+
+        break
+      }
+
+      case 'TAIHAO': {
+        slips = generateTaihaoTewei3Slips({
+          isOddsMode: authStore.isOddsMode,
+          betsMap: betsMap.value,
+        })
+
+        if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
+
+        orders.push(generateBaseOrder(slips))
+
+        break
+      }
+
+      case 'TEWEI3': {
+        slips = generateTaihaoTewei3Slips({
+          isOddsMode: authStore.isOddsMode,
+          betsMap: betsMap.value,
+        })
+
+        if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
+
+        orders.push(generateBaseOrder(slips))
 
         break
       }
@@ -268,7 +292,7 @@ const generateQiuseSlips = ({
       })
     })
   } else {
-    // TODO: 信用版下注
+    // TODO: 成本盤 slips
   }
 
   return slips
@@ -311,7 +335,36 @@ const generateShuangmianSlips = ({
       }
     })
   } else {
-    // TODO: 信用版雙面 slips
+    // TODO: 成本盤 slips
+  }
+
+  return slips
+}
+
+const generateTaihaoTewei3Slips = ({
+  isOddsMode,
+  betsMap,
+}: {
+  isOddsMode: boolean
+  betsMap: Map<string, number>
+}) => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (betsMap.size === 0) return slips
+
+    betsMap.forEach((unit, number) => {
+      if (BigNumber(unit).gt(0)) {
+        slips.push({
+          data: {
+            amount: String(unit),
+            symbol: padLeadingZero(number, 2),
+          },
+        })
+      }
+    })
+  } else {
+    // TODO: 成本盤 slips
   }
 
   return slips

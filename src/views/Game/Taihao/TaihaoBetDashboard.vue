@@ -23,7 +23,6 @@ const selfPlayStore = useTaihaoPlayStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
-const showConfirmLoading = ref(false)
 
 const handleClearNumberPickers = () => {
   betStore.clearBetsMap()
@@ -31,19 +30,16 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  // TODO: 使用 Taihao 自己的 post bet function
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
-  showConfirmLoading.value = true
-  // TODO: 使用 Taihao 自己的 post bet function
-  gameStore.postCurrentBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
   betConfirmModal.value?.close()
-  showConfirmLoading.value = false
+  betStore.updateConfirmBetLoading(false)
 }
 
 const bindEvents = () => {
@@ -65,7 +61,8 @@ const bindEvents = () => {
       } else {
         toast.error(t('shuangmianDashboard.betFailed'))
       }
-      showConfirmLoading.value = false
+
+      betStore.updateConfirmBetLoading(false)
     }
   })
 }
@@ -117,7 +114,7 @@ onMounted(() => {
 
     <BetConfirmModal
       ref="betConfirmModal"
-      :show-confirm-loading="showConfirmLoading"
+      :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />

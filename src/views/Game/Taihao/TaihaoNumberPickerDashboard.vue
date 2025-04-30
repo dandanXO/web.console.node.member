@@ -12,7 +12,6 @@ const playStore = usePlayStore()
 const betStore = useBetStore()
 const selfPlayStore = useTaihaoPlayStore()
 const gameStore = useGameStore()
-const { postCurrentBetsToWs } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
 const handleClearNumberPickers = () => {
@@ -21,7 +20,7 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 onBeforeUnmount(() => {
