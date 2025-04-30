@@ -49,7 +49,7 @@ export const useBetStore = defineStore('bet', () => {
     isTest?: boolean
     isShuangmian?: boolean
   } = {}) => {
-    const generateBaseOrder = (slips: Slip[]): Order => ({
+    const generateDanmaOrder = (slips: Slip[]): Order => ({
       game_id: gameStore.currentGameId,
       play_id: playStore.currentMainPlayId,
       span_id: gameStore.currentGameSetting?.span?.id!,
@@ -104,7 +104,7 @@ export const useBetStore = defineStore('bet', () => {
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
 
-        orders.push(generateBaseOrder(slips))
+        orders.push(generateDanmaOrder(slips))
 
         break
       }
@@ -117,7 +117,7 @@ export const useBetStore = defineStore('bet', () => {
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
 
-        orders.push(generateBaseOrder(slips))
+        orders.push(generateDanmaOrder(slips))
 
         break
       }
@@ -130,7 +130,7 @@ export const useBetStore = defineStore('bet', () => {
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
 
-        orders.push(generateBaseOrder(slips))
+        orders.push(generateDanmaOrder(slips))
 
         break
       }
