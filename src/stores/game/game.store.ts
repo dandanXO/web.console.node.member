@@ -99,21 +99,6 @@ interface TestBetError {
   symbols: TestBetErrorItem[]
 }
 
-/**
- * 函式命名邏輯：
- *
- * - generate* 開頭函式：建立新的資料結構，通過轉換或處理現有資料，通常含有業務邏輯或複雜條件處理
- *   範例1：generateSlips() 根據當前狀態建立新的 Slip 物件
- *   範例2：generateOrders() 根據當前狀態建立新的 Order 物件
- *
- * - get* 開頭函式：取得或存取現有資料，僅進行最小程度的轉換
- *   範例1：getTestBetConfirmSlips() 取得測試注單資料
- *   範例2：getTestBetConfirmTotalSlips() 取得測試注單總數
- *
- * - update* 開頭函式：更新現有資料結構，通常是從 WebSocket 接收到的資料
- *   範例1：updateCurrentGame() 更新當前遊戲資料
- *   範例2：updateGameInfoList() 更新遊戲資料
- */
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
   const router = useRouter()
@@ -128,11 +113,48 @@ export const useGameStore = defineStore('game', () => {
   // 生肖下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const shengxiaoBetsMap = ref(new Map<string, number>())
 
+  const currentGameId = ref()
+  const currentGameSetting = ref<GameSetting | undefined>()
+  const currentGameNumbersCount = computed<number>(() => {
+    return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
+  })
+  const availableGames = ref<GameSetting[]>([])
+
+  /**
+   * TODO: 下列資料要從 game settings 中動態獲取
+   */
+  const warningNumbersSet = ref(new Set<number>())
+  const maxBetCap = ref<number>(2400000)
+  const maxBetUnits = ref<number>(10)
+  const minBetUnits = ref<number>(0.01)
+
+  // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
+  watch(
+    () => route.params.gameId,
+    (newGameId) => {
+      if (Object.keys(gameTypeIdTitleMap).includes(newGameId as GameTypeId)) {
+        currentGameId.value = newGameId as GameTypeId
+      } else {
+        router.push({ name: 'lobby' })
+      }
+    },
+  )
+
+  const updateAvailableGames = (games: GameSetting[]) => {
+    availableGames.value = games
+  }
+
+  /**
+   * TODO: BET RELATED (move to src/stores/bet/bet.store.ts)
+   */
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const testBetErrors = ref<TestBetError[]>([])
   const qiuseTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
   const shengxiaoTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
 
+  /**
+   * TODO: BET RELATED (move to src/stores/bet/bet.store.ts)
+   */
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
   const testBetConfirmTotalAmount = ref<string>()
@@ -146,22 +168,25 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
+  /**
+   * TODO: ORDER RELATED (SL-881)
+   */
   // 遊戲下注明細
   const gameOrders = ref<Order<OrderDataType>[]>()
   const gameOrderTotalSummary = ref<GameOrderTotalSummary>()
   const gameOrderPageInfo = ref<PageInfo>()
+
+  /**
+   * TODO: RESULT RELATED (SL-882)
+   */
   // 遊戲開獎結果
   const gameResults = ref<GameResult[]>([])
   const gameResultPageInfo = ref<PageInfo>()
 
-  const availableGames = ref<GameSetting[]>([])
+  /**
+   * TODO: SELECTION RELATED, put to self custody play store
+   */
   const qiuseSelectedBetTypesSet = ref(new Set<string>())
-  const warningNumbersSet = ref(new Set<number>())
-  const maxBetCap = ref<number>(2400000)
-  const maxBetUnits = ref<number>(10)
-  const minBetUnits = ref<number>(0.01)
-  const currentGameId = ref()
-  const currentGameSetting = ref<GameSetting | undefined>()
 
   // TODO: put into self custody play store
   const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
@@ -169,12 +194,16 @@ export const useGameStore = defineStore('game', () => {
   // TODO: put into self custody play store
   const currentShengxiaoTemaId = ref<ShengxiaoTemaPlayType>('ERXIAO')
 
-  const currentGameNumbersCount = computed<number>(() => {
-    return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
-  })
-
+  /**
+   * TODO: SPAN RELATED (SL-883)
+   */
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
+  /**
+   * TODO:
+   * 1. Move to self custody play store to return
+   * 2. Move composable file to src/stores/play/xingpeng
+   */
   const {
     currentXingpengNavId,
     isLianpeng,
@@ -187,6 +216,7 @@ export const useGameStore = defineStore('game', () => {
     isZhupengLike,
   } = useXingpengNavId()
 
+  // TODO: Move to self custody play stores
   const {
     selectedNumbersSet,
     selectedSymbolsSet,
@@ -201,6 +231,9 @@ export const useGameStore = defineStore('game', () => {
     addSelectedNumbers,
   } = useSelectedNumbers()
 
+  /**
+   * TODO: 放進 src/stores/bet/useXingpengBets.ts, 並且在 bet store return (SL-880)
+   */
   const {
     xingpengAmountBetsMap,
     updateXingpengBetAmount,
@@ -208,6 +241,9 @@ export const useGameStore = defineStore('game', () => {
     resetXingpengBetAmounts,
   } = useXingpengBetAmounts()
 
+  /**
+   * TODO: 放進 src/stores/bet/useTiandipengBets.ts, 並且在 bet store return (SL-880)
+   */
   const {
     tiandipengAmountBetsMap,
     updateTiandipengBetAmount,
@@ -215,6 +251,17 @@ export const useGameStore = defineStore('game', () => {
     resetTiandipengBetAmounts,
   } = useTiandipengBetAmounts()
 
+  /**
+   * TODO: 放進 src/stores/bet/useDuoxuanBets.ts, 並且在 bet store return (SL-880)
+   */
+  const {
+    duoxuanAmountBetsMap,
+    updateDuoxuanBetAmount,
+    incrementDuoxuanBetAmount,
+    resetDuoxuanBetAmounts,
+  } = useDuoxuanBetAmounts()
+
+  // TODO: Move to self custody play stores
   const {
     currentPillarIndex,
     hasCurrentPillar,
@@ -234,13 +281,9 @@ export const useGameStore = defineStore('game', () => {
     clearAllPillarsNumbers,
   } = useZhupengPicker()
 
-  const {
-    duoxuanAmountBetsMap,
-    updateDuoxuanBetAmount,
-    incrementDuoxuanBetAmount,
-    resetDuoxuanBetAmounts,
-  } = useDuoxuanBetAmounts()
-
+  /**
+   * TODO: 放進 src/stores/bet/useXingpengBets.ts, 並且在 bet store return (SL-880)
+   */
   // 星碰下注碰數
   const activeXingpengBetCounts = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
     if (isLianpeng.value)
@@ -283,6 +326,9 @@ export const useGameStore = defineStore('game', () => {
     return {}
   })
 
+  /**
+   * TODO: 放進 src/stores/bet/useTiandipengBets.ts, 並且在 bet store return (SL-880)
+   */
   const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
     () => {
       const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
@@ -306,6 +352,9 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
+  /**
+   * TODO: 放進 src/stores/bet/useXingpengBets.ts (SL-880)
+   */
   // 當任一碰數為0時，將對應下注金額重置
   watch(activeXingpengBetCounts, (counts) => {
     const plays = Object.keys(counts) as XingpengBetCountType[]
@@ -314,6 +363,9 @@ export const useGameStore = defineStore('game', () => {
     }
   })
 
+  /**
+   * TODO: 放進 src/stores/bet/useTiandipengBets.ts (SL-880)
+   */
   watch(activeTiandipengBetCounts, (counts) => {
     const plays = Object.keys(counts) as TiandipengBetCountType[]
     for (const play of plays) {
@@ -321,6 +373,7 @@ export const useGameStore = defineStore('game', () => {
     }
   })
 
+  // TODO: put to self custody play store
   watch(
     () => selectedNumbersSet.value.size,
     (size) => {
@@ -354,10 +407,9 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const updateAvailableGames = (games: GameSetting[]) => {
-    availableGames.value = games
-  }
-
+  /**
+   * TODO: ORDER RELATED (SL-881)
+   */
   const updateGameOrders = ({
     orders,
     summary,
@@ -372,6 +424,9 @@ export const useGameStore = defineStore('game', () => {
     gameOrderPageInfo.value = pageInfo
   }
 
+  /**
+   * TODO: RESULT RELATED (SL-882)
+   */
   const updateGameResults = ({
     results,
     pageInfo,
@@ -392,6 +447,9 @@ export const useGameStore = defineStore('game', () => {
     gameResultPageInfo.value = pageInfo
   }
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   */
   const getTestBetErrors = (orders: Order[]): TestBetError[] => {
     const numberErrorMap = new Map<number, TestBetErrorItem[]>()
     const symbolErrorMap = new Map<number, TestBetErrorItem[]>()
@@ -437,6 +495,9 @@ export const useGameStore = defineStore('game', () => {
     return []
   }
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   */
   const getQiuseTestBetErrors = (orders: Order[]) => {
     const errorMap = new Map<number, { symbol: string }[]>()
 
@@ -457,6 +518,7 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
+  // TODO: Bet related move to bet store
   const getShengxiaoTestBetErrors = (orders: Order[]) => {
     const errorMap = new Map<number, { symbol: string }[]>()
 
@@ -477,6 +539,9 @@ export const useGameStore = defineStore('game', () => {
     }))
   }
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   */
   const getTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {
     const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
@@ -540,6 +605,9 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   */
   const getTestBetConfirmTotalAmount = (orders: Order[]): string => {
     return orders.reduce(
       (total, order) => new BigNumber(total).plus(order.amount || 0).toString(),
@@ -547,6 +615,9 @@ export const useGameStore = defineStore('game', () => {
     )
   }
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   */
   const getTestBetConfirmTotalSlips = (orders: Order[]): number => {
     return orders.reduce((total, order) => total + order.slips.length, 0)
   }
@@ -555,6 +626,9 @@ export const useGameStore = defineStore('game', () => {
     currentGameSetting.value = game
   }
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   */
   const handleTestBetResponse = (
     playId: DetailPlayType,
     data: SocketResponseData<{ test: boolean; orders: Order[] }>,
@@ -578,6 +652,10 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   * TODO: rename handleConfirmBetResponse
+   */
   const handleRealBetResponse = (
     playId: MainPlayType,
     data: SocketResponseData<{ test: boolean; orders: Order[] }>,
@@ -593,13 +671,13 @@ export const useGameStore = defineStore('game', () => {
           if (isRspFromShuangmian) {
             betStore.clearShuangmianBetsMap()
           } else {
-            betStore.clearBetsMap()
+            betStore.clearDanmaBetsMap()
           }
 
           break
         }
         case 'QIUSE': {
-          betStore.clearBetsMap()
+          betStore.clearDanmaBetsMap()
           break
         }
         default: {
@@ -612,6 +690,9 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const bindEvents = () => {
+    /**
+     * TODO: ORDER RELATED (SL-881)
+     */
     // WS: 01.03
     socketStore.on(
       'RSP.GET.user.orders',
@@ -665,6 +746,10 @@ export const useGameStore = defineStore('game', () => {
       }
     })
 
+    /**
+     * TODO: SPAN RELATED (SL-883)
+     * TODO: handle 03.01 PUSH after backend's ready
+     */
     // WS: 03.01
     socketStore.on(
       'RSP.GET.game.spans',
@@ -678,8 +763,9 @@ export const useGameStore = defineStore('game', () => {
       },
     )
 
-    // TODO: handle 03.01 PUSH after backend ready
-
+    /**
+     * TODO: BET RELATED, move to bet store
+     */
     // WS: 03.99
     socketStore.on(
       'RSP.POST.bet',
@@ -728,6 +814,9 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
+  /**
+   * TODO: BET RELATED, move to bet store
+   */
   const generateXingpengSlips = (params: { sets: string[][]; amount: number }) => {
     return [
       {
@@ -739,6 +828,9 @@ export const useGameStore = defineStore('game', () => {
     ]
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateLianpengOrders = (params: {
     gameId: string
     spanId: string
@@ -763,6 +855,9 @@ export const useGameStore = defineStore('game', () => {
     return orders
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateZhupengOrders = (params: {
     gameId: string
     spanId: string
@@ -789,6 +884,9 @@ export const useGameStore = defineStore('game', () => {
     return orders
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateShuangxingLianzhupengOrders = (params: {
     gameId: string
     spanId: string
@@ -814,6 +912,9 @@ export const useGameStore = defineStore('game', () => {
     return orders
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateShuanglianpengOrders = (params: {
     gameId: string
     spanId: string
@@ -841,6 +942,9 @@ export const useGameStore = defineStore('game', () => {
     return orders
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateXingpengOrders = (params: {
     gameId: string
     spanId: string
@@ -857,6 +961,9 @@ export const useGameStore = defineStore('game', () => {
     return []
   }
 
+  /**
+   * TODO: BET RELATED, put in postBetsToWs in bet store
+   */
   const postCurrentXingpengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameSetting.value?.span?.id || !currentGameId.value || !currentSpanInfo.value)
       return
@@ -880,9 +987,12 @@ export const useGameStore = defineStore('game', () => {
     // WS: 03.99
     socketStore.emit(reqMsg)
 
-    return reqMsg
+    return reqMsg // 最終目的是不要透過 return, 而是透過 bet.store 中的 ref 進行動態渲染
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateDuoxuanSlip = (params: { set: string[]; amount: number }): DuoxuanReqSlip => {
     return {
       data: {
@@ -892,6 +1002,9 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateDuoxuanFuxuanOrders = (params: {
     gameId: string
     spanId: string
@@ -917,6 +1030,9 @@ export const useGameStore = defineStore('game', () => {
     return orders
   }
 
+  /**
+   * TODO: BET RELATED, put in postBetsToWs in bet store
+   */
   const postCurrentDuoxuanBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
@@ -939,6 +1055,9 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
+  /**
+   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
+   */
   const generateTiandipengOrders = (params: {
     gameId: string
     spanId: string
@@ -969,6 +1088,9 @@ export const useGameStore = defineStore('game', () => {
     return orders
   }
 
+  /**
+   * TODO: BET RELATED, put in postBetsToWs in bet store
+   */
   const postCurrentTiandipengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
     if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
 
@@ -1021,6 +1143,9 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
+  /**
+   * TODO: ORDER RELATED (SL-881)
+   */
   const getOrdersFromWs = ({
     page = 1,
     size = 1002,
@@ -1056,6 +1181,9 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  /**
+   * TODO: RESULT RELATED (SL-882)
+   */
   const getGameResultsFromWs = ({
     page = 1,
     size = 20,
@@ -1080,10 +1208,12 @@ export const useGameStore = defineStore('game', () => {
     })
   }
 
+  // TODO: put into self custody play store
   const clearQiuseSelectedBetTypes = () => {
     qiuseSelectedBetTypesSet.value.clear()
   }
 
+  // TODO: put into self custody play store
   const toggleQiuseSelectedBetType = (color: QiuseColors, type: QiuseTypes) => {
     if (qiuseSelectedBetTypesSet.value.has(getQiuseFullBetType({ color, type }))) {
       qiuseSelectedBetTypesSet.value.delete(getQiuseFullBetType({ color, type }))
@@ -1092,6 +1222,7 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  // TODO: put into self custody play store
   const resetNumberPickers = ({ isMobile = false } = {}) => {
     // clear selection
     clearSelectedNumbers()
@@ -1102,10 +1233,12 @@ export const useGameStore = defineStore('game', () => {
     resetDuoxuanBetAmounts()
   }
 
+  // TODO: put into self custody play store
   const resetSymbolPickers = () => {
     clearSelectedSymbols()
   }
 
+  // TODO: put into self custody play store
   const clearBets = () => {
     if (authStore.isOddsMode) {
       resetNumberPickers()
