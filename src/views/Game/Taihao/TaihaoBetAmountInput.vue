@@ -31,7 +31,6 @@ const handleChipClick = (chip: number) => {
   selfPlayStore.updateTaihaoBetAmount(selfPlayStore.taihaoBetAmount + chip)
 
   for (const number of gameStore.selectedNumbersSet) {
-    // 跟著 `gameStore.taihaoBetAmount` 更新，所以不使用 `incrementNumberPickerBet`
     betStore.updateBetsMap(number.toString(), selfPlayStore.taihaoBetAmount)
   }
 }

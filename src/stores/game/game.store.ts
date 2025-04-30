@@ -1210,26 +1210,6 @@ export const useGameStore = defineStore('game', () => {
     qiuseSelectedBetTypesSet.value.clear()
   }
 
-  // 覆蓋更新單一選號器 NumberPicker 下注單位
-  const updateNumberPickerBet = ({ number, units }: { number: number; units: number }) => {
-    // TODO: Need to validate both number & units (SL-100)
-    numberPickerBetsMap.value.set(number, units)
-  }
-
-  // 增加單一選號器 NumberPicker 下注單位
-  const incrementNumberPickerBet = ({
-    number,
-    incrementUnits,
-  }: {
-    number: number
-    incrementUnits: number
-  }) => {
-    const currentUnits = numberPickerBetsMap.value.get(number) || 0
-    const newUnits = new BigNumber(currentUnits).plus(incrementUnits).toNumber()
-    // TODO: Need to validate both number & newUnits (SL-100)
-    numberPickerBetsMap.value.set(number, newUnits)
-  }
-
   const toggleQiuseSelectedBetType = (color: QiuseColors, type: QiuseTypes) => {
     if (qiuseSelectedBetTypesSet.value.has(getQiuseFullBetType({ color, type }))) {
       qiuseSelectedBetTypesSet.value.delete(getQiuseFullBetType({ color, type }))
@@ -1363,8 +1343,6 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedNumbers,
     clearSelectedSymbols,
     clearQiuseSelectedBetTypes,
-    updateNumberPickerBet,
-    incrementNumberPickerBet,
     toggleSelectedNumber,
     toggleSelectedSymbol,
     toggleQiuseSelectedBetType,

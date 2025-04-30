@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useAuthStore, useGameStore, useTewei3PlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, useTewei3PlayStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 const selfPlayStore = useTewei3PlayStore()
+const betStore = useBetStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -19,7 +20,7 @@ const handleInput = (e: Event) => {
   selfPlayStore.updateTewei3BetAmount(amount)
 
   for (const number of gameStore.selectedNumbersSet) {
-    gameStore.updateNumberPickerBet({ number, units: amount })
+    betStore.updateBetsMap(number.toString(), amount)
   }
 }
 
@@ -31,7 +32,7 @@ const handleChipClick = (chip: number) => {
   selfPlayStore.updateTewei3BetAmount(selfPlayStore.tewei3BetAmount + chip)
 
   for (const number of gameStore.selectedNumbersSet) {
-    gameStore.updateNumberPickerBet({ number, units: selfPlayStore.tewei3BetAmount })
+    betStore.updateBetsMap(number.toString(), selfPlayStore.tewei3BetAmount)
   }
 }
 </script>
