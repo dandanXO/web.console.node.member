@@ -1994,6 +1994,7 @@ export const useGameStore = defineStore('game', () => {
     resetPlayId,
     bindEvents,
     getGamesFromWs,
+    getGameFromWs,
     postCurrentBetsToWs,
     postQuancheTemaZhengmaBetsToWs,
     postShuangmianBetsToWs,
