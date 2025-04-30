@@ -15,7 +15,7 @@ const betStore = useBetStore()
 
 const slipCount = computed(() => props.count ?? gameStore.selectedNumbersSet.size) // 預設筆數為選球數
 
-const betAmount = computed(() => props.amount ?? betStore.totalBetsUnits) // 預設下注金額為選球器總額
+const betAmount = computed(() => props.amount ?? betStore.totalDanmaBetsUnits) // 預設下注金額為選球器總額
 </script>
 
 <template>

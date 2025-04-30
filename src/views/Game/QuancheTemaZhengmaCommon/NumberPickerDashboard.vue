@@ -41,7 +41,7 @@ const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
-  betStore.clearBetsMap()
+  betStore.clearDanmaBetsMap()
 }
 
 const handleTestBet = () => {
@@ -103,7 +103,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  betStore.clearBetsMap()
+  betStore.clearDanmaBetsMap()
 })
 </script>
 <template>

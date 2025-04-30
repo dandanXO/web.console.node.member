@@ -19,7 +19,7 @@ const handleInput = (e: Event) => {
   selfPlayStore.updateTaihaoBetAmount(amount)
 
   for (const number of gameStore.selectedNumbersSet) {
-    betStore.updateBetsMap(number.toString(), amount)
+    betStore.updateDanmaBetsMap(number.toString(), amount)
   }
 }
 
@@ -31,7 +31,7 @@ const handleChipClick = (chip: number) => {
   selfPlayStore.updateTaihaoBetAmount(selfPlayStore.taihaoBetAmount + chip)
 
   for (const number of gameStore.selectedNumbersSet) {
-    betStore.updateBetsMap(number.toString(), selfPlayStore.taihaoBetAmount)
+    betStore.updateDanmaBetsMap(number.toString(), selfPlayStore.taihaoBetAmount)
   }
 }
 </script>

@@ -40,7 +40,7 @@ const getRateObject = (symbol: string) => {
 }
 
 const betUnits = computed(() => {
-  const v = betStore.betsMap.get(props.fullBetType)
+  const v = betStore.danmaBetsMap.get(props.fullBetType)
   return v !== 0 ? v : undefined
 })
 </script>

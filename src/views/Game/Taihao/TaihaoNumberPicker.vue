@@ -60,7 +60,7 @@ const retainRate = computed<string>(() => {
 })
 
 const betUnits = computed(() => {
-  const units = betStore.betsMap.get(props.number.toString())
+  const units = betStore.danmaBetsMap.get(props.number.toString())
   return units !== 0 ? units : undefined
 })
 
@@ -90,7 +90,7 @@ const handleToggleNumber = (idx: number) => {
 const handleInput = (e: Event) => {
   addSelectedNumbers([props.number])
 
-  betStore.updateBetsMap(props.number.toString(), +(e.target as HTMLInputElement).value)
+  betStore.updateDanmaBetsMap(props.number.toString(), +(e.target as HTMLInputElement).value)
 }
 
 const handleInputFocus = () => {
@@ -98,9 +98,9 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  const currentUnits = betStore.betsMap.get(props.number.toString())
+  const currentUnits = betStore.danmaBetsMap.get(props.number.toString())
   const newUnits = new BigNumber(currentUnits || 0).plus(chip).toNumber()
-  betStore.updateBetsMap(props.number.toString(), newUnits)
+  betStore.updateDanmaBetsMap(props.number.toString(), newUnits)
 }
 </script>
 <template>

@@ -58,7 +58,7 @@ const focusedSymbol = ref<string>()
 const focusedValue = computed(() => {
   if (quancheNavId.value === QuancheNavId.numbers) {
     if (focusedNumber.value === undefined) return ''
-    return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
+    return betStore.danmaBetsMap.get(focusedNumber.value.toString())?.toString() || ''
   } else {
     if (focusedSymbol.value === undefined) return ''
     return betStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
@@ -76,10 +76,10 @@ const focusSymbol = (symbol?: string) => {
 const handleBetNumpadUpdate = (value: string) => {
   if (quancheNavId.value === QuancheNavId.numbers) {
     if (focusedNumber.value !== undefined) {
-      betStore.updateBetsMap(focusedNumber.value.toString(), Number(value))
+      betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
     } else {
       gameStore.sortedSelectedNumbers.forEach((number) =>
-        betStore.updateBetsMap(number.toString(), Number(value)),
+        betStore.updateDanmaBetsMap(number.toString(), Number(value)),
       )
     }
   } else {
@@ -104,7 +104,7 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   if (quancheNavId.value === QuancheNavId.numbers) {
-    betStore.clearBetsMap()
+    betStore.clearDanmaBetsMap()
     focusNumber()
   } else {
     betStore.clearShuangmianBetsMap()
@@ -257,7 +257,7 @@ watch(quancheNavId, (newVal) => {
     "
     :amount="
       quancheNavId === QuancheNavId.numbers
-        ? betStore.totalBetsUnits
+        ? betStore.totalDanmaBetsUnits
         : betStore.totalShuangmianBetsUnits
     "
     @clear="clearBetBottomModal()"

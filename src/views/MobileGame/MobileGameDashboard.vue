@@ -20,8 +20,8 @@ const betStore = useBetStore()
 watch(
   () => playStore.currentMainPlayId,
   () => {
-    gameStore.resetNumberPickers()
-    betStore.clearBetsMap()
+    gameStore.resetNumberPickers() // TODO: remove later
+    betStore.clearDanmaBetsMap()
   },
 )
 </script>

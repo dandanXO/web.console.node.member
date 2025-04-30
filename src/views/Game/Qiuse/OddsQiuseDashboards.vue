@@ -47,7 +47,7 @@ const bindEvents = () => {
 }
 
 onBeforeUnmount(() => {
-  betStore.clearBetsMap()
+  betStore.clearDanmaBetsMap()
 })
 
 onMounted(() => {

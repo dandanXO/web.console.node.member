@@ -1,14 +1,8 @@
-import { ref, readonly, computed } from 'vue'
+import { ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import {
-  QiuseTypes,
-  type Order,
-  type Slip,
-  type MainPlayType,
-  type ShuangmianSymbol,
-} from '@/types'
+import { QiuseTypes, type Order, type Slip, type MainPlayType } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import {
@@ -20,6 +14,9 @@ import {
   useSocketStore,
 } from '@/stores'
 
+import { useDanmaBets } from './useDanmaBets'
+import { useShuangmianBets } from './useShuangmianBets'
+
 export const useBetStore = defineStore('bet', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
@@ -29,47 +26,18 @@ export const useBetStore = defineStore('bet', () => {
   const qiusePlayStore = useQiusePlayStore()
 
   const isConfirmBetLoading = ref(false)
-  const oddsModeBetsMap = ref(new Map<string, number>())
-  const costModeBetsMap = ref(new Map<string, number>()) // TODO: 如果未來成本盤的下注模式跟賠率盤相同，則不需要分為兩個 betsMap, 獨立為一個即可
 
-  const oddsShuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
-  const costShuangmianBetsMap = ref(new Map<ShuangmianSymbol, number>())
+  // 單碼玩法下注狀態
+  const { danmaBetsMap, totalDanmaBetsUnits, updateDanmaBetsMap, clearDanmaBetsMap } =
+    useDanmaBets()
 
-  const betsMap = computed(() =>
-    authStore.isOddsMode ? oddsModeBetsMap.value : costModeBetsMap.value,
-  )
-
-  const shuangmianBetsMap = computed(() =>
-    authStore.isOddsMode ? oddsShuangmianBetsMap.value : costShuangmianBetsMap.value,
-  )
-
-  const totalBetsUnits = computed(() =>
-    Array.from(betsMap.value.values())
-      .reduce((total, units) => new BigNumber(total).plus(units || 0), BigNumber(0))
-      .toString(),
-  )
-
-  const totalShuangmianBetsUnits = computed(() =>
-    Array.from(shuangmianBetsMap.value.values())
-      .reduce((total, units) => new BigNumber(total).plus(units || 0), BigNumber(0))
-      .toString(),
-  )
-
-  const updateBetsMap = (key: string, units: number) => {
-    betsMap.value.set(key, units)
-  }
-
-  const updateShuangmianBetsMap = (key: ShuangmianSymbol, units: number) => {
-    shuangmianBetsMap.value.set(key, units)
-  }
-
-  const clearBetsMap = () => {
-    betsMap.value.clear()
-  }
-
-  const clearShuangmianBetsMap = () => {
-    shuangmianBetsMap.value.clear()
-  }
+  // 雙面玩法下注狀態
+  const {
+    shuangmianBetsMap,
+    totalShuangmianBetsUnits,
+    updateShuangmianBetsMap,
+    clearShuangmianBetsMap,
+  } = useShuangmianBets()
 
   const postBetsToWs = ({
     isTest = false,
@@ -107,7 +75,7 @@ export const useBetStore = defineStore('bet', () => {
               isOddsMode: authStore.isOddsMode,
               playId: playStore.currentMainPlayId,
               serial: quancheTemaZhengmaPlayStore.zhengmaBallIndex,
-              betsMap: betsMap.value,
+              betsMap: danmaBetsMap.value,
             })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
@@ -128,7 +96,7 @@ export const useBetStore = defineStore('bet', () => {
         slips = generateQiuseSlips({
           isOddsMode: authStore.isOddsMode,
           serial: qiusePlayStore.ballIndex,
-          betsMap: betsMap.value,
+          betsMap: danmaBetsMap.value,
         })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
@@ -141,7 +109,7 @@ export const useBetStore = defineStore('bet', () => {
       case 'TAIHAO': {
         slips = generateTaihaoTewei3Slips({
           isOddsMode: authStore.isOddsMode,
-          betsMap: betsMap.value,
+          betsMap: danmaBetsMap.value,
         })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
@@ -154,7 +122,7 @@ export const useBetStore = defineStore('bet', () => {
       case 'TEWEI3': {
         slips = generateTaihaoTewei3Slips({
           isOddsMode: authStore.isOddsMode,
-          betsMap: betsMap.value,
+          betsMap: danmaBetsMap.value,
         })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
@@ -192,16 +160,16 @@ export const useBetStore = defineStore('bet', () => {
 
   return {
     isConfirmBetLoading: readonly(isConfirmBetLoading),
-    betsMap,
+    danmaBetsMap,
+    totalDanmaBetsUnits,
+    updateDanmaBetsMap,
+    clearDanmaBetsMap,
     shuangmianBetsMap,
-    totalBetsUnits,
     totalShuangmianBetsUnits,
+    updateShuangmianBetsMap,
+    clearShuangmianBetsMap,
     postBetsToWs,
     updateConfirmBetLoading,
-    updateBetsMap,
-    updateShuangmianBetsMap,
-    clearBetsMap,
-    clearShuangmianBetsMap,
   }
 })
 

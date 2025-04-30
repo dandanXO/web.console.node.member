@@ -39,7 +39,7 @@ const isSymbolEnabled = computed<boolean>(
 )
 
 const betUnits = computed(() => (betType: QiuseTypes) => {
-  const units = betStore.betsMap.get(
+  const units = betStore.danmaBetsMap.get(
     getQiuseFullBetType({
       color: props.color as QiuseColors,
       type: betType,
@@ -51,7 +51,7 @@ const betUnits = computed(() => (betType: QiuseTypes) => {
 })
 
 const handleInput = (e: Event, betType: QiuseTypes) => {
-  betStore.updateBetsMap(
+  betStore.updateDanmaBetsMap(
     getQiuseFullBetType({ color: props.color as QiuseColors, type: betType }),
     Number((e.target as HTMLInputElement).value),
   )
@@ -67,9 +67,9 @@ const handleChipClick = (chip: number) => {
     color: props.color as QiuseColors,
     type: currentBetType.value,
   })
-  const currentUnits = betStore.betsMap.get(fullBetType)
+  const currentUnits = betStore.danmaBetsMap.get(fullBetType)
   const newUnits = new BigNumber(currentUnits || 0).plus(chip).toNumber()
-  betStore.updateBetsMap(fullBetType, newUnits)
+  betStore.updateDanmaBetsMap(fullBetType, newUnits)
 }
 </script>
 

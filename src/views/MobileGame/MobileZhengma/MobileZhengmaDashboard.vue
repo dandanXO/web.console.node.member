@@ -65,7 +65,7 @@ const focusedSymbol = ref<string>()
 const focusedValue = computed(() => {
   if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
     if (focusedNumber.value === undefined) return ''
-    return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
+    return betStore.danmaBetsMap.get(focusedNumber.value.toString())?.toString() || ''
   } else {
     if (focusedSymbol.value === undefined) return ''
     return betStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
@@ -83,10 +83,10 @@ const focusSymbol = (symbol?: string) => {
 const handleBetNumpadUpdate = (value: string) => {
   if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
     if (focusedNumber.value !== undefined) {
-      betStore.updateBetsMap(focusedNumber.value.toString(), Number(value))
+      betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
     } else {
       gameStore.sortedSelectedNumbers.forEach((number) =>
-        betStore.updateBetsMap(number.toString(), Number(value)),
+        betStore.updateDanmaBetsMap(number.toString(), Number(value)),
       )
     }
   } else {
@@ -112,7 +112,7 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   if (zhengmaNavId.value === ZhengmaNavId.ballPicker) {
-    betStore.clearBetsMap()
+    betStore.clearDanmaBetsMap()
     focusNumber()
   } else {
     betStore.clearShuangmianBetsMap()
@@ -265,7 +265,7 @@ watch(zhengmaNavId, (newVal) => {
     "
     :amount="
       zhengmaNavId === ZhengmaNavId.ballPicker
-        ? betStore.totalBetsUnits
+        ? betStore.totalDanmaBetsUnits
         : betStore.totalShuangmianBetsUnits
     "
     @clear="clearBetBottomModal()"

@@ -47,7 +47,7 @@ const focusedNumber = ref<number>()
 
 const focusedValue = computed(() => {
   if (focusedNumber.value === undefined) return ''
-  return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
+  return betStore.danmaBetsMap.get(focusedNumber.value.toString())?.toString() || ''
 })
 
 const focusNumber = (number?: number) => {
@@ -56,10 +56,10 @@ const focusNumber = (number?: number) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedNumber.value !== undefined) {
-    betStore.updateBetsMap(focusedNumber.value.toString(), Number(value))
+    betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
   } else {
     gameStore.sortedSelectedNumbers.forEach((number) =>
-      betStore.updateBetsMap(number.toString(), Number(value)),
+      betStore.updateDanmaBetsMap(number.toString(), Number(value)),
     )
   }
 }
@@ -70,7 +70,7 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  betStore.clearBetsMap()
+  betStore.clearDanmaBetsMap()
   selfPlayStore.updateTewei3BetAmount(0)
   numpadRef.value?.clear()
   focusNumber()

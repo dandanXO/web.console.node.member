@@ -58,7 +58,7 @@ const focusedSymbol = ref<string>()
 const focusedValue = computed(() => {
   if (temaNavId.value === TemaNavId.numbers) {
     if (focusedNumber.value === undefined) return ''
-    return betStore.betsMap.get(focusedNumber.value.toString())?.toString() || ''
+    return betStore.danmaBetsMap.get(focusedNumber.value.toString())?.toString() || ''
   } else {
     if (focusedSymbol.value === undefined) return ''
     return betStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
@@ -76,10 +76,10 @@ const focusSymbol = (symbol?: string) => {
 const handleBetNumpadUpdate = (value: string) => {
   if (temaNavId.value === TemaNavId.numbers) {
     if (focusedNumber.value !== undefined) {
-      betStore.updateBetsMap(focusedNumber.value.toString(), Number(value))
+      betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
     } else {
       gameStore.sortedSelectedNumbers.forEach((number) =>
-        betStore.updateBetsMap(number.toString(), Number(value)),
+        betStore.updateDanmaBetsMap(number.toString(), Number(value)),
       )
     }
   } else {
@@ -105,7 +105,7 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   if (temaNavId.value === TemaNavId.numbers) {
-    betStore.clearBetsMap()
+    betStore.clearDanmaBetsMap()
     focusNumber()
   } else {
     betStore.clearShuangmianBetsMap()
@@ -257,7 +257,9 @@ watch(temaNavId, (newVal) => {
         : gameStore.selectedSymbolsSet.size
     "
     :amount="
-      temaNavId === TemaNavId.numbers ? betStore.totalBetsUnits : betStore.totalShuangmianBetsUnits
+      temaNavId === TemaNavId.numbers
+        ? betStore.totalDanmaBetsUnits
+        : betStore.totalShuangmianBetsUnits
     "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"

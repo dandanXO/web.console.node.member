@@ -83,11 +83,11 @@ const handleEnterKeydown = () => {
     validateEnterNumber(parseInt(expressEnterNumber.value)) &&
     expressEnterUnits.value
   ) {
-    const prevUnits = betStore.betsMap.get(expressEnterNumber.value) || 0
+    const prevUnits = betStore.danmaBetsMap.get(expressEnterNumber.value) || 0
 
     if (playStore.currentMainPlayId === 'TAIHAO') addSelectedNumbers([expressEnterNumber.value])
 
-    betStore.updateBetsMap(
+    betStore.updateDanmaBetsMap(
       expressEnterNumber.value,
       Number(prevUnits) + Number(expressEnterUnits.value),
     )
@@ -140,11 +140,11 @@ const handleAddUnitsButtonClick = () => {
   if (!expressAddUnits.value) return
 
   gameStore.selectedNumbersSet.forEach((num) => {
-    if (betStore.betsMap.has(num.toString())) {
-      const prevUnits = betStore.betsMap.get(num.toString()) || 0
-      betStore.updateBetsMap(num.toString(), prevUnits + expressAddUnits.value)
+    if (betStore.danmaBetsMap.has(num.toString())) {
+      const prevUnits = betStore.danmaBetsMap.get(num.toString()) || 0
+      betStore.updateDanmaBetsMap(num.toString(), prevUnits + expressAddUnits.value)
     } else {
-      betStore.updateBetsMap(num.toString(), expressAddUnits.value)
+      betStore.updateDanmaBetsMap(num.toString(), expressAddUnits.value)
     }
   })
 

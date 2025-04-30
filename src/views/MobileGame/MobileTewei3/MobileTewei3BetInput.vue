@@ -14,7 +14,7 @@ const betStore = useBetStore()
 const { rate } = useNumberRateObject(computed(() => props.number))
 
 const betUnits = computed(() => {
-  const v = betStore.betsMap.get(props.number.toString())
+  const v = betStore.danmaBetsMap.get(props.number.toString())
   return v !== 0 ? v : undefined
 })
 </script>

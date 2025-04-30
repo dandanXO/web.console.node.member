@@ -64,7 +64,7 @@ const currentColor = computed(() => {
 
 const focusedValue = computed(() => {
   if (focusedQiuseBetType.value === undefined) return ''
-  return betStore.betsMap.get(focusedQiuseBetType.value)?.toString() || ''
+  return betStore.danmaBetsMap.get(focusedQiuseBetType.value)?.toString() || ''
 })
 
 const selectedPickType = computed(() => {
@@ -84,7 +84,7 @@ const focusQiuse = (type?: string) => {
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedQiuseBetType.value !== undefined) {
     const [color, betType] = focusedQiuseBetType.value.split('-')
-    betStore.updateBetsMap(
+    betStore.updateDanmaBetsMap(
       getQiuseFullBetType({
         color: color as QiuseColors,
         type: betType as QiuseTypes,
@@ -93,7 +93,7 @@ const handleBetNumpadUpdate = (value: string) => {
     )
   } else {
     gameStore.qiuseSelectedBetTypesSet.forEach((type) =>
-      betStore.updateBetsMap(
+      betStore.updateDanmaBetsMap(
         getQiuseFullBetType({
           color: type.split('-')[0] as QiuseColors,
           type: type.split('-')[1] as QiuseTypes,
@@ -111,7 +111,7 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  betStore.clearBetsMap()
+  betStore.clearDanmaBetsMap()
   numpadRef.value?.clear()
   focusQiuse()
 }

@@ -46,7 +46,7 @@ const betStore = useBetStore()
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ betStore.totalBetsUnits }}</span>
+        <span class="font-bold text-main-400">{{ betStore.totalDanmaBetsUnits }}</span>
       </div>
     </div>
 

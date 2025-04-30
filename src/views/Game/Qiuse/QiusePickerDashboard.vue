@@ -35,7 +35,7 @@ const playStore = usePlayStore()
 const { currentGameId } = storeToRefs(gameStore)
 
 const handleClearQiuseBets = () => {
-  betStore.clearBetsMap()
+  betStore.clearDanmaBetsMap()
 }
 
 const handleTestBet = () => {
