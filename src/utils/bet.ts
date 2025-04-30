@@ -1,0 +1,176 @@
+import BigNumber from 'bignumber.js'
+
+import { QiuseTypes, type Slip, type MainPlayType } from '@/types'
+import { padLeadingZero } from '@/utils/numbers'
+import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
+
+export const generateQuancheTemaZhengmaSlips = ({
+  isOddsMode,
+  playId,
+  serial,
+  betsMap,
+}: {
+  isOddsMode: boolean
+  playId: MainPlayType
+  serial: string
+  betsMap: Map<string, number>
+}): Slip[] => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (betsMap?.size === 0) return slips
+
+    betsMap.forEach((unit, number) => {
+      if (BigNumber(unit).gt(0)) {
+        const slipBaseData = {
+          number: padLeadingZero(number, 2),
+          amount: String(unit),
+        }
+
+        let slipData
+        if (playId === 'ZHENGMA') {
+          slipData = {
+            ...slipBaseData,
+            serial,
+          }
+        } else {
+          slipData = slipBaseData
+        }
+
+        slips.push({ data: slipData })
+      }
+    })
+  } else {
+    if (betsMap?.size === 0) return slips
+
+    betsMap.forEach((unit, number) => {
+      if (BigNumber(unit).gt(0)) {
+        const slipBaseData = {
+          number: padLeadingZero(number, 2),
+          unit: String(unit),
+        }
+
+        const slipData =
+          playId === 'ZHENGMA'
+            ? {
+                ...slipBaseData,
+                serial,
+              }
+            : slipBaseData
+
+        slips.push({ data: slipData })
+      }
+    })
+  }
+
+  return slips
+}
+
+export const generateQiuseSlips = ({
+  isOddsMode,
+  serial = 0,
+  betsMap,
+}: {
+  isOddsMode: boolean
+  serial: number
+  betsMap: Map<string, number>
+}) => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (betsMap.size === 0) return slips
+
+    betsMap.forEach((unit, betTypeKey) => {
+      if (!BigNumber(unit).gt(0)) return
+
+      const [color, betType] = betTypeKey.split('-')
+      const baseSymbol = color.toUpperCase()[0]
+      const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
+      const symbol = `${baseSymbol}${suffix}`
+
+      slips.push({
+        data: {
+          serial: serial === 0 ? 'special_1' : `general_${serial}`,
+          amount: unit.toString(),
+          symbol,
+        },
+      })
+    })
+  } else {
+    // TODO: 成本盤 slips
+  }
+
+  return slips
+}
+
+export const generateShuangmianSlips = ({
+  isOddsMode,
+  playId,
+  serial,
+  betsMap,
+}: {
+  isOddsMode: boolean
+  playId: MainPlayType
+  serial: string
+  betsMap: Map<string, number>
+}) => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (betsMap.size === 0) return slips
+
+    betsMap.forEach((unit, symbol) => {
+      if (BigNumber(unit).gt(0)) {
+        const slipBaseData = {
+          symbol,
+          amount: String(unit),
+        }
+
+        const slipData =
+          playId === 'ZHENGMA'
+            ? {
+                ...slipBaseData,
+                serial,
+              }
+            : slipBaseData
+
+        slips.push({
+          data: slipData,
+        })
+      }
+    })
+  } else {
+    // TODO: 成本盤 slips
+  }
+
+  return slips
+}
+
+export const generateTaihaoTewei3Slips = ({
+  isOddsMode,
+  betsMap,
+}: {
+  isOddsMode: boolean
+  betsMap: Map<string, number>
+}) => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (betsMap.size === 0) return slips
+
+    betsMap.forEach((unit, number) => {
+      if (BigNumber(unit).gt(0)) {
+        slips.push({
+          data: {
+            amount: String(unit),
+            symbol: padLeadingZero(number, 2),
+          },
+        })
+      }
+    })
+  } else {
+    // TODO: 成本盤 slips
+  }
+
+  return slips
+}
