@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { ref, onMounted } from 'vue'
 import { useToast } from 'vue-toastification'
 
-import { useBetStore, useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, useSocketStore, useTaihaoPlayStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -19,6 +19,7 @@ const { isComponentActive } = useIsComponentActive()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
+const selfPlayStore = useTaihaoPlayStore()
 
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
@@ -26,7 +27,7 @@ const showConfirmLoading = ref(false)
 
 const handleClearNumberPickers = () => {
   betStore.clearBetsMap()
-  gameStore.taihaoBetAmount = 0
+  selfPlayStore.updateTaihaoBetAmount(0)
 }
 
 const handleTestConfirmBet = () => {

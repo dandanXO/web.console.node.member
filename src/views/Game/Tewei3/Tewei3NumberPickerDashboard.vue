@@ -2,7 +2,7 @@
 import { ref, watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import { useAuthStore, useGameStore, usePlayStore } from '@/stores'
+import { useAuthStore, useGameStore, usePlayStore, useTewei3PlayStore } from '@/stores'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import { padLeadingZero } from '@/utils/numbers'
@@ -12,6 +12,7 @@ import Tewei3NumberPickers from './Tewei3NumberPickers.vue'
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const selfPlayStore = useTewei3PlayStore()
 const { resetNumberPickers, postCurrentBetsToWs } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
@@ -37,7 +38,8 @@ watch(tabIndex, (newTabIndex) => {
 })
 
 onBeforeUnmount(() => {
-  resetNumberPickers()
+  resetNumberPickers() // TODO: clear from bet store
+  selfPlayStore.updateTewei3BetAmount(0)
 })
 </script>
 <template>

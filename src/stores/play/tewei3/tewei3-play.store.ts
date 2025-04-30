@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
 
 import { useAuthStore, usePlayStore } from '@/stores'
@@ -7,6 +7,12 @@ import { type PlayControlRenderOption, type TaihaoStepPlayData } from '@/types'
 export const useTewei3PlayStore = defineStore('tewei3-play', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+
+  const tewei3BetAmount = ref(0)
+
+  const updateTewei3BetAmount = (num: number) => {
+    tewei3BetAmount.value = num
+  }
 
   const playStepMap = computed(() => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
@@ -36,6 +42,8 @@ export const useTewei3PlayStore = defineStore('tewei3-play', () => {
   })
 
   return {
+    tewei3BetAmount: readonly(tewei3BetAmount),
+    updateTewei3BetAmount,
     playStepMap,
   }
 })

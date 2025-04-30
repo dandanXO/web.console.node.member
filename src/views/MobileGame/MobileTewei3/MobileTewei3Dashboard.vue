@@ -6,7 +6,7 @@ import { useToast } from 'vue-toastification'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { ErrorCode, type Order, type SocketResponseData } from '@/types'
-import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import { useGameStore, usePlayStore, useSocketStore, useTewei3PlayStore } from '@/stores'
 import { useIsComponentActive } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
@@ -23,6 +23,7 @@ const { t } = useI18n()
 const toast = useToast()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const selfPlayStore = useTewei3PlayStore()
 const socketStore = useSocketStore()
 const { isComponentActive } = useIsComponentActive()
 
@@ -69,6 +70,7 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   gameStore.resetNumberPickers()
+  selfPlayStore.updateTewei3BetAmount(0)
   numpadRef.value?.clear()
   focusNumber()
 }

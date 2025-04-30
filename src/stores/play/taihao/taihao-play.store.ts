@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, readonly, ref } from 'vue'
 import { defineStore } from 'pinia'
 
 import { useAuthStore, usePlayStore } from '@/stores'
@@ -7,6 +7,12 @@ import { type PlayControlRenderOption, type TaihaoStepPlayData } from '@/types'
 export const useTaihaoPlayStore = defineStore('taihao-play', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+
+  const taihaoBetAmount = ref(0)
+
+  const updateTaihaoBetAmount = (num: number) => {
+    taihaoBetAmount.value = num
+  }
 
   const playStepMap = computed(() => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
@@ -36,6 +42,8 @@ export const useTaihaoPlayStore = defineStore('taihao-play', () => {
   })
 
   return {
+    taihaoBetAmount: readonly(taihaoBetAmount),
+    updateTaihaoBetAmount,
     playStepMap,
   }
 })

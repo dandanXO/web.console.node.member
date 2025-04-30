@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia'
 import { onBeforeUnmount } from 'vue'
 
-import { useAuthStore, useBetStore, useGameStore, usePlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTaihaoPlayStore } from '@/stores'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
 import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
@@ -10,12 +10,14 @@ import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
 const authStore = useAuthStore()
 const playStore = usePlayStore()
 const betStore = useBetStore()
+const selfPlayStore = useTaihaoPlayStore()
 const gameStore = useGameStore()
 const { postCurrentBetsToWs } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
 const handleClearNumberPickers = () => {
   betStore.clearBetsMap()
+  selfPlayStore.updateTaihaoBetAmount(0)
 }
 
 const handleTestConfirmBet = () => {
@@ -24,6 +26,7 @@ const handleTestConfirmBet = () => {
 
 onBeforeUnmount(() => {
   betStore.clearBetsMap()
+  selfPlayStore.updateTaihaoBetAmount(0)
 })
 </script>
 <template>
