@@ -133,9 +133,6 @@ export const useGameStore = defineStore('game', () => {
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
 
-  // 下注明細: 用以呼叫"送出注單 API" 的 raw data object
-  const betsMap = ref(new Map<number, number>())
-
   // TODO: move to bet store
   // 生肖下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const shengxiaoBetsMap = ref(new Map<string, number>())
@@ -779,28 +776,7 @@ export const useGameStore = defineStore('game', () => {
         }
       })
     } else {
-      if (betsMap.value.size === 0) return slips
-
-      betsMap.value.forEach((unit, number) => {
-        if (BigNumber(unit).gt(0)) {
-          const slipBaseData = {
-            number: padLeadingZero(number, 2),
-            unit: String(unit),
-          }
-
-          const slipData =
-            playId === 'ZHENGMA'
-              ? {
-                  ...slipBaseData,
-                  serial,
-                }
-              : slipBaseData
-
-          slips.push({
-            data: slipData,
-          })
-        }
-      })
+      // TODO: 成本盤
     }
 
     return slips
@@ -1233,15 +1209,11 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedSymbols()
   }
 
-  const deleteBet = (betNumber: number) => {
-    betsMap.value.delete(betNumber)
-  }
-
   const clearBets = () => {
     if (authStore.isOddsMode) {
       resetNumberPickers()
     } else {
-      betsMap.value.clear()
+      // TODO: reset 成本盤選號/下注狀態
     }
   }
 
@@ -1280,7 +1252,6 @@ export const useGameStore = defineStore('game', () => {
   }
 
   return {
-    betsMap,
     shengxiaoBetsMap,
     testBetErrors,
     qiuseTestBetErrors,
@@ -1349,7 +1320,6 @@ export const useGameStore = defineStore('game', () => {
     addSelectedNumbers,
     resetNumberPickers,
     resetSymbolPickers,
-    deleteBet,
     clearBets,
     updateShengxiaoBet,
     incrementShengxiaoBet,

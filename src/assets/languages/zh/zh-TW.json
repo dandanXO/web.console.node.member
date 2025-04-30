@@ -301,8 +301,7 @@
     "minBet": "單筆下限",
     "clear": "清除",
     "number": "號碼",
-    "unit": "車",
-    "deleteBet": "刪單"
+    "unit": "車"
   },
   "numberPickerDashboard": {
     "regularBet": "一般下注",
