@@ -109,10 +109,6 @@ export const useGameStore = defineStore('game', () => {
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
 
-  // TODO: move to bet store
-  // 生肖下注明細: 用以呼叫"送出注單 API" 的 raw data object
-  const shengxiaoBetsMap = ref(new Map<string, number>())
-
   const currentGameId = ref()
   const currentGameSetting = ref<GameSetting | undefined>()
   const currentGameNumbersCount = computed<number>(() => {
@@ -159,14 +155,6 @@ export const useGameStore = defineStore('game', () => {
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
-
-  // TODO: put to bet store
-  const shengxiaoPickerTotalBetUnits = computed(() => {
-    return Array.from(shengxiaoBetsMap.value.values()).reduce(
-      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
-      '0',
-    )
-  })
 
   /**
    * TODO: ORDER RELATED (SL-881)
@@ -1246,6 +1234,18 @@ export const useGameStore = defineStore('game', () => {
       // TODO: reset 成本盤選號/下注狀態
     }
   }
+
+  // TODO: move to bet store
+  // 生肖下注明細: 用以呼叫"送出注單 API" 的 raw data object
+  const shengxiaoBetsMap = ref(new Map<string, number>())
+
+  // TODO: put to bet store
+  const shengxiaoPickerTotalBetUnits = computed(() => {
+    return Array.from(shengxiaoBetsMap.value.values()).reduce(
+      (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
+      '0',
+    )
+  })
 
   // TODO: put into bet store
   const updateShengxiaoBet = ({
