@@ -1,4 +1,13 @@
-import type { SpanStatus } from './span'
+export enum OrderStatus {
+  // 系統作廢 = 0 // TODO: 尚待Sean確認是否會有此狀態
+  CREATED = 1,
+  CANCELED_BY_MEMBER = 2,
+  CANCELED_BY_AGENTX = 3,
+  CANCELED_BY_OPERATOR = 4,
+  CANCELED_BY_PROVIDER = 5,
+  REDEEMED = 6,
+  BACKUPED = 7,
+}
 
 export interface Slip {
   id?: string
@@ -66,7 +75,7 @@ export interface Order<D = string> {
     id: string
     code: string
   }
-  status?: SpanStatus
+  status?: OrderStatus
   /** 注單總筆數 */
   slips_total?: number
 }

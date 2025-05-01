@@ -10,11 +10,7 @@ import {
   type SocketResponseData,
   type MainPlayType,
   type GameTypeId,
-  type Slip,
   type Order,
-  type OrderDataType,
-  type GameOrderTotalSummary,
-  type SpanStatus,
   type QiuseColors,
   type SpanInfo,
   type XingpengBetCountType,
@@ -155,14 +151,6 @@ export const useGameStore = defineStore('game', () => {
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
-
-  /**
-   * TODO: ORDER RELATED (SL-881)
-   */
-  // 遊戲下注明細
-  const gameOrders = ref<Order<OrderDataType>[]>()
-  const gameOrderTotalSummary = ref<GameOrderTotalSummary>()
-  const gameOrderPageInfo = ref<PageInfo>()
 
   /**
    * TODO: RESULT RELATED (SL-882)
@@ -394,23 +382,6 @@ export const useGameStore = defineStore('game', () => {
       resetSymbolPickers()
     },
   )
-
-  /**
-   * TODO: ORDER RELATED (SL-881)
-   */
-  const updateGameOrders = ({
-    orders,
-    summary,
-    pageInfo,
-  }: {
-    orders: Order<OrderDataType>[]
-    summary: GameOrderTotalSummary
-    pageInfo: PageInfo
-  }) => {
-    gameOrders.value = orders
-    gameOrderTotalSummary.value = summary
-    gameOrderPageInfo.value = pageInfo
-  }
 
   /**
    * TODO: RESULT RELATED (SL-882)
@@ -678,34 +649,6 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const bindEvents = () => {
-    /**
-     * TODO: ORDER RELATED (SL-881)
-     */
-    // WS: 01.03
-    socketStore.on(
-      'RSP.GET.user.orders',
-      (
-        data: SocketResponseData<{
-          orders: Order<{
-            game_id: string
-            play_id: string
-            span_id: string
-            slips: { data: Slip[] }
-          }>[]
-          total: GameOrderTotalSummary
-          page: PageInfo
-        }>,
-      ) => {
-        if (data.err === ErrorCode.success) {
-          updateGameOrders({
-            orders: data.msg.orders,
-            summary: data.msg.total,
-            pageInfo: data.msg.page,
-          })
-        }
-      },
-    )
-
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameSetting[] }>) => {
       if (data.err === ErrorCode.success) {
@@ -1132,44 +1075,6 @@ export const useGameStore = defineStore('game', () => {
   }
 
   /**
-   * TODO: ORDER RELATED (SL-881)
-   */
-  const getOrdersFromWs = ({
-    page = 1,
-    size = 1002,
-    status,
-    gameId,
-    spanId,
-  }: {
-    page?: number
-    size?: number
-    status?: SpanStatus
-    gameId?: GameTypeId
-    spanId?: string
-  }) => {
-    // WS: 01.03
-    socketStore.emit({
-      action: 'REQ.GET.user.orders',
-      data: {
-        route: {
-          user_id: 'me',
-        },
-        query: {
-          game_id: gameId,
-          span_id: spanId,
-          page,
-          size,
-          status,
-          claimed_at: '',
-          created_at: '',
-          fields:
-            'game|span|slips|refund_amount|reward_amount|rebate_amount|remain_amount|expect_reward_amount_1|expect_reward_amount_2',
-        },
-      },
-    })
-  }
-
-  /**
    * TODO: RESULT RELATED (SL-882)
    */
   const getGameResultsFromWs = ({
@@ -1289,10 +1194,7 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     shengxiaoPickerTotalBetUnits,
-    gameOrders,
-    gameOrderPageInfo,
     gameResults,
-    gameOrderTotalSummary,
     gameResultPageInfo,
     availableGames,
     selectedNumbersSet,
@@ -1335,7 +1237,6 @@ export const useGameStore = defineStore('game', () => {
     postCurrentXingpengBetsToWs,
     postCurrentTiandipengBetsToWs,
     postCurrentDuoxuanBetsToWs,
-    getOrdersFromWs,
     getGameResultsFromWs,
     hasSelectedNumbers,
     isSameSelectedNumbers,
