@@ -7,7 +7,7 @@ import {
   type Order,
   type OrderDataType,
   type SocketResponseData,
-  type PageInfo,
+  type Pagination,
   type GameOrderTotalSummary,
   type Slip,
   type GameTypeId,
@@ -19,7 +19,7 @@ export const useOrderStore = defineStore('order', () => {
 
   const gameOrders = ref<Order<OrderDataType>[]>()
   const gameOrderTotalSummary = ref<GameOrderTotalSummary>()
-  const gameOrderPageInfo = ref<PageInfo>()
+  const gameOrderPageInfo = ref<Pagination>()
 
   const updateGameOrders = ({
     orders,
@@ -28,7 +28,7 @@ export const useOrderStore = defineStore('order', () => {
   }: {
     orders: Order<OrderDataType>[]
     summary: GameOrderTotalSummary
-    pageInfo: PageInfo
+    pageInfo: Pagination
   }) => {
     gameOrders.value = orders
     gameOrderTotalSummary.value = summary
@@ -83,7 +83,7 @@ export const useOrderStore = defineStore('order', () => {
             slips: { data: Slip[] }
           }>[]
           total: GameOrderTotalSummary
-          page: PageInfo
+          page: Pagination
         }>,
       ) => {
         if (data.err === ErrorCode.success) {

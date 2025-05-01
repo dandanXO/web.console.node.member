@@ -22,7 +22,7 @@ import {
   type DuoxuanReqSlip,
   type DuoxuanBetReqMsg,
   type TiandipengBetCountType,
-  type PageInfo,
+  type Pagination,
   type ShengxiaoShuangmianPlayType,
   type ShengxiaoTemaPlayType,
   type ZodiacType,
@@ -157,7 +157,7 @@ export const useGameStore = defineStore('game', () => {
    */
   // 遊戲開獎結果
   const gameResults = ref<GameResult[]>([])
-  const gameResultPageInfo = ref<PageInfo>()
+  const gameResultPageInfo = ref<Pagination>()
 
   /**
    * TODO: SELECTION RELATED, put to self custody play store
@@ -391,7 +391,7 @@ export const useGameStore = defineStore('game', () => {
     pageInfo,
   }: {
     results: GameResult[]
-    pageInfo: PageInfo
+    pageInfo: Pagination
   }) => {
     gameResults.value = results.map((data) => {
       return {
@@ -684,7 +684,7 @@ export const useGameStore = defineStore('game', () => {
     // WS: 03.01
     socketStore.on(
       'RSP.GET.game.spans',
-      (data: SocketResponseData<{ spans: GameResult[]; page: PageInfo }>) => {
+      (data: SocketResponseData<{ spans: GameResult[]; page: Pagination }>) => {
         if (data.err === ErrorCode.success) {
           updateGameResults({
             results: data.msg.spans,

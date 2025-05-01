@@ -33,7 +33,7 @@ export interface PlayControlSetOption {
   linked: boolean
 }
 
-export interface PageInfo {
+export interface Pagination {
   index: number
   size: number
   total: number
