@@ -5,7 +5,7 @@ import { useToast } from 'vue-toastification'
 
 import { type SocketResponseData, type Order, type DetailPlayType, ErrorCode } from '@/types'
 import { useBetStore, usePlayStore, useQuancheTemaZhengmaPlayStore, useSocketStore } from '@/stores'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -18,6 +18,8 @@ import BetErrorModal from '../BetErrorModal.vue'
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
+
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const betStore = useBetStore()
 const playStore = usePlayStore()
@@ -59,14 +61,18 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         betErrorModal.value?.showModal()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betConfirmModal.value?.close()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
 
       betStore.updateConfirmBetLoading(false)

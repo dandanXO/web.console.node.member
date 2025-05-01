@@ -14,7 +14,7 @@ import {
   useSocketStore,
   useTaihaoPlayStore,
 } from '@/stores'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
@@ -27,12 +27,14 @@ import MobileTaihaoBetInput from './MobileTaihaoBetInput.vue'
 
 const { t } = useI18n()
 const toast = useToast()
+const { showErrorToast } = useFallbackToast()
+const { isComponentActive } = useIsComponentActive()
+
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useTaihaoPlayStore()
 const betStore = useBetStore()
-const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
@@ -88,12 +90,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -139,7 +135,12 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         showBetErrorModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -149,7 +150,12 @@ const bindEvents = () => {
         gameStore.clearSelectedNumbers()
         closeConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     }
   })

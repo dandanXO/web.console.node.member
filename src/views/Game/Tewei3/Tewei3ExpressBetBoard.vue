@@ -7,7 +7,7 @@ import { useBetStore, useGameStore, useSocketStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { padLeadingZero } from '@/utils/numbers'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
 import BetConfirmModal from '../BetConfirmModal.vue'
 import BetErrorModal from '../BetErrorModal.vue'
@@ -16,6 +16,8 @@ import Tewei3BetAmountInput from './Tewei3BetAmountInput.vue'
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
+
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
@@ -50,14 +52,18 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         betErrorModal.value?.showModal()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betConfirmModal.value?.close()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
 
       betStore.updateConfirmBetLoading(false)

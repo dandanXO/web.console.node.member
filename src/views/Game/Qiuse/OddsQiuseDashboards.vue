@@ -5,7 +5,7 @@ import { useToast } from 'vue-toastification'
 
 import { useSocketStore, useQiusePlayStore, useBetStore } from '@/stores'
 import { type SocketResponseData, ErrorCode, type Order } from '@/types'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import QiusePickerDashboard from './QiusePickerDashboard.vue'
 import QiuseCategoryBoard from './QiuseCategoryBoard.vue'
@@ -14,6 +14,8 @@ import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
 
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
+
 const socketStore = useSocketStore()
 const toast = useToast()
 const selfPlayStore = useQiusePlayStore()
@@ -32,14 +34,18 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         betErrorModal.value?.showModal()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betConfirmModal.value?.close()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
       betStore.updateConfirmBetLoading(false)
     }

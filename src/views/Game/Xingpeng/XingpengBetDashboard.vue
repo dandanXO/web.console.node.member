@@ -13,7 +13,7 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
 import XingpengBetResultModal from './XingpengBetResultModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
@@ -24,6 +24,8 @@ const betResultModalRef = ref<InstanceType<typeof XingpengBetResultModal> | null
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
+
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betReqMsg = ref<XingpengBetReqMsg>()
@@ -85,7 +87,9 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
@@ -93,7 +97,9 @@ const bindEvents = () => {
         betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
       showConfirmLoading.value = false
     }

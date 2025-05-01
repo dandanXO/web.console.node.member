@@ -13,7 +13,7 @@ import {
   useSocketStore,
   useTewei3PlayStore,
 } from '@/stores'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
@@ -27,12 +27,14 @@ import MobileTewei3BetInput from './MobileTewei3BetInput.vue'
 
 const { t } = useI18n()
 const toast = useToast()
+const { showErrorToast } = useFallbackToast()
+const { isComponentActive } = useIsComponentActive()
+
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useTewei3PlayStore()
 const betStore = useBetStore()
 const socketStore = useSocketStore()
-const { isComponentActive } = useIsComponentActive()
 
 const linePanelExpanded = ref(false)
 const selectedTewei3Line = ref(0)
@@ -91,12 +93,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -141,7 +137,12 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         showBetErrorModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -151,7 +152,12 @@ const bindEvents = () => {
         gameStore.clearSelectedNumbers()
         closeConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     }
   })

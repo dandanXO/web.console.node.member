@@ -13,7 +13,7 @@ import {
   useSocketStore,
   useBetStore,
 } from '@/stores'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
@@ -27,6 +27,9 @@ import BetErrorModal from '../BetErrorModal.vue'
 
 const toast = useToast()
 const { t } = useI18n()
+const { showErrorToast } = useFallbackToast()
+const { isComponentActive } = useIsComponentActive()
+
 const socketStore = useSocketStore()
 const authStore = useAuthStore()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
@@ -34,7 +37,6 @@ const playStore = usePlayStore()
 const betStore = useBetStore()
 const gameStore = useGameStore()
 const { currentGameId } = storeToRefs(gameStore)
-const { isComponentActive } = useIsComponentActive()
 
 const tabIndex = ref(0)
 const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
@@ -83,14 +85,18 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         betErrorModal.value?.showModal()
       } else {
-        toast.error(t('numberPickerDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('numberPickerDashboard.betSuccess'))
         betConfirmModal.value?.close()
       } else {
-        toast.error(t('numberPickerDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
 
       betStore.updateConfirmBetLoading(false)

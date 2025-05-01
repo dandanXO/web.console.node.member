@@ -14,7 +14,7 @@ import { useDuoxuanPlayStore, useGameStore, usePlayStore, useSocketStore } from 
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
@@ -26,6 +26,7 @@ import MobileDuoxuanFuxuanNumberPickers from './MobileDuoxuanFuxuanNumberPickers
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const toast = useToast()
+const { showErrorToast } = useFallbackToast()
 
 const socketStore = useSocketStore()
 const selfPlayStore = useDuoxuanPlayStore()
@@ -112,12 +113,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const confirmBetResultModal = () => {
   showConfirmLoading.value = true
   gameStore.postCurrentDuoxuanBetsToWs()
@@ -141,7 +136,12 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -151,7 +151,12 @@ const bindEvents = () => {
         toggleBetBottomModal(false)
         gameStore.resetNumberPickers({ isMobile: true })
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
       showConfirmLoading.value = false
     }

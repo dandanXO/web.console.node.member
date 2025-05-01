@@ -13,7 +13,7 @@ import {
 import { useGameStore, usePlayStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
@@ -24,15 +24,14 @@ import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue
 import MobileTiandipengBetResultModal from '../MobileTiandipengBetResultModal.vue'
 
 const { t } = useI18n()
-
+const { showErrorToast } = useFallbackToast()
 const toast = useToast()
+const { isComponentActive } = useIsComponentActive()
 
 const socketStore = useSocketStore()
 const selfPlayStore = useTiandipengPlayStore()
 const playStore = usePlayStore()
 const gameStore = useGameStore()
-
-const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -148,12 +147,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomModalOpen.value = false
   betResultModalRef.value?.showModal()
@@ -187,7 +180,12 @@ const bindEvents = () => {
         betResultModalRef.value?.addRspData(data)
         showBetConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -197,7 +195,12 @@ const bindEvents = () => {
         gameStore.resetNumberPickers()
         betResultModalRef.value?.close()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
       showConfirmLoading.value = false
     }

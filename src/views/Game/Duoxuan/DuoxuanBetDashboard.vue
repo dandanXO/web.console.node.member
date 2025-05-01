@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { ref, onMounted } from 'vue'
 
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { useGameStore, useSocketStore, useDuoxuanPlayStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
@@ -19,6 +19,7 @@ const betResultModalRef = ref<InstanceType<typeof DuoxuanBetResultModal> | null>
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
 
 const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
@@ -52,7 +53,9 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
@@ -60,7 +63,9 @@ const bindEvents = () => {
         betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
       showConfirmLoading.value = false
     }
