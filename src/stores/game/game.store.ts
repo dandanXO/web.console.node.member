@@ -17,12 +17,10 @@ import {
   type DetailPlayType,
   type XingpengReqOrder,
   type XingpengBetReqMsg,
-  type GameResult,
   type DuoxuanReqOrder,
   type DuoxuanReqSlip,
   type DuoxuanBetReqMsg,
   type TiandipengBetCountType,
-  type Pagination,
   type ShengxiaoShuangmianPlayType,
   type ShengxiaoTemaPlayType,
   type ZodiacType,
@@ -39,7 +37,6 @@ import {
 import {
   DEFAULT_NUMBERS_COUNT,
   DUOXUAN_MIN_NUMS,
-  DEFAULT_GAME_RESULT,
   gameTypeIdTitleMap,
   lianpengPlayIdMap,
   zhupengPlayIdMap,
@@ -153,13 +150,6 @@ export const useGameStore = defineStore('game', () => {
   const testBetConfirmTotalSlips = ref<number>()
 
   /**
-   * TODO: RESULT RELATED (SL-882)
-   */
-  // 遊戲開獎結果
-  const gameResults = ref<GameResult[]>([])
-  const gameResultPageInfo = ref<Pagination>()
-
-  /**
    * TODO: SELECTION RELATED, put to self custody play store
    */
   const qiuseSelectedBetTypesSet = ref(new Set<string>())
@@ -170,9 +160,6 @@ export const useGameStore = defineStore('game', () => {
   // TODO: put into self custody play store
   const currentShengxiaoTemaId = ref<ShengxiaoTemaPlayType>('ERXIAO')
 
-  /**
-   * TODO: SPAN RELATED (SL-883)
-   */
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
   /**
@@ -382,29 +369,6 @@ export const useGameStore = defineStore('game', () => {
       resetSymbolPickers()
     },
   )
-
-  /**
-   * TODO: RESULT RELATED (SL-882)
-   */
-  const updateGameResults = ({
-    results,
-    pageInfo,
-  }: {
-    results: GameResult[]
-    pageInfo: Pagination
-  }) => {
-    gameResults.value = results.map((data) => {
-      return {
-        ...data,
-        result: {
-          ...DEFAULT_GAME_RESULT,
-          ...data.result,
-        },
-      }
-    })
-
-    gameResultPageInfo.value = pageInfo
-  }
 
   /**
    * TODO: BET RELATED, move to bet store
@@ -676,23 +640,6 @@ export const useGameStore = defineStore('game', () => {
         updateCurrentGameSetting(data.msg.game)
       }
     })
-
-    /**
-     * TODO: SPAN RELATED (SL-883)
-     * TODO: handle 03.01 PUSH after backend's ready
-     */
-    // WS: 03.01
-    socketStore.on(
-      'RSP.GET.game.spans',
-      (data: SocketResponseData<{ spans: GameResult[]; page: Pagination }>) => {
-        if (data.err === ErrorCode.success) {
-          updateGameResults({
-            results: data.msg.spans,
-            pageInfo: data.msg.page,
-          })
-        }
-      },
-    )
 
     /**
      * TODO: BET RELATED, move to bet store
@@ -1074,33 +1021,6 @@ export const useGameStore = defineStore('game', () => {
     return reqMsg
   }
 
-  /**
-   * TODO: RESULT RELATED (SL-882)
-   */
-  const getGameResultsFromWs = ({
-    page = 1,
-    size = 20,
-    gameId,
-  }: {
-    page?: number
-    size?: number
-    gameId: GameTypeId
-  }) => {
-    // WS: 03.01
-    socketStore.emit({
-      action: 'REQ.GET.game.spans',
-      data: {
-        route: {
-          game_id: gameId,
-        },
-        query: {
-          page,
-          size,
-        },
-      },
-    })
-  }
-
   // TODO: put into self custody play store
   const clearQiuseSelectedBetTypes = () => {
     qiuseSelectedBetTypesSet.value.clear()
@@ -1194,8 +1114,6 @@ export const useGameStore = defineStore('game', () => {
     testBetConfirmTotalAmount,
     testBetConfirmTotalSlips,
     shengxiaoPickerTotalBetUnits,
-    gameResults,
-    gameResultPageInfo,
     availableGames,
     selectedNumbersSet,
     selectedSymbolsSet,
@@ -1237,7 +1155,6 @@ export const useGameStore = defineStore('game', () => {
     postCurrentXingpengBetsToWs,
     postCurrentTiandipengBetsToWs,
     postCurrentDuoxuanBetsToWs,
-    getGameResultsFromWs,
     hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,

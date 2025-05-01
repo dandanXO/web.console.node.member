@@ -2,11 +2,12 @@
 import { watch, toRef } from 'vue'
 import dayjs from 'dayjs'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useSpanStore } from '@/stores'
 import { useGameResults } from '@/composables/useGameResults'
 import MobileGameResultBall from './MobileGameResultBall.vue'
 
 const gameStore = useGameStore()
+const spanStore = useSpanStore()
 
 const gameFilterIdRef = toRef(gameStore, 'currentGameId')
 const { formattedGameResults, getMobileEvenSmallClass, getGameResultColumnHeaders } =
@@ -15,7 +16,7 @@ const { formattedGameResults, getMobileEvenSmallClass, getGameResultColumnHeader
 watch(
   () => gameStore.currentGameId,
   (newVal) => {
-    gameStore.getGameResultsFromWs({
+    spanStore.getGameResultsFromWs({
       gameId: newVal,
     })
   },

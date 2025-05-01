@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, watch, toRef } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useSpanStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameResults } from '@/composables/useGameResults'
 import {
@@ -13,6 +13,7 @@ import {
 } from '@/utils/game'
 
 const gameStore = useGameStore()
+const spanStore = useSpanStore()
 const gameFilterIdRef = toRef(() => gameStore.currentGameId)
 const { formattedGameResults, getEvenSmallClass } = useGameResults(gameFilterIdRef)
 
@@ -103,7 +104,7 @@ const fetchGameResults = () => {
   const gameId = gameStore.currentGameId
   if (!gameId) return
 
-  gameStore.getGameResultsFromWs({ gameId })
+  spanStore.getGameResultsFromWs({ gameId })
 }
 
 watch(
