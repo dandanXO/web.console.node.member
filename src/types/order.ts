@@ -1,12 +1,12 @@
 export enum OrderStatus {
-  // 系統作廢 = 0 // TODO: 尚待Sean確認是否會有此狀態
-  CREATED = 1,
-  CANCELED_BY_MEMBER = 2,
-  CANCELED_BY_AGENTX = 3,
-  CANCELED_BY_OPERATOR = 4,
-  CANCELED_BY_PROVIDER = 5,
-  REDEEMED = 6,
-  BACKUPED = 7,
+  DELETED = 0, // 系統作廢
+  CREATED = 1, // 未兌獎
+  CANCELED_BY_MEMBER = 2, // 會員刪單
+  CANCELED_BY_AGENTX = 3, // 代理刪單
+  CANCELED_BY_OPERATOR = 4, // 營運商刪單
+  CANCELED_BY_PROVIDER = 5, // 系統商刪單
+  REDEEMED = 6, // 已兌獎
+  BACKUPED = 7, // 已歸檔
 }
 
 export interface Slip {
