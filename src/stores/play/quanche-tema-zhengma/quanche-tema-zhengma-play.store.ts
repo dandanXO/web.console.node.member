@@ -155,6 +155,7 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
   return {
     zhengmaBallIndex: readonly(zhengmaBallIndex),
     playStepMap,
+    shuangMianPlayStepMap,
     getShuangmianRewardRateObj,
     getShuangmianRetainRateObj,
     getShuangmianRateDisplay,
