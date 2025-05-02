@@ -158,6 +158,7 @@ export const ErrorMessages: { [key: string]: string } = {
   '101108': 'BET_FAILED_REASON_QUANCHE_PEIBIBAOPAI_REFUSED_BY_SYMBOL_NOT_MATCHED', // 下注相關異常：全車配比包牌：比例計算不符合
 
   '101200': 'BET_FAILED_REASON_QUANCHE_SHUANGMIAN', // 下注相關異常：全車雙面
+  '101205': 'BET_FAILED_REASON_QUANCHE_SHUANGMIAN_REFUSED_BY_SYMBOL_DISABLED', // 下注相關異常：全車雙面：項目已停用（封牌）
 
   '101300': 'BET_FAILED_REASON_QUANCHE_SHUANGMIANBAOPAI', // 下注相關異常：全車雙面包牌
 

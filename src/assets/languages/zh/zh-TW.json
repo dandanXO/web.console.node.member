@@ -911,7 +911,8 @@
     "SPAN_FAILED_REASON_CAN_NOT_BE_REDEEMED": "期別相關異常：無法兌獎",
     "SPAN_FAILED_REASON_CAN_NOT_BE_BACKUPED": "期別相關異常：無法備份",
     "BET_FAILED_REASON_PARENT_GAME_OPTION_NOT_EXIST": "下注相關異常：上層遊戲設定不存在",
-    "BET_FAILED_REASON_USER_WALLET_LOCK_EXPIRED": "下注相關異常：用戶錢包鎖定過期"
+    "BET_FAILED_REASON_USER_WALLET_LOCK_EXPIRED": "下注相關異常：用戶錢包鎖定過期",
+    "BET_FAILED_REASON_QUANCHE_SHUANGMIAN_REFUSED_BY_SYMBOL_DISABLED": "下注相關異常：全車雙面：項目已停用（封牌）"
   },
   "reconnectModal": {
     "title": "斷線提示",
