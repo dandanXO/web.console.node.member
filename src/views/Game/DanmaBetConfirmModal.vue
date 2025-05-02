@@ -1,20 +1,24 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useBetStore, useGameStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
+import { isShuangmianPlayType, isTaihaoTewei3 } from '@/utils/play'
+import type { DetailPlayType } from '@/types/play'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
+  showConfirmLoading?: boolean
   onConfirm: () => void
   onCancel: () => void
 }
 
 defineProps<Props>()
 
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
+const playStore = usePlayStore()
 const betStore = useBetStore()
-
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const showModal = () => {
@@ -31,6 +35,7 @@ defineExpose({ showModal, close })
   <BaseModal
     ref="modal"
     :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
+    :show-confirm-loading="showConfirmLoading"
     show-close-button
     @onConfirmModal="onConfirm"
     @onCloseModal="onCancel"
@@ -55,23 +60,32 @@ defineExpose({ showModal, close })
       class="mb-[15px] mt-[30px] flex flex-col"
     >
       <div class="text-txt-card-title text-[14px] font-[700]">
-        {{ $t(`play.${slip.play_id}`) }} -
-        {{
-          slip.slipInfo[0].serial === 'special_1'
-            ? $t('qiuse.tema')
-            : $t('qiuse.nthBall', { number: slip.slipInfo[0].serial?.split('_')[1] })
-        }}
+        {{ $t(`play.${slip.play_id}`) }}
+
+        <span v-if="playStore.currentMainPlayId === 'ZHENGMA'">
+          - {{ $t('shuangmianDashboard.numberOfBall', { number: selfPlayStore.zhengmaBallIndex }) }}
+        </span>
       </div>
 
       <div class="grid w-full grid-cols-2 content-between items-center justify-between">
         <div
           v-for="info in slip.slipInfo"
-          :key="info.symbol"
+          :key="info.number || info.symbol"
           class="flex items-center gap-[5px] p-[5px]"
         >
-          <span class="text-[15px] font-[700] text-wave-blue">{{
-            $t(`qiuse.${info.symbol}`)
-          }}</span>
+          <span v-if="isTaihaoTewei3(slip.play_id)" class="text-[15px] font-[700] text-wave-blue">
+            {{ info.symbol }}
+          </span>
+          <span
+            v-else-if="isShuangmianPlayType(slip.play_id as DetailPlayType)"
+            class="text-[15px] font-[700] text-wave-blue"
+          >
+            {{ $t(`shuangmian.${info.symbol}`) }}
+          </span>
+          <span v-else-if="slip.play_id === 'QIUSE'">
+            {{ $t(`qiuse.${info.symbol}`) }}
+          </span>
+          <span v-else class="text-[15px] font-[700] text-wave-blue">{{ info.number }}</span>
           <span>@</span>
           <span class="text-[15px] font-[400] text-wave-red">{{
             toFixedWithoutTrailingZero(info.reward_rate, 2)

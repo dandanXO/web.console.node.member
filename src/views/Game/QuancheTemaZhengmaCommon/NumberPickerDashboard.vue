@@ -22,8 +22,8 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 
 import ExpressPicker from '../ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
-import BetConfirmModal from '../BetConfirmModal.vue'
-import BetErrorModal from '../BetErrorModal.vue'
+import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
+import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 
 const toast = useToast()
 const { t } = useI18n()
@@ -39,8 +39,8 @@ const gameStore = useGameStore()
 const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
-const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
   betStore.clearDanmaBetsMap()
@@ -163,13 +163,13 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <BetConfirmModal
+    <DanmaBetConfirmModal
       ref="betConfirmModal"
       :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />
 
-    <BetErrorModal ref="betErrorModal" />
+    <DanmaBetErrorModal ref="betErrorModal" />
   </div>
 </template>

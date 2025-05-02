@@ -9,8 +9,8 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { padLeadingZero } from '@/utils/numbers'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
-import BetConfirmModal from '../BetConfirmModal.vue'
-import BetErrorModal from '../BetErrorModal.vue'
+import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
+import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 import Tewei3BetAmountInput from './Tewei3BetAmountInput.vue'
 
 const toast = useToast()
@@ -22,8 +22,8 @@ const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
 
-const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
   gameStore.resetNumberPickers()
@@ -110,13 +110,13 @@ onMounted(() => {
       <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
     </div>
 
-    <BetConfirmModal
+    <DanmaBetConfirmModal
       ref="betConfirmModal"
       :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />
 
-    <BetErrorModal ref="betErrorModal" />
+    <DanmaBetErrorModal ref="betErrorModal" />
   </div>
 </template>

@@ -9,8 +9,8 @@ import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import QiusePickerDashboard from './QiusePickerDashboard.vue'
 import QiuseCategoryBoard from './QiuseCategoryBoard.vue'
-import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
-import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
+import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
+import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
@@ -21,8 +21,8 @@ const toast = useToast()
 const selfPlayStore = useQiusePlayStore()
 const betStore = useBetStore()
 
-const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
+const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 
 const bindEvents = () => {
   socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
@@ -85,12 +85,12 @@ const handleCancelBet = () => {
     <!-- Placeholder element, 用以補足 overflow: scroll padding-right 空間 -->
     <div class="after:content=[' '] divider h-full min-w-[15px]"></div>
 
-    <QiuseBetConfirmModal
+    <DanmaBetConfirmModal
       ref="betConfirmModal"
       :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />
-    <QiuseBetErrorModal ref="betErrorModal" />
+    <DanmaBetErrorModal ref="betErrorModal" />
   </div>
 </template>

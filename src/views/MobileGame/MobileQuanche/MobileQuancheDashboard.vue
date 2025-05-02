@@ -18,7 +18,7 @@ import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import { quancheShuangmianPickerItems } from '@/utils/constants'
 
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../MobileBetErrorModal.vue'
+import MobileBetErrorModal from '../MobileDanmaBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileQuancheNavbar from './MobileQuancheNavbar.vue'

@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import BaseModal from '@/components/BaseModal'
 import { useBetStore } from '@/stores'
 import { getErrorMessageKey } from '@/utils/error'
+import { isShuangmianPlayType } from '@/utils/play'
 
 const betStore = useBetStore()
 
@@ -51,18 +52,21 @@ defineExpose({
         }}
       </div>
 
-      <div v-if="(error.symbols?.length ?? 0) > 0" class="text-[14px]] flex items-center gap-[5px]">
-        <span class="font-[roboto] font-[400]">
-          {{ $t('qiuse.number') }}
-        </span>
-
-        <div
-          v-for="(errorInfo, index) in error.symbols"
-          :key="errorInfo.symbol"
-          class="font-[roboto] font-[500]"
-        >
-          {{ $t(`qiuse.${errorInfo.symbol}`) }}
-          {{ index < (error.symbols?.length ?? 0) - 1 ? '、' : '' }}
+      <div class="text-[14px]] flex items-center gap-[5px]">
+        {{ $t('shuangmianDashboard.ballNumber') }}
+        <div v-for="(item, idx) in error.numbers" :key="item.number" class="font-[500]">
+          {{ item.number }}
+          <span>{{ idx !== (error.numbers?.length ?? 0) - 1 ? ',' : '' }}</span>
+        </div>
+        <div v-for="(item, idx) in error.symbols" :key="item.symbol" class="font-[500]">
+          <template v-if="item.play_id === 'QIUSE'">
+            {{ $t(`qiuse.${item.symbol}`) }}
+            {{ idx < (error.symbols?.length ?? 0) - 1 ? '、' : '' }}
+          </template>
+          <template v-else>
+            {{ isShuangmianPlayType(item.play_id) ? $t(`shuangmian.${item.symbol}`) : item.symbol }}
+            <span>{{ idx !== (error.symbols?.length ?? 0) - 1 ? ',' : '' }}</span>
+          </template>
         </div>
       </div>
 

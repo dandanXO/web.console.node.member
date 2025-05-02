@@ -15,13 +15,13 @@ import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions/'
-import BetErrorModal from '../BetErrorModal.vue'
+import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
 import TiandipengBetAmountInput from './TiandipengBetAmountInput.vue'
 import TiandipengBetResultModal from './TiandipengBetResultModal.vue'
 
 const betResultModalRef = ref<InstanceType<typeof TiandipengBetResultModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 const betReqMsg = ref<XingpengBetReqMsg>()
 const showConfirmLoading = ref(false)
 
@@ -198,6 +198,6 @@ onMounted(() => {
       :on-cancel="handleCancelBet"
     />
 
-    <BetErrorModal ref="betErrorModal" />
+    <DanmaBetErrorModal ref="betErrorModal" />
   </div>
 </template>
