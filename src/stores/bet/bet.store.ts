@@ -1,6 +1,5 @@
 import { ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
-import BigNumber from 'bignumber.js'
 
 import {
   ErrorCode,
@@ -11,7 +10,6 @@ import {
   type SocketResponseData,
   type TestBetError,
   type TestBetConfirmSlip,
-  type TestBetConfirmSlipInfo,
 } from '@/types'
 import {
   useAuthStore,
@@ -27,9 +25,12 @@ import {
   generateShuangmianSlips,
   generateTaihaoTewei3Slips,
   generateDanmaTestBetErrors,
+  generateTestBetConfirmSlips,
+  getTestBetConfirmTotalAmount,
+  getTestBetConfirmTotalSlips,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { isPlayTypeWithSymbol, isTaihaoTewei3, isShuangmianPlayType } from '@/utils/play'
+import { isShuangmianPlayType } from '@/utils/play'
 
 import { useDanmaBets } from './useDanmaBets'
 import { useShuangmianBets } from './useShuangmianBets'
@@ -87,8 +88,8 @@ export const useBetStore = defineStore('bet', () => {
 
     switch (playStore.currentDetailPlayId) {
       case 'QUANCHE':
-      case 'TEMA':
-      case 'ZHENGMA': {
+      case 'ZHENGMA':
+      case 'TEMA': {
         slips = isShuangmian
           ? generateShuangmianSlips({
               isOddsMode: authStore.isOddsMode,
@@ -183,118 +184,40 @@ export const useBetStore = defineStore('bet', () => {
     isConfirmBetLoading.value = isLoading
   }
 
-  const getTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {
-    const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
-
-    orders.forEach((order) => {
-      const isOrderWithSymbol = isPlayTypeWithSymbol(order.play_id as DetailPlayType)
-
-      order.slips.forEach((slip) => {
-        if (!isOrderWithSymbol) {
-          if (
-            (!slip.data?.data?.number && !slip.data?.data?.symbol) ||
-            !slip.reward_rate ||
-            !slip.amount
-          ) {
-            return
-          }
-
-          const existingSlips = confirmMap.get(order.play_id || '') || []
-          confirmMap.set(order.play_id || '', [
-            ...existingSlips,
-            {
-              number: slip.data.data.number,
-              reward_rate: slip.reward_rate,
-              amount: slip.amount,
-              serial: slip.data.data.serial,
-              symbol: slip.data.data.symbol,
-              play_id: order.play_id,
-            },
-          ])
-        } else {
-          if (!slip.data?.data?.symbol || !slip.reward_rate || !slip.amount) return
-
-          const existingSlips = confirmMap.get(order.play_id || '') || []
-          confirmMap.set(order.play_id || '', [
-            ...existingSlips,
-            {
-              reward_rate: slip.reward_rate,
-              amount: slip.amount,
-              serial: slip.data.data.serial,
-              symbol: slip.data.data.symbol,
-              play_id: order.play_id,
-            },
-          ])
-        }
-      })
-    })
-
-    return Array.from(confirmMap.entries()).map(([play_id, slipInfo]) => {
-      const isSlipWithSymbol = isPlayTypeWithSymbol(play_id as DetailPlayType)
-      return {
-        play_id,
-        slipInfo: slipInfo.sort((a, b) => {
-          if (!isSlipWithSymbol) {
-            return a.number!.localeCompare(b.number!)
-          } else {
-            return isTaihaoTewei3(play_id)
-              ? a.symbol!.localeCompare(b.symbol!)
-              : (a.symbol?.length || 0) - (b.symbol?.length || 0)
-          }
-        }),
-      }
-    })
-  }
-
-  const getTestBetConfirmTotalAmount = (orders: Order[]): string => {
-    return orders.reduce(
-      (total, order) => new BigNumber(total).plus(order.amount || 0).toString(),
-      '0',
-    )
-  }
-
-  const getTestBetConfirmTotalSlips = (orders: Order[]): number => {
-    return orders.reduce((total, order) => total + order.slips.length, 0)
-  }
-
-  const handleTestBetResponseWithError = (playId: DetailPlayType, orders: Order[]) => {
-    switch (playId) {
-      case 'QUANCHE':
-      case 'ZHENGMA':
-      case 'TEMA':
-      case 'QIUSE':
-      case 'TAIHAO':
-      case 'TEWEI3': {
-        danmaTestBetErrors.value = generateDanmaTestBetErrors(playId, orders)
-        break
-      }
-    }
-  }
-
   const handleTestBetResponse = (
     playId: DetailPlayType,
     data: SocketResponseData<{ test: boolean; orders: Order[] }>,
   ) => {
     if (data.err === ErrorCode.success) {
-      testBetConfirmSlips.value = getTestBetConfirmSlips(data.msg.orders)
+      testBetConfirmSlips.value = generateTestBetConfirmSlips(data.msg.orders)
       testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(data.msg.orders)
       testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(data.msg.orders)
       return
     } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-      handleTestBetResponseWithError(playId, data.msg.orders)
+      switch (playId) {
+        case 'QUANCHE':
+        case 'ZHENGMA':
+        case 'TEMA':
+        case 'QIUSE':
+        case 'TAIHAO':
+        case 'TEWEI3': {
+          danmaTestBetErrors.value = generateDanmaTestBetErrors(playId, data.msg.orders)
+          break
+        }
+      }
     }
   }
 
-  // TODO: rename handleConfirmBetResponse
-  const handleRealBetResponse = (
+  const handleConfirmBetResponse = (
     playId: MainPlayType,
     data: SocketResponseData<{ test: boolean; orders: Order[] }>,
   ) => {
     if (data.err === ErrorCode.success) {
       switch (playId) {
         case 'QUANCHE':
+        case 'ZHENGMA':
         case 'TEMA':
-        case 'ZHENGMA': {
+        case 'QIUSE': {
           const isRspFromShuangmian = data.msg.orders.every((order) =>
             isShuangmianPlayType(order.play_id as DetailPlayType),
           )
@@ -304,10 +227,6 @@ export const useBetStore = defineStore('bet', () => {
             clearDanmaBetsMap()
           }
 
-          break
-        }
-        case 'QIUSE': {
-          clearDanmaBetsMap()
           break
         }
         default: {
@@ -327,7 +246,7 @@ export const useBetStore = defineStore('bet', () => {
         if (data.msg.test) {
           handleTestBetResponse(playStore.currentMainPlayId, data)
         } else {
-          handleRealBetResponse(playStore.currentMainPlayId, data)
+          handleConfirmBetResponse(playStore.currentMainPlayId, data)
         }
       },
     )
