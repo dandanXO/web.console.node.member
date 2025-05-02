@@ -1,6 +1,14 @@
 import BigNumber from 'bignumber.js'
 
-import { QiuseTypes, type Slip, type MainPlayType } from '@/types'
+import {
+  QiuseTypes,
+  type Slip,
+  type MainPlayType,
+  type Order,
+  type TestBetError,
+  type TestBetErrorItem,
+  type DetailPlayType,
+} from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 
@@ -173,4 +181,52 @@ export const generateTaihaoTewei3Slips = ({
   }
 
   return slips
+}
+
+export const generateDanmaTestBetErrors = (
+  playId: MainPlayType,
+  orders: Order[],
+): TestBetError[] => {
+  const numberErrorMap = new Map<number, TestBetErrorItem[]>()
+  const symbolErrorMap = new Map<number, TestBetErrorItem[]>()
+
+  orders.forEach((order) => {
+    order.slips.forEach((slip) => {
+      if (slip.error) {
+        const errorCode = slip.error.code
+        const existingNumbers = numberErrorMap.get(errorCode) || []
+        const existingSymbols = symbolErrorMap.get(errorCode) || []
+        slip.data?.data?.number &&
+          numberErrorMap.set(errorCode, [
+            ...existingNumbers,
+            { number: slip.data.data.number, play_id: order.play_id as DetailPlayType },
+          ])
+        slip.data?.data?.symbol &&
+          symbolErrorMap.set(errorCode, [
+            ...existingSymbols,
+            { symbol: slip.data.data.symbol, play_id: order.play_id as DetailPlayType },
+          ])
+      }
+    })
+  })
+
+  if (numberErrorMap.size > 0) {
+    return Array.from(numberErrorMap.entries()).map(([code, numbers]) => ({
+      code,
+      numbers: numbers.sort((a, b) => (a.number || '').localeCompare(b.number || '')),
+      symbols: [],
+      playId,
+    }))
+  }
+
+  if (symbolErrorMap.size > 0) {
+    return Array.from(symbolErrorMap.entries()).map(([code, symbols]) => ({
+      code,
+      numbers: [],
+      symbols: symbols.sort((a, b) => (a.symbol?.length || 0) - (b.symbol?.length || 0)),
+      playId,
+    }))
+  }
+
+  return []
 }

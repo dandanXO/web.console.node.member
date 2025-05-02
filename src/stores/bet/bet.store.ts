@@ -10,7 +10,6 @@ import {
   type DetailPlayType,
   type SocketResponseData,
   type TestBetError,
-  type TestBetErrorItem,
   type TestBetConfirmSlip,
   type TestBetConfirmSlipInfo,
 } from '@/types'
@@ -27,14 +26,10 @@ import {
   generateQiuseSlips,
   generateShuangmianSlips,
   generateTaihaoTewei3Slips,
+  generateDanmaTestBetErrors,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import {
-  isShengxiaoPlayType,
-  isPlayTypeWithSymbol,
-  isTaihaoTewei3,
-  isShuangmianPlayType,
-} from '@/utils/play'
+import { isPlayTypeWithSymbol, isTaihaoTewei3, isShuangmianPlayType } from '@/utils/play'
 
 import { useDanmaBets } from './useDanmaBets'
 import { useShuangmianBets } from './useShuangmianBets'
@@ -190,52 +185,6 @@ export const useBetStore = defineStore('bet', () => {
     isConfirmBetLoading.value = isLoading
   }
 
-  // TODO: Make functional, put into util
-  const getDanmaTestBetErrors = (orders: Order[]): TestBetError[] => {
-    const numberErrorMap = new Map<number, TestBetErrorItem[]>()
-    const symbolErrorMap = new Map<number, TestBetErrorItem[]>()
-
-    orders.forEach((order) => {
-      order.slips.forEach((slip) => {
-        if (slip.error) {
-          const errorCode = slip.error.code
-          const existingNumbers = numberErrorMap.get(errorCode) || []
-          const existingSymbols = symbolErrorMap.get(errorCode) || []
-          slip.data?.data?.number &&
-            numberErrorMap.set(errorCode, [
-              ...existingNumbers,
-              { number: slip.data.data.number, play_id: order.play_id as DetailPlayType },
-            ])
-          slip.data?.data?.symbol &&
-            symbolErrorMap.set(errorCode, [
-              ...existingSymbols,
-              { symbol: slip.data.data.symbol, play_id: order.play_id as DetailPlayType },
-            ])
-        }
-      })
-    })
-
-    if (numberErrorMap.size > 0) {
-      return Array.from(numberErrorMap.entries()).map(([code, numbers]) => ({
-        code,
-        numbers: numbers.sort((a, b) => (a.number || '').localeCompare(b.number || '')),
-        symbols: [],
-        playId: playStore.currentMainPlayId,
-      }))
-    }
-
-    if (symbolErrorMap.size > 0) {
-      return Array.from(symbolErrorMap.entries()).map(([code, symbols]) => ({
-        code,
-        numbers: [],
-        symbols: symbols.sort((a, b) => (a.symbol?.length || 0) - (b.symbol?.length || 0)),
-        playId: playStore.currentMainPlayId,
-      }))
-    }
-
-    return []
-  }
-
   const getTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {
     const confirmMap = new Map<string, TestBetConfirmSlipInfo[]>()
 
@@ -338,7 +287,7 @@ export const useBetStore = defineStore('bet', () => {
       case 'TEMA':
       case 'TAIHAO':
       case 'TEWEI3': {
-        danmaTestBetErrors.value = getDanmaTestBetErrors(orders)
+        danmaTestBetErrors.value = generateDanmaTestBetErrors(playId, orders)
         break
       }
       case 'QIUSE': {
