@@ -61,7 +61,7 @@ defineExpose({ showModal, close })
               class="pt-0.5 font-roboto font-medium"
             >
               {{ $t(`qiuse.${errorInfo.symbol}`)
-              }}{{ index < error.symbols.length - 1 ? '、' : '' }}
+              }}{{ index < (error.symbols?.length ?? 0) - 1 ? '、' : '' }}
             </span>
           </div>
         </div>

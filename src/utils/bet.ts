@@ -214,7 +214,6 @@ export const generateDanmaTestBetErrors = (
     return Array.from(numberErrorMap.entries()).map(([code, numbers]) => ({
       code,
       numbers: numbers.sort((a, b) => (a.number || '').localeCompare(b.number || '')),
-      symbols: [],
       playId,
     }))
   }
@@ -222,7 +221,6 @@ export const generateDanmaTestBetErrors = (
   if (symbolErrorMap.size > 0) {
     return Array.from(symbolErrorMap.entries()).map(([code, symbols]) => ({
       code,
-      numbers: [],
       symbols: symbols.sort((a, b) => (a.symbol?.length || 0) - (b.symbol?.length || 0)),
       playId,
     }))
@@ -257,7 +255,6 @@ export const generateQiuseTestBetErrors = (
   return Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
     code,
     symbols: errorInfo.sort(),
-    numbers: [],
     playId,
   }))
 }

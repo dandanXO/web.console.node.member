@@ -62,7 +62,7 @@ defineExpose({ showModal, close })
               class="pt-0.5 font-roboto font-medium"
             >
               <span>{{ item.number }}</span>
-              <span>{{ idx !== error.numbers.length - 1 ? ',' : '' }}</span>
+              <span>{{ idx !== (error.numbers?.length ?? 0) - 1 ? ',' : '' }}</span>
             </span>
             <span
               v-for="(item, idx) in error.symbols"
@@ -74,7 +74,7 @@ defineExpose({ showModal, close })
                   isShuangmianPlayType(item.play_id) ? $t(`shuangmian.${item.symbol}`) : item.symbol
                 }}
               </span>
-              <span>{{ idx !== error.symbols.length - 1 ? ',' : '' }}</span>
+              <span>{{ idx !== (error.symbols?.length ?? 0) - 1 ? ',' : '' }}</span>
             </span>
           </div>
         </div>

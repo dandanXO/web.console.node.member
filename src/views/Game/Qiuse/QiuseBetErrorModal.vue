@@ -51,7 +51,7 @@ defineExpose({
         }}
       </div>
 
-      <div v-if="error.symbols.length > 0" class="text-[14px]] flex items-center gap-[5px]">
+      <div v-if="(error.symbols?.length ?? 0) > 0" class="text-[14px]] flex items-center gap-[5px]">
         <span class="font-[roboto] font-[400]">
           {{ $t('qiuse.number') }}
         </span>
@@ -62,7 +62,7 @@ defineExpose({
           class="font-[roboto] font-[500]"
         >
           {{ $t(`qiuse.${errorInfo.symbol}`) }}
-          {{ index < error.symbols.length - 1 ? '、' : '' }}
+          {{ index < (error.symbols?.length ?? 0) - 1 ? '、' : '' }}
         </div>
       </div>
 

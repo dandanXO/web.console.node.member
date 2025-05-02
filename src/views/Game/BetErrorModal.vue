@@ -56,11 +56,11 @@ defineExpose({
         {{ $t('shuangmianDashboard.ballNumber') }}
         <div v-for="(item, idx) in error.numbers" :key="item.number" class="font-[400]">
           {{ item.number }}
-          <span>{{ idx !== error.numbers.length - 1 ? ',' : '' }}</span>
+          <span>{{ idx !== (error.numbers?.length ?? 0) - 1 ? ',' : '' }}</span>
         </div>
         <div v-for="(item, idx) in error.symbols" :key="item.symbol" class="font-[400]">
           {{ isShuangmianPlayType(item.play_id) ? $t(`shuangmian.${item.symbol}`) : item.symbol }}
-          <span>{{ idx !== error.symbols.length - 1 ? ',' : '' }}</span>
+          <span>{{ idx !== (error.symbols?.length ?? 0) - 1 ? ',' : '' }}</span>
         </div>
       </div>
 

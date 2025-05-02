@@ -232,6 +232,6 @@ export interface TestBetErrorItem {
 
 export interface TestBetError {
   code: number
-  numbers: TestBetErrorItem[]
-  symbols: TestBetErrorItem[]
+  numbers?: TestBetErrorItem[]
+  symbols?: TestBetErrorItem[]
 }
