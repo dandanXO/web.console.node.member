@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
-import { isTaihaoTewei3 } from '@/utils/game'
-import { isShuangmianPlayType } from '@/utils/play'
+import { isShuangmianPlayType, isTaihaoTewei3 } from '@/utils/play'
 import type { DetailPlayType } from '@/types/play'
 
 interface Props {
@@ -14,9 +13,11 @@ interface Props {
 }
 
 defineProps<Props>()
+
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const betStore = useBetStore()
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const showModal = () => {
@@ -53,7 +54,7 @@ defineExpose({ showModal, close })
     </template>
 
     <div
-      v-for="slip in gameStore.testBetConfirmSlips"
+      v-for="slip in betStore.testBetConfirmSlips"
       :key="slip.play_id"
       class="mb-[15px] mt-[30px] flex flex-col"
     >
@@ -90,7 +91,7 @@ defineExpose({ showModal, close })
       <div
         v-show="
           slip.play_id !==
-          gameStore.testBetConfirmSlips[gameStore.testBetConfirmSlips.length - 1].play_id
+          betStore.testBetConfirmSlips[betStore.testBetConfirmSlips.length - 1].play_id
         "
         class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
       ></div>
@@ -106,7 +107,7 @@ defineExpose({ showModal, close })
       <div
         class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
       ></div>
-      <div class="font-[700] text-wave-blue">{{ gameStore.testBetConfirmTotalSlips }}</div>
+      <div class="font-[700] text-wave-blue">{{ betStore.testBetConfirmTotalSlips }}</div>
 
       <div class="text-txt-card-title ml-auto font-[700]">
         {{ $t('shuangmianDashboard.betAmount') }}
@@ -114,7 +115,7 @@ defineExpose({ showModal, close })
       <div
         class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
       ></div>
-      <div class="font-[700] text-wave-red">{{ gameStore.testBetConfirmTotalAmount }}</div>
+      <div class="font-[700] text-wave-red">{{ betStore.testBetConfirmTotalAmount }}</div>
     </div>
   </BaseModal>
 </template>

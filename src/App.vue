@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, watch, onBeforeUnmount } from 'vue'
 
-import { useGameStore, useSocketStore, usePlayStore, useOrderStore } from '@/stores'
+import { useGameStore, useSocketStore, usePlayStore, useOrderStore, useBetStore } from '@/stores'
 import { useIsMobile } from '@/composables/useIsMobile'
 import { PCLayout } from '@/layouts'
 import { setRootFontSize } from '@/utils/viewport'
@@ -10,6 +10,7 @@ import { MobileLayout } from '@/layouts'
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const orderStore = useOrderStore()
+const betStore = useBetStore()
 const socketStore = useSocketStore()
 
 const { isMobile } = useIsMobile()
@@ -26,6 +27,7 @@ const bindEvents = () => {
   gameStore.bindEvents()
   playStore.bindEvents()
   orderStore.bindEvents()
+  betStore.bindEvents()
 }
 
 onMounted(() => {

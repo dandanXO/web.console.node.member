@@ -35,3 +35,7 @@ export const isShengxiaoPlayType = (playId: DetailPlayType) => {
 
 export const getQiuseFullBetType = ({ color, type }: { color: QiuseColors; type: QiuseTypes }) =>
   `${color}-${type}`
+
+export const isTaihaoTewei3 = (playId: string | DetailPlayType): boolean => {
+  return ['TAIHAO', 'TEWEI3'].includes(playId)
+}

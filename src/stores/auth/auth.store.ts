@@ -16,7 +16,7 @@ import {
   type WalletInfo,
 } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
-import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import { usePlayStore, useSocketStore } from '@/stores'
 
 export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
@@ -38,7 +38,6 @@ export const useAuthStore = defineStore('auth', () => {
   const toast = useToast()
   const { t } = useI18n()
   const socketStore = useSocketStore()
-  const gameStore = useGameStore()
   const playStore = usePlayStore()
 
   const handleLoginError = (errorMessage?: string) => {

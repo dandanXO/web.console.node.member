@@ -2,10 +2,10 @@
 import { ref } from 'vue'
 
 import BaseModal from '@/components/BaseModal'
-import { useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import { getErrorMessageKey } from '@/utils/error'
 
-const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
@@ -40,7 +40,7 @@ defineExpose({
     </template>
 
     <div
-      v-for="error in gameStore.qiuseTestBetErrors"
+      v-for="error in betStore.qiuseTestBetErrors"
       :key="error.code"
       class="mb-[15px] mt-[30px] flex flex-col gap-[5px]"
     >
