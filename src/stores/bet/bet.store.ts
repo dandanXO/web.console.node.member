@@ -27,6 +27,7 @@ import {
   generateShuangmianSlips,
   generateTaihaoTewei3Slips,
   generateDanmaTestBetErrors,
+  generateQiuseTestBetErrors,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isPlayTypeWithSymbol, isTaihaoTewei3, isShuangmianPlayType } from '@/utils/play'
@@ -52,7 +53,7 @@ export const useBetStore = defineStore('bet', () => {
   // TODO: 三個整合在一起成為單碼 error
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const danmaTestBetErrors = ref<TestBetError[]>([])
-  const qiuseTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
+  const qiuseTestBetErrors = ref<TestBetError[]>([])
 
   // 單碼玩法下注狀態
   const { danmaBetsMap, totalDanmaBetsUnits, updateDanmaBetsMap, clearDanmaBetsMap } =
@@ -259,27 +260,6 @@ export const useBetStore = defineStore('bet', () => {
     return orders.reduce((total, order) => total + order.slips.length, 0)
   }
 
-  // TODO: Make functional, put into util
-  const getQiuseTestBetErrors = (orders: Order[]) => {
-    const errorMap = new Map<number, { symbol: string }[]>()
-
-    orders.forEach((order) => {
-      order.slips.forEach((slip) => {
-        if (slip.error) {
-          const errorCode = slip.error.code
-          const existingErrors = errorMap.get(errorCode) || []
-          slip.data?.data?.symbol &&
-            errorMap.set(errorCode, [...existingErrors, { symbol: slip.data.data.symbol || '' }])
-        }
-      })
-    })
-
-    return Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
-      code,
-      errorInfo: errorInfo.sort(),
-    }))
-  }
-
   const handleTestBetResponseWithError = (playId: DetailPlayType, orders: Order[]) => {
     switch (playId) {
       case 'QUANCHE':
@@ -291,7 +271,7 @@ export const useBetStore = defineStore('bet', () => {
         break
       }
       case 'QIUSE': {
-        qiuseTestBetErrors.value = getQiuseTestBetErrors(orders)
+        qiuseTestBetErrors.value = generateQiuseTestBetErrors(playId, orders)
         break
       }
     }

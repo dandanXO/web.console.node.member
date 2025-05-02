@@ -230,3 +230,34 @@ export const generateDanmaTestBetErrors = (
 
   return []
 }
+
+export const generateQiuseTestBetErrors = (
+  playId: MainPlayType,
+  orders: Order[],
+): TestBetError[] => {
+  const errorMap = new Map<number, TestBetErrorItem[]>()
+
+  orders.forEach((order) => {
+    order.slips.forEach((slip) => {
+      if (slip.error) {
+        const errorCode = slip.error.code
+        const existingErrors = errorMap.get(errorCode) || []
+        slip.data?.data?.symbol &&
+          errorMap.set(errorCode, [
+            ...existingErrors,
+            {
+              symbol: slip.data.data.symbol || '',
+              play_id: order.play_id as DetailPlayType,
+            },
+          ])
+      }
+    })
+  })
+
+  return Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
+    code,
+    symbols: errorInfo.sort(),
+    numbers: [],
+    playId,
+  }))
+}
