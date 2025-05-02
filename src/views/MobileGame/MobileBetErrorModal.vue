@@ -40,7 +40,7 @@ defineExpose({ showModal, close })
 
     <div class="flex flex-col gap-2.5 bg-white p-5">
       <div
-        v-for="error in betStore.testBetErrors"
+        v-for="error in betStore.danmaTestBetErrors"
         class="flex flex-col gap-1 border-b border-[#E8E8E8] pb-2 text-sm"
         :key="error.code"
       >

@@ -56,9 +56,8 @@ export const useBetStore = defineStore('bet', () => {
 
   // TODO: 三個整合在一起成為單碼 error
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
-  const testBetErrors = ref<TestBetError[]>([])
+  const danmaTestBetErrors = ref<TestBetError[]>([])
   const qiuseTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
-  const shengxiaoTestBetErrors = ref<{ code: number; errorInfo: { symbol: string }[] }[]>([])
 
   // 單碼玩法下注狀態
   const { danmaBetsMap, totalDanmaBetsUnits, updateDanmaBetsMap, clearDanmaBetsMap } =
@@ -191,9 +190,8 @@ export const useBetStore = defineStore('bet', () => {
     isConfirmBetLoading.value = isLoading
   }
 
-  // TODO: Rename danma
   // TODO: Make functional, put into util
-  const getTestBetErrors = (orders: Order[]): TestBetError[] => {
+  const getDanmaTestBetErrors = (orders: Order[]): TestBetError[] => {
     const numberErrorMap = new Map<number, TestBetErrorItem[]>()
     const symbolErrorMap = new Map<number, TestBetErrorItem[]>()
 
@@ -313,27 +311,6 @@ export const useBetStore = defineStore('bet', () => {
   }
 
   // TODO: Make functional, put into util
-  const getShengxiaoTestBetErrors = (orders: Order[]) => {
-    const errorMap = new Map<number, { symbol: string }[]>()
-
-    orders.forEach((order) => {
-      order.slips.forEach((slip) => {
-        if (slip.error) {
-          const errorCode = slip.error.code
-          const existingErrors = errorMap.get(errorCode) || []
-          slip.data?.data?.symbol &&
-            errorMap.set(errorCode, [...existingErrors, { symbol: slip.data.data.symbol || '' }])
-        }
-      })
-    })
-
-    return Array.from(errorMap.entries()).map(([code, errorInfo]) => ({
-      code,
-      errorInfo: errorInfo.sort(),
-    }))
-  }
-
-  // TODO: Make functional, put into util
   const getQiuseTestBetErrors = (orders: Order[]) => {
     const errorMap = new Map<number, { symbol: string }[]>()
 
@@ -354,26 +331,34 @@ export const useBetStore = defineStore('bet', () => {
     }))
   }
 
+  const handleTestBetResponseWithError = (playId: DetailPlayType, orders: Order[]) => {
+    switch (playId) {
+      case 'QUANCHE':
+      case 'ZHENGMA':
+      case 'TEMA':
+      case 'TAIHAO':
+      case 'TEWEI3': {
+        danmaTestBetErrors.value = getDanmaTestBetErrors(orders)
+        break
+      }
+      case 'QIUSE': {
+        qiuseTestBetErrors.value = getQiuseTestBetErrors(orders)
+        break
+      }
+    }
+  }
+
   const handleTestBetResponse = (
     playId: DetailPlayType,
     data: SocketResponseData<{ test: boolean; orders: Order[] }>,
   ) => {
-    if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-      if (playId === 'QIUSE') {
-        qiuseTestBetErrors.value = getQiuseTestBetErrors(data.msg.orders)
-      } else if (isShengxiaoPlayType(playId)) {
-        shengxiaoTestBetErrors.value = getShengxiaoTestBetErrors(data.msg.orders)
-      } else {
-        testBetErrors.value = getTestBetErrors(data.msg.orders)
-      }
-      return
-    }
-
     if (data.err === ErrorCode.success) {
       testBetConfirmSlips.value = getTestBetConfirmSlips(data.msg.orders)
       testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(data.msg.orders)
       testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(data.msg.orders)
       return
+    } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+      handleTestBetResponseWithError(playId, data.msg.orders)
     }
   }
 
@@ -441,8 +426,7 @@ export const useBetStore = defineStore('bet', () => {
     testBetConfirmSlips: readonly(testBetConfirmSlips),
     testBetConfirmTotalAmount: readonly(testBetConfirmTotalAmount),
     testBetConfirmTotalSlips: readonly(testBetConfirmTotalSlips),
-    testBetErrors: readonly(testBetErrors),
+    danmaTestBetErrors: readonly(danmaTestBetErrors),
     qiuseTestBetErrors: readonly(qiuseTestBetErrors),
-    shengxiaoTestBetErrors: readonly(shengxiaoTestBetErrors),
   }
 })
