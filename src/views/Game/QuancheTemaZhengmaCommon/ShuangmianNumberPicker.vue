@@ -35,6 +35,18 @@ const betUnits = computed(() => {
   return units !== 0 ? units : undefined
 })
 
+const isSymbolEnabled = computed<boolean>(() => {
+  return !!selfPlayStore.shuangMianPlayStepMap[props.symbol]?.enabled
+})
+
+const containerBgColor = computed(() => {
+  if (!isSymbolEnabled.value) {
+    return 'bg-txt-attention-disable pointer-events-none'
+  } else {
+    return 'bg-white'
+  }
+})
+
 const handleInputFocus = () => {
   isChipSelectorVisible.value = true
 }
@@ -50,7 +62,10 @@ const handleChipClick = (chip: number) => {
 }
 </script>
 <template>
-  <div class="grid w-full grid-cols-3 content-start items-center gap-[10px] py-[10px]">
+  <div
+    class="grid w-full grid-cols-3 content-start items-center gap-[10px] py-[10px]"
+    :class="`${containerBgColor}`"
+  >
     <div
       class="flex items-center justify-center text-nowrap pl-[10px] text-[12px] font-[700]"
       :class="`text-${titleColor}`"
