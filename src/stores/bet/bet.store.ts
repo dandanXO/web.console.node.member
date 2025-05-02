@@ -27,7 +27,6 @@ import {
   generateShuangmianSlips,
   generateTaihaoTewei3Slips,
   generateDanmaTestBetErrors,
-  generateQiuseTestBetErrors,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isPlayTypeWithSymbol, isTaihaoTewei3, isShuangmianPlayType } from '@/utils/play'
@@ -50,10 +49,8 @@ export const useBetStore = defineStore('bet', () => {
   const testBetConfirmTotalAmount = ref<string>()
   const testBetConfirmTotalSlips = ref<number>()
 
-  // TODO: 三個整合在一起成為單碼 error
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const danmaTestBetErrors = ref<TestBetError[]>([])
-  const qiuseTestBetErrors = ref<TestBetError[]>([])
 
   // 單碼玩法下注狀態
   const { danmaBetsMap, totalDanmaBetsUnits, updateDanmaBetsMap, clearDanmaBetsMap } =
@@ -265,13 +262,10 @@ export const useBetStore = defineStore('bet', () => {
       case 'QUANCHE':
       case 'ZHENGMA':
       case 'TEMA':
+      case 'QIUSE':
       case 'TAIHAO':
       case 'TEWEI3': {
         danmaTestBetErrors.value = generateDanmaTestBetErrors(playId, orders)
-        break
-      }
-      case 'QIUSE': {
-        qiuseTestBetErrors.value = generateQiuseTestBetErrors(playId, orders)
         break
       }
     }
@@ -356,6 +350,5 @@ export const useBetStore = defineStore('bet', () => {
     testBetConfirmTotalAmount: readonly(testBetConfirmTotalAmount),
     testBetConfirmTotalSlips: readonly(testBetConfirmTotalSlips),
     danmaTestBetErrors: readonly(danmaTestBetErrors),
-    qiuseTestBetErrors: readonly(qiuseTestBetErrors),
   }
 })
