@@ -35,6 +35,16 @@ const getOddsForBetType = (betType: QiuseTypes) =>
     pickType: props.pickType,
   })
 
+const isQiuseNumberEnabled = computed(
+  () => (betType: QiuseTypes) =>
+    selfPlayStore.isQiuseNumberEnabled({
+      color: props.color as QiuseColors,
+      betType,
+      pickType: props.pickType,
+      serial: props.tabIndex.toString(),
+    }),
+)
+
 const groups = computed(() => [
   [
     {
@@ -127,7 +137,11 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <QiuseInput :betItem="betItem" :color="color" />
+          <QiuseInput
+            :betItem="betItem"
+            :color="color"
+            :enabled="isQiuseNumberEnabled(betItem.betType)"
+          />
         </div>
         <div
           class="w-[45px] text-right font-montserrat font-bold"

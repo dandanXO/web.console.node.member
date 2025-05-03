@@ -55,6 +55,29 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     return currentModePlayStep.value?.special_1.set[symbol].retain_rate
   }
 
+  const isQiuseNumberEnabled = ({
+    color,
+    betType,
+    pickType,
+    serial,
+  }: {
+    color: QiuseColors
+    betType: QiuseTypes
+    pickType: QiusePickType
+    serial: string
+  }) => {
+    const baseSymbol = color.toUpperCase()[0]
+    const suffix = qiuseBetTypeToSymbolMap[betType] || ''
+    const fullSymbol = `${baseSymbol}${suffix}`
+    const isSpecial = pickType === QiusePickType.special
+    const generalSerial = `general_${serial}` as QiuseIndex
+
+    return (
+      currentModePlayStep.value?.[isSpecial ? 'special_1' : generalSerial].set[fullSymbol]
+        .enabled || false
+    )
+  }
+
   const getQiuseOddsObject = (params: {
     color: QiuseColors
     betType: QiuseTypes
@@ -109,5 +132,6 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     getGeneralRetainRateObject,
     getSpecialRetainRateObject,
     getQiuseOddsObject,
+    isQiuseNumberEnabled,
   }
 })
