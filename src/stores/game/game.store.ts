@@ -833,6 +833,8 @@ export const useGameStore = defineStore('game', () => {
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
+    pillarNumbersMap,
+
     selectedPillarNumbers,
     isPillarsContinuous,
     activeXingpengBetCounts,

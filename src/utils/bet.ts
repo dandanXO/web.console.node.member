@@ -10,6 +10,7 @@ import {
   type DetailPlayType,
   type TestBetConfirmSlip,
   type TestBetConfirmSlipInfo,
+  type XingpengReqOrder,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
@@ -229,6 +230,139 @@ export const generateDanmaTestBetErrors = (
     }))
   }
 
+  return []
+}
+
+const generateXingpengSlips = (params: { sets: string[][]; amount: number }) => {
+  return [
+    {
+      data: {
+        sets: params.sets,
+        amount: String(params.amount),
+      },
+    },
+  ]
+}
+
+const generateLianpengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  lianpengPlayIdMap: Record<string, string>
+  numbers: number[]
+}) => {
+  const orders: XingpengReqOrder[] = []
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const sets = [params.numbers.map((n) => padLeadingZero(n, 2))]
+      orders.push({
+        game_id: params.gameId,
+        play_id: params.lianpengPlayIdMap[betType],
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  })
+
+  return orders
+}
+
+const generateZhupengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  zhupengPlayIdMap: Record<string, string>
+  pillarNumbersMap: Record<number, string[]>
+}) => {
+  const orders: XingpengReqOrder[] = []
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const sets = Object.values(params.pillarNumbersMap).map((n) =>
+        n.map((n) => padLeadingZero(n, 2)),
+      )
+      orders.push({
+        game_id: params.gameId,
+        play_id: params.zhupengPlayIdMap[betType],
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  })
+
+  return orders
+}
+
+const generateShuangxingLianzhupengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  pillarNumbersMap: Record<number, string[]>
+}) => {
+  const orders: XingpengReqOrder[] = []
+  const amount = params.amountBetsMap.get('XINGPENG3')
+
+  if (amount && BigNumber(amount).gt(0)) {
+    const sets = [
+      params.pillarNumbersMap[0].map((n) => padLeadingZero(n, 2)),
+      params.pillarNumbersMap[1].map((n) => padLeadingZero(n, 2)),
+    ]
+    orders.push({
+      game_id: params.gameId,
+      play_id: 'XINGPENG3_LIANZHUPENG',
+      span_id: params.spanId,
+      slips: generateXingpengSlips({ sets, amount }),
+    })
+  }
+
+  return orders
+}
+
+const generateShuanglianpengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  pillarNumbersMap: Record<number, string[]>
+}) => {
+  const orders: XingpengReqOrder[] = []
+
+  const amount = params.amountBetsMap.get('XINGPENG4')
+  if (amount && BigNumber(amount).gt(0)) {
+    if (BigNumber(amount).gt(0)) {
+      const sets = [
+        params.pillarNumbersMap[0].map((n) => padLeadingZero(n, 2)),
+        params.pillarNumbersMap[1].map((n) => padLeadingZero(n, 2)),
+      ]
+      orders.push({
+        game_id: params.gameId,
+        play_id: 'XINGPENG4_SHUANGLIANPENG',
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  }
+
+  return orders
+}
+
+export const generateXingpengOrders = (params: {
+  gameId: string
+  spanId: string
+  numbers: number[]
+  pillarNumbersMap: Record<number, string[]>
+  amountBetsMap: Map<string, number>
+  lianpengPlayIdMap: Record<string, string>
+  zhupengPlayIdMap: Record<string, string>
+  isLianpeng: boolean
+  isZhupeng: boolean
+  isShuangxingLianzhupeng: boolean
+  isShuanglianpeng: boolean
+}) => {
+  if (params.isLianpeng) return generateLianpengOrders(params)
+  if (params.isZhupeng) return generateZhupengOrders(params)
+  if (params.isShuangxingLianzhupeng) return generateShuangxingLianzhupengOrders(params)
+  if (params.isShuanglianpeng) return generateShuanglianpengOrders(params)
   return []
 }
 

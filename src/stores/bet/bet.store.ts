@@ -28,6 +28,7 @@ import {
   generateTestBetConfirmSlips,
   getTestBetConfirmTotalAmount,
   getTestBetConfirmTotalSlips,
+  generateXingpengOrders,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -37,6 +38,7 @@ import { useShuangmianBets } from './useShuangmianBets'
 import { useXingpengBets } from './useXingpengBets'
 import { useTiandipengBets } from './useTiandipengBets'
 import { useDuoxuanBets } from './useDuoxuanBets'
+import { lianpengPlayIdMap, zhupengPlayIdMap } from '@/utils/constants'
 
 export const useBetStore = defineStore('bet', () => {
   const authStore = useAuthStore()
@@ -178,7 +180,25 @@ export const useBetStore = defineStore('bet', () => {
       }
 
       // TODO: 星碰子玩法
+      case 'XINGPENG': {
+        const xingpengOrders = generateXingpengOrders({
+          gameId: gameStore.currentGameId,
+          spanId: gameStore.currentSpanInfo!.id,
+          numbers: gameStore.sortedSelectedNumbers,
+          pillarNumbersMap: gameStore.pillarNumbersMap,
+          amountBetsMap: xingpengBetsMap.value,
+          lianpengPlayIdMap: lianpengPlayIdMap,
+          zhupengPlayIdMap: zhupengPlayIdMap,
+          isLianpeng: gameStore.isLianpeng,
+          isZhupeng: gameStore.isZhupeng,
+          isShuangxingLianzhupeng: gameStore.isShuangxingLianzhupeng,
+          isShuanglianpeng: gameStore.isShuanglianpeng,
+        })
 
+        orders.push(...xingpengOrders)
+
+        break
+      }
       // TODO: 天地碰子玩法
 
       // TODO: 多選子玩法
