@@ -8,7 +8,6 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
 import TablePagination from '@/components/TablePagination'
-import { DynamicSlipsContent } from '../SlipsContent'
 import OrderSlipsModalBetContentCell from './OrderSlipsModalBetContentCell.vue'
 
 interface Props {
@@ -117,7 +116,6 @@ defineExpose({ showModal, close })
               <div class="text-txt-card-base">
                 {{ getPlayTypeText(order) }}
               </div>
-              <DynamicSlipsContent :order="order" show-all />
             </td>
 
             <!-- 注數 -->

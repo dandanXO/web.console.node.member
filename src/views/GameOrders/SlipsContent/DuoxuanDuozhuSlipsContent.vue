@@ -6,14 +6,11 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   order: Order<OrderDataType<Array<{ data: { set: string[]; amount: string } }>>>
-  showAll?: boolean
 }
 
 const props = defineProps<Props>()
 
-const visibleSlips = computed(() =>
-  props.showAll ? props.order.slips : props.order.slips.slice(0, MIN_SHOWING_SLIPS_COUNT),
-)
+const visibleSlips = computed(() => props.order.slips.slice(0, MIN_SHOWING_SLIPS_COUNT))
 </script>
 <template>
   <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px] font-medium">
