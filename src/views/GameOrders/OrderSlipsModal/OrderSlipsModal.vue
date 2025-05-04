@@ -8,6 +8,7 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
 import TablePagination from '@/components/TablePagination'
+import OrderSlipsModalBetContentSummaryCell from './OrderSlipsModalBetContentSummaryCell.vue'
 import OrderSlipsModalBetContentCell from './OrderSlipsModalBetContentCell.vue'
 
 interface Props {
@@ -112,11 +113,7 @@ defineExpose({ showModal, close })
             </td>
 
             <!-- 投注內容 -->
-            <td class="align-top">
-              <div class="text-txt-card-base">
-                {{ getPlayTypeText(order) }}
-              </div>
-            </td>
+            <OrderSlipsModalBetContentSummaryCell :order="order" />
 
             <!-- 注數 -->
             <td class="text-right">
