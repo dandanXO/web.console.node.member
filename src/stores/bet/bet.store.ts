@@ -34,6 +34,9 @@ import { isShuangmianPlayType } from '@/utils/play'
 
 import { useDanmaBets } from './useDanmaBets'
 import { useShuangmianBets } from './useShuangmianBets'
+import { useXingpengBets } from './useXingpengBets'
+import { useTiandipengBets } from './useTiandipengBets'
+import { useDuoxuanBets } from './useDuoxuanBets'
 
 export const useBetStore = defineStore('bet', () => {
   const authStore = useAuthStore()
@@ -64,6 +67,22 @@ export const useBetStore = defineStore('bet', () => {
     updateShuangmianBetsMap,
     clearShuangmianBetsMap,
   } = useShuangmianBets()
+
+  // 星碰玩法下注狀態
+  const { xingpengBetsMap, updateXingpengBetsMap, incrementXingpengBetsMap, resetXingpengBetsMap } =
+    useXingpengBets()
+
+  // 天地碰玩法下注狀態
+  const {
+    tiandipengBetsMap,
+    updateTiandipengBetsMap,
+    incrementTiandipengBetsMap,
+    resetTiandipengBetsMap,
+  } = useTiandipengBets()
+
+  // 多選玩法下注狀態
+  const { duoxuanBetsMap, updateDuoxuanBetsMap, incrementDuoxuanBetsMap, resetDuoxuanBetsMap } =
+    useDuoxuanBets()
 
   const postBetsToWs = ({
     isTest = false,
@@ -262,6 +281,18 @@ export const useBetStore = defineStore('bet', () => {
     totalShuangmianBetsUnits,
     updateShuangmianBetsMap,
     clearShuangmianBetsMap,
+    duoxuanBetsMap,
+    updateDuoxuanBetsMap,
+    incrementDuoxuanBetsMap,
+    resetDuoxuanBetsMap,
+    xingpengBetsMap,
+    updateXingpengBetsMap,
+    incrementXingpengBetsMap,
+    resetXingpengBetsMap,
+    tiandipengBetsMap,
+    updateTiandipengBetsMap,
+    incrementTiandipengBetsMap,
+    resetTiandipengBetsMap,
     postBetsToWs,
     updateConfirmBetLoading,
     bindEvents,
