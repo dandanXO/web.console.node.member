@@ -11,7 +11,8 @@ import {
   type TestBetConfirmSlip,
   type TestBetConfirmSlipInfo,
   type XingpengReqOrder,
-  type TiandipengBetCountType,
+  type DuoxuanReqOrder,
+  type DuoxuanReqSlip,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
@@ -386,6 +387,40 @@ export const generateTiandipengOrders = (params: {
         play_id: `${betType}_${params.playType}`,
         span_id: params.spanId,
         slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  })
+
+  return orders
+}
+
+const generateDuoxuanSlip = (params: { set: string[]; amount: number }): DuoxuanReqSlip => {
+  return {
+    data: {
+      set: params.set,
+      amount: String(params.amount),
+    },
+  }
+}
+
+export const generateDuoxuanFuxuanOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  numbers: number[]
+}) => {
+  const orders: DuoxuanReqOrder[] = []
+
+  if (params.amountBetsMap.size === 0) return orders
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const set = params.numbers.map((n) => padLeadingZero(n, 2))
+      orders.push({
+        game_id: params.gameId,
+        play_id: betType,
+        span_id: params.spanId,
+        slips: [generateDuoxuanSlip({ set, amount })],
       })
     }
   })

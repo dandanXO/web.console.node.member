@@ -31,6 +31,7 @@ import {
   getTestBetConfirmTotalSlips,
   generateXingpengOrders,
   generateTiandipengOrders,
+  generateDuoxuanFuxuanOrders,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -203,7 +204,7 @@ export const useBetStore = defineStore('bet', () => {
       }
 
       case 'TIANDIPENG': {
-        const xingpengOrders = generateTiandipengOrders({
+        const tianpengOrders = generateTiandipengOrders({
           gameId: gameStore.currentGameId,
           spanId: gameStore.currentSpanInfo!.id,
           amountBetsMap: tiandipengBetsMap.value,
@@ -211,12 +212,23 @@ export const useBetStore = defineStore('bet', () => {
           playType: tiandipengPlayStore.isTianZhupeng ? 'ZHUPENG' : 'LIANPENG',
         })
 
-        orders.push(...xingpengOrders)
+        orders.push(...tianpengOrders)
 
         break
       }
 
-      // TODO: 多選子玩法
+      case 'DUOXUANBUZHONG': {
+        const duoxuanOrders = generateDuoxuanFuxuanOrders({
+          gameId: gameStore.currentGameId,
+          spanId: gameStore.currentSpanInfo!.id,
+          amountBetsMap: duoxuanBetsMap.value,
+          numbers: gameStore.sortedSelectedNumbers,
+        })
+
+        orders.push(...duoxuanOrders)
+
+        break
+      }
     }
 
     if (orders.length > 0) {
