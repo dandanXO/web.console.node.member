@@ -11,6 +11,7 @@ import {
   type TestBetConfirmSlip,
   type TestBetConfirmSlipInfo,
   type XingpengReqOrder,
+  type TiandipengBetCountType,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
@@ -364,6 +365,32 @@ export const generateXingpengOrders = (params: {
   if (params.isShuangxingLianzhupeng) return generateShuangxingLianzhupengOrders(params)
   if (params.isShuanglianpeng) return generateShuanglianpengOrders(params)
   return []
+}
+
+export const generateTiandipengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  pillarNumbersMap: Record<number, string[]>
+  playType: 'ZHUPENG' | 'LIANPENG'
+}) => {
+  const orders: XingpengReqOrder[] = [] // 星碰與天地碰有同樣的結構
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const sets = Object.values(params.pillarNumbersMap).map((n) =>
+        n.map((n) => padLeadingZero(n, 2)),
+      )
+      orders.push({
+        game_id: params.gameId,
+        play_id: `${betType}_${params.playType}`,
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  })
+
+  return orders
 }
 
 export const generateTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {

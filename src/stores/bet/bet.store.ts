@@ -18,6 +18,7 @@ import {
   useQiusePlayStore,
   useQuancheTemaZhengmaPlayStore,
   useSocketStore,
+  useTiandipengPlayStore,
 } from '@/stores'
 import {
   generateQuancheTemaZhengmaSlips,
@@ -29,6 +30,7 @@ import {
   getTestBetConfirmTotalAmount,
   getTestBetConfirmTotalSlips,
   generateXingpengOrders,
+  generateTiandipengOrders,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -47,6 +49,7 @@ export const useBetStore = defineStore('bet', () => {
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
   const qiusePlayStore = useQiusePlayStore()
+  const tiandipengPlayStore = useTiandipengPlayStore()
 
   const isConfirmBetLoading = ref(false)
 
@@ -179,7 +182,6 @@ export const useBetStore = defineStore('bet', () => {
         break
       }
 
-      // TODO: 星碰子玩法
       case 'XINGPENG': {
         const xingpengOrders = generateXingpengOrders({
           gameId: gameStore.currentGameId,
@@ -199,7 +201,20 @@ export const useBetStore = defineStore('bet', () => {
 
         break
       }
-      // TODO: 天地碰子玩法
+
+      case 'TIANDIPENG': {
+        const xingpengOrders = generateTiandipengOrders({
+          gameId: gameStore.currentGameId,
+          spanId: gameStore.currentSpanInfo!.id,
+          amountBetsMap: tiandipengBetsMap.value,
+          pillarNumbersMap: gameStore.pillarNumbersMap,
+          playType: tiandipengPlayStore.isTianZhupeng ? 'ZHUPENG' : 'LIANPENG',
+        })
+
+        orders.push(...xingpengOrders)
+
+        break
+      }
 
       // TODO: 多選子玩法
     }

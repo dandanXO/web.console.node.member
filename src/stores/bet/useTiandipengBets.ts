@@ -1,8 +1,41 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import BigNumber from 'bignumber.js'
+
 import type { TiandipengBetCountType } from '@/types'
+import { useGameStore } from '@/stores/game/game.store'
+import { useTiandipengPlayStore } from '@/stores/play/tiandipeng/tiandipend-play.store'
+import { getLianpengCount, getTiandiZhupengCount, getZhupengCount } from '@/utils/peng'
 
 export const useTiandipengBets = () => {
+  const gameStore = useGameStore()
+  const tiandipengPlayStore = useTiandipengPlayStore()
+
+  const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
+    () => {
+      const pillarNumberCounts = Object.values(gameStore.pillarNumbersMap).map(
+        (nums) => nums.length,
+      )
+
+      if (tiandipengPlayStore.isTianLianpeng) {
+        return {
+          TIANDIPENG2: getZhupengCount(pillarNumberCounts, 2),
+          TIANDIPENG3:
+            pillarNumberCounts.length === 2
+              ? pillarNumberCounts[0] * getLianpengCount(pillarNumberCounts[1], 2)
+              : 0,
+        }
+      }
+
+      if (tiandipengPlayStore.isTianZhupeng) {
+        return {
+          TIANDIPENG3: getTiandiZhupengCount(pillarNumberCounts),
+        }
+      }
+
+      return {}
+    },
+  )
+
   const tiandipengBetsMap = ref(new Map<TiandipengBetCountType, number>())
 
   const updateTiandipengBetsMap = ({
@@ -35,6 +68,7 @@ export const useTiandipengBets = () => {
 
   return {
     tiandipengBetsMap,
+    activeTiandipengBetCounts,
     updateTiandipengBetsMap,
     incrementTiandipengBetsMap,
     resetTiandipengBetsMap,

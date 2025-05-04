@@ -834,7 +834,6 @@ export const useGameStore = defineStore('game', () => {
     hasCurrentPillar,
     numberPillarMap,
     pillarNumbersMap,
-
     selectedPillarNumbers,
     isPillarsContinuous,
     activeXingpengBetCounts,
