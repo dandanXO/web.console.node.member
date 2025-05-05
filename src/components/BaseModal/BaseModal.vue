@@ -64,7 +64,7 @@ defineExpose({
           @click="emit('onCloseModal')"
         />
       </div>
-      <div :class="bodyClass">
+      <div class="px-5" :class="bodyClass">
         <slot />
       </div>
       <div class="flex items-center justify-center gap-[10px] pt-[10px]">
