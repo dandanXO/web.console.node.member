@@ -4,6 +4,7 @@ import { useForm } from 'vee-validate'
 import { object, string } from 'yup'
 import { toTypedSchema } from '@vee-validate/yup'
 import { useI18n } from 'vue-i18n'
+import BaseModal from '@/components/BaseModal/BaseModal.vue'
 
 const { t } = useI18n()
 const validationSchema = toTypedSchema(
@@ -29,7 +30,7 @@ const [oldPassword, oldPasswordAttrs] = defineField('oldPassword')
 const [newPassword, newPasswordAttrs] = defineField('newPassword')
 const [confirmPassword, confirmPasswordAttrs] = defineField('confirmPassword')
 
-const dialogRef = ref<HTMLDialogElement | null>(null)
+const modalRef = ref<InstanceType<typeof BaseModal>>()
 const showErrors = ref(false)
 
 const handleClearInputs = () => {
@@ -47,38 +48,35 @@ const handleConfirmUpdatePassword = handleSubmit(
 )
 
 const handleCloseModal = () => {
-  dialogRef.value?.close()
+  modalRef.value?.close()
   handleClearInputs()
 }
 
 defineExpose({
   showModal() {
-    if (dialogRef.value) {
-      dialogRef.value.show()
-    }
+    modalRef.value?.showModal()
   },
 })
 </script>
 <template>
-  <dialog ref="dialogRef" class="modal bg-[#00000066]">
-    <div class="flex h-[281px] w-[350px] flex-col rounded-[20px] bg-white">
+  <BaseModal
+    ref="modalRef"
+    :title="$t('personalInfo.changePassword')"
+    :show-close-button="true"
+    :confirm-button-text="$t('personalInfo.confirmUpdate')"
+    :cancel-button-text="$t('personalInfo.clear')"
+    :show-confirm-button="false"
+    :show-cancel-button="false"
+    @on-close-modal="handleCloseModal"
+    @on-confirm-modal="handleConfirmUpdatePassword"
+    body-class="border-t border-[#E8E8E8]"
+    class="max-w-[350px]"
+  >
+    <div class="flex flex-col">
       <div
-        class="flex h-[50px] items-center justify-between border-b border-[#E8E8E8] pl-5 pr-[5px]"
+        class="\ flex flex-col gap-[10px] px-5 pt-[15px] font-noto-sans-tc text-[13px] text-txt-card-base"
       >
-        <div class="text-txt-card-title flex items-center font-noto-sans-tc text-[16px] font-bold">
-          {{ $t('personalInfo.changePassword') }}
-        </div>
-        <img
-          class="h-[40px] w-[40px] cursor-pointer p-[10px]"
-          src="@/assets/images/modal-close-icon.svg"
-          alt="close button"
-          @click="handleCloseModal"
-        />
-      </div>
-      <div
-        class="flex max-h-[191px] min-h-[191px] flex-col gap-[10px] px-5 py-[15px] font-noto-sans-tc text-[13px] text-txt-card-base"
-      >
-        <div class="flex h-[47px] flex-col gap-1">
+        <div class="flex h-[47px] flex-col">
           <div class="flex items-center gap-2.5">
             <label for="oldPassword" class="min-w-[91px] font-medium">
               {{ $t('personalInfo.enterOldPassword') }}
@@ -98,7 +96,7 @@ defineExpose({
             {{ errors.oldPassword }}
           </div>
         </div>
-        <div class="flex h-[47px] flex-col gap-1">
+        <div class="flex h-[47px] flex-col">
           <div class="flex items-center gap-2.5">
             <label for="newPassword" class="min-w-[91px] font-medium">
               {{ $t('personalInfo.enterNewPassword') }}
@@ -118,7 +116,7 @@ defineExpose({
             {{ errors.newPassword }}
           </div>
         </div>
-        <div class="flex h-[47px] flex-col gap-1">
+        <div class="flex h-[47px] flex-col">
           <div class="flex items-center gap-2.5">
             <label for="confirmPassword" class="min-w-[91px] font-medium">
               {{ $t('personalInfo.confirmNewPassword') }}
@@ -139,7 +137,8 @@ defineExpose({
           </div>
         </div>
       </div>
-      <div class="flex h-[40px] items-center justify-center gap-[5px]">
+      <div class="mb-[-10px] flex items-center justify-center gap-[5px] pt-[10px]">
+        <!-- BaseModal 的 action 有個pt 10px高度，所以需要用 mb-[-10px] 減去, 這樣modal底部才能還原padding 10px -->
         <button
           class="rounded-xl bg-[#666] px-3 py-1 text-[13px] text-white"
           @click="handleClearInputs"
@@ -154,5 +153,5 @@ defineExpose({
         </button>
       </div>
     </div>
-  </dialog>
+  </BaseModal>
 </template>
