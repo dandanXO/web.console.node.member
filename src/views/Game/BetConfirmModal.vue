@@ -34,7 +34,7 @@ defineExpose({ showModal, close })
     :show-confirm-loading="showConfirmLoading"
     show-close-button
     @onConfirmModal="onConfirm"
-    @onCloseModal="onCancel"
+    @onCancelModal="onCancel"
     class="min-w-[500px]"
   >
     <template v-slot:title>

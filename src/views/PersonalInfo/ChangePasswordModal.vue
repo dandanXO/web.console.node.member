@@ -65,16 +65,15 @@ defineExpose({
     :show-close-button="true"
     :confirm-button-text="$t('personalInfo.confirmUpdate')"
     :cancel-button-text="$t('personalInfo.clear')"
-    :show-confirm-button="false"
-    :show-cancel-button="false"
-    @on-close-modal="handleCloseModal"
-    @on-confirm-modal="handleConfirmUpdatePassword"
+    @onCancelModal="handleCloseModal"
+    @onConfirmModal="handleConfirmUpdatePassword"
     body-class="border-t border-[#E8E8E8]"
-    class="max-w-[350px]"
+    title-class="px-5"
+    class="max-w-[350px] !px-0"
   >
     <div class="flex flex-col">
       <div
-        class="\ flex flex-col gap-[10px] px-5 pt-[15px] font-noto-sans-tc text-[13px] text-txt-card-base"
+        class="mb-[-5px] flex flex-col gap-[10px] px-5 pt-[15px] font-noto-sans-tc text-[13px] text-txt-card-base"
       >
         <div class="flex h-[47px] flex-col">
           <div class="flex items-center gap-2.5">
@@ -136,21 +135,6 @@ defineExpose({
             {{ errors.confirmPassword }}
           </div>
         </div>
-      </div>
-      <div class="mb-[-10px] flex items-center justify-center gap-[5px] pt-[10px]">
-        <!-- BaseModal 的 action 有個pt 10px高度，所以需要用 mb-[-10px] 減去, 這樣modal底部才能還原padding 10px -->
-        <button
-          class="rounded-xl bg-[#666] px-3 py-1 text-[13px] text-white"
-          @click="handleClearInputs"
-        >
-          {{ $t('personalInfo.clear') }}
-        </button>
-        <button
-          class="rounded-xl bg-main-700 px-3 py-1 text-[13px] text-white"
-          @click="handleConfirmUpdatePassword"
-        >
-          {{ $t('personalInfo.confirmUpdate') }}
-        </button>
       </div>
     </div>
   </BaseModal>
