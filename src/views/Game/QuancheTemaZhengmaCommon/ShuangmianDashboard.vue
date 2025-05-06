@@ -50,7 +50,7 @@ const bindEvents = () => {
   socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
     if (!isComponentActive.value) return
 
-    const isRspFromShuangmian = data.msg.orders.every((order) =>
+    const isRspFromShuangmian = data.msg.orders?.every((order) =>
       isShuangmianPlayType(order.play_id as DetailPlayType),
     )
     if (!isRspFromShuangmian) return
