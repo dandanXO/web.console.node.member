@@ -29,22 +29,19 @@ const getOddsForBetType = (betType: QiuseTypes) =>
   })
 
 const handleToggleQiuseBetType = (betType: QiuseTypes) => {
-  if (!isQiuseNumberEnabled.value(betType)) {
+  if (
+    !selfPlayStore.isQiuseNumberEnabled({
+      color: props.color as QiuseColors,
+      betType,
+      pickType: props.pickType,
+      serial: props.tabIndex.toString(),
+    })
+  ) {
     return
   }
 
   gameStore.toggleQiuseSelectedBetType(props.color as QiuseColors, betType)
 }
-
-const isQiuseNumberEnabled = computed(
-  () => (betType: QiuseTypes) =>
-    selfPlayStore.isQiuseNumberEnabled({
-      color: props.color as QiuseColors,
-      betType,
-      pickType: props.pickType,
-      serial: props.tabIndex.toString(),
-    }),
-)
 
 const groups = computed(() => [
   [
@@ -139,7 +136,12 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           isSelected(QiuseTypes.single)
             ? `bg-wave-${color} text-white border-wave-${color}`
             : 'bg-[#FFEAEA]',
-          !isQiuseNumberEnabled(QiuseTypes.single) && 'bg-gray-300', // TODO: 設計稿目前沒有 disabled 的狀態
+          !selfPlayStore.isQiuseNumberEnabled({
+            color: color as QiuseColors,
+            betType: QiuseTypes.single,
+            pickType: props.pickType,
+            serial: props.tabIndex.toString(),
+          }) && 'bg-gray-300', // TODO: 設計稿目前沒有 disabled 的狀態
         ]"
       >
         <span
@@ -173,7 +175,12 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           isSelected(betItem.betType)
             ? `bg-wave-${color} text-white border-wave-${color}`
             : 'bg-[#FFEAEA]',
-          !isQiuseNumberEnabled(betItem.betType) && 'bg-gray-300', // TODO: 設計稿目前沒有 disabled 的狀態
+          !selfPlayStore.isQiuseNumberEnabled({
+            color: props.color as QiuseColors,
+            betType: betItem.betType,
+            pickType: props.pickType,
+            serial: props.tabIndex.toString(),
+          }) && 'bg-gray-300', // TODO: 設計稿目前沒有 disabled 的狀態
         ]"
       >
         <span
