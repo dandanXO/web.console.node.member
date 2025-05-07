@@ -10,6 +10,7 @@ import { transformDaysToHours } from '@/utils/time'
 
 import homeIconPath from '@/assets/images/home-icon.svg'
 import backToGameIconPath from '@/assets/images/back-to-game-icon.svg'
+import { storeToRefs } from 'pinia'
 
 const gameStore = useGameStore()
 const authStore = useAuthStore()
@@ -62,12 +63,9 @@ const navItems = computed<NavItem[]>(() => {
   return baseItems.concat(conditionalItems)
 })
 
-const spanStatus = computed(() => {
-  if (!gameStore.currentGameSetting?.span) return SpanStatus.closed
-  return authStore.isOddsMode
-    ? gameStore.currentGameSetting.span.status_2
-    : gameStore.currentGameSetting.span.status_1
-})
+const { isSpanOpen, spanStatus } = storeToRefs(gameStore)
+
+const showSpanCode = computed(() => !!spanStatus.value)
 
 const closedAt = computed(() => {
   if (!gameStore.currentGameSetting?.span) return null
@@ -82,10 +80,6 @@ const openedAt = computed(() => {
     ? gameStore.currentGameSetting.span.opened_at_2
     : gameStore.currentGameSetting.span.opened_at_1
 })
-
-const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
-
-const showSpanCode = computed(() => !!spanStatus.value)
 
 const countDownTime = computed(() => {
   if (!gameStore.currentGameSetting?.span || spanStatus.value === null) return 0
