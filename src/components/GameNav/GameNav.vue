@@ -32,7 +32,11 @@ const navItems = computed<NavItem[]>(() => {
       label: 'gameNav.rules',
       params: { gameId: gameStore.currentGameId },
     },
-    { name: 'lobby', label: 'gameNav.personalInfo' },
+    {
+      name: 'personal-info',
+      label: 'gameNav.personalInfo',
+      params: { gameId: gameStore.currentGameId },
+    },
     { name: 'lobby', label: 'gameNav.changePassword' },
     {
       name: 'game-results',

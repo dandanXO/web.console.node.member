@@ -30,6 +30,7 @@ defineExpose({ showModal, close })
     :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
     show-close-button
     @onConfirmModal="onConfirm"
+    @onCancelModal="onCancel"
     @onCloseModal="onCancel"
     class="min-w-[500px]"
   >

@@ -52,8 +52,8 @@ const NAV_LINKS: NavLink[] = [
     text: t('lobbyNav.announcements'),
   },
   {
-    id: 'profile',
-    url: '/game-1',
+    id: 'lobby-personal-info',
+    url: '/lobby/personal-info',
     iconUrl: profileIcon,
     text: t('lobbyNav.personalInfo'),
   },

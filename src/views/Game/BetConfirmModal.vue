@@ -34,6 +34,7 @@ defineExpose({ showModal, close })
     :show-confirm-loading="showConfirmLoading"
     show-close-button
     @onConfirmModal="onConfirm"
+    @onCancelModal="onCancel"
     @onCloseModal="onCancel"
     class="min-w-[500px]"
   >

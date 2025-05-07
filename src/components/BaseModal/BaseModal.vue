@@ -7,6 +7,8 @@ defineOptions({
 
 interface Props {
   title?: string
+  titleClass?: string
+  bodyClass?: string
   confirmButtonText?: string
   cancelButtonText?: string
   showCloseButton?: boolean
@@ -26,6 +28,7 @@ const dialogRef = ref<HTMLDialogElement | null>(null)
 
 const emit = defineEmits<{
   (e: 'onCloseModal'): void
+  (e: 'onCancelModal'): void
   (e: 'onConfirmModal'): void
 }>()
 
@@ -54,8 +57,8 @@ defineExpose({
       class="modal-box px-[20px] py-[10px] text-[14px] font-[400] text-txt-card-base"
       v-bind="$attrs"
     >
-      <div class="relative mb-[10px] flex items-center">
-        <div class="text-txt-card-title flex items-center text-[16px] font-bold leading-[30px]">
+      <div class="relative mb-[10px] flex items-center" :class="titleClass">
+        <div class="flex items-center text-[16px] font-bold leading-[30px] text-txt-card-tit">
           <slot name="title">{{ title }}</slot>
         </div>
         <img
@@ -66,13 +69,15 @@ defineExpose({
           @click="emit('onCloseModal')"
         />
       </div>
-      <slot />
+      <div :class="bodyClass">
+        <slot />
+      </div>
       <div class="flex items-center justify-center gap-[10px] pt-[10px]">
         <!-- TODO: Make into SFC (PillButton) -->
         <button
           v-if="showCancelButton"
           class="btn h-fit min-h-[30px] rounded-[20px] border-[#666] bg-[#666] px-[20px] py-[5px] text-[12px] font-[700] text-white hover:border-txt-card-tit hover:bg-txt-card-tit"
-          @click="emit('onCloseModal')"
+          @click="emit('onCancelModal')"
         >
           {{ cancelButtonText || $t('modal.cancel') }}
         </button>

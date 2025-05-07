@@ -57,6 +57,7 @@ defineExpose({ showModal, close, addRspData })
     :show-confirm-button="isAbleToBet"
     :show-confirm-loading="showConfirmLoading"
     @onConfirmModal="onConfirm"
+    @onCancelModal="onCancel"
     @onCloseModal="onCancel"
     class="min-w-[500px]"
   >

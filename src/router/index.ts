@@ -89,6 +89,17 @@ const router = createRouter({
       },
     },
     {
+      path: '/lobby/personal-info',
+      name: 'lobby-personal-info',
+      components: {
+        pc: () => import('../views/PersonalInfo/PersonalInfoView.vue'),
+        mobile: () => import('../views/MobilePersonalInfo/MobilePersonalInfoView.vue'),
+      },
+      meta: {
+        requiresAuth: true,
+      },
+    },
+    {
       path: '/game/:gameId',
       name: 'game',
       components: {
@@ -133,6 +144,17 @@ const router = createRouter({
       },
     },
     {
+      path: '/personal-info/:gameId',
+      name: 'personal-info',
+      components: {
+        pc: () => import('../views/PersonalInfo/PersonalInfoView.vue'),
+        mobile: () => import('../views/MobilePersonalInfo/MobilePersonalInfoView.vue'),
+      },
+      meta: {
+        requiresAuth: true,
+      },
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
       redirect: {
@@ -143,7 +165,7 @@ const router = createRouter({
 })
 
 // Navigation guard
-router.beforeEach(async (to) => {
+router.beforeEach(async (to, from) => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
 
