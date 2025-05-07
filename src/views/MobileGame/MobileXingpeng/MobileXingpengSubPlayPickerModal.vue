@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
+import { useXingpengPlayStore } from '@/stores'
 import type { XingpengSubPlayType } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
-const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const open = defineModel<boolean>()
 
@@ -17,7 +17,7 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
 ]
 
 const handleClickSubPlay = (subPlay: XingpengSubPlayType) => {
-  gameStore.currentXingpengNavId = subPlay
+  selfPlayStore.currentXingpengNavId = subPlay
   open.value = false
 }
 </script>
@@ -32,7 +32,7 @@ const handleClickSubPlay = (subPlay: XingpengSubPlayType) => {
         :key="index"
         class="text-card-title flex cursor-pointer items-center justify-center rounded-[8px] border border-bw-200 bg-[#EDEDED] p-[10px]"
         :class="{
-          'border border-[#F8AF3E] bg-[#FFFFDC]': gameStore.currentXingpengNavId === subPlay,
+          'border border-[#F8AF3E] bg-[#FFFFDC]': selfPlayStore.currentXingpengNavId === subPlay,
         }"
         @click="handleClickSubPlay(subPlay)"
       >

@@ -12,14 +12,14 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const selfPlayStore = useXingpengPlayStore()
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 // TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const isSelected = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (selfPlayStore.isZhupengLike) {
     return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
@@ -33,7 +33,7 @@ const isNumberEnabled = computed<boolean>(() => {
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (selfPlayStore.isZhupengLike) {
     const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
     const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
     return hasPillarIndex && !isPillarNumber
@@ -78,7 +78,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (gameStore.isZhupengLike) {
+  if (selfPlayStore.isZhupengLike) {
     gameStore.togglePillarNumber(idx)
   } else {
     gameStore.toggleSelectedNumber(idx)

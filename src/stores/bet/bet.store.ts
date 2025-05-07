@@ -19,6 +19,7 @@ import {
   useQuancheTemaZhengmaPlayStore,
   useSocketStore,
   useTiandipengPlayStore,
+  useXingpengPlayStore,
 } from '@/stores'
 import {
   generateQuancheTemaZhengmaSlips,
@@ -50,6 +51,7 @@ export const useBetStore = defineStore('bet', () => {
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
   const qiusePlayStore = useQiusePlayStore()
+  const xingpengPlayStore = useXingpengPlayStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
 
   const isConfirmBetLoading = ref(false)
@@ -75,12 +77,18 @@ export const useBetStore = defineStore('bet', () => {
   } = useShuangmianBets()
 
   // 星碰玩法下注狀態
-  const { xingpengBetsMap, updateXingpengBetsMap, incrementXingpengBetsMap, resetXingpengBetsMap } =
-    useXingpengBets()
+  const {
+    xingpengBetsMap,
+    activeXingpengBetCounts,
+    updateXingpengBetsMap,
+    incrementXingpengBetsMap,
+    resetXingpengBetsMap,
+  } = useXingpengBets()
 
   // 天地碰玩法下注狀態
   const {
     tiandipengBetsMap,
+    activeTiandipengBetCounts,
     updateTiandipengBetsMap,
     incrementTiandipengBetsMap,
     resetTiandipengBetsMap,
@@ -192,10 +200,10 @@ export const useBetStore = defineStore('bet', () => {
           amountBetsMap: xingpengBetsMap.value,
           lianpengPlayIdMap: lianpengPlayIdMap,
           zhupengPlayIdMap: zhupengPlayIdMap,
-          isLianpeng: gameStore.isLianpeng,
-          isZhupeng: gameStore.isZhupeng,
-          isShuangxingLianzhupeng: gameStore.isShuangxingLianzhupeng,
-          isShuanglianpeng: gameStore.isShuanglianpeng,
+          isLianpeng: xingpengPlayStore.isLianpeng,
+          isZhupeng: xingpengPlayStore.isZhupeng,
+          isShuangxingLianzhupeng: xingpengPlayStore.isShuangxingLianzhupeng,
+          isShuanglianpeng: xingpengPlayStore.isShuanglianpeng,
         })
 
         orders.push(...xingpengOrders)
@@ -204,6 +212,10 @@ export const useBetStore = defineStore('bet', () => {
       }
 
       case 'TIANDIPENG': {
+        const pillarNumsList = Object.values(gameStore.pillarNumbersMap)
+        const pillarNumberCounts = pillarNumsList.map((nums) => nums.length)
+        if (pillarNumberCounts.length <= 1) return
+
         const tianpengOrders = generateTiandipengOrders({
           gameId: gameStore.currentGameId,
           spanId: gameStore.currentSpanInfo!.id,
@@ -333,10 +345,12 @@ export const useBetStore = defineStore('bet', () => {
     incrementDuoxuanBetsMap,
     resetDuoxuanBetsMap,
     xingpengBetsMap,
+    activeXingpengBetCounts,
     updateXingpengBetsMap,
     incrementXingpengBetsMap,
     resetXingpengBetsMap,
     tiandipengBetsMap,
+    activeTiandipengBetCounts,
     updateTiandipengBetsMap,
     incrementTiandipengBetsMap,
     resetTiandipengBetsMap,

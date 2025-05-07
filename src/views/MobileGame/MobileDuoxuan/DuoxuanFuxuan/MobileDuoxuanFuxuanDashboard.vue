@@ -10,7 +10,13 @@ import {
   type DuoxuanBetReqMsg,
   type DuoxuanBuzhongPlayType,
 } from '@/types'
-import { useDuoxuanPlayStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useDuoxuanPlayStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+} from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -32,6 +38,7 @@ const socketStore = useSocketStore()
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -51,12 +58,12 @@ const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [selfPlayStore.c
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.duoxuanAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.duoxuanBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const amount = computed(() => {
   const pengCount = selfPlayStore.duoxuanBetCount
-  const amount = gameStore.duoxuanAmountBetsMap.get(selfPlayStore.currentDuoxuanId) ?? 0
+  const amount = betStore.duoxuanBetsMap.get(selfPlayStore.currentDuoxuanId) ?? 0
   return new BigNumber(amount).times(pengCount).toString()
 })
 
@@ -66,7 +73,7 @@ const focusBetType = (betType?: DuoxuanBuzhongPlayType) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateDuoxuanBetAmount({
+    betStore.updateDuoxuanBetsMap({
       play: focusedBetType.value,
       amount: Number(value),
     })
@@ -75,7 +82,7 @@ const handleBetNumpadUpdate = (value: string) => {
     if (isDisabled) return
 
     activeBetTypes.value.forEach((betType) =>
-      gameStore.updateDuoxuanBetAmount({
+      betStore.updateDuoxuanBetsMap({
         play: betType,
         amount: Number(value),
       }),
@@ -90,13 +97,14 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.duoxuanAmountBetsMap.clear()
+  betStore.duoxuanBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
-  betReqMsg.value = gameStore.postCurrentDuoxuanBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   if (!betReqMsg.value?.data.orders.length) return
   betBottomModalOpen.value = false
   betResultModalRef.value?.showModal()
@@ -115,7 +123,7 @@ const toastSuccess = () => {
 
 const confirmBetResultModal = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentDuoxuanBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetResultModal = () => {

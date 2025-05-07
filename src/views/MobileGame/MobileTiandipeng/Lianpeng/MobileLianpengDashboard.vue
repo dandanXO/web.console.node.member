@@ -57,7 +57,7 @@ const focusedBetType = ref<TiandipengBetCountType>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.tiandipengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.tiandipengBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const focusBetType = (betType?: TiandipengBetCountType) => {
@@ -66,13 +66,13 @@ const focusBetType = (betType?: TiandipengBetCountType) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateTiandipengBetAmount({
+    betStore.updateTiandipengBetsMap({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
     activeBetTypes.forEach((betType) =>
-      gameStore.updateTiandipengBetAmount({
+      betStore.updateTiandipengBetsMap({
         play: betType,
         amount: Number(value),
       }),
@@ -86,7 +86,7 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.tiandipengAmountBetsMap.clear()
+  betStore.tiandipengBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
@@ -179,7 +179,7 @@ const bindEvents = () => {
 onMounted(() => {
   bindEvents()
   gameStore.clearSelectedNumbers()
-  gameStore.tiandipengAmountBetsMap.clear()
+  betStore.tiandipengBetsMap.clear()
 })
 </script>
 

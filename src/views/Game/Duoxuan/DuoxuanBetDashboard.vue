@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted } from 'vue'
 
 import { useIsComponentActive, useFallbackToast } from '@/composables'
-import { useGameStore, useSocketStore, useDuoxuanPlayStore } from '@/stores'
+import { useGameStore, useSocketStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
@@ -24,17 +24,19 @@ const { showErrorToast } = useFallbackToast()
 const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betStore = useBetStore()
 const betReqMsg = ref<DuoxuanBetReqMsg>()
 const showConfirmLoading = ref(false)
 
 const handleTestConfirmBet = () => {
-  betReqMsg.value = gameStore.postCurrentDuoxuanBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentDuoxuanBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {

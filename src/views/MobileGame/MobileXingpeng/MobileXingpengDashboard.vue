@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import { onBeforeMount, ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useXingpengPlayStore } from '@/stores'
 import MobileLianpengDashboard from './Lianpeng/MobileLianpengDashboard.vue'
 import MobileZhupengLikeDashboard from './ZhupengLike/MobileZhupengLikeDashboard.vue'
 import MobileXingpengNavbar from './MobileXingpengNavbar.vue'
 import MobileXingpengSubPlayPickerModal from './MobileXingpengSubPlayPickerModal.vue'
 
-const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const subPlayPickerModalOpen = ref(false)
 
 onBeforeMount(() => {
-  gameStore.currentXingpengNavId = 'LIANPENG'
+  selfPlayStore.currentXingpengNavId = 'LIANPENG'
 })
 </script>
 
@@ -21,6 +21,6 @@ onBeforeMount(() => {
 
   <MobileXingpengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
-  <MobileLianpengDashboard v-if="gameStore.isLianpeng" />
-  <MobileZhupengLikeDashboard v-else-if="gameStore.isZhupengLike" />
+  <MobileLianpengDashboard v-if="selfPlayStore.isLianpeng" />
+  <MobileZhupengLikeDashboard v-else-if="selfPlayStore.isZhupengLike" />
 </template>

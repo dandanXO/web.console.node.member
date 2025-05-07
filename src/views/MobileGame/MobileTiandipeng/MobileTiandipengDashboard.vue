@@ -17,6 +17,6 @@ const subPlayPickerModalOpen = ref(false)
 
   <MobileTiandipengSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
-  <!-- <MobileLianpengDashboard v-if="gameStore.isLianpeng" /> -->
+  <!-- <MobileLianpengDashboard v-if="selfPlayStore.isTianLianpeng" /> -->
   <MobileZhupengLikeDashboard v-if="selfPlayStore.isTianZhupengLike" />
 </template>

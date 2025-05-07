@@ -2,13 +2,14 @@
 import { computed, type StyleValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 10
 
 const { t } = useI18n()
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -18,8 +19,8 @@ const gridCellsStyle = computed<StyleValue>(() => {
 })
 
 const headerTitle = computed(() => {
-  if (gameStore.isThreeZhongTwo) return t('xingpengNumberPickers.threeZhongTwo')
-  if (gameStore.isTwoZhongTe) return t('xingpengNumberPickers.twoZhongTe')
+  if (selfPlayStore.isThreeZhongTwo) return t('xingpengNumberPickers.threeZhongTwo')
+  if (selfPlayStore.isTwoZhongTe) return t('xingpengNumberPickers.twoZhongTe')
   return t('xingpengNumberPickers.lianpeng')
 })
 </script>

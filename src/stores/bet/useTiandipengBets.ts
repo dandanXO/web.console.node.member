@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import type { TiandipengBetCountType } from '@/types'
@@ -9,6 +9,8 @@ import { getLianpengCount, getTiandiZhupengCount, getZhupengCount } from '@/util
 export const useTiandipengBets = () => {
   const gameStore = useGameStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
+
+  const tiandipengBetsMap = ref(new Map<TiandipengBetCountType, number>())
 
   const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
     () => {
@@ -35,8 +37,6 @@ export const useTiandipengBets = () => {
       return {}
     },
   )
-
-  const tiandipengBetsMap = ref(new Map<TiandipengBetCountType, number>())
 
   const updateTiandipengBetsMap = ({
     play,
@@ -65,6 +65,13 @@ export const useTiandipengBets = () => {
   const resetTiandipengBetsMap = () => {
     tiandipengBetsMap.value.clear()
   }
+
+  watch(activeTiandipengBetCounts, (counts) => {
+    const plays = Object.keys(counts) as TiandipengBetCountType[]
+    for (const play of plays) {
+      !counts[play] && tiandipengBetsMap.value.delete(play)
+    }
+  })
 
   return {
     tiandipengBetsMap,

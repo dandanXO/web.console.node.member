@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { useGameStore, useTiandipengPlayStore } from '@/stores'
+import { useTiandipengPlayStore } from '@/stores'
 import type { TiandipengSubPlayType } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
 const selfPlayStore = useTiandipengPlayStore()
-const gameStore = useGameStore()
 
 const open = defineModel<boolean>()
 

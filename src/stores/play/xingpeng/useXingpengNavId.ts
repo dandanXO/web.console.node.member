@@ -10,7 +10,7 @@ export const useXingpengNavId = () => {
 
   const isTwoZhongTe = computed(() => currentXingpengNavId.value === 'TWO_ZHONG_TE')
 
-  // 如同連碰一樣需要只選球的類型
+  /** 如同連碰一樣需要只選球的類型 */
   const isLianpengLike = computed(
     () => isLianpeng.value || isThreeZhongTwo.value || isTwoZhongTe.value,
   )
@@ -25,7 +25,7 @@ export const useXingpengNavId = () => {
 
   const isShuanglianpeng = computed(() => currentXingpengNavId.value === 'SHUANGLIANPENG')
 
-  // 如同柱碰一樣需要選柱的類型
+  /** 如同柱碰一樣需要選柱的類型 */
   const isZhupengLike = computed(
     () =>
       isZhupeng.value ||

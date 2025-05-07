@@ -9,10 +9,23 @@ import type {
   XingpengStepPlayData,
 } from '@/types'
 import { xingpengPlays } from '@/utils/constants'
+import { useXingpengNavId } from './useXingpengNavId'
 
 export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+
+  const {
+    currentXingpengNavId,
+    isLianpeng,
+    isThreeZhongTwo,
+    isTwoZhongTe,
+    isLianpengLike,
+    isZhupeng,
+    isShuangxingLianzhupeng,
+    isShuanglianpeng,
+    isZhupengLike,
+  } = useXingpengNavId()
 
   const xingpengControlModeDataMap = computed(() => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
@@ -66,6 +79,15 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   }
 
   return {
+    currentXingpengNavId,
+    isLianpeng,
+    isThreeZhongTwo,
+    isTwoZhongTe,
+    isLianpengLike,
+    isZhupeng,
+    isShuangxingLianzhupeng,
+    isShuanglianpeng,
+    isZhupengLike,
     getXingpengNumberRewardOptionMap,
     getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,

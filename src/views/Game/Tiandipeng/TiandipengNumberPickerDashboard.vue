@@ -2,22 +2,22 @@
 import { storeToRefs } from 'pinia'
 import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
 
-import { useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
 import ExpressPicker from '../ExpressPicker.vue'
 import TiandipengNav from './TiandipengNav.vue'
-import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 
 const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const betStore = useBetStore()
 const { currentGameId } = storeToRefs(gameStore)
 
 watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
     gameStore.resetNumberPickers()
-    gameStore.resetTiandipengBetAmounts()
+    betStore.resetTiandipengBetsMap()
   },
 )
 
@@ -52,7 +52,6 @@ onBeforeUnmount(gameStore.resetNumberPickers)
       <ExpressPicker :feature-flags-override="{ addBets: false }" />
 
       <!-- 選號區 -->
-      <LianpengLikeNumberPickers v-if="selfPlayStore.isTianLianpengLike" />
       <ZhupengLikeNumberPickers v-if="selfPlayStore.isTianZhupengLike" />
     </div>
   </div>
