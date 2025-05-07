@@ -50,11 +50,6 @@ defineExpose({
     }
   },
 })
-
-const handleCloseModal = () => {
-  emit('onCloseModal')
-  emit('onCancelModal')
-}
 </script>
 <template>
   <dialog ref="dialogRef" class="modal bg-[#00000066]">
@@ -71,7 +66,7 @@ const handleCloseModal = () => {
           class="ml-auto mr-[-15px] h-[40px] w-[40px] cursor-pointer p-[10px]"
           src="@/assets/images/modal-close-icon.svg"
           alt="close button"
-          @click="handleCloseModal"
+          @click="emit('onCloseModal')"
         />
       </div>
       <div :class="bodyClass">

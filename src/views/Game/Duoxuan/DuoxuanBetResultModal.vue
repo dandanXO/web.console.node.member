@@ -58,6 +58,7 @@ defineExpose({ showModal, close, addRspData })
     :show-confirm-loading="showConfirmLoading"
     @onConfirmModal="onConfirm"
     @onCancelModal="onCancel"
+    @onCloseModal="onCancel"
     class="min-w-[500px]"
   >
     <template #title>

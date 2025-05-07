@@ -35,6 +35,7 @@ defineExpose({ showModal, close })
     show-close-button
     @onConfirmModal="onConfirm"
     @onCancelModal="onCancel"
+    @onCloseModal="onCancel"
     class="min-w-[500px]"
   >
     <template v-slot:title>

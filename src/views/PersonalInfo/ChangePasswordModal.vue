@@ -47,6 +47,10 @@ const handleConfirmUpdatePassword = handleSubmit(
   },
 )
 
+const handleCancelModal = () => {
+  handleClearInputs()
+}
+
 const handleCloseModal = () => {
   modalRef.value?.close()
   handleClearInputs()
@@ -65,7 +69,8 @@ defineExpose({
     :show-close-button="true"
     :confirm-button-text="$t('personalInfo.confirmUpdate')"
     :cancel-button-text="$t('personalInfo.clear')"
-    @onCancelModal="handleCloseModal"
+    @onCancelModal="handleCancelModal"
+    @onCloseModal="handleCloseModal"
     @onConfirmModal="handleConfirmUpdatePassword"
     body-class="border-t border-[#E8E8E8]"
     title-class="px-5"
