@@ -76,7 +76,7 @@ const bindEvents = () => {
   socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
     if (!isComponentActive.value) return
 
-    const isRspFromQuancheTemaZhengma = data.msg.orders.every(isQuancheTemaZhengmaOrder)
+    const isRspFromQuancheTemaZhengma = data.msg.orders?.every(isQuancheTemaZhengmaOrder)
     if (!isRspFromQuancheTemaZhengma) return
 
     if (data.msg.test) {
