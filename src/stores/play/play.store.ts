@@ -80,12 +80,33 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
     // WS: 04.02
     socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
       // 只接收當前 game_id & play_id 的 PUSH 訊號
+
       if (
         data.err === ErrorCode.success &&
         data.msg.step.game_id === gameStore.currentGameId &&
-        data.msg.step.play_id === currentMainPlayId.value
+        data.msg.step.play_id.includes(currentMainPlayId.value)
       ) {
-        currentStepData.value = data.msg.step
+        if (currentStepData.value) {
+          const newPlayData = data.msg.step.data.option.play
+          const currentPlayData = currentStepData.value.data.option.play
+
+          // Push 的 data 並不包含全部的 step 資料, 因此只更新相同 Push 過來的 key 的值
+          const keyToUpdate = Object.keys(newPlayData)[0]
+
+          if (keyToUpdate && keyToUpdate in currentPlayData) {
+            ;(currentPlayData as any)[keyToUpdate] =
+              newPlayData[keyToUpdate as keyof typeof newPlayData]
+          }
+
+          // for (const key in newPlayData) {
+          //   if (key in currentPlayData) {
+          //     currentPlayData[key as keyof typeof currentPlayData] = {
+          //       ...(currentPlayData as any)[key],
+          //       ...(newPlayData as any)[key],
+          //     }
+          //   }
+          // }
+        }
       }
     })
   }
