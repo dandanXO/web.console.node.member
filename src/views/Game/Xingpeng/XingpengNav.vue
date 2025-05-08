@@ -23,7 +23,7 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
       :class="{
         'border-b-2 border-main-400': selfPlayStore.currentXingpengNavId === subPlay,
       }"
-      @click="selfPlayStore.currentXingpengNavId = subPlay"
+      @click="selfPlayStore.updateXingpengNavId(subPlay)"
       v-for="subPlay in XINGPENG_SUB_PLAYS"
       :key="subPlay"
     >

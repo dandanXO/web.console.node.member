@@ -10,7 +10,7 @@ const open = defineModel<boolean>()
 const TIANDIPENG_SUB_PLAYS: TiandipengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 
 const handleClickSubPlay = (subPlay: TiandipengSubPlayType) => {
-  selfPlayStore.currentTiandipengNavId = subPlay
+  selfPlayStore.updateTiandipengNavId(subPlay)
   open.value = false
 }
 </script>

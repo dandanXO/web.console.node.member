@@ -20,7 +20,7 @@ watch(
 )
 
 onBeforeMount(() => {
-  selfPlayStore.currentXingpengNavId = 'LIANPENG'
+  selfPlayStore.updateXingpengNavId('LIANPENG')
 })
 
 onBeforeUnmount(selfPlayStore.resetNumberPickers)

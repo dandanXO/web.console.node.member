@@ -18,7 +18,7 @@ const DUOXUANBUZHONG_SUB_PLAYS: DuoxuanBuzhongPlayType[] = [
 ]
 
 const handleClickSubPlay = (subPlay: DuoxuanBuzhongPlayType) => {
-  selfPlayStore.currentDuoxuanId = subPlay
+  selfPlayStore.updateDuoxuanPlayId(subPlay)
   open.value = false
 }
 </script>

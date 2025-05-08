@@ -220,9 +220,6 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedNumbers()
     clearAllPillarsNumbers()
     isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
-
-    // resetXingpengBetAmounts()
-    // resetDuoxuanBetAmounts()
   }
 
   // TODO: put into self custody play store

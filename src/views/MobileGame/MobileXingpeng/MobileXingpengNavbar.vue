@@ -35,7 +35,7 @@ const expressPickerShow = computed(() => {
     <a
       v-if="selfPlayStore.isZhupengLike && gameStore.hasCurrentPillar"
       role="tab"
-      class="tab h-[29px] flex-1 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
+      class="tab h-[40px] flex-1 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           !expressPickerOpen,

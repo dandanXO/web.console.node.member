@@ -17,7 +17,7 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
 ]
 
 const handleClickSubPlay = (subPlay: XingpengSubPlayType) => {
-  selfPlayStore.currentXingpengNavId = subPlay
+  selfPlayStore.updateXingpengNavId(subPlay)
   open.value = false
 }
 </script>

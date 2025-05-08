@@ -214,7 +214,8 @@ export const useBetStore = defineStore('bet', () => {
       case 'TIANDIPENG': {
         const pillarNumsList = Object.values(gameStore.pillarNumbersMap)
         const pillarNumberCounts = pillarNumsList.map((nums) => nums.length)
-        if (pillarNumberCounts.length <= 1) return
+        // 天地碰至少要選兩顆球
+        if (pillarNumberCounts.length < 2) return
 
         const tianpengOrders = generateTiandipengOrders({
           gameId: gameStore.currentGameId,

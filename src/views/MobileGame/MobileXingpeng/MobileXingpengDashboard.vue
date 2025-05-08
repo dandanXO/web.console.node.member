@@ -12,7 +12,7 @@ const selfPlayStore = useXingpengPlayStore()
 const subPlayPickerModalOpen = ref(false)
 
 onBeforeMount(() => {
-  selfPlayStore.currentXingpengNavId = 'LIANPENG'
+  selfPlayStore.updateXingpengNavId('LIANPENG')
 })
 </script>
 

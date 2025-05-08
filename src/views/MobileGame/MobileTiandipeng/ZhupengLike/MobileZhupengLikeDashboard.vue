@@ -218,9 +218,7 @@ const bindEvents = () => {
 watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
-    gameStore.clearAllPillarsNumbers()
-    betStore.tiandipengBetsMap.clear()
-    gameStore.resetCurrentPillarIndex()
+    selfPlayStore.resetNumberPickers({ isMobile: true })
     betStore.resetTiandipengBetsMap()
   },
 )
@@ -228,7 +226,7 @@ watch(
 onMounted(() => {
   bindEvents()
   gameStore.clearAllPillarsNumbers()
-  betStore.tiandipengBetsMap.clear()
+  betStore.resetTiandipengBetsMap()
 })
 
 onBeforeUnmount(() => {
@@ -249,6 +247,7 @@ onBeforeUnmount(() => {
     @clear="gameStore.clearAllPillarsNumbers()"
     @confirm="openBetBottomModal()"
   />
+
   <MobileBetBottomSheet
     :open="gameStore.hasCurrentPillar"
     :number-count="gameStore.getPillarNumbers().length"
