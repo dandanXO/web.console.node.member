@@ -18,6 +18,8 @@ import {
   useQiusePlayStore,
   useQuancheTemaZhengmaPlayStore,
   useSocketStore,
+  useTiandipengPlayStore,
+  useXingpengPlayStore,
 } from '@/stores'
 import {
   generateQuancheTemaZhengmaSlips,
@@ -28,12 +30,19 @@ import {
   generateTestBetConfirmSlips,
   getTestBetConfirmTotalAmount,
   getTestBetConfirmTotalSlips,
+  generateXingpengOrders,
+  generateTiandipengOrders,
+  generateDuoxuanFuxuanOrders,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
 
 import { useDanmaBets } from './useDanmaBets'
 import { useShuangmianBets } from './useShuangmianBets'
+import { useXingpengBets } from './useXingpengBets'
+import { useTiandipengBets } from './useTiandipengBets'
+import { useDuoxuanBets } from './useDuoxuanBets'
+import { lianpengPlayIdMap, zhupengPlayIdMap } from '@/utils/constants'
 
 export const useBetStore = defineStore('bet', () => {
   const authStore = useAuthStore()
@@ -42,6 +51,8 @@ export const useBetStore = defineStore('bet', () => {
   const socketStore = useSocketStore()
   const quancheTemaZhengmaPlayStore = useQuancheTemaZhengmaPlayStore()
   const qiusePlayStore = useQiusePlayStore()
+  const xingpengPlayStore = useXingpengPlayStore()
+  const tiandipengPlayStore = useTiandipengPlayStore()
 
   const isConfirmBetLoading = ref(false)
 
@@ -64,6 +75,28 @@ export const useBetStore = defineStore('bet', () => {
     updateShuangmianBetsMap,
     clearShuangmianBetsMap,
   } = useShuangmianBets()
+
+  // 星碰玩法下注狀態
+  const {
+    xingpengBetsMap,
+    activeXingpengBetCounts,
+    updateXingpengBetsMap,
+    incrementXingpengBetsMap,
+    clearXingpengBetsMap,
+  } = useXingpengBets()
+
+  // 天地碰玩法下注狀態
+  const {
+    tiandipengBetsMap,
+    activeTiandipengBetCounts,
+    updateTiandipengBetsMap,
+    incrementTiandipengBetsMap,
+    clearTiandipengBetsMap,
+  } = useTiandipengBets()
+
+  // 多選玩法下注狀態
+  const { duoxuanBetsMap, updateDuoxuanBetsMap, incrementDuoxuanBetsMap, clearDuoxuanBetsMap } =
+    useDuoxuanBets()
 
   const postBetsToWs = ({
     isTest = false,
@@ -158,11 +191,56 @@ export const useBetStore = defineStore('bet', () => {
         break
       }
 
-      // TODO: 星碰子玩法
+      case 'XINGPENG': {
+        const xingpengOrders = generateXingpengOrders({
+          gameId: gameStore.currentGameId,
+          spanId: gameStore.currentSpanInfo!.id,
+          numbers: gameStore.sortedSelectedNumbers,
+          pillarNumbersMap: gameStore.pillarNumbersMap,
+          amountBetsMap: xingpengBetsMap.value,
+          lianpengPlayIdMap: lianpengPlayIdMap,
+          zhupengPlayIdMap: zhupengPlayIdMap,
+          isLianpeng: xingpengPlayStore.isLianpeng,
+          isZhupeng: xingpengPlayStore.isZhupeng,
+          isShuangxingLianzhupeng: xingpengPlayStore.isShuangxingLianzhupeng,
+          isShuanglianpeng: xingpengPlayStore.isShuanglianpeng,
+        })
 
-      // TODO: 天地碰子玩法
+        orders.push(...xingpengOrders)
 
-      // TODO: 多選子玩法
+        break
+      }
+
+      case 'TIANDIPENG': {
+        const pillarNumsList = Object.values(gameStore.pillarNumbersMap)
+        // 天地碰至少要選兩柱
+        if (pillarNumsList.length < 2) return
+
+        const tianpengOrders = generateTiandipengOrders({
+          gameId: gameStore.currentGameId,
+          spanId: gameStore.currentSpanInfo!.id,
+          amountBetsMap: tiandipengBetsMap.value,
+          pillarNumbersMap: gameStore.pillarNumbersMap,
+          playType: tiandipengPlayStore.isTianZhupeng ? 'ZHUPENG' : 'LIANPENG',
+        })
+
+        orders.push(...tianpengOrders)
+
+        break
+      }
+
+      case 'DUOXUANBUZHONG': {
+        const duoxuanOrders = generateDuoxuanFuxuanOrders({
+          gameId: gameStore.currentGameId,
+          spanId: gameStore.currentSpanInfo!.id,
+          amountBetsMap: duoxuanBetsMap.value,
+          numbers: gameStore.sortedSelectedNumbers,
+        })
+
+        orders.push(...duoxuanOrders)
+
+        break
+      }
     }
 
     if (orders.length > 0) {
@@ -262,6 +340,20 @@ export const useBetStore = defineStore('bet', () => {
     totalShuangmianBetsUnits,
     updateShuangmianBetsMap,
     clearShuangmianBetsMap,
+    duoxuanBetsMap,
+    updateDuoxuanBetsMap,
+    incrementDuoxuanBetsMap,
+    clearDuoxuanBetsMap,
+    xingpengBetsMap,
+    activeXingpengBetCounts,
+    updateXingpengBetsMap,
+    incrementXingpengBetsMap,
+    clearXingpengBetsMap,
+    tiandipengBetsMap,
+    activeTiandipengBetCounts,
+    updateTiandipengBetsMap,
+    incrementTiandipengBetsMap,
+    clearTiandipengBetsMap,
     postBetsToWs,
     updateConfirmBetLoading,
     bindEvents,

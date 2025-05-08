@@ -1,7 +1,7 @@
-import { computed, readonly, ref } from 'vue'
+import { computed, readonly } from 'vue'
 import { defineStore } from 'pinia'
 
-import { usePlayStore, useAuthStore } from '@/stores'
+import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
 import {
   type PlayControlRetainOption,
   type PlayControlRewardOption,
@@ -10,22 +10,21 @@ import {
   type TiandipengSubPlayType,
 } from '@/types'
 import { tiandipengPlays } from '@/utils/constants'
+import { useTiandipengNavId } from './useTiandipengNavId'
 
 export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
-  const currentTiandipengNavId = ref<TiandipengSubPlayType>('TIANLIANPENG')
-
   const authStore = useAuthStore()
+  const gameStore = useGameStore()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
 
-  const isTianLianpeng = computed(() => currentTiandipengNavId.value === 'TIANLIANPENG')
-
-  // 如同連碰一樣需要只選球的類型
-  const isTianLianpengLike = computed(() => false) // TODO: 天碰只有特串連碰屬於 LianpengLike UI
-
-  const isTianZhupeng = computed(() => currentTiandipengNavId.value === 'TIANZHUPENG')
-
-  // 如同柱碰一樣需要選柱的類型
-  const isTianZhupengLike = computed(() => isTianLianpeng.value || isTianZhupeng.value)
+  const {
+    currentTiandipengNavId,
+    isTianLianpeng,
+    isTianLianpengLike,
+    isTianZhupeng,
+    isTianZhupengLike,
+  } = useTiandipengNavId()
 
   const tiandipengControlModeDataMap = computed(() => {
     const [mode, type, group] = [
@@ -80,15 +79,23 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     currentTiandipengNavId.value = id
   }
 
+  const resetNumberPickers = ({ isMobile = false } = {}) => {
+    gameStore.clearSelectedNumbers()
+    gameStore.clearAllPillarsNumbers()
+    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    betStore.clearTiandipengBetsMap()
+  }
+
   return {
     currentTiandipengNavId: readonly(currentTiandipengNavId),
     isTianLianpeng,
-    isTianZhupeng,
     isTianLianpengLike,
+    isTianZhupeng,
     isTianZhupengLike,
     getTiandipengNumberRewardOptionMap,
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
     updateTiandipengNavId,
+    resetNumberPickers,
   }
 })

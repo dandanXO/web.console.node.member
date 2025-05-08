@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
+import { useBetStore, useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import {
   ErrorCode,
   type TiandipengBetCountType,
@@ -30,9 +30,10 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betStore = useBetStore()
+const selfPlayStore = useTiandipengPlayStore()
 
 const title = computed(() => {
   if (selfPlayStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
@@ -53,21 +54,20 @@ const selectedNumberCount = computed(() => {
   return gameStore.selectedNumbersSet.size
 })
 
-const handleClearBetAmounts = () => {
-  gameStore.resetNumberPickers()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.setCurrentPillarIndex(0)
-  gameStore.resetTiandipengBetAmounts()
+const handleClearBetsMaps = () => {
+  selfPlayStore.resetNumberPickers()
+  betStore.clearTiandipengBetsMap()
 }
 
 const handleTestConfirmBet = () => {
-  betReqMsg.value = gameStore.postCurrentTiandipengBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentTiandipengBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
@@ -106,7 +106,7 @@ const bindEvents = () => {
 }
 
 onBeforeMount(() => {
-  gameStore.resetTiandipengBetAmounts()
+  betStore.clearTiandipengBetsMap()
 })
 
 onMounted(() => {
@@ -155,7 +155,7 @@ onMounted(() => {
         <div class="flex w-[90px] gap-[5px]">
           <span class="text-txt-card-tit">{{ $t(`tiandipengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
-            {{ gameStore.activeTiandipengBetCounts[play] }}
+            {{ betStore.activeTiandipengBetCounts[play] }}
           </span>
           <span class="text-txt-card-base">{{ $t('tiandipengBetDashboard.peng') }}</span>
         </div>
@@ -183,7 +183,7 @@ onMounted(() => {
       class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
       <BetActions
-        @clearAll="handleClearBetAmounts"
+        @clearAll="handleClearBetsMaps"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"

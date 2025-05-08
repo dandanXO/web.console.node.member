@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useDuoxuanPlayStore, useGameStore } from '@/stores'
+import { useBetStore, useDuoxuanPlayStore } from '@/stores'
 import type { DuoxuanBuzhongPlayType } from '@/types'
 
 const props = defineProps<{ betType: DuoxuanBuzhongPlayType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
+const betStore = useBetStore()
 const selfPlayStore = useDuoxuanPlayStore()
-const gameStore = useGameStore()
 
 const betUnits = computed(() => {
-  const v = gameStore.duoxuanAmountBetsMap.get(props.betType)
+  const v = betStore.duoxuanBetsMap.get(props.betType)
   return v !== 0 ? v : undefined
 })
 

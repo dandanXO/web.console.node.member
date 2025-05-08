@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 
-import { useBetStore, useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { getErrorMessageKey } from '@/utils/error'
 import { MobileModal } from '@/components/MobileModal'
@@ -28,7 +28,6 @@ const rspOrders = ref<XingpengRspOrder[]>([])
 
 const reqOrders = computed(() => props.betReqMsg?.data.orders ?? [])
 
-const gameStore = useGameStore()
 const betStore = useBetStore()
 
 const showModal = () => {
@@ -144,7 +143,7 @@ defineExpose({
               <span class="w-[120px] font-bold text-wave-blue">
                 {{ $t(`tiandipengBetCountType.${order.playId.split('_')[0]}`) }}
                 {{
-                  gameStore.activeTiandipengBetCounts[
+                  betStore.activeTiandipengBetCounts[
                     order.playId.split('_')[0] as TiandipengBetCountType
                   ]
                 }}

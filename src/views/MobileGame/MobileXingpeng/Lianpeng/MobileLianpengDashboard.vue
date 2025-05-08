@@ -10,7 +10,13 @@ import {
   type XingpengBetCountType,
   type XingpengBetReqMsg,
 } from '@/types'
-import { useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useXingpengPlayStore,
+} from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
@@ -32,6 +38,8 @@ const { isComponentActive } = useIsComponentActive()
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+const betStore = useBetStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -51,13 +59,13 @@ const showConfirmLoading = ref(false)
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.xingpengBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const amount = computed(() => {
   const total = activeBetTypes.reduce((total, betType) => {
-    const pengCount = gameStore.activeXingpengBetCounts[betType] ?? 0
-    const amount = gameStore.xingpengAmountBetsMap.get(betType) ?? 0
+    const pengCount = betStore.activeXingpengBetCounts[betType] ?? 0
+    const amount = betStore.xingpengBetsMap.get(betType) ?? 0
     const calc = new BigNumber(amount).times(pengCount)
     return total.plus(calc)
   }, new BigNumber(0))
@@ -70,16 +78,16 @@ const focusBetType = (betType?: XingpengBetCountType) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateXingpengBetAmount({
+    betStore.updateXingpengBetsMap({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
     activeBetTypes.forEach((betType) => {
-      const isDisabled = !gameStore.activeXingpengBetCounts[betType]
+      const isDisabled = !betStore.activeXingpengBetCounts[betType]
       if (isDisabled) return
 
-      gameStore.updateXingpengBetAmount({
+      betStore.updateXingpengBetsMap({
         play: betType,
         amount: Number(value),
       })
@@ -90,18 +98,19 @@ const handleBetNumpadUpdate = (value: string) => {
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
   // 無碰數時不能 focus
-  if (!gameStore.activeXingpengBetCounts[activeBetTypes[0]]) return
+  if (!betStore.activeXingpengBetCounts[activeBetTypes[0]]) return
   focusBetType(activeBetTypes[0])
 }
 
 const clearBetBottomModal = () => {
-  gameStore.xingpengAmountBetsMap.clear()
+  betStore.xingpengBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
-  betReqMsg.value = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   if (!betReqMsg.value?.data.orders.length) return
   betBottomModalOpen.value = false
   betResultModalRef.value?.showModal()
@@ -120,7 +129,7 @@ const toastSuccess = () => {
 
 const confirmBetResultModal = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentXingpengBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetResultModal = () => {
@@ -211,7 +220,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`xingpengSubPlay.${selfPlayStore.currentXingpengNavId}`) }}
     </template>
 
     <template #bet-number-list>
@@ -271,7 +280,7 @@ onMounted(() => {
     <template #subtitle>
       {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`xingpengSubPlay.${selfPlayStore.currentXingpengNavId}`) }}
     </template>
   </MobileXingpengBetResultModal>
 </template>

@@ -6,8 +6,8 @@ import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 defineEmits(['openSubPlayPickerModal'])
 
-const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
+const selfPlayStore = useTiandipengPlayStore()
 
 const expressPickerOpen = ref(false)
 
@@ -52,7 +52,7 @@ const expressPickerShow = computed(() => {
       class="tab h-[40px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
         'flex-1': gameStore.hasCurrentPillar,
-        'min-w-[100px]': gameStore.isLianpeng,
+        'min-w-[100px]': selfPlayStore.isTianLianpeng,
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           expressPickerOpen,
       }"

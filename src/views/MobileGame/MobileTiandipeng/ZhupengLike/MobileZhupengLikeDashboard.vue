@@ -10,7 +10,13 @@ import {
   type XingpengBetReqMsg,
   type XingpengBetRspData,
 } from '@/types'
-import { useGameStore, usePlayStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useTiandipengPlayStore,
+} from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
@@ -32,6 +38,7 @@ const socketStore = useSocketStore()
 const selfPlayStore = useTiandipengPlayStore()
 const playStore = usePlayStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -57,13 +64,13 @@ const activeBetTypes = computed<TiandipengBetCountType[]>(() => {
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.tiandipengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.tiandipengBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const amount = computed(() => {
   const total = activeBetTypes.value.reduce((total, betType) => {
-    const pengCount = gameStore.activeTiandipengBetCounts[betType] ?? 0
-    const amount = gameStore.tiandipengAmountBetsMap.get(betType) ?? 0
+    const pengCount = betStore.activeTiandipengBetCounts[betType] ?? 0
+    const amount = betStore.tiandipengBetsMap.get(betType) ?? 0
     const calc = new BigNumber(amount).times(pengCount)
     return total.plus(calc)
   }, new BigNumber(0))
@@ -95,13 +102,13 @@ const focusBetType = (betType?: TiandipengBetCountType) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateTiandipengBetAmount({
+    betStore.updateTiandipengBetsMap({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
     activeBetTypes.value.forEach((betType) =>
-      gameStore.updateTiandipengBetAmount({
+      betStore.updateTiandipengBetsMap({
         play: betType,
         amount: Number(value),
       }),
@@ -124,14 +131,15 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.tiandipengAmountBetsMap.clear()
+  betStore.tiandipengBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
   betResultModalRef.value?.resetRspOrders()
-  betReqMsg.value = gameStore.postCurrentTiandipengBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
   betBottomModalOpen.value = false
 }
@@ -154,7 +162,7 @@ const showBetConfirmModal = () => {
 
 const confirmBetConfirmModal = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentTiandipengBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
@@ -210,17 +218,15 @@ const bindEvents = () => {
 watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
-    gameStore.clearAllPillarsNumbers()
-    gameStore.tiandipengAmountBetsMap.clear()
-    gameStore.resetCurrentPillarIndex()
-    gameStore.resetTiandipengBetAmounts()
+    selfPlayStore.resetNumberPickers({ isMobile: true })
+    betStore.clearTiandipengBetsMap()
   },
 )
 
 onMounted(() => {
   bindEvents()
   gameStore.clearAllPillarsNumbers()
-  gameStore.tiandipengAmountBetsMap.clear()
+  betStore.clearTiandipengBetsMap()
 })
 
 onBeforeUnmount(() => {
@@ -241,6 +247,7 @@ onBeforeUnmount(() => {
     @clear="gameStore.clearAllPillarsNumbers()"
     @confirm="openBetBottomModal()"
   />
+
   <MobileBetBottomSheet
     :open="gameStore.hasCurrentPillar"
     :number-count="gameStore.getPillarNumbers().length"

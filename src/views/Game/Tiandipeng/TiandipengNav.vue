@@ -15,7 +15,7 @@ const TIANDIPENG_SUB_PLAYS: TiandipengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUP
       :class="{
         'border-b-2 border-main-400': selfPlayStore.currentTiandipengNavId === subPlay,
       }"
-      @click="selfPlayStore.currentTiandipengNavId = subPlay"
+      @click="selfPlayStore.updateTiandipengNavId(subPlay)"
       v-for="subPlay in TIANDIPENG_SUB_PLAYS"
       :key="subPlay"
     >

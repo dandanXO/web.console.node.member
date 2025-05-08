@@ -1,17 +1,16 @@
 <script setup lang="ts">
-import { useGameStore, useTiandipengPlayStore } from '@/stores'
+import { useTiandipengPlayStore } from '@/stores'
 import type { TiandipengSubPlayType } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
 const selfPlayStore = useTiandipengPlayStore()
-const gameStore = useGameStore()
 
 const open = defineModel<boolean>()
 
 const TIANDIPENG_SUB_PLAYS: TiandipengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 
 const handleClickSubPlay = (subPlay: TiandipengSubPlayType) => {
-  selfPlayStore.currentTiandipengNavId = subPlay
+  selfPlayStore.updateTiandipengNavId(subPlay)
   open.value = false
 }
 </script>

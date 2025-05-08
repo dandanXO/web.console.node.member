@@ -11,49 +11,15 @@ import {
   type GameTypeId,
   type QiuseColors,
   type SpanInfo,
-  type XingpengBetCountType,
-  type XingpengReqOrder,
-  type XingpengBetReqMsg,
-  type DuoxuanReqOrder,
-  type DuoxuanReqSlip,
-  type DuoxuanBetReqMsg,
-  type TiandipengBetCountType,
   type ShengxiaoShuangmianPlayType,
   type ShengxiaoTemaPlayType,
   type ZodiacType,
   type ShuangmianSymbol,
 } from '@/types'
-import {
-  useSocketStore,
-  useAuthStore,
-  useDuoxuanPlayStore,
-  useTiandipengPlayStore,
-  usePlayStore,
-} from '@/stores'
-import {
-  DEFAULT_NUMBERS_COUNT,
-  DUOXUAN_MIN_NUMS,
-  gameTypeIdTitleMap,
-  lianpengPlayIdMap,
-  zhupengPlayIdMap,
-} from '@/utils/constants'
-import { padLeadingZero } from '@/utils/numbers'
+import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
+import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
 import { getQiuseFullBetType } from '@/utils/play'
-import {
-  useSelectedNumbers,
-  useZhupengPicker,
-  useXingpengNavId,
-  useXingpengBetAmounts,
-  useTiandipengBetAmounts,
-  useDuoxuanBetAmounts,
-} from '@/composables'
-import {
-  getLianpengCount,
-  getShuangLianpengCount,
-  getShuangxingLianzhupengCount,
-  getZhupengCount,
-  getTiandiZhupengCount,
-} from '@/utils/peng'
+import { useSelectedNumbers, useZhupengPicker } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -61,8 +27,6 @@ export const useGameStore = defineStore('game', () => {
   const playStore = usePlayStore()
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
-  const duoxuanPlayStore = useDuoxuanPlayStore()
-  const tiandipengPlayStore = useTiandipengPlayStore()
 
   const currentGameId = ref()
   const currentGameSetting = ref<GameSetting | undefined>()
@@ -108,23 +72,6 @@ export const useGameStore = defineStore('game', () => {
 
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
-  /**
-   * TODO:
-   * 1. Move to self custody play store to return
-   * 2. Move composable file to src/stores/play/xingpeng
-   */
-  const {
-    currentXingpengNavId,
-    isLianpeng,
-    isThreeZhongTwo,
-    isTwoZhongTe,
-    isLianpengLike,
-    isZhupeng,
-    isShuangxingLianzhupeng,
-    isShuanglianpeng,
-    isZhupengLike,
-  } = useXingpengNavId()
-
   // TODO: Move to self custody play stores
   const {
     selectedNumbersSet,
@@ -139,36 +86,6 @@ export const useGameStore = defineStore('game', () => {
     toggleSelectedSymbol,
     addSelectedNumbers,
   } = useSelectedNumbers()
-
-  /**
-   * TODO: 放進 src/stores/bet/useXingpengBets.ts, 並且在 bet store return (SL-880)
-   */
-  const {
-    xingpengAmountBetsMap,
-    updateXingpengBetAmount,
-    incrementXingpengBetAmount,
-    resetXingpengBetAmounts,
-  } = useXingpengBetAmounts()
-
-  /**
-   * TODO: 放進 src/stores/bet/useTiandipengBets.ts, 並且在 bet store return (SL-880)
-   */
-  const {
-    tiandipengAmountBetsMap,
-    updateTiandipengBetAmount,
-    incrementTiandipengBetAmount,
-    resetTiandipengBetAmounts,
-  } = useTiandipengBetAmounts()
-
-  /**
-   * TODO: 放進 src/stores/bet/useDuoxuanBets.ts, 並且在 bet store return (SL-880)
-   */
-  const {
-    duoxuanAmountBetsMap,
-    updateDuoxuanBetAmount,
-    incrementDuoxuanBetAmount,
-    resetDuoxuanBetAmounts,
-  } = useDuoxuanBetAmounts()
 
   // TODO: Move to self custody play stores
   const {
@@ -189,108 +106,6 @@ export const useGameStore = defineStore('game', () => {
     clearPillarNumbers,
     clearAllPillarsNumbers,
   } = useZhupengPicker()
-
-  /**
-   * TODO: 放進 src/stores/bet/useXingpengBets.ts, 並且在 bet store return (SL-880)
-   */
-  // 星碰下注碰數
-  const activeXingpengBetCounts = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
-    if (isLianpeng.value)
-      return {
-        XINGPENG2: getLianpengCount(selectedNumbersSet.value.size, 2),
-        XINGPENG3: getLianpengCount(selectedNumbersSet.value.size, 3),
-        XINGPENG4: getLianpengCount(selectedNumbersSet.value.size, 4),
-        XINGPENG5: getLianpengCount(selectedNumbersSet.value.size, 5),
-      }
-
-    if (isZhupeng.value) {
-      const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
-
-      return {
-        XINGPENG2: getZhupengCount(pillarNumberCounts, 2),
-        XINGPENG3: getZhupengCount(pillarNumberCounts, 3),
-        XINGPENG4: getZhupengCount(pillarNumberCounts, 4),
-        XINGPENG5: getZhupengCount(pillarNumberCounts, 5),
-      }
-    }
-
-    if (isShuangxingLianzhupeng.value) {
-      const lianCount = getPillarNumbers(0).length
-      const zhuCount = getPillarNumbers(1).length
-      const invalid = !lianCount || !zhuCount
-      return {
-        XINGPENG3: invalid ? 0 : getShuangxingLianzhupengCount(lianCount, zhuCount),
-      }
-    }
-
-    if (isShuanglianpeng.value) {
-      const firstPillarCount = getPillarNumbers(0).length
-      const secondPillarCount = getPillarNumbers(1).length
-      const invalid = !firstPillarCount || !secondPillarCount
-      return {
-        XINGPENG4: invalid ? 0 : getShuangLianpengCount(firstPillarCount, secondPillarCount),
-      }
-    }
-
-    return {}
-  })
-
-  /**
-   * TODO: 放進 src/stores/bet/useTiandipengBets.ts, 並且在 bet store return (SL-880)
-   */
-  const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
-    () => {
-      const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
-
-      if (tiandipengPlayStore.isTianLianpeng) {
-        return {
-          TIANDIPENG2: getZhupengCount(pillarNumberCounts, 2),
-          TIANDIPENG3:
-            pillarNumberCounts.length === 2
-              ? pillarNumberCounts[0] * getLianpengCount(pillarNumberCounts[1], 2)
-              : 0,
-        }
-      }
-
-      if (tiandipengPlayStore.isTianZhupeng) {
-        return {
-          TIANDIPENG3: getTiandiZhupengCount(pillarNumberCounts),
-        }
-      }
-      return {}
-    },
-  )
-
-  /**
-   * TODO: 放進 src/stores/bet/useXingpengBets.ts (SL-880)
-   */
-  // 當任一碰數為0時，將對應下注金額重置
-  watch(activeXingpengBetCounts, (counts) => {
-    const plays = Object.keys(counts) as XingpengBetCountType[]
-    for (const play of plays) {
-      !counts[play] && xingpengAmountBetsMap.value.delete(play)
-    }
-  })
-
-  /**
-   * TODO: 放進 src/stores/bet/useTiandipengBets.ts (SL-880)
-   */
-  watch(activeTiandipengBetCounts, (counts) => {
-    const plays = Object.keys(counts) as TiandipengBetCountType[]
-    for (const play of plays) {
-      !counts[play] && tiandipengAmountBetsMap.value.delete(play)
-    }
-  })
-
-  // TODO: put to self custody play store
-  watch(
-    () => selectedNumbersSet.value.size,
-    (size) => {
-      if (size < DUOXUAN_MIN_NUMS[duoxuanPlayStore.currentDuoxuanId]) {
-        duoxuanAmountBetsMap.value.clear()
-      }
-    },
-  )
 
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
@@ -385,335 +200,6 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  /**
-   * TODO: BET RELATED, move to bet store
-   */
-  const generateXingpengSlips = (params: { sets: string[][]; amount: number }) => {
-    return [
-      {
-        data: {
-          sets: params.sets,
-          amount: String(params.amount),
-        },
-      },
-    ]
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateLianpengOrders = (params: {
-    gameId: string
-    spanId: string
-    amountBetsMap: Map<string, number>
-    lianpengPlayIdMap: Record<string, string>
-    numbers: number[]
-  }) => {
-    const orders: XingpengReqOrder[] = []
-
-    params.amountBetsMap.forEach((amount, betType) => {
-      if (BigNumber(amount).gt(0)) {
-        const sets = [params.numbers.map((n) => padLeadingZero(n, 2))]
-        orders.push({
-          game_id: params.gameId,
-          play_id: params.lianpengPlayIdMap[betType],
-          span_id: params.spanId,
-          slips: generateXingpengSlips({ sets, amount }),
-        })
-      }
-    })
-
-    return orders
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateZhupengOrders = (params: {
-    gameId: string
-    spanId: string
-    amountBetsMap: Map<string, number>
-    zhupengPlayIdMap: Record<string, string>
-    pillarNumbersMap: Record<number, string[]>
-  }) => {
-    const orders: XingpengReqOrder[] = []
-
-    params.amountBetsMap.forEach((amount, betType) => {
-      if (BigNumber(amount).gt(0)) {
-        const sets = Object.values(params.pillarNumbersMap).map((n) =>
-          n.map((n) => padLeadingZero(n, 2)),
-        )
-        orders.push({
-          game_id: params.gameId,
-          play_id: params.zhupengPlayIdMap[betType],
-          span_id: params.spanId,
-          slips: generateXingpengSlips({ sets, amount }),
-        })
-      }
-    })
-
-    return orders
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateShuangxingLianzhupengOrders = (params: {
-    gameId: string
-    spanId: string
-    amountBetsMap: Map<string, number>
-    pillarNumbersMap: Record<number, string[]>
-  }) => {
-    const orders: XingpengReqOrder[] = []
-    const amount = params.amountBetsMap.get('XINGPENG3')
-
-    if (amount && BigNumber(amount).gt(0)) {
-      const sets = [
-        params.pillarNumbersMap[0].map((n) => padLeadingZero(n, 2)),
-        params.pillarNumbersMap[1].map((n) => padLeadingZero(n, 2)),
-      ]
-      orders.push({
-        game_id: params.gameId,
-        play_id: 'XINGPENG3_LIANZHUPENG',
-        span_id: params.spanId,
-        slips: generateXingpengSlips({ sets, amount }),
-      })
-    }
-
-    return orders
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateShuanglianpengOrders = (params: {
-    gameId: string
-    spanId: string
-    amountBetsMap: Map<string, number>
-    pillarNumbersMap: Record<number, string[]>
-  }) => {
-    const orders: XingpengReqOrder[] = []
-
-    const amount = params.amountBetsMap.get('XINGPENG4')
-    if (amount && BigNumber(amount).gt(0)) {
-      if (BigNumber(amount).gt(0)) {
-        const sets = [
-          params.pillarNumbersMap[0].map((n) => padLeadingZero(n, 2)),
-          params.pillarNumbersMap[1].map((n) => padLeadingZero(n, 2)),
-        ]
-        orders.push({
-          game_id: params.gameId,
-          play_id: 'XINGPENG4_SHUANGLIANPENG',
-          span_id: params.spanId,
-          slips: generateXingpengSlips({ sets, amount }),
-        })
-      }
-    }
-
-    return orders
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateXingpengOrders = (params: {
-    gameId: string
-    spanId: string
-    numbers: number[]
-    pillarNumbersMap: Record<number, string[]>
-    amountBetsMap: Map<string, number>
-    lianpengPlayIdMap: Record<string, string>
-    zhupengPlayIdMap: Record<string, string>
-  }) => {
-    if (isLianpeng.value) return generateLianpengOrders(params)
-    if (isZhupeng.value) return generateZhupengOrders(params)
-    if (isShuangxingLianzhupeng.value) return generateShuangxingLianzhupengOrders(params)
-    if (isShuanglianpeng.value) return generateShuanglianpengOrders(params)
-    return []
-  }
-
-  /**
-   * TODO: BET RELATED, put in postBetsToWs in bet store
-   */
-  const postCurrentXingpengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameSetting.value?.span?.id || !currentGameId.value || !currentSpanInfo.value)
-      return
-
-    const orders = generateXingpengOrders({
-      gameId: currentGameId.value,
-      spanId: currentSpanInfo.value.id,
-      numbers: sortedSelectedNumbers.value,
-      pillarNumbersMap: pillarNumbersMap.value,
-      amountBetsMap: xingpengAmountBetsMap.value,
-      lianpengPlayIdMap,
-      zhupengPlayIdMap,
-    })
-    if (!orders.length) return
-
-    const reqMsg: XingpengBetReqMsg = {
-      action: 'REQ.POST.bet',
-      data: { test: isTest, orders },
-    }
-
-    // WS: 03.99
-    socketStore.emit(reqMsg)
-
-    return reqMsg // 最終目的是不要透過 return, 而是透過 bet.store 中的 ref 進行動態渲染
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateDuoxuanSlip = (params: { set: string[]; amount: number }): DuoxuanReqSlip => {
-    return {
-      data: {
-        set: params.set,
-        amount: String(params.amount),
-      },
-    }
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateDuoxuanFuxuanOrders = (params: {
-    gameId: string
-    spanId: string
-    amountBetsMap: Map<string, number>
-    numbers: number[]
-  }) => {
-    const orders: DuoxuanReqOrder[] = []
-
-    if (params.amountBetsMap.size === 0) return orders
-
-    params.amountBetsMap.forEach((amount, betType) => {
-      if (BigNumber(amount).gt(0)) {
-        const set = params.numbers.map((n) => padLeadingZero(n, 2))
-        orders.push({
-          game_id: params.gameId,
-          play_id: betType,
-          span_id: params.spanId,
-          slips: [generateDuoxuanSlip({ set, amount })],
-        })
-      }
-    })
-
-    return orders
-  }
-
-  /**
-   * TODO: BET RELATED, put in postBetsToWs in bet store
-   */
-  const postCurrentDuoxuanBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
-
-    const orders = generateDuoxuanFuxuanOrders({
-      gameId: currentGameId.value,
-      spanId: currentGameSetting.value?.span?.id || '',
-      amountBetsMap: duoxuanAmountBetsMap.value,
-      numbers: sortedSelectedNumbers.value,
-    })
-    if (!orders.length) return
-
-    const reqMsg: DuoxuanBetReqMsg = {
-      action: 'REQ.POST.bet',
-      data: { test: isTest, orders },
-    }
-
-    // WS: 03.99
-    socketStore.emit(reqMsg)
-
-    return reqMsg
-  }
-
-  /**
-   * TODO: BET RELATED, make functional, move to src/utils/bet.ts
-   */
-  const generateTiandipengOrders = (params: {
-    gameId: string
-    spanId: string
-    amountBetsMap: Map<string, number>
-    pillarNumbersMap: Record<number, string[]>
-    playType: 'ZHUPENG' | 'LIANPENG'
-  }) => {
-    const orders: XingpengReqOrder[] = [] // 星碰與天地碰有同樣的結構
-
-    params.amountBetsMap.forEach((amount, betType) => {
-      const pengCount = activeTiandipengBetCounts.value[betType as TiandipengBetCountType]
-
-      if (pengCount === 0) return
-
-      if (BigNumber(amount).gt(0)) {
-        const sets = Object.values(params.pillarNumbersMap).map((n) =>
-          n.map((n) => padLeadingZero(n, 2)),
-        )
-        orders.push({
-          game_id: params.gameId,
-          play_id: `${betType}_${params.playType}`,
-          span_id: params.spanId,
-          slips: generateXingpengSlips({ sets, amount }),
-        })
-      }
-    })
-
-    return orders
-  }
-
-  /**
-   * TODO: BET RELATED, put in postBetsToWs in bet store
-   */
-  const postCurrentTiandipengBetsToWs = ({ isTest = false }: { isTest?: boolean } = {}) => {
-    if (!currentGameSetting.value?.span?.id || !currentGameId.value) return
-
-    const pillarNumberCounts = Object.values(pillarNumbersMap.value).map((nums) => nums.length)
-    if (pillarNumberCounts.length <= 1) return
-
-    const generateOrdersForCurrentMode = () => {
-      const baseParams = {
-        gameId: currentGameId.value,
-        spanId: currentGameSetting.value?.span?.id || '',
-        amountBetsMap: tiandipengAmountBetsMap.value,
-      }
-
-      if (tiandipengPlayStore.isTianZhupeng) {
-        // 柱碰
-        return generateTiandipengOrders({
-          ...baseParams,
-          pillarNumbersMap: pillarNumbersMap.value,
-          playType: 'ZHUPENG',
-        })
-      }
-
-      if (tiandipengPlayStore.isTianLianpeng) {
-        // 單碰 or 連碰,  可以用連碰下注即可
-        return generateTiandipengOrders({
-          ...baseParams,
-          pillarNumbersMap: pillarNumbersMap.value,
-          playType: 'LIANPENG',
-        })
-      }
-
-      return []
-    }
-
-    const orders = generateOrdersForCurrentMode()
-    if (!orders.length) return
-
-    const reqMsg: XingpengBetReqMsg = {
-      // 與星碰下注共用同一個 Interface, 未來有需要可以拆開
-      action: 'REQ.POST.bet',
-      data: {
-        test: isTest,
-        orders,
-      },
-    }
-
-    // WS: 03.99
-    socketStore.emit(reqMsg)
-
-    return reqMsg
-  }
-
   // TODO: put into self custody play store
   const clearQiuseSelectedBetTypes = () => {
     qiuseSelectedBetTypesSet.value.clear()
@@ -734,9 +220,6 @@ export const useGameStore = defineStore('game', () => {
     clearSelectedNumbers()
     clearAllPillarsNumbers()
     isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
-
-    resetXingpengBetAmounts()
-    resetDuoxuanBetAmounts()
   }
 
   // TODO: put into self custody play store
@@ -812,37 +295,21 @@ export const useGameStore = defineStore('game', () => {
     minBetUnits,
     currentGameId,
     currentGameSetting,
-    currentXingpengNavId,
-    isLianpeng,
-    isThreeZhongTwo,
-    isTwoZhongTe,
-    isLianpengLike,
-    isZhupeng,
-    isShuangxingLianzhupeng,
-    isShuanglianpeng,
-    isZhupengLike,
     currentShengxiaoShuangmianId,
     currentShengxiaoTemaId,
     currentGameNumbersCount,
     currentSpanInfo,
     sortedSelectedNumbers,
     sortedSelectedSymbols,
-    xingpengAmountBetsMap,
-    tiandipengAmountBetsMap,
-    duoxuanAmountBetsMap,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
+    pillarNumbersMap,
     selectedPillarNumbers,
     isPillarsContinuous,
-    activeXingpengBetCounts,
-    activeTiandipengBetCounts,
     bindEvents,
     getGamesFromWs,
     getGameFromWs,
-    postCurrentXingpengBetsToWs,
-    postCurrentTiandipengBetsToWs,
-    postCurrentDuoxuanBetsToWs,
     hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
@@ -859,15 +326,6 @@ export const useGameStore = defineStore('game', () => {
     incrementShengxiaoBet,
     clearShengxiaoBets,
     deleteShengxiaoBet,
-    updateXingpengBetAmount,
-    incrementXingpengBetAmount,
-    resetXingpengBetAmounts,
-    updateTiandipengBetAmount,
-    incrementTiandipengBetAmount,
-    resetTiandipengBetAmounts,
-    updateDuoxuanBetAmount,
-    incrementDuoxuanBetAmount,
-    resetDuoxuanBetAmounts,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,

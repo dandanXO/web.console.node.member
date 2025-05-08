@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useGameStore, useAuthStore, useDuoxuanPlayStore } from '@/stores'
+import { useGameStore, useAuthStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
 import ChipSelector from '../ChipSelector.vue'
@@ -8,6 +8,7 @@ import ChipSelector from '../ChipSelector.vue'
 const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
+const betStore = useBetStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -15,7 +16,7 @@ const isChipSelectorVisible = ref(false)
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
 const betAmount = computed(() => {
-  const amount = gameStore.duoxuanAmountBetsMap.get(selfPlayStore.currentDuoxuanId)
+  const amount = betStore.duoxuanBetsMap.get(selfPlayStore.currentDuoxuanId)
   return amount !== 0 ? amount : undefined
 })
 
@@ -25,7 +26,7 @@ const isDisabled = computed(
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  gameStore.updateDuoxuanBetAmount({ play: selfPlayStore.currentDuoxuanId, amount })
+  betStore.updateDuoxuanBetsMap({ play: selfPlayStore.currentDuoxuanId, amount })
 }
 
 const handleInputFocus = () => {
@@ -33,7 +34,7 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  gameStore.incrementDuoxuanBetAmount({
+  betStore.incrementDuoxuanBetsMap({
     play: selfPlayStore.currentDuoxuanId,
     incrementAmount: chip,
   })

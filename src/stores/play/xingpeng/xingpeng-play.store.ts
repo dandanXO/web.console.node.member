@@ -1,18 +1,34 @@
-import { computed } from 'vue'
+import { computed, readonly } from 'vue'
 import { defineStore } from 'pinia'
 
-import { usePlayStore, useAuthStore } from '@/stores'
+import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
 import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
   XingpengPlayType,
   XingpengStepPlayData,
+  XingpengSubPlayType,
 } from '@/types'
 import { xingpengPlays } from '@/utils/constants'
+import { useXingpengNavId } from './useXingpengNavId'
 
 export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
+  const gameStore = useGameStore()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
+
+  const {
+    currentXingpengNavId,
+    isLianpeng,
+    isThreeZhongTwo,
+    isTwoZhongTe,
+    isLianpengLike,
+    isZhupeng,
+    isShuangxingLianzhupeng,
+    isShuanglianpeng,
+    isZhupengLike,
+  } = useXingpengNavId()
 
   const xingpengControlModeDataMap = computed(() => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
@@ -65,9 +81,31 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     return xingpengControlModeDataMap.value?.[play]?.number[number].enabled
   }
 
+  const updateXingpengNavId = (id: XingpengSubPlayType) => {
+    currentXingpengNavId.value = id
+  }
+
+  const resetNumberPickers = ({ isMobile = false } = {}) => {
+    gameStore.clearSelectedNumbers()
+    gameStore.clearAllPillarsNumbers()
+    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    betStore.clearXingpengBetsMap()
+  }
+
   return {
+    currentXingpengNavId: readonly(currentXingpengNavId),
+    isLianpeng,
+    isThreeZhongTwo,
+    isTwoZhongTe,
+    isLianpengLike,
+    isZhupeng,
+    isShuangxingLianzhupeng,
+    isShuanglianpeng,
+    isZhupengLike,
     getXingpengNumberRewardOptionMap,
     getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
+    updateXingpengNavId,
+    resetNumberPickers,
   }
 })

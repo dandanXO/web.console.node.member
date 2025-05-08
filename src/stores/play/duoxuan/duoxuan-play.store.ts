@@ -2,7 +2,7 @@ import { computed, readonly, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { usePlayStore, useAuthStore, useGameStore } from '@/stores'
+import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
 import {
   type DuoxuanPlayType,
   type DuoxuanStepPlayData,
@@ -13,11 +13,12 @@ import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
-  const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
-
   const authStore = useAuthStore()
-  const playStore = usePlayStore()
   const gameStore = useGameStore()
+  const playStore = usePlayStore()
+  const betStore = useBetStore()
+
+  const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
 
   const isDuoxuanFuxuan = computed(() =>
     ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(playStore.currentMainPlayId),
@@ -121,10 +122,26 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     currentDuoxuanId.value = id
   }
 
+  const resetNumberPickers = ({ isMobile = false } = {}) => {
+    gameStore.clearSelectedNumbers()
+    gameStore.clearAllPillarsNumbers()
+    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    betStore.clearDuoxuanBetsMap()
+  }
+
   watch(
     () => playStore.currentMainPlayId,
     () => {
       updateDuoxuanPlayId('DUOXUANBUZHONG05')
+    },
+  )
+
+  watch(
+    () => gameStore.selectedNumbersSet?.size,
+    (size) => {
+      if (size < DUOXUAN_MIN_NUMS[currentDuoxuanId.value]) {
+        betStore.duoxuanBetsMap.clear()
+      }
     },
   )
 
@@ -140,5 +157,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     getNumberDisplayRate,
     isNumberDisabled,
     updateDuoxuanPlayId,
+    resetNumberPickers,
   }
 })

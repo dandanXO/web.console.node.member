@@ -3,7 +3,7 @@ import { computed, readonly, ref } from 'vue'
 
 import {
   ErrorCode,
-  OrderStatus,
+  type OrderStatus,
   type Order,
   type OrderDataType,
   type SocketResponseData,

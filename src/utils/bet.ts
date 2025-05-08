@@ -10,6 +10,9 @@ import {
   type DetailPlayType,
   type TestBetConfirmSlip,
   type TestBetConfirmSlipInfo,
+  type XingpengReqOrder,
+  type DuoxuanReqOrder,
+  type DuoxuanReqSlip,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
@@ -230,6 +233,199 @@ export const generateDanmaTestBetErrors = (
   }
 
   return []
+}
+
+const generateXingpengSlips = (params: { sets: string[][]; amount: number }) => {
+  return [
+    {
+      data: {
+        sets: params.sets,
+        amount: String(params.amount),
+      },
+    },
+  ]
+}
+
+const generateLianpengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  lianpengPlayIdMap: Record<string, string>
+  numbers: number[]
+}) => {
+  const orders: XingpengReqOrder[] = []
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const sets = [params.numbers.map((n) => padLeadingZero(n, 2))]
+      orders.push({
+        game_id: params.gameId,
+        play_id: params.lianpengPlayIdMap[betType],
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  })
+
+  return orders
+}
+
+const generateZhupengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  zhupengPlayIdMap: Record<string, string>
+  pillarNumbersMap: Record<number, string[]>
+}) => {
+  const orders: XingpengReqOrder[] = []
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const sets = Object.values(params.pillarNumbersMap).map((n) =>
+        n.map((n) => padLeadingZero(n, 2)),
+      )
+      orders.push({
+        game_id: params.gameId,
+        play_id: params.zhupengPlayIdMap[betType],
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  })
+
+  return orders
+}
+
+const generateShuangxingLianzhupengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  pillarNumbersMap: Record<number, string[]>
+}) => {
+  const orders: XingpengReqOrder[] = []
+  const amount = params.amountBetsMap.get('XINGPENG3')
+
+  if (amount && BigNumber(amount).gt(0)) {
+    const sets = [
+      params.pillarNumbersMap[0].map((n) => padLeadingZero(n, 2)),
+      params.pillarNumbersMap[1].map((n) => padLeadingZero(n, 2)),
+    ]
+    orders.push({
+      game_id: params.gameId,
+      play_id: 'XINGPENG3_LIANZHUPENG',
+      span_id: params.spanId,
+      slips: generateXingpengSlips({ sets, amount }),
+    })
+  }
+
+  return orders
+}
+
+const generateShuanglianpengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  pillarNumbersMap: Record<number, string[]>
+}) => {
+  const orders: XingpengReqOrder[] = []
+
+  const amount = params.amountBetsMap.get('XINGPENG4')
+  if (amount && BigNumber(amount).gt(0)) {
+    if (BigNumber(amount).gt(0)) {
+      const sets = [
+        params.pillarNumbersMap[0].map((n) => padLeadingZero(n, 2)),
+        params.pillarNumbersMap[1].map((n) => padLeadingZero(n, 2)),
+      ]
+      orders.push({
+        game_id: params.gameId,
+        play_id: 'XINGPENG4_SHUANGLIANPENG',
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  }
+
+  return orders
+}
+
+export const generateXingpengOrders = (params: {
+  gameId: string
+  spanId: string
+  numbers: number[]
+  pillarNumbersMap: Record<number, string[]>
+  amountBetsMap: Map<string, number>
+  lianpengPlayIdMap: Record<string, string>
+  zhupengPlayIdMap: Record<string, string>
+  isLianpeng: boolean
+  isZhupeng: boolean
+  isShuangxingLianzhupeng: boolean
+  isShuanglianpeng: boolean
+}) => {
+  if (params.isLianpeng) return generateLianpengOrders(params)
+  if (params.isZhupeng) return generateZhupengOrders(params)
+  if (params.isShuangxingLianzhupeng) return generateShuangxingLianzhupengOrders(params)
+  if (params.isShuanglianpeng) return generateShuanglianpengOrders(params)
+  return []
+}
+
+export const generateTiandipengOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  pillarNumbersMap: Record<number, string[]>
+  playType: 'ZHUPENG' | 'LIANPENG'
+}) => {
+  const orders: XingpengReqOrder[] = [] // 星碰與天地碰有同樣的結構
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const sets = Object.values(params.pillarNumbersMap).map((n) =>
+        n.map((n) => padLeadingZero(n, 2)),
+      )
+      orders.push({
+        game_id: params.gameId,
+        play_id: `${betType}_${params.playType}`,
+        span_id: params.spanId,
+        slips: generateXingpengSlips({ sets, amount }),
+      })
+    }
+  })
+
+  return orders
+}
+
+const generateDuoxuanSlip = (params: { set: string[]; amount: number }): DuoxuanReqSlip => {
+  return {
+    data: {
+      set: params.set,
+      amount: String(params.amount),
+    },
+  }
+}
+
+export const generateDuoxuanFuxuanOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  numbers: number[]
+}) => {
+  const orders: DuoxuanReqOrder[] = []
+
+  if (params.amountBetsMap.size === 0) return orders
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const set = params.numbers.map((n) => padLeadingZero(n, 2))
+      orders.push({
+        game_id: params.gameId,
+        play_id: betType,
+        span_id: params.spanId,
+        slips: [generateDuoxuanSlip({ set, amount })],
+      })
+    }
+  })
+
+  return orders
 }
 
 export const generateTestBetConfirmSlips = (orders: Order[]): TestBetConfirmSlip[] => {

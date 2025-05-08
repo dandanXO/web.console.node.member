@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted } from 'vue'
 
 import { useIsComponentActive, useFallbackToast } from '@/composables'
-import { useGameStore, useSocketStore, useDuoxuanPlayStore } from '@/stores'
+import { useGameStore, useSocketStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
@@ -21,20 +21,22 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betStore = useBetStore()
+const selfPlayStore = useDuoxuanPlayStore()
 const betReqMsg = ref<DuoxuanBetReqMsg>()
 const showConfirmLoading = ref(false)
 
 const handleTestConfirmBet = () => {
-  betReqMsg.value = gameStore.postCurrentDuoxuanBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentDuoxuanBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
@@ -61,7 +63,7 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
-        gameStore.resetNumberPickers()
+        selfPlayStore.resetNumberPickers()
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -133,7 +135,7 @@ onMounted(() => {
       <DuoxuanBetAmountInput />
 
       <BetActions
-        @clearAll="gameStore.resetNumberPickers()"
+        @clearAll="selfPlayStore.resetNumberPickers()"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"
