@@ -219,14 +219,14 @@ watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
     selfPlayStore.resetNumberPickers({ isMobile: true })
-    betStore.resetTiandipengBetsMap()
+    betStore.clearTiandipengBetsMap()
   },
 )
 
 onMounted(() => {
   bindEvents()
   gameStore.clearAllPillarsNumbers()
-  betStore.resetTiandipengBetsMap()
+  betStore.clearTiandipengBetsMap()
 })
 
 onBeforeUnmount(() => {

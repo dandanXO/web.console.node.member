@@ -13,11 +13,12 @@ import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
-  const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
-
   const authStore = useAuthStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
+
+  const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
 
   const isDuoxuanFuxuan = computed(() =>
     ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANZHONG_FUXUAN'].includes(playStore.currentMainPlayId),
@@ -125,8 +126,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     gameStore.clearSelectedNumbers()
     gameStore.clearAllPillarsNumbers()
     isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
-    const betStore = useBetStore() // prevent circular dependency
-    betStore.resetDuoxuanBetsMap()
+    betStore.clearDuoxuanBetsMap()
   }
 
   watch(
@@ -140,7 +140,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     () => gameStore.selectedNumbersSet?.size,
     (size) => {
       if (size < DUOXUAN_MIN_NUMS[currentDuoxuanId.value]) {
-        const betStore = useBetStore() // prevent circular dependency
         betStore.duoxuanBetsMap.clear()
       }
     },

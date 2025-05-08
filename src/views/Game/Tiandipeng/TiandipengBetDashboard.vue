@@ -56,7 +56,7 @@ const selectedNumberCount = computed(() => {
 
 const handleClearBetsMaps = () => {
   selfPlayStore.resetNumberPickers()
-  betStore.resetTiandipengBetsMap()
+  betStore.clearTiandipengBetsMap()
 }
 
 const handleTestConfirmBet = () => {
@@ -106,7 +106,7 @@ const bindEvents = () => {
 }
 
 onBeforeMount(() => {
-  betStore.resetTiandipengBetsMap()
+  betStore.clearTiandipengBetsMap()
 })
 
 onMounted(() => {

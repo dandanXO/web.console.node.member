@@ -16,6 +16,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   const authStore = useAuthStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
 
   const {
     currentTiandipengNavId,
@@ -82,8 +83,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     gameStore.clearSelectedNumbers()
     gameStore.clearAllPillarsNumbers()
     isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
-    const betStore = useBetStore() // prevent circular dependency
-    betStore.resetTiandipengBetsMap()
+    betStore.clearTiandipengBetsMap()
   }
 
   return {

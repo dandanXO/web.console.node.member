@@ -16,6 +16,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
 
   const {
     currentXingpengNavId,
@@ -88,8 +89,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     gameStore.clearSelectedNumbers()
     gameStore.clearAllPillarsNumbers()
     isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
-    const betStore = useBetStore() // prevent circular dependency
-    betStore.resetXingpengBetsMap()
+    betStore.clearXingpengBetsMap()
   }
 
   return {

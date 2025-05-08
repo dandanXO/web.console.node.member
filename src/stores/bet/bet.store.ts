@@ -82,7 +82,7 @@ export const useBetStore = defineStore('bet', () => {
     activeXingpengBetCounts,
     updateXingpengBetsMap,
     incrementXingpengBetsMap,
-    resetXingpengBetsMap,
+    clearXingpengBetsMap,
   } = useXingpengBets()
 
   // 天地碰玩法下注狀態
@@ -91,11 +91,11 @@ export const useBetStore = defineStore('bet', () => {
     activeTiandipengBetCounts,
     updateTiandipengBetsMap,
     incrementTiandipengBetsMap,
-    resetTiandipengBetsMap,
+    clearTiandipengBetsMap,
   } = useTiandipengBets()
 
   // 多選玩法下注狀態
-  const { duoxuanBetsMap, updateDuoxuanBetsMap, incrementDuoxuanBetsMap, resetDuoxuanBetsMap } =
+  const { duoxuanBetsMap, updateDuoxuanBetsMap, incrementDuoxuanBetsMap, clearDuoxuanBetsMap } =
     useDuoxuanBets()
 
   const postBetsToWs = ({
@@ -213,9 +213,8 @@ export const useBetStore = defineStore('bet', () => {
 
       case 'TIANDIPENG': {
         const pillarNumsList = Object.values(gameStore.pillarNumbersMap)
-        const pillarNumberCounts = pillarNumsList.map((nums) => nums.length)
-        // 天地碰至少要選兩顆球
-        if (pillarNumberCounts.length < 2) return
+        // 天地碰至少要選兩柱
+        if (pillarNumsList.length < 2) return
 
         const tianpengOrders = generateTiandipengOrders({
           gameId: gameStore.currentGameId,
@@ -344,17 +343,17 @@ export const useBetStore = defineStore('bet', () => {
     duoxuanBetsMap,
     updateDuoxuanBetsMap,
     incrementDuoxuanBetsMap,
-    resetDuoxuanBetsMap,
+    clearDuoxuanBetsMap,
     xingpengBetsMap,
     activeXingpengBetCounts,
     updateXingpengBetsMap,
     incrementXingpengBetsMap,
-    resetXingpengBetsMap,
+    clearXingpengBetsMap,
     tiandipengBetsMap,
     activeTiandipengBetCounts,
     updateTiandipengBetsMap,
     incrementTiandipengBetsMap,
-    resetTiandipengBetsMap,
+    clearTiandipengBetsMap,
     postBetsToWs,
     updateConfirmBetLoading,
     bindEvents,

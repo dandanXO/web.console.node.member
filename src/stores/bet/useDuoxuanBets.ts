@@ -29,7 +29,7 @@ export const useDuoxuanBets = () => {
     duoxuanBetsMap.value.set(play, newAmount)
   }
 
-  const resetDuoxuanBetsMap = () => {
+  const clearDuoxuanBetsMap = () => {
     duoxuanBetsMap.value.clear()
   }
 
@@ -37,6 +37,6 @@ export const useDuoxuanBets = () => {
     duoxuanBetsMap,
     updateDuoxuanBetsMap,
     incrementDuoxuanBetsMap,
-    resetDuoxuanBetsMap,
+    clearDuoxuanBetsMap,
   }
 }

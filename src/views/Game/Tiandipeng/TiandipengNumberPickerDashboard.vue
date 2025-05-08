@@ -17,7 +17,7 @@ watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
     selfPlayStore.resetNumberPickers()
-    betStore.resetTiandipengBetsMap()
+    betStore.clearTiandipengBetsMap()
   },
 )
 

@@ -14,7 +14,7 @@ export const useTiandipengBets = () => {
 
   const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
     () => {
-      const pillarNumberCounts = Object.values(gameStore.pillarNumbersMap).map(
+      const pillarNumberCounts = Object.values(gameStore.pillarNumbersMap ?? {}).map(
         (nums) => nums.length,
       )
 
@@ -62,7 +62,7 @@ export const useTiandipengBets = () => {
     tiandipengBetsMap.value.set(play, newAmount)
   }
 
-  const resetTiandipengBetsMap = () => {
+  const clearTiandipengBetsMap = () => {
     tiandipengBetsMap.value.clear()
   }
 
@@ -78,6 +78,6 @@ export const useTiandipengBets = () => {
     activeTiandipengBetCounts,
     updateTiandipengBetsMap,
     incrementTiandipengBetsMap,
-    resetTiandipengBetsMap,
+    clearTiandipengBetsMap,
   }
 }
