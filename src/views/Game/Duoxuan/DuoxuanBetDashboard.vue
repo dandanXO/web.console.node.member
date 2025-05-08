@@ -21,10 +21,10 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
+const selfPlayStore = useDuoxuanPlayStore()
 const betReqMsg = ref<DuoxuanBetReqMsg>()
 const showConfirmLoading = ref(false)
 
@@ -63,7 +63,7 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
-        gameStore.resetNumberPickers()
+        selfPlayStore.resetNumberPickers()
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -135,7 +135,7 @@ onMounted(() => {
       <DuoxuanBetAmountInput />
 
       <BetActions
-        @clearAll="gameStore.resetNumberPickers()"
+        @clearAll="selfPlayStore.resetNumberPickers()"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"

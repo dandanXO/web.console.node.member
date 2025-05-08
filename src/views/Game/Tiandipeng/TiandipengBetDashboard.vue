@@ -30,10 +30,10 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
+const selfPlayStore = useTiandipengPlayStore()
 
 const title = computed(() => {
   if (selfPlayStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
@@ -55,9 +55,7 @@ const selectedNumberCount = computed(() => {
 })
 
 const handleClearBetsMaps = () => {
-  gameStore.resetNumberPickers()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.setCurrentPillarIndex(0)
+  selfPlayStore.resetNumberPickers()
   betStore.resetTiandipengBetsMap()
 }
 

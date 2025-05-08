@@ -57,9 +57,7 @@ const selectedNumberCount = computed(() => {
 })
 
 const handleClearBetsMaps = () => {
-  gameStore.resetNumberPickers()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.setCurrentPillarIndex(0)
+  selfPlayStore.resetNumberPickers()
   betStore.resetXingpengBetsMap()
 }
 
@@ -98,7 +96,7 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
-        gameStore.resetNumberPickers()
+        selfPlayStore.resetNumberPickers()
       } else {
         showErrorToast({
           code: data.msg.code || data.err,

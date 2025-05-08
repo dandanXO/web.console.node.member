@@ -16,14 +16,14 @@ const { currentGameId } = storeToRefs(gameStore)
 
 watch(
   () => selfPlayStore.currentXingpengNavId,
-  () => gameStore.resetNumberPickers(),
+  () => selfPlayStore.resetNumberPickers(),
 )
 
 onBeforeMount(() => {
   selfPlayStore.currentXingpengNavId = 'LIANPENG'
 })
 
-onBeforeUnmount(gameStore.resetNumberPickers)
+onBeforeUnmount(selfPlayStore.resetNumberPickers)
 </script>
 <template>
   <div class="max-w-[1140px] flex-1 font-noto-sans-tc text-txt-base">

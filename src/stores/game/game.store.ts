@@ -107,16 +107,6 @@ export const useGameStore = defineStore('game', () => {
     clearAllPillarsNumbers,
   } = useZhupengPicker()
 
-  // TODO: put to self custody play store
-  // watch(
-  //   () => selectedNumbersSet.value.size,
-  //   (size) => {
-  //     if (size < DUOXUAN_MIN_NUMS[duoxuanPlayStore.currentDuoxuanId]) {
-  //       duoxuanBetsMap.value.clear()
-  //     }
-  //   },
-  // )
-
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
     () => route.params.gameId,

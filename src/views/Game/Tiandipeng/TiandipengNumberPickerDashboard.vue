@@ -16,7 +16,7 @@ const { currentGameId } = storeToRefs(gameStore)
 watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
-    gameStore.resetNumberPickers()
+    selfPlayStore.resetNumberPickers()
     betStore.resetTiandipengBetsMap()
   },
 )
@@ -26,7 +26,7 @@ onBeforeMount(() => {
   gameStore.currentPillarIndex = 0
 })
 
-onBeforeUnmount(gameStore.resetNumberPickers)
+onBeforeUnmount(selfPlayStore.resetNumberPickers)
 </script>
 <template>
   <div class="flex-1 font-noto-sans-tc text-txt-base">

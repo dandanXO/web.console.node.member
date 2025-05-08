@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 import { defineStore } from 'pinia'
 
-import { usePlayStore, useAuthStore } from '@/stores'
+import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
 import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
@@ -13,6 +13,7 @@ import { useXingpengNavId } from './useXingpengNavId'
 
 export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
+  const gameStore = useGameStore()
   const playStore = usePlayStore()
 
   const {
@@ -78,6 +79,14 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     return xingpengControlModeDataMap.value?.[play]?.number[number].enabled
   }
 
+  const resetNumberPickers = ({ isMobile = false } = {}) => {
+    gameStore.clearSelectedNumbers()
+    gameStore.clearAllPillarsNumbers()
+    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    const betStore = useBetStore() // prevent circular dependency
+    betStore.resetXingpengBetsMap()
+  }
+
   return {
     currentXingpengNavId,
     isLianpeng,
@@ -91,5 +100,6 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     getXingpengNumberRewardOptionMap,
     getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
+    resetNumberPickers,
   }
 })

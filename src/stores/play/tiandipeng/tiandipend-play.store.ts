@@ -1,7 +1,7 @@
 import { computed, readonly } from 'vue'
 import { defineStore } from 'pinia'
 
-import { usePlayStore, useAuthStore } from '@/stores'
+import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
 import {
   type PlayControlRetainOption,
   type PlayControlRewardOption,
@@ -14,6 +14,7 @@ import { useTiandipengNavId } from './useTiandipengNavId'
 
 export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   const authStore = useAuthStore()
+  const gameStore = useGameStore()
   const playStore = usePlayStore()
 
   const {
@@ -77,6 +78,14 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     currentTiandipengNavId.value = id
   }
 
+  const resetNumberPickers = ({ isMobile = false } = {}) => {
+    gameStore.clearSelectedNumbers()
+    gameStore.clearAllPillarsNumbers()
+    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    const betStore = useBetStore() // prevent circular dependency
+    betStore.resetTiandipengBetsMap()
+  }
+
   return {
     currentTiandipengNavId: readonly(currentTiandipengNavId),
     isTianLianpeng,
@@ -87,5 +96,6 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
     updateTiandipengNavId,
+    resetNumberPickers,
   }
 })
