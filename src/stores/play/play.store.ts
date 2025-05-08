@@ -79,13 +79,32 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
 
     // WS: 04.02
     socketStore.on('PUSH.game.step.play', (data: SocketResponseData<{ step: Step }>) => {
-      // 只接收當前 game_id & play_id 的 PUSH 訊號
+      /**
+       * 只接收當前 game_id & play_id 的 PUSH 訊號;
+       *
+       * 後端一次只會 PUSH 一種子玩法過來, 因此:
+       * 1. 當 currentStepData 為空時, 直接更新 currentStepData;
+       * 2. 當 currentStepData 不為空時, 只更新相同 Push 過來的 play_id key 值
+       *
+       * Example: 當 currentStepData 已有二三四星盤面, PUSH 過來四星盤面時, 覆蓋四星盤面, 二三星盤面維持不變
+       */
       if (
         data.err === ErrorCode.success &&
         data.msg.step.game_id === gameStore.currentGameId &&
-        data.msg.step.play_id === currentMainPlayId.value
+        data.msg.step.play_id.includes(currentMainPlayId.value)
       ) {
-        currentStepData.value = data.msg.step
+        if (currentStepData.value) {
+          const pushedPlayData = data.msg.step.data.option.play
+          const currentPlayData = currentStepData.value.data.option.play
+          const [keyToUpdate] = Object.keys(pushedPlayData)
+
+          if (keyToUpdate) {
+            ;(currentPlayData as any)[keyToUpdate] =
+              pushedPlayData[keyToUpdate as keyof typeof pushedPlayData]
+          }
+        } else {
+          currentStepData.value = data.msg.step
+        }
       }
     })
   }
