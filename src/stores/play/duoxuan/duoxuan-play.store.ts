@@ -183,6 +183,19 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     },
   )
 
+  watch(
+    () => duozuSelectedSets.value,
+    (newValue) => {
+      const lengthOfLastSet = newValue[newValue.length - 1].length
+      const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[currentDuoxuanId.value]
+      if (lengthOfLastSet === duozuSetsNum) {
+        duozuSelectedSets.value.push([])
+        currentDuozuNumberSetIndex.value++
+      }
+    },
+    { deep: true },
+  )
+
   return {
     currentDuoxuanId: readonly(currentDuoxuanId),
     duoxuanBetCount,
