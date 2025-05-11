@@ -4,7 +4,7 @@ import { ref, toRef } from 'vue'
 import { getErrorMessageKey } from '@/utils/error'
 import { useXingpengBetResult } from '@/composables'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
-import { useXingpengPlayStore } from '@/stores'
+import { useBetStore, useXingpengPlayStore } from '@/stores'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 
 import { MobileModal } from '@/components/MobileModal'
@@ -14,11 +14,12 @@ const props = defineProps<{ betReqMsg?: XingpengBetReqMsg; showConfirmLoading?: 
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
+const betStore = useBetStore()
 const selfPlayStore = useXingpengPlayStore()
 
 const open = ref(false)
 
-const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
+const { rspOrders, sets, resultOrders, isAbleToBet } = useXingpengBetResult(
   toRef(() => props.betReqMsg),
 )
 
@@ -150,7 +151,7 @@ defineExpose({ showModal, addRspData, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ reqOrders.length }}</span>
+        <span class="font-bold text-[#83B4FF]">{{ betStore.testBetConfirmTotalSlips }}</span>
       </div>
 
       <div class="flex-1"></div>
@@ -158,7 +159,7 @@ defineExpose({ showModal, addRspData, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ totalAmount.isNaN() ? '-' : totalAmount }}</span>
+        <span class="font-bold text-main-400">{{ betStore.testBetConfirmTotalAmount }}</span>
       </div>
     </div>
   </MobileModal>
