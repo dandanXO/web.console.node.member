@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useAuthStore, useGameStore } from '@/stores'
-import DuoxuanNumberPicker from './DuoxuanNumberPicker.vue'
+import DuoxuanDuozuNumberPicker from './DuoxuanDuozuNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
@@ -54,7 +54,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
         :key="index"
         class="flex items-center justify-center text-white"
       >
-        <DuoxuanNumberPicker :number="index" />
+        <DuoxuanDuozuNumberPicker :number="index" />
       </div>
     </div>
   </div>

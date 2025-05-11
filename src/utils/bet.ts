@@ -13,9 +13,10 @@ import {
   type XingpengReqOrder,
   type DuoxuanReqOrder,
   type DuoxuanReqSlip,
+  type DuoxuanPlayType,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
+import { qiuseBetTypeToSymbolMap, DUOXUAN_DUOZU_CORRECT_NUMS } from '@/utils/constants'
 import { isPlayTypeWithSymbol, isTaihaoTewei3 } from '@/utils/play'
 
 export const generateQuancheTemaZhengmaSlips = ({
@@ -421,6 +422,36 @@ export const generateDuoxuanFuxuanOrders = (params: {
         play_id: betType,
         span_id: params.spanId,
         slips: [generateDuoxuanSlip({ set, amount })],
+      })
+    }
+  })
+
+  return orders
+}
+
+export const generateDuoxuanDuozuOrders = (params: {
+  gameId: string
+  spanId: string
+  amountBetsMap: Map<string, number>
+  numbers: number[][]
+}) => {
+  const orders: DuoxuanReqOrder[] = []
+
+  if (params.amountBetsMap.size === 0) return orders
+
+  params.amountBetsMap.forEach((amount, betType) => {
+    if (BigNumber(amount).gt(0)) {
+      const sets = params.numbers
+        .filter((n) => n.length === DUOXUAN_DUOZU_CORRECT_NUMS[betType as DuoxuanPlayType])
+        .map((n) => n.map((n) => padLeadingZero(n, 2)))
+
+      sets.forEach((set) => {
+        orders.push({
+          game_id: params.gameId,
+          play_id: betType,
+          span_id: params.spanId,
+          slips: [generateDuoxuanSlip({ set, amount })],
+        })
       })
     }
   })

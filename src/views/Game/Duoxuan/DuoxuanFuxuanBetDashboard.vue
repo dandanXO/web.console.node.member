@@ -12,7 +12,7 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 
 import BetActions from '@/components/BetActions'
 import DuoxuanBetResultModal from './DuoxuanBetResultModal.vue'
-import DuoxuanBetAmountInput from './DuoxuanBetAmountInput.vue'
+import DuoxuanFuxuanBetAmountInput from './DuoxuanFuxuanBetAmountInput.vue'
 
 const betResultModalRef = ref<InstanceType<typeof DuoxuanBetResultModal> | null>(null)
 
@@ -132,7 +132,7 @@ onMounted(() => {
     <div
       class="flex flex-col items-center justify-center gap-[15px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
-      <DuoxuanBetAmountInput />
+      <DuoxuanFuxuanBetAmountInput />
 
       <BetActions
         @clearAll="selfPlayStore.resetNumberPickers()"

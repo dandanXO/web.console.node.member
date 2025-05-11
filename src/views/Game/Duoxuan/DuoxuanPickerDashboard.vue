@@ -3,24 +3,17 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
-import {
-  useAuthStore,
-  useBetStore,
-  useDuoxuanPlayStore,
-  useGameStore,
-  usePlayStore,
-} from '@/stores'
+import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
 import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
-import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
-
+import DuoxuanFuxuanNumberPickers from './DuoxuanFuxuanNumberPickers.vue'
+import DuoxuanDuozuNumberPickers from './DuoxuanDuozuNumberPickers.vue'
 const { t } = useI18n()
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
 const authStore = useAuthStore()
-const betStore = useBetStore()
 const gameStore = useGameStore()
 const { resetNumberPickers } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
@@ -29,10 +22,6 @@ const tabIndex = ref(0)
 
 const handleClearNumberPickers = () => {
   resetNumberPickers()
-}
-
-const handleTestConfirmBet = () => {
-  betStore.postBetsToWs({ isTest: true })
 }
 
 // TODO: refactor tabs component
@@ -97,12 +86,13 @@ onBeforeUnmount(() => {
 
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->
-          <DuoxuanNumberPickers />
+          <DuoxuanFuxuanNumberPickers v-if="selfPlayStore.isDuoxuanFuxuan" />
+          <DuoxuanDuozuNumberPickers v-else-if="selfPlayStore.isDuoxuanDuozu" />
         </div>
 
         <!-- Buttons -->
         <div class="flex justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
-          <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+          <BetActions @clearAll="handleClearNumberPickers" hidePlaceBet />
         </div>
       </div>
     </div>

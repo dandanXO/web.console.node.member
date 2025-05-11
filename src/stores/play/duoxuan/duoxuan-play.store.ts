@@ -18,6 +18,33 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const playStore = usePlayStore()
   const betStore = useBetStore()
 
+  const duozuSelectedSets = ref<number[][]>([[]])
+  const currentDuozuNumberSetIndex = ref(0)
+
+  const toggleDuozuSelectedNumber = (number: number) => {
+    duozuSelectedSets.value[currentDuozuNumberSetIndex.value].push(number)
+  }
+
+  const removeDuozuNumberSetByIndex = (index: number) => {
+    duozuSelectedSets.value.splice(index, 1)
+
+    if (duozuSelectedSets.value.length === 0) {
+      duozuSelectedSets.value = [[]]
+    }
+
+    currentDuozuNumberSetIndex.value = Math.max(currentDuozuNumberSetIndex.value - 1, 0)
+  }
+
+  const clearDuozuSelectedNumbers = () => {
+    duozuSelectedSets.value = [[]]
+    currentDuozuNumberSetIndex.value = 0
+    betStore.clearDuoxuanBetsMap()
+  }
+
+  const getCurrentDuozuNumberSet = () => {
+    return duozuSelectedSets.value[currentDuozuNumberSetIndex.value]
+  }
+
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
 
   const isDuoxuanFuxuan = computed(() =>
@@ -120,6 +147,8 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
 
   const updateDuoxuanPlayId = (id: DuoxuanBuzhongPlayType) => {
     currentDuoxuanId.value = id
+    resetNumberPickers()
+    clearDuozuSelectedNumbers()
   }
 
   const resetNumberPickers = ({ isMobile = false } = {}) => {
@@ -158,5 +187,11 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     isNumberDisabled,
     updateDuoxuanPlayId,
     resetNumberPickers,
+    duozuSelectedSets,
+    currentDuozuNumberSetIndex,
+    toggleDuozuSelectedNumber,
+    removeDuozuNumberSetByIndex,
+    clearDuozuSelectedNumbers,
+    getCurrentDuozuNumberSet,
   }
 })

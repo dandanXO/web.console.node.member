@@ -240,6 +240,25 @@ export const DUOXUAN_MAX_NUMS: Record<DuoxuanPlayType, number> = {
   ['DUOXUANBUZHONG12']: 14, // 不確定
 }
 
+export const DUOXUAN_DUOZU_CORRECT_NUMS: Record<DuoxuanPlayType, number> = {
+  ['DUOXUANZHONG05']: 5,
+  ['DUOXUANZHONG06']: 6,
+  ['DUOXUANZHONG07']: 7,
+  ['DUOXUANZHONG08']: 8,
+  ['DUOXUANZHONG09']: 9,
+  ['DUOXUANZHONG10']: 10,
+  ['DUOXUANZHONG11']: 11,
+  ['DUOXUANZHONG12']: 12,
+  ['DUOXUANBUZHONG05']: 5,
+  ['DUOXUANBUZHONG06']: 6,
+  ['DUOXUANBUZHONG07']: 7,
+  ['DUOXUANBUZHONG08']: 8,
+  ['DUOXUANBUZHONG09']: 9,
+  ['DUOXUANBUZHONG10']: 10,
+  ['DUOXUANBUZHONG11']: 11,
+  ['DUOXUANBUZHONG12']: 12,
+}
+
 export const gameResultCountFallbackMap: Record<
   GameTypeId,
   {

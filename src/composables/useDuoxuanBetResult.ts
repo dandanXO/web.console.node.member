@@ -57,6 +57,8 @@ export const useDuoxuanBetResult = (reqMsg: Ref<DuoxuanBetReqMsg | undefined>) =
         totalCount: order.slips.reduce((total, slip) => total + slip.count, 0),
         // 直接取下注金額
         totalAmount: order.amount,
+        // FixMe: 多組的注單需要顯示各組號碼,  這裡需要確認多組的 WS 格式
+        slips: order.slips,
       }
     })
 
