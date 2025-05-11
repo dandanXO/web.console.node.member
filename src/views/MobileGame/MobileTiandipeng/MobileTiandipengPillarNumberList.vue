@@ -1,19 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
-import { useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
-const props = defineProps<{ index: number; title?: string }>()
-
-const gameStore = useGameStore()
-
-const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
+defineProps<{ index: number; title?: string; numbers?: number[] }>()
 </script>
 
 <template>
   <div
-    v-if="selectedNumbers.length"
+    v-if="numbers?.length"
     class="mobile-tianzhupeng-pillar-number-list flex items-center gap-2.5 py-[5px]"
   >
     <div
@@ -24,12 +17,12 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
 
     <div class="flex flex-1 flex-wrap items-center">
       <div
-        v-for="(number, index) in selectedNumbers"
+        v-for="(number, index) in numbers"
         :key="number"
         class="pt-px font-arial text-[16px] font-bold leading-none text-[#FFEC87]"
       >
         <span>{{ padLeadingZero(number, 2) }}</span>
-        <span v-if="index < selectedNumbers.length - 1" class="mr-px">, </span>
+        <span v-if="index < numbers.length - 1" class="mr-px">, </span>
       </div>
     </div>
   </div>

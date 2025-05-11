@@ -24,7 +24,7 @@ const selfPlayStore = useTiandipengPlayStore()
 
 const open = ref(false)
 
-const { rspOrders, resultOrders, isAbleToBet } = useTiandipengBetResult(
+const { rspOrders, resultOrders, sets, isAbleToBet } = useTiandipengBetResult(
   toRef(() => props.betReqMsg),
 )
 
@@ -44,7 +44,6 @@ const close = () => {
 }
 
 const resetRspOrders = () => {
-  console.log('resetRspOrders')
   rspOrders.value = []
 }
 
@@ -76,8 +75,16 @@ defineExpose({
     </template>
 
     <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#494949] p-2">
-      <MobileTiandipengPillarNumberList :index="0" :title="$t('tiandipengPillarPicker.tema')" />
-      <MobileTiandipengPillarNumberList :index="1" :title="$t('tiandipengPillarPicker.zhengma')" />
+      <MobileTiandipengPillarNumberList
+        :index="0"
+        :title="$t('tiandipengPillarPicker.tema')"
+        :numbers="sets[0]?.map(Number)"
+      />
+      <MobileTiandipengPillarNumberList
+        :index="1"
+        :title="$t('tiandipengPillarPicker.zhengma')"
+        :numbers="sets[1]?.map(Number)"
+      />
     </div>
 
     <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#494949] p-2">
@@ -90,6 +97,7 @@ defineExpose({
             ? $t('tiandipengPillarPicker.tema')
             : `${$t('tiandipengPillarPicker.zhu')}${n - 1}`
         "
+        :numbers="sets[n - 1]?.map(Number)"
       />
     </div>
 
