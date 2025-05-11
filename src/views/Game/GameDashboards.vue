@@ -11,11 +11,11 @@ import OddsQiuseDashboards from './Qiuse/OddsQiuseDashboards.vue'
 import OddsDuoxuanDashboards from './Duoxuan/OddsDuoxuanDashboards.vue'
 import OddsTewei3Dashboards from './Tewei3/OddsTewei3Dashboard.vue'
 import OddsShengxiaoDashboards from './Shengxiao/OddsShengxiaoDashboards.vue'
+import { duoxuanPlayNav } from '@/utils/constants'
 
 const playStore = usePlayStore()
 const authStore = useAuthStore()
 const showShengxiao = false
-const duoxuanPlayIds = ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANBUZHONG_DUOZU']
 </script>
 <template>
   <div class="min-h-[658px] w-full flex-1 px-[20px] pb-[20px]">
@@ -30,7 +30,7 @@ const duoxuanPlayIds = ['DUOXUANBUZHONG_FUXUAN', 'DUOXUANBUZHONG_DUOZU']
       <OddsTaihaoDashboards v-else-if="playStore.currentMainPlayId === 'TAIHAO'" />
       <OddsQiuseDashboards v-else-if="playStore.currentMainPlayId === 'QIUSE'" />
       <OddsTewei3Dashboards v-else-if="playStore.currentMainPlayId === 'TEWEI3'" />
-      <OddsDuoxuanDashboards v-else-if="duoxuanPlayIds.includes(playStore.currentMainPlayId)" />
+      <OddsDuoxuanDashboards v-else-if="duoxuanPlayNav.includes(playStore.currentMainPlayId)" />
       <OddsShengxiaoDashboards
         v-else-if="playStore.currentMainPlayId === 'SHENGXIAO_SHUANGMIAN' && showShengxiao"
       />
