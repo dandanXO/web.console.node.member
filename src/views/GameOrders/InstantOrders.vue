@@ -24,7 +24,7 @@ const orderStore = useOrderStore()
 
 const { getPlayTypeText } = usePlayTypeText()
 const { isComponentActive } = useIsComponentActive()
-const { order, orderSlips, clearOrderSlips, getOrderSlipsFromWs } = useOrderSlips()
+const { currentOrder, orderSlips, clearOrderSlips, getOrderSlipsFromWs } = useOrderSlips()
 
 const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
 
@@ -241,7 +241,7 @@ onMounted(() => {
 
   <OrderSlipsModal
     ref="orderSlipsModalRef"
-    :order="order"
+    :order="currentOrder"
     :order-slips="orderSlips"
     @confirm="handleCloseOrderSlipsModal"
     @cancel="handleCloseOrderSlipsModal"

@@ -5,12 +5,12 @@ import { type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
 export const useOrderSlips = () => {
   const socketStore = useSocketStore()
 
-  const order = ref<Order<OrderDataType<any>>>()
+  const currentOrder = ref<Order<OrderDataType<any>>>()
 
   const orderSlips = ref<OrderDetailSlip[]>()
 
   const getOrderSlipsFromWs = ({ order: _order }: { order: Order<OrderDataType<any>> }) => {
-    order.value = _order
+    currentOrder.value = _order
 
     // WS: 01.10
     socketStore.emit({
@@ -29,12 +29,12 @@ export const useOrderSlips = () => {
   }
 
   const clearOrderSlips = () => {
-    order.value = undefined
+    currentOrder.value = undefined
     orderSlips.value = undefined
   }
 
   return {
-    order,
+    currentOrder,
     orderSlips,
     clearOrderSlips,
     getOrderSlipsFromWs,
