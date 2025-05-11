@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, useSocketStore, useXingpengPlayStore } from '@/stores'
 import {
   type XingpengBetRspData,
   ErrorCode,
@@ -13,7 +13,7 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
 import XingpengBetResultModal from './XingpengBetResultModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
@@ -24,49 +24,52 @@ const betResultModalRef = ref<InstanceType<typeof XingpengBetResultModal> | null
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
+
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betStore = useBetStore()
+const selfPlayStore = useXingpengPlayStore()
 const betReqMsg = ref<XingpengBetReqMsg>()
 const showConfirmLoading = ref(false)
 
 const title = computed(() => {
-  if (gameStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
-  if (gameStore.isThreeZhongTwo) return t('xingpengBetDashboard.threeZhongTwo')
-  if (gameStore.isTwoZhongTe) return t('xingpengBetDashboard.twoZhongTe')
-  if (gameStore.isZhupeng) return t('xingpengBetDashboard.zhupeng')
-  if (gameStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
-  if (gameStore.isShuanglianpeng) return t('xingpengBetDashboard.shuanglianpeng')
+  if (selfPlayStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
+  if (selfPlayStore.isThreeZhongTwo) return t('xingpengBetDashboard.threeZhongTwo')
+  if (selfPlayStore.isTwoZhongTe) return t('xingpengBetDashboard.twoZhongTe')
+  if (selfPlayStore.isZhupeng) return t('xingpengBetDashboard.zhupeng')
+  if (selfPlayStore.isShuangxingLianzhupeng) return t('xingpengBetDashboard.shuangxinglianzhupeng')
+  if (selfPlayStore.isShuanglianpeng) return t('xingpengBetDashboard.shuanglianpeng')
   return ''
 })
 
 const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
-  if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
-  if (gameStore.isShuanglianpeng) return ['XINGPENG4']
-  if (gameStore.isThreeZhongTwo) return ['3ZHONG2']
-  if (gameStore.isTwoZhongTe) return ['2ZHONG_TE']
+  if (selfPlayStore.isShuangxingLianzhupeng) return ['XINGPENG3']
+  if (selfPlayStore.isShuanglianpeng) return ['XINGPENG4']
+  if (selfPlayStore.isThreeZhongTwo) return ['3ZHONG2']
+  if (selfPlayStore.isTwoZhongTe) return ['2ZHONG_TE']
   return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
 })
 
 const selectedNumberCount = computed(() => {
-  if (gameStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
+  if (selfPlayStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
   return gameStore.selectedNumbersSet.size
 })
 
-const handleClearBetAmounts = () => {
-  gameStore.resetNumberPickers()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.setCurrentPillarIndex(0)
-  gameStore.resetXingpengBetAmounts()
+const handleClearBetsMaps = () => {
+  selfPlayStore.resetNumberPickers()
+  betStore.clearXingpengBetsMap()
 }
 
 const handleTestConfirmBet = () => {
-  betReqMsg.value = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentXingpengBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
@@ -85,15 +88,19 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
-        gameStore.resetNumberPickers()
+        selfPlayStore.resetNumberPickers()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
       showConfirmLoading.value = false
     }
@@ -101,7 +108,7 @@ const bindEvents = () => {
 }
 
 onBeforeMount(() => {
-  gameStore.resetXingpengBetAmounts()
+  betStore.clearXingpengBetsMap()
 })
 
 onMounted(() => {
@@ -118,23 +125,23 @@ onMounted(() => {
     </div>
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div v-if="gameStore.isLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="selfPlayStore.isLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
 
-      <div v-if="gameStore.isZhupeng" class="flex flex-col px-[10px]">
+      <div v-if="selfPlayStore.isZhupeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
       </div>
 
-      <div v-if="gameStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
+      <div v-if="selfPlayStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
         <ZhupengLikeSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.zhu3xing')" />
       </div>
 
-      <div v-if="gameStore.isShuanglianpeng" class="flex flex-col px-[10px]">
+      <div v-if="selfPlayStore.isShuanglianpeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('xingpengBetDashboard.lian2xing')" />
         <ZhupengLikeSelectedNumberList :index="1" :title="$t('xingpengBetDashboard.lian2xing')" />
       </div>
@@ -149,7 +156,7 @@ onMounted(() => {
         <div class="flex w-[100px] gap-[5px]">
           <span class="min-w-7 text-txt-card-tit">{{ $t(`xingpengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
-            {{ gameStore.activeXingpengBetCounts[play] }}
+            {{ betStore.activeXingpengBetCounts[play] }}
           </span>
           <span class="text-txt-card-base">{{ $t('xingpengBetDashboard.peng') }}</span>
         </div>
@@ -177,7 +184,7 @@ onMounted(() => {
       class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
       <BetActions
-        @clearAll="handleClearBetAmounts"
+        @clearAll="handleClearBetsMaps"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"

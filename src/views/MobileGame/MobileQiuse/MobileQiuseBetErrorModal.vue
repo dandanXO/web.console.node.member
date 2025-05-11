@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import { getErrorMessageKey } from '@/utils/error'
 import { MobileModal } from '@/components/MobileModal'
 
@@ -9,7 +9,7 @@ defineEmits<{ (e: 'close'): void }>()
 
 const open = ref(false)
 
-const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const showModal = () => {
   open.value = true
@@ -39,7 +39,7 @@ defineExpose({ showModal, close })
 
     <div class="flex flex-col gap-2.5 bg-white p-5">
       <div
-        v-for="error in gameStore.qiuseTestBetErrors"
+        v-for="error in betStore.danmaTestBetErrors"
         class="flex flex-col gap-1 border-b border-[#E8E8E8] pb-2 text-sm"
         :key="error.code"
       >
@@ -56,12 +56,12 @@ defineExpose({ showModal, close })
           }}</span>
           <div class="flex flex-wrap gap-[2px]">
             <span
-              v-for="(errorInfo, index) in error.errorInfo"
+              v-for="(errorInfo, index) in error.symbols"
               :key="errorInfo.symbol"
               class="pt-0.5 font-roboto font-medium"
             >
               {{ $t(`qiuse.${errorInfo.symbol}`)
-              }}{{ index < error.errorInfo.length - 1 ? '、' : '' }}
+              }}{{ index < (error.symbols?.length ?? 0) - 1 ? '、' : '' }}
             </span>
           </div>
         </div>

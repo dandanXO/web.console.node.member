@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { SpanStatus } from '@/types'
+import { OrderStatus } from '@/types'
 
-const currentTab = defineModel<SpanStatus | 'ALL'>('currentTab', { required: true })
+const currentTab = defineModel<OrderStatus | 'ALL'>('currentTab', { required: true })
 
 const tabs: {
   title: string
-  type: SpanStatus | 'ALL'
+  type: OrderStatus | 'ALL'
 }[] = [
   {
     title: 'gameOrders.showAll',
@@ -13,19 +13,19 @@ const tabs: {
   },
   {
     title: 'gameOrders.settled',
-    type: SpanStatus.closedAndRedeemed,
+    type: OrderStatus.REDEEMED,
   },
   {
     title: 'gameOrders.unsettled',
-    type: SpanStatus.created,
+    type: OrderStatus.CREATED,
   },
 ]
 
-const getTabClass = (tabType: SpanStatus | 'ALL') => {
+const getTabClass = (tabType: OrderStatus | 'ALL') => {
   return currentTab.value === tabType ? 'border-b-[3px] border-main-400 pt-[3px]' : 'border-0'
 }
 
-const handleClickTab = (tabType: SpanStatus | 'ALL') => {
+const handleClickTab = (tabType: OrderStatus | 'ALL') => {
   currentTab.value = tabType
 }
 </script>

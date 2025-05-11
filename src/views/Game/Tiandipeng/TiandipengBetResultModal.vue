@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useTiandipengPlayStore } from '@/stores'
 import { getErrorMessageKey } from '@/utils/error'
 import {
   BetResultOrderStatus,
@@ -23,6 +23,7 @@ interface Props {
 
 const props = defineProps<Props>()
 const { t } = useI18n()
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
 const playInOrders: string[] = [
@@ -99,9 +100,9 @@ const resetRspOrders = () => {
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const title = computed(() => {
-  if (gameStore.isTianLianpeng)
+  if (selfPlayStore.isTianLianpeng)
     return `${t('play.TIANDIPENG')} -  ${t('tiandipengBetDashboard.tianlianpeng')}`
-  if (gameStore.isTianZhupeng)
+  if (selfPlayStore.isTianZhupeng)
     return `${t('play.TIANDIPENG')} -  ${t('tiandipengBetDashboard.tianzhupeng')}`
   return ''
 })
@@ -152,7 +153,7 @@ defineExpose({ showModal, close, addRspData })
       </div>
       <!-- TODO: refactor with <ZhupengLikeSelectedNumberList /> -->
       <div class="px-[5px]">
-        <template v-if="gameStore.isTianLianpeng">
+        <template v-if="selfPlayStore.isTianLianpeng">
           <div
             v-for="(set, setIndex) in sets"
             :key="setIndex"
@@ -178,7 +179,7 @@ defineExpose({ showModal, close, addRspData })
           </div>
         </template>
 
-        <template v-if="gameStore.isTianZhupeng">
+        <template v-if="selfPlayStore.isTianZhupeng">
           <div
             class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
             v-for="(set, setIndex) in sets"

@@ -25,10 +25,10 @@ const { reqOrders, rspOrders, set, totalAmount, resultOrders, isAbleToBet } = us
   toRef(() => props.betReqMsg),
 )
 
-const playTitleKey = computed(() => {
-  if (gameStore.isDuoxuanFuxuan) return tKey('duoxuanBetDashboard.fuxuanBet')
-  return ''
-})
+// const playTitleKey = computed(() => {
+//   if (gameStore.isDuoxuanFuxuan) return tKey('duoxuanBetDashboard.fuxuanBet')
+//   return ''
+// })
 
 // 開啟彈窗
 // 因為星碰下注是一次送多個 Order，所以能預先知道總共要收到幾個RSP
@@ -75,18 +75,18 @@ defineExpose({ showModal, close, addRspData })
     <!-- 下注內容 -->
     <div class="flex flex-col gap-[10px] py-[15px]">
       <div class="font-bold text-txt-card-tit">
-        {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} - {{ $t(playTitleKey) }}
+        <!-- {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} - {{ $t(playTitleKey) }} -->
       </div>
 
       <div class="px-[5px]">
-        <template v-if="gameStore.isDuoxuanFuxuan">
+        <!-- <template v-if="gameStore.isDuoxuanFuxuan">
           <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
             <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
               <span>{{ num }}</span>
               <span v-if="numIndex < set.length - 1">,</span>
             </span>
           </div>
-        </template>
+        </template> -->
       </div>
 
       <div class="flex flex-col gap-px">
@@ -95,7 +95,7 @@ defineExpose({ showModal, close, addRspData })
           v-for="(order, orderIdx) in resultOrders"
           :key="orderIdx"
         >
-          <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span>
+          <!-- <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span> -->
           <template v-if="order.status === BetResultOrderStatus.success">
             <span class="mx-px">(每碰</span>
             <span class="mx-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>

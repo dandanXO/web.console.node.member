@@ -2,32 +2,31 @@
 import { storeToRefs } from 'pinia'
 import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
 import ExpressPicker from '../ExpressPicker.vue'
 import TiandipengNav from './TiandipengNav.vue'
-import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
-const {
-  currentGameId,
-  currentPlayId,
-  currentTiandipengNavId,
-  isTianLianpengLike,
-  isTianZhupengLike,
-} = storeToRefs(gameStore)
+const playStore = usePlayStore()
+const betStore = useBetStore()
+const { currentGameId } = storeToRefs(gameStore)
 
-watch(currentTiandipengNavId, () => {
-  gameStore.resetNumberPickers()
-  gameStore.resetTiandipengBetAmounts()
-})
+watch(
+  () => selfPlayStore.currentTiandipengNavId,
+  () => {
+    selfPlayStore.resetNumberPickers()
+    betStore.clearTiandipengBetsMap()
+  },
+)
 
 onBeforeMount(() => {
-  gameStore.currentTiandipengNavId = 'TIANLIANPENG'
+  selfPlayStore.updateTiandipengNavId('TIANLIANPENG')
   gameStore.currentPillarIndex = 0
 })
 
-onBeforeUnmount(gameStore.resetNumberPickers)
+onBeforeUnmount(selfPlayStore.resetNumberPickers)
 </script>
 <template>
   <div class="flex-1 font-noto-sans-tc text-txt-base">
@@ -38,7 +37,9 @@ onBeforeUnmount(gameStore.resetNumberPickers)
           {{ $t(`games.${currentGameId}`) }}
         </span>
         <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-        <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }}</span>
+        <span class="text-[14px] font-[700] text-main-700">
+          {{ $t(`play.${playStore.currentMainPlayId}`) }}
+        </span>
       </div>
 
       <TiandipengNav />
@@ -51,8 +52,7 @@ onBeforeUnmount(gameStore.resetNumberPickers)
       <ExpressPicker :feature-flags-override="{ addBets: false }" />
 
       <!-- 選號區 -->
-      <LianpengLikeNumberPickers v-if="isTianLianpengLike" />
-      <ZhupengLikeNumberPickers v-if="isTianZhupengLike" />
+      <ZhupengLikeNumberPickers v-if="selfPlayStore.isTianZhupengLike" />
     </div>
   </div>
 </template>

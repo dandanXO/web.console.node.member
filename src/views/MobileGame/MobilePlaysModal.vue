@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { MobileModal } from '@/components/MobileModal'
-import { useAppStore, useGameStore } from '@/stores'
+import { useAppStore, usePlayStore } from '@/stores'
 import type { MainPlayType } from '@/types'
 
 const open = defineModel<boolean>('open', { required: true })
 
-const gameStore = useGameStore()
+const playStore = usePlayStore()
 const appStore = useAppStore()
 
 const getActivePlayClass = (playTypeId: string) => {
-  return gameStore.currentPlayId === playTypeId
+  return playStore.currentMainPlayId === playTypeId
     ? 'border-main-700 bg-[#FFFFDC] text-txt-card-tit'
     : 'border-bw-200 bg-[#EDEDED] text-txt-card-base'
 }
 
 const handlePlayClick = (playTypeId: string) => {
-  gameStore.currentPlayId = playTypeId as MainPlayType
+  playStore.currentMainPlayId = playTypeId as MainPlayType
   open.value = false
 }
 </script>

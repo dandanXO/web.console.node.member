@@ -1,27 +1,21 @@
 import BigNumber from 'bignumber.js'
 import { computed, type Ref } from 'vue'
-import { storeToRefs } from 'pinia'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useAuthStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 export const useNumberRateObject = (number: Ref<number>) => {
-  const gameStore = useGameStore()
+  const selfPlayStore = useQuancheTemaZhengmaPlayStore()
   const authStore = useAuthStore()
-  const { getZhengmaNumberRetainRateObject, getZhengmaNumberRewardRateObject } = gameStore
 
   const paddedNumber = computed(() => padLeadingZero(number.value, 2))
 
   const rewardRateObj = computed(() => {
-    if (gameStore.currentPlayId === 'ZHENGMA')
-      return getZhengmaNumberRewardRateObject(gameStore.zhengmaBallIndex, paddedNumber.value)
-    return gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.reward_rate
+    return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
   })
 
   const retainRateObj = computed(() => {
-    if (gameStore.currentPlayId === 'ZHENGMA')
-      return getZhengmaNumberRetainRateObject(gameStore.zhengmaBallIndex, paddedNumber.value)
-    return gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.retain_rate
+    return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
   })
 
   const rewardRate = computed<string>(() => {

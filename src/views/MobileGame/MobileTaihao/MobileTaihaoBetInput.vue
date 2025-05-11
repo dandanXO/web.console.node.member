@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import { useNumberRateObject } from '@/composables'
 
 const props = defineProps<{ number: number; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
-const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const { paddedNumber, rate } = useNumberRateObject(computed(() => props.number))
 
 const betUnits = computed(() => {
-  const v = gameStore.numberPickerBetsMap.get(props.number)
+  const v = betStore.danmaBetsMap.get(props.number.toString())
   return v !== 0 ? v : undefined
 })
 </script>

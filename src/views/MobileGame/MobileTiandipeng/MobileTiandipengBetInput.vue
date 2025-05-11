@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import type { TiandipengBetCountType } from '@/types'
 
 const props = defineProps<{ betType: TiandipengBetCountType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
-const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const betUnits = computed(() => {
-  const v = gameStore.tiandipengAmountBetsMap.get(props.betType)
+  const v = betStore.tiandipengBetsMap.get(props.betType)
   return v !== 0 ? v : undefined
 })
 </script>
@@ -22,7 +22,7 @@ const betUnits = computed(() => {
       {{ $t(`tiandipengBetCountType.${betType}`) }}
       <!-- TODO: 碰數算法 -->
       <span class="font-bold text-wave-blue">
-        {{ gameStore.activeTiandipengBetCounts[betType] }}
+        {{ betStore.activeTiandipengBetCounts[betType] }}
       </span>
       {{ $t('tiandipengBetDashboard.peng') }}
     </div>

@@ -1,5 +1,5 @@
 import type { DetailPlayType, DuoxuanPlayType, TiandipengPlayType, XingpengPlayType } from '../play'
-import type { CommonStepPlayData } from './common'
+import type { QuancheTemaPlayData } from './quanche-tema'
 import type { QiuseStepPlayData } from './qiuse'
 import type { TiandipengStepPlayData } from './tiandipeng'
 import type { XingpengStepPlayData } from './xingpeng'
@@ -13,7 +13,9 @@ export * from './common'
 // 單碼
 export * from './zhengma'
 export * from './qiuse'
+export * from './taihao'
 export * from './teiwei3'
+export * from './quanche-tema'
 // 連碼
 export * from './xingpeng'
 export * from './tiandipeng'
@@ -53,7 +55,7 @@ export type NonCommonStepDataPlayType =
 export type CommonStepDataPlayType = Exclude<DetailPlayType, NonCommonStepDataPlayType>
 
 export type CommonStepPlayDataMap = {
-  [key in CommonStepDataPlayType]?: CommonStepPlayData
+  [key in CommonStepDataPlayType]?: QuancheTemaPlayData
 }
 
 export interface StepData {

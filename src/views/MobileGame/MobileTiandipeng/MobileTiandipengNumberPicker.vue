@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useGameStore, useAuthStore, useTiandipengPlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
   TiandipengBetCountType,
@@ -20,6 +20,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
 
@@ -31,7 +32,7 @@ const currentPillarType = computed(() =>
 )
 
 const isSelected = computed<boolean>(() => {
-  if (gameStore.isTianZhupengLike) {
+  if (selfPlayStore.isTianZhupengLike) {
     return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
@@ -41,11 +42,11 @@ const isSelected = computed<boolean>(() => {
 const isNumberEnabled = computed<boolean>(() => {
   return true
   // TODO: SL-542
-  // return !isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
+  // return !selfPlayStore.isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (gameStore.isTianZhupengLike) {
+  if (selfPlayStore.isTianZhupengLike) {
     const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
     const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
     return hasPillarIndex && !isPillarNumber
@@ -86,7 +87,7 @@ const ballClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (gameStore.isTianZhupengLike) {
+  if (selfPlayStore.isTianZhupengLike) {
     gameStore.togglePillarNumber(idx)
   } else {
     gameStore.toggleSelectedNumber(idx)
@@ -94,7 +95,7 @@ const handleToggleNumber = (idx: number) => {
 }
 
 const rewardRateOpt = computed(() => {
-  const rewardOptionMap = gameStore.getTiandipengNumberRewardOptionMap(
+  const rewardOptionMap = selfPlayStore.getTiandipengNumberRewardOptionMap(
     paddedNumber.value,
     currentPillarType.value,
   ) as any
@@ -102,7 +103,7 @@ const rewardRateOpt = computed(() => {
 })
 
 const retainRateOpt = computed(() => {
-  const retainOptionMap = gameStore.getTiandipengNumberRetainOptionMap(
+  const retainOptionMap = selfPlayStore.getTiandipengNumberRetainOptionMap(
     paddedNumber.value,
     currentPillarType.value,
   ) as any

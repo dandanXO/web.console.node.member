@@ -3,45 +3,45 @@ import { useI18n } from 'vue-i18n'
 import { ref, onMounted } from 'vue'
 import { useToast } from 'vue-toastification'
 
-import { useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, useSocketStore, useTaihaoPlayStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
-import BetConfirmModal from '../BetConfirmModal.vue'
-import BetErrorModal from '../BetErrorModal.vue'
+import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
+import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 import TaihaoBetAmountInput from './TaihaoBetAmountInput.vue'
 
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
+
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betStore = useBetStore()
+const selfPlayStore = useTaihaoPlayStore()
 
-const betConfirmModal = ref<InstanceType<typeof BetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
-const showConfirmLoading = ref(false)
+const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
-  gameStore.resetNumberPickers()
-  gameStore.taihaoBetAmount = 0
+  betStore.clearDanmaBetsMap()
+  selfPlayStore.updateTaihaoBetAmount(0)
 }
 
 const handleTestConfirmBet = () => {
-  // TODO: 使用 Taihao 自己的 post bet function
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const handleConfirmBet = () => {
-  showConfirmLoading.value = true
-  // TODO: 使用 Taihao 自己的 post bet function
-  gameStore.postCurrentBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
   betConfirmModal.value?.close()
-  showConfirmLoading.value = false
+  betStore.updateConfirmBetLoading(false)
 }
 
 const bindEvents = () => {
@@ -54,16 +54,21 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         betErrorModal.value?.showModal()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betConfirmModal.value?.close()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
-      showConfirmLoading.value = false
+
+      betStore.updateConfirmBetLoading(false)
     }
   })
 }
@@ -113,13 +118,13 @@ onMounted(() => {
       />
     </div>
 
-    <BetConfirmModal
+    <DanmaBetConfirmModal
       ref="betConfirmModal"
-      :show-confirm-loading="showConfirmLoading"
+      :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />
 
-    <BetErrorModal ref="betErrorModal" />
+    <DanmaBetErrorModal ref="betErrorModal" />
   </div>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { ref } from 'vue'
-import { SpanStatus, type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
+import { OrderStatus, type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
 import { usePlayTypeText } from '@/composables'
 
 import BaseModal from '@/components/BaseModal'
@@ -91,13 +91,11 @@ defineExpose({ showModal, close })
                 {{ $t('gameOrders.payout') }}:
                 <span
                   :class="
-                    order.status !== SpanStatus.closedAndRedeemed
-                      ? 'text-txt-attention'
-                      : 'text-wave-green'
+                    order.status !== OrderStatus.REDEEMED ? 'text-txt-attention' : 'text-wave-green'
                   "
                 >
                   {{
-                    order.status !== SpanStatus.closedAndRedeemed
+                    order.status !== OrderStatus.REDEEMED
                       ? $t('gameOrders.unsettled')
                       : $t('gameOrders.settled')
                   }}

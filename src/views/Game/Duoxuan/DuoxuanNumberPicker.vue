@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 
-import { useAuthStore, useGameStore } from '@/stores'
-import { useDuoxuanRateOptions } from '@/composables'
+import { useAuthStore, useGameStore, useDuoxuanPlayStore } from '@/stores'
 import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
+import { padLeadingZero } from '@/utils/numbers'
 
 interface Props {
   number: number
@@ -11,12 +11,14 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
 
-const { paddedNumber, rateChange, displayRate, isDisabled } = useDuoxuanRateOptions(
-  toRef(() => props.number),
-)
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+const rateChange = computed(() => selfPlayStore.getNumberRateChange(paddedNumber.value))
+const displayRate = computed(() => selfPlayStore.getNumberDisplayRate(paddedNumber.value))
+const isDisabled = computed(() => selfPlayStore.isNumberDisabled(paddedNumber.value))
 
 const rateDisplayClasses = computed(() => {
   if (rateChange.value.isZero()) return 'text-wave-blue'
@@ -50,7 +52,7 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  const maxPeng = DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId]
+  const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
   const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
   const hasNumber = gameStore.selectedNumbersSet.has(idx)
   if (reachLimit && !hasNumber) return

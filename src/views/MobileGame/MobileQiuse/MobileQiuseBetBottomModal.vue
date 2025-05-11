@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
+import { useBetStore, useGameStore } from '@/stores'
 import { MobileModal } from '@/components/MobileModal'
 
 defineEmits(['clear', 'confirm'])
@@ -7,6 +7,7 @@ defineEmits(['clear', 'confirm'])
 const open = defineModel<boolean>('open', { required: true })
 
 const gameStore = useGameStore()
+const betStore = useBetStore()
 </script>
 
 <template>
@@ -45,7 +46,7 @@ const gameStore = useGameStore()
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ gameStore.qiuseNumberPickerTotalBetUnits }}</span>
+        <span class="font-bold text-main-400">{{ betStore.totalDanmaBetsUnits }}</span>
       </div>
     </div>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, toRef } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import { useXingpengBetResult } from '@/composables'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import BaseModal from '@/components/BaseModal'
@@ -19,18 +19,19 @@ const props = defineProps<Props>()
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
   toRef(() => props.betReqMsg),
 )
 
 const playTitleKey = computed(() => {
-  if (gameStore.isLianpeng) return 'xingpengBetDashboard.lianpengExpress'
-  if (gameStore.isThreeZhongTwo) return 'xingpengBetDashboard.threeZhongTwo'
-  if (gameStore.isTwoZhongTe) return 'xingpengBetDashboard.twoZhongTe'
-  if (gameStore.isZhupeng) return 'xingpengBetDashboard.zhupeng'
-  if (gameStore.isShuangxingLianzhupeng) return 'xingpengBetDashboard.shuangxinglianzhupeng'
-  if (gameStore.isShuanglianpeng) return 'xingpengBetDashboard.shuanglianpeng'
+  if (selfPlayStore.isLianpeng) return 'xingpengBetDashboard.lianpengExpress'
+  if (selfPlayStore.isThreeZhongTwo) return 'xingpengBetDashboard.threeZhongTwo'
+  if (selfPlayStore.isTwoZhongTe) return 'xingpengBetDashboard.twoZhongTe'
+  if (selfPlayStore.isZhupeng) return 'xingpengBetDashboard.zhupeng'
+  if (selfPlayStore.isShuangxingLianzhupeng) return 'xingpengBetDashboard.shuangxinglianzhupeng'
+  if (selfPlayStore.isShuanglianpeng) return 'xingpengBetDashboard.shuanglianpeng'
   return ''
 })
 
@@ -85,7 +86,7 @@ defineExpose({ showModal, close, addRspData })
 
       <!-- TODO: refactor with <ZhupengLikeSelectedNumberList /> -->
       <div class="px-[5px]">
-        <template v-if="gameStore.isLianpeng">
+        <template v-if="selfPlayStore.isLianpeng">
           <div
             class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue"
             v-for="(set, setIndex) in sets"
@@ -98,7 +99,7 @@ defineExpose({ showModal, close, addRspData })
           </div>
         </template>
 
-        <template v-if="gameStore.isZhupeng">
+        <template v-if="selfPlayStore.isZhupeng">
           <div
             class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
             v-for="(set, setIndex) in sets"
@@ -118,7 +119,7 @@ defineExpose({ showModal, close, addRspData })
           </div>
         </template>
 
-        <template v-if="gameStore.isShuangxingLianzhupeng">
+        <template v-if="selfPlayStore.isShuangxingLianzhupeng">
           <div
             class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
             v-for="(set, setIndex) in sets"
