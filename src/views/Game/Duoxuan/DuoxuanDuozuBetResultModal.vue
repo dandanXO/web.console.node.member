@@ -83,11 +83,10 @@ defineExpose({ showModal, close, addRspData })
         >
           <template v-if="order.status === BetResultOrderStatus.success">
             <span class="font-arial font-bold text-wave-blue">
-              {{ order.slips?.map((slip) => slip.data.data.set).join(',') }}
+              {{ order?.set?.join(',') }}
             </span>
             <span class="mx-[5px] text-txt-card-base"> @ </span>
             <span class="mr-[20px] font-normal text-wave-red">2.19</span>
-
             <span class="font-bold text-txt-card-base">${{ order.totalAmount }}</span>
           </template>
 
@@ -98,6 +97,12 @@ defineExpose({ showModal, close, addRspData })
           </template>
 
           <template v-else>
+            <span class="font-arial font-bold text-wave-blue">
+              {{ order?.set?.join(',') }}
+            </span>
+            <span class="mx-[5px] text-txt-card-base"> @ </span>
+            <span class="mr-[20px] font-normal text-wave-red">2.19</span>
+            <span class="font-bold text-txt-card-base">${{ order.totalAmount }}</span>
             <span>[</span>
             <span class="mx-1 text-txt-attention">
               {{ $t(`shuangmianDashboard.waitingForResponse`) }}......

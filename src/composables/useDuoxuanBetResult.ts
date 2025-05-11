@@ -34,10 +34,14 @@ export const useDuoxuanBetResult = (reqMsg: Ref<DuoxuanBetReqMsg | undefined>) =
         isSameSlip(reqOrder.slips[0], rspOrder.slips[0]),
       )
 
+      console.log('reqOrder.slips', reqOrder.slips)
+      console.log('order?.slips', order?.slips)
       if (!order)
         // 等待回應
         return {
           status: BetResultOrderStatus.pending,
+          // FixMe: 多組的注單需要顯示各組號碼,  這裡需要確認多組的 WS 格式
+          set: reqOrder.slips.map((slip) => slip.data.set),
         }
 
       const isSuccess = order.slips[0] && order.slips.every((slip) => !slip.error)
@@ -58,7 +62,7 @@ export const useDuoxuanBetResult = (reqMsg: Ref<DuoxuanBetReqMsg | undefined>) =
         // 直接取下注金額
         totalAmount: order.amount,
         // FixMe: 多組的注單需要顯示各組號碼,  這裡需要確認多組的 WS 格式
-        slips: order.slips,
+        set: order.slips.map((slip) => slip.data.data.set),
       }
     })
 

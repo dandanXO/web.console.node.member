@@ -9,7 +9,7 @@ import {
   type DuoxuanBuzhongPlayType,
 } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
+import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_CORRECT_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
@@ -43,6 +43,10 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
 
   const getCurrentDuozuNumberSet = () => {
     return duozuSelectedSets.value[currentDuozuNumberSetIndex.value]
+  }
+
+  const addDuoxuanDuozuNumberSet = (numbers: number[]) => {
+    duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = [...numbers]
   }
 
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
@@ -174,6 +178,19 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     },
   )
 
+  watch(
+    () => duozuSelectedSets.value,
+    (newValue) => {
+      const lengthOfLastSet = newValue[newValue.length - 1].length
+      const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[currentDuoxuanId.value]
+      if (lengthOfLastSet === duozuSetsNum) {
+        duozuSelectedSets.value.push([])
+        currentDuozuNumberSetIndex.value++
+      }
+    },
+    { deep: true },
+  )
+
   return {
     currentDuoxuanId: readonly(currentDuoxuanId),
     duoxuanBetCount,
@@ -193,5 +210,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     removeDuozuNumberSetByIndex,
     clearDuozuSelectedNumbers,
     getCurrentDuozuNumberSet,
+    addDuoxuanDuozuNumberSet,
   }
 })
