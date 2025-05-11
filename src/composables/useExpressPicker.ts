@@ -200,10 +200,6 @@ export const useExpressPicker = () => {
     }
   }
 
-  const duoxuanDuozuQuickSelect = (arr: number[]) => {
-    duoxuanPlayStore.addDuoxuanDuozuNumberSet(arr)
-  }
-
   const quickSelect = (arr: number[]) => {
     if (playStore.currentMainPlayId === 'XINGPENG' && xingpengPlayStore.isZhupengLike) {
       zhupengLikeQuickSelect(arr)
