@@ -52,9 +52,12 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  const hasNumber = selfPlayStore.getCurrentDuozuNumberSet().includes(idx)
-  if (!hasNumber) {
-    selfPlayStore.toggleDuozuSelectedNumber(idx)
+  selfPlayStore.toggleDuozuSelectedNumber(idx)
+
+  const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[selfPlayStore.currentDuoxuanId]
+  const currentSet = selfPlayStore.getCurrentDuozuNumberSet()
+  if (currentSet.length === duozuSetsNum) {
+    selfPlayStore.addDuoxuanDuozuNumberSet(currentSet)
   }
 }
 </script>

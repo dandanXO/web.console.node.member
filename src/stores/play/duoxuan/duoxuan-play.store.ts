@@ -22,7 +22,15 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const currentDuozuNumberSetIndex = ref(0)
 
   const toggleDuozuSelectedNumber = (number: number) => {
-    duozuSelectedSets.value[currentDuozuNumberSetIndex.value].push(number)
+    const currentSet = duozuSelectedSets.value[currentDuozuNumberSetIndex.value]
+    const hasNumber = currentSet.includes(number)
+    if (hasNumber) {
+      duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = currentSet.filter(
+        (num) => num !== number,
+      )
+    } else {
+      duozuSelectedSets.value[currentDuozuNumberSetIndex.value].push(number)
+    }
   }
 
   const removeDuozuNumberSetByIndex = (index: number) => {
@@ -176,19 +184,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
         betStore.duoxuanBetsMap.clear()
       }
     },
-  )
-
-  watch(
-    () => duozuSelectedSets.value,
-    (newValue) => {
-      const lengthOfLastSet = newValue[newValue.length - 1].length
-      const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[currentDuoxuanId.value]
-      if (lengthOfLastSet === duozuSetsNum) {
-        duozuSelectedSets.value.push([])
-        currentDuozuNumberSetIndex.value++
-      }
-    },
-    { deep: true },
   )
 
   return {
