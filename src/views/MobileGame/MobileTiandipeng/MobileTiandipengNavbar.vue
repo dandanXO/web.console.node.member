@@ -19,7 +19,7 @@ const expressPickerShow = computed(() => {
 <template>
   <div role="tablist" class="mobile-tiandipeng-nav tabs flex bg-[#494949]">
     <a
-      v-if="!selfPlayStore.isTianZhupengLike || !gameStore.hasCurrentPillar"
+      v-if="selfPlayStore.isTianZhupengLike && !gameStore.hasCurrentPillar"
       role="tab"
       class="tab h-[40px] w-full justify-between gap-[3px] bg-black/25 pl-3 pr-1 font-noto-sans-tc text-[15px] font-bold text-bw-200"
       @click="$emit('openSubPlayPickerModal')"

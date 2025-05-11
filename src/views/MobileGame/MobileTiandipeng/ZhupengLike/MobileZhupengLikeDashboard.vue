@@ -225,6 +225,7 @@ watch(
 
 onMounted(() => {
   bindEvents()
+  gameStore.resetCurrentPillarIndex()
   gameStore.clearAllPillarsNumbers()
   betStore.clearTiandipengBetsMap()
 })

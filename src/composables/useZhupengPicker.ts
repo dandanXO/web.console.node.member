@@ -56,6 +56,7 @@ export const useZhupengPicker = () => {
     return !hasEmptyPillarInRange(biggestPillarIndex)
   })
 
+  /** 重置選柱狀態 */
   const resetCurrentPillarIndex = () => {
     currentPillarIndex.value = undefined
   }
