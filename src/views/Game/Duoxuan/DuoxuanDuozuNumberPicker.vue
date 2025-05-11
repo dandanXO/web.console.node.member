@@ -57,7 +57,8 @@ const handleToggleNumber = (idx: number) => {
   const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[selfPlayStore.currentDuoxuanId]
   const currentSet = selfPlayStore.getCurrentDuozuNumberSet()
   if (currentSet.length === duozuSetsNum) {
-    selfPlayStore.addDuoxuanDuozuNumberSet(currentSet)
+    selfPlayStore.currentDuozuNumberSetIndex++
+    selfPlayStore.duozuSelectedSets.push([])
   }
 }
 </script>
