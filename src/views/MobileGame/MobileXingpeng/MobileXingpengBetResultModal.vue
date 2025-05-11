@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, toRef } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useXingpengPlayStore } from '@/stores'
 import { useXingpengBetResult } from '@/composables'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
@@ -11,9 +11,9 @@ const props = defineProps<{ betReqMsg?: XingpengBetReqMsg; showConfirmLoading?: 
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
-const open = ref(false)
+const selfPlayStore = useXingpengPlayStore()
 
-const gameStore = useGameStore()
+const open = ref(false)
 
 const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
   toRef(() => props.betReqMsg),
@@ -60,7 +60,7 @@ defineExpose({ showModal, addRspData, close })
 
     <div class="min-h-0 flex-1 overflow-y-auto bg-white p-5">
       <div class="mb-2">
-        <template v-if="gameStore.isLianpeng">
+        <template v-if="selfPlayStore.isLianpeng">
           <div
             class="flex flex-wrap text-lg font-bold text-wave-blue"
             v-for="(set, setIndex) in sets"
@@ -74,7 +74,7 @@ defineExpose({ showModal, addRspData, close })
         </template>
 
         <!-- TODO: refactor with <MobileXingpengPillarNumberList /> -->
-        <template v-if="gameStore.isZhupeng">
+        <template v-if="selfPlayStore.isZhupeng">
           <div
             class="flex items-center gap-2.5 border-b border-bw-100 py-2"
             v-for="(set, setIndex) in sets"
@@ -95,7 +95,7 @@ defineExpose({ showModal, addRspData, close })
         </template>
 
         <!-- TODO: refactor with <MobileXingpengPillarNumberList /> -->
-        <template v-if="gameStore.isShuangxingLianzhupeng">
+        <template v-if="selfPlayStore.isShuangxingLianzhupeng">
           <div
             class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
             v-for="(set, setIndex) in sets"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
@@ -13,12 +13,13 @@ interface Props {
 const props = defineProps<Props>()
 
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 // TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const isSelected = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (selfPlayStore.isZhupengLike) {
     return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
@@ -28,11 +29,11 @@ const isSelected = computed<boolean>(() => {
 const isNumberEnabled = computed<boolean>(() => {
   return true
   // TODO: SL-542
-  // return isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
+  // return selfPlayStore.isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (gameStore.isZhupengLike) {
+  if (selfPlayStore.isZhupengLike) {
     const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
     const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
     return hasPillarIndex && !isPillarNumber
@@ -77,7 +78,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (gameStore.isZhupengLike) {
+  if (selfPlayStore.isZhupengLike) {
     gameStore.togglePillarNumber(idx)
   } else {
     gameStore.toggleSelectedNumber(idx)

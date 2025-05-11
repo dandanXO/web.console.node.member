@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
-import { useGameStore } from '@/stores'
+import { useGameStore, useTiandipengPlayStore } from '@/stores'
 import type { TiandipengBetCountType } from '@/types'
 
 import TiandipengNumberChangeRow from './TiandipengNumberChangeRow.vue'
@@ -17,20 +17,16 @@ const props = defineProps<Props>()
 
 const inputRef = ref<HTMLInputElement>()
 
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
 const { toggleSelectedNumber, togglePillarNumber } = gameStore
 
-const {
-  isTianZhupengLike,
-  selectedNumbersSet,
-  warningNumbersSet,
-  currentPillarIndex,
-  numberPillarMap,
-} = storeToRefs(gameStore)
+const { selectedNumbersSet, warningNumbersSet, currentPillarIndex, numberPillarMap } =
+  storeToRefs(gameStore)
 
 const isSelected = computed<boolean>(() => {
-  if (isTianZhupengLike.value) {
+  if (selfPlayStore.isTianZhupengLike) {
     return numberPillarMap.value[props.number] === currentPillarIndex.value
   } else {
     return selectedNumbersSet.value.has(props.number)
@@ -40,11 +36,11 @@ const isSelected = computed<boolean>(() => {
 const isNumberEnabled = computed<boolean>(() => {
   return true
   // TODO: SL-542
-  // return !isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
+  // return !selfPlayStore.isTiandipengNumberEnabled(selfPlayStore.currentTiandipengNavId, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (isTianZhupengLike.value) {
+  if (selfPlayStore.isTianZhupengLike) {
     const hasPillarIndex = numberPillarMap.value[props.number] !== undefined
     return hasPillarIndex && numberPillarMap.value[props.number] !== currentPillarIndex.value
   }
@@ -82,7 +78,7 @@ const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (isTianZhupengLike.value) {
+  if (selfPlayStore.isTianZhupengLike) {
     togglePillarNumber(idx)
   } else {
     toggleSelectedNumber(idx)

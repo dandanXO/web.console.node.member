@@ -69,11 +69,26 @@ export const ErrorMessages: { [key: string]: string } = {
   '700': 'WALLET_FAILED', // 用戶錢包異常
   '701': 'WALLET_FAILED_REASON_NOT_EXIST', // 用戶錢包異常：不存在
   '702': 'WALLET_FAILED_REASON_BALANCE_NOT_ENOUGH', // 用戶錢包異常：餘額不足
+  '703': 'WALLET_FAILED_REASON_NOT_MATCHED_CATEGORY', // 用戶錢包異常：類型不符
 
   '800': 'USER_FAILED', // 用戶相關異常
   '801': 'USER_FAILED_REASON_UNKNOWN', // 用戶相關異常：不明原因
   '802': 'USER_FAILED_REASON_NOT_EXIST', // 用戶相關異常：用戶不存在
   '803': 'USER_FAILED_REASON_DISABLED', // 用戶相關異常：用戶不存在
+  '804': 'USER_FAILED_REASON_USERNAME_DUPLICATED', // 用戶相關異常：帳號重複
+  '805': 'USER_FAILED_REASON_NO_LEVEL_ROLE', // 用戶相關異常：無階層角色
+  '806': 'USER_FAILED_REASON_MUTAL_EXCLUSIVE_ROLES', // 用戶相關異常：互斥角色
+  '807': 'USER_FAILED_REASON_NOT_AGENTX_AT_NEXT_LEVEL_ROLE', // 用戶相關異常：下一階層非代理
+  '808': 'USER_FAILED_REASON_NO_AGENTX_AT_NEXT_LEVEL_ROLE', // 用戶相關異常：下一階層無代理
+  '809': 'USER_FAILED_REASON_NOT_AFFILIATIVED', // 用戶相關異常：未加入組織
+  '810': 'USER_FAILED_REASON_EQUITY_RATE_TAKE_AND_TURN_OVER_THAN_EQUITY_RATE_TAKE_OF_PARENT', // 用戶相關異常：佔成超過上層
+  '811': 'USER_FAILED_REASON_SLIP_LIMIT_OVER_THAN_SLIP_LIMIT_OF_PARENT', // 用戶相關異常：單注限額超過上層
+  '812': 'USER_FAILED_REASON_NUMBER_LIMIT_OVER_THAN_NUMBER_LIMIT_OF_PARENT', // 用戶相關異常：單號限額超過上層
+  '813': 'USER_FAILED_REASON_SPAN_LIMIT_OVER_THAN_SPAN_LIMIT_OF_PARENT', // 用戶相關異常：單期限額超過上層
+  '814': 'USER_FAILED_REASON_SIDE_LIMIT_OVER_THAN_SIDE_LIMIT_OF_PARENT', // 用戶相關異常：單邊限額超過上層
+  '815': 'USER_FAILED_REASON_REWARD_LIMIT_OVER_THAN_REWARD_LIMIT_OF_PARENT', // 用戶相關異常：贏額限額超過上層
+  '890': 'USER_FAILED_REASON_NO_MATCHED_ROLE', // 用戶相關異常：無對應角色
+  '891': 'USER_FAILED_REASON_NO_MATCHED_PERMISSION', // 用戶相關異常：無對應權限
 
   '1000': 'SITE_FAILED', // 站台相關異常
   '1001': 'SITE_FAILED_REASON_UNKNOWN', // 站台相關異常：不明原因
@@ -106,6 +121,11 @@ export const ErrorMessages: { [key: string]: string } = {
   '10221': 'SPAN_FAILED_REASON_OVERLAPPED', // 期別相關異常：期別時間重疊
   '10230': 'SPAN_FAILED_REASON_RESULT_GENERAL_NOT_SET', // 期別相關異常：一般號未全部設定
   '10231': 'SPAN_FAILED_REASON_RESULT_SPECIAL_NOT_SET', // 期別相關異常：特別號未全部設定
+  '10222': 'SPAN_FAILED_REASON_NOT_IN_TIME_RANGE', // 期別相關異常：不在時間範圍內
+  '10241': 'SPAN_FAILED_REASON_CAN_NOT_BE_OPENED', // 期別相關異常：無法開盤
+  '10242': 'SPAN_FAILED_REASON_CAN_NOT_BE_CLOSED', // 期別相關異常：無法關盤
+  '10243': 'SPAN_FAILED_REASON_CAN_NOT_BE_REDEEMED', // 期別相關異常：無法兌獎
+  '10244': 'SPAN_FAILED_REASON_CAN_NOT_BE_BACKUPED', // 期別相關異常：無法備份
 
   '10300': 'STEP_FAILED', // 盤面相關異常
   '10301': 'STEP_FAILED_REASON_UNKNOWN', // 盤面相關異常：不明原因
@@ -117,6 +137,8 @@ export const ErrorMessages: { [key: string]: string } = {
   '100010': 'BET_FAILED_REASON_GAME_PLAY_DISABLED', // 下注相關異常：期別玩法已停用
   '100011': 'BET_FAILED_REASON_USER_PLAY_DISABLED', // 下注相關異常：用戶玩法已停用
   '100012': 'BET_FAILED_REASON_USER_GAME_OPTION_NOT_EXIST', // 下注相關異常：用戶遊戲設定不存在
+  '100013': 'BET_FAILED_REASON_PARENT_GAME_OPTION_NOT_EXIST', // 下注相關異常：上層遊戲設定不存在
+  '100090': 'BET_FAILED_REASON_USER_WALLET_LOCK_EXPIRED', // 下注相關異常：用戶錢包鎖定過期
 
   '101000': 'BET_FAILED_REASON_QUANCHE', // 下注相關異常：全車
   '101001': 'BET_FAILED_REASON_QUANCHE_REFUSED_BY_NUMBER_INVALID', // 下注相關異常：全車：號碼不存在
@@ -136,6 +158,7 @@ export const ErrorMessages: { [key: string]: string } = {
   '101108': 'BET_FAILED_REASON_QUANCHE_PEIBIBAOPAI_REFUSED_BY_SYMBOL_NOT_MATCHED', // 下注相關異常：全車配比包牌：比例計算不符合
 
   '101200': 'BET_FAILED_REASON_QUANCHE_SHUANGMIAN', // 下注相關異常：全車雙面
+  '101205': 'BET_FAILED_REASON_QUANCHE_SHUANGMIAN_REFUSED_BY_SYMBOL_DISABLED', // 下注相關異常：全車雙面：項目已停用（封牌）
 
   '101300': 'BET_FAILED_REASON_QUANCHE_SHUANGMIANBAOPAI', // 下注相關異常：全車雙面包牌
 

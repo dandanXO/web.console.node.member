@@ -1,15 +1,16 @@
 // ... existing code ...
 import { computed, type Ref } from 'vue'
 import type { GameTypeId } from '@/types/game'
-import { useGameStore } from '@/stores'
+import { useGameStore, useSpanStore } from '@/stores'
 import { gameResultCountFallbackMap } from '@/utils/constants'
 
 export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
   const gameStore = useGameStore()
+  const spanStore = useSpanStore()
   const isEvenSmall = ['E', 'S']
 
   const currentBallCount = computed(() => {
-    const gameResult = gameStore.gameResults?.[0]
+    const gameResult = spanStore.gameResults?.[0]
 
     return {
       general: gameResult?.result?.general?.length
@@ -54,7 +55,7 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
 
   const formattedGameResults = computed(() => {
     const ballCounts = gameResultCountFallbackMap[gameFilterId.value as GameTypeId]
-    return gameStore.gameResults.map((gameResult) => {
+    return spanStore.gameResults.map((gameResult) => {
       const result = gameResult.result
       return {
         ...gameResult,

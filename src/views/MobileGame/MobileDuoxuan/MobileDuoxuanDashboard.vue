@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { usePlayStore } from '@/stores'
 import MobileDuoxuanFuxuanDashboard from './DuoxuanFuxuan/MobileDuoxuanFuxuanDashboard.vue'
 import MobileDuoxuanNavbar from './MobileDuoxuanNavbar.vue'
 import MobileDuoxuanSubPlayPickerModal from './MobileDuoxuanSubPlayPickerModal.vue'
 
-const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 const subPlayPickerModalOpen = ref(false)
 </script>
@@ -16,6 +16,6 @@ const subPlayPickerModalOpen = ref(false)
 
   <MobileDuoxuanSubPlayPickerModal v-model="subPlayPickerModalOpen" />
 
-  <MobileDuoxuanFuxuanDashboard v-if="gameStore.currentPlayId === 'DUOXUANBUZHONG_FUXUAN'" />
+  <MobileDuoxuanFuxuanDashboard v-if="playStore.currentMainPlayId === 'DUOXUANBUZHONG_FUXUAN'" />
   <div v-else class="text-white">Coming Soon</div>
 </template>

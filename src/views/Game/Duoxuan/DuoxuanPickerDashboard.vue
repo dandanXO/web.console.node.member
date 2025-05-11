@@ -3,7 +3,13 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import {
+  useAuthStore,
+  useBetStore,
+  useDuoxuanPlayStore,
+  useGameStore,
+  usePlayStore,
+} from '@/stores'
 import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
@@ -11,10 +17,13 @@ import ExpressPicker from '../ExpressPicker.vue'
 import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
 
 const { t } = useI18n()
+const selfPlayStore = useDuoxuanPlayStore()
+const playStore = usePlayStore()
 const authStore = useAuthStore()
+const betStore = useBetStore()
 const gameStore = useGameStore()
-const { resetNumberPickers, postCurrentBetsToWs } = gameStore
-const { currentGameId, currentPlayId, currentDuoxuanId } = storeToRefs(gameStore)
+const { resetNumberPickers } = gameStore
+const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
@@ -23,7 +32,7 @@ const handleClearNumberPickers = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 // TODO: refactor tabs component
@@ -34,7 +43,7 @@ const duoxuanTabs = duoxuanBuzhongPlays.map((play, index) => ({
 }))
 
 watch(tabIndex, () => {
-  currentDuoxuanId.value = duoxuanTabs[tabIndex.value].value
+  selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
 })
 
 onBeforeUnmount(() => {
@@ -49,7 +58,9 @@ onBeforeUnmount(() => {
         {{ $t(`games.${currentGameId}`) }}
       </span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
+      <span class="text-[14px] font-[700] text-main-700"
+        >{{ $t(`play.${playStore.currentMainPlayId}`) }}
+      </span>
 
       <template v-if="!authStore.isOddsMode">
         <button

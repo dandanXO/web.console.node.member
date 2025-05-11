@@ -2,21 +2,22 @@
 import { useI18n } from 'vue-i18n'
 import { computed, type StyleValue } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useTiandipengPlayStore } from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
 import TiandipengNumberPicker from './TiandipengNumberPicker.vue'
 import TiandipengPillarPicker from './TiandipengPillarPicker.vue'
 
 const { t } = useI18n()
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
 
 const title = computed(() => {
-  if (gameStore.isTianLianpeng) return t('tiandipengNumberPickers.tianlianpeng')
-  if (gameStore.isTianZhupeng) return t('tiandipengNumberPickers.tianzhupeng')
+  if (selfPlayStore.isTianLianpeng) return t('tiandipengNumberPickers.tianlianpeng')
+  if (selfPlayStore.isTianZhupeng) return t('tiandipengNumberPickers.tianzhupeng')
   return ''
 })
 
@@ -73,7 +74,7 @@ const handleClearNumberPickers = () => {
     <div class="w-px bg-[#E8E8E8]"></div>
 
     <div class="flex min-w-[595px] gap-[5px]">
-      <template v-if="gameStore.isTianLianpeng">
+      <template v-if="selfPlayStore.isTianLianpeng">
         <!-- 固定 2 柱 -->
         <TiandipengPillarPicker
           :index="0"
@@ -88,7 +89,7 @@ const handleClearNumberPickers = () => {
           @click="gameStore.setCurrentPillarIndex(1)"
         />
       </template>
-      <template v-else-if="gameStore.isTianZhupeng">
+      <template v-else-if="selfPlayStore.isTianZhupeng">
         <TiandipengPillarPicker
           :index="0"
           class="min-w-[55px]"

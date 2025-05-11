@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { getErrorMessageKey } from '@/utils/error'
 import { MobileModal } from '@/components/MobileModal'
@@ -28,7 +28,7 @@ const rspOrders = ref<XingpengRspOrder[]>([])
 
 const reqOrders = computed(() => props.betReqMsg?.data.orders ?? [])
 
-const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const showModal = () => {
   open.value = true
@@ -143,7 +143,7 @@ defineExpose({
               <span class="w-[120px] font-bold text-wave-blue">
                 {{ $t(`tiandipengBetCountType.${order.playId.split('_')[0]}`) }}
                 {{
-                  gameStore.activeTiandipengBetCounts[
+                  betStore.activeTiandipengBetCounts[
                     order.playId.split('_')[0] as TiandipengBetCountType
                   ]
                 }}
@@ -182,7 +182,7 @@ defineExpose({
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ gameStore.testBetConfirmTotalSlips }}</span>
+        <span class="font-bold text-[#83B4FF]">{{ betStore.testBetConfirmTotalSlips }}</span>
       </div>
 
       <div class="flex-1"></div>
@@ -190,7 +190,7 @@ defineExpose({
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ gameStore.testBetConfirmTotalAmount }}</span>
+        <span class="font-bold text-main-400">{{ betStore.testBetConfirmTotalAmount }}</span>
       </div>
     </div>
   </MobileModal>

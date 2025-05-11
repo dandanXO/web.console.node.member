@@ -10,15 +10,15 @@ import {
   type SocketResponseData,
   type ShuangmianSymbol,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import { quancheShuangmianPickerItems } from '@/utils/constants'
 
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../MobileBetErrorModal.vue'
+import MobileBetErrorModal from '../MobileDanmaBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileQuancheNavbar from './MobileQuancheNavbar.vue'
@@ -28,12 +28,14 @@ import MobileShuangmianBetInput from '../Shuangmian/MobileShuangmianBetInput.vue
 import MobileShuangmianPickers from '../Shuangmian/MobileShuangmianPickers.vue'
 
 const { t } = useI18n()
-
+const { showErrorToast } = useFallbackToast()
 const toast = useToast()
 
 const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
+const betStore = useBetStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -56,12 +58,10 @@ const focusedSymbol = ref<string>()
 const focusedValue = computed(() => {
   if (quancheNavId.value === QuancheNavId.numbers) {
     if (focusedNumber.value === undefined) return ''
-    return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+    return betStore.danmaBetsMap.get(focusedNumber.value.toString())?.toString() || ''
   } else {
     if (focusedSymbol.value === undefined) return ''
-    return (
-      gameStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
-    )
+    return betStore.shuangmianBetsMap.get(focusedSymbol.value as ShuangmianSymbol)?.toString() || ''
   }
 })
 
@@ -76,30 +76,18 @@ const focusSymbol = (symbol?: string) => {
 const handleBetNumpadUpdate = (value: string) => {
   if (quancheNavId.value === QuancheNavId.numbers) {
     if (focusedNumber.value !== undefined) {
-      gameStore.updateNumberPickerBet({
-        number: focusedNumber.value,
-        units: Number(value),
-      })
+      betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
     } else {
       gameStore.sortedSelectedNumbers.forEach((number) =>
-        gameStore.updateNumberPickerBet({
-          number,
-          units: Number(value),
-        }),
+        betStore.updateDanmaBetsMap(number.toString(), Number(value)),
       )
     }
   } else {
     if (focusedSymbol.value !== undefined) {
-      gameStore.updateShuangmianBet({
-        symbol: focusedSymbol.value as ShuangmianSymbol,
-        units: Number(value),
-      })
+      betStore.updateShuangmianBetsMap(focusedSymbol.value as ShuangmianSymbol, Number(value))
     } else {
       gameStore.sortedSelectedSymbols.forEach((symbol) =>
-        gameStore.updateShuangmianBet({
-          symbol: symbol as ShuangmianSymbol,
-          units: Number(value),
-        }),
+        betStore.updateShuangmianBetsMap(symbol as ShuangmianSymbol, Number(value)),
       )
     }
   }
@@ -116,10 +104,10 @@ const openBetBottomModal = () => {
 
 const clearBetBottomModal = () => {
   if (quancheNavId.value === QuancheNavId.numbers) {
-    gameStore.resetNumberPickers()
+    betStore.clearDanmaBetsMap()
     focusNumber()
   } else {
-    gameStore.resetSymbolPickers()
+    betStore.clearShuangmianBetsMap()
     focusSymbol()
   }
 
@@ -129,9 +117,9 @@ const clearBetBottomModal = () => {
 
 const confirmBetBottomModal = () => {
   if (quancheNavId.value === QuancheNavId.numbers) {
-    gameStore.postCurrentBetsToWs({ isTest: true })
+    betStore.postBetsToWs({ isTest: true })
   } else if (quancheNavId.value === QuancheNavId.shuangmian) {
-    gameStore.postShuangmianBetsToWs({ isTest: true })
+    betStore.postBetsToWs({ isTest: true, isShuangmian: true })
   }
 }
 
@@ -146,12 +134,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -160,9 +142,9 @@ const showBetConfirmModal = () => {
 
 const confirmBetConfirmModal = () => {
   if (quancheNavId.value === QuancheNavId.numbers) {
-    gameStore.postCurrentBetsToWs()
+    betStore.postBetsToWs()
   } else if (quancheNavId.value === QuancheNavId.shuangmian) {
-    gameStore.postShuangmianBetsToWs()
+    betStore.postBetsToWs({ isShuangmian: true })
   }
 }
 
@@ -200,7 +182,12 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         showBetErrorModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -210,7 +197,12 @@ const bindEvents = () => {
         gameStore.clearSelectedNumbers()
         closeConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     }
   })
@@ -269,15 +261,15 @@ watch(quancheNavId, (newVal) => {
     "
     :amount="
       quancheNavId === QuancheNavId.numbers
-        ? gameStore.numberPickerTotalBetUnits
-        : gameStore.symbolPickerTotalBetUnits
+        ? betStore.totalDanmaBetsUnits
+        : betStore.totalShuangmianBetsUnits
     "
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{ $t(`quancheNav.${quancheNavId}`) }}
     </template>
@@ -300,7 +292,7 @@ watch(quancheNavId, (newVal) => {
             :key="symbol"
             :symbol="symbol"
             :focused="focusedSymbol === symbol"
-            :bet-units="gameStore.shuangmianBetsMap.get(symbol as ShuangmianSymbol) || 0"
+            :bet-units="betStore.shuangmianBetsMap.get(symbol as ShuangmianSymbol) || 0"
             @input-focus="focusSymbol(symbol)"
             @input-click="focusSymbol(symbol)"
           />
@@ -338,7 +330,7 @@ watch(quancheNavId, (newVal) => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{ $t(`quancheNav.${quancheNavId}`) }}
     </template>

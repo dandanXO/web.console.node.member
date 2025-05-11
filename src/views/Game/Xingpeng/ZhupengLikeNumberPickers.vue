@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { computed, type StyleValue } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
@@ -10,14 +10,15 @@ import XingpengPillarPicker from './XingpengPillarPicker.vue'
 
 const { t } = useI18n()
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
 
 const title = computed(() => {
-  if (gameStore.isZhupeng) return t('xingpengNumberPickers.zhupeng')
-  if (gameStore.isShuangxingLianzhupeng) return t('xingpengNumberPickers.shuangxinglianzhupeng')
-  if (gameStore.isShuanglianpeng) return t('xingpengNumberPickers.shuanglianpeng')
+  if (selfPlayStore.isZhupeng) return t('xingpengNumberPickers.zhupeng')
+  if (selfPlayStore.isShuangxingLianzhupeng) return t('xingpengNumberPickers.shuangxinglianzhupeng')
+  if (selfPlayStore.isShuanglianpeng) return t('xingpengNumberPickers.shuanglianpeng')
   return ''
 })
 
@@ -74,7 +75,7 @@ const handleClearNumberPickers = () => {
     <div class="w-px bg-[#E8E8E8]"></div>
 
     <div class="flex min-w-[595px] gap-[5px]">
-      <template v-if="gameStore.isZhupeng">
+      <template v-if="selfPlayStore.isZhupeng">
         <XingpengPillarPicker
           v-for="n in ZHUPENG_PILLAR_COUNT"
           :key="n"
@@ -83,7 +84,7 @@ const handleClearNumberPickers = () => {
           @click="gameStore.setCurrentPillarIndex(n - 1)"
         />
       </template>
-      <template v-else-if="gameStore.isShuangxingLianzhupeng">
+      <template v-else-if="selfPlayStore.isShuangxingLianzhupeng">
         <!-- 固定 2 柱 -->
         <XingpengPillarPicker
           :index="0"
@@ -98,7 +99,7 @@ const handleClearNumberPickers = () => {
           @click="gameStore.setCurrentPillarIndex(1)"
         />
       </template>
-      <template v-else-if="gameStore.isShuanglianpeng">
+      <template v-else-if="selfPlayStore.isShuanglianpeng">
         <!-- 固定 2 柱 -->
         <XingpengPillarPicker
           :index="0"

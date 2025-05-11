@@ -3,7 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useGameStore, useAuthStore, usePlayStore } from '@/stores'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import ShengxiaoPickers from './ShengxiaoPickers.vue'
@@ -12,8 +12,9 @@ import type { ShengxiaoShuangmianPlayType, ShengxiaoTemaPlayType } from '@/types
 const { t } = useI18n()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
-const { currentGameId, currentPlayId } = storeToRefs(gameStore)
-const { clearShengxiaoBets, postCurrentBetsToWs } = gameStore
+const playStore = usePlayStore()
+const { currentGameId } = storeToRefs(gameStore)
+const { clearShengxiaoBets } = gameStore
 
 const tabIndex = ref(0)
 
@@ -39,7 +40,7 @@ const shengxiaoTemaTypes: ShengxiaoTemaPlayType[] = [
 ]
 
 const currentPlayTypeToRender = computed(() => {
-  if (currentPlayId.value === 'SHENGXIAO_TEMA') {
+  if (playStore.currentMainPlayId === 'SHENGXIAO_TEMA') {
     return shengxiaoTemaTypes
   }
   return shengxiaoShuangmianTypes
@@ -58,7 +59,7 @@ const handleClearShengxiaoBets = () => {
 }
 
 const handleTestConfirmBet = () => {
-  postCurrentBetsToWs({ isTest: true })
+  // postCurrentBetsToWs({ isTest: true })
 }
 
 watch(
@@ -76,7 +77,9 @@ watch(
         {{ $t(`games.${currentGameId}`) }}
       </span>
       <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-      <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }} </span>
+      <span class="text-[14px] font-[700] text-main-700">
+        {{ $t(`play.${playStore.currentMainPlayId}`) }}
+      </span>
 
       <template v-if="!authStore.isOddsMode">
         <button

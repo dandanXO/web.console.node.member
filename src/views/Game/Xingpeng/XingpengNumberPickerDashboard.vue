@@ -2,24 +2,28 @@
 import { storeToRefs } from 'pinia'
 import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, usePlayStore, useXingpengPlayStore } from '@/stores'
 import ExpressPicker from '../ExpressPicker.vue'
 import XingpengNav from './XingpengNav.vue'
 import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
+const selfPlayStore = useXingpengPlayStore()
 
-const { currentGameId, currentPlayId, currentXingpengNavId, isLianpengLike, isZhupengLike } =
-  storeToRefs(gameStore)
+const { currentGameId } = storeToRefs(gameStore)
 
-watch(currentXingpengNavId, () => gameStore.resetNumberPickers())
+watch(
+  () => selfPlayStore.currentXingpengNavId,
+  () => selfPlayStore.resetNumberPickers(),
+)
 
 onBeforeMount(() => {
-  gameStore.currentXingpengNavId = 'LIANPENG'
+  selfPlayStore.updateXingpengNavId('LIANPENG')
 })
 
-onBeforeUnmount(gameStore.resetNumberPickers)
+onBeforeUnmount(selfPlayStore.resetNumberPickers)
 </script>
 <template>
   <div class="max-w-[1140px] flex-1 font-noto-sans-tc text-txt-base">
@@ -30,7 +34,9 @@ onBeforeUnmount(gameStore.resetNumberPickers)
           {{ $t(`games.${currentGameId}`) }}
         </span>
         <span class="mx-1 text-[14px] font-[700] text-white">-</span>
-        <span class="text-[14px] font-[700] text-main-700">{{ $t(`play.${currentPlayId}`) }}</span>
+        <span class="text-[14px] font-[700] text-main-700">
+          {{ $t(`play.${playStore.currentMainPlayId}`) }}
+        </span>
       </div>
 
       <XingpengNav />
@@ -43,8 +49,8 @@ onBeforeUnmount(gameStore.resetNumberPickers)
       <ExpressPicker :feature-flags-override="{ addBets: false }" />
 
       <!-- 選號區 -->
-      <LianpengLikeNumberPickers v-if="isLianpengLike" />
-      <ZhupengLikeNumberPickers v-else-if="isZhupengLike" />
+      <LianpengLikeNumberPickers v-if="selfPlayStore.isLianpengLike" />
+      <ZhupengLikeNumberPickers v-else-if="selfPlayStore.isZhupengLike" />
     </div>
   </div>
 </template>

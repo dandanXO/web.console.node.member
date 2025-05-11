@@ -9,14 +9,20 @@ import {
   type SocketResponseData,
   type TiandipengBetCountType,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useTiandipengPlayStore,
+} from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetConfirmModal from '../../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../../MobileBetErrorModal.vue'
+import MobileBetErrorModal from '../../MobileDanmaBetErrorModal.vue'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileTiandipengBetInput from '../MobileTiandipengBetInput.vue'
@@ -25,14 +31,15 @@ import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
 const activeBetTypes: TiandipengBetCountType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
 
 const { t } = useI18n()
-
+const { showErrorToast } = useFallbackToast()
 const toast = useToast()
+const { isComponentActive } = useIsComponentActive()
 
 const socketStore = useSocketStore()
-
+const selfPlayStore = useTiandipengPlayStore()
+const playStore = usePlayStore()
 const gameStore = useGameStore()
-
-const { isComponentActive } = useIsComponentActive()
+const betStore = useBetStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -50,7 +57,7 @@ const focusedBetType = ref<TiandipengBetCountType>()
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.tiandipengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.tiandipengBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const focusBetType = (betType?: TiandipengBetCountType) => {
@@ -59,13 +66,13 @@ const focusBetType = (betType?: TiandipengBetCountType) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateTiandipengBetAmount({
+    betStore.updateTiandipengBetsMap({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
     activeBetTypes.forEach((betType) =>
-      gameStore.updateTiandipengBetAmount({
+      betStore.updateTiandipengBetsMap({
         play: betType,
         amount: Number(value),
       }),
@@ -79,14 +86,13 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.tiandipengAmountBetsMap.clear()
+  betStore.tiandipengBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
-  // TODO: 星碰串接
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -100,12 +106,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -113,7 +113,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
@@ -150,7 +150,12 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         showBetErrorModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -160,7 +165,12 @@ const bindEvents = () => {
         gameStore.clearSelectedNumbers()
         closeConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     }
   })
@@ -169,7 +179,7 @@ const bindEvents = () => {
 onMounted(() => {
   bindEvents()
   gameStore.clearSelectedNumbers()
-  gameStore.tiandipengAmountBetsMap.clear()
+  betStore.tiandipengBetsMap.clear()
 })
 </script>
 
@@ -209,9 +219,9 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
 
     <template #bet-number-list>
@@ -267,9 +277,9 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
   </MobileBetConfirmModal>
 

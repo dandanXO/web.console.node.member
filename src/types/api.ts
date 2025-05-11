@@ -23,7 +23,9 @@ export type SocketRequestMsg<D = any> = {
 
 export interface SocketResponseData<T> {
   err: number
-  msg: T
+  msg: T & { code?: number }
+  /** 是否為試算，true 為試算，false 反之 */
+  test?: boolean
 }
 
 export interface SocketResponseMsg {

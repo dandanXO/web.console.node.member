@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import type { XingpengBetCountType } from '@/types'
 
 import XingpengNumberChangeRow from './XingpengNumberChangeRow.vue'
@@ -18,19 +18,15 @@ const props = defineProps<Props>()
 const inputRef = ref<HTMLInputElement>()
 
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const { toggleSelectedNumber, togglePillarNumber } = gameStore
 
-const {
-  isZhupengLike,
-  selectedNumbersSet,
-  warningNumbersSet,
-  currentPillarIndex,
-  numberPillarMap,
-} = storeToRefs(gameStore)
+const { selectedNumbersSet, warningNumbersSet, currentPillarIndex, numberPillarMap } =
+  storeToRefs(gameStore)
 
 const isSelected = computed<boolean>(() => {
-  if (isZhupengLike.value) {
+  if (selfPlayStore.isZhupengLike) {
     return numberPillarMap.value[props.number] === currentPillarIndex.value
   } else {
     return selectedNumbersSet.value.has(props.number)
@@ -40,11 +36,11 @@ const isSelected = computed<boolean>(() => {
 const isNumberEnabled = computed<boolean>(() => {
   return true
   // TODO: SL-542
-  // return isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
+  // return selfPlayStore.isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
 })
 
 const isDisabled = computed<boolean>(() => {
-  if (isZhupengLike.value) {
+  if (selfPlayStore.isZhupengLike) {
     const hasPillarIndex = numberPillarMap.value[props.number] !== undefined
     return hasPillarIndex && numberPillarMap.value[props.number] !== currentPillarIndex.value
   }
@@ -77,15 +73,15 @@ const containerBgColor = computed(() => {
 })
 
 const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
-  if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
-  if (gameStore.isShuanglianpeng) return ['XINGPENG4']
-  if (gameStore.isThreeZhongTwo) return ['3ZHONG2', '3ZHONG3']
-  if (gameStore.isTwoZhongTe) return ['2ZHONG_TE', '2ZHONG2']
+  if (selfPlayStore.isShuangxingLianzhupeng) return ['XINGPENG3']
+  if (selfPlayStore.isShuanglianpeng) return ['XINGPENG4']
+  if (selfPlayStore.isThreeZhongTwo) return ['3ZHONG2', '3ZHONG3']
+  if (selfPlayStore.isTwoZhongTe) return ['2ZHONG_TE', '2ZHONG2']
   return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (isZhupengLike.value) {
+  if (selfPlayStore.isZhupengLike) {
     togglePillarNumber(idx)
   } else {
     toggleSelectedNumber(idx)

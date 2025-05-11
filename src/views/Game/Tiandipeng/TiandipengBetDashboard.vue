@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import {
   ErrorCode,
   type TiandipengBetCountType,
@@ -13,58 +13,61 @@ import {
 import { padLeadingZero } from '@/utils/numbers'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions/'
-import BetErrorModal from '../BetErrorModal.vue'
+import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
 import TiandipengBetAmountInput from './TiandipengBetAmountInput.vue'
 import TiandipengBetResultModal from './TiandipengBetResultModal.vue'
 
 const betResultModalRef = ref<InstanceType<typeof TiandipengBetResultModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof BetErrorModal> | null>(null)
+const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 const betReqMsg = ref<XingpengBetReqMsg>()
 const showConfirmLoading = ref(false)
 
 const toast = useToast()
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
+
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
+const betStore = useBetStore()
+const selfPlayStore = useTiandipengPlayStore()
 
 const title = computed(() => {
-  if (gameStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
-  if (gameStore.isTianZhupeng) return t('tiandipengBetDashboard.tianzhupeng')
+  if (selfPlayStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
+  if (selfPlayStore.isTianZhupeng) return t('tiandipengBetDashboard.tianzhupeng')
   return ''
 })
 
 const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
-  if (gameStore.isTianZhupeng) {
+  if (selfPlayStore.isTianZhupeng) {
     return ['TIANDIPENG3']
   }
   return ['TIANDIPENG2', 'TIANDIPENG3']
 })
 
 const selectedNumberCount = computed(() => {
-  if (gameStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
+  if (selfPlayStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
 
   return gameStore.selectedNumbersSet.size
 })
 
-const handleClearBetAmounts = () => {
-  gameStore.resetNumberPickers()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.setCurrentPillarIndex(0)
-  gameStore.resetTiandipengBetAmounts()
+const handleClearBetsMaps = () => {
+  selfPlayStore.resetNumberPickers()
+  betStore.clearTiandipengBetsMap()
 }
 
 const handleTestConfirmBet = () => {
-  betReqMsg.value = gameStore.postCurrentTiandipengBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
 }
 
 const handleConfirmBet = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentTiandipengBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
@@ -83,7 +86,9 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
@@ -91,7 +96,9 @@ const bindEvents = () => {
         betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
       showConfirmLoading.value = false
     }
@@ -99,7 +106,7 @@ const bindEvents = () => {
 }
 
 onBeforeMount(() => {
-  gameStore.resetTiandipengBetAmounts()
+  betStore.clearTiandipengBetsMap()
 })
 
 onMounted(() => {
@@ -116,19 +123,19 @@ onMounted(() => {
     </div>
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
-      <div v-if="gameStore.isTianLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
+      <div v-if="selfPlayStore.isTianLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
 
-      <div v-if="gameStore.isTianLianpeng" class="flex flex-col px-[10px]">
+      <div v-if="selfPlayStore.isTianLianpeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
         <ZhupengLikeSelectedNumberList :index="1" :title="$t('tiandipengBetDashboard.zhengma')" />
       </div>
 
-      <div v-if="gameStore.isTianZhupeng" class="flex flex-col px-[10px]">
+      <div v-if="selfPlayStore.isTianZhupeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
         <ZhupengLikeSelectedNumberList
           v-for="n in TIANZHUPENG_PILLAR_COUNT"
@@ -148,7 +155,7 @@ onMounted(() => {
         <div class="flex w-[90px] gap-[5px]">
           <span class="text-txt-card-tit">{{ $t(`tiandipengBetCountType.${play}`) }}</span>
           <span class="flex-1 text-right font-bold text-wave-blue">
-            {{ gameStore.activeTiandipengBetCounts[play] }}
+            {{ betStore.activeTiandipengBetCounts[play] }}
           </span>
           <span class="text-txt-card-base">{{ $t('tiandipengBetDashboard.peng') }}</span>
         </div>
@@ -176,7 +183,7 @@ onMounted(() => {
       class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
       <BetActions
-        @clearAll="handleClearBetAmounts"
+        @clearAll="handleClearBetsMaps"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"
@@ -191,6 +198,6 @@ onMounted(() => {
       :on-cancel="handleCancelBet"
     />
 
-    <BetErrorModal ref="betErrorModal" />
+    <DanmaBetErrorModal ref="betErrorModal" />
   </div>
 </template>

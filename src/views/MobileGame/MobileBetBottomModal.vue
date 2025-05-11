@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore, useGameStore } from '@/stores'
 import { MobileModal } from '@/components/MobileModal'
 
 const props = defineProps<{ count?: number; amount?: number | string }>()
@@ -11,10 +11,11 @@ defineEmits(['clear', 'confirm'])
 const open = defineModel<boolean>('open', { required: true })
 
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const slipCount = computed(() => props.count ?? gameStore.selectedNumbersSet.size) // 預設筆數為選球數
 
-const betAmount = computed(() => props.amount ?? gameStore.numberPickerTotalBetUnits) // 預設下注金額為選球器總額
+const betAmount = computed(() => props.amount ?? betStore.totalDanmaBetsUnits) // 預設下注金額為選球器總額
 </script>
 
 <template>
