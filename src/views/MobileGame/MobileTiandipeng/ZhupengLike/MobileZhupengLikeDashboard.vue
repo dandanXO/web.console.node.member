@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, h, onMounted, ref, watch } from 'vue'
 
 import {
   ErrorCode,
@@ -56,9 +56,7 @@ const showConfirmLoading = ref(false)
 
 const activeBetTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
-  if (selfPlayStore.isTianZhupeng) {
-    return ['TIANDIPENG3']
-  }
+  if (selfPlayStore.isTianZhupeng) return ['TIANDIPENG3']
   return ['TIANDIPENG2', 'TIANDIPENG3']
 })
 
@@ -107,12 +105,15 @@ const handleBetNumpadUpdate = (value: string) => {
       amount: Number(value),
     })
   } else {
-    activeBetTypes.value.forEach((betType) =>
+    activeBetTypes.value.forEach((betType) => {
+      const isDisabled = !betStore.activeTiandipengBetCounts[betType]
+      if (isDisabled) return
+
       betStore.updateTiandipengBetsMap({
         play: betType,
         amount: Number(value),
-      }),
-    )
+      })
+    })
   }
 }
 
@@ -127,6 +128,8 @@ const openBetBottomModal = () => {
   }
 
   betBottomModalOpen.value = true
+  // 無碰數時不能 focus
+  if (!betStore.activeTiandipengBetCounts[activeBetTypes.value[0]]) return
   focusBetType(activeBetTypes.value[0])
 }
 
@@ -137,11 +140,11 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  betResultModalRef.value?.resetRspOrders()
   // TODO remove any
   betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
-  betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
+  if (!betReqMsg.value?.data.orders.length) return
   betBottomModalOpen.value = false
+  betResultModalRef.value?.showModal()
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -155,11 +158,6 @@ const toastSuccess = () => {
   })
 }
 
-const showBetConfirmModal = () => {
-  betBottomModalOpen.value = false
-  betResultModalRef.value?.showModal()
-}
-
 const confirmBetConfirmModal = () => {
   showConfirmLoading.value = true
   betStore.postBetsToWs()
@@ -169,11 +167,6 @@ const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
   betResultModalRef.value?.close()
   showConfirmLoading.value = false
-}
-
-const closeConfirmModal = () => {
-  cancelBetConfirmModal()
-  toggleBetBottomModal(false)
 }
 
 const bindEvents = () => {
@@ -186,7 +179,6 @@ const bindEvents = () => {
       const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
-        showBetConfirmModal()
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -199,9 +191,9 @@ const bindEvents = () => {
       // 正式單
       if (data.err === ErrorCode.success) {
         toastSuccess()
-        closeConfirmModal()
-        gameStore.resetNumberPickers()
-        betResultModalRef.value?.close()
+        cancelBetConfirmModal()
+        toggleBetBottomModal(false)
+        gameStore.resetNumberPickers({ isMobile: true })
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -219,19 +211,12 @@ watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
     selfPlayStore.resetNumberPickers({ isMobile: true })
-    betStore.clearTiandipengBetsMap()
   },
 )
 
 onMounted(() => {
   bindEvents()
-  gameStore.resetCurrentPillarIndex()
-  gameStore.clearAllPillarsNumbers()
-  betStore.clearTiandipengBetsMap()
-})
-
-onBeforeUnmount(() => {
-  gameStore.resetCurrentPillarIndex()
+  gameStore.resetNumberPickers({ isMobile: true })
 })
 </script>
 
