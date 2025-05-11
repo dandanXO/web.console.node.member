@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useBetStore, useGameStore, useTaihaoPlayStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
 const authStore = useAuthStore()
 const gameStore = useGameStore()
+const betStore = useBetStore()
+const selfPlayStore = useTaihaoPlayStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -14,10 +16,10 @@ const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  gameStore.taihaoBetAmount = amount
+  selfPlayStore.updateTaihaoBetAmount(amount)
 
   for (const number of gameStore.selectedNumbersSet) {
-    gameStore.updateNumberPickerBet({ number, units: amount })
+    betStore.updateDanmaBetsMap(number.toString(), amount)
   }
 }
 
@@ -26,11 +28,10 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  gameStore.taihaoBetAmount += chip
+  selfPlayStore.updateTaihaoBetAmount(selfPlayStore.taihaoBetAmount + chip)
 
   for (const number of gameStore.selectedNumbersSet) {
-    // 跟著 `gameStore.taihaoBetAmount` 更新，所以不使用 `incrementNumberPickerBet`
-    gameStore.updateNumberPickerBet({ number, units: gameStore.taihaoBetAmount })
+    betStore.updateDanmaBetsMap(number.toString(), selfPlayStore.taihaoBetAmount)
   }
 }
 </script>
@@ -46,7 +47,7 @@ const handleChipClick = (chip: number) => {
         ref="inputRef"
         type="number"
         class="focus:border-1 input h-6 w-[168px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
-        :value="gameStore.taihaoBetAmount"
+        :value="selfPlayStore.taihaoBetAmount"
         :placeholder="authStore.isOddsMode ? '0' : '0.00'"
         @input="handleInput"
         @keydown="preventNonNumberKeyDown"

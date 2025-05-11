@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { SpanStatus } from '@/types'
+import { OrderStatus } from '@/types'
 import MobileGameNavbar from '../MobileGame/MobileGameNavbar.vue'
 import MobileGameMarquee from '../MobileGame/MobileGameMarquee.vue'
 import MobileGameOrderNavbar from './MobileGameOrderNavbar.vue'
@@ -10,7 +10,7 @@ import MobileCategorizedOrders from './MobileCategorizedOrders.vue'
 import MobileGameOrdersTab from './MobileGameOrdersTab.vue'
 
 const currentOrderType = ref(0)
-const currentTab = ref<SpanStatus | 'ALL'>('ALL')
+const currentTab = ref<OrderStatus | 'ALL'>('ALL')
 </script>
 <template>
   <div
@@ -22,7 +22,7 @@ const currentTab = ref<SpanStatus | 'ALL'>('ALL')
     <div class="w-full flex-1 overflow-y-auto pb-[60px]">
       <MobileGameOrderNavbar v-model="currentOrderType" />
       <MobileGameOrdersTab v-model:currentTab="currentTab" />
-      <MobileInstantOrders v-if="currentOrderType === 0" :span-status="currentTab" />
+      <MobileInstantOrders v-if="currentOrderType === 0" :order-status="currentTab" />
       <MobileCategorizedOrders v-else :span-status="currentTab" />
     </div>
   </div>

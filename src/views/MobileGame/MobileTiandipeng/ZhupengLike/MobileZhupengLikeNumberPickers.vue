@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import type { TiandipengBetCountType } from '@/types'
-import { useGameStore } from '@/stores'
+import { useGameStore, useTiandipengPlayStore } from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import MobileTiandipengPillarPicker from '../MobileTiandipengPillarPicker.vue'
 import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
@@ -10,6 +10,7 @@ import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
 const DEFAULT_COLS_COUNT = 5
 defineProps<{ activeOdds: TiandipengBetCountType }>()
 
+const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
 const gridCellsStyle = computed<StyleValue>(() => {
@@ -20,7 +21,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
 <template>
   <!-- 先選好柱 -->
   <div
-    v-if="gameStore.isTianLianpeng"
+    v-if="selfPlayStore.isTianLianpeng"
     v-show="!gameStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >
@@ -42,7 +43,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
   </div>
 
   <div
-    v-else-if="gameStore.isTianZhupengLike"
+    v-else-if="selfPlayStore.isTianZhupengLike"
     v-show="!gameStore.hasCurrentPillar"
     class="flex flex-col gap-4 p-2.5"
   >

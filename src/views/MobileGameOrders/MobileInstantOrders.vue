@@ -4,16 +4,17 @@ import dayjs from 'dayjs'
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore } from '@/stores'
-import { SpanStatus, type Order, type OrderDataType } from '@/types'
+import { useGameStore, useOrderStore } from '@/stores'
+import { OrderStatus, type Order, type OrderDataType } from '@/types'
 import MobileSlipsContent from './MobileSlipsContent.vue'
 
 const props = defineProps<{
-  spanStatus: SpanStatus | 'ALL'
+  orderStatus: OrderStatus | 'ALL'
 }>()
 
 const { t } = useI18n()
 const gameStore = useGameStore()
+const orderStore = useOrderStore()
 
 const activeRowIds = ref<Set<string>>(new Set())
 const orders = ref<Order<OrderDataType<any>>[]>([])
@@ -25,27 +26,27 @@ const pageSize = 20 // Mobile 無法選擇 Page Size
 
 const summaryResult = computed(() => {
   if (
-    !gameStore.gameOrderTotalSummary ||
-    !gameStore.gameOrderTotalSummary.amount ||
-    !gameStore.gameOrderTotalSummary.refund_amount
+    !orderStore.gameOrderTotalSummary ||
+    !orderStore.gameOrderTotalSummary.amount ||
+    !orderStore.gameOrderTotalSummary.refund_amount
   )
     return '-'
 
-  return new BigNumber(gameStore.gameOrderTotalSummary?.amount || 0).minus(
-    new BigNumber(gameStore.gameOrderTotalSummary?.remain_amount || 0),
+  return new BigNumber(orderStore.gameOrderTotalSummary?.amount || 0).minus(
+    new BigNumber(orderStore.gameOrderTotalSummary?.remain_amount || 0),
   )
 })
 
 const summaryPotentialWin = computed(() => {
   if (
-    !gameStore.gameOrderTotalSummary ||
-    !gameStore.gameOrderTotalSummary.expect_reward_amount_2 ||
-    !gameStore.gameOrderTotalSummary.remain_amount
+    !orderStore.gameOrderTotalSummary ||
+    !orderStore.gameOrderTotalSummary.expect_reward_amount_2 ||
+    !orderStore.gameOrderTotalSummary.remain_amount
   )
     return '-'
 
-  return new BigNumber(gameStore.gameOrderTotalSummary?.expect_reward_amount_2 || 0).minus(
-    new BigNumber(gameStore.gameOrderTotalSummary?.remain_amount || 0),
+  return new BigNumber(orderStore.gameOrderTotalSummary?.expect_reward_amount_2 || 0).minus(
+    new BigNumber(orderStore.gameOrderTotalSummary?.remain_amount || 0),
   )
 })
 
@@ -107,9 +108,9 @@ watch(
   ([newPage, newPageSize, newGameId, newSpanInfo]) => {
     if (!newGameId || !newSpanInfo) return
 
-    const status = props.spanStatus === 'ALL' ? undefined : props.spanStatus
+    const status = props.orderStatus === 'ALL' ? undefined : props.orderStatus
 
-    gameStore.getOrdersFromWs({
+    orderStore.getOrdersFromWs({
       page: newPage,
       size: newPageSize,
       gameId: newGameId,
@@ -121,7 +122,7 @@ watch(
 )
 
 watch(
-  () => gameStore.gameOrders,
+  () => orderStore.gameOrders,
   (newOrders) => {
     if (!newOrders) {
       isLoading.value = false
@@ -170,9 +171,9 @@ const handleRowClick = (id: string) => {
 
 const getOrderStatusText = (status: number) => {
   switch (status) {
-    case SpanStatus.created:
+    case OrderStatus.CREATED:
       return t('gameOrders.unsettled')
-    case SpanStatus.closedAndRedeemed:
+    case OrderStatus.REDEEMED:
       return t('gameOrders.settled')
     default:
       return '-'
@@ -192,7 +193,7 @@ const getOrderStatusText = (status: number) => {
       <div class="flex w-[100px] flex-col items-end justify-start pl-[5px]">
         <span class="text-[11px] font-[500] text-white">{{ $t('gameOrders.betAmount') }} </span>
         <span class="font-roboto text-[12px] font-[500] text-[#FFEC87]">{{
-          gameStore.gameOrderTotalSummary?.amount
+          orderStore.gameOrderTotalSummary?.amount
         }}</span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center pl-[5px]">
@@ -206,7 +207,7 @@ const getOrderStatusText = (status: number) => {
       <div class="flex w-[100px] flex-col items-end justify-center">
         <span class="text-[11px] font-[500] text-white">{{ $t('gameOrders.return') }} </span>
         <span class="font-roboto text-[12px] font-[500] text-txt-plateB">
-          {{ gameStore.gameOrderTotalSummary?.reward_amount }}
+          {{ orderStore.gameOrderTotalSummary?.reward_amount }}
         </span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center">
@@ -262,7 +263,7 @@ const getOrderStatusText = (status: number) => {
                   <span
                     class="ml-[10px] font-roboto text-[11px] font-normal leading-[18px] text-wave-red"
                   >
-                    {{ getOrderStatusText(order.status as SpanStatus) }}
+                    {{ getOrderStatusText(order.status as OrderStatus) }}
                   </span>
                 </div>
                 <div class="flex items-center justify-between">

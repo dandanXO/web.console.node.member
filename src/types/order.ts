@@ -1,4 +1,15 @@
-import type { SpanStatus } from './span'
+import { type DetailPlayType } from '@/types'
+
+export enum OrderStatus {
+  DELETED = 0, // 系統作廢
+  CREATED = 1, // 未兌獎
+  CANCELED_BY_MEMBER = 2, // 會員刪單
+  CANCELED_BY_AGENTX = 3, // 代理刪單
+  CANCELED_BY_OPERATOR = 4, // 營運商刪單
+  CANCELED_BY_PROVIDER = 5, // 系統商刪單
+  REDEEMED = 6, // 已兌獎
+  BACKUPED = 7, // 已歸檔
+}
 
 export interface Slip {
   id?: string
@@ -66,7 +77,7 @@ export interface Order<D = string> {
     id: string
     code: string
   }
-  status?: SpanStatus
+  status?: OrderStatus
   /** 注單總筆數 */
   slips_total?: number
 }
@@ -197,4 +208,30 @@ export interface HistoryOrder {
   rebate_amount: string // 退水/返還金額
   result_amount: string // 結果金額
   status: number
+}
+
+export interface TestBetConfirmSlipInfo {
+  number?: string
+  reward_rate: string
+  amount: string
+  serial?: string // 對應 Qiuse 的 serial
+  symbol?: string // 對應 Qiuse 的 symbol
+  play_id?: string
+}
+
+export interface TestBetConfirmSlip {
+  play_id: string
+  slipInfo: TestBetConfirmSlipInfo[]
+}
+
+export interface TestBetErrorItem {
+  number?: string
+  symbol?: string
+  play_id: DetailPlayType
+}
+
+export interface TestBetError {
+  code: number
+  numbers?: TestBetErrorItem[]
+  symbols?: TestBetErrorItem[]
 }

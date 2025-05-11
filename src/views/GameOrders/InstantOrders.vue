@@ -3,10 +3,10 @@ import dayjs from 'dayjs'
 import BigNumber from 'bignumber.js'
 import { computed, onMounted, ref } from 'vue'
 
-import { useGameStore, useSocketStore } from '@/stores'
+import { useSocketStore } from '@/stores'
 import {
   ErrorCode,
-  SpanStatus,
+  OrderStatus,
   type Order,
   type OrderDataType,
   type OrderDetailSlip,
@@ -14,16 +14,19 @@ import {
   type SocketResponseData,
 } from '@/types'
 import { usePlayTypeText, useIsComponentActive, useOrderSlips } from '@/composables'
+import { useOrderStore } from '@/stores'
 
 import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import { OrderSlipsModal } from './OrderSlipsModal'
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
 const socketStore = useSocketStore()
-const gameStore = useGameStore()
+const orderStore = useOrderStore()
+
 const { getPlayTypeText } = usePlayTypeText()
 const { isComponentActive } = useIsComponentActive()
-const { order, orderSlips, currentPage, clearOrderSlips, getOrderSlipsFromWs } = useOrderSlips()
+const { currentOrder, orderSlips, currentPage, clearOrderSlips, getOrderSlipsFromWs } =
+  useOrderSlips()
 
 const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
 
@@ -42,14 +45,14 @@ const getOrderBetResultObject = (order: Order<OrderDataType>) => {
 
 const summaryResult = computed(() => {
   if (
-    !gameStore.gameOrderTotalSummary ||
-    !gameStore.gameOrderTotalSummary.amount ||
-    !gameStore.gameOrderTotalSummary.refund_amount
+    !orderStore.gameOrderTotalSummary ||
+    !orderStore.gameOrderTotalSummary.amount ||
+    !orderStore.gameOrderTotalSummary.refund_amount
   )
     return '-'
 
-  return new BigNumber(gameStore.gameOrderTotalSummary?.amount || 0).minus(
-    new BigNumber(gameStore.gameOrderTotalSummary?.remain_amount || 0),
+  return new BigNumber(orderStore.gameOrderTotalSummary?.amount || 0).minus(
+    new BigNumber(orderStore.gameOrderTotalSummary?.remain_amount || 0),
   )
 })
 
@@ -96,7 +99,7 @@ onMounted(() => {
           {{ $t('gameOrders.betAmount') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ gameStore.gameOrderTotalSummary?.amount }}
+          {{ orderStore.gameOrderTotalSummary?.amount }}
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
@@ -104,7 +107,7 @@ onMounted(() => {
           {{ $t('gameOrders.return') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ gameStore.gameOrderTotalSummary?.reward_amount }}
+          {{ orderStore.gameOrderTotalSummary?.reward_amount }}
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
@@ -149,9 +152,9 @@ onMounted(() => {
             </th>
           </tr>
         </thead>
-        <tbody v-if="gameStore.gameOrders?.length">
+        <tbody v-if="orderStore.gameOrders?.length">
           <tr
-            v-for="(order, index) in gameStore.gameOrders"
+            v-for="(order, index) in orderStore.gameOrders"
             :key="order.id"
             class="border-bw-100 hover:bg-txt-attention-lightest"
           >
@@ -174,13 +177,11 @@ onMounted(() => {
                 {{ $t('gameOrders.payout') }}:
                 <span
                   :class="
-                    order.status !== SpanStatus.closedAndRedeemed
-                      ? 'text-txt-attention'
-                      : 'text-wave-green'
+                    order.status !== OrderStatus.REDEEMED ? 'text-txt-attention' : 'text-wave-green'
                   "
                 >
                   {{
-                    order.status !== SpanStatus.closedAndRedeemed
+                    order.status !== OrderStatus.REDEEMED
                       ? $t('gameOrders.unsettled')
                       : $t('gameOrders.settled')
                   }}
@@ -243,12 +244,12 @@ onMounted(() => {
 
   <OrderSlipsModal
     ref="orderSlipsModalRef"
-    :order="order"
+    :order="currentOrder"
     :order-slips="orderSlips"
     @confirm="handleCloseOrderSlipsModal"
     @cancel="handleCloseOrderSlipsModal"
     :current-page="currentPage"
-    @update:current-page="getOrderSlipsFromWs({ order: order!, page: $event })"
+    @update:current-page="getOrderSlipsFromWs({ order: currentOrder!, page: $event })"
   />
 </template>
 

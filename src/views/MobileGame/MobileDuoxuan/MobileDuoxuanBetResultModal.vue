@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, toRef } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useDuoxuanPlayStore } from '@/stores'
 import { useDuoxuanBetResult } from '@/composables'
 import { BetResultOrderStatus, type DuoxuanBetReqMsg, type DuoxuanBetRspData } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
@@ -12,7 +12,7 @@ defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
 const open = ref(false)
 
-const gameStore = useGameStore()
+const selfPlayStore = useDuoxuanPlayStore()
 
 const { reqOrders, rspOrders, set, totalAmount, resultOrders, isAbleToBet } = useDuoxuanBetResult(
   toRef(() => props.betReqMsg),
@@ -74,7 +74,7 @@ defineExpose({ showModal, addRspData, close })
           :key="orderIdx"
         >
           <span class="mr-2 font-bold">
-            {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}
+            {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
           </span>
 
           <template v-if="order.status === BetResultOrderStatus.success">

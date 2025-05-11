@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
+import { useDuoxuanPlayStore, usePlayStore } from '@/stores'
 import type { DuoxuanBuzhongPlayType } from '@/types'
 import { MobileModal } from '@/components/MobileModal'
 
-const gameStore = useGameStore()
+const selfPlayStore = useDuoxuanPlayStore()
+const playStore = usePlayStore()
 
 const open = defineModel<boolean>()
 
@@ -17,14 +18,14 @@ const DUOXUANBUZHONG_SUB_PLAYS: DuoxuanBuzhongPlayType[] = [
 ]
 
 const handleClickSubPlay = (subPlay: DuoxuanBuzhongPlayType) => {
-  gameStore.currentDuoxuanId = subPlay
+  selfPlayStore.updateDuoxuanPlayId(subPlay)
   open.value = false
 }
 </script>
 
 <template>
   <MobileModal v-model="open">
-    <template #title>{{ $t(`play.${gameStore.currentPlayId}`) }}</template>
+    <template #title>{{ $t(`play.${playStore.currentMainPlayId}`) }}</template>
 
     <div class="mt-[-36px] grid grid-cols-2 gap-[10px] bg-white p-4">
       <div
@@ -32,7 +33,7 @@ const handleClickSubPlay = (subPlay: DuoxuanBuzhongPlayType) => {
         :key="index"
         class="text-card-title flex cursor-pointer items-center justify-center rounded-[8px] border border-bw-200 bg-[#EDEDED] p-[10px]"
         :class="{
-          'border border-[#F8AF3E] bg-[#FFFFDC]': gameStore.currentDuoxuanId === subPlay,
+          'border border-[#F8AF3E] bg-[#FFFFDC]': selfPlayStore.currentDuoxuanId === subPlay,
         }"
         @click="handleClickSubPlay(subPlay)"
       >

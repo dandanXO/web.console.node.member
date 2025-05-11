@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore, useGameStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { MobileModal } from '@/components/MobileModal'
 
@@ -10,6 +10,7 @@ defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 const open = ref(false)
 
 const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const showModal = () => {
   open.value = true
@@ -55,7 +56,7 @@ defineExpose({ showModal, close })
     </template>
 
     <div
-      v-for="slip in gameStore.testBetConfirmSlips"
+      v-for="slip in betStore.testBetConfirmSlips"
       :key="slip.play_id"
       class="mb-[15px] mt-[30px] flex flex-col"
     >
@@ -79,7 +80,7 @@ defineExpose({ showModal, close })
       <div
         v-show="
           slip.play_id !==
-          gameStore.testBetConfirmSlips[gameStore.testBetConfirmSlips.length - 1].play_id
+          betStore.testBetConfirmSlips[betStore.testBetConfirmSlips.length - 1].play_id
         "
         class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
       ></div>
@@ -89,7 +90,7 @@ defineExpose({ showModal, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ gameStore.testBetConfirmTotalSlips }}</span>
+        <span class="font-bold text-[#83B4FF]">{{ betStore.testBetConfirmTotalSlips }}</span>
       </div>
 
       <div class="flex-1"></div>
@@ -97,7 +98,7 @@ defineExpose({ showModal, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ gameStore.testBetConfirmTotalAmount }}</span>
+        <span class="font-bold text-main-400">{{ betStore.testBetConfirmTotalAmount }}</span>
       </div>
     </div>
   </MobileModal>

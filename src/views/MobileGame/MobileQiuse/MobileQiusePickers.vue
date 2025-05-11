@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useQiusePlayStore } from '@/stores'
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
 
 interface Props {
@@ -15,11 +15,12 @@ const props = defineProps<Props>()
 
 const { t } = useI18n()
 
+const selfPlayStore = useQiusePlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 
 const getOddsForBetType = (betType: QiuseTypes) =>
-  gameStore.getQiuseOddsObject({
+  selfPlayStore.getQiuseOddsObject({
     betType,
     isOddsMode: authStore.isOddsMode,
     color: props.color as QiuseColors,

@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useTewei3PlayStore } from '@/stores'
 
 const props = defineProps<{
   number: number
@@ -13,6 +13,7 @@ const props = defineProps<{
 
 const authStore = useAuthStore()
 const gameStore = useGameStore()
+const selfPlayStore = useTewei3PlayStore()
 
 const inputRef = ref<HTMLInputElement>()
 
@@ -21,7 +22,7 @@ const paddedNumber = computed(() => padLeadingZero(currentNumber.value, 3))
 
 const { toggleSelectedNumber } = gameStore
 
-const { selectedNumbersSet, playControlSetRenderOptionMap } = storeToRefs(gameStore)
+const { selectedNumbersSet } = storeToRefs(gameStore)
 
 const handleToggleNumber = () => {
   toggleSelectedNumber(currentNumber.value)
@@ -31,11 +32,11 @@ const handleToggleNumber = () => {
 const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(currentNumber.value))
 
 const rewardRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
 })
 
 const retainRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
 })
 
 const rewardRate = computed<string>(() => {

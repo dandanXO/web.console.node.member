@@ -1,22 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { type ColorCategory } from '@/types'
-import { useGameStore } from '@/stores'
 import QiuseTypeList from './QiuseTypeList.vue'
-import QiuseBetConfirmModal from './QiuseBetConfirmModal.vue'
-import QiuseBetErrorModal from './QiuseBetErrorModal.vue'
-
-const props = defineProps<{
-  tabIndex: number
-}>()
-
-const gameStore = useGameStore()
-
-const betConfirmModal = ref<InstanceType<typeof QiuseBetConfirmModal> | null>(null)
-const betErrorModal = ref<InstanceType<typeof QiuseBetErrorModal> | null>(null)
 
 const colorCategories: Record<string, ColorCategory> = {
   blue: {
@@ -72,10 +58,6 @@ const colorCategories: Record<string, ColorCategory> = {
     },
   },
 }
-
-const handleConfirmBet = () => {
-  gameStore.postCurrentQiuseBetsToWs({ ballIndex: props.tabIndex })
-}
 </script>
 <template>
   <div class="flex min-w-[250px] flex-col font-noto-sans-tc text-txt-base">
@@ -109,11 +91,5 @@ const handleConfirmBet = () => {
         </div>
       </div>
     </div>
-    <QiuseBetConfirmModal
-      ref="betConfirmModal"
-      :on-confirm="handleConfirmBet"
-      :on-cancel="() => betConfirmModal?.close()"
-    />
-    <QiuseBetErrorModal ref="betErrorModal" />
   </div>
 </template>

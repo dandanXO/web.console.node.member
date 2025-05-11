@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useTiandipengPlayStore } from '@/stores'
 import starSvg from '@/assets/images/star.svg'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
@@ -18,6 +18,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useTiandipengPlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 
@@ -27,7 +28,7 @@ const currentPillarType = computed(() =>
 )
 
 const rewardRateOpt = computed(() => {
-  const rewardOptionMap = gameStore.getTiandipengNumberRewardOptionMap(
+  const rewardOptionMap = selfPlayStore.getTiandipengNumberRewardOptionMap(
     paddedNumber.value,
     currentPillarType.value,
   ) as any
@@ -35,7 +36,7 @@ const rewardRateOpt = computed(() => {
 })
 
 const retainRateOpt = computed(() => {
-  const retainOptionMap = gameStore.getTiandipengNumberRetainOptionMap(
+  const retainOptionMap = selfPlayStore.getTiandipengNumberRetainOptionMap(
     paddedNumber.value,
     currentPillarType.value,
   ) as any

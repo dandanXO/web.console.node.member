@@ -104,6 +104,7 @@ input[type='number'] {
 }
 
 .Vue-Toastification__toast.Vue-Toastification__toast--error {
+  padding: 0 36px 0 24px !important;
   background-color: theme('colors.wave-red') !important;
   border: 1px solid theme('colors.wave-red') !important;
 }

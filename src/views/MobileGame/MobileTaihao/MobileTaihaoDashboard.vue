@@ -7,12 +7,18 @@ import { computed, h, onMounted } from 'vue'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { ErrorCode, type Order, type SocketResponseData } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
-import { useIsComponentActive } from '@/composables'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useTaihaoPlayStore,
+} from '@/stores'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
-import MobileBetErrorModal from '../MobileBetErrorModal.vue'
+import MobileBetErrorModal from '../MobileDanmaBetErrorModal.vue'
 import MobileBetBottomSheet from '../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileTaihaoNavbar from './MobileTaihaoNavbar.vue'
@@ -21,9 +27,14 @@ import MobileTaihaoBetInput from './MobileTaihaoBetInput.vue'
 
 const { t } = useI18n()
 const toast = useToast()
+const { showErrorToast } = useFallbackToast()
+const { isComponentActive } = useIsComponentActive()
+
 const socketStore = useSocketStore()
 const gameStore = useGameStore()
-const { isComponentActive } = useIsComponentActive()
+const playStore = usePlayStore()
+const selfPlayStore = useTaihaoPlayStore()
+const betStore = useBetStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 const betConfirmModalRef = ref<InstanceType<typeof MobileBetConfirmModal>>()
@@ -35,7 +46,7 @@ const focusedNumber = ref<number>()
 
 const focusedValue = computed(() => {
   if (focusedNumber.value === undefined) return ''
-  return gameStore.numberPickerBetsMap.get(focusedNumber.value)?.toString() || ''
+  return betStore.danmaBetsMap.get(focusedNumber.value.toString())?.toString() || ''
 })
 
 const focusNumber = (number?: number) => {
@@ -44,16 +55,10 @@ const focusNumber = (number?: number) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedNumber.value !== undefined) {
-    gameStore.updateNumberPickerBet({
-      number: focusedNumber.value,
-      units: Number(value),
-    })
+    betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
   } else {
     gameStore.sortedSelectedNumbers.forEach((number) =>
-      gameStore.updateNumberPickerBet({
-        number,
-        units: Number(value),
-      }),
+      betStore.updateDanmaBetsMap(number.toString(), Number(value)),
     )
   }
 }
@@ -64,13 +69,14 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.resetNumberPickers()
+  betStore.clearDanmaBetsMap()
+  selfPlayStore.updateTaihaoBetAmount(0)
   numpadRef.value?.clear()
   focusNumber()
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -84,12 +90,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -97,7 +97,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
@@ -135,7 +135,12 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         showBetErrorModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -145,7 +150,12 @@ const bindEvents = () => {
         gameStore.clearSelectedNumbers()
         closeConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     }
   })
@@ -176,7 +186,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
     </template>
 
     <template #bet-number-list>
@@ -232,7 +242,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
     </template>
   </MobileBetConfirmModal>
 

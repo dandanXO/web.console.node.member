@@ -16,7 +16,7 @@ import {
   type WalletInfo,
 } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
-import { useGameStore, useSocketStore } from '@/stores'
+import { usePlayStore, useSocketStore } from '@/stores'
 
 export const useAuthStore = defineStore('auth', () => {
   const userInfo = ref<UserInfo | null>(
@@ -38,7 +38,7 @@ export const useAuthStore = defineStore('auth', () => {
   const toast = useToast()
   const { t } = useI18n()
   const socketStore = useSocketStore()
-  const gameStore = useGameStore()
+  const playStore = usePlayStore()
 
   const handleLoginError = (errorMessage?: string) => {
     router.push({ name: 'login' })
@@ -76,7 +76,7 @@ export const useAuthStore = defineStore('auth', () => {
         userInfo.value = user
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
-        gameStore.resetPlayId()
+        playStore.resetPlayId()
         socketStore.connect()
         router.push({ name: 'lobby' })
       } else {
@@ -106,7 +106,7 @@ export const useAuthStore = defineStore('auth', () => {
           userInfo.value = user
           localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
-          gameStore.resetPlayId()
+          playStore.resetPlayId()
 
           console.log('New login auth token init WS') // FIXME: Temp debug purpose, remove later  (SL-672)
           socketStore.connect()

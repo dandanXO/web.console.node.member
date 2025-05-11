@@ -3,8 +3,8 @@ import { ref, computed, watch, watchEffect, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
-import { useGameStore } from '@/stores'
-import { SpanStatus, type CategorizedItem, type GameTypeId } from '@/types'
+import { useGameStore, useOrderStore } from '@/stores'
+import { SpanStatus, OrderStatus, type CategorizedItem, type GameTypeId } from '@/types'
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 
@@ -12,6 +12,7 @@ import InstantOrders from './InstantOrders.vue'
 import CategorizedOrders from './CategorizedOrders.vue'
 
 const gameStore = useGameStore()
+const orderStore = useOrderStore()
 const { t } = useI18n()
 const route = useRoute()
 
@@ -19,7 +20,7 @@ const currentPage = ref(1)
 const pageSize = ref(20)
 const total = ref(0)
 const activeOrderTab = ref('instantOrders')
-const spanStatusTab = ref<SpanStatus | 'ALL'>('ALL')
+const spanStatusTab = ref<OrderStatus | 'ALL'>('ALL')
 const pageSizeOptions = [20, 30, 50]
 const currentDetail = ref<CategorizedItem | null>(null)
 const gameFilterId = ref<GameTypeId | 'ALL'>(
@@ -35,7 +36,7 @@ watchEffect(() => {
   const spanId = route.name === 'lobby-orders' ? undefined : gameStore.currentSpanInfo?.id
   const status = spanStatusTab.value === 'ALL' ? undefined : spanStatusTab.value
 
-  gameStore.getOrdersFromWs({
+  orderStore.getOrdersFromWs({
     page: currentPage.value,
     size: pageSize.value,
     gameId: gameFilterId.value === 'ALL' ? undefined : gameFilterId.value,
@@ -67,7 +68,7 @@ const ordersTabs = [
 
 const statusTabs: {
   label: string
-  value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
+  value: 'ALL' | OrderStatus.CREATED | OrderStatus.REDEEMED
 }[] = [
   {
     label: t('gameOrders.showAll'),
@@ -75,11 +76,11 @@ const statusTabs: {
   },
   {
     label: t('gameOrders.settled'),
-    value: SpanStatus.closedAndRedeemed,
+    value: OrderStatus.REDEEMED,
   },
   {
     label: t('gameOrders.unsettled'),
-    value: SpanStatus.created,
+    value: OrderStatus.CREATED,
   },
 ]
 
@@ -89,7 +90,7 @@ const handleClickTab = (tab: { value: string; label: string }) => {
 
 const handleClickStatusTab = (tab: {
   label: string
-  value: 'ALL' | SpanStatus.created | SpanStatus.closedAndRedeemed
+  value: 'ALL' | OrderStatus.CREATED | OrderStatus.REDEEMED
 }) => {
   spanStatusTab.value = tab.value
 }
@@ -123,7 +124,7 @@ watch(activeOrderTab, (newVal: string) => {
 })
 
 watch(
-  () => gameStore.gameOrderPageInfo,
+  () => orderStore.gameOrderPageInfo,
   (newVal) => {
     if (newVal) {
       total.value = newVal.total

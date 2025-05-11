@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, type StyleValue } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
@@ -9,6 +9,7 @@ import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 const DEFAULT_COLS_COUNT = 5
 
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -18,7 +19,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
 <template>
   <!-- 先選好柱 -->
   <div
-    v-if="gameStore.isZhupeng"
+    v-if="selfPlayStore.isZhupeng"
     v-show="!gameStore.hasCurrentPillar"
     class="flex flex-col gap-4 p-2.5"
   >
@@ -32,7 +33,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
   </div>
 
   <div
-    v-else-if="gameStore.isShuangxingLianzhupeng"
+    v-else-if="selfPlayStore.isShuangxingLianzhupeng"
     v-show="!gameStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >
@@ -54,7 +55,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
   </div>
 
   <div
-    v-else-if="gameStore.isShuanglianpeng"
+    v-else-if="selfPlayStore.isShuanglianpeng"
     v-show="!gameStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >

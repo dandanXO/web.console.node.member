@@ -4,10 +4,10 @@ import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
-import { useGameStore, useAuthStore } from '@/stores'
+import { useAuthStore, useQiusePlayStore } from '@/stores'
 import QiuseInput from './QiuseInput.vue'
 
-const gameStore = useGameStore()
+const selfPlayStore = useQiusePlayStore()
 const authStore = useAuthStore()
 
 interface Props {
@@ -27,7 +27,7 @@ const textColorClass = computed(() => `text-wave-${props.color}`)
 const ballColorText = computed(() => t(`qiuse.${props.color}`))
 
 const getOddsForBetType = (betType: QiuseTypes) =>
-  gameStore.getQiuseOddsObject({
+  selfPlayStore.getQiuseOddsObject({
     betType,
     isOddsMode: authStore.isOddsMode,
     color: props.color as QiuseColors,
