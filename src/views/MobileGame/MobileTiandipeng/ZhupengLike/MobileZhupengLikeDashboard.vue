@@ -274,7 +274,7 @@ onMounted(() => {
     </template>
 
     <template #bet-number-list>
-      <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#494949] p-2">
+      <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#383838] p-2">
         <MobileTiandipengPillarNumberList
           :index="0"
           :title="$t('tiandipengPillarPicker.tema')"
@@ -286,7 +286,7 @@ onMounted(() => {
           :numbers="gameStore.getPillarNumbers(1)"
         />
       </div>
-      <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#494949] p-2">
+      <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
         <MobileTiandipengPillarNumberList
           v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"

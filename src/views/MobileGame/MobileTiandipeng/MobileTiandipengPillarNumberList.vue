@@ -22,7 +22,7 @@ defineProps<{ index: number; title?: string; numbers?: number[] }>()
         class="pt-px font-arial text-[16px] font-bold leading-none text-[#FFEC87]"
       >
         <span>{{ padLeadingZero(number, 2) }}</span>
-        <span v-if="index < numbers.length - 1" class="mr-px">, </span>
+        <span v-if="index < numbers.length - 1" class="mr-1">,</span>
       </div>
     </div>
   </div>

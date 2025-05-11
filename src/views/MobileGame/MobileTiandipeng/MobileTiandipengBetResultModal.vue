@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, toRef } from 'vue'
 
-import { useBetStore, useTiandipengPlayStore } from '@/stores'
 import { getErrorMessageKey } from '@/utils/error'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
-import { MobileModal } from '@/components/MobileModal'
+import { useBetStore, useTiandipengPlayStore } from '@/stores'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import { useTiandipengBetResult } from '@/composables/useTiandipengBetResult'
 
+import { MobileModal } from '@/components/MobileModal'
 import MobileTiandipengPillarNumberList from './MobileTiandipengPillarNumberList.vue'
 
 interface Props {
@@ -74,35 +74,35 @@ defineExpose({
       <slot name="subtitle" />
     </template>
 
-    <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#494949] p-2">
-      <MobileTiandipengPillarNumberList
-        :index="0"
-        :title="$t('tiandipengPillarPicker.tema')"
-        :numbers="sets[0]?.map(Number)"
-      />
-      <MobileTiandipengPillarNumberList
-        :index="1"
-        :title="$t('tiandipengPillarPicker.zhengma')"
-        :numbers="sets[1]?.map(Number)"
-      />
-    </div>
+    <div class="min-h-0 flex-1 overflow-y-auto bg-white">
+      <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#383838] p-2">
+        <MobileTiandipengPillarNumberList
+          :index="0"
+          :title="$t('tiandipengPillarPicker.tema')"
+          :numbers="sets[0]?.map(Number)"
+        />
+        <MobileTiandipengPillarNumberList
+          :index="1"
+          :title="$t('tiandipengPillarPicker.zhengma')"
+          :numbers="sets[1]?.map(Number)"
+        />
+      </div>
 
-    <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#494949] p-2">
-      <MobileTiandipengPillarNumberList
-        v-for="n in TIANZHUPENG_PILLAR_COUNT"
-        :key="n"
-        :index="n - 1"
-        :title="
-          n === 1
-            ? $t('tiandipengPillarPicker.tema')
-            : `${$t('tiandipengPillarPicker.zhu')}${n - 1}`
-        "
-        :numbers="sets[n - 1]?.map(Number)"
-      />
-    </div>
+      <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
+        <MobileTiandipengPillarNumberList
+          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          :key="n"
+          :index="n - 1"
+          :title="
+            n === 1
+              ? $t('tiandipengPillarPicker.tema')
+              : `${$t('tiandipengPillarPicker.zhu')}${n - 1}`
+          "
+          :numbers="sets[n - 1]?.map(Number)"
+        />
+      </div>
 
-    <div class="min-h-0 flex-1 overflow-y-auto bg-white p-5">
-      <div class="flex flex-col gap-px">
+      <div class="flex flex-col gap-px p-5">
         <div
           class="p-1 text-[14px] font-medium text-bw-800"
           v-for="order in resultOrders"
