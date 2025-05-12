@@ -113,7 +113,7 @@ const summaryResult = computed(() => {
             :key="order.id"
             class="border-bw-100 hover:bg-txt-attention-lightest"
           >
-            <th class="w-[60px]">{{ index + 1 }}</th>
+            <th class="w-[60px]">{{ orderStore.gameOrders.length - index }}</th>
 
             <!-- 注單訊息 -->
             <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
