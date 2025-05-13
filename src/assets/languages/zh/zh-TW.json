@@ -56,6 +56,10 @@
     "gameReportConnect": "介接遊戲報表",
     "logout": "登出"
   },
+  "gameStatus": {
+    "thisGame": "此遊戲",
+    "closed": "關盤中"
+  },
   "play": {
     "QUANCHE": "全車",
     "ZHENGMA": "正碼",

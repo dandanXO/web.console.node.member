@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useRoute } from 'vue-router'
+import { storeToRefs } from 'pinia'
 
 import { useGameStore, useAuthStore } from '@/stores'
 import { SpanStatus } from '@/types'
@@ -62,12 +63,9 @@ const navItems = computed<NavItem[]>(() => {
   return baseItems.concat(conditionalItems)
 })
 
-const spanStatus = computed(() => {
-  if (!gameStore.currentGameSetting?.span) return SpanStatus.closed
-  return authStore.isOddsMode
-    ? gameStore.currentGameSetting.span.status_2
-    : gameStore.currentGameSetting.span.status_1
-})
+const { isSpanOpened, spanStatus } = storeToRefs(gameStore)
+
+const showSpanCode = computed(() => !!spanStatus.value)
 
 const closedAt = computed(() => {
   if (!gameStore.currentGameSetting?.span) return null
@@ -82,10 +80,6 @@ const openedAt = computed(() => {
     ? gameStore.currentGameSetting.span.opened_at_2
     : gameStore.currentGameSetting.span.opened_at_1
 })
-
-const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
-
-const showSpanCode = computed(() => !!spanStatus.value)
 
 const countDownTime = computed(() => {
   if (!gameStore.currentGameSetting?.span || spanStatus.value === null) return 0
@@ -144,14 +138,14 @@ const countDownTime = computed(() => {
       <div v-if="countDownTime > 0" class="flex flex-row">
         <div
           class="rounded-l-[20px] px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
-          :class="isSpanOpen ? 'bg-wave-red' : 'bg-wave-blue'"
+          :class="isSpanOpened ? 'bg-wave-red' : 'bg-wave-blue'"
         >
-          {{ isSpanOpen ? $t('gameNav.opened') : $t('gameNav.closed') }}
+          {{ isSpanOpened ? $t('gameNav.opened') : $t('gameNav.closed') }}
         </div>
         <div
           class="flex flex-1 items-center justify-center gap-[5px] rounded-r-[20px] bg-[#555] px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
         >
-          {{ isSpanOpen ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
+          {{ isSpanOpened ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
           <VueCountdown
             :time="countDownTime"
             v-slot="{ hours, minutes, seconds }"

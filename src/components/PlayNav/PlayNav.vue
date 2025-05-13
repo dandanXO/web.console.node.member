@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { useAppStore, usePlayStore } from '@/stores'
+import { storeToRefs } from 'pinia'
+
+import { useAppStore, usePlayStore, useGameStore } from '@/stores'
 import SpanResultSwitcher from '@/components/SpanResultSwitcher'
 
 const appStore = useAppStore()
 const playStore = usePlayStore()
+const gameStore = useGameStore()
+const { isSpanOpened } = storeToRefs(gameStore)
 
 const getPlayButtonClass = (id: string, currentId: string) => {
   if (id === currentId) {
@@ -18,7 +22,7 @@ const getPlayButtonClass = (id: string, currentId: string) => {
   <div class="w-full p-[20px]">
     <div class="flex items-center justify-between gap-3 self-stretch">
       <!-- Game Tabs -->
-      <div class="min-w-[850px] flex-1">
+      <div v-if="isSpanOpened" class="min-w-[850px] flex-1">
         <div class="game-tabs-gradient mx-auto flex w-fit text-[15px] font-normal text-white">
           <button
             v-for="tab in appStore.playNavTabs"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
 
 import GameNav from '@/components/GameNav'
 import ScrollArea from '@/components/ScrollArea'
@@ -9,6 +10,8 @@ import GameDashboards from './GameDashboards.vue'
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
+
+const { isSpanOpened } = storeToRefs(gameStore)
 
 onMounted(() => {
   gameStore.getGameFromWs(gameStore.currentGameId)
@@ -24,7 +27,25 @@ onMounted(() => {
 
     <ScrollArea class="w-full">
       <PlayNav />
-      <GameDashboards />
+      <template v-if="isSpanOpened">
+        <GameDashboards />
+      </template>
+      <template v-else>
+        <!-- 關盤畫面 -->
+        <div class="flex-1 px-[20px] pb-[20px]">
+          <div
+            class="flex min-h-[658px] w-full items-center justify-center rounded-[10px] bg-white px-[20px] py-[20px]"
+          >
+            <div>
+              <img src="@/assets/images/game-closeGame.svg" />
+              <p class="mt-[20px] text-center text-[18px] font-bold">
+                {{ $t('gameStatus.thisGame')
+                }}<span class="text-[#166EC0]">{{ $t('gameStatus.closed') }}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </template>
     </ScrollArea>
   </div>
 </template>

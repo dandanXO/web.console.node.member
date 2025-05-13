@@ -15,6 +15,7 @@ import {
   type ShengxiaoTemaPlayType,
   type ZodiacType,
   type ShuangmianSymbol,
+  SpanStatus,
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
@@ -71,6 +72,16 @@ export const useGameStore = defineStore('game', () => {
   const currentShengxiaoTemaId = ref<ShengxiaoTemaPlayType>('ERXIAO')
 
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
+
+  const spanStatus = computed(() => {
+    if (!currentSpanInfo.value) return SpanStatus.closed
+    return authStore.isOddsMode ? currentSpanInfo.value.status_2 : currentSpanInfo.value.status_1
+  })
+
+  /**
+   * 是否開盤
+   */
+  const isSpanOpened = computed(() => spanStatus.value === SpanStatus.opened)
 
   // TODO: Move to self custody play stores
   const {
@@ -307,6 +318,8 @@ export const useGameStore = defineStore('game', () => {
     pillarNumbersMap,
     selectedPillarNumbers,
     isPillarsContinuous,
+    spanStatus,
+    isSpanOpened,
     bindEvents,
     getGamesFromWs,
     getGameFromWs,
