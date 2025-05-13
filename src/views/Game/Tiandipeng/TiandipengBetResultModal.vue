@@ -168,13 +168,11 @@ defineExpose({ showModal, close, addRspData })
                   : $t('tiandipengPillarPicker.zhengma')
               }}
             </div>
-            <div
-              class="flex items-center font-noto-sans-tc text-lg font-bold text-wave-blue"
-              v-for="(num, numIndex) in set"
-              :key="num"
-            >
-              <div>{{ num }}</div>
-              <div v-if="numIndex < set.length - 1">,</div>
+            <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
+              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
+                <span>{{ num }}</span>
+                <span v-if="numIndex < set.length - 1">,</span>
+              </span>
             </div>
           </div>
         </template>
@@ -191,13 +189,11 @@ defineExpose({ showModal, close, addRspData })
             >
               {{ setIndex === 0 ? $t('tiandipengPillarPicker.tema') : setIndex }}
             </div>
-            <div
-              class="flex items-center font-noto-sans-tc text-lg font-bold text-wave-blue"
-              v-for="(num, numIndex) in set"
-              :key="num"
-            >
-              <div>{{ num }}</div>
-              <div v-if="numIndex < set.length - 1">,</div>
+            <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
+              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
+                <span>{{ num }}</span>
+                <span v-if="numIndex < set.length - 1">,</span>
+              </span>
             </div>
           </div>
         </template>

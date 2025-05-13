@@ -13,7 +13,6 @@ import TiandipengSlipsContent from './TiandipengSlipsContent.vue'
 
 interface Props {
   order: Order<OrderDataType<any>>
-  showAll?: boolean
 }
 
 const props = defineProps<Props>()
@@ -50,7 +49,7 @@ const currentComponent = computed(() => {
 </script>
 
 <template>
-  <component :is="currentComponent" :order="order" :show-all="showAll" />
+  <component :is="currentComponent" :order="order" />
 </template>
 
 <style lang="scss" scoped></style>

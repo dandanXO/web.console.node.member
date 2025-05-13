@@ -24,7 +24,7 @@ const getZhuLabel = (index: number) => {
 }
 
 const visibleSets = computed(() =>
-  isLianpeng.value
+  props.showAll
     ? reqSlip.value?.data.sets
     : reqSlip.value?.data.sets.slice(0, MIN_SHOWING_SLIPS_COUNT),
 )

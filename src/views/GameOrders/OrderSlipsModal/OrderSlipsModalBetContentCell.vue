@@ -24,15 +24,18 @@ defineProps<Props>()
     {{ slip.data.data.sets[0].join(', ') }}
   </td>
 
+  <!-- 天地碰 投注內容 -->
+  <td v-else-if="slip.play_id.startsWith('TIANDIPENG')" class="text-wave-blue">
+    {{ slip.data.data.sets.flat().join(', ') }}
+  </td>
+
   <!-- 多選 投注內容 (TODO: 只知複選) -->
   <td v-else-if="slip.play_id.startsWith('DUOXUAN')" class="text-wave-blue">
     {{ slip.data.data.set.join(', ') }}
   </td>
 
   <!-- 預設 投注內容 -->
-  <td v-else class="text-wave-blue">
-    {{ slip.data.data.number }}
-  </td>
+  <td v-else class="text-wave-blue">{{ slip.data.data.number }}</td>
 </template>
 
 <style lang="scss" scoped></style>
