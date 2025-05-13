@@ -532,6 +532,9 @@
     "cancel": "取消",
     "confirm": "確認"
   },
+  "orderSlipsModal": {
+    "orderSlipList": "注數列表"
+  },
   "mobileSheet": {
     "clearSelection": "清除選取",
     "selectTotally": "共選了",
@@ -568,7 +571,9 @@
     "total": "共",
     "bets": "注",
     "betInfo": "注單訊息",
+    "odds": "賠率",
     "betContent": "投注內容",
+    "slipsTotal": "注數",
     "betAmount": "投注額",
     "balanceAfterBet": "投注後餘額",
     "potentialWin": "可贏",
