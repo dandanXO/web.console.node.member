@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useRoute } from 'vue-router'
+import { storeToRefs } from 'pinia'
 
 import { useGameStore, useAuthStore } from '@/stores'
 import { SpanStatus } from '@/types'
@@ -10,7 +11,6 @@ import { transformDaysToHours } from '@/utils/time'
 
 import homeIconPath from '@/assets/images/home-icon.svg'
 import backToGameIconPath from '@/assets/images/back-to-game-icon.svg'
-import { storeToRefs } from 'pinia'
 
 const gameStore = useGameStore()
 const authStore = useAuthStore()
@@ -63,7 +63,7 @@ const navItems = computed<NavItem[]>(() => {
   return baseItems.concat(conditionalItems)
 })
 
-const { isSpanOpen, spanStatus } = storeToRefs(gameStore)
+const { isSpanOpened, spanStatus } = storeToRefs(gameStore)
 
 const showSpanCode = computed(() => !!spanStatus.value)
 
@@ -138,14 +138,14 @@ const countDownTime = computed(() => {
       <div v-if="countDownTime > 0" class="flex flex-row">
         <div
           class="rounded-l-[20px] px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
-          :class="isSpanOpen ? 'bg-wave-red' : 'bg-wave-blue'"
+          :class="isSpanOpened ? 'bg-wave-red' : 'bg-wave-blue'"
         >
-          {{ isSpanOpen ? $t('gameNav.opened') : $t('gameNav.closed') }}
+          {{ isSpanOpened ? $t('gameNav.opened') : $t('gameNav.closed') }}
         </div>
         <div
           class="flex flex-1 items-center justify-center gap-[5px] rounded-r-[20px] bg-[#555] px-[15px] py-0.5 text-[14px] tracking-[0.7px]"
         >
-          {{ isSpanOpen ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
+          {{ isSpanOpened ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
           <VueCountdown
             :time="countDownTime"
             v-slot="{ hours, minutes, seconds }"

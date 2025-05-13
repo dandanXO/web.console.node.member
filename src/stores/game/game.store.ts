@@ -79,9 +79,9 @@ export const useGameStore = defineStore('game', () => {
   })
 
   /**
-   * 是否開局
+   * 是否開盤
    */
-  const isSpanOpen = computed(() => spanStatus.value === SpanStatus.opened)
+  const isSpanOpened = computed(() => spanStatus.value === SpanStatus.opened)
 
   // TODO: Move to self custody play stores
   const {
@@ -319,7 +319,7 @@ export const useGameStore = defineStore('game', () => {
     selectedPillarNumbers,
     isPillarsContinuous,
     spanStatus,
-    isSpanOpen,
+    isSpanOpened,
     bindEvents,
     getGamesFromWs,
     getGameFromWs,
