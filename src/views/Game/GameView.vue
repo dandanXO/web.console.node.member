@@ -11,7 +11,7 @@ import GameDashboards from './GameDashboards.vue'
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 
-const { isSpanOpened, currentSpanInfo } = storeToRefs(gameStore)
+const { isSpanOpened } = storeToRefs(gameStore)
 
 onMounted(() => {
   gameStore.getGameFromWs(gameStore.currentGameId)
@@ -26,12 +26,11 @@ onMounted(() => {
     <GameNav />
 
     <ScrollArea class="w-full">
-      <!-- 有當前期別資料currentSpanInfo 才做顯示，避免閃出關盤畫面 -->
-      <template v-if="isSpanOpened && currentSpanInfo">
-        <PlayNav />
+      <PlayNav />
+      <template v-if="isSpanOpened">
         <GameDashboards />
       </template>
-      <template v-else-if="!isSpanOpened && currentSpanInfo">
+      <template v-else>
         <!-- 關盤畫面 -->
         <div class="flex-1 px-[20px] pb-[20px]">
           <div
