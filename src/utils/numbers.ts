@@ -38,7 +38,7 @@ export const getDigitsSum = (num: number) =>
  * - 10.120 => "10.12"
  * - Invalid input => "0"
  */
-export const toFixedWithoutTrailingZero = (num: number | string, digits: number): string => {
+export const toFixedWithoutTrailingZero = (num: number | string, digits = 2): string => {
   if (typeof num !== 'number' && typeof num !== 'string') {
     return ''
   }

@@ -928,5 +928,10 @@
     "reconnecting": "目前與伺服器重新連線中⋯⋯",
     "disconnected": "目前與伺服器斷線",
     "confirm": "確認"
+  },
+  "pagination": {
+    "showPerPage": "每頁顯示",
+    "bet": "注",
+    "total": "共"
   }
 }

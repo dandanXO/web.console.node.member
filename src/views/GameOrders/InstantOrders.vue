@@ -10,21 +10,23 @@ import {
   type Order,
   type OrderDataType,
   type OrderDetailSlip,
+  type Pagination,
   type SocketResponseData,
 } from '@/types'
 import { usePlayTypeText, useIsComponentActive, useOrderSlips } from '@/composables'
 import { useOrderStore } from '@/stores'
 
 import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
+import { OrderSlipsModal } from './OrderSlipsModal'
 import CollapsibleSlips from './CollapsibleSlips.vue'
-import OrderSlipsModal from './OrderSlipsModal.vue'
 
 const socketStore = useSocketStore()
 const orderStore = useOrderStore()
 
 const { getPlayTypeText } = usePlayTypeText()
 const { isComponentActive } = useIsComponentActive()
-const { currentOrder, orderSlips, clearOrderSlips, getOrderSlipsFromWs } = useOrderSlips()
+const { currentOrder, orderSlips, currentPage, clearOrderSlips, getOrderSlipsFromWs } =
+  useOrderSlips()
 
 const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
 
@@ -67,11 +69,12 @@ const bindEvents = () => {
   // WS: 01.03
   socketStore.on(
     'RSP.GET.user.order.slips',
-    (data: SocketResponseData<{ slips: OrderDetailSlip[] }>) => {
+    (data: SocketResponseData<{ slips: OrderDetailSlip[]; page: Pagination }>) => {
       if (!isComponentActive.value) return
 
       if (data.err === ErrorCode.success) {
         orderSlips.value = data.msg.slips
+        currentPage.value = data.msg.page.index || 1
         orderSlipsModalRef.value?.showModal()
       }
     },
@@ -245,6 +248,8 @@ onMounted(() => {
     :order-slips="orderSlips"
     @confirm="handleCloseOrderSlipsModal"
     @cancel="handleCloseOrderSlipsModal"
+    :current-page="currentPage"
+    @update:current-page="getOrderSlipsFromWs({ order: currentOrder!, page: $event })"
   />
 </template>
 

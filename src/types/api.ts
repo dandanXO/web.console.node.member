@@ -32,3 +32,9 @@ export interface SocketResponseMsg {
   action: string
   data: SocketResponseData<any>
 }
+
+export interface Pagination {
+  size: number
+  index: number
+  total: number
+}

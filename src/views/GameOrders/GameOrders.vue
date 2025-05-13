@@ -263,6 +263,7 @@ onMounted(() => {
       <TablePagination
         v-if="activeOrderTab === 'instantOrders' && total > 0"
         v-model:currentPage="currentPage"
+        dark
         :pageSize="pageSize"
         :totalCount="total"
       />

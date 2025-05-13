@@ -206,6 +206,7 @@ onMounted(() => {
       <template #footer>
         <TablePagination
           v-model:currentPage="currentPage"
+          dark
           :pageSize="pageSize"
           :totalCount="total"
         />

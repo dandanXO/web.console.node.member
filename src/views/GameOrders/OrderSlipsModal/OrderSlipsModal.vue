@@ -3,9 +3,13 @@ import dayjs from 'dayjs'
 import { ref } from 'vue'
 import { OrderStatus, type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
 import { usePlayTypeText } from '@/composables'
+import { getSlipPotentialWin } from '@/utils/slip'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
-import { DynamicSlipsContent } from './SlipsContent'
+import TablePagination from '@/components/TablePagination'
+import { DynamicSlipsContent } from '../SlipsContent'
+import OrderSlipsModalBetContentCell from './OrderSlipsModalBetContentCell.vue'
 
 interface Props {
   onConfirm: () => void
@@ -15,6 +19,8 @@ interface Props {
 }
 
 defineProps<Props>()
+
+const currentPage = defineModel<number>('currentPage')
 
 const { getPlayTypeText } = usePlayTypeText()
 
@@ -85,7 +91,7 @@ defineExpose({ showModal, close })
               </div>
               <div>
                 {{ $t('gameOrders.bet') }}:
-                {{ dayjs(orderSlips[0].created_at || '').format('MM-DD HH:mm:ss') }}
+                {{ dayjs(orderSlips[0]?.created_at || '').format('MM-DD HH:mm:ss') }}
               </div>
               <div>
                 {{ $t('gameOrders.payout') }}:
@@ -109,9 +115,6 @@ defineExpose({ showModal, close })
               <div class="text-txt-card-base">
                 {{ getPlayTypeText(order) }}
               </div>
-              <div class="text-[13px] text-wave-blue">
-                {{ order.data!.slips.map((slip: any) => slip.data.number).join(', ') }}
-              </div>
               <DynamicSlipsContent :order="order" show-all />
             </td>
 
@@ -119,7 +122,7 @@ defineExpose({ showModal, close })
             <td class="text-right">
               {{ $t('gameOrders.total') }}
               <span class="text-wave-blue">
-                {{ order.data!.slips.length }}
+                {{ order.slips_total }}
               </span>
               {{ $t('gameOrders.bets') }}
             </td>
@@ -161,23 +164,51 @@ defineExpose({ showModal, close })
         </thead>
 
         <tbody>
-          <tr class="border-none text-[13px] font-medium">
-            <td></td>
+          <tr
+            class="border-b border-b-[#ECECEC] text-[13px] font-medium text-txt-card-base"
+            v-for="(slip, index) in orderSlips"
+            :key="slip.id"
+          >
+            <td>
+              {{ index + 1 }}
+            </td>
 
-            <!-- 賠率 -->
-            <td></td>
+            <td>
+              <span>{{ getPlayTypeText(order) }}</span>
+              <span class="mx-0.5">@</span>
+              <span class="text-txt-attention">
+                {{ slip.reward_rate ? toFixedWithoutTrailingZero(slip.reward_rate) : '-' }}
+              </span>
+            </td>
 
             <!-- 投注內容 -->
-            <td></td>
+            <OrderSlipsModalBetContentCell :slip="slip" />
 
             <!-- 投注 -->
-            <td></td>
+            <td class="text-right">
+              {{
+                slip.data.data.amount
+                  ? parseFloat(toFixedWithoutTrailingZero(slip.data.data.amount)).toLocaleString()
+                  : '-'
+              }}
+            </td>
 
             <!-- 可贏 -->
-            <td></td>
+            <td class="text-right">
+              {{ getSlipPotentialWin(slip) }}
+            </td>
           </tr>
         </tbody>
       </table>
+
+      <!-- 注單明細分頁 -->
+      <TablePagination
+        class="mt-4 px-2.5"
+        show-rows-per-page
+        :total-count="100"
+        v-model:current-page="currentPage"
+        :page-size="10"
+      />
     </div>
   </BaseModal>
 </template>

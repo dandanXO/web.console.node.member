@@ -9,7 +9,15 @@ export const useOrderSlips = () => {
 
   const orderSlips = ref<OrderDetailSlip[]>()
 
-  const getOrderSlipsFromWs = ({ order: _order }: { order: Order<OrderDataType<any>> }) => {
+  const currentPage = ref(1)
+
+  const getOrderSlipsFromWs = ({
+    order: _order,
+    page = 1,
+  }: {
+    order: Order<OrderDataType<any>>
+    page?: number
+  }) => {
     currentOrder.value = _order
 
     // WS: 01.10
@@ -21,7 +29,7 @@ export const useOrderSlips = () => {
           order_id: _order.id,
         },
         query: {
-          page: 1,
+          page,
           size: 10,
         },
       },
@@ -31,11 +39,13 @@ export const useOrderSlips = () => {
   const clearOrderSlips = () => {
     currentOrder.value = undefined
     orderSlips.value = undefined
+    currentPage.value = 1
   }
 
   return {
     currentOrder,
     orderSlips,
+    currentPage,
     clearOrderSlips,
     getOrderSlipsFromWs,
   }
