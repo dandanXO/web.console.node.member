@@ -127,7 +127,18 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           {{ ballColorText }}{{ betItem.label }}
         </span>
         <div class="flex items-center font-[500] text-[#666666]">
-          <QiuseInput :betItem="betItem" :color="color" />
+          <QiuseInput
+            :betItem="betItem"
+            :color="color"
+            :enabled="
+              selfPlayStore.isQiuseNumberEnabled({
+                color: props.color as QiuseColors,
+                betType: betItem.betType,
+                pickType: props.pickType,
+                serial: props.tabIndex.toString(),
+              })
+            "
+          />
         </div>
         <div
           class="w-[45px] text-right font-montserrat font-bold"
