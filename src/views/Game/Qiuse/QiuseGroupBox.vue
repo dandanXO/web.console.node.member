@@ -131,7 +131,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
             :betItem="betItem"
             :color="color"
             :enabled="
-              selfPlayStore.isQiuseNumberEnabled({
+              selfPlayStore.checkQiuseSymbolEnabled({
                 color: props.color as QiuseColors,
                 betType: betItem.betType,
                 pickType: props.pickType,

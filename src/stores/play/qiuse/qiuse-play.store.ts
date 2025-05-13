@@ -55,7 +55,7 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     return currentModePlayStep.value?.special_1.set[symbol].retain_rate
   }
 
-  const isQiuseNumberEnabled = ({
+  const checkQiuseSymbolEnabled = ({
     color,
     betType,
     pickType,
@@ -132,6 +132,6 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     getGeneralRetainRateObject,
     getSpecialRetainRateObject,
     getQiuseOddsObject,
-    isQiuseNumberEnabled,
+    checkQiuseSymbolEnabled,
   }
 })

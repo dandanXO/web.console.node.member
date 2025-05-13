@@ -30,7 +30,7 @@ const getOddsForBetType = (betType: QiuseTypes) =>
 
 const handleToggleQiuseBetType = (betType: QiuseTypes) => {
   if (
-    !selfPlayStore.isQiuseNumberEnabled({
+    !selfPlayStore.checkQiuseSymbolEnabled({
       color: props.color as QiuseColors,
       betType,
       pickType: props.pickType,
@@ -136,7 +136,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           isSelected(QiuseTypes.single)
             ? `bg-wave-${color} text-white border-wave-${color}`
             : 'bg-[#FFEAEA]',
-          !selfPlayStore.isQiuseNumberEnabled({
+          !selfPlayStore.checkQiuseSymbolEnabled({
             color: color as QiuseColors,
             betType: QiuseTypes.single,
             pickType: props.pickType,
@@ -175,7 +175,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           isSelected(betItem.betType)
             ? `bg-wave-${color} text-white border-wave-${color}`
             : 'bg-[#FFEAEA]',
-          !selfPlayStore.isQiuseNumberEnabled({
+          !selfPlayStore.checkQiuseSymbolEnabled({
             color: props.color as QiuseColors,
             betType: betItem.betType,
             pickType: props.pickType,
