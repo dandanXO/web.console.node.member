@@ -1,16 +1,11 @@
 import { computed, ref } from 'vue'
 
-// FIXME: Separate the use case for number and symbol, then remove this composable
-export const useSelectedNumbersLegacy = () => {
+// TODO: move to self custody store's folder (SL-955)
+export const useSelectedNumbers = () => {
   const selectedNumbersSet = ref(new Set<number>())
-  const selectedSymbolsSet = ref(new Set<string>())
 
   const sortedSelectedNumbers = computed(() =>
     Array.from(selectedNumbersSet.value).sort((a, b) => a - b),
-  )
-
-  const sortedSelectedSymbols = computed(() =>
-    Array.from(selectedSymbolsSet.value).sort((a, b) => a.length - b.length),
   )
 
   const hasSelectedNumbers = (numbers: number[]) => {
@@ -35,14 +30,6 @@ export const useSelectedNumbersLegacy = () => {
     }
   }
 
-  const toggleSelectedSymbol = (symbol: string) => {
-    if (selectedSymbolsSet.value.has(symbol)) {
-      selectedSymbolsSet.value.delete(symbol)
-    } else {
-      selectedSymbolsSet.value.add(symbol)
-    }
-  }
-
   const addSelectedNumbers = (selectedNumbers: number[]) => {
     selectedNumbers.forEach((num) => selectedNumbersSet.value.add(num))
   }
@@ -55,25 +42,13 @@ export const useSelectedNumbersLegacy = () => {
     }
   }
 
-  const clearSelectedSymbols = (symbols?: string[]) => {
-    if (!symbols) {
-      selectedSymbolsSet.value.clear()
-    } else {
-      symbols.forEach((symbol) => selectedSymbolsSet.value.delete(symbol))
-    }
-  }
-
   return {
     selectedNumbersSet,
     sortedSelectedNumbers,
-    sortedSelectedSymbols,
     hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
     toggleSelectedNumber,
     addSelectedNumbers,
-    selectedSymbolsSet,
-    toggleSelectedSymbol,
-    clearSelectedSymbols,
   }
 }

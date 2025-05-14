@@ -20,7 +20,7 @@ import {
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
 import { getQiuseFullBetType } from '@/utils/play'
-import { useSelectedNumbersLegacy, useZhupengPicker } from '@/composables'
+import { useSelectedNumbers, useSelectedSymbols, useZhupengPicker } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -83,20 +83,18 @@ export const useGameStore = defineStore('game', () => {
    */
   const isSpanOpened = computed(() => spanStatus.value === SpanStatus.opened)
 
-  // TODO: Move to self custody play stores
   const {
-    selectedNumbersSet,
-    selectedSymbolsSet,
     sortedSelectedNumbers,
-    sortedSelectedSymbols,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    addSelectedNumbers,
     hasSelectedNumbers,
     isSameSelectedNumbers,
-    clearSelectedNumbers,
-    clearSelectedSymbols,
-    toggleSelectedNumber,
-    toggleSelectedSymbol,
-    addSelectedNumbers,
-  } = useSelectedNumbersLegacy()
+  } = useSelectedNumbers()
+
+  const { sortedSelectedSymbols, selectedSymbolsSet, toggleSelectedSymbol, clearSelectedSymbols } =
+    useSelectedSymbols()
 
   // TODO: Move to self custody play stores
   const {
