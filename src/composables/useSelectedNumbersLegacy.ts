@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 
-export const useSelectedNumbers = () => {
+// FIXME: Separate the use case for number and symbol, then remove this composable
+export const useSelectedNumbersLegacy = () => {
   const selectedNumbersSet = ref(new Set<number>())
   const selectedSymbolsSet = ref(new Set<string>())
 
