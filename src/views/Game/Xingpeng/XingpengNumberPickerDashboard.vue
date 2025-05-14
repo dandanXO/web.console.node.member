@@ -3,7 +3,7 @@ import { storeToRefs } from 'pinia'
 import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
 
 import { useGameStore, usePlayStore, useXingpengPlayStore } from '@/stores'
-import ExpressPicker from '../ExpressPicker.vue'
+import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
 import XingpengNav from './XingpengNav.vue'
 import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
@@ -46,7 +46,7 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
 
     <div class="flex h-[640px]">
       <!-- 快選區 -->
-      <ExpressPicker :feature-flags-override="{ addBets: false }" />
+      <ExpressPickerLegacy :feature-flags-override="{ addBets: false }" />
 
       <!-- 選號區 -->
       <LianpengLikeNumberPickers v-if="selfPlayStore.isLianpengLike" />

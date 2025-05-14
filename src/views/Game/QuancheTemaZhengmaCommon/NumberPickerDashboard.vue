@@ -20,7 +20,7 @@ import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { isQuancheTemaZhengmaOrder } from '@/utils/play'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 
-import ExpressPicker from '../ExpressPicker.vue'
+import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
 import NumberPickers from './NumberPickers.vue'
 import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
 import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker />
+      <ExpressPickerLegacy />
 
       <!-- 選號區 -->
       <div class="flex flex-col">

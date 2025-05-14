@@ -4,7 +4,7 @@ import { onBeforeUnmount } from 'vue'
 
 import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTaihaoPlayStore } from '@/stores'
 import BetActions from '@/components/BetActions/'
-import ExpressPicker from '../ExpressPicker.vue'
+import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
 import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
 
 const authStore = useAuthStore()
@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker
+      <ExpressPickerLegacy
         :feature-flags-override="{
           quickInput: true,
           lineSelect: true,

@@ -7,7 +7,7 @@ import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@
 import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
-import ExpressPicker from '../ExpressPicker.vue'
+import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
 import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
 
 const { t } = useI18n()
@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker
+      <ExpressPickerLegacy
         :feature-flags-override="{
           tensSelect: false,
           zodiacSelectHr: false,
