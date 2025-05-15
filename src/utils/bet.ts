@@ -16,7 +16,7 @@ import {
   type DuoxuanPlayType,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { qiuseBetTypeToSymbolMap, DUOXUAN_DUOZU_CORRECT_NUMS } from '@/utils/constants'
+import { qiuseBetTypeToSymbolMap, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { isPlayTypeWithSymbol, isTaihaoTewei3 } from '@/utils/play'
 
 export const generateQuancheTemaZhengmaSlips = ({
@@ -442,7 +442,7 @@ export const generateDuoxuanDuozuOrders = (params: {
   params.amountBetsMap.forEach((amount, betType) => {
     if (BigNumber(amount).gt(0)) {
       const sets = params.numbers
-        .filter((n) => n.length === DUOXUAN_DUOZU_CORRECT_NUMS[betType as DuoxuanPlayType])
+        .filter((n) => n.length === DUOXUAN_DUOZU_NUMS[betType as DuoxuanPlayType])
         .map((n) => n.map((n) => padLeadingZero(n, 2)))
 
       sets.forEach((set) => {

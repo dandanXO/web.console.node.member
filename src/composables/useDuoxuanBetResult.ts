@@ -34,8 +34,6 @@ export const useDuoxuanBetResult = (reqMsg: Ref<DuoxuanBetReqMsg | undefined>) =
         isSameSlip(reqOrder.slips[0], rspOrder.slips[0]),
       )
 
-      console.log('reqOrder.slips', reqOrder.slips)
-      console.log('order?.slips', order?.slips)
       if (!order)
         // 等待回應
         return {

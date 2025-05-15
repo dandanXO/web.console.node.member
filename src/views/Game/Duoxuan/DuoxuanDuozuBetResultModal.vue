@@ -69,7 +69,7 @@ defineExpose({ showModal, close, addRspData })
     </template>
 
     <!-- 下注內容 -->
-    <div class="flex flex-col gap-[10px] py-[15px]">
+    <div class="flex flex-col py-[15px]">
       <div class="mb-[5px] font-bold text-txt-card-tit">
         {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }} -
         {{ $t('duoxuanBetDashboard.duozuBet') }}
@@ -77,38 +77,40 @@ defineExpose({ showModal, close, addRspData })
 
       <div class="flex flex-col">
         <div
-          class="px-[5px] py-[5px] text-[15px] font-medium text-bw-800"
+          class="flex h-[32px] items-center px-[5px] text-[15px] font-medium text-bw-800"
           v-for="(order, orderIdx) in resultOrders"
           :key="orderIdx"
         >
-          <template v-if="order.status === BetResultOrderStatus.success">
-            <span class="font-arial font-bold text-wave-blue">
+          <div v-if="order.status === BetResultOrderStatus.success">
+            <span class="font-arial font-bold leading-[18px] text-wave-blue">
               {{ order?.set?.join(',') }}
             </span>
             <span class="mx-[5px] text-txt-card-base"> @ </span>
             <span class="mr-[20px] font-normal text-wave-red">2.19</span>
             <span class="font-bold text-txt-card-base">${{ order.totalAmount }}</span>
-          </template>
+          </div>
 
-          <template v-else-if="order.status === BetResultOrderStatus.error">
+          <div v-else-if="order.status === BetResultOrderStatus.error">
             <span class="text-txt-card-base">
               {{ $t(`errorCode.${getErrorMessageKey(order.errorCode)}`) }}
             </span>
-          </template>
+          </div>
 
-          <template v-else>
-            <span class="font-arial font-bold text-wave-blue">
+          <div v-else>
+            <span class="font-arial font-bold leading-[18px] text-wave-blue">
               {{ order?.set?.join(',') }}
             </span>
             <span class="mx-[5px] text-txt-card-base"> @ </span>
             <span class="mr-[20px] font-normal text-wave-red">2.19</span>
-            <span class="font-bold text-txt-card-base">${{ order.totalAmount }}</span>
+            <span v-show="order.totalAmount" class="font-bold text-txt-card-base"
+              >${{ order.totalAmount }}</span
+            >
             <span>[</span>
             <span class="mx-1 text-txt-attention">
               {{ $t(`shuangmianDashboard.waitingForResponse`) }}......
             </span>
             <span>]</span>
-          </template>
+          </div>
         </div>
       </div>
     </div>

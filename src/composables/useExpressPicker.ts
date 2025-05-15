@@ -6,7 +6,7 @@ import {
   useDuoxuanPlayStore,
 } from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
-import { qiuseSets, zodiacSets, DUOXUAN_DUOZU_CORRECT_NUMS } from '@/utils/constants'
+import { qiuseSets, zodiacSets, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
 export const useExpressPicker = () => {
@@ -184,8 +184,8 @@ export const useExpressPicker = () => {
   const duoxuanDuozuQuickSelect = (arr: number[]) => {
     duoxuanPlayStore.addDuoxuanDuozuNumberSet(arr)
 
-    const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[duoxuanPlayStore.currentDuoxuanId]
-    if (arr.length === duozuSetsNum) {
+    const duozuSetNum = DUOXUAN_DUOZU_NUMS[duoxuanPlayStore.currentDuoxuanId]
+    if (arr.length === duozuSetNum) {
       duoxuanPlayStore.currentDuozuNumberSetIndex++
       duoxuanPlayStore.duozuSelectedSets.push([])
     }

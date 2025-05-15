@@ -8,20 +8,19 @@ import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
-import DuoxuanFuxuanNumberPickers from './DuoxuanFuxuanNumberPickers.vue'
-import DuoxuanDuozuNumberPickers from './DuoxuanDuozuNumberPickers.vue'
+import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
+
 const { t } = useI18n()
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
-const { resetNumberPickers } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
 const handleClearNumberPickers = () => {
-  resetNumberPickers()
+  selfPlayStore.resetNumberPickers()
 }
 
 // TODO: refactor tabs component
@@ -35,8 +34,14 @@ watch(tabIndex, () => {
   selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
 })
 
+watch(
+  () => playStore.currentMainPlayId,
+  () => {
+    tabIndex.value = 0
+  },
+)
 onBeforeUnmount(() => {
-  resetNumberPickers()
+  selfPlayStore.resetNumberPickers()
 })
 </script>
 <template>
@@ -86,8 +91,7 @@ onBeforeUnmount(() => {
 
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->
-          <DuoxuanFuxuanNumberPickers v-if="selfPlayStore.isDuoxuanFuxuan" />
-          <DuoxuanDuozuNumberPickers v-else-if="selfPlayStore.isDuoxuanDuozu" />
+          <DuoxuanNumberPickers />
         </div>
 
         <!-- Buttons -->

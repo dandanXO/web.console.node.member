@@ -240,7 +240,7 @@ export const DUOXUAN_MAX_NUMS: Record<DuoxuanPlayType, number> = {
   ['DUOXUANBUZHONG12']: 14, // 不確定
 }
 
-export const DUOXUAN_DUOZU_CORRECT_NUMS: Record<DuoxuanPlayType, number> = {
+export const DUOXUAN_DUOZU_NUMS: Record<DuoxuanPlayType, number> = {
   ['DUOXUANZHONG05']: 5,
   ['DUOXUANZHONG06']: 6,
   ['DUOXUANZHONG07']: 7,

@@ -7,10 +7,10 @@ import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { useSocketStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { DUOXUAN_DUOZU_CORRECT_NUMS } from '@/utils/constants'
+import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
 import DuoxuanDuozuBetResultModal from './DuoxuanDuozuBetResultModal.vue'
-import DuoxuanDuozuBetAmountInput from './DuoxuanDuozuBetAmountInput.vue'
+import DuoxuanBetAmountInput from './DuoxuanBetAmountInput.vue'
 
 const betResultModalRef = ref<InstanceType<typeof DuoxuanDuozuBetResultModal> | null>(null)
 
@@ -26,10 +26,10 @@ const betReqMsg = ref<DuoxuanBetReqMsg>()
 const showConfirmLoading = ref(false)
 
 const displayingDuozuSets = computed(() => {
-  const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[selfPlayStore.currentDuoxuanId]
+  const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
 
   return selfPlayStore.duozuSelectedSets
-    .filter((sets) => sets.length === duozuSetsNum)
+    .filter((sets) => sets.length === duozuSetNum)
     .map((sets) => sets.sort((a, b) => Number(a) - Number(b)))
 })
 
@@ -135,10 +135,10 @@ onMounted(() => {
     <div
       class="flex flex-col items-center justify-center gap-[15px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
-      <DuoxuanDuozuBetAmountInput />
+      <DuoxuanBetAmountInput />
 
       <BetActions
-        @clearAll="selfPlayStore.clearDuozuSelectedNumbers()"
+        @clearAll="selfPlayStore.resetNumberPickers()"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"

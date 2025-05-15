@@ -9,7 +9,7 @@ import {
   type DuoxuanBuzhongPlayType,
 } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_CORRECT_NUMS } from '@/utils/constants'
+import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
@@ -41,12 +41,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     }
 
     currentDuozuNumberSetIndex.value = Math.max(currentDuozuNumberSetIndex.value - 1, 0)
-  }
-
-  const clearDuozuSelectedNumbers = () => {
-    duozuSelectedSets.value = [[]]
-    currentDuozuNumberSetIndex.value = 0
-    betStore.clearDuoxuanBetsMap()
   }
 
   const getCurrentDuozuNumberSet = () => {
@@ -160,14 +154,17 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const updateDuoxuanPlayId = (id: DuoxuanBuzhongPlayType) => {
     currentDuoxuanId.value = id
     resetNumberPickers()
-    clearDuozuSelectedNumbers()
   }
 
   const resetNumberPickers = ({ isMobile = false } = {}) => {
+    /* 重置複選 */
     gameStore.clearSelectedNumbers()
     gameStore.clearAllPillarsNumbers()
     isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
     betStore.clearDuoxuanBetsMap()
+    /* 重置多組 */
+    duozuSelectedSets.value = [[]]
+    currentDuozuNumberSetIndex.value = 0
   }
 
   watch(
@@ -203,7 +200,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     currentDuozuNumberSetIndex,
     toggleDuozuSelectedNumber,
     removeDuozuNumberSetByIndex,
-    clearDuozuSelectedNumbers,
     getCurrentDuozuNumberSet,
     addDuoxuanDuozuNumberSet,
   }
