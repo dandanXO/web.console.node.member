@@ -56,7 +56,7 @@ const countDownTime = computed(() => {
     </div>
     <div
       v-if="countDownTime > 0"
-      class="flex flex-1 items-center gap-[5px] px-2 py-0.5 text-[14px] text-white"
+      class="flex flex-1 items-center gap-[2px] px-2 py-0.5 text-[14px] text-white"
     >
       {{ isSpanOpened ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
       <VueCountdown
@@ -69,11 +69,11 @@ const countDownTime = computed(() => {
         }}
       </VueCountdown>
     </div>
-    <div tabindex="0" class="flex cursor-pointer items-center gap-[5px] font-medium text-white">
+    <div tabindex="0" class="flex cursor-pointer items-center gap-[2px] font-medium text-white">
       <img src="@/assets/images/topbar-dollar-icon.svg" />
-      <span class="font-normal">{{ userBalance }}</span>
+      <span class="font-bold">{{ userBalance }}</span>
     </div>
-    <div class="ml-2 flex h-[14px] w-[14px] items-center justify-center rounded-full bg-[#FFD156]">
+    <div class="ml-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#FFD156]">
       <img src="@/assets/images/mobile/arrow-close.svg" :class="{ 'rotate-180': isDetailOpen }" />
     </div>
   </div>
