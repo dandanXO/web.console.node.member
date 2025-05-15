@@ -69,7 +69,8 @@ export const ErrorMessages: { [key: string]: string } = {
   '700': 'WALLET_FAILED', // 用戶錢包異常
   '701': 'WALLET_FAILED_REASON_NOT_EXIST', // 用戶錢包異常：不存在
   '702': 'WALLET_FAILED_REASON_BALANCE_NOT_ENOUGH', // 用戶錢包異常：餘額不足
-  '703': 'WALLET_FAILED_REASON_NOT_MATCHED_CATEGORY', // 用戶錢包異常：類型不符
+  '703': 'WALLET_FAILED_REASON_NOT_MATCHED_CATEGORY', // 用戶錢包異常：類別不符
+  '704': 'WALLET_FAILED_REASON_DATA_AMOUNT_OVER_DATA_AMOUNT_OF_PARENT', // 用戶錢包異常：額度超過上層
 
   '800': 'USER_FAILED', // 用戶相關異常
   '801': 'USER_FAILED_REASON_UNKNOWN', // 用戶相關異常：不明原因
