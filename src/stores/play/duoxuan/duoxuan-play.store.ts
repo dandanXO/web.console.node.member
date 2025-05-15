@@ -22,12 +22,11 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const currentDuozuNumberSetIndex = ref(0)
 
   const toggleDuozuSelectedNumber = (number: number) => {
-    const currentSet = duozuSelectedSets.value[currentDuozuNumberSetIndex.value]
-    const hasNumber = currentSet.includes(number)
+    const hasNumber = getCurrentDuozuNumberSet().includes(number)
     if (hasNumber) {
-      duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = currentSet.filter(
-        (num) => num !== number,
-      )
+      duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = duozuSelectedSets.value[
+        currentDuozuNumberSetIndex.value
+      ].filter((num) => num !== number)
     } else {
       duozuSelectedSets.value[currentDuozuNumberSetIndex.value].push(number)
     }

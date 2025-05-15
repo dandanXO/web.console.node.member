@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useAuthStore, useGameStore, useDuoxuanPlayStore } from '@/stores'
-import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
+import { useAuthStore, useDuoxuanPlayStore } from '@/stores'
+import { qiuseSets, DUOXUAN_DUOZU_CORRECT_NUMS } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 
-import MobileNumberPicker from '../MobileNumberPicker.vue'
+import MobileNumberPicker from '../../MobileNumberPicker.vue'
 
 interface Props {
   number: number
@@ -15,20 +15,13 @@ const props = defineProps<Props>()
 
 const selfPlayStore = useDuoxuanPlayStore()
 const authStore = useAuthStore()
-const gameStore = useGameStore()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 const rateChange = computed(() => selfPlayStore.getNumberRateChange(paddedNumber.value))
 const displayRate = computed(() => selfPlayStore.getNumberDisplayRate(paddedNumber.value))
 const isDisabled = computed(() => selfPlayStore.isNumberDisabled(paddedNumber.value))
 
-const isSelected = computed<boolean>(() => {
-  if (selfPlayStore.isDuoxuanDuozu) {
-    return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
-  } else {
-    return gameStore.selectedNumbersSet.has(props.number)
-  }
-})
+const isSelected = computed(() => selfPlayStore.getCurrentDuozuNumberSet().includes(props.number))
 
 // TODO:
 const isLocked = computed<boolean>(() => {
@@ -80,15 +73,10 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  if (selfPlayStore.isDuoxuanDuozu) {
-    gameStore.togglePillarNumber(idx)
-  } else {
-    const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
-    const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
-    const hasNumber = gameStore.selectedNumbersSet.has(idx)
-    if (reachLimit && !hasNumber) return
-
-    gameStore.toggleSelectedNumber(idx)
+  const duozuSetsNum = DUOXUAN_DUOZU_CORRECT_NUMS[selfPlayStore.currentDuoxuanId]
+  const currentSet = selfPlayStore.getCurrentDuozuNumberSet()
+  if (currentSet.length < duozuSetsNum) {
+    selfPlayStore.toggleDuozuSelectedNumber(idx)
   }
 }
 </script>

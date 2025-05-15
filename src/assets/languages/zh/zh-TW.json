@@ -507,7 +507,8 @@
     "DUOXUANZHONG09": "九中一",
     "DUOXUANZHONG10": "十中一",
     "DUOXUANZHONG11": "十一中一",
-    "DUOXUANZHONG12": "十二中一"
+    "DUOXUANZHONG12": "十二中一",
+    "zu": "組{count}"
   },
   "tiandipengBetCountTypeBrief": {
     "TIANDIPENG2": "天二",

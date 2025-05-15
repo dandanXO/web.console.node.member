@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, ref } from 'vue'
+import { computed, h, onMounted, ref, watch } from 'vue'
 
 import {
   ErrorCode,
@@ -18,7 +18,6 @@ import {
   useSocketStore,
 } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
-import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -28,7 +27,7 @@ import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileDuoxuanBetResultModal from '../MobileDuoxuanBetResultModal.vue'
 import MobileDuoxuanBetInput from '../MobileDuoxuanBetInput.vue'
 import MobileDuoxuanDuozuNumberPickers from './MobileDuoxuanDuozuNumberPickers.vue'
-
+import MobileDuoxuanPillarPickerList from '../MobileDuoxuanPillarPickerList.vue'
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const toast = useToast()
@@ -53,6 +52,8 @@ const focusedBetType = ref<DuoxuanBuzhongPlayType>()
 const betReqMsg = ref<DuoxuanBetReqMsg>()
 
 const showConfirmLoading = ref(false)
+
+const currentPillarIndex = ref<number | null>(null)
 
 const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [selfPlayStore.currentDuoxuanId])
 
@@ -171,6 +172,16 @@ const bindEvents = () => {
   })
 }
 
+watch(
+  () => playStore.currentDetailPlayId,
+  () => {
+    if (selfPlayStore.isDuoxuanDuozu) {
+      currentPillarIndex.value = null
+    }
+  },
+  { immediate: true },
+)
+
 onMounted(() => {
   bindEvents()
   gameStore.resetNumberPickers({ isMobile: true })
@@ -179,25 +190,16 @@ onMounted(() => {
 
 <template>
   <div class="pb-24">
-    <MobileDuoxuanDuozuNumberPickers />
+    <MobileDuoxuanDuozuNumberPickers v-if="currentPillarIndex !== null" />
+    <MobileDuoxuanPillarPickerList v-else v-model:current-pillar-index="currentPillarIndex" />
   </div>
 
   <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
-    :number-count="gameStore.selectedNumbersSet.size"
+    :open="betBottomSheetOpen && !!selfPlayStore.getCurrentDuozuNumberSet().length"
+    :number-count="selfPlayStore.getCurrentDuozuNumberSet().length"
     @confirm="openBetBottomModal()"
     @clear="gameStore.resetNumberPickers()"
-  >
-    <template #prepend-show>
-      <div class="bg-[#494949] p-1.5 text-center font-[Arial] text-[13px] font-bold text-white">
-        {{ $t('duoxuanBetDashboard.onceMaxSelection') }}
-        <span class="mx-1 text-main-400">{{
-          DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
-        }}</span>
-        {{ $t('duoxuanBetDashboard.ofNumbers') }}
-      </div>
-    </template>
-  </MobileBetBottomSheet>
+  />
 
   <MobileBetBottomModal
     :amount="amount"
