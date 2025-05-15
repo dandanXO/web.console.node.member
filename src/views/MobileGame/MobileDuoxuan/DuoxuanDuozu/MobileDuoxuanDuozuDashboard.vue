@@ -26,7 +26,7 @@ import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileDuoxuanBetResultModal from '../MobileDuoxuanBetResultModal.vue'
 import MobileDuoxuanBetInput from '../MobileDuoxuanBetInput.vue'
-import MobileDuoxuanDuozuNumberPickers from './MobileDuoxuanDuozuNumberPickers.vue'
+import MobileDuoxuanNumberPickers from '../MobileDuoxuanNumberPickers.vue'
 import MobileDuoxuanPillarPickerList from '../MobileDuoxuanPillarPickerList.vue'
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
@@ -190,7 +190,7 @@ onMounted(() => {
 
 <template>
   <div class="pb-24">
-    <MobileDuoxuanDuozuNumberPickers v-if="currentPillarIndex !== null" />
+    <MobileDuoxuanNumberPickers v-if="currentPillarIndex !== null" />
     <MobileDuoxuanPillarPickerList v-else v-model:current-pillar-index="currentPillarIndex" />
   </div>
 
