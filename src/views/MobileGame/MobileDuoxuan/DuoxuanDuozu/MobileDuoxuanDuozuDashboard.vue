@@ -17,17 +17,18 @@ import {
   usePlayStore,
   useSocketStore,
 } from '@/stores'
-import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
+import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
-import MobileDuoxuanBetResultModal from '../MobileDuoxuanBetResultModal.vue'
-import MobileDuoxuanBetInput from '../MobileDuoxuanBetInput.vue'
 import MobileDuoxuanNumberPickers from '../MobileDuoxuanNumberPickers.vue'
 import MobileDuoxuanPillarPickerList from '../MobileDuoxuanPillarPickerList.vue'
+import MobileDuoxuanDuozuBetInputs from './MobileDuoxuanDuozuBetInputs.vue'
+import MobileDuoxuanDuozuBetResultModal from './MobileDuoxuanDuozuBetResultModal.vue'
+
 const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const toast = useToast()
@@ -41,27 +42,22 @@ const betStore = useBetStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
-const betResultModalRef = ref<InstanceType<typeof MobileDuoxuanBetResultModal>>()
+const betResultModalRef = ref<InstanceType<typeof MobileDuoxuanDuozuBetResultModal>>()
 
 const betBottomSheetOpen = ref(true)
 
 const betBottomModalOpen = ref(false)
 
-const focusedBetType = ref<DuoxuanBuzhongPlayType>()
+const focusedBetType = ref<DuoxuanBuzhongPlayType>(selfPlayStore.currentDuoxuanId)
 
 const betReqMsg = ref<DuoxuanBetReqMsg>()
 
 const showConfirmLoading = ref(false)
 
-const currentPillarIndex = ref<number | null>(null)
-
 const displayPillarList = ref<boolean>(false)
 
-const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [selfPlayStore.currentDuoxuanId])
-
 const focusedValue = computed(() => {
-  if (focusedBetType.value === undefined) return ''
-  return betStore.duoxuanBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.duoxuanBetsMap.get(selfPlayStore.currentDuoxuanId)?.toString() || ''
 })
 
 const amount = computed(() => {
@@ -70,33 +66,25 @@ const amount = computed(() => {
   return new BigNumber(amount).times(pengCount).toString()
 })
 
-const focusBetType = (betType?: DuoxuanBuzhongPlayType) => {
-  focusedBetType.value = betType
+const totalPickedNumbers = computed(() => {
+  return selfPlayStore.duozuSelectedSets.reduce((acc, curr) => acc.concat(curr), []).length
+})
+
+const focusBetType = () => {
+  focusedBetType.value = selfPlayStore.currentDuoxuanId
 }
 
 const handleBetNumpadUpdate = (value: string) => {
-  if (focusedBetType.value !== undefined) {
-    betStore.updateDuoxuanBetsMap({
-      play: focusedBetType.value,
-      amount: Number(value),
-    })
-  } else {
-    const isDisabled = !selfPlayStore.duoxuanBetCount
-    if (isDisabled) return
-
-    activeBetTypes.value.forEach((betType) =>
-      betStore.updateDuoxuanBetsMap({
-        play: betType,
-        amount: Number(value),
-      }),
-    )
-  }
+  betStore.updateDuoxuanBetsMap({
+    play: selfPlayStore.currentDuoxuanId,
+    amount: Number(value),
+  })
 }
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
   if (!selfPlayStore.duoxuanBetCount) return
-  focusBetType(activeBetTypes.value[0])
+  focusBetType()
 }
 
 const clearBetBottomModal = () => {
@@ -175,7 +163,21 @@ const bindEvents = () => {
 }
 
 const handleOpenPillarList = () => {
+  /* 如果是顯示組碼列表, 則打開下注Modal */
+  if (displayPillarList.value) {
+    openBetBottomModal()
+    return
+  }
+
+  if (
+    selfPlayStore.getCurrentDuozuNumberSet().length !==
+    DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
+  ) {
+    return
+  }
   displayPillarList.value = true
+  selfPlayStore.currentDuozuNumberSetIndex += 1
+  selfPlayStore.duozuSelectedSets.push([])
 }
 
 watch(
@@ -188,12 +190,9 @@ watch(
   { immediate: true },
 )
 
-watch(
-  () => currentPillarIndex.value,
-  () => {
-    displayPillarList.value = false
-  },
-)
+const onPillarPicked = () => {
+  displayPillarList.value = false
+}
 
 onMounted(() => {
   bindEvents()
@@ -204,12 +203,12 @@ onMounted(() => {
 <template>
   <div class="pb-24">
     <MobileDuoxuanNumberPickers v-if="!displayPillarList" />
-    <MobileDuoxuanPillarPickerList v-else v-model:current-pillar-index="currentPillarIndex" />
+    <MobileDuoxuanPillarPickerList v-else @pillar-picked="onPillarPicked" />
   </div>
 
   <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!selfPlayStore.getCurrentDuozuNumberSet().length"
-    :number-count="selfPlayStore.getCurrentDuozuNumberSet().length"
+    :open="betBottomSheetOpen"
+    :number-count="totalPickedNumbers"
     @confirm="handleOpenPillarList()"
     @clear="gameStore.resetNumberPickers()"
   />
@@ -217,7 +216,7 @@ onMounted(() => {
   <MobileBetBottomModal
     :amount="amount"
     :open="betBottomModalOpen"
-    :count="activeBetTypes.length"
+    :count="selfPlayStore.displayingDuozuSets.length"
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"
@@ -228,38 +227,15 @@ onMounted(() => {
       {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
     </template>
 
-    <template #bet-number-list>
-      <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
-        <div
-          v-for="(number, index) in gameStore.sortedSelectedNumbers"
-          :key="number"
-          class="font-arial text-[16px] font-bold text-[#FFEC87]"
-        >
-          <span>{{ padLeadingZero(number, 2) }}</span>
-          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
-        </div>
-      </div>
-    </template>
-
     <template #bet-input-list>
-      <div class="grid gap-2.5 p-2.5">
-        <MobileDuoxuanBetInput
-          :bet-type="betType"
-          :focused="focusedBetType === betType"
-          :class="{ 'border-b border-[#ECECEC]': idx < activeBetTypes.length - 1 }"
-          @input-focus="focusBetType(betType)"
-          @input-click="focusBetType(betType)"
-          v-for="(betType, idx) in activeBetTypes"
-          :key="betType"
-        />
-      </div>
+      <MobileDuoxuanDuozuBetInputs />
     </template>
 
     <template #bet-numpad>
       <MobileBetNumpad
         ref="numpadRef"
         :external-value="focusedValue"
-        :focused="focusedBetType === undefined"
+        :focused="focusedBetType === selfPlayStore.currentDuoxuanId"
         @update="handleBetNumpadUpdate"
         @input-focus="focusBetType()"
         @input-click="focusBetType()"
@@ -267,7 +243,7 @@ onMounted(() => {
     </template>
   </MobileBetBottomModal>
 
-  <MobileDuoxuanBetResultModal
+  <MobileDuoxuanDuozuBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
     :show-confirm-loading="showConfirmLoading"
@@ -287,5 +263,5 @@ onMounted(() => {
       -
       {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}
     </template>
-  </MobileDuoxuanBetResultModal>
+  </MobileDuoxuanDuozuBetResultModal>
 </template>

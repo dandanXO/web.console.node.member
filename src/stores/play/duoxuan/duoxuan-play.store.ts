@@ -9,7 +9,7 @@ import {
   type DuoxuanBuzhongPlayType,
 } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
+import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
@@ -49,6 +49,14 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const addDuoxuanDuozuNumberSet = (numbers: number[]) => {
     duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = [...numbers]
   }
+
+  const displayingDuozuSets = computed(() => {
+    const duozuSetNum = DUOXUAN_DUOZU_NUMS[currentDuoxuanId.value]
+
+    return duozuSelectedSets.value
+      .filter((sets) => sets.length === duozuSetNum)
+      .map((sets) => sets.sort((a, b) => Number(a) - Number(b)))
+  })
 
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
 
@@ -201,5 +209,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     removeDuozuNumberSetByIndex,
     getCurrentDuozuNumberSet,
     addDuoxuanDuozuNumberSet,
+    displayingDuozuSets,
   }
 })
