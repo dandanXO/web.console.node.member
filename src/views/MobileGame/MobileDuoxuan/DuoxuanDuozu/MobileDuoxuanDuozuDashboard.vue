@@ -55,6 +55,8 @@ const showConfirmLoading = ref(false)
 
 const currentPillarIndex = ref<number | null>(null)
 
+const displayPillarList = ref<boolean>(false)
+
 const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [selfPlayStore.currentDuoxuanId])
 
 const focusedValue = computed(() => {
@@ -172,14 +174,25 @@ const bindEvents = () => {
   })
 }
 
+const handleOpenPillarList = () => {
+  displayPillarList.value = true
+}
+
 watch(
   () => playStore.currentDetailPlayId,
   () => {
     if (selfPlayStore.isDuoxuanDuozu) {
-      currentPillarIndex.value = null
+      displayPillarList.value = true
     }
   },
   { immediate: true },
+)
+
+watch(
+  () => currentPillarIndex.value,
+  () => {
+    displayPillarList.value = false
+  },
 )
 
 onMounted(() => {
@@ -190,14 +203,14 @@ onMounted(() => {
 
 <template>
   <div class="pb-24">
-    <MobileDuoxuanNumberPickers v-if="currentPillarIndex !== null" />
+    <MobileDuoxuanNumberPickers v-if="!displayPillarList" />
     <MobileDuoxuanPillarPickerList v-else v-model:current-pillar-index="currentPillarIndex" />
   </div>
 
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!selfPlayStore.getCurrentDuozuNumberSet().length"
     :number-count="selfPlayStore.getCurrentDuozuNumberSet().length"
-    @confirm="openBetBottomModal()"
+    @confirm="handleOpenPillarList()"
     @clear="gameStore.resetNumberPickers()"
   />
 

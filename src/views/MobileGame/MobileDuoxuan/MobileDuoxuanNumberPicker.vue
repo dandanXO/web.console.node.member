@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 import { useAuthStore, useGameStore, useDuoxuanPlayStore } from '@/stores'
-import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
+import { qiuseSets, DUOXUAN_MAX_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 
 import MobileNumberPicker from '../MobileNumberPicker.vue'
@@ -24,7 +24,7 @@ const isDisabled = computed(() => selfPlayStore.isNumberDisabled(paddedNumber.va
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isDuoxuanDuozu) {
-    return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
+    return selfPlayStore.getCurrentDuozuNumberSet().includes(props.number)
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
   }
@@ -79,16 +79,28 @@ const rateClass = computed(() => {
   return [rateColorClass.value, { '!bg-txt-attention-disable ': isDisabled.value }]
 })
 
-const handleToggleNumber = (idx: number) => {
-  if (selfPlayStore.isDuoxuanDuozu) {
-    gameStore.togglePillarNumber(idx)
-  } else {
-    const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
-    const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
-    const hasNumber = gameStore.selectedNumbersSet.has(idx)
-    if (reachLimit && !hasNumber) return
+const handleToggleFuxuanNumber = (number: number) => {
+  const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
+  const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
+  const hasNumber = gameStore.selectedNumbersSet.has(number)
+  if (reachLimit && !hasNumber) return
 
-    gameStore.toggleSelectedNumber(idx)
+  gameStore.toggleSelectedNumber(number)
+}
+
+const handleToggleDuozuNumber = (number: number) => {
+  const currentSet = selfPlayStore.getCurrentDuozuNumberSet()
+  const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
+  if (currentSet.length < duozuSetNum) {
+    selfPlayStore.toggleDuozuSelectedNumber(number)
+  }
+}
+
+const handleToggleNumber = (number: number) => {
+  if (selfPlayStore.isDuoxuanFuxuan) {
+    handleToggleFuxuanNumber(number)
+  } else if (selfPlayStore.isDuoxuanDuozu) {
+    handleToggleDuozuNumber(number)
   }
 }
 </script>
