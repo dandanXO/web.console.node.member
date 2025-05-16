@@ -8,6 +8,7 @@ import { useSocketStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
+import { padLeadingZero } from '@/utils/numbers'
 import BetActions from '@/components/BetActions'
 import DuoxuanDuozuBetResultModal from './DuoxuanDuozuBetResultModal.vue'
 import DuoxuanBetAmountInput from './DuoxuanBetAmountInput.vue'
@@ -94,16 +95,18 @@ onMounted(() => {
     </div>
 
     <!-- Inputs -->
-    <div class="flex-1 overflow-y-auto border-b bg-white text-lg text-wave-blue">
+    <div class="max-h-[470px] flex-1 overflow-y-auto border-b bg-white text-lg text-wave-blue">
       <div class="flex flex-col flex-wrap">
         <div
           v-for="(sets, index) in displayingDuozuSets"
           :key="index"
-          class="flex h-[57px] items-center justify-between border-b border-[#ececec] px-2.5"
+          class="flex min-h-[57px] items-center justify-between border-b border-[#ececec] px-2.5"
         >
-          <div class="flex flex-col justify-center gap-[5px] py-[5px] text-[15px]">
-            <div class="flex h-[18px] items-center font-noto-sans-tc font-bold text-wave-blue">
-              {{ sets.join(',') }}
+          <div class="flex flex-col justify-center gap-[5px] py-[8px] text-[15px]">
+            <div
+              class="block min-h-[18px] w-[185px] break-words font-noto-sans-tc font-bold leading-normal text-wave-blue"
+            >
+              {{ sets.map((set) => padLeadingZero(set, 2)).join(', ') }}
             </div>
             <div class="flex h-[18px] items-center">
               <span class="mr-[5px] text-txt-base">@</span>
