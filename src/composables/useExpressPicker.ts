@@ -1,6 +1,12 @@
-import { useGameStore, usePlayStore, useTiandipengPlayStore, useXingpengPlayStore } from '@/stores'
+import {
+  useGameStore,
+  usePlayStore,
+  useTiandipengPlayStore,
+  useXingpengPlayStore,
+  useDuoxuanPlayStore,
+} from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
-import { qiuseSets, zodiacSets } from '@/utils/constants'
+import { qiuseSets, zodiacSets, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
 export const useExpressPicker = () => {
@@ -8,7 +14,7 @@ export const useExpressPicker = () => {
   const playStore = usePlayStore()
   const xingpengPlayStore = useXingpengPlayStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
-
+  const duoxuanPlayStore = useDuoxuanPlayStore()
   const getNumbersByLine = (digit: number) => {
     // digit = 0 => arr = [00, 11, 22, ..., 77, 88, 99]
     // digit = 1 => arr = [01, 12, 23, ..., 78, 89, 90]
@@ -175,6 +181,16 @@ export const useExpressPicker = () => {
     }
   }
 
+  const duoxuanDuozuQuickSelect = (arr: number[]) => {
+    duoxuanPlayStore.addDuoxuanDuozuNumberSet(arr)
+
+    const duozuSetNum = DUOXUAN_DUOZU_NUMS[duoxuanPlayStore.currentDuoxuanId]
+    if (arr.length === duozuSetNum) {
+      duoxuanPlayStore.currentDuozuNumberSetIndex++
+      duoxuanPlayStore.duozuSelectedSets.push([])
+    }
+  }
+
   const commonQuickSelect = (arr: number[]) => {
     if (gameStore.isSameSelectedNumbers(arr)) {
       gameStore.clearSelectedNumbers()
@@ -194,6 +210,8 @@ export const useExpressPicker = () => {
       zhupengLikeQuickSelect(arr)
     } else if (playStore.currentMainPlayId === 'TAIHAO') {
       taihaoQuickSelect(arr)
+    } else if (duoxuanPlayStore.isDuoxuanDuozu) {
+      duoxuanDuozuQuickSelect(arr)
     } else {
       commonQuickSelect(arr)
     }

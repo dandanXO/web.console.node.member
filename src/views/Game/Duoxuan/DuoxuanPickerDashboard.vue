@@ -3,13 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
-import {
-  useAuthStore,
-  useBetStore,
-  useDuoxuanPlayStore,
-  useGameStore,
-  usePlayStore,
-} from '@/stores'
+import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
 import { duoxuanBuzhongPlays } from '@/utils/constants'
 import NumberPickerTabs from '@/components/NumberPickerTabs'
 import BetActions from '@/components/BetActions/'
@@ -20,19 +14,13 @@ const { t } = useI18n()
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
 const authStore = useAuthStore()
-const betStore = useBetStore()
 const gameStore = useGameStore()
-const { resetNumberPickers } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
 const handleClearNumberPickers = () => {
-  resetNumberPickers()
-}
-
-const handleTestConfirmBet = () => {
-  betStore.postBetsToWs({ isTest: true })
+  selfPlayStore.resetNumberPickers()
 }
 
 // TODO: refactor tabs component
@@ -46,8 +34,14 @@ watch(tabIndex, () => {
   selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
 })
 
+watch(
+  () => playStore.currentMainPlayId,
+  () => {
+    tabIndex.value = 0
+  },
+)
 onBeforeUnmount(() => {
-  resetNumberPickers()
+  selfPlayStore.resetNumberPickers()
 })
 </script>
 <template>
@@ -102,7 +96,7 @@ onBeforeUnmount(() => {
 
         <!-- Buttons -->
         <div class="flex justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
-          <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+          <BetActions @clearAll="handleClearNumberPickers" hidePlaceBet />
         </div>
       </div>
     </div>

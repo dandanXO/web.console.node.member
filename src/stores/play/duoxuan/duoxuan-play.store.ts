@@ -18,6 +18,39 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const playStore = usePlayStore()
   const betStore = useBetStore()
 
+  const duozuSelectedSets = ref<number[][]>([[]])
+  const currentDuozuNumberSetIndex = ref(0)
+
+  const toggleDuozuSelectedNumber = (number: number) => {
+    const currentSet = duozuSelectedSets.value[currentDuozuNumberSetIndex.value]
+    const hasNumber = currentSet.includes(number)
+    if (hasNumber) {
+      duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = currentSet.filter(
+        (num) => num !== number,
+      )
+    } else {
+      duozuSelectedSets.value[currentDuozuNumberSetIndex.value].push(number)
+    }
+  }
+
+  const removeDuozuNumberSetByIndex = (index: number) => {
+    duozuSelectedSets.value.splice(index, 1)
+
+    if (duozuSelectedSets.value.length === 0) {
+      duozuSelectedSets.value = [[]]
+    }
+
+    currentDuozuNumberSetIndex.value = Math.max(currentDuozuNumberSetIndex.value - 1, 0)
+  }
+
+  const getCurrentDuozuNumberSet = () => {
+    return duozuSelectedSets.value[currentDuozuNumberSetIndex.value]
+  }
+
+  const addDuoxuanDuozuNumberSet = (numbers: number[]) => {
+    duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = [...numbers]
+  }
+
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
 
   const isDuoxuanFuxuan = computed(() =>
@@ -120,13 +153,18 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
 
   const updateDuoxuanPlayId = (id: DuoxuanBuzhongPlayType) => {
     currentDuoxuanId.value = id
+    resetNumberPickers()
   }
 
   const resetNumberPickers = ({ isMobile = false } = {}) => {
+    /* 重置複選 */
     gameStore.clearSelectedNumbers()
     gameStore.clearAllPillarsNumbers()
     isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
     betStore.clearDuoxuanBetsMap()
+    /* 重置多組 */
+    duozuSelectedSets.value = [[]]
+    currentDuozuNumberSetIndex.value = 0
   }
 
   watch(
@@ -158,5 +196,11 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     isNumberDisabled,
     updateDuoxuanPlayId,
     resetNumberPickers,
+    duozuSelectedSets,
+    currentDuozuNumberSetIndex,
+    toggleDuozuSelectedNumber,
+    removeDuozuNumberSetByIndex,
+    getCurrentDuozuNumberSet,
+    addDuoxuanDuozuNumberSet,
   }
 })

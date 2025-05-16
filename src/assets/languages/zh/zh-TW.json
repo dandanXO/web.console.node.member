@@ -520,13 +520,16 @@
   },
   "duoxuanBetDashboard": {
     "fuxuanBet": "複選投注",
+    "duozuBet": "多組投注",
     "onceMaxNumberSelection": "一次最多選擇{count}個號碼",
     "onceMaxSelection": "一次最多選擇",
     "ofNumbers": "個號碼",
     "ballCount": "球數",
     "ball": "球",
     "pengCount": "碰數",
-    "peng": "碰"
+    "peng": "碰",
+    "slipsCount": "筆數",
+    "bet": "注"
   },
   "modal": {
     "cancel": "取消",

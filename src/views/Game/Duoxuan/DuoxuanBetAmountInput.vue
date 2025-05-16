@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useGameStore, useAuthStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
+import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import ChipSelector from '../ChipSelector.vue'
 
 const selfPlayStore = useDuoxuanPlayStore()
@@ -20,9 +20,18 @@ const betAmount = computed(() => {
   return amount !== 0 ? amount : undefined
 })
 
-const isDisabled = computed(
-  () => gameStore.selectedNumbersSet.size < DUOXUAN_MIN_NUMS[selfPlayStore.currentDuoxuanId],
-)
+const isDisabled = computed(() => {
+  if (selfPlayStore.isDuoxuanFuxuan) {
+    return gameStore.selectedNumbersSet.size < DUOXUAN_MIN_NUMS[selfPlayStore.currentDuoxuanId]
+  }
+
+  if (selfPlayStore.isDuoxuanDuozu) {
+    const douzuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
+    return selfPlayStore.duozuSelectedSets.filter((set) => set.length === douzuSetNum).length === 0
+  }
+
+  return true
+})
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value

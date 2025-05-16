@@ -32,7 +32,13 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
 
   // WS 請求用的子玩法 ID（如星碰下有分為連碰or柱碰；若無子玩法之玩法，則同主玩法 ID）
   const currentDetailPlayId = computed<DetailPlayType>(() => {
-    if (currentMainPlayId.value === 'DUOXUANZHONG_FUXUAN') {
+    const duoxuanPlays = [
+      'DUOXUANZHONG_FUXUAN',
+      'DUOXUANBUZHONG_FUXUAN',
+      'DUOXUANZHONG_DUOZU',
+      'DUOXUANBUZHONG_DUOZU',
+    ]
+    if (duoxuanPlays.includes(currentMainPlayId.value)) {
       return duoxuanPlayStore.currentDuoxuanId
     }
     return currentMainPlayId.value
@@ -114,7 +120,6 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
     [isEventsBinded, currentDetailPlayId, () => gameStore.currentGameId],
     ([newEventBinded, newPlayId, newGameId]) => {
       if (!newEventBinded || !newPlayId || !newGameId) return
-
       getGameStepOfPlay({ gameId: newGameId, playId: newPlayId })
     },
   )

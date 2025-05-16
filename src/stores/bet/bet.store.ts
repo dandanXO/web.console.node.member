@@ -20,6 +20,7 @@ import {
   useSocketStore,
   useTiandipengPlayStore,
   useXingpengPlayStore,
+  useDuoxuanPlayStore,
 } from '@/stores'
 import {
   generateQuancheTemaZhengmaSlips,
@@ -33,6 +34,7 @@ import {
   generateXingpengOrders,
   generateTiandipengOrders,
   generateDuoxuanFuxuanOrders,
+  generateDuoxuanDuozuOrders,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -53,6 +55,7 @@ export const useBetStore = defineStore('bet', () => {
   const qiusePlayStore = useQiusePlayStore()
   const xingpengPlayStore = useXingpengPlayStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
+  const duoxuanPlayStore = useDuoxuanPlayStore()
 
   const isConfirmBetLoading = ref(false)
 
@@ -118,6 +121,8 @@ export const useBetStore = defineStore('bet', () => {
 
     let slips: Slip[] = []
     const orders: Order[] = []
+
+    console.log('playStore.currentDetailPlayId', playStore.currentDetailPlayId)
 
     switch (playStore.currentDetailPlayId) {
       case 'QUANCHE':
@@ -229,13 +234,27 @@ export const useBetStore = defineStore('bet', () => {
         break
       }
 
-      case 'DUOXUANBUZHONG': {
-        const duoxuanOrders = generateDuoxuanFuxuanOrders({
-          gameId: gameStore.currentGameId,
-          spanId: gameStore.currentSpanInfo!.id,
-          amountBetsMap: duoxuanBetsMap.value,
-          numbers: gameStore.sortedSelectedNumbers,
-        })
+      case 'DUOXUANBUZHONG05':
+      case 'DUOXUANBUZHONG06':
+      case 'DUOXUANBUZHONG07':
+      case 'DUOXUANBUZHONG08':
+      case 'DUOXUANBUZHONG09':
+      case 'DUOXUANBUZHONG10':
+      case 'DUOXUANBUZHONG11':
+      case 'DUOXUANBUZHONG12': {
+        const duoxuanOrders = duoxuanPlayStore.isDuoxuanDuozu
+          ? generateDuoxuanDuozuOrders({
+              gameId: gameStore.currentGameId,
+              spanId: gameStore.currentSpanInfo!.id,
+              amountBetsMap: duoxuanBetsMap.value,
+              numbers: duoxuanPlayStore.duozuSelectedSets,
+            })
+          : generateDuoxuanFuxuanOrders({
+              gameId: gameStore.currentGameId,
+              spanId: gameStore.currentSpanInfo!.id,
+              amountBetsMap: duoxuanBetsMap.value,
+              numbers: gameStore.sortedSelectedNumbers,
+            })
 
         orders.push(...duoxuanOrders)
 
