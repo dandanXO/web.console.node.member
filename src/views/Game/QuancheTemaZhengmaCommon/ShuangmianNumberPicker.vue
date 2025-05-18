@@ -60,6 +60,16 @@ const handleChipClick = (chip: number) => {
   const newUnits = new BigNumber(currentUnits || 0).plus(chip).toNumber()
   betStore.updateShuangmianBetsMap(props.symbol, newUnits)
 }
+
+const rateDisplayClasses = computed(() => {
+  const changeBn = selfPlayStore.getShuangmianChangeRate(props.symbol)
+
+  if (changeBn.isZero()) {
+    return 'text-wave-blue'
+  }
+
+  return changeBn.isPositive() ? 'text-wave-green' : 'text-wave-red'
+})
 </script>
 <template>
   <div
@@ -96,7 +106,10 @@ const handleChipClick = (chip: number) => {
       />
     </div>
 
-    <div class="flex items-center justify-center text-[16px] font-[700] text-txt-base">
+    <div
+      class="flex items-center justify-center text-[16px] font-[700] text-txt-base"
+      :class="`${rateDisplayClasses}`"
+    >
       {{ selfPlayStore.getShuangmianRateDisplay(symbol) }}
     </div>
   </div>

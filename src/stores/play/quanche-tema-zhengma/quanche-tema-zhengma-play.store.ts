@@ -130,6 +130,22 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
     return baseBn.plus(changeBn0).plus(changeBn1).toString()
   }
 
+  const getShuangmianChangeRate = (symbol: string): BigNumber => {
+    const rate = authStore.isOddsMode
+      ? getShuangmianRewardRateObj(symbol)
+      : getShuangmianRetainRateObj(symbol)
+
+    if (!rate) return new BigNumber(0)
+
+    const { change0, change1 } = rate
+
+    const changeBn0 = new BigNumber(change0)
+    const changeBn1 = new BigNumber(change1)
+    const changeBn = changeBn0.plus(changeBn1)
+
+    return changeBn
+  }
+
   const getShuangmianRate = (symbol: string) => {
     return authStore.isOddsMode
       ? calculateRate(getShuangmianRewardRateObj(symbol))
@@ -159,6 +175,7 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
     getShuangmianRewardRateObj,
     getShuangmianRetainRateObj,
     getShuangmianRateDisplay,
+    getShuangmianChangeRate,
     updateZhengmaBallIndex,
   }
 })
