@@ -9,7 +9,7 @@ import {
   type DuoxuanBuzhongPlayType,
 } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { DUOXUAN_MIN_NUMS } from '@/utils/constants'
+import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
@@ -22,12 +22,11 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const currentDuozuNumberSetIndex = ref(0)
 
   const toggleDuozuSelectedNumber = (number: number) => {
-    const currentSet = duozuSelectedSets.value[currentDuozuNumberSetIndex.value]
-    const hasNumber = currentSet.includes(number)
+    const hasNumber = getCurrentDuozuNumberSet().includes(number)
     if (hasNumber) {
-      duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = currentSet.filter(
-        (num) => num !== number,
-      )
+      duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = duozuSelectedSets.value[
+        currentDuozuNumberSetIndex.value
+      ].filter((num) => num !== number)
     } else {
       duozuSelectedSets.value[currentDuozuNumberSetIndex.value].push(number)
     }
@@ -50,6 +49,14 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const addDuoxuanDuozuNumberSet = (numbers: number[]) => {
     duozuSelectedSets.value[currentDuozuNumberSetIndex.value] = [...numbers]
   }
+
+  const displayingDuozuSets = computed(() => {
+    const duozuSetNum = DUOXUAN_DUOZU_NUMS[currentDuoxuanId.value]
+
+    return duozuSelectedSets.value
+      .filter((sets) => sets.length === duozuSetNum)
+      .map((sets) => sets.sort((a, b) => Number(a) - Number(b)))
+  })
 
   const currentDuoxuanId = ref<DuoxuanBuzhongPlayType>('DUOXUANBUZHONG05')
 
@@ -202,5 +209,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     removeDuozuNumberSetByIndex,
     getCurrentDuozuNumberSet,
     addDuoxuanDuozuNumberSet,
+    displayingDuozuSets,
   }
 })

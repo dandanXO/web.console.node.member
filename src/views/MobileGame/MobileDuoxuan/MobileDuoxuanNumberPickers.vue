@@ -2,7 +2,7 @@
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore } from '@/stores'
-import MobileDuoxuanNumberPicker from '../MobileDuoxuanNumberPicker.vue'
+import MobileDuoxuanNumberPicker from './MobileDuoxuanNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
