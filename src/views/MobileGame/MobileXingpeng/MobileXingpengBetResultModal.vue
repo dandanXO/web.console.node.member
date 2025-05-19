@@ -122,11 +122,12 @@ defineExpose({ showModal, addRspData, close })
           </span>
 
           <template v-if="order.status === BetResultOrderStatus.success">
-            <span>(每碰</span>
+            <span>({{ $t('xingpengBetDashboard.perPeng') }}</span>
             <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
-            <span>元 x</span>
+            <span>{{ $t('xingpengBetDashboard.yuan') }} x</span>
             <span class="px-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
-            <span>碰)=</span>
+            <span>{{ $t('xingpengBetDashboard.peng') }})</span>
+            <span>=</span>
             <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
           </template>
 
