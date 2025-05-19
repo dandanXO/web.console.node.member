@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useBetStore } from '@/stores'
 import type { XingpengBetCountType } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
@@ -8,8 +8,7 @@ import ChipSelector from '../ChipSelector.vue'
 const props = defineProps<{ play: XingpengBetCountType }>()
 
 const authStore = useAuthStore()
-const gameStore = useGameStore()
-const { updateXingpengBetAmount, incrementXingpengBetAmount } = gameStore
+const betStore = useBetStore()
 
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
@@ -17,15 +16,15 @@ const isChipSelectorVisible = ref(false)
 const CHIP_AMOUNTS = [1, 10, 100, 500, 1000]
 
 const betAmount = computed(() => {
-  const amount = gameStore.xingpengAmountBetsMap.get(props.play)
+  const amount = betStore.xingpengBetsMap.get(props.play)
   return amount !== 0 ? amount : undefined
 })
 
-const isDisabled = computed(() => !gameStore.activeXingpengBetCounts[props.play])
+const isDisabled = computed(() => !betStore.activeXingpengBetCounts[props.play])
 
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
-  updateXingpengBetAmount({ play: props.play, amount })
+  betStore.updateXingpengBetsMap({ play: props.play, amount })
 }
 
 const handleInputFocus = () => {
@@ -33,7 +32,7 @@ const handleInputFocus = () => {
 }
 
 const handleChipClick = (chip: number) => {
-  incrementXingpengBetAmount({
+  betStore.incrementXingpengBetsMap({
     play: props.play,
     incrementAmount: chip,
   })

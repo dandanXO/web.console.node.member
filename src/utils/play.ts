@@ -1,3 +1,4 @@
+import type { QiuseColors, QiuseTypes } from '@/types'
 import type { Order } from '@/types/order'
 import type { DetailPlayType } from '@/types/play'
 
@@ -30,4 +31,11 @@ export const isShengxiaoPlayType = (playId: DetailPlayType) => {
     playId === 'SHENGXIAO_TEMA' ||
     playId === 'SHENGXIAO_LIANZHONG_BUZHONG'
   )
+}
+
+export const getQiuseFullBetType = ({ color, type }: { color: QiuseColors; type: QiuseTypes }) =>
+  `${color}-${type}`
+
+export const isTaihaoTewei3 = (playId: string | DetailPlayType): boolean => {
+  return ['TAIHAO', 'TEWEI3'].includes(playId)
 }

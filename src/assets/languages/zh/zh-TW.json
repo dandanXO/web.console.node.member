@@ -56,6 +56,10 @@
     "gameReportConnect": "介接遊戲報表",
     "logout": "登出"
   },
+  "gameStatus": {
+    "thisGame": "此遊戲",
+    "closed": "關盤中"
+  },
   "play": {
     "QUANCHE": "全車",
     "ZHENGMA": "正碼",
@@ -301,8 +305,7 @@
     "minBet": "單筆下限",
     "clear": "清除",
     "number": "號碼",
-    "unit": "車",
-    "deleteBet": "刪單"
+    "unit": "車"
   },
   "numberPickerDashboard": {
     "regularBet": "一般下注",
@@ -461,7 +464,9 @@
     "lian2xing": "連二星",
     "zhu3xing": "組三星",
     "threeZhongTwo": "三中二",
-    "twoZhongTe": "二中特"
+    "twoZhongTe": "二中特",
+    "perPeng": "每碰",
+    "yuan": "元"
   },
   "tiandipengBetDashboard": {
     "peng": "碰",
@@ -504,7 +509,9 @@
     "DUOXUANZHONG09": "九中一",
     "DUOXUANZHONG10": "十中一",
     "DUOXUANZHONG11": "十一中一",
-    "DUOXUANZHONG12": "十二中一"
+    "DUOXUANZHONG12": "十二中一",
+    "zu": "組{count}",
+    "notEnoughNumberSelected": "第 {index} 組沒選號，請重新選定！"
   },
   "tiandipengBetCountTypeBrief": {
     "TIANDIPENG2": "天二",
@@ -517,17 +524,23 @@
   },
   "duoxuanBetDashboard": {
     "fuxuanBet": "複選投注",
+    "duozuBet": "多組投注",
     "onceMaxNumberSelection": "一次最多選擇{count}個號碼",
     "onceMaxSelection": "一次最多選擇",
     "ofNumbers": "個號碼",
     "ballCount": "球數",
     "ball": "球",
     "pengCount": "碰數",
-    "peng": "碰"
+    "peng": "碰",
+    "slipsCount": "筆數",
+    "bet": "注"
   },
   "modal": {
     "cancel": "取消",
     "confirm": "確認"
+  },
+  "orderSlipsModal": {
+    "orderSlipList": "注數列表"
   },
   "mobileSheet": {
     "clearSelection": "清除選取",
@@ -565,7 +578,9 @@
     "total": "共",
     "bets": "注",
     "betInfo": "注單訊息",
+    "odds": "賠率",
     "betContent": "投注內容",
+    "slipsTotal": "注數",
     "betAmount": "投注額",
     "balanceAfterBet": "投注後餘額",
     "potentialWin": "可贏",
@@ -726,6 +741,8 @@
     "WALLET_FAILED": "用戶錢包異常",
     "WALLET_FAILED_REASON_NOT_EXIST": "用戶錢包異常：不存在",
     "WALLET_FAILED_REASON_BALANCE_NOT_ENOUGH": "用戶錢包異常：餘額不足",
+    "WALLET_FAILED_REASON_NOT_MATCHED_CATEGORY": "用戶錢包異常：類別不符",
+    "WALLET_FAILED_REASON_DATA_AMOUNT_OVER_DATA_AMOUNT_OF_PARENT": "用戶錢包異常：額度超過上層",
     "USER_FAILED": "用戶相關異常",
     "USER_FAILED_REASON_UNKNOWN": "用戶相關異常：不明原因",
     "USER_FAILED_REASON_NOT_EXIST": "用戶相關異常：用戶不存在",
@@ -802,11 +819,10 @@
     "BET_FAILED_REASON_QIUSE_REFUSED_BY_BET_AMOUNT_NOT_IN_RANGE": "下注相關異常：球色：項目下注金額超出系統限額範圍",
     "BET_FAILED_REASON_XINGPENG2": "下注相關異常：2 星",
     "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_NUMBER_INVALID": "下注相關異常：2 星：號碼不存在",
-    "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_NUMBER_DISABLED": "下注相關異常：2 星：號碼已停用",
     "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_NUMBER_REPEATED": "下注相關異常：2 星：號碼已重複",
-    "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_SET_DISABLED": "下注相關異常：2 星：組合已停用",
-    "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_PLAY_RULE": "下注相關異常：2 星：玩法規則不符",
-    "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_BET_AMOUNT_NOT_IN_RANGE": "下注相關異常：2 星：下注金額超出系統限額範圍",
+    "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_PLAY_RULE": "下注相關異常：2 星：不符玩法規則",
+    "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_NUMBER_DISABLED": "下注相關異常：2 星：號碼已停用（封牌）",
+    "BET_FAILED_REASON_XINGPENG2_REFUSED_BY_NUMBER_OVER_BLOCK_AMOUNT": "下注相關異常：2 星：號碼被拒絕（超出封牌金額）",
     "BET_FAILED_REASON_XINGPENG3_REFUSED_BY_NUMBER_INVALID": "下注相關異常：3 星：號碼不存在",
     "BET_FAILED_REASON_XINGPENG3_REFUSED_BY_NUMBER_DISABLED": "下注相關異常：3 星：號碼已停用",
     "BET_FAILED_REASON_XINGPENG3_REFUSED_BY_NUMBER_REPEATED": "下注相關異常：3 星：號碼已重複",
@@ -916,12 +932,39 @@
     "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_NUMBER_INVALID": "下注相關異常：多選中一 十選：號碼不存在",
     "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_NUMBER_DISABLED": "下注相關異常：多選中一 十選：號碼已停用（封號）",
     "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_BET_AMOUNT_NOT_IN_RANGE": "下注相關異常：多選中一 十選：號碼下注金額超出系統限額範圍",
-    "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_NUMBER_REPEATED": "下注相關異常：多選中一 十選：號碼已重複"
+    "BET_FAILED_REASON_DUOXUANZHONG10_REFUSED_BY_NUMBER_REPEATED": "下注相關異常：多選中一 十選：號碼已重複",
+    "USER_FAILED_REASON_USERNAME_DUPLICATED": "用戶相關異常：帳號重複",
+    "USER_FAILED_REASON_NO_LEVEL_ROLE": "用戶相關異常：無階層角色",
+    "USER_FAILED_REASON_MUTAL_EXCLUSIVE_ROLES": "用戶相關異常：互斥角色",
+    "USER_FAILED_REASON_NOT_AGENTX_AT_NEXT_LEVEL_ROLE": "用戶相關異常：下一階層非代理",
+    "USER_FAILED_REASON_NO_AGENTX_AT_NEXT_LEVEL_ROLE": "用戶相關異常：下一階層無代理",
+    "USER_FAILED_REASON_NOT_AFFILIATIVED": "用戶相關異常：未加入組織",
+    "USER_FAILED_REASON_EQUITY_RATE_TAKE_AND_TURN_OVER_THAN_EQUITY_RATE_TAKE_OF_PARENT": "用戶相關異常：佔成超過上層",
+    "USER_FAILED_REASON_SLIP_LIMIT_OVER_THAN_SLIP_LIMIT_OF_PARENT": "用戶相關異常：單注限額超過上層",
+    "USER_FAILED_REASON_NUMBER_LIMIT_OVER_THAN_NUMBER_LIMIT_OF_PARENT": "用戶相關異常：單號限額超過上層",
+    "USER_FAILED_REASON_SPAN_LIMIT_OVER_THAN_SPAN_LIMIT_OF_PARENT": "用戶相關異常：單期限額超過上層",
+    "USER_FAILED_REASON_SIDE_LIMIT_OVER_THAN_SIDE_LIMIT_OF_PARENT": "用戶相關異常：單邊限額超過上層",
+    "USER_FAILED_REASON_REWARD_LIMIT_OVER_THAN_REWARD_LIMIT_OF_PARENT": "用戶相關異常：贏額限額超過上層",
+    "USER_FAILED_REASON_NO_MATCHED_ROLE": "用戶相關異常：無對應角色",
+    "USER_FAILED_REASON_NO_MATCHED_PERMISSION": "用戶相關異常：無對應權限",
+    "SPAN_FAILED_REASON_NOT_IN_TIME_RANGE": "期別相關異常：不在時間範圍內",
+    "SPAN_FAILED_REASON_CAN_NOT_BE_OPENED": "期別相關異常：無法開盤",
+    "SPAN_FAILED_REASON_CAN_NOT_BE_CLOSED": "期別相關異常：無法關盤",
+    "SPAN_FAILED_REASON_CAN_NOT_BE_REDEEMED": "期別相關異常：無法兌獎",
+    "SPAN_FAILED_REASON_CAN_NOT_BE_BACKUPED": "期別相關異常：無法備份",
+    "BET_FAILED_REASON_PARENT_GAME_OPTION_NOT_EXIST": "下注相關異常：上層遊戲設定不存在",
+    "BET_FAILED_REASON_USER_WALLET_LOCK_EXPIRED": "下注相關異常：用戶錢包鎖定過期",
+    "BET_FAILED_REASON_QUANCHE_SHUANGMIAN_REFUSED_BY_SYMBOL_DISABLED": "下注相關異常：全車雙面：項目已停用（封牌）"
   },
   "reconnectModal": {
     "title": "斷線提示",
     "reconnecting": "目前與伺服器重新連線中⋯⋯",
     "disconnected": "目前與伺服器斷線",
     "confirm": "確認"
+  },
+  "pagination": {
+    "showPerPage": "每頁顯示",
+    "bet": "注",
+    "total": "共"
   }
 }

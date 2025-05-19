@@ -12,9 +12,10 @@ import {
   type SocketResponseData,
   type QiuseTypes,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { getQiuseFullBetType } from '@/utils/play'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileQiuseNavbar from './MobileQiuseNavbar.vue'
@@ -27,12 +28,14 @@ import MobileBetConfirmModal from './MobileQiuseBetConfirmModal.vue'
 import MobileBetErrorModal from './MobileQiuseBetErrorModal.vue'
 
 const { t } = useI18n()
-
+const { showErrorToast } = useFallbackToast()
 const toast = useToast()
 
 const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
+const playStore = usePlayStore()
+const betStore = useBetStore()
 
 const { isComponentActive } = useIsComponentActive()
 
@@ -61,7 +64,7 @@ const currentColor = computed(() => {
 
 const focusedValue = computed(() => {
   if (focusedQiuseBetType.value === undefined) return ''
-  return gameStore.qiuseBetsMap.get(focusedQiuseBetType.value)?.toString() || ''
+  return betStore.danmaBetsMap.get(focusedQiuseBetType.value)?.toString() || ''
 })
 
 const selectedPickType = computed(() => {
@@ -74,25 +77,29 @@ const tabIndex = computed(() => {
   return Number(selectedBall.value)
 })
 
-const focusQiuse = (fullBetType?: string) => {
-  focusedQiuseBetType.value = fullBetType
+const focusQiuse = (type?: string) => {
+  focusedQiuseBetType.value = type
 }
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedQiuseBetType.value !== undefined) {
     const [color, betType] = focusedQiuseBetType.value.split('-')
-    gameStore.updateQiuseBet({
-      color: color as QiuseColors,
-      betType: betType as QiuseTypes,
-      units: Number(value),
-    })
-  } else {
-    gameStore.qiuseSelectedBetTypesSet.forEach((fullBetType) =>
-      gameStore.updateQiuseBet({
-        color: fullBetType.split('-')[0] as QiuseColors,
-        betType: fullBetType.split('-')[1] as QiuseTypes,
-        units: Number(value),
+    betStore.updateDanmaBetsMap(
+      getQiuseFullBetType({
+        color: color as QiuseColors,
+        type: betType as QiuseTypes,
       }),
+      Number(value),
+    )
+  } else {
+    gameStore.qiuseSelectedBetTypesSet.forEach((type) =>
+      betStore.updateDanmaBetsMap(
+        getQiuseFullBetType({
+          color: type.split('-')[0] as QiuseColors,
+          type: type.split('-')[1] as QiuseTypes,
+        }),
+        Number(value),
+      ),
     )
   }
 }
@@ -104,13 +111,13 @@ const openBetBottomModal = () => {
 }
 
 const clearBetBottomModal = () => {
-  gameStore.clearQiuseBets()
+  betStore.clearDanmaBetsMap()
   numpadRef.value?.clear()
   focusQiuse()
 }
 
 const confirmBetBottomModal = () => {
-  gameStore.postCurrentQiuseBetsToWs({ isTest: true })
+  betStore.postBetsToWs({ isTest: true })
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -124,12 +131,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -137,7 +138,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  gameStore.postCurrentQiuseBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
@@ -163,8 +164,8 @@ const closeBetErrorModal = () => {
   betErrorModalRef.value?.close()
 }
 
-const parseBetType = (fullBetType: string) => {
-  const [color, betType] = fullBetType.split('-')
+const parseBetType = (type: string) => {
+  const [color, betType] = type.split('-')
   return { color: color as QiuseColors, betType: betType as QiuseTypes }
 }
 
@@ -179,7 +180,12 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         showBetErrorModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -189,7 +195,12 @@ const bindEvents = () => {
         gameStore.clearQiuseSelectedBetTypes()
         closeConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     }
   })
@@ -226,7 +237,7 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
         selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })
@@ -275,7 +286,7 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
         selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })

@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import type { XingpengBetCountType } from '@/types'
 
 const props = defineProps<{ betType: XingpengBetCountType; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
-const gameStore = useGameStore()
+const betStore = useBetStore()
 
 const betUnits = computed(() => {
-  const v = gameStore.xingpengAmountBetsMap.get(props.betType)
+  const v = betStore.xingpengBetsMap.get(props.betType)
   return v !== 0 ? v : undefined
 })
 
-const betCount = computed(() => gameStore.activeXingpengBetCounts[props.betType])
+const betCount = computed(() => betStore.activeXingpengBetCounts[props.betType])
 
 const isDisabled = computed(() => !betCount.value)
 </script>

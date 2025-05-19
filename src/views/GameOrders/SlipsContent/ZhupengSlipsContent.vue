@@ -5,13 +5,18 @@ import { MIN_SHOWING_SLIPS_COUNT } from '@/utils/constants'
 
 interface Props {
   order: Order<OrderDataType<Array<{ data: { sets: string[][]; amount: string } }>>>
+  showAll?: boolean
 }
 
 const props = defineProps<Props>()
 
 const reqSlip = computed(() => props.order.data?.slips[0])
 
-const visibleSets = computed(() => reqSlip.value?.data.sets.slice(0, MIN_SHOWING_SLIPS_COUNT))
+const visibleSets = computed(() =>
+  props.showAll
+    ? reqSlip.value?.data.sets
+    : reqSlip.value?.data.sets.slice(0, MIN_SHOWING_SLIPS_COUNT),
+)
 </script>
 <template>
   <div

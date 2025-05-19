@@ -3,7 +3,7 @@ import { ref, onMounted, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import ScrollArea from '@/components/ScrollArea'
 import ShengxiaoBetResultModal from './ShengxiaoBetResultModal.vue'
 import { useGameStore, useSocketStore } from '@/stores'
@@ -12,11 +12,13 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import ShengxiaoPickerDashboard from './ShengxiaoPickerDashboard.vue'
 import ShengxiaoExpressBetBoard from './ShengxiaoExpressBetBoard.vue'
 
-const gameStore = useGameStore()
-const socketStore = useSocketStore()
 const { isComponentActive } = useIsComponentActive()
+const { showErrorToast } = useFallbackToast()
 const toast = useToast()
 const { t } = useI18n()
+
+const gameStore = useGameStore()
+const socketStore = useSocketStore()
 
 const betResultModalRef = ref<InstanceType<typeof ShengxiaoBetResultModal> | null>(null)
 const betReqMsg = ref<ShengxiaoBetReqMsg>()
@@ -36,7 +38,9 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     } else {
       if (data.err === ErrorCode.success) {
@@ -44,7 +48,9 @@ const bindEvents = () => {
         betResultModalRef.value?.close()
         gameStore.resetNumberPickers()
       } else {
-        toast.error(t('shuangmianDashboard.betFailed'))
+        showErrorToast({
+          code: data.msg.code || data.err,
+        })
       }
     }
   })

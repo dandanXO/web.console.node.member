@@ -1,17 +1,14 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { storeToRefs } from 'pinia'
 
 import { ZhengmaNavId } from '@/types'
-import { useGameStore } from '@/stores'
+import { useQuancheTemaZhengmaPlayStore } from '@/stores'
 
 import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 const navId = defineModel<ZhengmaNavId>()
 
-const gameStore = useGameStore()
-
-const { zhengmaBallIndex } = storeToRefs(gameStore)
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 
 const expressPickerOpen = ref(false)
 
@@ -44,7 +41,7 @@ const tabs = [
 ]
 
 const handleClickNavButton = (item: number) => {
-  zhengmaBallIndex.value = item.toString()
+  selfPlayStore.updateZhengmaBallIndex(item.toString())
 }
 
 onMounted(() => {
@@ -72,7 +69,7 @@ onMounted(() => {
         {{
           tab.id !== ZhengmaNavId.ballPicker
             ? $t(`zhengmaNav.${tab.id}`)
-            : $t('zhengmaNav.nthBall', { number: zhengmaBallIndex })
+            : $t('zhengmaNav.nthBall', { number: selfPlayStore.zhengmaBallIndex })
         }}
       </span>
 
@@ -89,7 +86,7 @@ onMounted(() => {
       :key="item"
       class="flex-1 rounded-[8px] bg-bw-200 p-[8px] font-noto-sans-tc text-[14px] text-txt-card-base"
       :class="{
-        'bg-main-700 text-white': zhengmaBallIndex === item.toString(),
+        'bg-main-700 text-white': selfPlayStore.zhengmaBallIndex === item.toString(),
       }"
       @click="() => handleClickNavButton(item)"
     >

@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { usePlayTypeText } from '@/composables'
+import type { Order, OrderDataType } from '@/types'
+import {
+  ZhupengSlipsContent,
+  LianzhupengSlipsContent,
+  TiandipengSlipsContent,
+} from '../SlipsContent'
+
+interface Props {
+  order: Order<OrderDataType<any>>
+}
+
+const props = defineProps<Props>()
+
+const { getPlayTypeText } = usePlayTypeText()
+
+const playId = computed(() => props.order.data?.play_id)
+</script>
+
+<template>
+  <td class="align-top">
+    <div class="text-txt-card-base">
+      {{ getPlayTypeText(order) }}
+    </div>
+
+    <!-- 球色 -->
+    <div v-if="playId === 'QIUSE'" class="text-wave-blue">
+      {{ order.data?.slips.map((slip: any) => $t(`qiuse.${slip.data!.symbol}`)).join('、') }}
+    </div>
+
+    <!-- 雙面 投注內容 -->
+    <div v-else-if="playId?.endsWith('_SHUANGMIAN')" class="text-wave-blue">
+      {{ order.data?.slips.map((slip: any) => $t(`shuangmian.${slip.data!.symbol}`)).join('、') }}
+    </div>
+
+    <!-- 星連碰 -->
+    <div v-else-if="playId?.match(/XINGPENG\d+_LIANPENG/)" class="text-wave-blue">
+      {{ order.data?.slips[0].data.sets[0].join(', ') }}
+    </div>
+
+    <!-- 星柱碰 -->
+    <div v-else-if="playId?.match(/XINGPENG\d+_ZHUPENG/)">
+      <ZhupengSlipsContent :order="order" show-all />
+    </div>
+
+    <!-- 星連柱碰 -->
+    <div v-else-if="playId?.match(/XINGPENG\d+_LIANZHUPENG/)">
+      <LianzhupengSlipsContent :order="order" />
+    </div>
+
+    <!-- 天地碰 -->
+    <div v-else-if="playId?.startsWith('TIANDIPENG')">
+      <TiandipengSlipsContent :order="order" show-all />
+    </div>
+
+    <!-- 預設、正碼、特碼 -->
+    <div v-else class="text-wave-blue">
+      {{ order.data?.slips.map((slip: any) => slip.data.number).join(', ') }}
+    </div>
+  </td>
+</template>
+
+<style lang="scss" scoped></style>

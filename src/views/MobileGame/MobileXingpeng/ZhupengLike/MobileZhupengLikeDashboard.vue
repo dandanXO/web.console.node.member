@@ -10,10 +10,16 @@ import {
   type XingpengBetCountType,
   type XingpengBetReqMsg,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useXingpengPlayStore,
+} from '@/stores'
 import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
@@ -24,14 +30,15 @@ import MobileXingpengPillarNumberList from '../MobileXingpengPillarNumberList.vu
 import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue'
 
 const { t } = useI18n()
-
+const { showErrorToast } = useFallbackToast()
 const toast = useToast()
+const { isComponentActive } = useIsComponentActive()
 
 const socketStore = useSocketStore()
-
 const gameStore = useGameStore()
-
-const { isComponentActive } = useIsComponentActive()
+const playStore = usePlayStore()
+const betStore = useBetStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -48,21 +55,21 @@ const betReqMsg = ref<XingpengBetReqMsg>()
 const showConfirmLoading = ref(false)
 
 const activeBetTypes = computed<XingpengBetCountType[]>(() => {
-  if (gameStore.isZhupeng) return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
-  else if (gameStore.isShuangxingLianzhupeng) return ['XINGPENG3']
-  else if (gameStore.isShuanglianpeng) return ['XINGPENG4']
+  if (selfPlayStore.isZhupeng) return ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
+  else if (selfPlayStore.isShuangxingLianzhupeng) return ['XINGPENG3']
+  else if (selfPlayStore.isShuanglianpeng) return ['XINGPENG4']
   return []
 })
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.xingpengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.xingpengBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const amount = computed(() => {
   const total = activeBetTypes.value.reduce((total, betType) => {
-    const pengCount = gameStore.activeXingpengBetCounts[betType] ?? 0
-    const amount = gameStore.xingpengAmountBetsMap.get(betType) ?? 0
+    const pengCount = betStore.activeXingpengBetCounts[betType] ?? 0
+    const amount = betStore.xingpengBetsMap.get(betType) ?? 0
     const calc = new BigNumber(amount).times(pengCount)
     return total.plus(calc)
   }, new BigNumber(0))
@@ -70,7 +77,7 @@ const amount = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  if (gameStore.isZhupeng)
+  if (selfPlayStore.isZhupeng)
     return {
       'pb-24': gameStore.hasCurrentPillar,
       'pb-16': !gameStore.hasCurrentPillar,
@@ -84,7 +91,7 @@ const pickerWrapperClass = computed(() => {
 })
 
 const pillarBetModalOpen = computed(() => {
-  if (gameStore.isZhupeng) return !gameStore.hasCurrentPillar
+  if (selfPlayStore.isZhupeng) return !gameStore.hasCurrentPillar
   return !!gameStore.selectedPillarNumbers.length
 })
 
@@ -94,16 +101,16 @@ const focusBetType = (betType?: XingpengBetCountType) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateXingpengBetAmount({
+    betStore.updateXingpengBetsMap({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
     activeBetTypes.value.forEach((betType) => {
-      const isDisabled = !gameStore.activeXingpengBetCounts[betType]
+      const isDisabled = !betStore.activeXingpengBetCounts[betType]
       if (isDisabled) return
 
-      gameStore.updateXingpengBetAmount({
+      betStore.updateXingpengBetsMap({
         play: betType,
         amount: Number(value),
       })
@@ -123,18 +130,19 @@ const openBetBottomModal = () => {
 
   betBottomModalOpen.value = true
   // 無碰數時不能 focus
-  if (!gameStore.activeXingpengBetCounts[activeBetTypes.value[0]]) return
+  if (!betStore.activeXingpengBetCounts[activeBetTypes.value[0]]) return
   focusBetType(activeBetTypes.value[0])
 }
 
 const clearBetBottomModal = () => {
-  gameStore.xingpengAmountBetsMap.clear()
+  betStore.xingpengBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
-  betReqMsg.value = gameStore.postCurrentXingpengBetsToWs({ isTest: true })
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
   if (!betReqMsg.value?.data.orders.length) return
   betBottomModalOpen.value = false
   betResultModalRef.value?.showModal()
@@ -151,15 +159,9 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const confirmBetResultModal = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentXingpengBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetResultModal = () => {
@@ -179,7 +181,12 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
@@ -189,7 +196,12 @@ const bindEvents = () => {
         toggleBetBottomModal(false)
         gameStore.resetNumberPickers({ isMobile: true })
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
       showConfirmLoading.value = false
     }
@@ -197,7 +209,7 @@ const bindEvents = () => {
 }
 
 watch(
-  () => gameStore.currentXingpengNavId,
+  () => selfPlayStore.currentXingpengNavId,
   () => {
     gameStore.resetNumberPickers({ isMobile: true })
   },
@@ -232,7 +244,7 @@ onMounted(() => {
   >
     <template #prepend-show>
       <div
-        v-if="gameStore.isZhupeng"
+        v-if="selfPlayStore.isZhupeng"
         v-show="gameStore.hasCurrentPillar"
         class="flex items-center justify-between bg-[#494949] p-1.5"
       >
@@ -258,22 +270,43 @@ onMounted(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`xingpengSubPlay.${selfPlayStore.currentXingpengNavId}`) }}
     </template>
 
     <template #bet-number-list>
-      <div v-if="gameStore.isZhupeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+      <div v-if="selfPlayStore.isZhupeng" class="bg-[#383838] p-2">
+        <MobileXingpengPillarNumberList
+          v-for="n in ZHUPENG_PILLAR_COUNT"
+          :key="n"
+          :index="n - 1"
+          :numbers="gameStore.getPillarNumbers(n - 1)"
+        />
       </div>
-      <div v-else-if="gameStore.isShuangxingLianzhupeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
-        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.zhu3xing')" />
+      <div v-else-if="selfPlayStore.isShuangxingLianzhupeng" class="bg-[#383838] p-2">
+        <MobileXingpengPillarNumberList
+          :index="0"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          :numbers="gameStore.getPillarNumbers(0)"
+        />
+        <MobileXingpengPillarNumberList
+          :index="1"
+          :title="$t('xingpengPillarPicker.zhu3xing')"
+          :numbers="gameStore.getPillarNumbers(1)"
+        />
       </div>
-      <div v-else-if="gameStore.isShuanglianpeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
-        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.lian2xing')" />
+      <div v-else-if="selfPlayStore.isShuanglianpeng" class="bg-[#383838] p-2">
+        <MobileXingpengPillarNumberList
+          :index="0"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          :numbers="gameStore.getPillarNumbers(0)"
+        />
+        <MobileXingpengPillarNumberList
+          :index="1"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          :numbers="gameStore.getPillarNumbers(1)"
+        />
       </div>
     </template>
 
@@ -319,9 +352,9 @@ onMounted(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
-      {{ $t(`xingpengSubPlay.${gameStore.currentXingpengNavId}`) }}
+      {{ $t(`xingpengSubPlay.${selfPlayStore.currentXingpengNavId}`) }}
     </template>
   </MobileXingpengBetResultModal>
 </template>

@@ -1,54 +1,21 @@
 <script setup lang="ts">
-import { computed, markRaw } from 'vue'
+import { computed } from 'vue'
 import type { Order, OrderDataType } from '@/types'
 import { MIN_SHOWING_SLIPS_COUNT } from '@/utils/constants'
 
-import {
-  DefaultSlipsContent,
-  QiuseSlipsContent,
-  ShuangmianSlipsContent,
-  LianpengSlipsContent,
-  LianzhupengSlipsContent,
-  ZhupengSlipsContent,
-  DuoxuanFuxuanSlipsContent,
-  TiandipengSlipsContent,
-} from './SlipsContent'
+import { DynamicSlipsContent } from './SlipsContent'
 
 interface Props {
   order: Order<OrderDataType<any>>
 }
 
+interface Emits {
+  (e: 'openOrderSlipsModal', order: Order<OrderDataType<any>>): void
+}
+
 const props = defineProps<Props>()
 
-const playId = computed(() => props.order.data!.play_id)
-
-const currentComponent = computed(() => {
-  switch (true) {
-    case playId.value === 'QIUSE':
-      return markRaw(QiuseSlipsContent)
-
-    case playId.value.startsWith('DUOXUAN'):
-      return markRaw(DuoxuanFuxuanSlipsContent)
-
-    case playId.value.endsWith('_SHUANGMIAN'):
-      return markRaw(ShuangmianSlipsContent)
-
-    case playId.value.startsWith('TIANDIPENG'):
-      return markRaw(TiandipengSlipsContent)
-
-    case playId.value.endsWith('_LIANPENG'):
-      return markRaw(LianpengSlipsContent)
-
-    case playId.value.endsWith('_ZHUPENG'):
-      return markRaw(ZhupengSlipsContent)
-
-    case playId.value.endsWith('_LIANZHUPENG'):
-      return markRaw(LianzhupengSlipsContent)
-
-    default:
-      return markRaw(DefaultSlipsContent)
-  }
-})
+const emit = defineEmits<Emits>()
 
 /** 是否每一注單的下注金額都相同 (星碰、特串、多選等等) */
 const hasSameSlipAmount = computed(() => {
@@ -60,7 +27,8 @@ const hasSameSlipAmount = computed(() => {
 
 <template>
   <div class="flex flex-col">
-    <component :is="currentComponent" :order="order" />
+    <DynamicSlipsContent :order="order" />
+
     <div
       v-if="(order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT"
       class="font-medium text-txt-card-base"
@@ -75,7 +43,12 @@ const hasSameSlipAmount = computed(() => {
       <span class="text-txt-base">{{ order.data?.slips[0].data.amount ?? '-' }}</span>
       <span class="mx-0.5 text-txt-base">X</span>
       <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-      <span class="text-wave-blue underline underline-offset-2">{{ order.slips_total }}</span>
+      <span
+        class="cursor-pointer text-wave-blue underline underline-offset-2"
+        @click="emit('openOrderSlipsModal', props.order)"
+      >
+        {{ order.slips_total }}
+      </span>
       <span class="text-wave-blue">{{ $t('gameOrders.bets') }}</span>
       <span class="mx-0.5 text-txt-base">=</span>
       <span class="text-txt-attention">
@@ -87,7 +60,12 @@ const hasSameSlipAmount = computed(() => {
       <span class="mr-1 text-wave-blue">
         {{ $t('gameOrders.total') }}
         <!-- Todo: 投注明細彈窗 SlipsDetailModal -->
-        <span class="underline underline-offset-2">{{ order.slips_total }}</span>
+        <span
+          class="cursor-pointer underline underline-offset-2"
+          @click="emit('openOrderSlipsModal', props.order)"
+        >
+          {{ order.slips_total }}
+        </span>
         {{ $t('gameOrders.bets') }}
       </span>
       <span class="text-txt-attention">

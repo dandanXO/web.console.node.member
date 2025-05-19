@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useXingpengPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
 const props = defineProps<{ index: number; title?: string }>()
 
 const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
 
@@ -24,8 +25,8 @@ const pillarContentClass = computed(() => {
 
 const ballClass = computed(() => {
   return {
-    'min-h-[26px] min-w-[26px]': gameStore.isZhupeng,
-    'min-h-[32px] min-w-[32px]': !gameStore.isZhupeng,
+    'min-h-[26px] min-w-[26px]': selfPlayStore.isZhupeng,
+    'min-h-[32px] min-w-[32px]': !selfPlayStore.isZhupeng,
   }
 })
 

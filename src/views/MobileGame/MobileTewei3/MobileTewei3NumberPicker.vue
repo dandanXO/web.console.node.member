@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useTewei3PlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
@@ -12,20 +11,20 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useTewei3PlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
-const { playControlSetRenderOptionMap } = storeToRefs(gameStore)
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 3))
 
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 
 const rewardRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
 })
 
 const retainRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
 })
 
 const rewardRate = computed<string>(() => {
@@ -52,7 +51,7 @@ const retainRate = computed<string>(() => {
 
 const isNumberEnabled = computed<boolean>(() => {
   // TODO: 目前沒有訊號, 先固定為 true方便開發
-  //return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.enabled || false
+  //return selfPlayStore.playStepMap[paddedNumber.value]?.enabled || false
   return true
 })
 

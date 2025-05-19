@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import NumberPickerDashboard from '../NumberPickerDashboard.vue'
-import ShuangmianDashboard from '../ShuangmianDashboard.vue'
+import NumberPickerDashboard from '../QuancheTemaZhengmaCommon/NumberPickerDashboard.vue'
+import ShuangmianDashboard from '../QuancheTemaZhengmaCommon/ShuangmianDashboard.vue'
 </script>
 <template>
   <div class="flex flex-1 justify-start gap-2 xl:justify-center">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, toRef } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useDuoxuanPlayStore } from '@/stores'
 import { tKey } from '@/utils/i18n'
 import { getErrorMessageKey } from '@/utils/error'
 import { useDuoxuanBetResult } from '@/composables'
@@ -19,6 +19,7 @@ const props = defineProps<Props>()
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
+const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 
 const { reqOrders, rspOrders, set, totalAmount, resultOrders, isAbleToBet } = useDuoxuanBetResult(
@@ -26,7 +27,7 @@ const { reqOrders, rspOrders, set, totalAmount, resultOrders, isAbleToBet } = us
 )
 
 const playTitleKey = computed(() => {
-  if (gameStore.isDuoxuanFuxuan) return tKey('duoxuanBetDashboard.fuxuanBet')
+  if (selfPlayStore.isDuoxuanFuxuan) return tKey('duoxuanBetDashboard.fuxuanBet')
   return ''
 })
 
@@ -77,11 +78,11 @@ defineExpose({ showModal, close, addRspData })
     <!-- 下注內容 -->
     <div class="flex flex-col gap-[10px] py-[15px]">
       <div class="font-bold text-txt-card-tit">
-        {{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }} - {{ $t(playTitleKey) }}
+        {{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }} - {{ $t(playTitleKey) }}
       </div>
 
       <div class="px-[5px]">
-        <template v-if="gameStore.isDuoxuanFuxuan">
+        <template v-if="selfPlayStore.isDuoxuanFuxuan">
           <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
             <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
               <span>{{ num }}</span>
@@ -97,7 +98,7 @@ defineExpose({ showModal, close, addRspData })
           v-for="(order, orderIdx) in resultOrders"
           :key="orderIdx"
         >
-          <span class="mr-px">{{ $t(`duoxuanPlay.${gameStore.currentDuoxuanId}`) }}</span>
+          <span class="mr-px">{{ $t(`duoxuanPlay.${selfPlayStore.currentDuoxuanId}`) }}</span>
 
           <template v-if="order.status === BetResultOrderStatus.success">
             <span class="mx-px">(每碰</span>

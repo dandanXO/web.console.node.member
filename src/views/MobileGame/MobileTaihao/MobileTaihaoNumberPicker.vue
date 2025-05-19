@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useGameStore, useAuthStore, useTaihaoPlayStore } from '@/stores'
 import { useNumberRateObject } from '@/composables'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
@@ -14,18 +13,18 @@ interface Props {
 const props = defineProps<Props>()
 
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
+const selfPlayStore = useTaihaoPlayStore()
 const gameStore = useGameStore()
-const { playControlSetRenderOptionMap } = storeToRefs(gameStore)
 const authStore = useAuthStore()
 
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 
 const rewardRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.reward_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
 })
 
 const retainRateObj = computed(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.retain_rate
+  return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
 })
 
 const rewardRate = computed<string>(() => {
@@ -51,7 +50,7 @@ const retainRate = computed<string>(() => {
 })
 
 const isNumberEnabled = computed<boolean>(() => {
-  return playControlSetRenderOptionMap.value.get(paddedNumber.value)?.enabled || false
+  return selfPlayStore.playStepMap[paddedNumber.value]?.enabled || false
 })
 
 // TODO: 從後端取得被特殊標記的球號

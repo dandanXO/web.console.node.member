@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 
-import { useAuthStore, useGameStore } from '@/stores'
-import { useDuoxuanRateOptions } from '@/composables'
-import { qiuseSets, DUOXUAN_MAX_NUMS } from '@/utils/constants'
+import { useAuthStore, useGameStore, useDuoxuanPlayStore } from '@/stores'
+import { qiuseSets, DUOXUAN_MAX_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
+import { padLeadingZero } from '@/utils/numbers'
 
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
@@ -13,16 +13,18 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useDuoxuanPlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 
-const { paddedNumber, rateChange, displayRate, isDisabled } = useDuoxuanRateOptions(
-  toRef(() => props.number),
-)
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+const rateChange = computed(() => selfPlayStore.getNumberRateChange(paddedNumber.value))
+const displayRate = computed(() => selfPlayStore.getNumberDisplayRate(paddedNumber.value))
+const isDisabled = computed(() => selfPlayStore.isNumberDisabled(paddedNumber.value))
 
 const isSelected = computed<boolean>(() => {
-  if (gameStore.isDuoxuanDuozu) {
-    return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
+  if (selfPlayStore.isDuoxuanDuozu) {
+    return selfPlayStore.getCurrentDuozuNumberSet().includes(props.number)
   } else {
     return gameStore.selectedNumbersSet.has(props.number)
   }
@@ -77,16 +79,28 @@ const rateClass = computed(() => {
   return [rateColorClass.value, { '!bg-txt-attention-disable ': isDisabled.value }]
 })
 
-const handleToggleNumber = (idx: number) => {
-  if (gameStore.isDuoxuanDuozu) {
-    gameStore.togglePillarNumber(idx)
-  } else {
-    const maxPeng = DUOXUAN_MAX_NUMS[gameStore.currentDuoxuanId]
-    const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
-    const hasNumber = gameStore.selectedNumbersSet.has(idx)
-    if (reachLimit && !hasNumber) return
+const handleToggleFuxuanNumber = (number: number) => {
+  const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
+  const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
+  const hasNumber = gameStore.selectedNumbersSet.has(number)
+  if (reachLimit && !hasNumber) return
 
-    gameStore.toggleSelectedNumber(idx)
+  gameStore.toggleSelectedNumber(number)
+}
+
+const handleToggleDuozuNumber = (number: number) => {
+  const currentSet = selfPlayStore.getCurrentDuozuNumberSet()
+  const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
+  if (currentSet.length < duozuSetNum) {
+    selfPlayStore.toggleDuozuSelectedNumber(number)
+  }
+}
+
+const handleToggleNumber = (number: number) => {
+  if (selfPlayStore.isDuoxuanFuxuan) {
+    handleToggleFuxuanNumber(number)
+  } else if (selfPlayStore.isDuoxuanDuozu) {
+    handleToggleDuozuNumber(number)
   }
 }
 </script>

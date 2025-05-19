@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, h, onMounted, ref, watch } from 'vue'
 
 import {
   ErrorCode,
@@ -10,10 +10,16 @@ import {
   type XingpengBetReqMsg,
   type XingpengBetRspData,
 } from '@/types'
-import { useGameStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useTiandipengPlayStore,
+} from '@/stores'
 import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive } from '@/composables'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
@@ -24,14 +30,15 @@ import MobileZhupengLikeNumberPickers from './MobileZhupengLikeNumberPickers.vue
 import MobileTiandipengBetResultModal from '../MobileTiandipengBetResultModal.vue'
 
 const { t } = useI18n()
-
+const { showErrorToast } = useFallbackToast()
 const toast = useToast()
+const { isComponentActive } = useIsComponentActive()
 
 const socketStore = useSocketStore()
-
+const selfPlayStore = useTiandipengPlayStore()
+const playStore = usePlayStore()
 const gameStore = useGameStore()
-
-const { isComponentActive } = useIsComponentActive()
+const betStore = useBetStore()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -49,21 +56,19 @@ const showConfirmLoading = ref(false)
 
 const activeBetTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
-  if (gameStore.isTianZhupeng) {
-    return ['TIANDIPENG3']
-  }
+  if (selfPlayStore.isTianZhupeng) return ['TIANDIPENG3']
   return ['TIANDIPENG2', 'TIANDIPENG3']
 })
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
-  return gameStore.tiandipengAmountBetsMap.get(focusedBetType.value)?.toString() || ''
+  return betStore.tiandipengBetsMap.get(focusedBetType.value)?.toString() || ''
 })
 
 const amount = computed(() => {
   const total = activeBetTypes.value.reduce((total, betType) => {
-    const pengCount = gameStore.activeTiandipengBetCounts[betType] ?? 0
-    const amount = gameStore.tiandipengAmountBetsMap.get(betType) ?? 0
+    const pengCount = betStore.activeTiandipengBetCounts[betType] ?? 0
+    const amount = betStore.tiandipengBetsMap.get(betType) ?? 0
     const calc = new BigNumber(amount).times(pengCount)
     return total.plus(calc)
   }, new BigNumber(0))
@@ -71,7 +76,7 @@ const amount = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  if (gameStore.isTianZhupeng)
+  if (selfPlayStore.isTianZhupeng)
     return {
       'pb-24': gameStore.hasCurrentPillar,
       'pb-16': !gameStore.hasCurrentPillar,
@@ -85,7 +90,7 @@ const pickerWrapperClass = computed(() => {
 })
 
 const pillarBetModalOpen = computed(() => {
-  if (gameStore.isTianZhupengLike) return !gameStore.hasCurrentPillar
+  if (selfPlayStore.isTianZhupengLike) return !gameStore.hasCurrentPillar
   return !!gameStore.selectedPillarNumbers.length
 })
 
@@ -95,17 +100,20 @@ const focusBetType = (betType?: TiandipengBetCountType) => {
 
 const handleBetNumpadUpdate = (value: string) => {
   if (focusedBetType.value !== undefined) {
-    gameStore.updateTiandipengBetAmount({
+    betStore.updateTiandipengBetsMap({
       play: focusedBetType.value,
       amount: Number(value),
     })
   } else {
-    activeBetTypes.value.forEach((betType) =>
-      gameStore.updateTiandipengBetAmount({
+    activeBetTypes.value.forEach((betType) => {
+      const isDisabled = !betStore.activeTiandipengBetCounts[betType]
+      if (isDisabled) return
+
+      betStore.updateTiandipengBetsMap({
         play: betType,
         amount: Number(value),
-      }),
-    )
+      })
+    })
   }
 }
 
@@ -120,20 +128,23 @@ const openBetBottomModal = () => {
   }
 
   betBottomModalOpen.value = true
+  // 無碰數時不能 focus
+  if (!betStore.activeTiandipengBetCounts[activeBetTypes.value[0]]) return
   focusBetType(activeBetTypes.value[0])
 }
 
 const clearBetBottomModal = () => {
-  gameStore.tiandipengAmountBetsMap.clear()
+  betStore.tiandipengBetsMap.clear()
   numpadRef.value?.clear()
   focusBetType()
 }
 
 const confirmBetBottomModal = () => {
-  betResultModalRef.value?.resetRspOrders()
-  betReqMsg.value = gameStore.postCurrentTiandipengBetsToWs({ isTest: true })
-  betReqMsg.value?.data.orders.length && betResultModalRef.value?.showModal()
+  // TODO remove any
+  betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
+  if (!betReqMsg.value?.data.orders.length) return
   betBottomModalOpen.value = false
+  betResultModalRef.value?.showModal()
 }
 
 const toggleBetBottomModal = (v: boolean) => {
@@ -147,31 +158,15 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
-const showBetConfirmModal = () => {
-  betBottomModalOpen.value = false
-  betResultModalRef.value?.showModal()
-}
-
 const confirmBetConfirmModal = () => {
   showConfirmLoading.value = true
-  gameStore.postCurrentTiandipengBetsToWs()
+  betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
   betResultModalRef.value?.close()
   showConfirmLoading.value = false
-}
-
-const closeConfirmModal = () => {
-  cancelBetConfirmModal()
-  toggleBetBottomModal(false)
 }
 
 const bindEvents = () => {
@@ -184,19 +179,28 @@ const bindEvents = () => {
       const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
-        showBetConfirmModal()
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
     } else {
       // 正式單
       if (data.err === ErrorCode.success) {
         toastSuccess()
-        closeConfirmModal()
-        gameStore.resetNumberPickers()
-        betResultModalRef.value?.close()
+        cancelBetConfirmModal()
+        toggleBetBottomModal(false)
+        gameStore.resetNumberPickers({ isMobile: true })
       } else {
-        toastError()
+        showErrorToast({
+          code: data.msg.code || data.err,
+          options: {
+            closeButton: h('img', { src: toastCloseIcon }),
+          },
+        })
       }
       showConfirmLoading.value = false
     }
@@ -204,23 +208,15 @@ const bindEvents = () => {
 }
 
 watch(
-  () => gameStore.currentTiandipengNavId,
+  () => selfPlayStore.currentTiandipengNavId,
   () => {
-    gameStore.clearAllPillarsNumbers()
-    gameStore.tiandipengAmountBetsMap.clear()
-    gameStore.resetCurrentPillarIndex()
-    gameStore.resetTiandipengBetAmounts()
+    selfPlayStore.resetNumberPickers({ isMobile: true })
   },
 )
 
 onMounted(() => {
   bindEvents()
-  gameStore.clearAllPillarsNumbers()
-  gameStore.tiandipengAmountBetsMap.clear()
-})
-
-onBeforeUnmount(() => {
-  gameStore.resetCurrentPillarIndex()
+  gameStore.resetNumberPickers({ isMobile: true })
 })
 </script>
 
@@ -237,6 +233,7 @@ onBeforeUnmount(() => {
     @clear="gameStore.clearAllPillarsNumbers()"
     @confirm="openBetBottomModal()"
   />
+
   <MobileBetBottomSheet
     :open="gameStore.hasCurrentPillar"
     :number-count="gameStore.getPillarNumbers().length"
@@ -246,7 +243,7 @@ onBeforeUnmount(() => {
   >
     <template #prepend-show>
       <div
-        v-if="gameStore.isTianZhupengLike"
+        v-if="selfPlayStore.isTianZhupengLike"
         v-show="gameStore.hasCurrentPillar"
         class="flex items-center justify-center gap-[30px] bg-[#494949] p-1.5"
       >
@@ -272,19 +269,24 @@ onBeforeUnmount(() => {
     @update:open="toggleBetBottomModal($event)"
   >
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }} -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }} -
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
 
     <template #bet-number-list>
-      <div v-if="gameStore.isTianLianpeng" class="bg-[#494949] p-2">
-        <MobileTiandipengPillarNumberList :index="0" :title="$t('tiandipengPillarPicker.tema')" />
+      <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#383838] p-2">
+        <MobileTiandipengPillarNumberList
+          :index="0"
+          :title="$t('tiandipengPillarPicker.tema')"
+          :numbers="gameStore.getPillarNumbers(0)"
+        />
         <MobileTiandipengPillarNumberList
           :index="1"
           :title="$t('tiandipengPillarPicker.zhengma')"
+          :numbers="gameStore.getPillarNumbers(1)"
         />
       </div>
-      <div v-else-if="gameStore.isTianZhupeng" class="bg-[#494949] p-2">
+      <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
         <MobileTiandipengPillarNumberList
           v-for="n in TIANZHUPENG_PILLAR_COUNT"
           :key="n"
@@ -294,6 +296,7 @@ onBeforeUnmount(() => {
               ? $t('tiandipengPillarPicker.tema')
               : `${$t('tiandipengPillarPicker.zhu')}${n - 1}`
           "
+          :numbers="gameStore.getPillarNumbers(n - 1)"
         />
       </div>
     </template>
@@ -340,9 +343,9 @@ onBeforeUnmount(() => {
     </template>
 
     <template #subtitle>
-      {{ $t(`play.${gameStore.currentPlayId}`) }}
+      {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
-      {{ $t(`tiandipengSubPlay.${gameStore.currentTiandipengNavId}`) }}
+      {{ $t(`tiandipengSubPlay.${selfPlayStore.currentTiandipengNavId}`) }}
     </template>
   </MobileTiandipengBetResultModal>
 </template>

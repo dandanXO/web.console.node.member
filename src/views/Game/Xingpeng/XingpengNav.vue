@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
+import { useXingpengPlayStore } from '@/stores'
 import type { XingpengSubPlayType } from '@/types'
 
-const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
   'LIANPENG',
@@ -21,9 +21,9 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
       role="tab"
       class="tab h-6 px-2 text-[13px] font-bold text-white"
       :class="{
-        'border-b-2 border-main-400': gameStore.currentXingpengNavId === subPlay,
+        'border-b-2 border-main-400': selfPlayStore.currentXingpengNavId === subPlay,
       }"
-      @click="gameStore.currentXingpengNavId = subPlay"
+      @click="selfPlayStore.updateXingpengNavId(subPlay)"
       v-for="subPlay in XINGPENG_SUB_PLAYS"
       :key="subPlay"
     >

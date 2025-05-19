@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
-import { useAuthStore, useGameStore } from '@/stores'
+
+import { useAuthStore, useBetStore, useGameStore } from '@/stores'
 import { QiuseTypes, QiuseColors } from '@/types'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
+import { getQiuseFullBetType } from '@/utils/play'
 import ChipSelector from '@/views/Game/ChipSelector.vue'
 
 interface Props {
@@ -18,6 +20,7 @@ interface Props {
     }
     betType: QiuseTypes
   }
+  enabled: boolean
 }
 
 const props = defineProps<Props>()
@@ -25,30 +28,30 @@ const props = defineProps<Props>()
 const TEMP_CHIPS = [10, 100, 500]
 
 const authStore = useAuthStore()
+const betStore = useBetStore()
 const gameStore = useGameStore()
-const { updateQiuseBet, incrementQiuseBet } = gameStore
-const { qiuseBetsMap, maxBetUnits, minBetUnits } = storeToRefs(gameStore)
+const { maxBetUnits, minBetUnits } = storeToRefs(gameStore)
 const currentBetType = ref<QiuseTypes>(QiuseTypes.single)
 const inputRef = ref<HTMLInputElement>()
 const isChipSelectorVisible = ref(false)
 
-const isSymbolEnabled = computed<boolean>(
-  () => false, // TODO: 先預設為 false, 後續需改為根據 qiuseStepPlayData 判斷 (SL-541)
-)
-
 const betUnits = computed(() => (betType: QiuseTypes) => {
-  const units = qiuseBetsMap.value.get(`${props.color}-${betType}`)
+  const units = betStore.danmaBetsMap.get(
+    getQiuseFullBetType({
+      color: props.color as QiuseColors,
+      type: betType,
+    }),
+  )
 
   // Return undefined when value is 0, so that the placeholder "0.00" could be shown.
   return units !== 0 ? units : undefined
 })
 
 const handleInput = (e: Event, betType: QiuseTypes) => {
-  updateQiuseBet({
-    color: props.color as QiuseColors,
-    betType,
-    units: +(e.target as HTMLInputElement).value,
-  })
+  betStore.updateDanmaBetsMap(
+    getQiuseFullBetType({ color: props.color as QiuseColors, type: betType }),
+    Number((e.target as HTMLInputElement).value),
+  )
 }
 
 const handleInputFocus = (betType: QiuseTypes) => {
@@ -57,11 +60,13 @@ const handleInputFocus = (betType: QiuseTypes) => {
 }
 
 const handleChipClick = (chip: number) => {
-  incrementQiuseBet({
+  const fullBetType = getQiuseFullBetType({
     color: props.color as QiuseColors,
-    betType: currentBetType.value,
-    incrementUnits: chip,
+    type: currentBetType.value,
   })
+  const currentUnits = betStore.danmaBetsMap.get(fullBetType)
+  const newUnits = new BigNumber(currentUnits || 0).plus(chip).toNumber()
+  betStore.updateDanmaBetsMap(fullBetType, newUnits)
 }
 </script>
 
@@ -76,7 +81,7 @@ const handleChipClick = (chip: number) => {
       :min="minBetUnits"
       :max="maxBetUnits"
       :step="minBetUnits"
-      :disabled="isSymbolEnabled"
+      :disabled="!enabled"
       :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
       type="number"
       ref="inputRef"

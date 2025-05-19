@@ -5,13 +5,14 @@ import { useRoute } from 'vue-router'
 
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
-import { useGameStore } from '@/stores'
+import { useGameStore, useSpanStore } from '@/stores'
 import type { GameTypeId } from '@/types'
 import GameResultList from './GameResultList.vue'
 
 const { t } = useI18n()
 const route = useRoute()
 const gameStore = useGameStore()
+const spanStore = useSpanStore()
 const currentPage = ref(1)
 const pageSize = ref(20)
 const total = ref(0)
@@ -31,7 +32,7 @@ const orderFilterList = [
 
 const handleClickFilter = () => {
   // TODO: 串接期數 input 的值
-  gameStore.getGameResultsFromWs({
+  spanStore.getGameResultsFromWs({
     page: currentPage.value,
     size: pageSize.value,
     gameId: gameFilterId.value || gameStore.currentGameId,
@@ -74,7 +75,7 @@ watch(
   ([newPageSize, newCurrentPage, newGameFilterId]) => {
     if (!gameStore.currentGameId) return
 
-    gameStore.getGameResultsFromWs({
+    spanStore.getGameResultsFromWs({
       page: newCurrentPage,
       size: newPageSize,
       gameId: newGameFilterId || gameStore.currentGameId,
@@ -86,7 +87,7 @@ watch(
 )
 
 watch(
-  () => gameStore.gameResultPageInfo,
+  () => spanStore.gameResultPageInfo,
   (newVal) => {
     if (newVal) {
       total.value = newVal.total
@@ -205,6 +206,7 @@ onMounted(() => {
       <template #footer>
         <TablePagination
           v-model:currentPage="currentPage"
+          dark
           :pageSize="pageSize"
           :totalCount="total"
         />

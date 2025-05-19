@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useGameStore, useQiusePlayStore } from '@/stores'
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
 
 interface Props {
@@ -15,11 +15,12 @@ const props = defineProps<Props>()
 
 const { t } = useI18n()
 
+const selfPlayStore = useQiusePlayStore()
 const authStore = useAuthStore()
 const gameStore = useGameStore()
 
 const getOddsForBetType = (betType: QiuseTypes) =>
-  gameStore.getQiuseOddsObject({
+  selfPlayStore.getQiuseOddsObject({
     betType,
     isOddsMode: authStore.isOddsMode,
     color: props.color as QiuseColors,
@@ -28,6 +29,17 @@ const getOddsForBetType = (betType: QiuseTypes) =>
   })
 
 const handleToggleQiuseBetType = (betType: QiuseTypes) => {
+  if (
+    !selfPlayStore.checkQiuseSymbolEnabled({
+      color: props.color as QiuseColors,
+      betType,
+      pickType: props.pickType,
+      serial: props.tabIndex.toString(),
+    })
+  ) {
+    return
+  }
+
   gameStore.toggleQiuseSelectedBetType(props.color as QiuseColors, betType)
 }
 
@@ -120,10 +132,16 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
         v-if="groupIndex === 0"
         @click="handleToggleQiuseBetType(QiuseTypes.single)"
         :class="[
-          'border-wave-${color} col-span-2 flex h-[44px] items-center justify-start rounded-[8px] border px-[10px]',
+          `border-wave-${color} col-span-2 flex h-[44px] items-center justify-start rounded-[8px] border px-[10px]`,
           isSelected(QiuseTypes.single)
             ? `bg-wave-${color} text-white border-wave-${color}`
             : 'bg-[#FFEAEA]',
+          !selfPlayStore.checkQiuseSymbolEnabled({
+            color: color as QiuseColors,
+            betType: QiuseTypes.single,
+            pickType: props.pickType,
+            serial: props.tabIndex.toString(),
+          }) && 'bg-gray-300', // TODO: 設計稿目前沒有 disabled 的狀態
         ]"
       >
         <span
@@ -157,6 +175,12 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
           isSelected(betItem.betType)
             ? `bg-wave-${color} text-white border-wave-${color}`
             : 'bg-[#FFEAEA]',
+          !selfPlayStore.checkQiuseSymbolEnabled({
+            color: props.color as QiuseColors,
+            betType: betItem.betType,
+            pickType: props.pickType,
+            serial: props.tabIndex.toString(),
+          }) && 'bg-gray-300', // TODO: 設計稿目前沒有 disabled 的狀態
         ]"
       >
         <span

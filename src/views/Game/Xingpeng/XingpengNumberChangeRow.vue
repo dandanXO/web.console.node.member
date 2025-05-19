@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore } from '@/stores'
+import { useAuthStore, useXingpengPlayStore } from '@/stores'
 import starSvg from '@/assets/images/star.svg'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
@@ -18,18 +18,18 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useXingpengPlayStore()
 const authStore = useAuthStore()
-const gameStore = useGameStore()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const rewardRateOpt = computed(() => {
-  const rewardOptionMap = gameStore.getXingpengNumberRewardOptionMap(paddedNumber.value) as any
+  const rewardOptionMap = selfPlayStore.getXingpengNumberRewardOptionMap(paddedNumber.value) as any
   return rewardOptionMap[props.play] as PlayControlRewardOption | undefined
 })
 
 const retainRateOpt = computed(() => {
-  const retainOptionMap = gameStore.getXingpengNumberRetainOptionMap(paddedNumber.value) as any
+  const retainOptionMap = selfPlayStore.getXingpengNumberRetainOptionMap(paddedNumber.value) as any
   return retainOptionMap[props.play] as PlayControlRetainOption | undefined
 })
 

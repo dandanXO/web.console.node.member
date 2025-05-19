@@ -9,19 +9,17 @@ export interface RspSlipError {
   }
 }
 
-/** 回傳注單 */
-export interface RspSlip<D = any, E extends RspSlipError = RspSlipError> {
+export interface RspSlipBase {
   id: string
-  user_id: string
-  user_category: number
-  user_kind: number
-  user_cf: string
-  user_ct: string
-  user_cg: string
   order_id: string
   game_id: string
   span_id: string
   play_id: string
+  user_id: string
+  user_category: number
+  user_cf: string
+  user_ct: string
+  user_cg: string
   count: number
   amount: string
   retain_rate: string
@@ -31,6 +29,11 @@ export interface RspSlip<D = any, E extends RspSlipError = RspSlipError> {
   reward_rate: string
   reward_amount: string
   remain_amount: string
+}
+
+/** 回傳注單 */
+export interface RspSlip<D = any, E extends RspSlipError = RspSlipError> extends RspSlipBase {
+  user_kind: number
   /** 回傳注單資料 */
   data: D
   /** 回傳注單錯誤 */

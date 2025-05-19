@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
+import { useQuancheTemaZhengmaPlayStore } from '@/stores'
 
 interface Props {
   symbol: string
@@ -11,7 +11,7 @@ defineProps<Props>()
 
 defineEmits(['input-focus', 'input-click'])
 
-const gameStore = useGameStore()
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 </script>
 
 <template>
@@ -24,7 +24,7 @@ const gameStore = useGameStore()
       <span class="text-txt-card-base">@</span>
 
       <span class="text-wave-red">
-        {{ gameStore.getShuangmianRateDisplay(symbol) }}
+        {{ selfPlayStore.getShuangmianRateDisplay(symbol) }}
       </span>
     </div>
 

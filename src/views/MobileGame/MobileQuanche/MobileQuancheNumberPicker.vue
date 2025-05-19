@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
@@ -12,6 +12,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
 
 const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() => props.number))
@@ -19,7 +20,7 @@ const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() =>
 const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
 
 const isNumberEnabled = computed<boolean>(() => {
-  return !!gameStore.playControlRenderOptionMap.get(paddedNumber.value)?.enabled
+  return !!selfPlayStore.playStepMap[paddedNumber.value]?.enabled
 })
 
 // TODO: 從後端取得被特殊標記的球號
