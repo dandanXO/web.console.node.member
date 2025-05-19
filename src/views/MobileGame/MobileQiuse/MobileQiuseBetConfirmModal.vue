@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useBetStore, useGameStore } from '@/stores'
+import { useBetStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { MobileModal } from '@/components/MobileModal'
 
@@ -9,7 +9,6 @@ defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
 const open = ref(false)
 
-const gameStore = useGameStore()
 const betStore = useBetStore()
 
 const showModal = () => {
