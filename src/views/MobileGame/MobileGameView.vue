@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
 import MobileGameNavbar from './MobileGameNavbar.vue'
-import MobileGameMarquee from './MobileGameMarquee.vue'
+import MobileGameStatus from './MobileGameStatus.vue'
 import MobileSpanResultsSwitcher from './MobileSpanResultsSwitcher.vue'
 import MobilePlayNavbar from './MobilePlayNavbar.vue'
 import MobileGameDashboard from './MobileGameDashboard.vue'
@@ -20,7 +20,7 @@ const { isSpanOpened, currentSpanInfo } = storeToRefs(gameStore)
     class="flex h-screen flex-1 flex-col items-center bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center"
   >
     <MobileGameNavbar />
-    <MobileGameMarquee />
+    <MobileGameStatus />
     <MobileSpanResultsSwitcher />
 
     <div class="w-full flex-1 overflow-y-auto">

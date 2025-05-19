@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import { OrderStatus } from '@/types'
 import MobileGameNavbar from '../MobileGame/MobileGameNavbar.vue'
-import MobileGameMarquee from '../MobileGame/MobileGameMarquee.vue'
+import MobileGameStatus from '../MobileGame/MobileGameStatus.vue'
 import MobileGameOrderNavbar from './MobileGameOrderNavbar.vue'
 import MobileInstantOrders from './MobileInstantOrders.vue'
 import MobileCategorizedOrders from './MobileCategorizedOrders.vue'
@@ -17,7 +17,7 @@ const currentTab = ref<OrderStatus | 'ALL'>('ALL')
     class="flex h-screen flex-1 flex-col items-center bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center"
   >
     <MobileGameNavbar />
-    <MobileGameMarquee />
+    <MobileGameStatus />
 
     <div class="w-full flex-1 overflow-y-auto pb-[60px]">
       <MobileGameOrderNavbar v-model="currentOrderType" />
