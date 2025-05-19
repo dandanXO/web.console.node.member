@@ -1,21 +1,25 @@
 <script setup lang="ts">
 import { ref, toRef } from 'vue'
 
-import { useXingpengPlayStore } from '@/stores'
-import { useXingpengBetResult } from '@/composables'
-import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
-import { MobileModal } from '@/components/MobileModal'
 import { getErrorMessageKey } from '@/utils/error'
+import { useXingpengBetResult } from '@/composables'
+import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { useBetStore, useXingpengPlayStore } from '@/stores'
+import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
+
+import { MobileModal } from '@/components/MobileModal'
+import MobileXingpengPillarNumberList from './MobileXingpengPillarNumberList.vue'
 
 const props = defineProps<{ betReqMsg?: XingpengBetReqMsg; showConfirmLoading?: boolean }>()
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
+const betStore = useBetStore()
 const selfPlayStore = useXingpengPlayStore()
 
 const open = ref(false)
 
-const { reqOrders, rspOrders, sets, totalAmount, resultOrders, isAbleToBet } = useXingpengBetResult(
+const { rspOrders, sets, resultOrders, isAbleToBet } = useXingpengBetResult(
   toRef(() => props.betReqMsg),
 )
 
@@ -58,75 +62,62 @@ defineExpose({ showModal, addRspData, close })
       <slot name="subtitle" />
     </template>
 
-    <div class="min-h-0 flex-1 overflow-y-auto bg-white p-5">
+    <div class="min-h-0 flex-1 overflow-y-auto bg-white">
       <div class="mb-2">
         <template v-if="selfPlayStore.isLianpeng">
-          <div
-            class="flex flex-wrap text-lg font-bold text-wave-blue"
-            v-for="(set, setIndex) in sets"
-            :key="setIndex"
-          >
-            <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
-              <span>{{ num }}</span>
-              <span v-if="numIndex < set.length - 1">,</span>
-            </span>
-          </div>
-        </template>
-
-        <!-- TODO: refactor with <MobileXingpengPillarNumberList /> -->
-        <template v-if="selfPlayStore.isZhupeng">
-          <div
-            class="flex items-center gap-2.5 border-b border-bw-100 py-2"
-            v-for="(set, setIndex) in sets"
-            :key="setIndex"
-          >
+          <div class="flex flex-wrap items-center justify-center bg-[#383838] p-1">
             <div
-              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#727272] text-[11px] text-white"
+              v-for="(number, index) in sets[0]"
+              :key="number"
+              class="font-arial text-[16px] font-bold text-[#FFEC87]"
             >
-              {{ setIndex + 1 }}
-            </div>
-            <div class="flex flex-1 flex-wrap text-lg font-bold leading-none text-wave-blue">
-              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
-                <span>{{ num }}</span>
-                <span v-if="numIndex < set.length - 1">,</span>
-              </span>
+              <span>{{ number }}</span>
+              <span v-if="index < sets[0].length - 1" class="mr-1">, </span>
             </div>
           </div>
         </template>
 
-        <!-- TODO: refactor with <MobileXingpengPillarNumberList /> -->
-        <template v-if="selfPlayStore.isShuangxingLianzhupeng">
-          <div
-            class="flex items-center gap-2.5 border-b border-bw-100 py-[5px]"
-            v-for="(set, setIndex) in sets"
-            :key="setIndex"
-          >
-            <div
-              class="flex h-[18px] items-center justify-center rounded-full bg-[#727272] px-2 text-[11px] text-white"
-            >
-              {{
-                setIndex === 0
-                  ? $t('xingpengBetDashboard.lian2xing')
-                  : $t('xingpengBetDashboard.zhu3xing')
-              }}
-            </div>
-            <div class="flex flex-1 flex-wrap text-lg font-bold text-wave-blue">
-              <span v-for="(num, numIndex) in set" :key="num" class="mr-1">
-                <span>{{ num }}</span>
-                <span v-if="numIndex < set.length - 1">,</span>
-              </span>
-            </div>
-          </div>
-        </template>
+        <div v-if="selfPlayStore.isZhupeng" class="bg-[#383838] p-2">
+          <MobileXingpengPillarNumberList
+            v-for="n in ZHUPENG_PILLAR_COUNT"
+            :key="n"
+            :index="n - 1"
+            :numbers="sets[n - 1]?.map(Number)"
+          />
+        </div>
+        <div v-else-if="selfPlayStore.isShuangxingLianzhupeng" class="bg-[#383838] p-2">
+          <MobileXingpengPillarNumberList
+            :index="0"
+            :title="$t('xingpengPillarPicker.lian2xing')"
+            :numbers="sets[0]?.map(Number)"
+          />
+          <MobileXingpengPillarNumberList
+            :index="1"
+            :title="$t('xingpengPillarPicker.zhu3xing')"
+            :numbers="sets[1]?.map(Number)"
+          />
+        </div>
+        <div v-else-if="selfPlayStore.isShuanglianpeng" class="bg-[#383838] p-2">
+          <MobileXingpengPillarNumberList
+            :index="0"
+            :title="$t('xingpengPillarPicker.lian2xing')"
+            :numbers="sets[0]?.map(Number)"
+          />
+          <MobileXingpengPillarNumberList
+            :index="1"
+            :title="$t('xingpengPillarPicker.lian2xing')"
+            :numbers="sets[1]?.map(Number)"
+          />
+        </div>
       </div>
 
-      <div class="flex flex-col gap-px">
+      <div class="flex flex-col gap-px p-5">
         <div
-          class="text-[14px] font-medium text-bw-800"
+          class="p-1 text-[14px] font-medium text-bw-800"
           v-for="order in resultOrders"
           :key="order.playId"
         >
-          <span class="mr-2 font-bold">
+          <span class="mr-2 font-bold text-wave-blue">
             {{ $t(`xingpengBetCountType.${order.playId.split('_')[0]}`) }}
           </span>
 
@@ -160,7 +151,7 @@ defineExpose({ showModal, addRspData, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ reqOrders.length }}</span>
+        <span class="font-bold text-[#83B4FF]">{{ betStore.testBetConfirmTotalSlips }}</span>
       </div>
 
       <div class="flex-1"></div>
@@ -168,7 +159,7 @@ defineExpose({ showModal, addRspData, close })
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ totalAmount.isNaN() ? '-' : totalAmount }}</span>
+        <span class="font-bold text-main-400">{{ betStore.testBetConfirmTotalAmount }}</span>
       </div>
     </div>
   </MobileModal>

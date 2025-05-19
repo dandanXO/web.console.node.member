@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, toRef } from 'vue'
 
-import { useBetStore } from '@/stores'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { getErrorMessageKey } from '@/utils/error'
+import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { useBetStore, useTiandipengPlayStore } from '@/stores'
+import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
+import { useTiandipengBetResult } from '@/composables/useTiandipengBetResult'
+
 import { MobileModal } from '@/components/MobileModal'
-import {
-  BetResultOrderStatus,
-  type TiandipengPlayId,
-  type XingpengBetReqMsg,
-  type XingpengBetRspData,
-  type XingpengRspOrder,
-  type TiandipengBetCountType,
-} from '@/types'
+import MobileTiandipengPillarNumberList from './MobileTiandipengPillarNumberList.vue'
 
 interface Props {
   betReqMsg?: XingpengBetReqMsg
@@ -23,86 +19,33 @@ const props = defineProps<Props>()
 
 defineEmits<{ (e: 'cancel'): void; (e: 'confirm'): void }>()
 
-const open = ref(false)
-const rspOrders = ref<XingpengRspOrder[]>([])
-
-const reqOrders = computed(() => props.betReqMsg?.data.orders ?? [])
-
 const betStore = useBetStore()
+const selfPlayStore = useTiandipengPlayStore()
+
+const open = ref(false)
+
+const { rspOrders, resultOrders, sets, isAbleToBet } = useTiandipengBetResult(
+  toRef(() => props.betReqMsg),
+)
 
 const showModal = () => {
+  // 先依照星碰玩法排序
+  rspOrders.value = []
   open.value = true
+}
+
+// 將後端回傳的 RSP 加進彈窗內容
+const addRspData = (rspData: XingpengBetRspData) => {
+  rspOrders.value.push(...rspData.msg.orders)
 }
 
 const close = () => {
   open.value = false
 }
 
-const addRspData = (rspData: XingpengBetRspData) => {
-  rspOrders.value.push(...rspData.msg.orders)
-}
-
 const resetRspOrders = () => {
-  console.log('resetRspOrders')
   rspOrders.value = []
 }
-
-const playInOrders: string[] = [
-  'TIANDIPENG2_LIANPENG',
-  'TIANDIPENG3_LIANPENG',
-  'TIANDIPENG3_ZHUPENG',
-] satisfies TiandipengPlayId[]
-
-/** 按照預定順序排列下注玩法 */
-const sortedPlayIds = computed(() => {
-  console.log('reqOrders.value', reqOrders.value)
-  return reqOrders.value
-    .slice()
-    .sort((a, b) => playInOrders.indexOf(a.play_id!) - playInOrders.indexOf(b.play_id!))
-    .map((order) => order.play_id)
-})
-
-const resultOrders = computed(() => {
-  console.log('rspOrders', rspOrders.value)
-  const orders = sortedPlayIds.value.map((playId) => {
-    // 每個星碰玩法應只有一個 order
-    const order = rspOrders.value.find((order) => order.play_id === playId)
-    if (!order)
-      // 等待回應
-      return {
-        playId,
-        status: BetResultOrderStatus.pending,
-      }
-
-    const isSuccess = order.slips[0] && order.slips.every((slip) => !slip.error)
-    if (!isSuccess)
-      // 錯誤 order
-      return {
-        playId,
-        status: BetResultOrderStatus.error,
-        errorCode: order.slips[0].error?.code,
-      }
-
-    // 成功 order
-    return {
-      playId,
-      status: BetResultOrderStatus.success,
-      // 每個 slip 下注金額應相同，直接取第一筆
-      amountPerPeng: order.slips[0].amount,
-      // 每個 slip 都有自己的碰數
-      totalCount: order.slips.reduce((total, slip) => total + slip.count, 0),
-      // 直接取下注金額
-      totalAmount: order.amount,
-      reward_rate: order.slips[0].reward_rate,
-    }
-  })
-
-  return orders
-})
-
-const isAbleToBet = computed(() => {
-  return resultOrders.value.every((order) => order.status === BetResultOrderStatus.success)
-})
 
 defineExpose({
   showModal,
@@ -131,48 +74,65 @@ defineExpose({
       <slot name="subtitle" />
     </template>
 
-    <div class="min-h-0 flex-1 overflow-y-auto bg-white p-5">
-      <div v-show="resultOrders.length > 0" class="flex flex-col">
+    <div class="min-h-0 flex-1 overflow-y-auto bg-white">
+      <div v-if="selfPlayStore.isTianLianpeng" class="bg-[#383838] p-2">
+        <MobileTiandipengPillarNumberList
+          :index="0"
+          :title="$t('tiandipengPillarPicker.tema')"
+          :numbers="sets[0]?.map(Number)"
+        />
+        <MobileTiandipengPillarNumberList
+          :index="1"
+          :title="$t('tiandipengPillarPicker.zhengma')"
+          :numbers="sets[1]?.map(Number)"
+        />
+      </div>
+
+      <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
+        <MobileTiandipengPillarNumberList
+          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          :key="n"
+          :index="n - 1"
+          :title="
+            n === 1
+              ? $t('tiandipengPillarPicker.tema')
+              : `${$t('tiandipengPillarPicker.zhu')}${n - 1}`
+          "
+          :numbers="sets[n - 1]?.map(Number)"
+        />
+      </div>
+
+      <div class="flex flex-col gap-px p-5">
         <div
+          class="p-1 text-[14px] font-medium text-bw-800"
           v-for="order in resultOrders"
           :key="order.playId"
-          class="flex min-h-9 items-center gap-[5px] p-[5px]"
         >
+          <span class="mr-2 font-bold text-wave-blue">
+            {{ $t(`tiandipengBetCountType.${order.playId.split('_')[0]}`) }}
+          </span>
+
           <template v-if="order.status === BetResultOrderStatus.success">
-            <div class="flex items-center gap-[3px] p-[5px] font-arial text-base">
-              <span class="w-[120px] font-bold text-wave-blue">
-                {{ $t(`tiandipengBetCountType.${order.playId.split('_')[0]}`) }}
-                {{
-                  betStore.activeTiandipengBetCounts[
-                    order.playId.split('_')[0] as TiandipengBetCountType
-                  ]
-                }}
-                {{ $t('tiandipengBetDashboard.peng') }}
-              </span>
-
-              <span class="text-txt-card-base">@</span>
-
-              <span class="text-wave-red">
-                {{ toFixedWithoutTrailingZero(order.reward_rate ?? '0', 2) }}
-              </span>
-            </div>
-
-            <span class="font-arial font-bold text-txt-base">{{ order.totalAmount }}</span>
+            <span>(每碰</span>
+            <span class="px-0.5 font-bold text-txt-attention">{{ order.amountPerPeng }}</span>
+            <span>元 x</span>
+            <span class="px-0.5 font-bold text-wave-blue">{{ order.totalCount }}</span>
+            <span>碰)=</span>
+            <span class="px-0.5 font-bold text-txt-attention">${{ order.totalAmount }}</span>
           </template>
+
           <template v-else-if="order.status === BetResultOrderStatus.error">
-            <div class="text-txt-card-base">
+            <span class="text-txt-card-base">
               {{ $t(`errorCode.${getErrorMessageKey(order.errorCode)}`) }}
-            </div>
+            </span>
           </template>
+
           <template v-else>
-            <div>
-              {{ $t(`tiandipengBetCountType.${order.playId.split('_')[0]}`) }}
-              <span>[</span>
-              <span class="mx-1 text-txt-attention">
-                {{ $t(`shuangmianDashboard.waitingForResponse`) }}......
-              </span>
-              <span>]</span>
-            </div>
+            <span>[</span>
+            <span class="mx-1 text-txt-attention">
+              {{ $t(`shuangmianDashboard.waitingForResponse`) }}......
+            </span>
+            <span>]</span>
           </template>
         </div>
       </div>

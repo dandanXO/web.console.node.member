@@ -224,14 +224,14 @@ onMounted(() => {
     </template>
 
     <template #bet-number-list>
-      <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
+      <div class="flex flex-wrap items-center justify-center bg-[#383838] p-1">
         <div
           v-for="(number, index) in gameStore.sortedSelectedNumbers"
           :key="number"
           class="font-arial text-[16px] font-bold text-[#FFEC87]"
         >
           <span>{{ padLeadingZero(number, 2) }}</span>
-          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
+          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">, </span>
         </div>
       </div>
     </template>

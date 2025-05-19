@@ -276,16 +276,37 @@ onMounted(() => {
     </template>
 
     <template #bet-number-list>
-      <div v-if="selfPlayStore.isZhupeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+      <div v-if="selfPlayStore.isZhupeng" class="bg-[#383838] p-2">
+        <MobileXingpengPillarNumberList
+          v-for="n in ZHUPENG_PILLAR_COUNT"
+          :key="n"
+          :index="n - 1"
+          :numbers="gameStore.getPillarNumbers(n - 1)"
+        />
       </div>
-      <div v-else-if="selfPlayStore.isShuangxingLianzhupeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
-        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.zhu3xing')" />
+      <div v-else-if="selfPlayStore.isShuangxingLianzhupeng" class="bg-[#383838] p-2">
+        <MobileXingpengPillarNumberList
+          :index="0"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          :numbers="gameStore.getPillarNumbers(0)"
+        />
+        <MobileXingpengPillarNumberList
+          :index="1"
+          :title="$t('xingpengPillarPicker.zhu3xing')"
+          :numbers="gameStore.getPillarNumbers(1)"
+        />
       </div>
-      <div v-else-if="selfPlayStore.isShuanglianpeng" class="bg-[#494949] p-2">
-        <MobileXingpengPillarNumberList :index="0" :title="$t('xingpengPillarPicker.lian2xing')" />
-        <MobileXingpengPillarNumberList :index="1" :title="$t('xingpengPillarPicker.lian2xing')" />
+      <div v-else-if="selfPlayStore.isShuanglianpeng" class="bg-[#383838] p-2">
+        <MobileXingpengPillarNumberList
+          :index="0"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          :numbers="gameStore.getPillarNumbers(0)"
+        />
+        <MobileXingpengPillarNumberList
+          :index="1"
+          :title="$t('xingpengPillarPicker.lian2xing')"
+          :numbers="gameStore.getPillarNumbers(1)"
+        />
       </div>
     </template>
 
