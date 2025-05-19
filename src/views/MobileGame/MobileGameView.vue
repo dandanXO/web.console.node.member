@@ -2,14 +2,15 @@
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
+import { useGameStore } from '@/stores'
 import MobileGameNavbar from './MobileGameNavbar.vue'
 import MobileGameMarquee from './MobileGameMarquee.vue'
 import MobileSpanResultsSwitcher from './MobileSpanResultsSwitcher.vue'
 import MobilePlayNavbar from './MobilePlayNavbar.vue'
 import MobileGameDashboard from './MobileGameDashboard.vue'
 import MobilePlaysModal from './MobilePlaysModal.vue'
+import MobileClosedGameMessage from './MobileClosedGameMessage.vue'
 
-import { useGameStore } from '@/stores'
 const showPlaysModal = ref(false)
 const gameStore = useGameStore()
 const { isSpanOpened, currentSpanInfo } = storeToRefs(gameStore)
@@ -24,15 +25,7 @@ const { isSpanOpened, currentSpanInfo } = storeToRefs(gameStore)
 
     <div class="w-full flex-1 overflow-y-auto">
       <template v-if="currentSpanInfo && !isSpanOpened">
-        <div class="flex h-full items-center justify-center">
-          <div>
-            <img src="@/assets/images/game-closeGame.svg" />
-            <p class="mt-[20px] text-center text-[18px] font-bold text-white">
-              {{ $t('gameStatus.thisGame')
-              }}<span class="text-[#166EC0]">{{ $t('gameStatus.closed') }}</span>
-            </p>
-          </div>
-        </div>
+        <MobileClosedGameMessage />
       </template>
       <template v-else>
         <MobilePlayNavbar @toggle-plays-modal="showPlaysModal = !showPlaysModal" />
