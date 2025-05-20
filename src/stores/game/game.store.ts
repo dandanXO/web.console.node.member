@@ -83,6 +83,9 @@ export const useGameStore = defineStore('game', () => {
    */
   const isSpanOpened = computed(() => spanStatus.value === SpanStatus.opened)
 
+  /**
+   * TODO: put into self custody play store, remove from here (SL-955)
+   */
   const {
     sortedSelectedNumbers,
     selectedNumbersSet,

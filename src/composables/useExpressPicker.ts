@@ -200,6 +200,7 @@ export const useExpressPicker = () => {
     }
   }
 
+  // FIXME: 最終要棄用此方法，因為 ExpressPicker 的 quick-select emit 個別處理 (SL-955)
   const quickSelect = (arr: number[]) => {
     if (playStore.currentMainPlayId === 'XINGPENG' && xingpengPlayStore.isZhupengLike) {
       zhupengLikeQuickSelect(arr)
