@@ -88,11 +88,15 @@ const handleAddUnits = (units: number) => {
 }
 
 const handleQuickSelect = (numbers: number[]) => {
-  if (selfPlayStore.isSameSelectedNumbers(numbers)) {
+  const enabledNumbers = numbers.filter(
+    (num) => selfPlayStore.playStepMap[padLeadingZero(num, 2)]?.enabled,
+  )
+
+  if (selfPlayStore.isSameSelectedNumbers(enabledNumbers)) {
     selfPlayStore.clearSelectedNumbers()
   } else {
     selfPlayStore.clearSelectedNumbers()
-    selfPlayStore.addSelectedNumbers(numbers)
+    selfPlayStore.addSelectedNumbers(enabledNumbers)
   }
 }
 
