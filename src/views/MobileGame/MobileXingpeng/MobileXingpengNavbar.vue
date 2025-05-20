@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 
 import { useGameStore, useXingpengPlayStore } from '@/stores'
-import MobileExpressPicker from '../MobileExpressPicker.vue'
+import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
 
 defineEmits(['openSubPlayPickerModal'])
 
@@ -63,6 +63,6 @@ const expressPickerShow = computed(() => {
   </div>
 
   <div v-show="expressPickerShow">
-    <MobileExpressPicker v-model="expressPickerOpen" />
+    <MobileExpressPickerLegacy v-model="expressPickerOpen" />
   </div>
 </template>

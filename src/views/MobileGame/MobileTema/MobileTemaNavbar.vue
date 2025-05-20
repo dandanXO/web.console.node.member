@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import { TemaNavId } from '@/types'
 
-import MobileExpressPicker from '../MobileExpressPicker.vue'
+import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
 
 const navId = defineModel<TemaNavId>()
 
@@ -55,5 +55,5 @@ const tabs = [
     </a>
   </div>
 
-  <MobileExpressPicker v-model="expressPickerOpen" />
+  <MobileExpressPickerLegacy v-model="expressPickerOpen" />
 </template>

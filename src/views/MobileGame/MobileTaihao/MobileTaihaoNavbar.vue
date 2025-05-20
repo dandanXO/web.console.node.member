@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
-import MobileExpressPicker from '../MobileExpressPicker.vue'
+import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
 
 const expressPickerOpen = ref(false)
 
@@ -44,7 +44,7 @@ watch(selectedTab, (newVal) => {
     </a>
   </div>
 
-  <MobileExpressPicker
+  <MobileExpressPickerLegacy
     :feature-flags-override="{ lineSelect: true, zodiacSelect: false, quickSelect: false }"
     v-model="expressPickerOpen"
   />

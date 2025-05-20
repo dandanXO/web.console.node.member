@@ -4,7 +4,7 @@ import { onMounted, ref } from 'vue'
 import { ZhengmaNavId } from '@/types'
 import { useQuancheTemaZhengmaPlayStore } from '@/stores'
 
-import MobileExpressPicker from '../MobileExpressPicker.vue'
+import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
 
 const navId = defineModel<ZhengmaNavId>()
 
@@ -94,5 +94,5 @@ onMounted(() => {
     </button>
   </div>
 
-  <MobileExpressPicker v-model="expressPickerOpen" />
+  <MobileExpressPickerLegacy v-model="expressPickerOpen" />
 </template>

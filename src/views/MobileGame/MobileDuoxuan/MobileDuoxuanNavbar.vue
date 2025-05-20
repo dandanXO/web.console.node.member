@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 import { useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
-import MobileExpressPicker from '../MobileExpressPicker.vue'
+import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
 
 defineEmits(['openSubPlayPickerModal'])
 
@@ -45,7 +45,7 @@ const selfPlayStore = useDuoxuanPlayStore()
     </a>
   </div>
 
-  <MobileExpressPicker
+  <MobileExpressPickerLegacy
     :feature-flags-override="{ tensSelect: false, quickSelect: false }"
     v-model="expressPickerOpen"
   />
