@@ -3,14 +3,14 @@ import { onMounted, ref } from 'vue'
 
 import { ZhengmaNavId } from '@/types'
 import { useQuancheTemaZhengmaPlayStore } from '@/stores'
-
-import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
+import { padLeadingZero } from '@/utils/numbers'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 const navId = defineModel<ZhengmaNavId>()
 
-const selfPlayStore = useQuancheTemaZhengmaPlayStore()
-
 const expressPickerOpen = ref(false)
+
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 
 const tabs = [
   {
@@ -42,6 +42,19 @@ const tabs = [
 
 const handleClickNavButton = (item: number) => {
   selfPlayStore.updateZhengmaBallIndex(item.toString())
+}
+
+const handleQuickSelect = (numbers: number[]) => {
+  const enabledNumbers = numbers.filter(
+    (num) => selfPlayStore.playStepMap[padLeadingZero(num, 2)]?.enabled,
+  )
+
+  if (selfPlayStore.isSameSelectedNumbers(enabledNumbers)) {
+    selfPlayStore.clearSelectedNumbers()
+  } else {
+    selfPlayStore.clearSelectedNumbers()
+    selfPlayStore.addSelectedNumbers(enabledNumbers)
+  }
 }
 
 onMounted(() => {
@@ -94,5 +107,5 @@ onMounted(() => {
     </button>
   </div>
 
-  <MobileExpressPickerLegacy v-model="expressPickerOpen" />
+  <MobileExpressPicker v-model="expressPickerOpen" @quickSelect="handleQuickSelect" />
 </template>

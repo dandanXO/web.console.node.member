@@ -2,12 +2,15 @@
 import { ref } from 'vue'
 
 import { TemaNavId } from '@/types'
-
-import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
+import { useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { padLeadingZero } from '@/utils/numbers'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 const navId = defineModel<TemaNavId>()
 
 const expressPickerOpen = ref(false)
+
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 
 const tabs = [
   {
@@ -35,6 +38,19 @@ const tabs = [
     },
   },
 ]
+
+const handleQuickSelect = (numbers: number[]) => {
+  const enabledNumbers = numbers.filter(
+    (num) => selfPlayStore.playStepMap[padLeadingZero(num, 2)]?.enabled,
+  )
+
+  if (selfPlayStore.isSameSelectedNumbers(enabledNumbers)) {
+    selfPlayStore.clearSelectedNumbers()
+  } else {
+    selfPlayStore.clearSelectedNumbers()
+    selfPlayStore.addSelectedNumbers(enabledNumbers)
+  }
+}
 </script>
 
 <template>
@@ -55,5 +71,5 @@ const tabs = [
     </a>
   </div>
 
-  <MobileExpressPickerLegacy v-model="expressPickerOpen" />
+  <MobileExpressPicker v-model="expressPickerOpen" @quickSelect="handleQuickSelect" />
 </template>

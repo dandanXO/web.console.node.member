@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
@@ -13,11 +13,10 @@ interface Props {
 const props = defineProps<Props>()
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
-const gameStore = useGameStore()
 
 const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() => props.number))
 
-const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
+const isSelected = computed<boolean>(() => selfPlayStore.selectedNumbersSet.has(props.number))
 
 const isNumberEnabled = computed<boolean>(() => {
   return !!selfPlayStore.playStepMap[paddedNumber.value]?.enabled
@@ -59,7 +58,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  gameStore.toggleSelectedNumber(idx)
+  selfPlayStore.toggleSelectedNumber(idx)
 }
 </script>
 

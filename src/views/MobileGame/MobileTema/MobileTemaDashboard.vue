@@ -10,7 +10,13 @@ import {
   type SocketResponseData,
   type ShuangmianSymbol,
 } from '@/types'
-import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useSocketStore,
+  useQuancheTemaZhengmaPlayStore,
+} from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -34,9 +40,9 @@ const toast = useToast()
 const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const playStore = usePlayStore()
 const betStore = useBetStore()
-
 const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
@@ -74,11 +80,11 @@ const focusSymbol = (symbol?: string) => {
 }
 
 const handleBetNumpadUpdate = (value: string) => {
-  if (temaNavId.value === TemaNavId.numbers) {
+  if (temaNavId.value !== TemaNavId.shuangmian) {
     if (focusedNumber.value !== undefined) {
       betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
     } else {
-      gameStore.sortedSelectedNumbers.forEach((number) =>
+      selfPlayStore.sortedSelectedNumbers.forEach((number) =>
         betStore.updateDanmaBetsMap(number.toString(), Number(value)),
       )
     }
@@ -86,7 +92,7 @@ const handleBetNumpadUpdate = (value: string) => {
     if (focusedSymbol.value !== undefined) {
       betStore.updateShuangmianBetsMap(focusedSymbol.value as ShuangmianSymbol, Number(value))
     } else {
-      gameStore.sortedSelectedSymbols.forEach((symbol) =>
+      selfPlayStore.sortedSelectedSymbols.forEach((symbol) =>
         betStore.updateShuangmianBetsMap(symbol as ShuangmianSymbol, Number(value)),
       )
     }
@@ -96,15 +102,15 @@ const handleBetNumpadUpdate = (value: string) => {
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
 
-  if (temaNavId.value === TemaNavId.numbers) {
-    focusNumber(gameStore.sortedSelectedNumbers[0])
+  if (temaNavId.value !== TemaNavId.shuangmian) {
+    focusNumber(selfPlayStore.sortedSelectedNumbers[0])
   } else {
-    focusSymbol(gameStore.sortedSelectedSymbols[0])
+    focusSymbol(selfPlayStore.sortedSelectedSymbols[0])
   }
 }
 
 const clearBetBottomModal = () => {
-  if (temaNavId.value === TemaNavId.numbers) {
+  if (temaNavId.value !== TemaNavId.shuangmian) {
     betStore.clearDanmaBetsMap()
     focusNumber()
   } else {
@@ -117,7 +123,7 @@ const clearBetBottomModal = () => {
 }
 
 const confirmBetBottomModal = () => {
-  if (temaNavId.value === TemaNavId.numbers) {
+  if (temaNavId.value !== TemaNavId.shuangmian) {
     betStore.postBetsToWs({ isTest: true })
   } else if (temaNavId.value === TemaNavId.shuangmian) {
     betStore.postBetsToWs({ isTest: true, isShuangmian: true })
@@ -135,12 +141,6 @@ const toastSuccess = () => {
   })
 }
 
-const toastError = () => {
-  toast.error(t('shuangmianDashboard.betFailed'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -148,7 +148,7 @@ const showBetConfirmModal = () => {
 }
 
 const confirmBetConfirmModal = () => {
-  if (temaNavId.value === TemaNavId.numbers) {
+  if (temaNavId.value !== TemaNavId.shuangmian) {
     betStore.postBetsToWs()
   } else if (temaNavId.value === TemaNavId.shuangmian) {
     betStore.postBetsToWs({ isShuangmian: true })
@@ -201,7 +201,6 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toastSuccess()
         toggleBetBottomModal(false)
-        gameStore.clearSelectedNumbers()
         closeConfirmModal()
       } else {
         showErrorToast({
@@ -221,10 +220,10 @@ onMounted(() => {
 
 watch(temaNavId, (newVal) => {
   if (newVal === TemaNavId.numbers) {
-    gameStore.clearSelectedSymbols()
+    selfPlayStore.clearSelectedSymbols()
   }
   if (newVal === TemaNavId.shuangmian) {
-    gameStore.clearSelectedNumbers()
+    selfPlayStore.clearSelectedNumbers()
   }
 })
 </script>
@@ -232,7 +231,7 @@ watch(temaNavId, (newVal) => {
 <template>
   <div class="pb-16">
     <MobileTemaNavbar v-model="temaNavId" />
-    <MobileTemaNumberPickers v-show="temaNavId === TemaNavId.numbers" />
+    <MobileTemaNumberPickers v-show="temaNavId !== TemaNavId.shuangmian" />
     <MobileShuangmianPickers
       v-show="temaNavId === TemaNavId.shuangmian"
       :items="temaZhengmaShuangmianPickerItems"
@@ -242,32 +241,32 @@ watch(temaNavId, (newVal) => {
   <MobileBetBottomSheet
     :open="
       betBottomSheetOpen &&
-      (temaNavId === TemaNavId.numbers
-        ? !!gameStore.selectedNumbersSet.size
-        : !!gameStore.selectedSymbolsSet.size)
+      (temaNavId !== TemaNavId.shuangmian
+        ? !!selfPlayStore.selectedNumbersSet.size
+        : !!selfPlayStore.selectedSymbolsSet.size)
     "
     :number-count="
-      temaNavId === TemaNavId.numbers
-        ? gameStore.selectedNumbersSet.size
-        : gameStore.selectedSymbolsSet.size
+      temaNavId !== TemaNavId.shuangmian
+        ? selfPlayStore.selectedNumbersSet.size
+        : selfPlayStore.selectedSymbolsSet.size
     "
     @confirm="openBetBottomModal()"
     @clear="
-      temaNavId === TemaNavId.numbers
-        ? gameStore.clearSelectedNumbers()
-        : gameStore.clearSelectedSymbols()
+      temaNavId !== TemaNavId.shuangmian
+        ? selfPlayStore.clearSelectedNumbers()
+        : selfPlayStore.clearSelectedSymbols()
     "
   />
 
   <MobileBetBottomModal
     :open="betBottomModalOpen"
     :count="
-      temaNavId === TemaNavId.numbers
-        ? gameStore.selectedNumbersSet.size
-        : gameStore.selectedSymbolsSet.size
+      temaNavId !== TemaNavId.shuangmian
+        ? selfPlayStore.selectedNumbersSet.size
+        : selfPlayStore.selectedSymbolsSet.size
     "
     :amount="
-      temaNavId === TemaNavId.numbers
+      temaNavId !== TemaNavId.shuangmian
         ? betStore.totalDanmaBetsUnits
         : betStore.totalShuangmianBetsUnits
     "
@@ -283,19 +282,19 @@ watch(temaNavId, (newVal) => {
 
     <template #bet-input-list>
       <div class="grid grid-cols-2 gap-2.5 p-2.5">
-        <template v-if="temaNavId === TemaNavId.numbers">
+        <template v-if="temaNavId !== TemaNavId.shuangmian">
           <MobileTemaBetInput
             :number="number"
             :focused="focusedNumber === number"
             @input-focus="focusNumber(number)"
             @input-click="focusNumber(number)"
-            v-for="number in gameStore.sortedSelectedNumbers"
+            v-for="number in selfPlayStore.sortedSelectedNumbers"
             :key="number"
           />
         </template>
         <template v-else>
           <MobileShuangmianBetInput
-            v-for="symbol in gameStore.sortedSelectedSymbols"
+            v-for="symbol in selfPlayStore.sortedSelectedSymbols"
             :key="symbol"
             :symbol="symbol"
             :focused="focusedSymbol === symbol"
@@ -312,13 +311,13 @@ watch(temaNavId, (newVal) => {
         ref="numpadRef"
         :external-value="focusedValue"
         :focused="
-          temaNavId === TemaNavId.numbers
+          temaNavId !== TemaNavId.shuangmian
             ? focusedNumber === undefined
             : focusedSymbol === undefined
         "
         @update="handleBetNumpadUpdate"
-        @input-focus="temaNavId === TemaNavId.numbers ? focusNumber() : focusSymbol()"
-        @input-click="temaNavId === TemaNavId.numbers ? focusNumber() : focusSymbol()"
+        @input-focus="temaNavId !== TemaNavId.shuangmian ? focusNumber() : focusSymbol()"
+        @input-click="temaNavId !== TemaNavId.shuangmian ? focusNumber() : focusSymbol()"
       />
     </template>
   </MobileBetBottomModal>

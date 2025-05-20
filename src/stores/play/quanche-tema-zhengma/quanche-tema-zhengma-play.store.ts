@@ -9,7 +9,7 @@ import {
 } from '@/types'
 import { useAuthStore, usePlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { useSelectedNumbers } from '@/composables'
+import { useSelectedNumbers, useSelectedSymbols } from '@/composables'
 
 export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-play', () => {
   const zhengmaBallIndex = ref<string>('1')
@@ -19,11 +19,15 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
 
   const {
     selectedNumbersSet,
+    sortedSelectedNumbers,
     toggleSelectedNumber,
     isSameSelectedNumbers,
     clearSelectedNumbers,
     addSelectedNumbers,
   } = useSelectedNumbers()
+
+  const { selectedSymbolsSet, sortedSelectedSymbols, toggleSelectedSymbol, clearSelectedSymbols } =
+    useSelectedSymbols()
 
   const createPlayControlMap = (data: Record<string, any>) => {
     if (!data) return {}
@@ -187,9 +191,14 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
     getShuangmianChangeRate,
     updateZhengmaBallIndex,
     selectedNumbersSet,
+    sortedSelectedNumbers,
     toggleSelectedNumber,
     isSameSelectedNumbers,
     clearSelectedNumbers,
     addSelectedNumbers,
+    selectedSymbolsSet,
+    sortedSelectedSymbols,
+    toggleSelectedSymbol,
+    clearSelectedSymbols,
   }
 })
