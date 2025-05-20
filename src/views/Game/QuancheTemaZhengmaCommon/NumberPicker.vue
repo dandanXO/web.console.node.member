@@ -25,9 +25,7 @@ const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const authStore = useAuthStore()
 const betStore = useBetStore()
 const gameStore = useGameStore()
-const { toggleSelectedNumber } = gameStore
-const { selectedNumbersSet, warningNumbersSet, maxBetCap, maxBetUnits, minBetUnits } =
-  storeToRefs(gameStore)
+const { warningNumbersSet, maxBetCap, maxBetUnits, minBetUnits } = storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
@@ -92,7 +90,9 @@ const betUnits = computed(() => {
   return units !== 0 ? units : undefined
 })
 
-const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
+const isSelected = computed<boolean>(() => {
+  return selfPlayStore.selectedNumbersSet.has(props.number)
+})
 
 const isNumberEnabled = computed<boolean>(() => {
   return !!selfPlayStore.playStepMap[paddedNumber.value]?.enabled
@@ -121,7 +121,7 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  toggleSelectedNumber(idx)
+  selfPlayStore.toggleSelectedNumber(idx)
 
   // Auto focus on selection
   if (isSelected.value) {

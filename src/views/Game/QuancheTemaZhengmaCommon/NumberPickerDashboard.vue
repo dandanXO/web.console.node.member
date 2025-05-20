@@ -19,8 +19,9 @@ import BetActions from '@/components/BetActions'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { isQuancheTemaZhengmaOrder } from '@/utils/play'
 import { isErrorCodeWithinSeries } from '@/utils/error'
+import { padLeadingZero } from '@/utils/numbers'
 
-import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
+import ExpressPicker from '../ExpressPicker.vue'
 import NumberPickers from './NumberPickers.vue'
 import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
 import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
@@ -43,6 +44,7 @@ const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(nu
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
+  selfPlayStore.clearSelectedNumbers()
   betStore.clearDanmaBetsMap()
 }
 
@@ -70,6 +72,29 @@ const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
 watch(tabIndex, (newTabIndex) => {
   selfPlayStore.updateZhengmaBallIndex(zhengmaTabs[newTabIndex].value)
 })
+
+const handleAddUnits = (units: number) => {
+  selfPlayStore.selectedNumbersSet.forEach((num) => {
+    const isEnabled = selfPlayStore.playStepMap[padLeadingZero(num, 2)]?.enabled
+    if (!isEnabled) return
+
+    if (betStore.danmaBetsMap.has(num.toString())) {
+      const prevUnits = betStore.danmaBetsMap.get(num.toString()) || 0
+      betStore.updateDanmaBetsMap(num.toString(), prevUnits + units)
+    } else {
+      betStore.updateDanmaBetsMap(num.toString(), units)
+    }
+  })
+}
+
+const handleQuickSelect = (numbers: number[]) => {
+  if (selfPlayStore.isSameSelectedNumbers(numbers)) {
+    selfPlayStore.clearSelectedNumbers()
+  } else {
+    selfPlayStore.clearSelectedNumbers()
+    selfPlayStore.addSelectedNumbers(numbers)
+  }
+}
 
 const bindEvents = () => {
   // WS: 03.99
@@ -140,7 +165,7 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPickerLegacy />
+      <ExpressPicker @add-units="handleAddUnits" @quick-select="handleQuickSelect" />
 
       <!-- 選號區 -->
       <div class="flex flex-col">

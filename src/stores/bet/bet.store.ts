@@ -322,6 +322,7 @@ export const useBetStore = defineStore('bet', () => {
             clearShuangmianBetsMap()
           } else {
             clearDanmaBetsMap()
+            quancheTemaZhengmaPlayStore.clearSelectedNumbers()
           }
 
           break
