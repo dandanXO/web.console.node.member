@@ -178,8 +178,17 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
     () => playStore.currentMainPlayId,
     () => {
       updateZhengmaBallIndex('1')
+      clearSelectedNumbers()
+      clearSelectedSymbols()
     },
   )
+
+  watch(zhengmaBallIndex, () => {
+    if (playStore.currentMainPlayId === 'ZHENGMA') {
+      clearSelectedNumbers()
+      clearSelectedSymbols()
+    }
+  })
 
   return {
     zhengmaBallIndex: readonly(zhengmaBallIndex),
