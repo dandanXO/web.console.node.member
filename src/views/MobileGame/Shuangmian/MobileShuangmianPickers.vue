@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { BigNumber } from 'bignumber.js'
 
-import { useGameStore, useAuthStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useAuthStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import type { MobileShuangmianBetItem } from '@/types'
 
 interface Props {
@@ -11,15 +11,14 @@ interface Props {
 defineProps<Props>()
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
-const gameStore = useGameStore()
 const authStore = useAuthStore()
 
 const handleToggleShuangmianBetType = (betType: string) => {
-  gameStore.toggleSelectedSymbol(betType)
+  selfPlayStore.toggleSelectedSymbol(betType)
 }
 
 const isSelected = (symbol: string) => {
-  return gameStore.selectedSymbolsSet.has(symbol)
+  return selfPlayStore.selectedSymbolsSet.has(symbol)
 }
 
 // TODO: add to utils and reuse in other components

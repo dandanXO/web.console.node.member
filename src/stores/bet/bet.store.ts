@@ -122,8 +122,6 @@ export const useBetStore = defineStore('bet', () => {
     let slips: Slip[] = []
     const orders: Order[] = []
 
-    console.log('playStore.currentDetailPlayId', playStore.currentDetailPlayId)
-
     switch (playStore.currentDetailPlayId) {
       case 'QUANCHE':
       case 'ZHENGMA':
@@ -320,6 +318,7 @@ export const useBetStore = defineStore('bet', () => {
           )
           if (isRspFromShuangmian) {
             clearShuangmianBetsMap()
+            quancheTemaZhengmaPlayStore.clearSelectedSymbols()
           } else {
             clearDanmaBetsMap()
             quancheTemaZhengmaPlayStore.clearSelectedNumbers()
