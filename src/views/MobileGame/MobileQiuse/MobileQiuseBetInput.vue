@@ -12,7 +12,6 @@ const props = defineProps<{
   focused: boolean
   color: string
   betType: QiuseTypes
-  selectedBall: string
 }>()
 
 defineEmits(['input-focus', 'input-click'])
@@ -21,16 +20,15 @@ const selfPlayStore = useQiusePlayStore()
 const authStore = useAuthStore()
 const betStore = useBetStore()
 
-const isSpecial = computed(() => props.selectedBall === 'tema')
-
 const getRateObject = (symbol: string) => {
-  const rateObject = isSpecial.value
-    ? authStore.isOddsMode
-      ? selfPlayStore.getSpecialRewardRateObject(symbol)
-      : selfPlayStore.getSpecialRetainRateObject(symbol)
-    : authStore.isOddsMode
-      ? selfPlayStore.getGeneralRewardRateObject(props.selectedBall, symbol)
-      : selfPlayStore.getGeneralRetainRateObject(props.selectedBall, symbol)
+  const rateObject =
+    selfPlayStore.ballIndex === 0
+      ? authStore.isOddsMode
+        ? selfPlayStore.getSpecialRewardRateObject(symbol)
+        : selfPlayStore.getSpecialRetainRateObject(symbol)
+      : authStore.isOddsMode
+        ? selfPlayStore.getGeneralRewardRateObject(selfPlayStore.ballIndex, symbol)
+        : selfPlayStore.getGeneralRetainRateObject(selfPlayStore.ballIndex, symbol)
 
   if (!rateObject) return ''
 

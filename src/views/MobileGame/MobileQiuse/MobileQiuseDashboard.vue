@@ -60,8 +60,6 @@ const betBottomModalOpen = ref(false)
 
 const ballPickerModalOpen = ref(false)
 
-const selectedBall = ref('tema')
-
 const focusedQiuseBetType = ref<string>()
 
 const currentColor = computed(() => {
@@ -72,16 +70,6 @@ const currentColor = computed(() => {
 const focusedValue = computed(() => {
   if (focusedQiuseBetType.value === undefined) return ''
   return betStore.danmaBetsMap.get(focusedQiuseBetType.value)?.toString() || ''
-})
-
-const selectedPickType = computed(() => {
-  if (selectedBall.value === 'tema') return QiusePickType.special
-  return QiusePickType.general
-})
-
-const tabIndex = computed(() => {
-  if (selectedBall.value === 'tema') return 0
-  return Number(selectedBall.value)
 })
 
 const focusQiuse = (type?: string) => {
@@ -218,23 +206,20 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileQiuseNavbar
-    v-model="qiuseNavId"
-    :selected-ball="selectedBall"
-    @open-ball-picker-modal="ballPickerModalOpen = true"
-  />
+  <MobileQiuseNavbar v-model="qiuseNavId" @open-ball-picker-modal="ballPickerModalOpen = true" />
 
-  <MobileQiusePickers :color="currentColor" :tab-index="tabIndex" :pick-type="selectedPickType" />
+  <MobileQiusePickers
+    :color="currentColor"
+    :tab-index="selfPlayStore.ballIndex"
+    :pick-type="selfPlayStore.ballIndex === 0 ? QiusePickType.special : QiusePickType.general"
+  />
 
   <MobileQiuseBetBottomSheet
     :open="betBottomSheetOpen && !!selfPlayStore.sortedSelectedSymbols.length"
     @confirm="openBetBottomModal()"
   />
 
-  <MobileQiuseBallPickerModal
-    v-model:selectedBall="selectedBall"
-    v-model:open="ballPickerModalOpen"
-  />
+  <MobileQiuseBallPickerModal v-model:open="ballPickerModalOpen" />
 
   <MobileBetBottomModal
     :open="betBottomModalOpen"
@@ -246,7 +231,9 @@ onMounted(() => {
       {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
-        selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })
+        selfPlayStore.ballIndex === 0
+          ? $t('qiuse.tema')
+          : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex })
       }}
     </template>
 
@@ -259,7 +246,6 @@ onMounted(() => {
           :focused="focusedQiuseBetType === fullBetType"
           :color="parseBetType(fullBetType).color"
           :betType="parseBetType(fullBetType).betType"
-          :selectedBall="selectedBall"
           @input-focus="focusQiuse(fullBetType)"
           @input-click="focusQiuse(fullBetType)"
         />
@@ -295,7 +281,9 @@ onMounted(() => {
       {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
-        selectedBall === 'tema' ? $t('qiuse.tema') : $t('qiuse.nthBall', { number: selectedBall })
+        selfPlayStore.ballIndex === 0
+          ? $t('qiuse.tema')
+          : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex })
       }}
     </template>
   </MobileBetConfirmModal>

@@ -1,4 +1,4 @@
-import { computed, readonly, ref } from 'vue'
+import { computed, readonly, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
@@ -41,7 +41,7 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     ballIndex.value = index
   }
 
-  const getGeneralRewardRateObject = (serial: string, symbol: string) => {
+  const getGeneralRewardRateObject = (serial: string | number, symbol: string) => {
     const index = `general_${serial}` as QiuseIndex
     return currentModePlayStep.value?.[index].set[symbol].reward_rate
   }
@@ -50,7 +50,7 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     return currentModePlayStep.value?.special_1.set[symbol].reward_rate
   }
 
-  const getGeneralRetainRateObject = (serial: string, symbol: string) => {
+  const getGeneralRetainRateObject = (serial: string | number, symbol: string) => {
     const index = `general_${serial}` as QiuseIndex
     return currentModePlayStep.value?.[index].set[symbol].retain_rate
   }

@@ -4,8 +4,6 @@ import { useQiusePlayStore } from '@/stores'
 
 const selfPlayStore = useQiusePlayStore()
 
-defineProps<{ selectedBall: string }>()
-
 const emit = defineEmits(['openBallPickerModal'])
 
 const navId = defineModel<QiuseNavId>()
@@ -66,9 +64,9 @@ const betTypeNumberLabelClass = (color: QiuseNavId, isActive: boolean) => {
       <template v-if="tabId === QiuseNavId.ballPicker">
         <span v-if="tabId === QiuseNavId.ballPicker">
           {{
-            selectedBall === 'tema'
+            selfPlayStore.ballIndex === 0
               ? $t('qiuse.tema')
-              : $t('qiuse.nthBall', { number: selectedBall })
+              : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex })
           }}
         </span>
         <span
