@@ -128,6 +128,19 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     }
   }
 
+  watch(
+    () => playStore.currentMainPlayId,
+    () => {
+      clearSelectedSymbols()
+    },
+  )
+
+  watch(ballIndex, () => {
+    if (playStore.currentMainPlayId === 'QIUSE') {
+      clearSelectedSymbols()
+    }
+  })
+
   return {
     ballIndex: readonly(ballIndex),
     updateBallIndex,
