@@ -5,11 +5,9 @@ import { useRoute, useRouter } from 'vue-router'
 
 import {
   ErrorCode,
-  QiuseTypes,
   type GameSetting,
   type SocketResponseData,
   type GameTypeId,
-  type QiuseColors,
   type SpanInfo,
   type ShengxiaoShuangmianPlayType,
   type ShengxiaoTemaPlayType,
@@ -19,7 +17,6 @@ import {
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
-import { getQiuseFullBetType } from '@/utils/play'
 import { useSelectedNumbers, useSelectedSymbols, useZhupengPicker } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
@@ -59,11 +56,6 @@ export const useGameStore = defineStore('game', () => {
   const updateAvailableGames = (games: GameSetting[]) => {
     availableGames.value = games
   }
-
-  /**
-   * TODO: SELECTION RELATED, put to self custody play store
-   */
-  const qiuseSelectedBetTypesSet = ref(new Set<string>())
 
   // TODO: put into self custody play store
   const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
@@ -213,20 +205,6 @@ export const useGameStore = defineStore('game', () => {
   )
 
   // TODO: put into self custody play store
-  const clearQiuseSelectedBetTypes = () => {
-    qiuseSelectedBetTypesSet.value.clear()
-  }
-
-  // TODO: put into self custody play store
-  const toggleQiuseSelectedBetType = (color: QiuseColors, type: QiuseTypes) => {
-    if (qiuseSelectedBetTypesSet.value.has(getQiuseFullBetType({ color, type }))) {
-      qiuseSelectedBetTypesSet.value.delete(getQiuseFullBetType({ color, type }))
-    } else {
-      qiuseSelectedBetTypesSet.value.add(getQiuseFullBetType({ color, type }))
-    }
-  }
-
-  // TODO: put into self custody play store
   const resetNumberPickers = ({ isMobile = false } = {}) => {
     // clear selection
     clearSelectedNumbers()
@@ -300,7 +278,6 @@ export const useGameStore = defineStore('game', () => {
     availableGames,
     selectedNumbersSet,
     selectedSymbolsSet,
-    qiuseSelectedBetTypesSet,
     warningNumbersSet,
     maxBetCap,
     maxBetUnits,
@@ -328,10 +305,8 @@ export const useGameStore = defineStore('game', () => {
     isSameSelectedNumbers,
     clearSelectedNumbers,
     clearSelectedSymbols,
-    clearQiuseSelectedBetTypes,
     toggleSelectedNumber,
     toggleSelectedSymbol,
-    toggleQiuseSelectedBetType,
     addSelectedNumbers,
     resetNumberPickers,
     resetSymbolPickers,

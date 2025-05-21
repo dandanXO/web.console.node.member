@@ -12,12 +12,16 @@ import {
 import { usePlayStore, useAuthStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { useSelectedSymbols } from '@/composables'
 
 export const useQiusePlayStore = defineStore('qiuse-play', () => {
   const ballIndex = ref(0)
 
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+
+  const { selectedSymbolsSet, sortedSelectedSymbols, toggleSelectedSymbol, clearSelectedSymbols } =
+    useSelectedSymbols()
 
   const currentModePlayStep = computed(() => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
@@ -133,5 +137,9 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     getSpecialRetainRateObject,
     getQiuseOddsObject,
     checkQiuseSymbolEnabled,
+    selectedSymbolsSet,
+    sortedSelectedSymbols,
+    toggleSelectedSymbol,
+    clearSelectedSymbols,
   }
 })

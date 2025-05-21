@@ -12,7 +12,13 @@ import {
   type SocketResponseData,
   type QiuseTypes,
 } from '@/types'
-import { useBetStore, useGameStore, usePlayStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  useGameStore,
+  usePlayStore,
+  useQiusePlayStore,
+  useSocketStore,
+} from '@/stores'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { getQiuseFullBetType } from '@/utils/play'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
@@ -34,6 +40,7 @@ const toast = useToast()
 const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
+const selfPlayStore = useQiusePlayStore()
 const playStore = usePlayStore()
 const betStore = useBetStore()
 
@@ -92,11 +99,11 @@ const handleBetNumpadUpdate = (value: string) => {
       Number(value),
     )
   } else {
-    gameStore.qiuseSelectedBetTypesSet.forEach((type) =>
+    selfPlayStore.sortedSelectedSymbols.forEach((symbol) =>
       betStore.updateDanmaBetsMap(
         getQiuseFullBetType({
-          color: type.split('-')[0] as QiuseColors,
-          type: type.split('-')[1] as QiuseTypes,
+          color: symbol.split('-')[0] as QiuseColors,
+          type: symbol.split('-')[1] as QiuseTypes,
         }),
         Number(value),
       ),
@@ -106,7 +113,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
-  const firstBetType = Array.from(gameStore.qiuseSelectedBetTypesSet)[0]
+  const firstBetType = selfPlayStore.sortedSelectedSymbols[0]
   focusQiuse(firstBetType)
 }
 
@@ -192,7 +199,6 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toastSuccess()
         toggleBetBottomModal(false)
-        gameStore.clearQiuseSelectedBetTypes()
         closeConfirmModal()
       } else {
         showErrorToast({
@@ -221,7 +227,7 @@ onMounted(() => {
   <MobileQiusePickers :color="currentColor" :tab-index="tabIndex" :pick-type="selectedPickType" />
 
   <MobileQiuseBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.qiuseSelectedBetTypesSet.size"
+    :open="betBottomSheetOpen && !!selfPlayStore.sortedSelectedSymbols.length"
     @confirm="openBetBottomModal()"
   />
 
@@ -247,7 +253,7 @@ onMounted(() => {
     <template #bet-input-list>
       <div class="grid grid-cols-2 gap-2.5 p-2.5">
         <MobileQiuseBetInput
-          v-for="fullBetType in gameStore.qiuseSelectedBetTypesSet.values()"
+          v-for="fullBetType in selfPlayStore.sortedSelectedSymbols"
           :key="fullBetType"
           :fullBetType="fullBetType"
           :focused="focusedQiuseBetType === fullBetType"

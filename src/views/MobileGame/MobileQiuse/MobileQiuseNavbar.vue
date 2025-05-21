@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { QiuseNavId, QiuseColors } from '@/types'
-import { useGameStore } from '@/stores'
+import { useQiusePlayStore } from '@/stores'
 
-const gameStore = useGameStore()
+const selfPlayStore = useQiusePlayStore()
 
 defineProps<{ selectedBall: string }>()
 
@@ -32,10 +32,10 @@ const getTabActiveBgColor = (currentNavId: QiuseNavId) => {
 
 // 新增計算各顏色 bet types 數量的方法
 const getBetTypeCountByColor = (color: QiuseNavId) => {
-  const colorBetTypes = Array.from(gameStore.qiuseSelectedBetTypesSet).filter((betType) => {
-    if (color === QiuseNavId.red) return betType.startsWith('red')
-    if (color === QiuseNavId.blue) return betType.startsWith('blue')
-    if (color === QiuseNavId.green) return betType.startsWith('green')
+  const colorBetTypes = selfPlayStore.sortedSelectedSymbols.filter((symbol) => {
+    if (color === QiuseNavId.red) return symbol.startsWith('red')
+    if (color === QiuseNavId.blue) return symbol.startsWith('blue')
+    if (color === QiuseNavId.green) return symbol.startsWith('green')
     return false
   })
   return colorBetTypes.length

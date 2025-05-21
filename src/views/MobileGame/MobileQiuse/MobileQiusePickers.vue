@@ -2,8 +2,10 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useAuthStore, useGameStore, useQiusePlayStore } from '@/stores'
+
+import { useAuthStore, useQiusePlayStore } from '@/stores'
 import { QiuseColors, QiuseTypes, QiusePickType } from '@/types'
+import { getQiuseFullBetType } from '@/utils/play'
 
 interface Props {
   color: string
@@ -17,7 +19,6 @@ const { t } = useI18n()
 
 const selfPlayStore = useQiusePlayStore()
 const authStore = useAuthStore()
-const gameStore = useGameStore()
 
 const getOddsForBetType = (betType: QiuseTypes) =>
   selfPlayStore.getQiuseOddsObject({
@@ -40,7 +41,9 @@ const handleToggleQiuseBetType = (betType: QiuseTypes) => {
     return
   }
 
-  gameStore.toggleQiuseSelectedBetType(props.color as QiuseColors, betType)
+  selfPlayStore.toggleSelectedSymbol(
+    getQiuseFullBetType({ color: props.color as QiuseColors, type: betType }),
+  )
 }
 
 const groups = computed(() => [
@@ -109,7 +112,9 @@ const groups = computed(() => [
 ])
 
 const isSelected = (betType: QiuseTypes) => {
-  return gameStore.qiuseSelectedBetTypesSet.has(`${props.color}-${betType}`)
+  return selfPlayStore.selectedSymbolsSet.has(
+    getQiuseFullBetType({ color: props.color as QiuseColors, type: betType }),
+  )
 }
 
 const getOddsTextColorClass = (changeBn: BigNumber) => {

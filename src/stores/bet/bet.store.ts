@@ -311,8 +311,7 @@ export const useBetStore = defineStore('bet', () => {
       switch (playId) {
         case 'QUANCHE':
         case 'ZHENGMA':
-        case 'TEMA':
-        case 'QIUSE': {
+        case 'TEMA': {
           const isRspFromShuangmian = data.msg.orders.every((order) =>
             isShuangmianPlayType(order.play_id as DetailPlayType),
           )
@@ -324,6 +323,11 @@ export const useBetStore = defineStore('bet', () => {
             quancheTemaZhengmaPlayStore.clearSelectedNumbers()
           }
 
+          break
+        }
+        case 'QIUSE': {
+          clearDanmaBetsMap()
+          qiusePlayStore.clearSelectedSymbols()
           break
         }
         default: {

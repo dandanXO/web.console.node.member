@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { useBetStore, useGameStore } from '@/stores'
+import { useBetStore, useGameStore, useQiusePlayStore } from '@/stores'
 import { MobileModal } from '@/components/MobileModal'
 
 defineEmits(['clear', 'confirm'])
 
 const open = defineModel<boolean>('open', { required: true })
 
+const selfPlayStore = useQiusePlayStore()
 const gameStore = useGameStore()
 const betStore = useBetStore()
 </script>
@@ -38,7 +39,9 @@ const betStore = useBetStore()
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ gameStore.qiuseSelectedBetTypesSet.size }}</span>
+        <span class="font-bold text-[#83B4FF]">
+          {{ selfPlayStore.sortedSelectedSymbols.length }}
+        </span>
       </div>
 
       <div class="flex-1"></div>

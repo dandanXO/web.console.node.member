@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { useGameStore } from '@/stores'
+import { useQiusePlayStore } from '@/stores'
 import { MobileBottomSheet } from '@/components/MobileBottomSheet'
 
 defineProps<{ open: boolean }>()
 
 defineEmits(['confirm'])
 
-const gameStore = useGameStore()
+const selfPlayStore = useQiusePlayStore()
 </script>
 
 <template>
@@ -14,7 +14,7 @@ const gameStore = useGameStore()
     <div class="align-center flex gap-1.5 bg-bw-200 p-1.5">
       <button
         class="btn h-10 rounded-lg border-none bg-bw-300 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
-        @click="gameStore.clearQiuseSelectedBetTypes()"
+        @click="selfPlayStore.clearSelectedSymbols()"
       >
         {{ $t('mobileSheet.clearSelection') }}
       </button>
@@ -27,7 +27,7 @@ const gameStore = useGameStore()
           <div class="font-bold">
             {{ $t('mobileSheet.selectTotally') }}
             <span class="font-bold text-wave-blue">{{
-              gameStore.qiuseSelectedBetTypesSet.size
+              selfPlayStore.sortedSelectedSymbols.length
             }}</span>
             {{ $t('mobileSheet.bet') }}
           </div>
