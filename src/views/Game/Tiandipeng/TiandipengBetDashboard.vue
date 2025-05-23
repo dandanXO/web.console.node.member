@@ -23,7 +23,6 @@ import TiandipengBetResultModal from './TiandipengBetResultModal.vue'
 const betResultModalRef = ref<InstanceType<typeof TiandipengBetResultModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 const betReqMsg = ref<XingpengBetReqMsg>()
-const showConfirmLoading = ref(false)
 
 const toast = useToast()
 const { t } = useI18n()
