@@ -16,7 +16,7 @@ import {
   SpanStatus,
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
-import { DEFAULT_NUMBERS_COUNT, gameTypeIdTitleMap } from '@/utils/constants'
+import { DEFAULT_NUMBERS_COUNT, fallbackXiaosSets, gameTypeIdTitleMap } from '@/utils/constants'
 import { useSelectedNumbers, useSelectedSymbols, useZhupengPicker } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
@@ -31,6 +31,9 @@ export const useGameStore = defineStore('game', () => {
   const currentGameNumbersCount = computed<number>(() => {
     return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
   })
+  const currentXiaosOrder = computed(
+    () => currentGameSetting.value?.data?.xiaos || Object.keys(fallbackXiaosSets),
+  )
   const availableGames = ref<GameSetting[]>([])
 
   /**
@@ -286,6 +289,7 @@ export const useGameStore = defineStore('game', () => {
     currentGameSetting,
     currentShengxiaoShuangmianId,
     currentShengxiaoTemaId,
+    currentXiaosOrder,
     currentGameNumbersCount,
     currentSpanInfo,
     sortedSelectedNumbers,

@@ -1,13 +1,4 @@
-import { zodiacSets, qiuseSets } from './constants'
-
-export const getZodiacByNumber = (number: number): string | undefined => {
-  for (const [zodiac, numbers] of Object.entries(zodiacSets)) {
-    if (numbers.has(number)) {
-      return zodiac
-    }
-  }
-  return ''
-}
+import { qiuseSets } from './constants'
 
 export const getBallColorByNumber = (number: number): string | undefined => {
   for (const [color, numbers] of Object.entries(qiuseSets)) {

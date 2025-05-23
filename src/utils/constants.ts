@@ -33,8 +33,7 @@ export const DUOXUANBUZHONG_DUOZU_PILLAR_COUNT = 8
 
 export const MIN_SHOWING_SLIPS_COUNT = 3
 
-// TODO: The key is dynamic from WS
-export const zodiacSets = {
+export const fallbackXiaosSets = {
   LONG: new Set([1, 13, 25, 37, 49]),
   TU: new Set([2, 14, 26, 38]),
   HU: new Set([3, 15, 27, 39]),
@@ -48,6 +47,21 @@ export const zodiacSets = {
   MA: new Set([11, 23, 35, 47]),
   SHE: new Set([12, 24, 36, 48]),
 }
+
+export const xiaosNumbersOrder = [
+  new Set([1, 13, 25, 37, 49]),
+  new Set([2, 14, 26, 38]),
+  new Set([3, 15, 27, 39]),
+  new Set([4, 16, 28, 40]),
+  new Set([5, 17, 29, 41]),
+  new Set([6, 18, 30, 42]),
+  new Set([7, 19, 31, 43]),
+  new Set([8, 20, 32, 44]),
+  new Set([9, 21, 33, 45]),
+  new Set([10, 22, 34, 46]),
+  new Set([11, 23, 35, 47]),
+  new Set([12, 24, 36, 48]),
+]
 
 export const qiuseSets = {
   red: new Set([1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]),

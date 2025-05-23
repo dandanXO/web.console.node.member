@@ -260,7 +260,7 @@ const handleAddSumSelection = (type: SumSelectionType) => {
 
       <div class="my-2 grid grid-cols-4 content-between justify-items-center gap-2">
         <div
-          v-for="item in zodiacList"
+          v-for="item in gameStore.currentXiaosOrder"
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
           @click="handleAddZodiacSelection(item as ZodiacType)"

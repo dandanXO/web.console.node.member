@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { getBallColorByNumber, getZodiacByNumber } from '@/utils/game'
+
+import { useAppStore } from '@/stores'
+import { getBallColorByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
 interface Props {
   isDetailOpen: boolean
@@ -11,7 +13,7 @@ interface Props {
 }
 
 const { t } = useI18n()
-
+const appStore = useAppStore()
 defineProps<Props>()
 
 const getBallClasses = (ball: number, isDetailOpen: boolean) => {
@@ -47,7 +49,7 @@ const getBallClasses = (ball: number, isDetailOpen: boolean) => {
           {{ padLeadingZero(ball, 2) }}
         </div>
         <div v-if="isDetailOpen" class="zodiac mt-[7px] text-[12px] text-white">
-          {{ t(`zodiac.${getZodiacByNumber(ball)}`) }}
+          {{ t(`zodiac.${appStore.getZodiacByNumber(ball)}`) }}
         </div>
       </div>
     </div>
@@ -64,7 +66,7 @@ const getBallClasses = (ball: number, isDetailOpen: boolean) => {
           {{ padLeadingZero(ball, 2) }}
         </div>
         <div v-if="isDetailOpen" class="zodiac mt-[7px] text-[12px] text-txt-attention-normal">
-          {{ t(`zodiac.${getZodiacByNumber(ball)}`) }}
+          {{ t(`zodiac.${appStore.getZodiacByNumber(ball)}`) }}
         </div>
       </div>
     </div>

@@ -95,6 +95,7 @@ export interface GameData {
   period: GamePeriod
   numbers: string[] // Example: ["01", "02", "03", ... , "49"]
   option: GameOption
+  xiaos: string[] // Example: ["SHU", "NIU", "HU", "TU"...]
 }
 
 export interface GameSetting {

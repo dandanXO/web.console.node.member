@@ -1,4 +1,5 @@
 import {
+  useAppStore,
   useGameStore,
   usePlayStore,
   useTiandipengPlayStore,
@@ -6,10 +7,11 @@ import {
   useDuoxuanPlayStore,
 } from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
-import { qiuseSets, zodiacSets, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
+import { qiuseSets, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
 export const useExpressPicker = () => {
+  const appStore = useAppStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
   const xingpengPlayStore = useXingpengPlayStore()
@@ -67,7 +69,7 @@ export const useExpressPicker = () => {
   }
 
   const getNumbersByZodiac = (zodiac: ZodiacType) => {
-    const zodiacArr = [...zodiacSets[zodiac]]
+    const zodiacArr = [...appStore.orderedXiaosSets[zodiac]]
     return zodiacArr.filter((num) => num <= gameStore.currentGameNumbersCount)
   }
 

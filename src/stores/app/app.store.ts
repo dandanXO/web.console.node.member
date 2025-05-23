@@ -3,7 +3,8 @@ import { defineStore } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
 import type { MainPlayType } from '@/types'
-import { localStorageKeys } from '@/utils/constants'
+import { localStorageKeys, fallbackXiaosSets, xiaosNumbersOrder } from '@/utils/constants'
+import { useGameStore } from '@/stores'
 
 const playNavTabs: {
   title: string
@@ -94,6 +95,8 @@ enum DesignTheme {
 }
 
 export const useAppStore = defineStore('app', () => {
+  const gameStore = useGameStore()
+
   const currentGameTab = ref('HOT')
   const uiTheme = ref<DesignTheme>(
     (localStorage.getItem(localStorageKeys.userSettingsTheme) as DesignTheme) || DesignTheme.modern,
@@ -113,6 +116,28 @@ export const useAppStore = defineStore('app', () => {
       title: t(`play.${id}`),
     }))
   })
+
+  const orderedXiaosSets = computed(() => {
+    if (!gameStore.currentXiaosOrder?.length) {
+      return fallbackXiaosSets
+    }
+
+    const orderedXiaosSets: Record<string, Set<number>> = {}
+    gameStore.currentXiaosOrder.forEach((zodiac, index) => {
+      orderedXiaosSets[zodiac] = xiaosNumbersOrder[index]
+    })
+
+    return orderedXiaosSets
+  })
+
+  const getZodiacByNumber = (number: number): string | undefined => {
+    for (const [zodiac, numbers] of Object.entries(orderedXiaosSets.value)) {
+      if (numbers.has(number)) {
+        return zodiac
+      }
+    }
+    return ''
+  }
 
   const getDefaultPlayId = () => {
     return playNavTabs[0].children[0].id
@@ -137,6 +162,8 @@ export const useAppStore = defineStore('app', () => {
     playNavTabs,
     playNavList,
     mobilePlayNavList,
+    orderedXiaosSets,
+    getZodiacByNumber,
     getDefaultPlayId,
     setCurrentGameTab,
     updateLocale,

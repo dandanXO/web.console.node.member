@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { getBallColorByNumber, getZodiacByNumber } from '@/utils/game'
+import { getBallColorByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
+import { useAppStore } from '@/stores'
+
+const appStore = useAppStore()
 
 defineProps<{
   number: string
@@ -26,7 +29,7 @@ defineProps<{
       />
     </div>
     <div v-if="number" class="font-noto-sans-tc text-[12px] text-txt-card-tit">
-      {{ $t(`zodiac.${getZodiacByNumber(parseInt(number, 10))}`) }}
+      {{ $t(`zodiac.${appStore.getZodiacByNumber(parseInt(number, 10))}`) }}
     </div>
   </div>
 </template>

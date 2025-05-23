@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, watch, toRef } from 'vue'
 
-import { useGameStore, useSpanStore } from '@/stores'
+import { useAppStore, useGameStore, useSpanStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameResults } from '@/composables/useGameResults'
-import {
-  getBallColorByNumber,
-  getZodiacByNumber,
-  getSumByNumbers,
-  isBigNumbers,
-  isOddNumbers,
-} from '@/utils/game'
+import { getBallColorByNumber, getSumByNumbers, isBigNumbers, isOddNumbers } from '@/utils/game'
 
+const appStore = useAppStore()
 const gameStore = useGameStore()
 const spanStore = useSpanStore()
 const gameFilterIdRef = toRef(() => gameStore.currentGameId)
@@ -172,7 +167,7 @@ onMounted(() => {
             {{ padLeadingZero(number, 2) }}
           </div>
           <div class="ml-[3px] text-[11px]">
-            {{ $t(`zodiac.${getZodiacByNumber(parseInt(number))}`) }}
+            {{ $t(`zodiac.${appStore.getZodiacByNumber(parseInt(number))}`) }}
           </div>
         </template>
         <template v-else>
@@ -199,7 +194,7 @@ onMounted(() => {
             {{ padLeadingZero(number, 2) }}
           </div>
           <div class="ml-[3px] text-[11px] text-[#FF999E]">
-            {{ $t(`zodiac.${getZodiacByNumber(parseInt(number))}`) }}
+            {{ $t(`zodiac.${appStore.getZodiacByNumber(parseInt(number))}`) }}
           </div>
         </template>
         <template v-else>
