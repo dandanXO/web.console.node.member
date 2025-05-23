@@ -129,18 +129,18 @@
     "express": "快選"
   },
   "zodiac": {
-    "dragon": "龍",
-    "rabbit": "兔",
-    "tiger": "虎",
-    "ox": "牛",
-    "rat": "鼠",
-    "pig": "豬",
-    "dog": "狗",
-    "rooster": "雞",
-    "monkey": "猴",
-    "goat": "羊",
-    "horse": "馬",
-    "snake": "蛇"
+    "LONG": "龍",
+    "TU": "兔",
+    "HU": "虎",
+    "NIU": "牛",
+    "SHU": "鼠",
+    "ZHU": "豬",
+    "GOU": "狗",
+    "JI": "雞",
+    "HOU": "猴",
+    "YANG": "羊",
+    "MA": "馬",
+    "SHE": "蛇"
   },
   "shuangmian": {
     "L": "大",

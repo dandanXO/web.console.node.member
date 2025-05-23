@@ -33,19 +33,20 @@ export const DUOXUANBUZHONG_DUOZU_PILLAR_COUNT = 8
 
 export const MIN_SHOWING_SLIPS_COUNT = 3
 
+// TODO: The key is dynamic from WS
 export const zodiacSets = {
-  dragon: new Set([1, 13, 25, 37, 49]),
-  rabbit: new Set([2, 14, 26, 38]),
-  tiger: new Set([3, 15, 27, 39]),
-  ox: new Set([4, 16, 28, 40]),
-  rat: new Set([5, 17, 29, 41]),
-  pig: new Set([6, 18, 30, 42]),
-  dog: new Set([7, 19, 31, 43]),
-  rooster: new Set([8, 20, 32, 44]),
-  monkey: new Set([9, 21, 33, 45]),
-  goat: new Set([10, 22, 34, 46]),
-  horse: new Set([11, 23, 35, 47]),
-  snake: new Set([12, 24, 36, 48]),
+  LONG: new Set([1, 13, 25, 37, 49]),
+  TU: new Set([2, 14, 26, 38]),
+  HU: new Set([3, 15, 27, 39]),
+  NIU: new Set([4, 16, 28, 40]),
+  SHU: new Set([5, 17, 29, 41]),
+  ZHU: new Set([6, 18, 30, 42]),
+  GOU: new Set([7, 19, 31, 43]),
+  JI: new Set([8, 20, 32, 44]),
+  HOU: new Set([9, 21, 33, 45]),
+  YANG: new Set([10, 22, 34, 46]),
+  MA: new Set([11, 23, 35, 47]),
+  SHE: new Set([12, 24, 36, 48]),
 }
 
 export const qiuseSets = {

@@ -1,16 +1,16 @@
 export enum ZodiacType {
-  dragon = 'dragon',
-  rabbit = 'rabbit',
-  tiger = 'tiger',
-  ox = 'ox',
-  rat = 'rat',
-  pig = 'pig',
-  dog = 'dog',
-  rooster = 'rooster',
-  monkey = 'monkey',
-  goat = 'goat',
-  horse = 'horse',
-  snake = 'snake',
+  LONG = 'LONG', // 龍
+  TU = 'TU', // 兔
+  HU = 'HU', // 虎
+  NIU = 'NIU', // 牛
+  SHU = 'SHU', // 鼠
+  ZHU = 'ZHU', // 豬
+  GOU = 'GOU', // 狗
+  JI = 'JI', // 雞
+  HOU = 'HOU', // 猴
+  YANG = 'YANG', // 羊
+  MA = 'MA', // 馬
+  SHE = 'SHE', // 蛇
 }
 
 export enum QuickSelectionType {
