@@ -1,19 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useToast } from 'vue-toastification'
 
-import { type SocketResponseData, type Order, type DetailPlayType, ErrorCode } from '@/types'
-import {
-  useBetStore,
-  usePlayStore,
-  useQuancheTemaZhengmaPlayStore,
-  useSocketStore,
-  useGameStore,
-} from '@/stores'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { type DetailPlayType } from '@/types'
+import { useBetStore, usePlayStore, useQuancheTemaZhengmaPlayStore, useGameStore } from '@/stores'
+import { useBetUiEvents } from '@/composables'
 import BetActions from '@/components/BetActions'
-import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
 import { quancheShuangmianPickerItems, temaZhengmaShuangmianPickerItems } from '@/utils/constants'
 
@@ -21,15 +12,9 @@ import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
 import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 
-const toast = useToast()
-const { t } = useI18n()
-const { isComponentActive } = useIsComponentActive()
-const { showErrorToast } = useFallbackToast()
-
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const betStore = useBetStore()
 const playStore = usePlayStore()
-const socketStore = useSocketStore()
 const gameStore = useGameStore()
 
 const shuangmianDisplaySettings = computed(() => {
@@ -38,6 +23,13 @@ const shuangmianDisplaySettings = computed(() => {
 
 const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
+
+const { bindBetUiEvents } = useBetUiEvents({
+  betConfirmModal,
+  betErrorModal,
+  isOrderValid: (orders) =>
+    orders.every((order) => isShuangmianPlayType(order.play_id as DetailPlayType)),
+})
 
 const handleClearNumberPickers = () => {
   betStore.clearShuangmianBetsMap()
@@ -56,39 +48,6 @@ const handleCancelBet = () => {
   betStore.updateConfirmBetLoading(false)
 }
 
-const bindEvents = () => {
-  // WS: 03.99
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
-    if (!isComponentActive.value) return
-
-    const isRspFromShuangmian = data.msg.orders?.every((order) =>
-      isShuangmianPlayType(order.play_id as DetailPlayType),
-    )
-    if (!isRspFromShuangmian) return
-
-    if (data.msg.test) {
-      if (data.err === ErrorCode.success) {
-        betConfirmModal.value?.showModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        betErrorModal.value?.showModal()
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    } else {
-      if (data.err === ErrorCode.success) {
-        toast.success(t('shuangmianDashboard.betSuccess'))
-        betConfirmModal.value?.close()
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    }
-  })
-}
-
 const currentShuangmianPickerItems = computed(() => {
   switch (playStore.currentMainPlayId) {
     case 'QUANCHE':
@@ -102,7 +61,7 @@ const currentShuangmianPickerItems = computed(() => {
 })
 
 onMounted(() => {
-  bindEvents()
+  bindBetUiEvents()
 })
 
 onBeforeUnmount(() => {

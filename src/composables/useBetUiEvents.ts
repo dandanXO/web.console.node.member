@@ -1,0 +1,86 @@
+import { type Ref } from 'vue'
+import { useToast } from 'vue-toastification'
+import { useI18n } from 'vue-i18n'
+
+import { useSocketStore, useBetStore } from '@/stores'
+import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { isErrorCodeWithinSeries } from '@/utils/error'
+import DanmaBetConfirmModal from '@/views/Game/DanmaBetConfirmModal.vue'
+import DanmaBetErrorModal from '@/views/Game/DanmaBetErrorModal.vue'
+
+interface BetConfirmModal {
+  showModal: () => void
+  close: () => void
+}
+
+interface BetErrorModal {
+  showModal: () => void
+}
+
+interface UseBetEventsOptions {
+  betConfirmModal: Ref<BetConfirmModal | InstanceType<typeof DanmaBetConfirmModal> | null>
+  betErrorModal: Ref<BetErrorModal | InstanceType<typeof DanmaBetErrorModal> | null>
+  successMessageKey?: string
+  isOrderValid?: (orders: Order[]) => boolean
+}
+
+export const useBetUiEvents = ({
+  betConfirmModal,
+  betErrorModal,
+  successMessageKey = 'shuangmianDashboard.betSuccess',
+  isOrderValid = () => true,
+}: UseBetEventsOptions) => {
+  const socketStore = useSocketStore()
+  const betStore = useBetStore()
+
+  const { t } = useI18n()
+  const toast = useToast()
+
+  const { isComponentActive } = useIsComponentActive()
+  const { showErrorToast } = useFallbackToast()
+
+  const bindBetUiEvents = () => {
+    socketStore.on(
+      'RSP.POST.bet',
+      (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+        if (!isComponentActive.value) return
+
+        /**
+         * Check if the bet response is for this component.
+         *
+         * e.g. 全車一般玩法的 03.99 RSP 與 全車雙面玩法的 03.99 RSP 在不同 dashboard 進行監聽
+         */
+        if (!isOrderValid(data.msg.orders)) return
+
+        if (data.msg.test) {
+          if (data.err === ErrorCode.success) {
+            betConfirmModal.value?.showModal()
+          } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+            betErrorModal.value?.showModal()
+          } else {
+            showErrorToast({
+              code: data.msg.code || data.err,
+            })
+          }
+        } else {
+          if (data.err === ErrorCode.success) {
+            toast.success(t(successMessageKey))
+            betConfirmModal.value?.close()
+          } else {
+            showErrorToast({
+              code: data.msg.code || data.err,
+            })
+          }
+
+          // TODO: remove this after MR !135
+          betStore.updateConfirmBetLoading(false)
+        }
+      },
+    )
+  }
+
+  return {
+    bindBetUiEvents,
+  }
+}
