@@ -81,6 +81,11 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     return xingpengControlModeDataMap.value?.[play]?.number[number].enabled
   }
 
+  const isXingpengNumberAllDisabled = (number: string) => {
+    const plays = Object.keys(xingpengControlModeDataMap.value ?? {}) as XingpengPlayType[]
+    return plays.every((play) => !xingpengControlModeDataMap.value?.[play]?.number[number].enabled)
+  }
+
   const updateXingpengNavId = (id: XingpengSubPlayType) => {
     currentXingpengNavId.value = id
   }
@@ -105,6 +110,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     getXingpengNumberRewardOptionMap,
     getXingpengNumberRetainOptionMap,
     isXingpengNumberEnabled,
+    isXingpengNumberAllDisabled,
     updateXingpengNavId,
     resetNumberPickers,
   }

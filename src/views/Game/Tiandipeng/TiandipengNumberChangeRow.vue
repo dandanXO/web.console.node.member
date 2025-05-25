@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import { useAuthStore, useGameStore, useTiandipengPlayStore } from '@/stores'
-import starSvg from '@/assets/images/star.svg'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
   PlayControlRetainOption,
@@ -87,7 +86,7 @@ const changeClass = computed(() => {
 
 <template>
   <div class="item-center flex gap-2">
-    <img :src="starSvg" :alt="starSvg.toString()" />
+    <img src="@/assets/images/star-icon.svg" alt="star" />
     <span class="text-txt-card-base">{{ $t(`tiandipengBetCountType.${play}`) }}</span>
     <span class="text-txt-card-base">{{ $t('numberPicker.odds') }}</span>
     <span class="font-roboto font-bold" :class="changeClass">{{
