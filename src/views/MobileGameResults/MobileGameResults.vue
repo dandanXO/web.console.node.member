@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch, toRef } from 'vue'
+import { watch, toRef, onMounted } from 'vue'
 import dayjs from 'dayjs'
 
 import { useGameStore, useSpanStore } from '@/stores'
@@ -24,6 +24,10 @@ watch(
     immediate: true,
   },
 )
+
+onMounted(() => {
+  spanStore.bindEvents()
+})
 </script>
 
 <template>
@@ -105,7 +109,7 @@ watch(
                     <MobileGameResultBall
                       :ball="ball"
                       :show-bottom-margin="
-                        spanInfo.result?.general.filter((item) => item.length > 0).length !== 0
+                        spanInfo.result?.general.filter((item) => item?.length > 0).length !== 0
                       "
                     />
                   </div>
