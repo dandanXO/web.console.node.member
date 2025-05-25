@@ -37,6 +37,13 @@ export interface GameControlGroup {
   check_amount_risk_in_set?: boolean
   check_amount_number_limit_in_set?: boolean
   set?: PeibiSet[]
+  play: Record<
+    string,
+    {
+      enabled: boolean
+      set: Map<string, boolean>
+    }
+  >
 }
 
 /**

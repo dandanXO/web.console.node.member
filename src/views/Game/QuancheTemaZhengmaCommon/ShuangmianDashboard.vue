@@ -4,7 +4,13 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
 import { type SocketResponseData, type Order, type DetailPlayType, ErrorCode } from '@/types'
-import { useBetStore, usePlayStore, useQuancheTemaZhengmaPlayStore, useSocketStore } from '@/stores'
+import {
+  useBetStore,
+  usePlayStore,
+  useQuancheTemaZhengmaPlayStore,
+  useSocketStore,
+  useGameStore,
+} from '@/stores'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -24,6 +30,11 @@ const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const betStore = useBetStore()
 const playStore = usePlayStore()
 const socketStore = useSocketStore()
+const gameStore = useGameStore()
+
+const shuangmianDisplaySettings = computed(() => {
+  return gameStore.currentGameSubPlaySettingsMap.get('SHUANGMIAN')
+})
 
 const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
@@ -101,7 +112,10 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <div class="flex min-w-[200px] flex-col font-noto-sans-tc text-txt-base">
+  <div
+    v-if="shuangmianDisplaySettings?.enabled"
+    class="flex min-w-[200px] flex-col font-noto-sans-tc text-txt-base"
+  >
     <!-- Title bar -->
     <div class="flex items-center rounded-t-[20px] bg-[#363636] px-4 py-[8px]">
       <div class="text-[14px] font-[700] leading-[23px] text-white">
@@ -123,14 +137,15 @@ onBeforeUnmount(() => {
 
     <!-- 雙面 Inputs -->
     <div class="flex flex-1 flex-col bg-white py-[10px]">
-      <ShuangmianNumberPicker
-        v-for="item in currentShuangmianPickerItems"
-        :key="item.symbol"
-        :title-color="`wave-${item.color}`"
-        :title-text="$t(`shuangmianDashboard.${item.label}`)"
-        :symbol="item.symbol"
-        :is-zhengma="playStore.currentMainPlayId === 'ZHENGMA'"
-      />
+      <template v-for="item in currentShuangmianPickerItems" :key="item.symbol">
+        <ShuangmianNumberPicker
+          v-if="shuangmianDisplaySettings?.set.get(item.symbol)"
+          :title-color="`wave-${item.color}`"
+          :title-text="$t(`shuangmianDashboard.${item.label}`)"
+          :symbol="item.symbol"
+          :is-zhengma="playStore.currentMainPlayId === 'ZHENGMA'"
+        />
+      </template>
     </div>
 
     <!-- Buttons -->
