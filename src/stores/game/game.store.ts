@@ -13,6 +13,8 @@ import {
   type ShengxiaoTemaPlayType,
   type ZodiacType,
   type ShuangmianSymbol,
+  type MainPlayType,
+  type SubPlayTypes,
   SpanStatus,
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
@@ -28,6 +30,7 @@ export const useGameStore = defineStore('game', () => {
 
   const currentGameId = ref()
   const currentGameSetting = ref<GameSetting | undefined>()
+
   const currentGameNumbersCount = computed<number>(() => {
     return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
   })
@@ -207,6 +210,41 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
+  // currentGameSubPlaySettingsMap 要儲存兩個資料, key是子玩法名稱, value則是 enabled 和 set
+  // 由 WS 回傳的資料格式如下: enabled: boolean, set是 Object
+  // 如果子玩法裡面的某種小玩法key, 存在於 set, 表示該小玩法可顯示。
+  // ex. SHUANGMIAN
+  // enabled: true , 雙面可顯示
+  // set.includes('NS_E') => 總和雙顯示
+  const currentGameSubPlaySettingsMap = computed(() => {
+    const [mode, type, group] = [
+      authStore.userControlMode,
+      authStore.userControlType,
+      authStore.userControlGroup,
+    ]
+    const settings = new Map<SubPlayTypes, { enabled: boolean; set: Map<string, boolean> }>()
+
+    if (!mode || !type || !group) return settings
+
+    const currentGameSubPlaySettings =
+      currentGameSetting.value?.data?.option.play[playStore.currentMainPlayId as MainPlayType]?.[
+        mode
+      ]?.[type]?.[group]?.play
+
+    Object.keys(currentGameSubPlaySettings ?? {}).forEach((subPlayType) => {
+      const playSetting = currentGameSubPlaySettings?.[subPlayType as SubPlayTypes]
+
+      if (!playSetting) return
+
+      settings.set(subPlayType as SubPlayTypes, {
+        enabled: playSetting?.enabled || false,
+        set: new Map(Object.entries(playSetting?.set || {}).map(([key]) => [key, true])),
+      })
+    })
+
+    return settings
+  })
+
   // TODO: put into self custody play store
   const resetNumberPickers = ({ isMobile = false } = {}) => {
     // clear selection
@@ -329,5 +367,6 @@ export const useGameStore = defineStore('game', () => {
     addPillarNumbers,
     clearPillarNumbers,
     clearAllPillarsNumbers,
+    currentGameSubPlaySettingsMap,
   }
 })
