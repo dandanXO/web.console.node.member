@@ -14,9 +14,6 @@ import {
   type ZodiacType,
   type ShuangmianSymbol,
   type MainPlayType,
-  type ControlMode,
-  type ControlType,
-  type ControlUserGroup,
   type SubPlayTypes,
   SpanStatus,
 } from '@/types'
@@ -225,20 +222,21 @@ export const useGameStore = defineStore('game', () => {
       authStore.userControlType,
       authStore.userControlGroup,
     ]
+    const settings = new Map<SubPlayTypes, { enabled: boolean; set: Map<string, boolean> }>()
 
-    const settings = new Map<string, { enabled: boolean; set: Map<string, boolean> }>()
+    if (!mode || !type || !group) return settings
 
     const currentGameSubPlaySettings =
       currentGameSetting.value?.data?.option.play[playStore.currentMainPlayId as MainPlayType]?.[
-        mode as ControlMode
-      ]?.[type as ControlType]?.[group as ControlUserGroup]?.play
+        mode
+      ]?.[type]?.[group]?.play
 
     Object.keys(currentGameSubPlaySettings ?? {}).forEach((subPlayType) => {
       const playSetting = currentGameSubPlaySettings?.[subPlayType as SubPlayTypes]
 
       if (!playSetting) return
 
-      settings.set(subPlayType, {
+      settings.set(subPlayType as SubPlayTypes, {
         enabled: playSetting?.enabled || false,
         set: new Map(Object.entries(playSetting?.set || {}).map(([key]) => [key, true])),
       })
