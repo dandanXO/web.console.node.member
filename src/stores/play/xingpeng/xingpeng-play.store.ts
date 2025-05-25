@@ -82,8 +82,14 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   }
 
   const isXingpengNumberAllDisabled = (number: string) => {
+    if (currentXingpengNavId.value === 'SHUANGXINGLIANZHUPENG')
+      return !isXingpengNumberEnabled('XINGPENG3', number)
+
+    if (currentXingpengNavId.value === 'SHUANGLIANPENG')
+      return !isXingpengNumberEnabled('XINGPENG4', number)
+
     const plays = Object.keys(xingpengControlModeDataMap.value ?? {}) as XingpengPlayType[]
-    return plays.every((play) => !xingpengControlModeDataMap.value?.[play]?.number[number].enabled)
+    return plays.every((play) => !isXingpengNumberEnabled(play, number))
   }
 
   const updateXingpengNavId = (id: XingpengSubPlayType) => {
