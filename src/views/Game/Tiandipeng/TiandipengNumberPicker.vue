@@ -25,6 +25,8 @@ const { toggleSelectedNumber, togglePillarNumber } = gameStore
 const { selectedNumbersSet, warningNumbersSet, currentPillarIndex, numberPillarMap } =
   storeToRefs(gameStore)
 
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
     return numberPillarMap.value[props.number] === currentPillarIndex.value
@@ -33,10 +35,8 @@ const isSelected = computed<boolean>(() => {
   }
 })
 
-const isNumberEnabled = computed<boolean>(() => {
-  return true
-  // TODO: SL-542
-  // return !selfPlayStore.isTiandipengNumberEnabled(selfPlayStore.currentTiandipengNavId, padLeadingZero(props.number, 2))
+const isNumberAllDisabled = computed<boolean>(() => {
+  return !selfPlayStore.isTiandipengNumberAllDisabled(paddedNumber.value)
 })
 
 const isDisabled = computed<boolean>(() => {
@@ -61,7 +61,7 @@ const color = computed<string>(() => {
 })
 
 const containerBgColor = computed(() => {
-  if (!isNumberEnabled.value) {
+  if (!isNumberAllDisabled.value) {
     return 'bg-txt-attention-disable'
   } else if (isDisabled.value) {
     return 'bg-[#5F5F5F4D]'
@@ -99,8 +99,8 @@ const handleToggleNumber = (idx: number) => {
     <div
       class="flex w-full cursor-pointer items-center justify-center self-stretch p-1"
       :class="{
-        'pointer-events-none': !isNumberEnabled || isDisabled,
-        'group-hover:bg-txt-attention-normal': isNumberEnabled && !isDisabled,
+        'pointer-events-none': !isNumberAllDisabled || isDisabled,
+        'group-hover:bg-txt-attention-normal': isNumberAllDisabled && !isDisabled,
       }"
       @click="handleToggleNumber(number)"
     >
@@ -108,7 +108,7 @@ const handleToggleNumber = (idx: number) => {
         class="relative flex h-[30px] w-[30px] items-center justify-center rounded-full text-[20px] font-[700]"
         :class="[`bg-${color}`, { 'text-[#CFCFCF]': isDisabled }]"
       >
-        {{ padLeadingZero(number, 2) }}
+        {{ paddedNumber }}
 
         <div
           v-show="isWarning"
@@ -126,7 +126,7 @@ const handleToggleNumber = (idx: number) => {
       <div class="mb-[5px] flex items-center">
         <span class="font-bold text-txt-card-tit">{{ gameStore.currentGameSetting?.name }}</span>
         <span class="mx-1 font-bold text-txt-attention-disable">|</span>
-        <span class="mr-1 font-bold text-txt-attention">{{ padLeadingZero(number, 2) }}</span>
+        <span class="mr-1 font-bold text-txt-attention">{{ paddedNumber }}</span>
         <span class="font-bold text-txt-card-tit">{{ $t('tiandipengNumberPicker.number') }}</span>
       </div>
 

@@ -18,8 +18,8 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const selfPlayStore = useXingpengPlayStore()
 const authStore = useAuthStore()
+const selfPlayStore = useXingpengPlayStore()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
@@ -89,6 +89,7 @@ const changeClass = computed(() => {
   <div class="item-center flex gap-1">
     <img v-if="isNumberEnabled" src="@/assets/images/star-icon.svg" alt="star" />
     <img v-else src="@/assets/images/start-dim-icon.svg" alt="star" />
+
     <span
       :class="{
         'text-txt-card-base': isNumberEnabled,
