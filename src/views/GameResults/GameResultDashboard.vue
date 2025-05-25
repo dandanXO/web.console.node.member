@@ -73,8 +73,6 @@ const pageSizeOptions = [20, 30, 50]
 watch(
   [pageSize, currentPage, gameFilterId],
   ([newPageSize, newCurrentPage, newGameFilterId]) => {
-    if (!gameStore.currentGameId) return
-
     spanStore.getGameResultsFromWs({
       page: newCurrentPage,
       size: newPageSize,
@@ -98,6 +96,7 @@ watch(
 
 onMounted(() => {
   gameStore.getGamesFromWs()
+  spanStore.bindEvents()
 })
 </script>
 
