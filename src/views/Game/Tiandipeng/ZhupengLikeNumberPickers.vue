@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { computed, type StyleValue } from 'vue'
+import { computed, nextTick, ref, type StyleValue } from 'vue'
 
 import { useGameStore, useTiandipengPlayStore } from '@/stores'
-import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
+import ScrollArea from '@/components/ScrollArea'
 import TiandipengNumberPicker from './TiandipengNumberPicker.vue'
 import TiandipengPillarPicker from './TiandipengPillarPicker.vue'
 
@@ -14,6 +15,8 @@ const gameStore = useGameStore()
 const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
+
+const pillarCount = ref(MIN_TIAN_ZHU_PILLAR_COUNT)
 
 const title = computed(() => {
   if (selfPlayStore.isTianLianpeng) return t('tiandipengNumberPickers.tianlianpeng')
@@ -31,6 +34,25 @@ const gridCellsStyle = computed<StyleValue>(() => {
 const handleClearNumberPickers = () => {
   clearAllPillarsNumbers()
   setCurrentPillarIndex(0)
+}
+
+const scrollToPillar = (index: number) => {
+  const scrollEl = document.querySelector(
+    '.pillars-picker-scroll-area div[data-overlayscrollbars-contents]',
+  )
+  const targetEl = document.querySelector<HTMLElement>(`[data-pillar-index="${index}"]`)
+  if (!scrollEl || !targetEl) return
+
+  scrollEl.scrollTo({
+    left: targetEl.offsetLeft,
+    behavior: 'smooth',
+  })
+}
+
+const handleAddPillar = async () => {
+  pillarCount.value++
+  await nextTick()
+  scrollToPillar(pillarCount.value - 1)
 }
 </script>
 
@@ -90,21 +112,42 @@ const handleClearNumberPickers = () => {
         />
       </template>
       <template v-else-if="selfPlayStore.isTianZhupeng">
-        <TiandipengPillarPicker
-          :index="0"
-          class="min-w-[55px]"
-          :title="$t('tiandipengPillarPicker.tema')"
-          @click="gameStore.setCurrentPillarIndex(0)"
-        />
-        <TiandipengPillarPicker
-          v-for="n in TIANZHUPENG_PILLAR_COUNT"
-          :key="n"
-          :index="n"
-          :title="String(n)"
-          class="min-w-[55px]"
-          @click="gameStore.setCurrentPillarIndex(n)"
-        />
+        <ScrollArea
+          class="pillars-picker-scroll-area w-[535px]"
+          :options="{ scrollbars: { theme: 'os-theme-dark' } }"
+        >
+          <TiandipengPillarPicker
+            :index="0"
+            class="min-w-[55px]"
+            :title="$t('tiandipengPillarPicker.tema')"
+            @click="gameStore.setCurrentPillarIndex(0)"
+          />
+
+          <TiandipengPillarPicker
+            v-for="n in pillarCount"
+            :key="n"
+            :index="n"
+            :title="String(n)"
+            :data-pillar-index="n - 1"
+            class="min-w-[55px]"
+            @click="gameStore.setCurrentPillarIndex(n)"
+          />
+        </ScrollArea>
+        <div
+          class="flex min-w-[55px] cursor-pointer items-center justify-center bg-bw-100"
+          @click="handleAddPillar"
+        >
+          <img class="block h-[18px] w-[18px]" src="@/assets/images/plus-zhu-icon.svg" alt="add" />
+        </div>
       </template>
     </div>
   </div>
 </template>
+<style scoped lang="scss">
+.pillars-picker-scroll-area {
+  :deep(div[data-overlayscrollbars-contents]) {
+    display: flex;
+    gap: 5px;
+  }
+}
+</style>

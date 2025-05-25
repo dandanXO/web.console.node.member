@@ -2,7 +2,7 @@
 import { ref, toRef } from 'vue'
 
 import { getErrorMessageKey } from '@/utils/error'
-import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { useBetStore, useTiandipengPlayStore } from '@/stores'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 import { useTiandipengBetResult } from '@/composables/useTiandipengBetResult'
@@ -90,7 +90,7 @@ defineExpose({
 
       <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
         <MobileTiandipengPillarNumberList
-          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
           :title="
