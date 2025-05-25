@@ -150,12 +150,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   }
 
   const isNumberDisabled = (paddedNumber: string) => {
-    const rewardRateOpt = getDuoxuanNumberRewardOptionMap(currentDuoxuanId.value, paddedNumber)
-    const retainRateOpt = getDuoxuanNumberRetainOptionMap(currentDuoxuanId.value, paddedNumber)
-
-    const oddsGameAndNoRewardRateOpt = authStore.isOddsMode && !rewardRateOpt
-    const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt
-    return oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt
+    return !isDuoxuanNumberEnabled(currentDuoxuanId.value, paddedNumber)
   }
 
   const updateDuoxuanPlayId = (id: DuoxuanBuzhongPlayType) => {
