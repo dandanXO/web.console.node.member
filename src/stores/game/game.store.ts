@@ -14,15 +14,15 @@ import {
   type ZodiacType,
   type ShuangmianSymbol,
   type MainPlayType,
+  type ControlMode,
+  type ControlType,
+  type ControlUserGroup,
+  type SubPlayTypes,
   SpanStatus,
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, fallbackXiaosSets, gameTypeIdTitleMap } from '@/utils/constants'
 import { useSelectedNumbers, useSelectedSymbols, useZhupengPicker } from '@/composables'
-
-type ControlMode = 'CF1' | 'CF2'
-type ControlType = 'CTA' | 'CTB'
-type ControlGroup = 'CGM' | 'CGS'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -33,15 +33,7 @@ export const useGameStore = defineStore('game', () => {
 
   const currentGameId = ref()
   const currentGameSetting = ref<GameSetting | undefined>()
-  const currentGameSubPlaySettingsMap = ref<
-    Map<
-      string,
-      {
-        enabled: boolean
-        set: Map<string, boolean>
-      }
-    >
-  >(new Map())
+
   const currentGameNumbersCount = computed<number>(() => {
     return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
   })
@@ -221,50 +213,39 @@ export const useGameStore = defineStore('game', () => {
     },
   )
 
-  const updateCurrentGameSubPlaySettingsMap = () => {
+  // currentGameSubPlaySettingsMap 要儲存兩個資料, key是子玩法名稱, value則是 enabled 和 set
+  // 由 WS 回傳的資料格式如下: enabled: boolean, set是 Object
+  // 如果子玩法裡面的某種小玩法key, 存在於 set, 表示該小玩法可顯示。
+  // ex. SHUANGMIAN
+  // enabled: true , 雙面可顯示
+  // set.includes('NS_E') => 總和雙顯示
+  const currentGameSubPlaySettingsMap = computed(() => {
     const [mode, type, group] = [
       authStore.userControlMode,
       authStore.userControlType,
       authStore.userControlGroup,
     ]
+
+    const settings = new Map<string, { enabled: boolean; set: Map<string, boolean> }>()
+
     const currentGameSubPlaySettings =
       currentGameSetting.value?.data?.option.play[playStore.currentMainPlayId as MainPlayType]?.[
         mode as ControlMode
-      ]?.[type as ControlType]?.[group as ControlGroup]?.play
+      ]?.[type as ControlType]?.[group as ControlUserGroup]?.play
 
-    if (!currentGameSubPlaySettings) return
+    Object.keys(currentGameSubPlaySettings ?? {}).forEach((subPlayType) => {
+      const playSetting = currentGameSubPlaySettings?.[subPlayType as SubPlayTypes]
 
-    // currentGameSubPlaySettingsMap 要儲存兩個資料, key是子玩法名稱, value則是 enabled 和 set
-    // 由 WS 回傳的資料格式如下: enabled: boolean, set是 Object
-    // 如果子玩法裡面的某種小玩法key, 存在於 set, 表示該小玩法可顯示。
-    // ex. SHUANGMIAN
-    // enabled: true , 雙面可顯示
-    // set.includes('NS_E') => 總和雙顯示
-    Object.keys(currentGameSubPlaySettings).forEach((subPlayType) => {
-      const playSetting = currentGameSubPlaySettings[subPlayType]
+      if (!playSetting) return
 
-      currentGameSubPlaySettingsMap.value?.set(subPlayType, {
+      settings.set(subPlayType, {
         enabled: playSetting?.enabled || false,
         set: new Map(Object.entries(playSetting?.set || {}).map(([key]) => [key, true])),
       })
     })
-  }
 
-  watch(
-    () => [
-      currentGameId,
-      currentGameSetting,
-      playStore.currentMainPlayId,
-      authStore.userControlMode,
-      authStore.userControlType,
-      authStore.userControlGroup,
-    ],
-    ([newGameId, newGameSetting]) => {
-      if (!newGameId || !newGameSetting) return
-      updateCurrentGameSubPlaySettingsMap()
-    },
-    { immediate: true, deep: true },
-  )
+    return settings
+  })
 
   // TODO: put into self custody play store
   const resetNumberPickers = ({ isMobile = false } = {}) => {

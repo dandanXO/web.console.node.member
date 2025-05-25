@@ -168,3 +168,6 @@ export interface MobileShuangmianBetItem {
   symbol: ShuangmianSymbol
   color: string
 }
+
+/* 02.03 目前回應子玩法設定的類別 */
+export type SubPlayTypes = 'SHUANGMIAN' | 'LIANPENG' | 'ZHUPENG'

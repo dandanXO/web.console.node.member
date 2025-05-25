@@ -1,4 +1,4 @@
-import type { DetailPlayType, PeibiSet } from './play'
+import type { DetailPlayType, PeibiSet, SubPlayTypes, ShuangmianSymbol } from './play'
 import type { SpanInfo, SpanStatus } from './span'
 
 export type GameTypeId =
@@ -38,10 +38,10 @@ export interface GameControlGroup {
   check_amount_number_limit_in_set?: boolean
   set?: PeibiSet[]
   play: Record<
-    string,
+    SubPlayTypes, // 未來可以因應 WS 擴充
     {
       enabled: boolean
-      set: Map<string, boolean>
+      set: Map<ShuangmianSymbol, boolean> // 未來可以因應 WS 擴充
     }
   >
 }
