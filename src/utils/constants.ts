@@ -25,7 +25,7 @@ export const DEFAULT_NUMBERS_COUNT = 49
 
 export const ZHENGMA_BALLS_COUNT = 6
 
-export const ZHUPENG_PILLAR_COUNT = 10
+export const MIN_ZHU_PILLAR_COUNT = 9
 
 export const TIANZHUPENG_PILLAR_COUNT = 9
 

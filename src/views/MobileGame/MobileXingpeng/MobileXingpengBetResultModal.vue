@@ -3,7 +3,7 @@ import { ref, toRef } from 'vue'
 
 import { getErrorMessageKey } from '@/utils/error'
 import { useXingpengBetResult } from '@/composables'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { useBetStore, useXingpengPlayStore } from '@/stores'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 
@@ -79,7 +79,7 @@ defineExpose({ showModal, addRspData, close })
 
         <div v-if="selfPlayStore.isZhupeng" class="bg-[#383838] p-2">
           <MobileXingpengPillarNumberList
-            v-for="n in ZHUPENG_PILLAR_COUNT"
+            v-for="n in MIN_ZHU_PILLAR_COUNT"
             :key="n"
             :index="n - 1"
             :numbers="sets[n - 1]?.map(Number)"

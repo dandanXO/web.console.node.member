@@ -11,7 +11,7 @@ import {
   type XingpengBetReqMsg,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions'
@@ -133,7 +133,7 @@ onMounted(() => {
       </div>
 
       <div v-if="selfPlayStore.isZhupeng" class="flex flex-col px-[10px]">
-        <ZhupengLikeSelectedNumberList v-for="n in ZHUPENG_PILLAR_COUNT" :key="n" :index="n - 1" />
+        <ZhupengLikeSelectedNumberList v-for="n in MIN_ZHU_PILLAR_COUNT" :key="n" :index="n - 1" />
       </div>
 
       <div v-if="selfPlayStore.isShuangxingLianzhupeng" class="flex flex-col px-[10px]">
