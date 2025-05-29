@@ -1,18 +1,34 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
+import { watch, onBeforeUnmount, onBeforeMount, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGameStore, usePlayStore, useXingpengPlayStore } from '@/stores'
 import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
-import XingpengNav from './XingpengNav.vue'
 import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
+import PlayTabs from '@/components/PlayTabs'
+import { xingpengSubPlays } from '@/utils/constants'
 
+const { t } = useI18n()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useXingpengPlayStore()
 
 const { currentGameId } = storeToRefs(gameStore)
+
+const tabIndex = ref(0)
+
+const xingpengTabs = xingpengSubPlays.map((play, index) => ({
+  id: index,
+  title: t(`xingpengSubPlay.${play}`),
+  value: play,
+}))
+
+const handleTabClick = (index: number) => {
+  tabIndex.value = index
+  selfPlayStore.updateXingpengNavId(xingpengTabs[tabIndex.value].value)
+}
 
 watch(
   () => selfPlayStore.currentXingpengNavId,
@@ -39,8 +55,6 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
         </span>
       </div>
 
-      <XingpengNav />
-
       <div></div>
     </div>
 
@@ -49,8 +63,15 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
       <ExpressPickerLegacy :feature-flags-override="{ addBets: false }" />
 
       <!-- 選號區 -->
-      <LianpengLikeNumberPickers v-if="selfPlayStore.isLianpengLike" />
-      <ZhupengLikeNumberPickers v-else-if="selfPlayStore.isZhupengLike" />
+      <div class="flex flex-1 flex-col">
+        <PlayTabs
+          :activeTabIndex="tabIndex"
+          :tabList="xingpengTabs"
+          @handleTabClick="handleTabClick"
+        />
+        <LianpengLikeNumberPickers v-if="selfPlayStore.isLianpengLike" class="flex-1" />
+        <ZhupengLikeNumberPickers v-else-if="selfPlayStore.isZhupengLike" class="flex-1" />
+      </div>
     </div>
   </div>
 </template>

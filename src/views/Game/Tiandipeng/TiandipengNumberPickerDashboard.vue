@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { watch, onBeforeUnmount, onBeforeMount } from 'vue'
+import { watch, onBeforeUnmount, onBeforeMount, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useBetStore, useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
 import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
-import TiandipengNav from './TiandipengNav.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
+import { tiandipengSubPlays } from '@/utils/constants'
+import PlayTabs from '@/components/PlayTabs'
 
+const { t } = useI18n()
 const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
@@ -20,6 +23,19 @@ watch(
     betStore.clearTiandipengBetsMap()
   },
 )
+
+const tabIndex = ref(0)
+
+const tiandipengTabs = tiandipengSubPlays.map((play, index) => ({
+  id: index,
+  title: t(`tiandipengSubPlay.${play}`),
+  value: play,
+}))
+
+const handleTabClick = (index: number) => {
+  tabIndex.value = index
+  selfPlayStore.updateTiandipengNavId(tiandipengTabs[tabIndex.value].value)
+}
 
 onBeforeMount(() => {
   selfPlayStore.updateTiandipengNavId('TIANLIANPENG')
@@ -42,8 +58,6 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
         </span>
       </div>
 
-      <TiandipengNav />
-
       <div></div>
     </div>
 
@@ -52,7 +66,14 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
       <ExpressPickerLegacy :feature-flags-override="{ addBets: false }" />
 
       <!-- 選號區 -->
-      <ZhupengLikeNumberPickers v-if="selfPlayStore.isTianZhupengLike" />
+      <div class="flex flex-1 flex-col">
+        <PlayTabs
+          :activeTabIndex="tabIndex"
+          :tabList="tiandipengTabs"
+          @handleTabClick="handleTabClick"
+        />
+        <ZhupengLikeNumberPickers v-if="selfPlayStore.isTianZhupengLike" class="flex-1" />
+      </div>
     </div>
   </div>
 </template>
