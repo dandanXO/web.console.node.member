@@ -5,7 +5,7 @@ import { ref, onBeforeUnmount, watch } from 'vue'
 
 import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
 import { duoxuanBuzhongPlays } from '@/utils/constants'
-import NumberPickerTabs from '@/components/NumberPickerTabs'
+import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions/'
 import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
 import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
@@ -30,14 +30,15 @@ const duoxuanTabs = duoxuanBuzhongPlays.map((play, index) => ({
   value: play,
 }))
 
-watch(tabIndex, () => {
+const handleTabClick = (index: number) => {
+  tabIndex.value = index
   selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
-})
+}
 
 watch(
   () => playStore.currentMainPlayId,
   () => {
-    tabIndex.value = 0
+    handleTabClick(0)
   },
 )
 onBeforeUnmount(() => {
@@ -87,7 +88,11 @@ onBeforeUnmount(() => {
       <div class="flex flex-col">
         <!-- 正碼 tabs -->
 
-        <NumberPickerTabs v-model="tabIndex" :tabList="duoxuanTabs" />
+        <PlayTabs
+          :activeTabIndex="tabIndex"
+          :tabList="duoxuanTabs"
+          @handleTabClick="handleTabClick"
+        />
 
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->

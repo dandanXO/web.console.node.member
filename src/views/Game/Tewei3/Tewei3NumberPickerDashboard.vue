@@ -3,7 +3,7 @@ import { ref, watch, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTewei3PlayStore } from '@/stores'
-import NumberPickerTabs from '@/components/NumberPickerTabs'
+import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions/'
 import { padLeadingZero } from '@/utils/numbers'
 import Tewei3ExpressPicker from './Tewei3ExpressPicker.vue'
@@ -34,9 +34,10 @@ const tewei3Tabs = Array.from({ length: 10 }, (_, index) => ({
   value: index * 100,
 }))
 
-watch(tabIndex, (newTabIndex) => {
+const handleTabClick = (newTabIndex: number) => {
+  tabIndex.value = newTabIndex
   tewei3BallIndex.value = tewei3Tabs[newTabIndex].value
-})
+}
 
 onBeforeUnmount(() => {
   resetNumberPickers() // TODO: clear from bet store
@@ -74,7 +75,11 @@ onBeforeUnmount(() => {
 
       <!-- 選號區 -->
       <div class="flex flex-col">
-        <NumberPickerTabs v-model="tabIndex" :tabList="tewei3Tabs" />
+        <PlayTabs
+          :activeTabIndex="tabIndex"
+          :tabList="tewei3Tabs"
+          @handleTabClick="handleTabClick"
+        />
         <div class="flex w-full bg-bw-100 text-txt-card-tit">
           <div
             v-for="item in tewei3Tabs"

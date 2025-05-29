@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, onBeforeUnmount, onMounted } from 'vue'
+import { ref, onBeforeUnmount, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
@@ -14,7 +14,7 @@ import {
   useBetStore,
 } from '@/stores'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
-import NumberPickerTabs from '@/components/NumberPickerTabs'
+import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { isQuancheTemaZhengmaOrder } from '@/utils/play'
@@ -69,9 +69,10 @@ const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
   value: (index + 1).toString(),
 }))
 
-watch(tabIndex, (newTabIndex) => {
-  selfPlayStore.updateZhengmaBallIndex(zhengmaTabs[newTabIndex].value)
-})
+const handleTabClick = (index: number) => {
+  tabIndex.value = index
+  selfPlayStore.updateZhengmaBallIndex(zhengmaTabs[index].value)
+}
 
 const handleAddUnits = (units: number) => {
   selfPlayStore.selectedNumbersSet.forEach((num) => {
@@ -174,11 +175,11 @@ onBeforeUnmount(() => {
       <!-- 選號區 -->
       <div class="flex flex-col">
         <!-- 正碼 tabs -->
-
-        <NumberPickerTabs
+        <PlayTabs
           v-if="playStore.currentMainPlayId === 'ZHENGMA'"
-          v-model="tabIndex"
+          :activeTabIndex="tabIndex"
           :tabList="zhengmaTabs"
+          @handleTabClick="handleTabClick"
         />
         <div class="flex-1 bg-white">
           <!-- 選號器組件 -->
