@@ -3,14 +3,17 @@ import type { TabItem } from '@/types'
 
 interface Props {
   tabList: TabItem[]
+  activeTabIndex?: number
 }
 
 defineProps<Props>()
 
-const activeTabIndex = defineModel<number>()
+const emit = defineEmits<{
+  (e: 'handleTabClick', index: number): void
+}>()
 
 const handleTabClick = (currentIndex: number) => {
-  activeTabIndex.value = currentIndex
+  emit('handleTabClick', currentIndex)
 }
 </script>
 

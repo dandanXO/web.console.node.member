@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia'
 
 import { useBetStore, useGameStore, usePlayStore } from '@/stores'
 import { QiuseColors, QiusePickType } from '@/types'
-import NumberPickerTabs from '@/components/NumberPickerTabs'
+import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions'
 import QiuseGroupBox from './QiuseGroupBox.vue'
 
@@ -42,6 +42,10 @@ const handleTestBet = () => {
   betStore.postBetsToWs({ isTest: true })
 }
 
+const handleTabClick = (index: number) => {
+  tabIndex.value = index
+}
+
 const currentBallTab = computed(() => tabs[tabIndex.value])
 </script>
 <template>
@@ -57,7 +61,7 @@ const currentBallTab = computed(() => tabs[tabIndex.value])
     </div>
     <div class="flex">
       <div class="flex flex-col">
-        <NumberPickerTabs v-model="tabIndex" :tabList="tabs" />
+        <PlayTabs :activeTabIndex="tabIndex" :tabList="tabs" @handleTabClick="handleTabClick" />
 
         <div class="flex flex-col rounded-b-[20px] bg-white">
           <div class="flex gap-4 px-[20px] py-[22px]">

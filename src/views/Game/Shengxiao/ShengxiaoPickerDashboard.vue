@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore, useAuthStore, usePlayStore } from '@/stores'
-import NumberPickerTabs from '@/components/NumberPickerTabs'
+import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions/'
 import ShengxiaoPickers from './ShengxiaoPickers.vue'
 import type { ShengxiaoShuangmianPlayType, ShengxiaoTemaPlayType } from '@/types/play'
@@ -62,12 +62,10 @@ const handleTestConfirmBet = () => {
   // postCurrentBetsToWs({ isTest: true })
 }
 
-watch(
-  () => tabIndex.value,
-  () => {
-    clearShengxiaoBets()
-  },
-)
+const handleTabClick = (index: number) => {
+  clearShengxiaoBets()
+  tabIndex.value = index
+}
 </script>
 
 <template>
@@ -96,7 +94,11 @@ watch(
     </div>
 
     <div class="flex flex-col">
-      <NumberPickerTabs v-model="tabIndex" :tabList="shengxiaoTabs" />
+      <PlayTabs
+        :activeTabIndex="tabIndex"
+        :tabList="shengxiaoTabs"
+        @handleTabClick="handleTabClick"
+      />
       <ShengxiaoPickers />
     </div>
     <div class="flex justify-end rounded-bl-[20px] rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">

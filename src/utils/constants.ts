@@ -9,6 +9,8 @@ import type {
   MobileShuangmianBetItem,
   MainPlayType,
   DuoxuanPlayType,
+  XingpengSubPlayType,
+  TiandipengSubPlayType,
 } from '@/types'
 
 export const localStorageKeys = {
@@ -132,6 +134,18 @@ export const duoxuanBuzhongPlays: DuoxuanBuzhongPlayType[] = [
   // 'DUOXUANBUZHONG11',
   // 'DUOXUANBUZHONG12',
 ]
+
+export const xingpengSubPlays: XingpengSubPlayType[] = [
+  'LIANPENG',
+  'ZHUPENG',
+  'SHUANGXINGLIANZHUPENG',
+  'SHUANGLIANPENG',
+  // NOTE: Hide below 2 plays for demo purpose
+  // 'THREE_ZHONG_TWO',
+  // 'TWO_ZHONG_TE',
+]
+
+export const tiandipengSubPlays: TiandipengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 
 export const quancheShuangmianPickerItems: MobileShuangmianBetItem[] = [
   {
