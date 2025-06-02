@@ -104,15 +104,13 @@ const fetchGameResults = () => {
 
 watch(
   () => gameStore.currentGameId,
-  () => fetchGameResults(),
+  () => {
+    fetchGameResults()
+  },
   {
     immediate: true,
   },
 )
-
-onMounted(() => {
-  fetchGameResults()
-})
 </script>
 
 <template>
