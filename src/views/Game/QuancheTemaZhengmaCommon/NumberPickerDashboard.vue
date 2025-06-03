@@ -1,24 +1,20 @@
 <script setup lang="ts">
 import { ref, onBeforeUnmount, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 
-import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import {
   useAuthStore,
   useGameStore,
   usePlayStore,
   useQuancheTemaZhengmaPlayStore,
-  useSocketStore,
   useBetStore,
 } from '@/stores'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useBetUiEvents } from '@/composables'
 import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions'
 import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { isQuancheTemaZhengmaOrder } from '@/utils/play'
-import { isErrorCodeWithinSeries } from '@/utils/error'
 import { padLeadingZero } from '@/utils/numbers'
 
 import ExpressPicker from '../ExpressPicker.vue'
@@ -26,12 +22,8 @@ import NumberPickers from './NumberPickers.vue'
 import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
 import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 
-const toast = useToast()
 const { t } = useI18n()
-const { showErrorToast } = useFallbackToast()
-const { isComponentActive } = useIsComponentActive()
 
-const socketStore = useSocketStore()
 const authStore = useAuthStore()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const playStore = usePlayStore()
@@ -42,6 +34,12 @@ const { currentGameId } = storeToRefs(gameStore)
 const tabIndex = ref(0)
 const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
+
+const { bindBetUiEvents } = useBetUiEvents({
+  betConfirmModal,
+  betErrorModal,
+  isOrderValid: (orders) => orders.every(isQuancheTemaZhengmaOrder),
+})
 
 const handleClearNumberPickers = () => {
   selfPlayStore.clearSelectedNumbers()
@@ -101,39 +99,8 @@ const handleQuickSelect = (numbers: number[]) => {
   }
 }
 
-const bindEvents = () => {
-  // WS: 03.99
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
-    if (!isComponentActive.value) return
-
-    const isRspFromQuancheTemaZhengma = data.msg.orders?.every(isQuancheTemaZhengmaOrder)
-    if (!isRspFromQuancheTemaZhengma) return
-
-    if (data.msg.test) {
-      if (data.err === ErrorCode.success) {
-        betConfirmModal.value?.showModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        betErrorModal.value?.showModal()
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    } else {
-      if (data.err === ErrorCode.success) {
-        toast.success(t('numberPickerDashboard.betSuccess'))
-        betConfirmModal.value?.close()
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    }
-  })
-}
-
 onMounted(() => {
-  bindEvents()
+  bindBetUiEvents()
 })
 
 onBeforeUnmount(() => {
