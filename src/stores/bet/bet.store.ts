@@ -349,6 +349,7 @@ export const useBetStore = defineStore('bet', () => {
         } else {
           handleConfirmBetResponse(playStore.currentMainPlayId, data)
         }
+        isConfirmBetLoading.value = false
       },
     )
   }

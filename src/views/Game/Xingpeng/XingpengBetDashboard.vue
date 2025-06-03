@@ -31,7 +31,6 @@ const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useXingpengPlayStore()
 const betReqMsg = ref<XingpengBetReqMsg>()
-const showConfirmLoading = ref(false)
 
 const title = computed(() => {
   if (selfPlayStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
@@ -68,13 +67,12 @@ const handleTestConfirmBet = () => {
 }
 
 const handleConfirmBet = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
+  betStore.updateConfirmBetLoading(false)
 }
 
 const bindEvents = () => {
@@ -102,7 +100,6 @@ const bindEvents = () => {
           code: data.msg.code || data.err,
         })
       }
-      showConfirmLoading.value = false
     }
   })
 }
@@ -194,7 +191,7 @@ onMounted(() => {
     <XingpengBetResultModal
       ref="betResultModalRef"
       :bet-req-msg="betReqMsg"
-      :show-confirm-loading="showConfirmLoading"
+      :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />

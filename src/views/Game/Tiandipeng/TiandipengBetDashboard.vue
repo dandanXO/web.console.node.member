@@ -23,7 +23,6 @@ import TiandipengBetResultModal from './TiandipengBetResultModal.vue'
 const betResultModalRef = ref<InstanceType<typeof TiandipengBetResultModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 const betReqMsg = ref<XingpengBetReqMsg>()
-const showConfirmLoading = ref(false)
 
 const toast = useToast()
 const { t } = useI18n()
@@ -66,13 +65,12 @@ const handleTestConfirmBet = () => {
 }
 
 const handleConfirmBet = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
 const handleCancelBet = () => {
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
+  betStore.updateConfirmBetLoading(false)
 }
 
 const bindEvents = () => {
@@ -100,7 +98,6 @@ const bindEvents = () => {
           code: data.msg.code || data.err,
         })
       }
-      showConfirmLoading.value = false
     }
   })
 }
@@ -193,7 +190,7 @@ onMounted(() => {
     <TiandipengBetResultModal
       ref="betResultModalRef"
       :bet-req-msg="betReqMsg"
-      :show-confirm-loading="showConfirmLoading"
+      :show-confirm-loading="betStore.isConfirmBetLoading"
       :on-confirm="handleConfirmBet"
       :on-cancel="handleCancelBet"
     />

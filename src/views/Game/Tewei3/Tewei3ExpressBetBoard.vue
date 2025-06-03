@@ -65,8 +65,6 @@ const bindEvents = () => {
           code: data.msg.code || data.err,
         })
       }
-
-      betStore.updateConfirmBetLoading(false)
     }
   })
 }
