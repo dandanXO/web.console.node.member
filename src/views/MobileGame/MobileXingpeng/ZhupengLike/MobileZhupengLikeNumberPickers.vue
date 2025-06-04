@@ -20,7 +20,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
   <!-- 先選好柱 -->
   <div
     v-if="selfPlayStore.isZhupeng"
-    v-show="!gameStore.hasCurrentPillar"
+    v-show="!selfPlayStore.hasCurrentPillar"
     class="flex flex-col gap-4 p-2.5"
   >
     <MobileXingpengPillarPicker
@@ -28,13 +28,13 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :key="n"
       clearable
       :index="n - 1"
-      @click="gameStore.setCurrentPillarIndex(n - 1)"
+      @click="selfPlayStore.setCurrentPillarIndex(n - 1)"
     />
   </div>
 
   <div
     v-else-if="selfPlayStore.isShuangxingLianzhupeng"
-    v-show="!gameStore.hasCurrentPillar"
+    v-show="!selfPlayStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >
     <MobileXingpengPillarPicker
@@ -42,7 +42,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       class="h-full flex-1"
       :index="0"
       :title="$t('xingpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(0)"
+      @click="selfPlayStore.setCurrentPillarIndex(0)"
     />
     <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
     <MobileXingpengPillarPicker
@@ -50,13 +50,13 @@ const gridCellsStyle = computed<StyleValue>(() => {
       class="h-full flex-1"
       :index="1"
       :title="$t('xingpengPillarPicker.zhu3xing')"
-      @click="gameStore.setCurrentPillarIndex(1)"
+      @click="selfPlayStore.setCurrentPillarIndex(1)"
     />
   </div>
 
   <div
     v-else-if="selfPlayStore.isShuanglianpeng"
-    v-show="!gameStore.hasCurrentPillar"
+    v-show="!selfPlayStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >
     <MobileXingpengPillarPicker
@@ -64,7 +64,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       class="h-full flex-1"
       :index="0"
       :title="$t('xingpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(0)"
+      @click="selfPlayStore.setCurrentPillarIndex(0)"
     />
     <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
     <MobileXingpengPillarPicker
@@ -72,13 +72,13 @@ const gridCellsStyle = computed<StyleValue>(() => {
       class="h-full flex-1"
       :index="1"
       :title="$t('xingpengPillarPicker.lian2xing')"
-      @click="gameStore.setCurrentPillarIndex(1)"
+      @click="selfPlayStore.setCurrentPillarIndex(1)"
     />
   </div>
 
   <!-- 再選球 -->
   <div
-    v-show="gameStore.hasCurrentPillar"
+    v-show="selfPlayStore.hasCurrentPillar"
     class="grid grid-flow-col gap-2.5 p-2.5"
     :style="gridCellsStyle"
   >

@@ -42,13 +42,13 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
 
   const {
     currentPillarIndex,
-    // hasCurrentPillar,
+    hasCurrentPillar,
     numberPillarMap,
     pillarNumbersMap,
     selectedPillarNumbers,
     isPillarsContinuous,
     getPillarNumbers,
-    // getFirstEmptyPillarIndex,
+    getFirstEmptyPillarIndex,
     hasEmptyPillarInRange,
     resetCurrentPillarIndex,
     setCurrentPillarIndex,
@@ -158,6 +158,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     clearSelectedNumbers,
     addSelectedNumbers,
     isSameSelectedNumbers,
+    hasCurrentPillar,
     currentPillarIndex,
     numberPillarMap,
     togglePillarNumber,
@@ -171,5 +172,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     isSamePillarNumbers,
     setCurrentPillarIndex,
     clearAllPillarsNumbers,
+    getFirstEmptyPillarIndex,
+    resetCurrentPillarIndex,
   }
 })

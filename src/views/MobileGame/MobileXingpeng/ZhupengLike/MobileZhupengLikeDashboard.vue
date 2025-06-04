@@ -79,20 +79,21 @@ const amount = computed(() => {
 const pickerWrapperClass = computed(() => {
   if (selfPlayStore.isZhupeng)
     return {
-      'pb-24': gameStore.hasCurrentPillar,
-      'pb-16': !gameStore.hasCurrentPillar,
+      'pb-24': selfPlayStore.hasCurrentPillar,
+      'pb-16': !selfPlayStore.hasCurrentPillar,
     }
 
   return {
-    'pb-16': gameStore.hasCurrentPillar,
-    'h-[calc(100%-64px)]': !gameStore.hasCurrentPillar && !gameStore.selectedPillarNumbers.length,
-    'h-full pb-16': !gameStore.hasCurrentPillar && gameStore.selectedPillarNumbers.length,
+    'pb-16': selfPlayStore.hasCurrentPillar,
+    'h-[calc(100%-64px)]':
+      !selfPlayStore.hasCurrentPillar && !selfPlayStore.selectedPillarNumbers.length,
+    'h-full pb-16': !selfPlayStore.hasCurrentPillar && selfPlayStore.selectedPillarNumbers.length,
   }
 })
 
 const pillarBetModalOpen = computed(() => {
-  if (selfPlayStore.isZhupeng) return !gameStore.hasCurrentPillar
-  return !!gameStore.selectedPillarNumbers.length
+  if (selfPlayStore.isZhupeng) return !selfPlayStore.hasCurrentPillar
+  return !!selfPlayStore.selectedPillarNumbers.length
 })
 
 const focusBetType = (betType?: XingpengBetCountType) => {
@@ -119,8 +120,8 @@ const handleBetNumpadUpdate = (value: string) => {
 }
 
 const openBetBottomModal = () => {
-  if (!gameStore.isPillarsContinuous) {
-    const index = gameStore.getFirstEmptyPillarIndex(MIN_ZHU_PILLAR_COUNT)
+  if (!selfPlayStore.isPillarsContinuous) {
+    const index = selfPlayStore.getFirstEmptyPillarIndex(MIN_ZHU_PILLAR_COUNT)
     if (index < 0) return
     toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
       closeButton: h('img', { src: toastCloseIcon }),
@@ -194,7 +195,7 @@ const bindEvents = () => {
         toastSuccess()
         cancelBetResultModal()
         toggleBetBottomModal(false)
-        gameStore.resetNumberPickers({ isMobile: true })
+        selfPlayStore.resetNumberPickers({ isMobile: true })
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -211,13 +212,13 @@ const bindEvents = () => {
 watch(
   () => selfPlayStore.currentXingpengNavId,
   () => {
-    gameStore.resetNumberPickers({ isMobile: true })
+    selfPlayStore.resetNumberPickers({ isMobile: true })
   },
 )
 
 onMounted(() => {
   bindEvents()
-  gameStore.resetNumberPickers({ isMobile: true })
+  selfPlayStore.resetNumberPickers({ isMobile: true })
 })
 </script>
 
@@ -228,24 +229,24 @@ onMounted(() => {
 
   <MobileBetBottomSheet
     :open="pillarBetModalOpen"
-    :number-count="gameStore.selectedPillarNumbers.length"
-    :disable-clear="gameStore.selectedPillarNumbers.length === 0"
-    :show-confirm="gameStore.selectedPillarNumbers.length > 0"
-    @clear="gameStore.clearAllPillarsNumbers()"
+    :number-count="selfPlayStore.selectedPillarNumbers.length"
+    :disable-clear="selfPlayStore.selectedPillarNumbers.length === 0"
+    :show-confirm="selfPlayStore.selectedPillarNumbers.length > 0"
+    @clear="selfPlayStore.clearAllPillarsNumbers()"
     @confirm="openBetBottomModal()"
   />
 
   <MobileBetBottomSheet
-    :open="gameStore.hasCurrentPillar"
-    :number-count="gameStore.getPillarNumbers().length"
+    :open="selfPlayStore.hasCurrentPillar"
+    :number-count="selfPlayStore.getPillarNumbers().length"
     :confirm-text="$t('mobileSheet.confirmToAddPillar')"
-    @clear="gameStore.clearPillarNumbers()"
-    @confirm="gameStore.resetCurrentPillarIndex()"
+    @clear="selfPlayStore.clearPillarNumbers()"
+    @confirm="selfPlayStore.resetCurrentPillarIndex()"
   >
     <template #prepend-show>
       <div
         v-if="selfPlayStore.isZhupeng"
-        v-show="gameStore.hasCurrentPillar"
+        v-show="selfPlayStore.hasCurrentPillar"
         class="flex items-center justify-between bg-[#494949] p-1.5"
       >
         <button
@@ -281,31 +282,31 @@ onMounted(() => {
           v-for="n in MIN_ZHU_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
-          :numbers="gameStore.getPillarNumbers(n - 1)"
+          :numbers="selfPlayStore.getPillarNumbers(n - 1)"
         />
       </div>
       <div v-else-if="selfPlayStore.isShuangxingLianzhupeng" class="bg-[#383838] p-2">
         <MobileXingpengPillarNumberList
           :index="0"
           :title="$t('xingpengPillarPicker.lian2xing')"
-          :numbers="gameStore.getPillarNumbers(0)"
+          :numbers="selfPlayStore.getPillarNumbers(0)"
         />
         <MobileXingpengPillarNumberList
           :index="1"
           :title="$t('xingpengPillarPicker.zhu3xing')"
-          :numbers="gameStore.getPillarNumbers(1)"
+          :numbers="selfPlayStore.getPillarNumbers(1)"
         />
       </div>
       <div v-else-if="selfPlayStore.isShuanglianpeng" class="bg-[#383838] p-2">
         <MobileXingpengPillarNumberList
           :index="0"
           :title="$t('xingpengPillarPicker.lian2xing')"
-          :numbers="gameStore.getPillarNumbers(0)"
+          :numbers="selfPlayStore.getPillarNumbers(0)"
         />
         <MobileXingpengPillarNumberList
           :index="1"
           :title="$t('xingpengPillarPicker.lian2xing')"
-          :numbers="gameStore.getPillarNumbers(1)"
+          :numbers="selfPlayStore.getPillarNumbers(1)"
         />
       </div>
     </template>
