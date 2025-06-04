@@ -331,7 +331,7 @@ export const useBetStore = defineStore('bet', () => {
           break
         }
         case 'XINGPENG': {
-          xingpengPlayStore.clearSelectedNumbers()
+          xingpengPlayStore.resetNumberPickers()
           break
         }
         default: {

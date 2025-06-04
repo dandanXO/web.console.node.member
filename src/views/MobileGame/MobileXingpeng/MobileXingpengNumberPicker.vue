@@ -22,7 +22,7 @@ const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {
     return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
   } else {
-    return gameStore.selectedNumbersSet.has(props.number)
+    return selfPlayStore.selectedNumbersSet.has(props.number)
   }
 })
 
@@ -81,7 +81,7 @@ const handleToggleNumber = (idx: number) => {
   if (selfPlayStore.isZhupengLike) {
     gameStore.togglePillarNumber(idx)
   } else {
-    gameStore.toggleSelectedNumber(idx)
+    selfPlayStore.toggleSelectedNumber(idx)
   }
 }
 </script>

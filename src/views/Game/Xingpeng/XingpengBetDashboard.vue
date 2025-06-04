@@ -55,11 +55,6 @@ const selectedNumberCount = computed(() => {
   return selfPlayStore.selectedNumbersSet.size
 })
 
-const handleClearBetsMaps = () => {
-  selfPlayStore.resetNumberPickers()
-  betStore.clearXingpengBetsMap()
-}
-
 const handleTestConfirmBet = () => {
   // TODO remove any
   betReqMsg.value = betStore.postBetsToWs({ isTest: true }) as any
@@ -181,7 +176,7 @@ onMounted(() => {
       class="flex items-center justify-center gap-[5px] rounded-b-[20px] bg-bw-100 px-[10px] py-[8px]"
     >
       <BetActions
-        @clearAll="handleClearBetsMaps"
+        @clearAll="selfPlayStore.resetNumberPickers"
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"

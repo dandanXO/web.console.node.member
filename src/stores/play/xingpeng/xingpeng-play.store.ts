@@ -108,14 +108,14 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   }
 
   const resetNumberPickers = ({ isMobile = false } = {}) => {
-    gameStore.clearSelectedNumbers()
+    clearSelectedNumbers()
     gameStore.clearAllPillarsNumbers()
     isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
     betStore.clearXingpengBetsMap()
   }
 
   watch([currentXingpengNavId, () => playStore.currentMainPlayId], () => {
-    clearSelectedNumbers()
+    resetNumberPickers()
   })
 
   return {
