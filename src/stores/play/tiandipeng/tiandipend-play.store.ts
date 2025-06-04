@@ -72,7 +72,15 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   }
 
   const isTiandipengNumberEnabled = (play: TiandipengPlayType, number: string) => {
-    return tiandipengControlModeDataMap.value?.[play]?.number[number].enabled
+    // 需判斷當前柱是否為特碼
+    const isSpecial = gameStore.currentPillarIndex === 0
+    const numberName = isSpecial ? `special_${number}` : `general_${number}`
+    return tiandipengControlModeDataMap.value?.[play]?.number[numberName].enabled
+  }
+
+  const isTiandipengNumberAllDisabled = (number: string) => {
+    const plays = Object.keys(tiandipengControlModeDataMap.value ?? {}) as TiandipengPlayType[]
+    return plays.every((play) => !isTiandipengNumberEnabled(play, number))
   }
 
   const updateTiandipengNavId = (id: TiandipengSubPlayType) => {
@@ -95,6 +103,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     getTiandipengNumberRewardOptionMap,
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
+    isTiandipengNumberAllDisabled,
     updateTiandipengNavId,
     resetNumberPickers,
   }
