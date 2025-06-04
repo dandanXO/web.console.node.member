@@ -33,7 +33,6 @@ const emit = defineEmits<{
 }>()
 
 const quickSelectionList = Object.keys(QuickSelectionType)
-const zodiacList = Object.keys(ZodiacType)
 const sumSelectionList = Object.keys(SumSelectionType)
 const gameStore = useGameStore()
 const playStore = usePlayStore()

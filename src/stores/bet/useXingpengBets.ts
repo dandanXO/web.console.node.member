@@ -19,10 +19,10 @@ export const useXingpengBets = () => {
   const activeXingpengBetCounts = computed<Partial<Record<XingpengBetCountType, number>>>(() => {
     if (xingpengPlayStore.isLianpeng)
       return {
-        XINGPENG2: getLianpengCount(gameStore.selectedNumbersSet.size, 2),
-        XINGPENG3: getLianpengCount(gameStore.selectedNumbersSet.size, 3),
-        XINGPENG4: getLianpengCount(gameStore.selectedNumbersSet.size, 4),
-        XINGPENG5: getLianpengCount(gameStore.selectedNumbersSet.size, 5),
+        XINGPENG2: getLianpengCount(xingpengPlayStore.selectedNumbersSet.size, 2),
+        XINGPENG3: getLianpengCount(xingpengPlayStore.selectedNumbersSet.size, 3),
+        XINGPENG4: getLianpengCount(xingpengPlayStore.selectedNumbersSet.size, 4),
+        XINGPENG5: getLianpengCount(xingpengPlayStore.selectedNumbersSet.size, 5),
       }
 
     if (xingpengPlayStore.isZhupeng) {

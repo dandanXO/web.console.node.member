@@ -198,7 +198,7 @@ export const useBetStore = defineStore('bet', () => {
         const xingpengOrders = generateXingpengOrders({
           gameId: gameStore.currentGameId,
           spanId: gameStore.currentSpanInfo!.id,
-          numbers: gameStore.sortedSelectedNumbers,
+          numbers: xingpengPlayStore.sortedSelectedNumbers,
           pillarNumbersMap: gameStore.pillarNumbersMap,
           amountBetsMap: xingpengBetsMap.value,
           lianpengPlayIdMap: lianpengPlayIdMap,
@@ -328,6 +328,10 @@ export const useBetStore = defineStore('bet', () => {
         case 'QIUSE': {
           clearDanmaBetsMap()
           qiusePlayStore.clearSelectedSymbols()
+          break
+        }
+        case 'XINGPENG': {
+          xingpengPlayStore.clearSelectedNumbers()
           break
         }
         default: {

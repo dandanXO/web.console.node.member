@@ -4,7 +4,8 @@ import { watch, onBeforeUnmount, onBeforeMount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore, usePlayStore, useXingpengPlayStore } from '@/stores'
-import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
+import ExpressPicker from '../ExpressPicker.vue'
+
 import LianpengLikeNumberPickers from './LianpengLikeNumberPickers.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 import PlayTabs from '@/components/PlayTabs'
@@ -30,15 +31,35 @@ const handleTabClick = (index: number) => {
   selfPlayStore.updateXingpengNavId(xingpengTabs[tabIndex.value].value)
 }
 
+const handleQuickSelect = (numbers: number[]) => {
+  if (selfPlayStore.isLianpengLike) {
+    if (selfPlayStore.isSameSelectedNumbers(numbers)) {
+      selfPlayStore.clearSelectedNumbers()
+    } else {
+      selfPlayStore.clearSelectedNumbers()
+      selfPlayStore.addSelectedNumbers(numbers)
+    }
+  } else if (selfPlayStore.isZhupengLike) {
+    if (gameStore.isSamePillarNumbers(numbers)) {
+      gameStore.clearPillarNumbers()
+    } else {
+      gameStore.clearPillarNumbers()
+      gameStore.addPillarNumbers(numbers)
+    }
+  }
+}
+
+// TODO: move into self custody play store (SL-955)
 watch(
   () => selfPlayStore.currentXingpengNavId,
   () => selfPlayStore.resetNumberPickers(),
 )
 
 onBeforeMount(() => {
-  selfPlayStore.updateXingpengNavId('LIANPENG')
+  selfPlayStore.updateXingpengNavId(xingpengSubPlays[0])
 })
 
+// TODO: remove after all selected state self custody (SL-955)
 onBeforeUnmount(selfPlayStore.resetNumberPickers)
 </script>
 <template>
@@ -60,7 +81,10 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
 
     <div class="flex h-[640px]">
       <!-- 快選區 -->
-      <ExpressPickerLegacy :feature-flags-override="{ addBets: false }" />
+      <ExpressPicker
+        :feature-flags-override="{ addBets: false }"
+        @quick-select="handleQuickSelect"
+      />
 
       <!-- 選號區 -->
       <div class="flex flex-1 flex-col">

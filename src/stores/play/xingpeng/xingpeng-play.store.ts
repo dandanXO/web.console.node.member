@@ -1,4 +1,4 @@
-import { computed, readonly } from 'vue'
+import { computed, readonly, watch } from 'vue'
 import { defineStore } from 'pinia'
 
 import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
@@ -11,6 +11,7 @@ import type {
 } from '@/types'
 import { xingpengPlays } from '@/utils/constants'
 import { useXingpengNavId } from './useXingpengNavId'
+import { useSelectedNumbers } from '@/composables'
 
 export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
@@ -29,6 +30,16 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     isShuanglianpeng,
     isZhupengLike,
   } = useXingpengNavId()
+
+  const {
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    addSelectedNumbers,
+    // hasSelectedNumbers,
+    isSameSelectedNumbers,
+  } = useSelectedNumbers()
 
   const xingpengControlModeDataMap = computed(() => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
@@ -103,6 +114,10 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     betStore.clearXingpengBetsMap()
   }
 
+  watch([currentXingpengNavId, () => playStore.currentMainPlayId], () => {
+    clearSelectedNumbers()
+  })
+
   return {
     currentXingpengNavId: readonly(currentXingpengNavId),
     isLianpeng,
@@ -119,5 +134,11 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     isXingpengNumberAllDisabled,
     updateXingpengNavId,
     resetNumberPickers,
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    addSelectedNumbers,
+    isSameSelectedNumbers,
   }
 })

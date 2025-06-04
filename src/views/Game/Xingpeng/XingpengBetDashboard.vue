@@ -52,7 +52,7 @@ const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
 
 const selectedNumberCount = computed(() => {
   if (selfPlayStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
-  return gameStore.selectedNumbersSet.size
+  return selfPlayStore.selectedNumbersSet.size
 })
 
 const handleClearBetsMaps = () => {
@@ -123,9 +123,9 @@ onMounted(() => {
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
       <div v-if="selfPlayStore.isLianpengLike" class="flex flex-wrap px-[10px] py-[5px]">
-        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+        <div v-for="(number, index) in selfPlayStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
-          <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+          <span v-if="index < selfPlayStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
 

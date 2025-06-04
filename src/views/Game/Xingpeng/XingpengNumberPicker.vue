@@ -20,18 +20,24 @@ const inputRef = ref<HTMLInputElement>()
 const gameStore = useGameStore()
 const selfPlayStore = useXingpengPlayStore()
 
-const { toggleSelectedNumber, togglePillarNumber } = gameStore
+const {
+  togglePillarNumber, // TODO: self custody (SL-955)
+} = gameStore
 
-const { selectedNumbersSet, warningNumbersSet, currentPillarIndex, numberPillarMap } =
-  storeToRefs(gameStore)
+const {
+  warningNumbersSet,
+  currentPillarIndex, // TODO: self custody (SL-955)
+  numberPillarMap, // TODO: self custody (SL-955)
+} = storeToRefs(gameStore)
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {
+    // TODO: self custody (SL-955)
     return numberPillarMap.value[props.number] === currentPillarIndex.value
   } else {
-    return selectedNumbersSet.value.has(props.number)
+    return selfPlayStore.selectedNumbersSet.has(props.number)
   }
 })
 
@@ -84,7 +90,7 @@ const handleToggleNumber = (idx: number) => {
   if (selfPlayStore.isZhupengLike) {
     togglePillarNumber(idx)
   } else {
-    toggleSelectedNumber(idx)
+    selfPlayStore.toggleSelectedNumber(idx)
   }
 
   // Auto focus on selection
