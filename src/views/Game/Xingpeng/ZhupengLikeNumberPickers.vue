@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { computed, type StyleValue } from 'vue'
+import { computed, nextTick, ref, type StyleValue } from 'vue'
 
 import { useGameStore, useXingpengPlayStore } from '@/stores'
-import { ZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
+import ScrollArea from '@/components/ScrollArea'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 import XingpengPillarPicker from './XingpengPillarPicker.vue'
 
@@ -14,6 +15,8 @@ const selfPlayStore = useXingpengPlayStore()
 const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
+
+const pillarCount = ref(MIN_ZHU_PILLAR_COUNT)
 
 const title = computed(() => {
   if (selfPlayStore.isZhupeng) return t('xingpengNumberPickers.zhupeng')
@@ -32,6 +35,25 @@ const gridCellsStyle = computed<StyleValue>(() => {
 const handleClearNumberPickers = () => {
   clearAllPillarsNumbers()
   setCurrentPillarIndex(0)
+}
+
+const scrollToPillar = (index: number) => {
+  const scrollEl = document.querySelector(
+    '.pillars-picker-scroll-area div[data-overlayscrollbars-contents]',
+  )
+  const targetEl = document.querySelector<HTMLElement>(`[data-pillar-index="${index}"]`)
+  if (!scrollEl || !targetEl) return
+
+  scrollEl.scrollTo({
+    left: targetEl.offsetLeft,
+    behavior: 'smooth',
+  })
+}
+
+const handleAddPillar = async () => {
+  pillarCount.value++
+  await nextTick()
+  scrollToPillar(pillarCount.value - 1)
 }
 </script>
 
@@ -76,13 +98,25 @@ const handleClearNumberPickers = () => {
 
     <div class="flex min-w-[595px] gap-[5px]">
       <template v-if="selfPlayStore.isZhupeng">
-        <XingpengPillarPicker
-          v-for="n in ZHUPENG_PILLAR_COUNT"
-          :key="n"
-          :index="n - 1"
-          class="min-w-[55px]"
-          @click="gameStore.setCurrentPillarIndex(n - 1)"
-        />
+        <ScrollArea
+          class="pillars-picker-scroll-area w-[535px]"
+          :options="{ scrollbars: { theme: 'os-theme-dark' } }"
+        >
+          <XingpengPillarPicker
+            v-for="n in pillarCount"
+            :key="n"
+            :index="n - 1"
+            class="min-w-[55px]"
+            :data-pillar-index="n - 1"
+            @click="gameStore.setCurrentPillarIndex(n - 1)"
+          />
+        </ScrollArea>
+        <div
+          class="flex min-w-[55px] cursor-pointer items-center justify-center bg-bw-100"
+          @click="handleAddPillar"
+        >
+          <img class="block h-[18px] w-[18px]" src="@/assets/images/plus-zhu-icon.svg" alt="add" />
+        </div>
       </template>
       <template v-else-if="selfPlayStore.isShuangxingLianzhupeng">
         <!-- 固定 2 柱 -->
@@ -117,3 +151,11 @@ const handleClearNumberPickers = () => {
     </div>
   </div>
 </template>
+<style scoped lang="scss">
+.pillars-picker-scroll-area {
+  :deep(div[data-overlayscrollbars-contents]) {
+    display: flex;
+    gap: 5px;
+  }
+}
+</style>

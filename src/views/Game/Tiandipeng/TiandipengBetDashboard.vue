@@ -11,7 +11,7 @@ import {
   type XingpengBetRspData,
 } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import BetActions from '@/components/BetActions/'
@@ -135,7 +135,7 @@ onMounted(() => {
       <div v-if="selfPlayStore.isTianZhupeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
         <ZhupengLikeSelectedNumberList
-          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
           :key="n"
           :index="n"
           :title="String(n)"

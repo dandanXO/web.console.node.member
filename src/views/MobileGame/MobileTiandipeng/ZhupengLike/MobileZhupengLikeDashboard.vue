@@ -17,7 +17,7 @@ import {
   useSocketStore,
   useTiandipengPlayStore,
 } from '@/stores'
-import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -119,7 +119,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!gameStore.isPillarsContinuous) {
-    const index = gameStore.getFirstEmptyPillarIndex(TIANZHUPENG_PILLAR_COUNT)
+    const index = gameStore.getFirstEmptyPillarIndex(MIN_TIAN_ZHU_PILLAR_COUNT)
     if (index < 0) return
     toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
       closeButton: h('img', { src: toastCloseIcon }),
@@ -288,7 +288,7 @@ onMounted(() => {
       </div>
       <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
         <MobileTiandipengPillarNumberList
-          v-for="n in TIANZHUPENG_PILLAR_COUNT"
+          v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
           :key="n"
           :index="n - 1"
           :title="

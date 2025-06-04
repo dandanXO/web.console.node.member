@@ -3,7 +3,7 @@ import { computed, type StyleValue } from 'vue'
 
 import type { TiandipengBetCountType } from '@/types'
 import { useGameStore, useTiandipengPlayStore } from '@/stores'
-import { TIANZHUPENG_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import MobileTiandipengPillarPicker from '../MobileTiandipengPillarPicker.vue'
 import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
 
@@ -55,7 +55,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
     />
 
     <MobileTiandipengPillarPicker
-      v-for="n in TIANZHUPENG_PILLAR_COUNT"
+      v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
       :key="n"
       clearable
       :index="n"
