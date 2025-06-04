@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore, useTiandipengPlayStore } from '@/stores'
+import { useAuthStore, useTiandipengPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type { TiandipengBetCountType, TiandipengPlayType } from '@/types'
 
@@ -14,13 +14,12 @@ interface Props {
 const props = defineProps<Props>()
 
 const authStore = useAuthStore()
-const gameStore = useGameStore()
 const selfPlayStore = useTiandipengPlayStore()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const currentPillarType = computed(() =>
-  gameStore.currentPillarIndex === 0 ? 'special' : 'general',
+  selfPlayStore.currentPillarIndex === 0 ? 'special' : 'general',
 )
 
 const rewardRateOpt = computed(() => {

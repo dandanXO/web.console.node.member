@@ -12,14 +12,14 @@ const selfPlayStore = useTiandipengPlayStore()
 const expressPickerOpen = ref(false)
 
 const expressPickerShow = computed(() => {
-  return selfPlayStore.isTianZhupengLike ? gameStore.hasCurrentPillar : true
+  return selfPlayStore.isTianZhupengLike ? selfPlayStore.hasCurrentPillar : true
 })
 </script>
 
 <template>
   <div role="tablist" class="mobile-tiandipeng-nav tabs flex bg-[#494949]">
     <a
-      v-if="selfPlayStore.isTianZhupengLike && !gameStore.hasCurrentPillar"
+      v-if="selfPlayStore.isTianZhupengLike && !selfPlayStore.hasCurrentPillar"
       role="tab"
       class="tab h-[40px] w-full justify-between gap-[3px] bg-black/25 pl-3 pr-1 font-noto-sans-tc text-[15px] font-bold text-bw-200"
       @click="$emit('openSubPlayPickerModal')"
@@ -34,7 +34,7 @@ const expressPickerShow = computed(() => {
     </a>
 
     <a
-      v-if="selfPlayStore.isTianZhupengLike && gameStore.hasCurrentPillar"
+      v-if="selfPlayStore.isTianZhupengLike && selfPlayStore.hasCurrentPillar"
       role="tab"
       class="tab h-[40px] flex-1 px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
@@ -47,11 +47,11 @@ const expressPickerShow = computed(() => {
     </a>
 
     <a
-      v-if="selfPlayStore.isTianLianpengLike || gameStore.hasCurrentPillar"
+      v-if="selfPlayStore.isTianLianpengLike || selfPlayStore.hasCurrentPillar"
       role="tab"
       class="tab h-[40px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
-        'flex-1': gameStore.hasCurrentPillar,
+        'flex-1': selfPlayStore.hasCurrentPillar,
         'min-w-[100px]': selfPlayStore.isTianLianpeng,
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           expressPickerOpen,

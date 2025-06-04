@@ -3,7 +3,7 @@ import { storeToRefs } from 'pinia'
 import { watch, onBeforeUnmount, onBeforeMount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useBetStore, useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
+import { useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
 import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 import { tiandipengSubPlays } from '@/utils/constants'
@@ -13,14 +13,12 @@ const { t } = useI18n()
 const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
-const betStore = useBetStore()
 const { currentGameId } = storeToRefs(gameStore)
 
 watch(
   () => selfPlayStore.currentTiandipengNavId,
   () => {
     selfPlayStore.resetNumberPickers()
-    betStore.clearTiandipengBetsMap()
   },
 )
 
@@ -39,7 +37,7 @@ const handleTabClick = (index: number) => {
 
 onBeforeMount(() => {
   selfPlayStore.updateTiandipengNavId('TIANLIANPENG')
-  gameStore.currentPillarIndex = 0
+  selfPlayStore.setCurrentPillarIndex(0)
 })
 
 onBeforeUnmount(selfPlayStore.resetNumberPickers)

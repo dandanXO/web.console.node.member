@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { storeToRefs } from 'pinia'
 
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
@@ -20,18 +19,13 @@ const inputRef = ref<HTMLInputElement>()
 const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
-const { toggleSelectedNumber, togglePillarNumber } = gameStore
-
-const { selectedNumbersSet, warningNumbersSet, currentPillarIndex, numberPillarMap } =
-  storeToRefs(gameStore)
-
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
-    return numberPillarMap.value[props.number] === currentPillarIndex.value
+    return selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
   } else {
-    return selectedNumbersSet.value.has(props.number)
+    return selfPlayStore.selectedNumbersSet.has(props.number)
   }
 })
 
@@ -41,14 +35,17 @@ const isNumberAllDisabled = computed<boolean>(() => {
 
 const isDisabled = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
-    const hasPillarIndex = numberPillarMap.value[props.number] !== undefined
-    return hasPillarIndex && numberPillarMap.value[props.number] !== currentPillarIndex.value
+    const hasPillarIndex = selfPlayStore.numberPillarMap[props.number] !== undefined
+    return (
+      hasPillarIndex &&
+      selfPlayStore.numberPillarMap[props.number] !== selfPlayStore.currentPillarIndex
+    )
   }
 
   return false
 })
 
-const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
+const isWarning = computed<boolean>(() => gameStore.warningNumbersSet.has(props.number))
 
 const color = computed<string>(() => {
   if (qiuseSets.red.has(props.number)) {
@@ -79,9 +76,9 @@ const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
 
 const handleToggleNumber = (idx: number) => {
   if (selfPlayStore.isTianZhupengLike) {
-    togglePillarNumber(idx)
+    selfPlayStore.togglePillarNumber(idx)
   } else {
-    toggleSelectedNumber(idx)
+    selfPlayStore.toggleSelectedNumber(idx)
   }
 
   // Auto focus on selection

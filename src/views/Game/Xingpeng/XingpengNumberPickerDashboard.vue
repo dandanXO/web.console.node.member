@@ -46,7 +46,6 @@ const handleQuickSelect = (numbers: number[]) => {
   }
 }
 
-// TODO: move into self custody play store (SL-955)
 watch(
   () => selfPlayStore.currentXingpengNavId,
   () => selfPlayStore.resetNumberPickers(),
@@ -56,7 +55,6 @@ onBeforeMount(() => {
   selfPlayStore.updateXingpengNavId(xingpengSubPlays[0])
 })
 
-// TODO: remove after all selected state self custody (SL-955)
 onBeforeUnmount(selfPlayStore.resetNumberPickers)
 </script>
 <template>

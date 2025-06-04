@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useTiandipengPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
 const props = defineProps<{
@@ -10,9 +10,9 @@ const props = defineProps<{
   vertical?: boolean
   clearable?: boolean
 }>()
-const gameStore = useGameStore()
+const selfPlayStore = useTiandipengPlayStore()
 
-const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
+const selectedNumbers = computed(() => selfPlayStore.getPillarNumbers(props.index))
 </script>
 
 <template>
@@ -51,7 +51,7 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
       class="block h-6 w-6"
       src="@/assets/images/mobile/pillar-clear.svg"
       alt="clear"
-      @click.stop="gameStore.clearPillarNumbers(props.index)"
+      @click.stop="selfPlayStore.clearPillarNumbers(props.index)"
     />
   </div>
 </template>

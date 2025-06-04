@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore, useTiandipengPlayStore } from '@/stores'
+import { useTiandipengPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
 const props = defineProps<{ index: number; title?: string }>()
 
 const selfPlayStore = useTiandipengPlayStore()
-const gameStore = useGameStore()
 
-const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
+const selectedNumbers = computed(() => selfPlayStore.getPillarNumbers(props.index))
 
 const pillarContentClass = computed(() => {
-  const isCurrentPillar = gameStore.currentPillarIndex === props.index
-  const hasEmptyPrevPillar = gameStore.hasEmptyPillarInRange(props.index)
+  const isCurrentPillar = selfPlayStore.currentPillarIndex === props.index
+  const hasEmptyPrevPillar = selfPlayStore.hasEmptyPillarInRange(props.index)
   const isHoverable = !isCurrentPillar && !hasEmptyPrevPillar
 
   return {
@@ -31,7 +30,7 @@ const ballClass = computed(() => {
 })
 
 const clearNumbers = () => {
-  gameStore.clearPillarNumbers(props.index)
+  selfPlayStore.clearPillarNumbers(props.index)
 }
 </script>
 

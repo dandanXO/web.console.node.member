@@ -1,4 +1,4 @@
-import { computed, readonly, watch } from 'vue'
+import { computed, readonly } from 'vue'
 import { defineStore } from 'pinia'
 
 import { usePlayStore, useAuthStore, useBetStore } from '@/stores'
@@ -131,10 +131,6 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
     betStore.clearXingpengBetsMap()
   }
-
-  watch([currentXingpengNavId, () => playStore.currentMainPlayId], () => {
-    resetNumberPickers()
-  })
 
   return {
     currentXingpengNavId: readonly(currentXingpengNavId),

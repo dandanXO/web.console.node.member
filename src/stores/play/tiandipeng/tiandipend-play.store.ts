@@ -1,7 +1,7 @@
 import { computed, readonly } from 'vue'
 import { defineStore } from 'pinia'
 
-import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
+import { usePlayStore, useAuthStore, useBetStore } from '@/stores'
 import {
   type PlayControlRetainOption,
   type PlayControlRewardOption,
@@ -10,11 +10,11 @@ import {
   type TiandipengSubPlayType,
 } from '@/types'
 import { tiandipengPlays } from '@/utils/constants'
+import { useSelectedNumbers, useZhupengPicker } from '@/composables'
 import { useTiandipengNavId } from './useTiandipengNavId'
 
 export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   const authStore = useAuthStore()
-  const gameStore = useGameStore()
   const playStore = usePlayStore()
   const betStore = useBetStore()
 
@@ -25,6 +25,35 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     isTianZhupeng,
     isTianZhupengLike,
   } = useTiandipengNavId()
+
+  const {
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    addSelectedNumbers,
+    // hasSelectedNumbers,
+    isSameSelectedNumbers,
+  } = useSelectedNumbers()
+
+  const {
+    currentPillarIndex,
+    hasCurrentPillar,
+    numberPillarMap,
+    pillarNumbersMap,
+    selectedPillarNumbers,
+    isPillarsContinuous,
+    getPillarNumbers,
+    getFirstEmptyPillarIndex,
+    hasEmptyPillarInRange,
+    resetCurrentPillarIndex,
+    setCurrentPillarIndex,
+    isSamePillarNumbers,
+    togglePillarNumber,
+    addPillarNumbers,
+    clearPillarNumbers,
+    clearAllPillarsNumbers,
+  } = useZhupengPicker()
 
   const tiandipengControlModeDataMap = computed(() => {
     const [mode, type, group] = [
@@ -73,7 +102,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
 
   const isTiandipengNumberEnabled = (play: TiandipengPlayType, number: string) => {
     // 需判斷當前柱是否為特碼
-    const isSpecial = gameStore.currentPillarIndex === 0
+    const isSpecial = currentPillarIndex.value === 0
     const numberName = isSpecial ? `special_${number}` : `general_${number}`
     return tiandipengControlModeDataMap.value?.[play]?.number[numberName].enabled
   }
@@ -88,9 +117,9 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   }
 
   const resetNumberPickers = ({ isMobile = false } = {}) => {
-    gameStore.clearSelectedNumbers()
-    gameStore.clearAllPillarsNumbers()
-    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    clearSelectedNumbers()
+    clearAllPillarsNumbers()
+    isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
     betStore.clearTiandipengBetsMap()
   }
 
@@ -106,5 +135,27 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     isTiandipengNumberAllDisabled,
     updateTiandipengNavId,
     resetNumberPickers,
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    addSelectedNumbers,
+    isSameSelectedNumbers,
+    hasCurrentPillar,
+    currentPillarIndex,
+    numberPillarMap,
+    togglePillarNumber,
+    hasEmptyPillarInRange,
+    getPillarNumbers,
+    addPillarNumbers,
+    clearPillarNumbers,
+    pillarNumbersMap,
+    selectedPillarNumbers,
+    isPillarsContinuous,
+    isSamePillarNumbers,
+    setCurrentPillarIndex,
+    clearAllPillarsNumbers,
+    getFirstEmptyPillarIndex,
+    resetCurrentPillarIndex,
   }
 })

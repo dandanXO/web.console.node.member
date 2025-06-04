@@ -12,7 +12,6 @@ import TiandipengPillarPicker from './TiandipengPillarPicker.vue'
 const { t } = useI18n()
 const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
-const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
 
@@ -32,8 +31,8 @@ const gridCellsStyle = computed<StyleValue>(() => {
 })
 
 const handleClearNumberPickers = () => {
-  clearAllPillarsNumbers()
-  setCurrentPillarIndex(0)
+  selfPlayStore.clearAllPillarsNumbers()
+  selfPlayStore.setCurrentPillarIndex(0)
 }
 
 const scrollToPillar = (index: number) => {
@@ -102,13 +101,13 @@ const handleAddPillar = async () => {
           :index="0"
           class="min-w-[150px]"
           :title="$t('tiandipengPillarPicker.tema')"
-          @click="gameStore.setCurrentPillarIndex(0)"
+          @click="selfPlayStore.setCurrentPillarIndex(0)"
         />
         <TiandipengPillarPicker
           :index="1"
           class="min-w-[150px]"
           :title="$t('tiandipengPillarPicker.zhengma')"
-          @click="gameStore.setCurrentPillarIndex(1)"
+          @click="selfPlayStore.setCurrentPillarIndex(1)"
         />
       </template>
       <template v-else-if="selfPlayStore.isTianZhupeng">
@@ -120,7 +119,7 @@ const handleAddPillar = async () => {
             :index="0"
             class="min-w-[55px]"
             :title="$t('tiandipengPillarPicker.tema')"
-            @click="gameStore.setCurrentPillarIndex(0)"
+            @click="selfPlayStore.setCurrentPillarIndex(0)"
           />
 
           <TiandipengPillarPicker
@@ -130,7 +129,7 @@ const handleAddPillar = async () => {
             :title="String(n)"
             :data-pillar-index="n - 1"
             class="min-w-[55px]"
-            @click="gameStore.setCurrentPillarIndex(n)"
+            @click="selfPlayStore.setCurrentPillarIndex(n)"
           />
         </ScrollArea>
         <div

@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useBetStore, useGameStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
+import { useBetStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
 import {
   ErrorCode,
   type TiandipengBetCountType,
@@ -29,7 +29,6 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useTiandipengPlayStore()
@@ -48,9 +47,9 @@ const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
 })
 
 const selectedNumberCount = computed(() => {
-  if (selfPlayStore.isTianZhupengLike) return gameStore.selectedPillarNumbers.length
+  if (selfPlayStore.isTianZhupengLike) return selfPlayStore.selectedPillarNumbers.length
 
-  return gameStore.selectedNumbersSet.size
+  return selfPlayStore.selectedNumbersSet.size
 })
 
 const handleClearBetsMaps = () => {
@@ -92,7 +91,7 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
-        gameStore.resetNumberPickers()
+        selfPlayStore.resetNumberPickers()
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -121,9 +120,9 @@ onMounted(() => {
 
     <div class="flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue">
       <div v-if="selfPlayStore.isTianLianpeng" class="flex flex-wrap px-[10px] py-[5px]">
-        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+        <div v-for="(number, index) in selfPlayStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
-          <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+          <span v-if="index < selfPlayStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
 
@@ -161,7 +160,7 @@ onMounted(() => {
 
         <TiandipengBetAmountInput
           :play="play"
-          :class="{ 'pointer-events-none': !gameStore.isPillarsContinuous }"
+          :class="{ 'pointer-events-none': !selfPlayStore.isPillarsContinuous }"
         />
       </div>
     </div>

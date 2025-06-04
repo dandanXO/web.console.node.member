@@ -22,7 +22,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
   <!-- 先選好柱 -->
   <div
     v-if="selfPlayStore.isTianLianpeng"
-    v-show="!gameStore.hasCurrentPillar"
+    v-show="!selfPlayStore.hasCurrentPillar"
     class="flex h-full items-center gap-2.5 p-2.5"
   >
     <MobileTiandipengPillarPicker
@@ -30,7 +30,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       class="h-full flex-1"
       :index="0"
       :title="$t('tiandipengPillarPicker.tema')"
-      @click="gameStore.setCurrentPillarIndex(0)"
+      @click="selfPlayStore.setCurrentPillarIndex(0)"
     />
     <span class="h-5 w-5 font-noto-sans-tc font-bold text-white">碰</span>
     <MobileTiandipengPillarPicker
@@ -38,20 +38,20 @@ const gridCellsStyle = computed<StyleValue>(() => {
       class="h-full flex-1"
       :index="1"
       :title="$t('tiandipengPillarPicker.zhengma')"
-      @click="gameStore.setCurrentPillarIndex(1)"
+      @click="selfPlayStore.setCurrentPillarIndex(1)"
     />
   </div>
 
   <div
     v-else-if="selfPlayStore.isTianZhupengLike"
-    v-show="!gameStore.hasCurrentPillar"
+    v-show="!selfPlayStore.hasCurrentPillar"
     class="flex flex-col gap-4 p-2.5"
   >
     <MobileTiandipengPillarPicker
       clearable
       :index="0"
       :title="$t('tiandipengPillarPicker.te')"
-      @click="gameStore.setCurrentPillarIndex(0)"
+      @click="selfPlayStore.setCurrentPillarIndex(0)"
     />
 
     <MobileTiandipengPillarPicker
@@ -60,13 +60,13 @@ const gridCellsStyle = computed<StyleValue>(() => {
       clearable
       :index="n"
       :title="String(n)"
-      @click="gameStore.setCurrentPillarIndex(n)"
+      @click="selfPlayStore.setCurrentPillarIndex(n)"
     />
   </div>
 
   <!-- 再選球 -->
   <div
-    v-show="gameStore.hasCurrentPillar"
+    v-show="selfPlayStore.hasCurrentPillar"
     class="grid grid-flow-col gap-2.5 p-2.5"
     :style="gridCellsStyle"
   >

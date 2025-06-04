@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore, useAuthStore, useTiandipengPlayStore } from '@/stores'
+import { useAuthStore, useTiandipengPlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type {
   TiandipengBetCountType,
@@ -21,21 +21,20 @@ interface Props {
 const props = defineProps<Props>()
 
 const selfPlayStore = useTiandipengPlayStore()
-const gameStore = useGameStore()
 const authStore = useAuthStore()
 
 // TODO: 根據狀態二三四五星之一賠率顯示
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const currentPillarType = computed(() =>
-  gameStore.currentPillarIndex === 0 ? 'special' : 'general',
+  selfPlayStore.currentPillarIndex === 0 ? 'special' : 'general',
 )
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
-    return gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
+    return selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
   } else {
-    return gameStore.selectedNumbersSet.has(props.number)
+    return selfPlayStore.selectedNumbersSet.has(props.number)
   }
 })
 
@@ -47,8 +46,9 @@ const isNumberEnabled = computed<boolean>(() => {
 
 const isDisabled = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
-    const hasPillarIndex = gameStore.numberPillarMap[props.number] !== undefined
-    const isPillarNumber = gameStore.numberPillarMap[props.number] === gameStore.currentPillarIndex
+    const hasPillarIndex = selfPlayStore.numberPillarMap[props.number] !== undefined
+    const isPillarNumber =
+      selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
     return hasPillarIndex && !isPillarNumber
   }
 
@@ -88,9 +88,9 @@ const ballClass = computed(() => {
 
 const handleToggleNumber = (idx: number) => {
   if (selfPlayStore.isTianZhupengLike) {
-    gameStore.togglePillarNumber(idx)
+    selfPlayStore.togglePillarNumber(idx)
   } else {
-    gameStore.toggleSelectedNumber(idx)
+    selfPlayStore.toggleSelectedNumber(idx)
   }
 }
 
