@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useXingpengPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
 const props = defineProps<{ index: number; title?: string }>()
 
-const gameStore = useGameStore()
+const selfPlayStore = useXingpengPlayStore()
 
-const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
+const selectedNumbers = computed(() => selfPlayStore.getPillarNumbers(props.index))
 </script>
 
 <template>

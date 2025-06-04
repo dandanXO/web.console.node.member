@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useBetStore, useGameStore, useSocketStore, useXingpengPlayStore } from '@/stores'
+import { useBetStore, useSocketStore, useXingpengPlayStore } from '@/stores'
 import {
   type XingpengBetRspData,
   ErrorCode,
@@ -26,7 +26,6 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useXingpengPlayStore()
@@ -51,7 +50,7 @@ const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
 })
 
 const selectedNumberCount = computed(() => {
-  if (selfPlayStore.isZhupengLike) return gameStore.selectedPillarNumbers.length
+  if (selfPlayStore.isZhupengLike) return selfPlayStore.selectedPillarNumbers.length
   return selfPlayStore.selectedNumbersSet.size
 })
 
@@ -157,7 +156,7 @@ onMounted(() => {
 
         <XingpengBetAmountInput
           :play="play"
-          :class="{ 'pointer-events-none': !gameStore.isPillarsContinuous }"
+          :class="{ 'pointer-events-none': !selfPlayStore.isPillarsContinuous }"
         />
       </div>
     </div>

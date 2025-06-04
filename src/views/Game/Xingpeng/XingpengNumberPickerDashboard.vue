@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { storeToRefs } from 'pinia'
 import { watch, onBeforeUnmount, onBeforeMount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -15,8 +14,6 @@ const { t } = useI18n()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useXingpengPlayStore()
-
-const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 
@@ -40,11 +37,11 @@ const handleQuickSelect = (numbers: number[]) => {
       selfPlayStore.addSelectedNumbers(numbers)
     }
   } else if (selfPlayStore.isZhupengLike) {
-    if (gameStore.isSamePillarNumbers(numbers)) {
-      gameStore.clearPillarNumbers()
+    if (selfPlayStore.isSamePillarNumbers(numbers)) {
+      selfPlayStore.clearPillarNumbers()
     } else {
-      gameStore.clearPillarNumbers()
-      gameStore.addPillarNumbers(numbers)
+      selfPlayStore.clearPillarNumbers()
+      selfPlayStore.addPillarNumbers(numbers)
     }
   }
 }
@@ -68,7 +65,7 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
     <div class="flex h-10 items-center justify-between rounded-t-[20px] bg-[#363636] px-4">
       <div>
         <span class="text-[14px] font-[700] leading-[23px] text-white">
-          {{ $t(`games.${currentGameId}`) }}
+          {{ $t(`games.${gameStore.currentGameId}`) }}
         </span>
         <span class="mx-1 text-[14px] font-[700] text-white">-</span>
         <span class="text-[14px] font-[700] text-main-700">

@@ -199,7 +199,7 @@ export const useBetStore = defineStore('bet', () => {
           gameId: gameStore.currentGameId,
           spanId: gameStore.currentSpanInfo!.id,
           numbers: xingpengPlayStore.sortedSelectedNumbers,
-          pillarNumbersMap: gameStore.pillarNumbersMap,
+          pillarNumbersMap: xingpengPlayStore.pillarNumbersMap,
           amountBetsMap: xingpengBetsMap.value,
           lianpengPlayIdMap: lianpengPlayIdMap,
           zhupengPlayIdMap: zhupengPlayIdMap,

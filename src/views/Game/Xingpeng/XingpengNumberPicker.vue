@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { storeToRefs } from 'pinia'
 
 import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
@@ -20,22 +19,11 @@ const inputRef = ref<HTMLInputElement>()
 const gameStore = useGameStore()
 const selfPlayStore = useXingpengPlayStore()
 
-const {
-  togglePillarNumber, // TODO: self custody (SL-955)
-} = gameStore
-
-const {
-  warningNumbersSet,
-  currentPillarIndex, // TODO: self custody (SL-955)
-  numberPillarMap, // TODO: self custody (SL-955)
-} = storeToRefs(gameStore)
-
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {
-    // TODO: self custody (SL-955)
-    return numberPillarMap.value[props.number] === currentPillarIndex.value
+    return selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
   } else {
     return selfPlayStore.selectedNumbersSet.has(props.number)
   }
@@ -47,14 +35,17 @@ const isNumberAllDisabled = computed<boolean>(() => {
 
 const isDisabled = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {
-    const hasPillarIndex = numberPillarMap.value[props.number] !== undefined
-    return hasPillarIndex && numberPillarMap.value[props.number] !== currentPillarIndex.value
+    const hasPillarIndex = selfPlayStore.numberPillarMap[props.number] !== undefined
+    return (
+      hasPillarIndex &&
+      selfPlayStore.numberPillarMap[props.number] !== selfPlayStore.currentPillarIndex
+    )
   }
 
   return false
 })
 
-const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
+const isWarning = computed<boolean>(() => gameStore.warningNumbersSet.has(props.number))
 
 const color = computed<string>(() => {
   if (qiuseSets.red.has(props.number)) {
@@ -88,7 +79,7 @@ const activeBetCountTypes = computed<XingpengBetCountType[]>(() => {
 
 const handleToggleNumber = (idx: number) => {
   if (selfPlayStore.isZhupengLike) {
-    togglePillarNumber(idx)
+    selfPlayStore.togglePillarNumber(idx)
   } else {
     selfPlayStore.toggleSelectedNumber(idx)
   }

@@ -1,7 +1,7 @@
 import { computed, readonly, watch } from 'vue'
 import { defineStore } from 'pinia'
 
-import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
+import { usePlayStore, useAuthStore, useBetStore } from '@/stores'
 import type {
   PlayControlRetainOption,
   PlayControlRewardOption,
@@ -11,11 +11,10 @@ import type {
 } from '@/types'
 import { xingpengPlays } from '@/utils/constants'
 import { useXingpengNavId } from './useXingpengNavId'
-import { useSelectedNumbers } from '@/composables'
+import { useSelectedNumbers, useZhupengPicker } from '@/composables'
 
 export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
-  const gameStore = useGameStore()
   const playStore = usePlayStore()
   const betStore = useBetStore()
 
@@ -40,6 +39,25 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     // hasSelectedNumbers,
     isSameSelectedNumbers,
   } = useSelectedNumbers()
+
+  const {
+    currentPillarIndex,
+    // hasCurrentPillar,
+    numberPillarMap,
+    pillarNumbersMap,
+    selectedPillarNumbers,
+    isPillarsContinuous,
+    getPillarNumbers,
+    // getFirstEmptyPillarIndex,
+    hasEmptyPillarInRange,
+    resetCurrentPillarIndex,
+    setCurrentPillarIndex,
+    isSamePillarNumbers,
+    togglePillarNumber,
+    addPillarNumbers,
+    clearPillarNumbers,
+    clearAllPillarsNumbers,
+  } = useZhupengPicker()
 
   const xingpengControlModeDataMap = computed(() => {
     if (!authStore.userControlMode || !authStore.userControlType || !authStore.userControlGroup) {
@@ -109,8 +127,8 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
 
   const resetNumberPickers = ({ isMobile = false } = {}) => {
     clearSelectedNumbers()
-    gameStore.clearAllPillarsNumbers()
-    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    clearAllPillarsNumbers()
+    isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
     betStore.clearXingpengBetsMap()
   }
 
@@ -140,5 +158,18 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     clearSelectedNumbers,
     addSelectedNumbers,
     isSameSelectedNumbers,
+    currentPillarIndex,
+    numberPillarMap,
+    togglePillarNumber,
+    hasEmptyPillarInRange,
+    getPillarNumbers,
+    addPillarNumbers,
+    clearPillarNumbers,
+    pillarNumbersMap,
+    selectedPillarNumbers,
+    isPillarsContinuous,
+    isSamePillarNumbers,
+    setCurrentPillarIndex,
+    clearAllPillarsNumbers,
   }
 })

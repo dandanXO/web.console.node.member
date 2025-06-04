@@ -12,7 +12,6 @@ import XingpengPillarPicker from './XingpengPillarPicker.vue'
 const { t } = useI18n()
 const gameStore = useGameStore()
 const selfPlayStore = useXingpengPlayStore()
-const { clearAllPillarsNumbers, setCurrentPillarIndex } = gameStore
 
 const DEFAULT_COLS_COUNT = 5
 
@@ -33,8 +32,8 @@ const gridCellsStyle = computed<StyleValue>(() => {
 })
 
 const handleClearNumberPickers = () => {
-  clearAllPillarsNumbers()
-  setCurrentPillarIndex(0)
+  selfPlayStore.clearAllPillarsNumbers()
+  selfPlayStore.setCurrentPillarIndex(0)
 }
 
 const scrollToPillar = (index: number) => {
@@ -108,7 +107,7 @@ const handleAddPillar = async () => {
             :index="n - 1"
             class="min-w-[55px]"
             :data-pillar-index="n - 1"
-            @click="gameStore.setCurrentPillarIndex(n - 1)"
+            @click="selfPlayStore.setCurrentPillarIndex(n - 1)"
           />
         </ScrollArea>
         <div
@@ -124,13 +123,13 @@ const handleAddPillar = async () => {
           :index="0"
           class="min-w-[150px]"
           :title="$t('xingpengPillarPicker.lian2xing')"
-          @click="gameStore.setCurrentPillarIndex(0)"
+          @click="selfPlayStore.setCurrentPillarIndex(0)"
         />
         <XingpengPillarPicker
           :index="1"
           class="min-w-[150px]"
           :title="$t('xingpengPillarPicker.zhu3xing')"
-          @click="gameStore.setCurrentPillarIndex(1)"
+          @click="selfPlayStore.setCurrentPillarIndex(1)"
         />
       </template>
       <template v-else-if="selfPlayStore.isShuanglianpeng">
@@ -139,13 +138,13 @@ const handleAddPillar = async () => {
           :index="0"
           class="min-w-[150px]"
           :title="$t('xingpengPillarPicker.lian2xing')"
-          @click="gameStore.setCurrentPillarIndex(0)"
+          @click="selfPlayStore.setCurrentPillarIndex(0)"
         />
         <XingpengPillarPicker
           :index="1"
           class="min-w-[150px]"
           :title="$t('xingpengPillarPicker.lian2xing')"
-          @click="gameStore.setCurrentPillarIndex(1)"
+          @click="selfPlayStore.setCurrentPillarIndex(1)"
         />
       </template>
     </div>
