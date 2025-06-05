@@ -124,10 +124,6 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
     },
   )
 
-  watch(currentMainPlayId, () => {
-    gameStore.resetSymbolPickers()
-  })
-
   return {
     currentMainPlayId: readonly(currentMainPlayId),
     currentDetailPlayId,

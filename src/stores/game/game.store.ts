@@ -19,7 +19,7 @@ import {
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, fallbackXiaosSets, gameTypeIdTitleMap } from '@/utils/constants'
-import { useSelectedNumbers, useSelectedSymbols, useZhupengPicker } from '@/composables'
+import { useSelectedNumbers, useZhupengPicker } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -94,9 +94,6 @@ export const useGameStore = defineStore('game', () => {
     isSameSelectedNumbers,
   } = useSelectedNumbers()
 
-  const { sortedSelectedSymbols, selectedSymbolsSet, toggleSelectedSymbol, clearSelectedSymbols } =
-    useSelectedSymbols()
-
   // TODO: Move to self custody play stores
   const {
     currentPillarIndex,
@@ -137,7 +134,6 @@ export const useGameStore = defineStore('game', () => {
 
       // TODO: put into self custody play store
       currentShengxiaoTemaId.value = 'ERXIAO'
-      resetSymbolPickers()
     },
   )
 
@@ -254,11 +250,6 @@ export const useGameStore = defineStore('game', () => {
   }
 
   // TODO: put into self custody play store
-  const resetSymbolPickers = () => {
-    clearSelectedSymbols()
-  }
-
-  // TODO: put into self custody play store
   const clearBets = () => {
     if (authStore.isOddsMode) {
       resetNumberPickers()
@@ -318,7 +309,6 @@ export const useGameStore = defineStore('game', () => {
     shengxiaoPickerTotalBetUnits,
     availableGames,
     selectedNumbersSet,
-    selectedSymbolsSet,
     warningNumbersSet,
     maxBetCap,
     maxBetUnits,
@@ -331,7 +321,6 @@ export const useGameStore = defineStore('game', () => {
     currentGameNumbersCount,
     currentSpanInfo,
     sortedSelectedNumbers,
-    sortedSelectedSymbols,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -346,12 +335,9 @@ export const useGameStore = defineStore('game', () => {
     hasSelectedNumbers,
     isSameSelectedNumbers,
     clearSelectedNumbers,
-    clearSelectedSymbols,
     toggleSelectedNumber,
-    toggleSelectedSymbol,
     addSelectedNumbers,
     resetNumberPickers,
-    resetSymbolPickers,
     clearBets,
     updateShengxiaoBet,
     incrementShengxiaoBet,
