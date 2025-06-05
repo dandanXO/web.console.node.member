@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, onBeforeUnmount } from 'vue'
+import { ref, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTewei3PlayStore } from '@/stores'
@@ -14,14 +14,13 @@ const gameStore = useGameStore()
 const betStore = useBetStore()
 const playStore = usePlayStore()
 const selfPlayStore = useTewei3PlayStore()
-const { resetNumberPickers } = gameStore
 const { currentGameId } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 const tewei3BallIndex = ref(0)
 
 const handleClearNumberPickers = () => {
-  resetNumberPickers()
+  selfPlayStore.resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {
@@ -40,7 +39,7 @@ const handleTabClick = (newTabIndex: number) => {
 }
 
 onBeforeUnmount(() => {
-  resetNumberPickers() // TODO: clear from bet store
+  selfPlayStore.resetNumberPickers()
   selfPlayStore.updateTewei3BetAmount(0)
 })
 </script>

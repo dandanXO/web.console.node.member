@@ -22,6 +22,7 @@ import {
   useXingpengPlayStore,
   useDuoxuanPlayStore,
   useTaihaoPlayStore,
+  useTewei3PlayStore,
 } from '@/stores'
 import {
   generateQuancheTemaZhengmaSlips,
@@ -58,6 +59,7 @@ export const useBetStore = defineStore('bet', () => {
   const tiandipengPlayStore = useTiandipengPlayStore()
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const taihaoPlayStore = useTaihaoPlayStore()
+  const tewei3PlayStore = useTewei3PlayStore()
 
   const isConfirmBetLoading = ref(false)
 
@@ -339,6 +341,11 @@ export const useBetStore = defineStore('bet', () => {
         case 'TAIHAO': {
           clearDanmaBetsMap()
           taihaoPlayStore.clearSelectedNumbers()
+          break
+        }
+        case 'TEWEI3': {
+          clearDanmaBetsMap()
+          tewei3PlayStore.clearSelectedNumbers()
           break
         }
         default: {

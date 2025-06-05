@@ -20,12 +20,10 @@ const inputRef = ref<HTMLInputElement>()
 const currentNumber = computed<number>(() => props.tabIndex * 100 + props.number)
 const paddedNumber = computed(() => padLeadingZero(currentNumber.value, 3))
 
-const { toggleSelectedNumber } = gameStore
-
 const { selectedNumbersSet } = storeToRefs(gameStore)
 
 const handleToggleNumber = () => {
-  toggleSelectedNumber(currentNumber.value)
+  selfPlayStore.toggleSelectedNumber(currentNumber.value)
   if (isSelected.value) inputRef.value?.focus()
 }
 

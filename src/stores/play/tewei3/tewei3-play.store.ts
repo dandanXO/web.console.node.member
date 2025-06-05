@@ -1,12 +1,24 @@
 import { computed, ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
 
-import { useAuthStore, usePlayStore } from '@/stores'
+import { useAuthStore, useBetStore, usePlayStore } from '@/stores'
 import { type PlayControlRenderOption, type TaihaoStepPlayData } from '@/types'
+import { useSelectedNumbers } from '@/composables'
 
 export const useTewei3PlayStore = defineStore('tewei3-play', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
+
+  const {
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    // hasSelectedNumbers,
+    // addSelectedNumbers,
+    // isSameSelectedNumbers,
+  } = useSelectedNumbers()
 
   const tewei3BetAmount = ref(0)
 
@@ -41,9 +53,19 @@ export const useTewei3PlayStore = defineStore('tewei3-play', () => {
     )
   })
 
+  const resetNumberPickers = () => {
+    clearSelectedNumbers()
+    betStore.clearDanmaBetsMap()
+  }
+
   return {
     tewei3BetAmount: readonly(tewei3BetAmount),
     updateTewei3BetAmount,
     playStepMap,
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    resetNumberPickers,
   }
 })

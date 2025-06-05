@@ -19,7 +19,7 @@ const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
   selfPlayStore.updateTewei3BetAmount(amount)
 
-  for (const number of gameStore.selectedNumbersSet) {
+  for (const number of selfPlayStore.selectedNumbersSet) {
     betStore.updateDanmaBetsMap(number.toString(), amount)
   }
 }
@@ -31,7 +31,7 @@ const handleInputFocus = () => {
 const handleChipClick = (chip: number) => {
   selfPlayStore.updateTewei3BetAmount(selfPlayStore.tewei3BetAmount + chip)
 
-  for (const number of gameStore.selectedNumbersSet) {
+  for (const number of selfPlayStore.selectedNumbersSet) {
     betStore.updateDanmaBetsMap(number.toString(), selfPlayStore.tewei3BetAmount)
   }
 }

@@ -1,15 +1,16 @@
+<!-- TODO: 這個 SFC 沒必要，直接用 ExpressPicker 即可 -->
 <script setup lang="ts">
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useGameStore } from '@/stores'
+import { useGameStore, useTewei3PlayStore } from '@/stores'
 
 const gameStore = useGameStore()
 
 const expressEnterNumber = ref()
 
-const { toggleSelectedNumber } = gameStore
+const selfPlayStore = useTewei3PlayStore()
 const { selectedNumbersSet } = storeToRefs(gameStore)
 
 const minNumber = 0
@@ -23,7 +24,7 @@ const handleEnterKeydown = () => {
   const parsedNum = parseInt(expressEnterNumber.value)
   if (expressEnterNumber.value !== '' && validateEnterNumber(parsedNum)) {
     if (!selectedNumbersSet.value.has(parsedNum)) {
-      toggleSelectedNumber(parsedNum)
+      selfPlayStore.toggleSelectedNumber(parsedNum)
     }
     expressEnterNumber.value = ''
   }

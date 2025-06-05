@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useGameStore, useTewei3PlayStore } from '@/stores'
+import { useAuthStore, useTewei3PlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
@@ -13,11 +13,10 @@ const props = defineProps<Props>()
 
 const selfPlayStore = useTewei3PlayStore()
 const authStore = useAuthStore()
-const gameStore = useGameStore()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 3))
 
-const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
+const isSelected = computed<boolean>(() => selfPlayStore.selectedNumbersSet.has(props.number))
 
 const rewardRateObj = computed(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
@@ -71,7 +70,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (index: number) => {
-  gameStore.toggleSelectedNumber(index)
+  selfPlayStore.toggleSelectedNumber(index)
 }
 </script>
 

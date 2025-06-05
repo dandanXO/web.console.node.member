@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
-import { useBetStore, useGameStore, useSocketStore } from '@/stores'
+import { useBetStore, useGameStore, useSocketStore, useTewei3PlayStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { padLeadingZero } from '@/utils/numbers'
@@ -21,6 +21,7 @@ const { showErrorToast } = useFallbackToast()
 const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
+const selfPlayStore = useTewei3PlayStore()
 
 const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
@@ -85,7 +86,7 @@ onMounted(() => {
       class="h-[458px] max-h-[458px] flex-1 overflow-y-auto border-b bg-white py-[3px] text-lg text-wave-blue"
     >
       <div class="flex flex-wrap px-[10px] py-[5px]">
-        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+        <div v-for="(number, index) in selfPlayStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 3) }}</span>
           <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
         </div>

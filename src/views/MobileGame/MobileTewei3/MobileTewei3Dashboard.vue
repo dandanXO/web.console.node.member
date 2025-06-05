@@ -60,7 +60,7 @@ const handleBetNumpadUpdate = (value: string) => {
   if (focusedNumber.value !== undefined) {
     betStore.updateDanmaBetsMap(focusedNumber.value.toString(), Number(value))
   } else {
-    gameStore.sortedSelectedNumbers.forEach((number) =>
+    selfPlayStore.sortedSelectedNumbers.forEach((number) =>
       betStore.updateDanmaBetsMap(number.toString(), Number(value)),
     )
   }
@@ -68,7 +68,7 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   betBottomModalOpen.value = true
-  focusNumber(gameStore.sortedSelectedNumbers[0])
+  focusNumber(selfPlayStore.sortedSelectedNumbers[0])
 }
 
 const clearBetBottomModal = () => {
@@ -149,7 +149,7 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toastSuccess()
         toggleBetBottomModal(false)
-        gameStore.clearSelectedNumbers()
+        selfPlayStore.clearSelectedNumbers()
         closeConfirmModal()
       } else {
         showErrorToast({
@@ -177,8 +177,8 @@ onMounted(() => {
   <MobileTewei3NumberPickers :selectedTewei3Line="selectedTewei3Line" />
 
   <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
-    :number-count="gameStore.selectedNumbersSet.size"
+    :open="betBottomSheetOpen && !!selfPlayStore.selectedNumbersSet.size"
+    :number-count="selfPlayStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
     @clear="clearBetBottomModal()"
   />
@@ -194,12 +194,12 @@ onMounted(() => {
     <template #bet-number-list>
       <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
         <div
-          v-for="(number, index) in gameStore.sortedSelectedNumbers"
+          v-for="(number, index) in selfPlayStore.sortedSelectedNumbers"
           :key="number"
           class="font-arial text-[16px] font-bold text-[#FFEC87]"
         >
           <span>{{ padLeadingZero(number, 3) }}</span>
-          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
+          <span v-if="index < selfPlayStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
         </div>
       </div>
     </template>
@@ -211,7 +211,7 @@ onMounted(() => {
           :focused="focusedNumber === number"
           @input-focus="focusNumber(number)"
           @input-click="focusNumber(number)"
-          v-for="number in gameStore.sortedSelectedNumbers"
+          v-for="number in selfPlayStore.sortedSelectedNumbers"
           :key="number"
         />
       </div>
