@@ -8,14 +8,17 @@ import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
   number: number
+  activeOdds: string
 }
 
 const props = defineProps<Props>()
 
 const selfPlayStore = useXingpengPlayStore()
 
-// TODO: 根據狀態二三四五星之一賠率顯示
-const { paddedNumber } = useNumberRateObject(computed(() => props.number))
+const { paddedNumber, rate } = useNumberRateObject(
+  computed(() => props.number),
+  computed(() => props.activeOdds),
+)
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {
@@ -88,7 +91,7 @@ const handleToggleNumber = (idx: number) => {
 
 <template>
   <MobileNumberPicker
-    :rate="'76.4'"
+    :rate="rate"
     :disabled="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"

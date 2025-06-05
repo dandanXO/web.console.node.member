@@ -1,21 +1,36 @@
 import BigNumber from 'bignumber.js'
 import { computed, type Ref } from 'vue'
 
-import { useAuthStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useAuthStore, useQuancheTemaZhengmaPlayStore, useXingpengPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
+import type { XingpengPlayType } from '@/types'
 import { getValidRateChangeBn } from '@/utils/rate'
 
-export const useNumberRateObject = (number: Ref<number>) => {
+export const useNumberRateObject = (number: Ref<number>, activeXingpengOdds?: Ref<string>) => {
   const selfPlayStore = useQuancheTemaZhengmaPlayStore()
+  const { getXingpengNumberRewardOptionMap, getXingpengNumberRetainOptionMap } =
+    useXingpengPlayStore()
   const authStore = useAuthStore()
 
   const paddedNumber = computed(() => padLeadingZero(number.value, 2))
 
   const rewardRateObj = computed(() => {
+    if (activeXingpengOdds) {
+      const playType = activeXingpengOdds.value as XingpengPlayType
+      const rewardRateMap = getXingpengNumberRewardOptionMap(paddedNumber.value)
+      return rewardRateMap[playType]
+    }
+
     return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
   })
 
   const retainRateObj = computed(() => {
+    if (activeXingpengOdds) {
+      const playType = activeXingpengOdds.value as XingpengPlayType
+      const retainRateMap = getXingpengNumberRetainOptionMap(paddedNumber.value)
+      return retainRateMap[playType]
+    }
+
     return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
   })
 

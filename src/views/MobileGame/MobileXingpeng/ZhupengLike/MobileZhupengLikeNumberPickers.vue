@@ -87,7 +87,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :key="index"
       class="flex items-center justify-center text-white"
     >
-      <MobileXingpengNumberPicker :number="index" />
+      <MobileXingpengNumberPicker :number="index" :active-odds="'XINGPENG2'" />
     </div>
   </div>
 </template>
