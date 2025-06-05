@@ -55,7 +55,8 @@ const handleEnterKeydown = () => {
           step="1"
           type="number"
           placeholder="0"
-          class="input input-xs w-[146px] rounded-[3px] bg-[#D7D7D7] px-[8px] py-[2px] text-right text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs w-[146px] rounded-[3px] bg-[#D7D7D7] px-[8px] py-[2px] text-right text-[12px] font-[500] text-txt-card-base focus:outline-none focus:placeholder:text-transparent"
+          :class="`${expressEnterNumber ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
         />
       </div>
     </div>

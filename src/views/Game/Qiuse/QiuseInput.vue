@@ -82,7 +82,7 @@ const handleChipClick = (chip: number) => {
       :max="maxBetUnits"
       :step="minBetUnits"
       :disabled="!enabled"
-      :class="`${betUnits(betItem.betType) ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+      :class="`${betUnits(betItem.betType) ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
       type="number"
       ref="inputRef"
       class="input input-sm mr-2.5 flex h-[23px] w-[192px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:bg-bw-600 focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"

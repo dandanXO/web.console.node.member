@@ -187,8 +187,8 @@ const handleChipClick = (chip: number) => {
       <div class="flex items-center font-[500] text-[#666666]">
         <div class="dropdown dropdown-top">
           <input
-            class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
-            :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+            class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-wave-blue focus:bg-white focus:text-txt-card-base focus:outline-none disabled:border-none disabled:bg-bw-300"
+            :class="`${betUnits ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
             type="number"
             ref="inputRef"
             :value="betUnits"

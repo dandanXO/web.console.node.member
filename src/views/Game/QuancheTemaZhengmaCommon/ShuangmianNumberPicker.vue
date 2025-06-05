@@ -86,7 +86,7 @@ const rateDisplayClasses = computed(() => {
     <div class="dropdown dropdown-top">
       <input
         class="input input-sm mr-1 flex w-[65px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:outline-none focus:placeholder:text-transparent"
-        :class="`${betUnits ? 'bg-[#929292] text-white' : 'bg-[#ECECEC] text-[#66666680]'}`"
+        :class="`${betUnits ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
         type="number"
         ref="inputRef"
         :value="betUnits"
