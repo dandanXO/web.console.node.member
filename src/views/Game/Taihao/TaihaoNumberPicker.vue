@@ -24,10 +24,7 @@ const authStore = useAuthStore()
 const betStore = useBetStore()
 const gameStore = useGameStore()
 
-const { toggleSelectedNumber, addSelectedNumbers } = gameStore
-
-const { selectedNumbersSet, warningNumbersSet, maxBetCap, maxBetUnits, minBetUnits } =
-  storeToRefs(gameStore)
+const { warningNumbersSet, maxBetCap, maxBetUnits, minBetUnits } = storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
@@ -64,7 +61,7 @@ const betUnits = computed(() => {
   return units !== 0 ? units : undefined
 })
 
-const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(props.number))
+const isSelected = computed<boolean>(() => selfPlayStore.selectedNumbersSet.has(props.number))
 
 const isNumberEnabled = computed<boolean>(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.enabled || false
@@ -83,12 +80,12 @@ const containerBgColor = computed(() => {
 })
 
 const handleToggleNumber = (idx: number) => {
-  toggleSelectedNumber(idx)
+  selfPlayStore.toggleSelectedNumber(idx)
   if (isSelected.value) inputRef.value?.focus()
 }
 
 const handleInput = (e: Event) => {
-  addSelectedNumbers([props.number])
+  selfPlayStore.addSelectedNumbers([props.number])
 
   betStore.updateDanmaBetsMap(props.number.toString(), +(e.target as HTMLInputElement).value)
 }

@@ -4,7 +4,7 @@ import { onBeforeUnmount } from 'vue'
 
 import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTaihaoPlayStore } from '@/stores'
 import BetActions from '@/components/BetActions/'
-import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
+import ExpressPicker from '../ExpressPicker.vue'
 import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
 
 const authStore = useAuthStore()
@@ -21,6 +21,14 @@ const handleClearNumberPickers = () => {
 
 const handleTestConfirmBet = () => {
   betStore.postBetsToWs({ isTest: true })
+}
+
+const handleQuickSelect = (numbers: number[]) => {
+  if (selfPlayStore.hasSelectedNumbers(numbers)) {
+    selfPlayStore.clearSelectedNumbers(numbers)
+  } else {
+    selfPlayStore.addSelectedNumbers(numbers)
+  }
 }
 
 onBeforeUnmount(() => {
@@ -56,7 +64,7 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPickerLegacy
+      <ExpressPicker
         :feature-flags-override="{
           quickInput: true,
           lineSelect: true,
@@ -68,6 +76,7 @@ onBeforeUnmount(() => {
           sumSelect: false,
           addBets: false,
         }"
+        @quick-select="handleQuickSelect"
       />
 
       <!-- 選號區 -->

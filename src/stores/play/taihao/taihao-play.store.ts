@@ -3,10 +3,21 @@ import { defineStore } from 'pinia'
 
 import { useAuthStore, usePlayStore } from '@/stores'
 import { type PlayControlRenderOption, type TaihaoStepPlayData } from '@/types'
+import { useSelectedNumbers } from '@/composables'
 
 export const useTaihaoPlayStore = defineStore('taihao-play', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+
+  const {
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    addSelectedNumbers,
+    hasSelectedNumbers,
+    // isSameSelectedNumbers,
+  } = useSelectedNumbers()
 
   const taihaoBetAmount = ref(0)
 
@@ -45,5 +56,11 @@ export const useTaihaoPlayStore = defineStore('taihao-play', () => {
     taihaoBetAmount: readonly(taihaoBetAmount),
     updateTaihaoBetAmount,
     playStepMap,
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    addSelectedNumbers,
+    hasSelectedNumbers,
   }
 })

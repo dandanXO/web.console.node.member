@@ -17,7 +17,7 @@ const selfPlayStore = useTaihaoPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
 
-const isSelected = computed<boolean>(() => gameStore.selectedNumbersSet.has(props.number))
+const isSelected = computed<boolean>(() => selfPlayStore.selectedNumbersSet.has(props.number))
 
 const rewardRateObj = computed(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate

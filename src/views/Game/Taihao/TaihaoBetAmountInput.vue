@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useAuthStore, useBetStore, useGameStore, useTaihaoPlayStore } from '@/stores'
+import { useAuthStore, useBetStore, useTaihaoPlayStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
 
 const authStore = useAuthStore()
-const gameStore = useGameStore()
 const betStore = useBetStore()
 const selfPlayStore = useTaihaoPlayStore()
 
@@ -18,7 +17,7 @@ const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
   selfPlayStore.updateTaihaoBetAmount(amount)
 
-  for (const number of gameStore.selectedNumbersSet) {
+  for (const number of selfPlayStore.selectedNumbersSet) {
     betStore.updateDanmaBetsMap(number.toString(), amount)
   }
 }
@@ -30,7 +29,7 @@ const handleInputFocus = () => {
 const handleChipClick = (chip: number) => {
   selfPlayStore.updateTaihaoBetAmount(selfPlayStore.taihaoBetAmount + chip)
 
-  for (const number of gameStore.selectedNumbersSet) {
+  for (const number of selfPlayStore.selectedNumbersSet) {
     betStore.updateDanmaBetsMap(number.toString(), selfPlayStore.taihaoBetAmount)
   }
 }
