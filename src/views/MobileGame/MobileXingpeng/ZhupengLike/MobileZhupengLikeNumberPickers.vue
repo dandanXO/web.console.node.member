@@ -6,6 +6,12 @@ import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
+interface Props {
+  activeOdds: string
+}
+
+defineProps<Props>()
+
 const DEFAULT_COLS_COUNT = 5
 
 const gameStore = useGameStore()
@@ -87,7 +93,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :key="index"
       class="flex items-center justify-center text-white"
     >
-      <MobileXingpengNumberPicker :number="index" :active-odds="'XINGPENG2'" />
+      <MobileXingpengNumberPicker :number="index" :active-odds="activeOdds" />
     </div>
   </div>
 </template>
