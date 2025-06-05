@@ -15,8 +15,7 @@ const gameStore = useGameStore()
 const { currentGameId } = storeToRefs(gameStore)
 
 const handleClearNumberPickers = () => {
-  betStore.clearDanmaBetsMap()
-  selfPlayStore.updateTaihaoBetAmount(0)
+  selfPlayStore.resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {
@@ -32,8 +31,7 @@ const handleQuickSelect = (numbers: number[]) => {
 }
 
 onBeforeUnmount(() => {
-  betStore.clearDanmaBetsMap()
-  selfPlayStore.updateTaihaoBetAmount(0)
+  selfPlayStore.resetNumberPickers()
 })
 </script>
 <template>

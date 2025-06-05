@@ -1,13 +1,14 @@
 import { computed, readonly, ref } from 'vue'
 import { defineStore } from 'pinia'
 
-import { useAuthStore, usePlayStore } from '@/stores'
+import { useAuthStore, useBetStore, usePlayStore } from '@/stores'
 import { type PlayControlRenderOption, type TaihaoStepPlayData } from '@/types'
 import { useSelectedNumbers } from '@/composables'
 
 export const useTaihaoPlayStore = defineStore('taihao-play', () => {
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+  const betStore = useBetStore()
 
   const {
     sortedSelectedNumbers,
@@ -52,6 +53,12 @@ export const useTaihaoPlayStore = defineStore('taihao-play', () => {
     )
   })
 
+  const resetNumberPickers = () => {
+    clearSelectedNumbers()
+    betStore.clearDanmaBetsMap()
+    updateTaihaoBetAmount(0)
+  }
+
   return {
     taihaoBetAmount: readonly(taihaoBetAmount),
     updateTaihaoBetAmount,
@@ -62,5 +69,6 @@ export const useTaihaoPlayStore = defineStore('taihao-play', () => {
     clearSelectedNumbers,
     addSelectedNumbers,
     hasSelectedNumbers,
+    resetNumberPickers,
   }
 })

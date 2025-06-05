@@ -27,7 +27,7 @@ const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(nu
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
-  gameStore.resetNumberPickers()
+  selfPlayStore.resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {
