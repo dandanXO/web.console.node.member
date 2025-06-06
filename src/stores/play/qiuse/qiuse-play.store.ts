@@ -125,7 +125,7 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     const validChangeBn = getValidRateChangeBn(rateObject)
 
     return {
-      changeBn: validChangeBn,
+      changeBn: validChangeBn, // for rate color
       odds: toFixedWithoutTrailingZero(new BigNumber(base).plus(changeBn).toString(), 2),
     }
   }

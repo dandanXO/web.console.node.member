@@ -3,6 +3,7 @@ import { computed, type Ref } from 'vue'
 
 import { useAuthStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { getValidRateChangeBn } from '@/utils/rate'
 
 export const useNumberRateObject = (number: Ref<number>) => {
   const selfPlayStore = useQuancheTemaZhengmaPlayStore()
@@ -49,19 +50,9 @@ export const useNumberRateObject = (number: Ref<number>) => {
     )
       return ''
 
-    const changeBn0 = new BigNumber(
-      authStore.isOddsMode
-        ? rewardRateObj.value?.change0 || '0'
-        : retainRateObj.value?.change0 || '0',
+    const changeBn = getValidRateChangeBn(
+      authStore.isOddsMode ? rewardRateObj.value : retainRateObj.value,
     )
-
-    const changeBn1 = new BigNumber(
-      authStore.isOddsMode
-        ? rewardRateObj.value?.change1 || '0'
-        : retainRateObj.value?.change1 || '0',
-    )
-
-    const changeBn = changeBn0.plus(changeBn1)
 
     return changeBn.isZero()
       ? 'text-wave-blue'
