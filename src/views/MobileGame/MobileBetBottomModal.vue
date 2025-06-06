@@ -4,7 +4,14 @@ import { computed } from 'vue'
 import { useBetStore, useGameStore } from '@/stores'
 import { MobileModal } from '@/components/MobileModal'
 
-const props = defineProps<{ count?: number; amount?: number | string }>()
+interface Props {
+  count?: number
+  amount?: number | string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  count: 0,
+})
 
 defineEmits(['clear', 'confirm'])
 
@@ -12,8 +19,6 @@ const open = defineModel<boolean>('open', { required: true })
 
 const gameStore = useGameStore()
 const betStore = useBetStore()
-
-const slipCount = computed(() => props.count ?? gameStore.selectedNumbersSet.size) // 預設筆數為選球數
 
 const betAmount = computed(() => props.amount ?? betStore.totalDanmaBetsUnits) // 預設下注金額為選球器總額
 </script>
@@ -48,7 +53,7 @@ const betAmount = computed(() => props.amount ?? betStore.totalDanmaBetsUnits) /
       <div class="flex items-center gap-1">
         <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
         <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ slipCount }}</span>
+        <span class="font-bold text-[#83B4FF]">{{ count }}</span>
       </div>
 
       <div class="flex-1"></div>

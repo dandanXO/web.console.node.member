@@ -185,6 +185,7 @@ onMounted(() => {
 
   <MobileBetBottomModal
     :open="betBottomModalOpen"
+    :count="selfPlayStore.selectedNumbersSet.size"
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
     @update:open="toggleBetBottomModal($event)"

@@ -222,6 +222,7 @@ onMounted(() => {
   <MobileQiuseBallPickerModal v-model:open="ballPickerModalOpen" />
 
   <MobileBetBottomModal
+    :count="selfPlayStore.selectedSymbolsSet.size"
     :open="betBottomModalOpen"
     @clear="clearBetBottomModal()"
     @confirm="confirmBetBottomModal()"
