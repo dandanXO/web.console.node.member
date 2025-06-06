@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
-import { useGameStore, useAuthStore, useTaihaoPlayStore } from '@/stores'
+import { useAuthStore, useTaihaoPlayStore } from '@/stores'
 import { useNumberRateObject } from '@/composables'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
@@ -14,7 +14,6 @@ const props = defineProps<Props>()
 
 const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 const selfPlayStore = useTaihaoPlayStore()
-const gameStore = useGameStore()
 const authStore = useAuthStore()
 
 const isSelected = computed<boolean>(() => selfPlayStore.selectedNumbersSet.has(props.number))
@@ -69,7 +68,7 @@ const rateClass = computed(() => {
 })
 
 const handleToggleNumber = (index: number) => {
-  gameStore.toggleSelectedNumber(index)
+  selfPlayStore.toggleSelectedNumber(index)
 }
 </script>
 
