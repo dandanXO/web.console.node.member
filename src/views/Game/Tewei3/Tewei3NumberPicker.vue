@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { useAuthStore, useGameStore, useTewei3PlayStore } from '@/stores'
+import { useAuthStore, useTewei3PlayStore } from '@/stores'
 
 const props = defineProps<{
   number: number
@@ -12,7 +11,6 @@ const props = defineProps<{
 }>()
 
 const authStore = useAuthStore()
-const gameStore = useGameStore()
 const selfPlayStore = useTewei3PlayStore()
 
 const inputRef = ref<HTMLInputElement>()
@@ -20,14 +18,14 @@ const inputRef = ref<HTMLInputElement>()
 const currentNumber = computed<number>(() => props.tabIndex * 100 + props.number)
 const paddedNumber = computed(() => padLeadingZero(currentNumber.value, 3))
 
-const { selectedNumbersSet } = storeToRefs(gameStore)
-
 const handleToggleNumber = () => {
   selfPlayStore.toggleSelectedNumber(currentNumber.value)
   if (isSelected.value) inputRef.value?.focus()
 }
 
-const isSelected = computed<boolean>(() => selectedNumbersSet.value.has(currentNumber.value))
+const isSelected = computed<boolean>(() =>
+  selfPlayStore.selectedNumbersSet.has(currentNumber.value),
+)
 
 const rewardRateObj = computed(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate

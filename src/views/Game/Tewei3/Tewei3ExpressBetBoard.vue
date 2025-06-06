@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
-import { useBetStore, useGameStore, useSocketStore, useTewei3PlayStore } from '@/stores'
+import { useBetStore, useSocketStore, useTewei3PlayStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { padLeadingZero } from '@/utils/numbers'
@@ -18,7 +18,6 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useTewei3PlayStore()
@@ -88,7 +87,7 @@ onMounted(() => {
       <div class="flex flex-wrap px-[10px] py-[5px]">
         <div v-for="(number, index) in selfPlayStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 3) }}</span>
-          <span v-if="index < gameStore.selectedNumbersSet.size - 1">,</span>
+          <span v-if="index < selfPlayStore.selectedNumbersSet.size - 1">,</span>
         </div>
       </div>
     </div>
@@ -98,7 +97,7 @@ onMounted(() => {
     >
       <span class="font-bold">{{ $t('tewei3.betCount') }}</span>
       <span class="mx-1 text-txt-base">|</span>
-      <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+      <span class="mr-1 font-bold text-[#83B4FF]">{{ selfPlayStore.selectedNumbersSet.size }}</span>
       <span class="font-bold">{{ $t('tewei3.bet') }}</span>
     </div>
 
