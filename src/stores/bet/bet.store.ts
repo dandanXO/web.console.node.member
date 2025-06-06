@@ -349,8 +349,6 @@ export const useBetStore = defineStore('bet', () => {
           break
         }
         default: {
-          // TODO: 這邊應該根據玩法來做對應的 clearing
-          gameStore.resetNumberPickers()
           break
         }
       }

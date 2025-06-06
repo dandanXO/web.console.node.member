@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useGameStore } from '@/stores'
+import { useDuoxuanPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
-const props = defineProps<{ index: number; title?: string }>()
+defineProps<{ index: number; title?: string }>()
 
-const gameStore = useGameStore()
+const selfPlayStore = useDuoxuanPlayStore()
 
-const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
+const selectedNumbers = computed(() => selfPlayStore.selectedNumbersSet.size)
 </script>
 
 <template>
   <div
-    v-if="selectedNumbers.length"
+    v-if="selectedNumbers"
     class="mobile-duo-xuan-pillar-number-list flex items-center gap-2.5 py-[5px]"
   >
     <div
@@ -30,7 +30,7 @@ const selectedNumbers = computed(() => gameStore.getPillarNumbers(props.index))
         class="pt-px font-arial text-[16px] font-bold leading-none text-[#FFEC87]"
       >
         <span>{{ padLeadingZero(number, 2) }}</span>
-        <span v-if="index < selectedNumbers.length - 1" class="mr-px">,</span>
+        <span v-if="index < selectedNumbers - 1" class="mr-px">,</span>
       </div>
     </div>
   </div>

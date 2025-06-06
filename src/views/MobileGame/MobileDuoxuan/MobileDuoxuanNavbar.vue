@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
+import { useDuoxuanPlayStore, usePlayStore } from '@/stores'
 import MobileExpressPicker from '../MobileExpressPicker.vue'
 import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 
@@ -9,7 +9,6 @@ defineEmits(['openSubPlayPickerModal'])
 
 const expressPickerOpen = ref(false)
 
-const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useDuoxuanPlayStore()
 
@@ -53,7 +52,6 @@ const handleQuickSelect = (arr: number[]) => {
       role="tab"
       class="tab h-[40px] min-w-[110px] px-0 font-noto-sans-tc text-[15px] font-medium text-bw-200"
       :class="{
-        'flex-1': gameStore.hasCurrentPillar,
         'min-w-[100px]': selfPlayStore.isDuoxuanFuxuan,
         'tab-active !rounded-none bg-gradient-to-b from-primary to-[#f2c369] !text-white':
           expressPickerOpen,

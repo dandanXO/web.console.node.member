@@ -19,7 +19,6 @@ import {
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, fallbackXiaosSets, gameTypeIdTitleMap } from '@/utils/constants'
-import { useZhupengPicker } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -63,12 +62,6 @@ export const useGameStore = defineStore('game', () => {
     availableGames.value = games
   }
 
-  // TODO: put into self custody play store
-  const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
-
-  // TODO: put into self custody play store
-  const currentShengxiaoTemaId = ref<ShengxiaoTemaPlayType>('ERXIAO')
-
   const currentSpanInfo = computed<SpanInfo | undefined>(() => currentGameSetting.value?.span)
 
   const spanStatus = computed(() => {
@@ -80,26 +73,6 @@ export const useGameStore = defineStore('game', () => {
    * 是否開盤
    */
   const isSpanOpened = computed(() => spanStatus.value === SpanStatus.opened)
-
-  // TODO: Move to self custody play stores
-  const {
-    currentPillarIndex,
-    hasCurrentPillar,
-    numberPillarMap,
-    pillarNumbersMap,
-    selectedPillarNumbers,
-    isPillarsContinuous,
-    getPillarNumbers,
-    getFirstEmptyPillarIndex,
-    hasEmptyPillarInRange,
-    resetCurrentPillarIndex,
-    setCurrentPillarIndex,
-    isSamePillarNumbers,
-    togglePillarNumber,
-    addPillarNumbers,
-    clearPillarNumbers,
-    clearAllPillarsNumbers,
-  } = useZhupengPicker()
 
   // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
   watch(
@@ -228,28 +201,16 @@ export const useGameStore = defineStore('game', () => {
     return settings
   })
 
-  // TODO: check if this is needed
-  // TODO: put into self custody play store
-  const resetNumberPickers = ({ isMobile = false } = {}) => {
-    clearAllPillarsNumbers()
-    isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
-  }
+  /*****************************************************************************
+   * FIXME: 生肖玩法邏輯應該集中到獨立玩法 play store 中 (START)
+   *****************************************************************************/
+  const currentShengxiaoShuangmianId = ref<ShengxiaoShuangmianPlayType>('TEMA')
 
-  // TODO: check if this is needed
-  // TODO: put into self custody play store
-  const clearBets = () => {
-    if (authStore.isOddsMode) {
-      resetNumberPickers()
-    } else {
-      // TODO: reset 成本盤選號/下注狀態
-    }
-  }
+  const currentShengxiaoTemaId = ref<ShengxiaoTemaPlayType>('ERXIAO')
 
-  // TODO: move to bet store
   // 生肖下注明細: 用以呼叫"送出注單 API" 的 raw data object
   const shengxiaoBetsMap = ref(new Map<string, number>())
 
-  // TODO: put to bet store
   const shengxiaoPickerTotalBetUnits = computed(() => {
     return Array.from(shengxiaoBetsMap.value.values()).reduce(
       (total, betUnits) => new BigNumber(total).plus(betUnits || 0).toString(),
@@ -257,7 +218,6 @@ export const useGameStore = defineStore('game', () => {
     )
   })
 
-  // TODO: put into bet store
   const updateShengxiaoBet = ({
     zodiac,
     units,
@@ -268,7 +228,6 @@ export const useGameStore = defineStore('game', () => {
     shengxiaoBetsMap.value.set(zodiac, units)
   }
 
-  // TODO: put into bet store
   const incrementShengxiaoBet = ({
     zodiac,
     incrementUnits,
@@ -281,15 +240,16 @@ export const useGameStore = defineStore('game', () => {
     shengxiaoBetsMap.value.set(zodiac, newUnits)
   }
 
-  // TODO: put into bet store
   const clearShengxiaoBets = () => {
     shengxiaoBetsMap.value.clear()
   }
 
-  // TODO: put into bet store
   const deleteShengxiaoBet = ({ zodiac }: { zodiac: ZodiacType | ShuangmianSymbol }) => {
     shengxiaoBetsMap.value.delete(zodiac)
   }
+  /*****************************************************************************
+   * FIXME: 生肖玩法邏輯應該集中到獨立玩法 play store 中 (END)
+   *****************************************************************************/
 
   return {
     shengxiaoBetsMap,
@@ -306,33 +266,15 @@ export const useGameStore = defineStore('game', () => {
     currentXiaosOrder,
     currentGameNumbersCount,
     currentSpanInfo,
-    currentPillarIndex,
-    hasCurrentPillar,
-    numberPillarMap,
-    pillarNumbersMap,
-    selectedPillarNumbers,
-    isPillarsContinuous,
     spanStatus,
     isSpanOpened,
     bindEvents,
     getGamesFromWs,
     getGameFromWs,
-    resetNumberPickers,
-    clearBets,
     updateShengxiaoBet,
     incrementShengxiaoBet,
     clearShengxiaoBets,
     deleteShengxiaoBet,
-    getPillarNumbers,
-    getFirstEmptyPillarIndex,
-    hasEmptyPillarInRange,
-    resetCurrentPillarIndex,
-    setCurrentPillarIndex,
-    isSamePillarNumbers,
-    togglePillarNumber,
-    addPillarNumbers,
-    clearPillarNumbers,
-    clearAllPillarsNumbers,
     currentGameSubPlaySettingsMap,
   }
 })

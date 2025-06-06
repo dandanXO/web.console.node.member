@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { ref, onMounted } from 'vue'
 import { useToast } from 'vue-toastification'
 
-import { useBetStore, useGameStore, useSocketStore, useTaihaoPlayStore } from '@/stores'
+import { useBetStore, useSocketStore, useTaihaoPlayStore } from '@/stores'
 import { type SocketResponseData, type Order, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { isErrorCodeWithinSeries } from '@/utils/error'
@@ -18,7 +18,6 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useTaihaoPlayStore()

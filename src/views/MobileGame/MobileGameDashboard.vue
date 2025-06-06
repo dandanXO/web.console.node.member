@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 
-import { useBetStore, useGameStore, usePlayStore } from '@/stores'
+import { useBetStore, usePlayStore } from '@/stores'
 import { duoxuanPlayNav } from '@/utils/constants'
 import MobileQuancheDashboard from './MobileQuanche/MobileQuancheDashboard.vue'
 import MobileTemaDashboard from './MobileTema/MobileTemaDashboard.vue'
@@ -14,13 +14,11 @@ import MobileDuoxuanDashboard from './MobileDuoxuan/MobileDuoxuanDashboard.vue'
 import MobileTewei3Dashboard from './MobileTewei3/MobileTewei3Dashboard.vue'
 
 const playStore = usePlayStore()
-const gameStore = useGameStore()
 const betStore = useBetStore()
 
 watch(
   () => playStore.currentMainPlayId,
   () => {
-    gameStore.resetNumberPickers() // TODO: remove later
     betStore.clearDanmaBetsMap()
   },
 )

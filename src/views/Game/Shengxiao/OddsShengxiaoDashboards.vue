@@ -46,7 +46,8 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
-        gameStore.resetNumberPickers()
+        // TODO: 實作於 self custody play store
+        // gameStore.resetNumberPickers()
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -59,7 +60,8 @@ const bindEvents = () => {
 watch(
   () => [gameStore.currentShengxiaoShuangmianId, gameStore.currentShengxiaoTemaId],
   () => {
-    gameStore.resetNumberPickers()
+    // TODO: 實作於 self custody play store
+    // gameStore.resetNumberPickers()
   },
   { immediate: true },
 )

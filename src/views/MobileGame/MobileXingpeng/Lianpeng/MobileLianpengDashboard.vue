@@ -163,7 +163,7 @@ const bindEvents = () => {
         toastSuccess()
         cancelBetResultModal()
         toggleBetBottomModal(false)
-        gameStore.resetNumberPickers({ isMobile: true })
+        selfPlayStore.resetNumberPickers()
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -179,7 +179,7 @@ const bindEvents = () => {
 
 onMounted(() => {
   bindEvents()
-  gameStore.resetNumberPickers({ isMobile: true })
+  selfPlayStore.resetNumberPickers()
 })
 </script>
 
@@ -192,7 +192,7 @@ onMounted(() => {
     :open="betBottomSheetOpen && !!selfPlayStore.selectedNumbersSet.size"
     :number-count="selfPlayStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
-    @clear="gameStore.resetNumberPickers()"
+    @clear="selfPlayStore.resetNumberPickers()"
   >
     <template #prepend-show>
       <div class="flex items-center justify-between bg-[#494949] p-1.5">
