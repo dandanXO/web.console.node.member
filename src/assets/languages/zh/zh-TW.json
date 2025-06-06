@@ -394,6 +394,8 @@
     "sumEven": "合雙",
     "oddNumber": "單數",
     "evenNumber": "雙數",
+    "tailBig": "尾大",
+    "tailSmall": "尾小",
     "betConfirm": "確認投注",
     "span": "期",
     "slipsCount": "筆數",
