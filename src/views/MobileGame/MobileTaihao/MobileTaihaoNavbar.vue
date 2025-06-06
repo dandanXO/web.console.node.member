@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
-import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
+import { useTaihaoPlayStore } from '@/stores'
 
 const expressPickerOpen = ref(false)
+
+const selfPlayStore = useTaihaoPlayStore()
 
 const selectedTab = ref('numbers')
 
@@ -25,6 +28,14 @@ watch(selectedTab, (newVal) => {
     expressPickerOpen.value = false
   }
 })
+
+const handleQuickSelect = (numbers: number[]) => {
+  if (selfPlayStore.hasSelectedNumbers(numbers)) {
+    selfPlayStore.clearSelectedNumbers(numbers)
+  } else {
+    selfPlayStore.addSelectedNumbers(numbers)
+  }
+}
 </script>
 
 <template>
@@ -44,7 +55,8 @@ watch(selectedTab, (newVal) => {
     </a>
   </div>
 
-  <MobileExpressPickerLegacy
+  <MobileExpressPicker
+    @quick-select="handleQuickSelect"
     :feature-flags-override="{ lineSelect: true, zodiacSelect: false, quickSelect: false }"
     v-model="expressPickerOpen"
   />

@@ -19,7 +19,7 @@ import {
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
 import { DEFAULT_NUMBERS_COUNT, fallbackXiaosSets, gameTypeIdTitleMap } from '@/utils/constants'
-import { useSelectedNumbers, useZhupengPicker } from '@/composables'
+import { useZhupengPicker } from '@/composables'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -80,19 +80,6 @@ export const useGameStore = defineStore('game', () => {
    * 是否開盤
    */
   const isSpanOpened = computed(() => spanStatus.value === SpanStatus.opened)
-
-  /**
-   * TODO: put into self custody play store, remove from here (SL-955)
-   */
-  const {
-    sortedSelectedNumbers,
-    selectedNumbersSet,
-    toggleSelectedNumber,
-    clearSelectedNumbers,
-    addSelectedNumbers,
-    hasSelectedNumbers,
-    isSameSelectedNumbers,
-  } = useSelectedNumbers()
 
   // TODO: Move to self custody play stores
   const {
@@ -241,14 +228,14 @@ export const useGameStore = defineStore('game', () => {
     return settings
   })
 
+  // TODO: check if this is needed
   // TODO: put into self custody play store
   const resetNumberPickers = ({ isMobile = false } = {}) => {
-    // clear selection
-    clearSelectedNumbers()
     clearAllPillarsNumbers()
     isMobile ? resetCurrentPillarIndex() : setCurrentPillarIndex(0)
   }
 
+  // TODO: check if this is needed
   // TODO: put into self custody play store
   const clearBets = () => {
     if (authStore.isOddsMode) {
@@ -308,7 +295,6 @@ export const useGameStore = defineStore('game', () => {
     shengxiaoBetsMap,
     shengxiaoPickerTotalBetUnits,
     availableGames,
-    selectedNumbersSet,
     warningNumbersSet,
     maxBetCap,
     maxBetUnits,
@@ -320,7 +306,6 @@ export const useGameStore = defineStore('game', () => {
     currentXiaosOrder,
     currentGameNumbersCount,
     currentSpanInfo,
-    sortedSelectedNumbers,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -332,11 +317,6 @@ export const useGameStore = defineStore('game', () => {
     bindEvents,
     getGamesFromWs,
     getGameFromWs,
-    hasSelectedNumbers,
-    isSameSelectedNumbers,
-    clearSelectedNumbers,
-    toggleSelectedNumber,
-    addSelectedNumbers,
     resetNumberPickers,
     clearBets,
     updateShengxiaoBet,

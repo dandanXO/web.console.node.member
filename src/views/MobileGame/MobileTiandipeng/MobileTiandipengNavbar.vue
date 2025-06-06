@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 
-import { useGameStore, useTiandipengPlayStore } from '@/stores'
-import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
+import { useTiandipengPlayStore } from '@/stores'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 defineEmits(['openSubPlayPickerModal'])
 
-const gameStore = useGameStore()
 const selfPlayStore = useTiandipengPlayStore()
 
 const expressPickerOpen = ref(false)
@@ -14,6 +13,24 @@ const expressPickerOpen = ref(false)
 const expressPickerShow = computed(() => {
   return selfPlayStore.isTianZhupengLike ? selfPlayStore.hasCurrentPillar : true
 })
+
+const handleQuickSelect = (numbers: number[]) => {
+  if (selfPlayStore.isTianZhupengLike) {
+    if (selfPlayStore.isSamePillarNumbers(numbers)) {
+      selfPlayStore.clearPillarNumbers()
+    } else {
+      selfPlayStore.clearPillarNumbers()
+      selfPlayStore.addPillarNumbers(numbers)
+    }
+  } else {
+    if (selfPlayStore.isSameSelectedNumbers(numbers)) {
+      selfPlayStore.clearSelectedNumbers()
+    } else {
+      selfPlayStore.clearSelectedNumbers()
+      selfPlayStore.addSelectedNumbers(numbers)
+    }
+  }
+}
 </script>
 
 <template>
@@ -64,6 +81,6 @@ const expressPickerShow = computed(() => {
   </div>
 
   <div v-show="expressPickerShow">
-    <MobileExpressPickerLegacy v-model="expressPickerOpen" />
+    <MobileExpressPicker @quick-select="handleQuickSelect" v-model="expressPickerOpen" />
   </div>
 </template>

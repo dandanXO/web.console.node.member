@@ -2,7 +2,8 @@
 import { ref } from 'vue'
 
 import { useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
-import MobileExpressPickerLegacy from '../MobileExpressPickerLegacy.vue'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
+import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 
 defineEmits(['openSubPlayPickerModal'])
 
@@ -11,6 +12,25 @@ const expressPickerOpen = ref(false)
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useDuoxuanPlayStore()
+
+const handleQuickSelect = (arr: number[]) => {
+  if (selfPlayStore.isDuoxuanDuozu) {
+    selfPlayStore.addDuoxuanDuozuNumberSet(arr)
+
+    const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
+    if (arr.length === duozuSetNum) {
+      selfPlayStore.currentDuozuNumberSetIndex++
+      selfPlayStore.duozuSelectedSets.push([])
+    }
+  } else {
+    if (selfPlayStore.isSameSelectedNumbers(arr)) {
+      selfPlayStore.clearSelectedNumbers()
+    } else {
+      selfPlayStore.clearSelectedNumbers()
+      selfPlayStore.addSelectedNumbers(arr)
+    }
+  }
+}
 </script>
 
 <template>
@@ -45,7 +65,8 @@ const selfPlayStore = useDuoxuanPlayStore()
     </a>
   </div>
 
-  <MobileExpressPickerLegacy
+  <MobileExpressPicker
+    @quick-select="handleQuickSelect"
     :feature-flags-override="{ tensSelect: false, quickSelect: false }"
     v-model="expressPickerOpen"
   />

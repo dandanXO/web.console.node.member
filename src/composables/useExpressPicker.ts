@@ -1,22 +1,13 @@
-import {
-  useAppStore,
-  useGameStore,
-  usePlayStore,
-  useTiandipengPlayStore,
-  useXingpengPlayStore,
-  useDuoxuanPlayStore,
-} from '@/stores'
+import { useAppStore, useGameStore, usePlayStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
-import { qiuseSets, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
+import { qiuseSets } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
 export const useExpressPicker = () => {
   const appStore = useAppStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
-  const xingpengPlayStore = useXingpengPlayStore()
-  const tiandipengPlayStore = useTiandipengPlayStore()
-  const duoxuanPlayStore = useDuoxuanPlayStore()
+
   const getNumbersByLine = (digit: number) => {
     // digit = 0 => arr = [00, 11, 22, ..., 77, 88, 99]
     // digit = 1 => arr = [01, 12, 23, ..., 78, 89, 90]
@@ -166,60 +157,6 @@ export const useExpressPicker = () => {
     return arr
   }
 
-  const zhupengLikeQuickSelect = (arr: number[]) => {
-    if (gameStore.isSamePillarNumbers(arr)) {
-      gameStore.clearPillarNumbers()
-    } else {
-      gameStore.clearPillarNumbers()
-      gameStore.addPillarNumbers(arr)
-    }
-  }
-
-  const taihaoQuickSelect = (arr: number[]) => {
-    if (gameStore.hasSelectedNumbers(arr)) {
-      gameStore.clearSelectedNumbers(arr)
-    } else {
-      gameStore.addSelectedNumbers(arr)
-    }
-  }
-
-  const duoxuanDuozuQuickSelect = (arr: number[]) => {
-    duoxuanPlayStore.addDuoxuanDuozuNumberSet(arr)
-
-    const duozuSetNum = DUOXUAN_DUOZU_NUMS[duoxuanPlayStore.currentDuoxuanId]
-    if (arr.length === duozuSetNum) {
-      duoxuanPlayStore.currentDuozuNumberSetIndex++
-      duoxuanPlayStore.duozuSelectedSets.push([])
-    }
-  }
-
-  const commonQuickSelect = (arr: number[]) => {
-    if (gameStore.isSameSelectedNumbers(arr)) {
-      gameStore.clearSelectedNumbers()
-    } else {
-      gameStore.clearSelectedNumbers()
-      gameStore.addSelectedNumbers(arr)
-    }
-  }
-
-  // FIXME: 最終要棄用此方法，因為 ExpressPicker 的 quick-select emit 個別處理 (SL-955)
-  const quickSelect = (arr: number[]) => {
-    if (playStore.currentMainPlayId === 'XINGPENG' && xingpengPlayStore.isZhupengLike) {
-      zhupengLikeQuickSelect(arr)
-    } else if (
-      playStore.currentMainPlayId === 'TIANDIPENG' &&
-      tiandipengPlayStore.isTianZhupengLike
-    ) {
-      zhupengLikeQuickSelect(arr)
-    } else if (playStore.currentMainPlayId === 'TAIHAO') {
-      taihaoQuickSelect(arr)
-    } else if (duoxuanPlayStore.isDuoxuanDuozu) {
-      duoxuanDuozuQuickSelect(arr)
-    } else {
-      commonQuickSelect(arr)
-    }
-  }
-
   return {
     getNumbersByLine,
     getNumbersByTens,
@@ -227,6 +164,5 @@ export const useExpressPicker = () => {
     getNumbersByZodiac,
     getNumbersByQuickType,
     getNumbersBySumType,
-    quickSelect,
   }
 }

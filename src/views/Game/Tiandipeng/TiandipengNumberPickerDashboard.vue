@@ -4,7 +4,7 @@ import { watch, onBeforeUnmount, onBeforeMount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
-import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
+import ExpressPicker from '../ExpressPicker.vue'
 import ZhupengLikeNumberPickers from './ZhupengLikeNumberPickers.vue'
 import { tiandipengSubPlays } from '@/utils/constants'
 import PlayTabs from '@/components/PlayTabs'
@@ -35,6 +35,24 @@ const handleTabClick = (index: number) => {
   selfPlayStore.updateTiandipengNavId(tiandipengTabs[tabIndex.value].value)
 }
 
+const handleQuickSelect = (numbers: number[]) => {
+  if (selfPlayStore.isTianZhupengLike) {
+    if (selfPlayStore.isSamePillarNumbers(numbers)) {
+      selfPlayStore.clearPillarNumbers()
+    } else {
+      selfPlayStore.clearPillarNumbers()
+      selfPlayStore.addPillarNumbers(numbers)
+    }
+  } else {
+    if (selfPlayStore.isSameSelectedNumbers(numbers)) {
+      selfPlayStore.clearSelectedNumbers()
+    } else {
+      selfPlayStore.clearSelectedNumbers()
+      selfPlayStore.addSelectedNumbers(numbers)
+    }
+  }
+}
+
 onBeforeMount(() => {
   selfPlayStore.updateTiandipengNavId('TIANLIANPENG')
   selfPlayStore.setCurrentPillarIndex(0)
@@ -61,7 +79,10 @@ onBeforeUnmount(selfPlayStore.resetNumberPickers)
 
     <div class="flex h-[640px]">
       <!-- 快選區 -->
-      <ExpressPickerLegacy :feature-flags-override="{ addBets: false }" />
+      <ExpressPicker
+        :feature-flags-override="{ addBets: false }"
+        @quick-select="handleQuickSelect"
+      />
 
       <!-- 選號區 -->
       <div class="flex flex-1 flex-col">
