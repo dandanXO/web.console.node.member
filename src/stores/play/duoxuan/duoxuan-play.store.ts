@@ -126,10 +126,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt
     if (oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt) return new BigNumber('0')
 
-    const changeBn = authStore.isOddsMode
-      ? getValidRateChangeBn(rewardRateOpt)
-      : getValidRateChangeBn(retainRateOpt)
-
+    const changeBn = getValidRateChangeBn(authStore.isOddsMode ? rewardRateOpt : retainRateOpt)
     return changeBn
   }
 

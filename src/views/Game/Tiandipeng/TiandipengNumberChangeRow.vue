@@ -5,6 +5,7 @@ import BigNumber from 'bignumber.js'
 import { useAuthStore, useTiandipengPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import type { TiandipengBetCountType, TiandipengPlayType } from '@/types'
+import { getValidRateChangeBn } from '@/utils/rate'
 
 interface Props {
   number: number
@@ -67,17 +68,6 @@ const retainRate = computed(() => {
   return baseBn.plus(changeBn).toString()
 })
 
-const change = computed(() => {
-  const v0 = authStore.isOddsMode
-    ? rewardRateOpt.value?.change0 ?? '0'
-    : retainRateOpt.value?.change0 ?? '0'
-  const v1 = authStore.isOddsMode
-    ? rewardRateOpt.value?.change1 ?? '0'
-    : retainRateOpt.value?.change1 ?? '0'
-
-  return new BigNumber(v0).plus(v1)
-})
-
 const isNumberEnabled = computed<boolean>(() => {
   // FIXME: 當前盤面類型 server 有缺 play 未來需要修正
   const play = props.play as TiandipengPlayType
@@ -87,9 +77,14 @@ const isNumberEnabled = computed<boolean>(() => {
 const changeClass = computed(() => {
   if (!noRateOpt.value) return 'text-wave-gray'
   if (!isNumberEnabled.value) return 'text-[#A9A9A9] line-through'
-  return change.value.isZero()
+
+  const changeBn = getValidRateChangeBn(
+    authStore.isOddsMode ? rewardRateOpt.value : retainRateOpt.value,
+  )
+
+  return changeBn.isZero()
     ? 'text-wave-blue'
-    : (authStore.isOddsMode ? change.value.isNegative() : change.value.isPositive())
+    : (authStore.isOddsMode ? changeBn.isNegative() : changeBn.isPositive())
       ? 'text-wave-red'
       : 'text-wave-green'
 })

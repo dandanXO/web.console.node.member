@@ -65,9 +65,9 @@ const rateDisplayClasses = computed(() => {
   )
     return ''
 
-  const changeBn = authStore.isOddsMode
-    ? getValidRateChangeBn(rewardRateObj.value)
-    : getValidRateChangeBn(retainRateObj.value)
+  const changeBn = getValidRateChangeBn(
+    authStore.isOddsMode ? rewardRateObj.value : retainRateObj.value,
+  )
 
   return changeBn.isZero()
     ? 'text-wave-blue'
