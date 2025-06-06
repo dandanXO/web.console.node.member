@@ -219,7 +219,7 @@ export const useBetStore = defineStore('bet', () => {
       }
 
       case 'TIANDIPENG': {
-        const pillarNumsList = Object.values(gameStore.pillarNumbersMap)
+        const pillarNumsList = Object.values(tiandipengPlayStore.pillarNumbersMap)
         // 天地碰至少要選兩柱
         if (pillarNumsList.length < 2) return
 
@@ -227,7 +227,7 @@ export const useBetStore = defineStore('bet', () => {
           gameId: gameStore.currentGameId,
           spanId: gameStore.currentSpanInfo!.id,
           amountBetsMap: tiandipengBetsMap.value,
-          pillarNumbersMap: gameStore.pillarNumbersMap,
+          pillarNumbersMap: tiandipengPlayStore.pillarNumbersMap,
           playType: tiandipengPlayStore.isTianZhupeng ? 'ZHUPENG' : 'LIANPENG',
         })
 

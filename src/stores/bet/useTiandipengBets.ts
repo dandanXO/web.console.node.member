@@ -2,19 +2,17 @@ import { computed, ref, watch } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import type { TiandipengBetCountType } from '@/types'
-import { useGameStore } from '@/stores/game/game.store'
 import { useTiandipengPlayStore } from '@/stores/play/tiandipeng/tiandipend-play.store'
 import { getLianpengCount, getTiandiZhupengCount, getZhupengCount } from '@/utils/peng'
 
 export const useTiandipengBets = () => {
-  const gameStore = useGameStore()
   const tiandipengPlayStore = useTiandipengPlayStore()
 
   const tiandipengBetsMap = ref(new Map<TiandipengBetCountType, number>())
 
   const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
     () => {
-      const pillarNumberCounts = Object.values(gameStore.pillarNumbersMap ?? {}).map(
+      const pillarNumberCounts = Object.values(tiandipengPlayStore.pillarNumbersMap ?? {}).map(
         (nums) => nums.length,
       )
 
