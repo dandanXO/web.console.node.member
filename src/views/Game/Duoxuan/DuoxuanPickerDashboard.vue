@@ -4,10 +4,10 @@ import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
 import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
-import { duoxuanBuzhongPlays } from '@/utils/constants'
+import { duoxuanBuzhongPlays, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions/'
-import ExpressPickerLegacy from '../ExpressPickerLegacy.vue'
+import ExpressPicker from '../ExpressPicker.vue'
 import DuoxuanNumberPickers from './DuoxuanNumberPickers.vue'
 
 const { t } = useI18n()
@@ -33,6 +33,25 @@ const duoxuanTabs = duoxuanBuzhongPlays.map((play, index) => ({
 const handleTabClick = (index: number) => {
   tabIndex.value = index
   selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
+}
+
+const handleQuickSelect = (arr: number[]) => {
+  if (selfPlayStore.isDuoxuanDuozu) {
+    selfPlayStore.addDuoxuanDuozuNumberSet(arr)
+
+    const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
+    if (arr.length === duozuSetNum) {
+      selfPlayStore.currentDuozuNumberSetIndex++
+      selfPlayStore.duozuSelectedSets.push([])
+    }
+  } else {
+    if (selfPlayStore.isSameSelectedNumbers(arr)) {
+      selfPlayStore.clearSelectedNumbers()
+    } else {
+      selfPlayStore.clearSelectedNumbers()
+      selfPlayStore.addSelectedNumbers(arr)
+    }
+  }
 }
 
 watch(
@@ -73,7 +92,8 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPickerLegacy
+      <ExpressPicker
+        @quick-select="handleQuickSelect"
         :feature-flags-override="{
           tensSelect: false,
           zodiacSelectHr: false,

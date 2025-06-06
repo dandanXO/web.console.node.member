@@ -24,9 +24,9 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     selectedNumbersSet,
     toggleSelectedNumber,
     clearSelectedNumbers,
-    // addSelectedNumbers,
+    addSelectedNumbers,
+    isSameSelectedNumbers,
     // hasSelectedNumbers,
-    // isSameSelectedNumbers,
   } = useSelectedNumbers()
 
   const duozuSelectedSets = ref<number[][]>([[]])
@@ -217,5 +217,8 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     sortedSelectedNumbers,
     selectedNumbersSet,
     toggleSelectedNumber,
+    isSameSelectedNumbers,
+    addSelectedNumbers,
+    clearSelectedNumbers,
   }
 })
