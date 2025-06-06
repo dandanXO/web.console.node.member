@@ -10,6 +10,7 @@ import {
 import { useAuthStore, usePlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { useSelectedNumbers, useSelectedSymbols } from '@/composables'
+import { getValidRateChangeBn } from '@/utils/rate'
 
 export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-play', () => {
   const zhengmaBallIndex = ref<string>('1')
@@ -144,19 +145,13 @@ export const useQuancheTemaZhengmaPlayStore = defineStore('quanche-tema-zhengma-
   }
 
   const getShuangmianChangeRate = (symbol: string): BigNumber => {
-    const rate = authStore.isOddsMode
+    const rateOpt = authStore.isOddsMode
       ? getShuangmianRewardRateObj(symbol)
       : getShuangmianRetainRateObj(symbol)
 
-    if (!rate) return new BigNumber(0)
+    if (!rateOpt) return new BigNumber(0)
 
-    const { change0, change1 } = rate
-
-    const changeBn0 = new BigNumber(change0)
-    const changeBn1 = new BigNumber(change1)
-    const changeBn = changeBn0.plus(changeBn1)
-
-    return changeBn
+    return getValidRateChangeBn(rateOpt)
   }
 
   const getShuangmianRate = (symbol: string) => {
