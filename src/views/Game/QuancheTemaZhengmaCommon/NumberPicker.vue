@@ -5,6 +5,7 @@ import BigNumber from 'bignumber.js'
 
 import { useAuthStore, useBetStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
+import { getValidRateChangeBn } from '@/utils/rate'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import ChipSelector from '../ChipSelector.vue'
@@ -64,17 +65,9 @@ const rateDisplayClasses = computed(() => {
   )
     return ''
 
-  const changeBn0 = new BigNumber(
-    authStore.isOddsMode
-      ? rewardRateObj.value?.change0 || '0'
-      : retainRateObj.value?.change0 || '0',
+  const changeBn = getValidRateChangeBn(
+    authStore.isOddsMode ? rewardRateObj.value : retainRateObj.value,
   )
-  const changeBn1 = new BigNumber(
-    authStore.isOddsMode
-      ? rewardRateObj.value?.change1 || '0'
-      : retainRateObj.value?.change1 || '0',
-  )
-  const changeBn = changeBn0.plus(changeBn1)
 
   return changeBn.isZero()
     ? 'text-wave-blue'

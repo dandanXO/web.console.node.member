@@ -13,6 +13,7 @@ import { usePlayStore, useAuthStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { useSelectedSymbols } from '@/composables'
+import { getValidRateChangeBn } from '@/utils/rate'
 
 export const useQiusePlayStore = defineStore('qiuse-play', () => {
   const ballIndex = ref(0)
@@ -121,9 +122,10 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     const changeBn0 = new BigNumber(change0 || '0')
     const changeBn1 = new BigNumber(change1 || '0')
     const changeBn = changeBn0.plus(changeBn1)
+    const validChangeBn = getValidRateChangeBn(rateObject)
 
     return {
-      changeBn,
+      changeBn: validChangeBn, // for rate color
       odds: toFixedWithoutTrailingZero(new BigNumber(base).plus(changeBn).toString(), 2),
     }
   }

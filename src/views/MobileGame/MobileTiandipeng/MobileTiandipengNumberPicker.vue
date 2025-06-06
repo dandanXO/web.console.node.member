@@ -4,6 +4,7 @@ import BigNumber from 'bignumber.js'
 
 import { useAuthStore, useTiandipengPlayStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { getValidRateChangeBn } from '@/utils/rate'
 import type {
   TiandipengBetCountType,
   PlayControlRewardOption,
@@ -135,23 +136,17 @@ const noRateOpt = computed(() => {
   return !!rewardRateOpt.value || !!retainRateOpt.value
 })
 
-const change = computed(() => {
-  const v0 = authStore.isOddsMode
-    ? rewardRateOpt.value?.change0 ?? '0'
-    : retainRateOpt.value?.change0 ?? '0'
-  const v1 = authStore.isOddsMode
-    ? rewardRateOpt.value?.change1 ?? '0'
-    : retainRateOpt.value?.change1 ?? '0'
-  return new BigNumber(v0).plus(v1)
-})
-
 const changeClass = computed(() => {
   if (isDisabled.value) return '!bg-txt-attention-disable'
   if (!noRateOpt.value) return 'text-wave-gray'
 
-  return change.value.isZero()
+  const changeBn = getValidRateChangeBn(
+    authStore.isOddsMode ? rewardRateOpt.value : retainRateOpt.value,
+  )
+
+  return changeBn.isZero()
     ? 'text-wave-blue'
-    : (authStore.isOddsMode ? change.value.isNegative() : change.value.isPositive())
+    : (authStore.isOddsMode ? changeBn.isNegative() : changeBn.isPositive())
       ? 'text-wave-red'
       : 'text-wave-green'
 })

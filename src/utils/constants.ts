@@ -350,3 +350,5 @@ export const DEFAULT_GAME_RESULT = {
   SHENGXIAO_SPECIAL: [],
   TOTAL: '',
 }
+
+export const TOLERANCE_CHANGE = 0.01

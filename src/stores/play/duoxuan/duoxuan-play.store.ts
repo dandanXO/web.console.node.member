@@ -11,6 +11,7 @@ import {
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
+import { getValidRateChangeBn } from '@/utils/rate'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const authStore = useAuthStore()
@@ -125,9 +126,8 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     const costGameAndNoRetainRateOpt = !authStore.isOddsMode && !retainRateOpt
     if (oddsGameAndNoRewardRateOpt || costGameAndNoRetainRateOpt) return new BigNumber('0')
 
-    return new BigNumber(
-      authStore.isOddsMode ? rewardRateOpt?.change0 || '0' : retainRateOpt?.change0 || '0',
-    )
+    const changeBn = getValidRateChangeBn(authStore.isOddsMode ? rewardRateOpt : retainRateOpt)
+    return changeBn
   }
 
   const getNumberDisplayRate = (paddedNumber: string) => {
