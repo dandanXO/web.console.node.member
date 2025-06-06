@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useGameStore, useAuthStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
+import { useAuthStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import ChipSelector from '../ChipSelector.vue'
 
 const selfPlayStore = useDuoxuanPlayStore()
-const gameStore = useGameStore()
 const authStore = useAuthStore()
 const betStore = useBetStore()
 
@@ -22,7 +21,7 @@ const betAmount = computed(() => {
 
 const isDisabled = computed(() => {
   if (selfPlayStore.isDuoxuanFuxuan) {
-    return gameStore.selectedNumbersSet.size < DUOXUAN_MIN_NUMS[selfPlayStore.currentDuoxuanId]
+    return selfPlayStore.selectedNumbersSet.size < DUOXUAN_MIN_NUMS[selfPlayStore.currentDuoxuanId]
   }
 
   if (selfPlayStore.isDuoxuanDuozu) {

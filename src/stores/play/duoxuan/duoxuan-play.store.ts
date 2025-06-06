@@ -2,7 +2,7 @@ import { computed, readonly, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import BigNumber from 'bignumber.js'
 
-import { usePlayStore, useAuthStore, useGameStore, useBetStore } from '@/stores'
+import { usePlayStore, useAuthStore, useBetStore } from '@/stores'
 import {
   type DuoxuanPlayType,
   type DuoxuanStepPlayData,
@@ -12,12 +12,22 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { DUOXUAN_MIN_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { getLianpengCount } from '@/utils/peng'
 import { getValidRateChangeBn } from '@/utils/rate'
+import { useSelectedNumbers } from '@/composables'
 
 export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   const authStore = useAuthStore()
-  const gameStore = useGameStore()
   const playStore = usePlayStore()
   const betStore = useBetStore()
+
+  const {
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
+    clearSelectedNumbers,
+    // addSelectedNumbers,
+    // hasSelectedNumbers,
+    // isSameSelectedNumbers,
+  } = useSelectedNumbers()
 
   const duozuSelectedSets = ref<number[][]>([[]])
   const currentDuozuNumberSetIndex = ref(0)
@@ -95,7 +105,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   })
 
   const duoxuanBetCount = computed(() => {
-    const total = gameStore.selectedNumbersSet.size
+    const total = selectedNumbersSet.value.size
     const selection = DUOXUAN_MIN_NUMS[currentDuoxuanId.value]
     return getLianpengCount(total, selection)
   })
@@ -158,12 +168,11 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     resetNumberPickers()
   }
 
-  const resetNumberPickers = ({ isMobile = false } = {}) => {
+  const resetNumberPickers = () => {
     /* 重置複選 */
-    gameStore.clearSelectedNumbers()
-    gameStore.clearAllPillarsNumbers()
-    isMobile ? gameStore.resetCurrentPillarIndex() : gameStore.setCurrentPillarIndex(0)
+    clearSelectedNumbers()
     betStore.clearDuoxuanBetsMap()
+
     /* 重置多組 */
     duozuSelectedSets.value = [[]]
     currentDuozuNumberSetIndex.value = 0
@@ -177,7 +186,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
   )
 
   watch(
-    () => gameStore.selectedNumbersSet?.size,
+    () => selectedNumbersSet.value.size,
     (size) => {
       if (size < DUOXUAN_MIN_NUMS[currentDuoxuanId.value]) {
         betStore.duoxuanBetsMap.clear()
@@ -205,5 +214,8 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
     getCurrentDuozuNumberSet,
     addDuoxuanDuozuNumberSet,
     displayingDuozuSets,
+    sortedSelectedNumbers,
+    selectedNumbersSet,
+    toggleSelectedNumber,
   }
 })

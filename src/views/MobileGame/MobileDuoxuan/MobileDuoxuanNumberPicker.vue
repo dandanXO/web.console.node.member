@@ -26,7 +26,7 @@ const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isDuoxuanDuozu) {
     return selfPlayStore.getCurrentDuozuNumberSet().includes(props.number)
   } else {
-    return gameStore.selectedNumbersSet.has(props.number)
+    return selfPlayStore.selectedNumbersSet.has(props.number)
   }
 })
 
@@ -81,11 +81,11 @@ const rateClass = computed(() => {
 
 const handleToggleFuxuanNumber = (number: number) => {
   const maxPeng = DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
-  const reachLimit = gameStore.selectedNumbersSet.size >= maxPeng
-  const hasNumber = gameStore.selectedNumbersSet.has(number)
+  const reachLimit = selfPlayStore.selectedNumbersSet.size >= maxPeng
+  const hasNumber = selfPlayStore.selectedNumbersSet.has(number)
   if (reachLimit && !hasNumber) return
 
-  gameStore.toggleSelectedNumber(number)
+  selfPlayStore.toggleSelectedNumber(number)
 }
 
 const handleToggleDuozuNumber = (number: number) => {

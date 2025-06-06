@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { ref, onMounted } from 'vue'
 
 import { useIsComponentActive, useFallbackToast } from '@/composables'
-import { useGameStore, useSocketStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
+import { useSocketStore, useDuoxuanPlayStore, useBetStore } from '@/stores'
 import { type DuoxuanBetReqMsg, type DuoxuanBetRspData, ErrorCode } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { DUOXUAN_MAX_NUMS } from '@/utils/constants'
@@ -21,7 +21,6 @@ const { t } = useI18n()
 const { isComponentActive } = useIsComponentActive()
 const { showErrorToast } = useFallbackToast()
 
-const gameStore = useGameStore()
 const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useDuoxuanPlayStore()
@@ -101,9 +100,9 @@ onMounted(() => {
       </div>
 
       <div class="flex flex-wrap px-[10px] py-[5px]">
-        <div v-for="(number, index) in gameStore.sortedSelectedNumbers" :key="number">
+        <div v-for="(number, index) in selfPlayStore.sortedSelectedNumbers" :key="number">
           <span class="font-bold">{{ padLeadingZero(number, 2) }}</span>
-          <span v-if="index < gameStore.selectedNumbersSet.size - 1" class="mr-1">,</span>
+          <span v-if="index < selfPlayStore.selectedNumbersSet.size - 1" class="mr-1">,</span>
         </div>
       </div>
     </div>
@@ -114,7 +113,9 @@ onMounted(() => {
       <div>
         <span class="font-bold">{{ $t('duoxuanBetDashboard.ballCount') }}</span>
         <span class="mx-1 text-txt-base">|</span>
-        <span class="mr-1 font-bold text-[#83B4FF]">{{ gameStore.selectedNumbersSet.size }}</span>
+        <span class="mr-1 font-bold text-[#83B4FF]">{{
+          selfPlayStore.selectedNumbersSet.size
+        }}</span>
         <span class="font-bold">{{ $t('duoxuanBetDashboard.ball') }}</span>
       </div>
 

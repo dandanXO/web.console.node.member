@@ -183,8 +183,8 @@ onMounted(() => {
   </div>
 
   <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!gameStore.selectedNumbersSet.size"
-    :number-count="gameStore.selectedNumbersSet.size"
+    :open="betBottomSheetOpen && !!selfPlayStore.selectedNumbersSet.size"
+    :number-count="selfPlayStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
     @clear="gameStore.resetNumberPickers()"
   >
@@ -216,12 +216,12 @@ onMounted(() => {
     <template #bet-number-list>
       <div class="flex flex-wrap items-center justify-center bg-[#494949] p-2">
         <div
-          v-for="(number, index) in gameStore.sortedSelectedNumbers"
+          v-for="(number, index) in selfPlayStore.sortedSelectedNumbers"
           :key="number"
           class="font-arial text-[16px] font-bold text-[#FFEC87]"
         >
           <span>{{ padLeadingZero(number, 2) }}</span>
-          <span v-if="index < gameStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
+          <span v-if="index < selfPlayStore.sortedSelectedNumbers.length - 1" class="mr-1">,</span>
         </div>
       </div>
     </template>

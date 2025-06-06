@@ -255,7 +255,7 @@ export const useBetStore = defineStore('bet', () => {
               gameId: gameStore.currentGameId,
               spanId: gameStore.currentSpanInfo!.id,
               amountBetsMap: duoxuanBetsMap.value,
-              numbers: gameStore.sortedSelectedNumbers,
+              numbers: duoxuanPlayStore.sortedSelectedNumbers,
             })
 
         orders.push(...duoxuanOrders)
