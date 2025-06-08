@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import { useToast } from 'vue-toastification'
 import { computed, type StyleValue } from 'vue'
 
 import { useGameStore, useXingpengPlayStore } from '@/stores'
@@ -8,6 +10,8 @@ import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
 const DEFAULT_COLS_COUNT = 5
 
+const { t } = useI18n()
+const toast = useToast()
 const gameStore = useGameStore()
 const selfPlayStore = useXingpengPlayStore()
 
@@ -15,6 +19,15 @@ const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
   return { gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))` }
 })
+
+const setCurrentPillarIndex = (index: number) => {
+  const emptyIndex = selfPlayStore.findEmptyPillarInRange(index)
+  if (emptyIndex > -1) {
+    toast.error(t('pillarPicker.reselectPillar', { pillar: t(`number.${emptyIndex + 1}`) }))
+    return
+  }
+  selfPlayStore.setCurrentPillarIndex(index)
+}
 </script>
 <template>
   <!-- 先選好柱 -->
@@ -28,7 +41,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
       :key="n"
       clearable
       :index="n - 1"
-      @click="selfPlayStore.setCurrentPillarIndex(n - 1)"
+      @click="setCurrentPillarIndex(n - 1)"
     />
   </div>
 

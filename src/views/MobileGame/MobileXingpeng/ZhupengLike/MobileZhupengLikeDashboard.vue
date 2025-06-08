@@ -123,7 +123,7 @@ const openBetBottomModal = () => {
   if (!selfPlayStore.isPillarsContinuous) {
     const index = selfPlayStore.getFirstEmptyPillarIndex(MIN_ZHU_PILLAR_COUNT)
     if (index < 0) return
-    toast.error(t('shuangmianDashboard.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
+    toast.error(t('pillarPicker.reselectPillar', { pillar: t(`number.${index + 1}`) }), {
       closeButton: h('img', { src: toastCloseIcon }),
     })
     return
