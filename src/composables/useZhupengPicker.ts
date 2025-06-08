@@ -66,7 +66,7 @@ export const useZhupengPicker = () => {
 
   const setCurrentPillarIndex = (pillarIndex: number) => {
     // 若前面有球柱為空則無法切換
-    if (findEmptyPillarInRange(pillarIndex) > 0) return
+    if (findEmptyPillarInRange(pillarIndex) > -1) return
     currentPillarIndex.value = pillarIndex
   }
 

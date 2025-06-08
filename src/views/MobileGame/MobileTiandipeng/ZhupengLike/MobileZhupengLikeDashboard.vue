@@ -119,9 +119,9 @@ const handleBetNumpadUpdate = (value: string) => {
 
 const openBetBottomModal = () => {
   if (!selfPlayStore.isPillarsContinuous) {
-    const index = selfPlayStore.getFirstEmptyPillarIndex(MIN_TIAN_ZHU_PILLAR_COUNT)
-    if (index < 0) return
-    toast.error(t('pillarPicker.reselectPillar', { pillar: t(`number.${index + 1}`) }))
+    const emptyIndex = selfPlayStore.getFirstEmptyPillarIndex(MIN_TIAN_ZHU_PILLAR_COUNT)
+    if (emptyIndex === 0) toast.error(t('pillarPicker.reselectTemaPillar'))
+    else toast.error(t('pillarPicker.reselectPillar', { pillar: t(`number.${emptyIndex + 1}`) }))
     return
   }
 

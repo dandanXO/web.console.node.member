@@ -441,6 +441,7 @@
     "selectZhuAndThenNumbers": "先選柱再選號碼"
   },
   "pillarPicker": {
+    "reselectTemaPillar": "特碼柱沒選號，請重新選定！",
     "reselectPillar": "第{pillar}柱沒選號，請重新選定！"
   },
   "xingpengPillarPicker": {
