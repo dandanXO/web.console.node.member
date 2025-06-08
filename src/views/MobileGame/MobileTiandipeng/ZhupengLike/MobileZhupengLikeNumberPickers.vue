@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, type StyleValue } from 'vue'
+import { computed, nextTick, onBeforeMount, type StyleValue } from 'vue'
 
 import type { TiandipengBetCountType } from '@/types'
 import { useGameStore, useTiandipengPlayStore } from '@/stores'
-import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
+import { MOBILE_MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import MobileTiandipengPillarPicker from '../MobileTiandipengPillarPicker.vue'
 import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
 
@@ -16,6 +16,20 @@ const gameStore = useGameStore()
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
   return { gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))` }
+})
+
+const handleAddPillar = async () => {
+  selfPlayStore.pillarCount++
+  await nextTick()
+  const outerContainerEl = document.getElementById('mobileGameViewContainer')
+  outerContainerEl?.scrollTo({
+    top: outerContainerEl?.scrollHeight,
+    behavior: 'smooth',
+  })
+}
+
+onBeforeMount(() => {
+  selfPlayStore.pillarCount = MOBILE_MIN_TIAN_ZHU_PILLAR_COUNT
 })
 </script>
 <template>
@@ -55,13 +69,19 @@ const gridCellsStyle = computed<StyleValue>(() => {
     />
 
     <MobileTiandipengPillarPicker
-      v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
+      v-for="n in selfPlayStore.pillarCount"
       :key="n"
       clearable
       :index="n"
       :title="String(n)"
       @click="selfPlayStore.setCurrentPillarIndex(n)"
     />
+
+    <div class="mt-1 flex items-center justify-center">
+      <div class="rounded-full bg-[#686767] p-1" @click="handleAddPillar">
+        <img class="block h-4 w-4" src="@/assets/images/mobile/pillar-add-numbers.svg" alt="add" />
+      </div>
+    </div>
   </div>
 
   <!-- 再選球 -->

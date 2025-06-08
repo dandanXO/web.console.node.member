@@ -37,6 +37,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   } = useSelectedNumbers()
 
   const {
+    pillarCount,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -142,6 +143,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     addSelectedNumbers,
     isSameSelectedNumbers,
     hasCurrentPillar,
+    pillarCount,
     currentPillarIndex,
     numberPillarMap,
     togglePillarNumber,

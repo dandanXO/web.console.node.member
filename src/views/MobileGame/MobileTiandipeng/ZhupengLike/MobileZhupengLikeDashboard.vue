@@ -17,7 +17,7 @@ import {
   useSocketStore,
   useTiandipengPlayStore,
 } from '@/stores'
-import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_TIAN_ZHU_PILLAR_COUNT, MOBILE_MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -195,6 +195,7 @@ const bindEvents = () => {
         cancelBetConfirmModal()
         toggleBetBottomModal(false)
         selfPlayStore.resetNumberPickers({ isMobile: true })
+        selfPlayStore.pillarCount = MOBILE_MIN_ZHU_PILLAR_COUNT
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -222,7 +223,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div :class="pickerWrapperClass" class="pb-24">
+  <div :class="pickerWrapperClass">
     <MobileZhupengLikeNumberPickers :active-odds="activeOdds" />
   </div>
 
@@ -289,15 +290,17 @@ onMounted(() => {
       </div>
       <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
         <MobileTiandipengPillarNumberList
-          v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
+          :index="0"
+          :title="$t('tiandipengPillarPicker.tema')"
+          :numbers="selfPlayStore.getPillarNumbers(0)"
+        />
+
+        <MobileTiandipengPillarNumberList
+          v-for="n in selfPlayStore.pillarCount"
           :key="n"
-          :index="n - 1"
-          :title="
-            n === 1
-              ? $t('tiandipengPillarPicker.tema')
-              : `${$t('tiandipengPillarPicker.zhu')}${n - 1}`
-          "
-          :numbers="selfPlayStore.getPillarNumbers(n - 1)"
+          :index="n"
+          :title="`${$t('tiandipengPillarPicker.zhu')}${n}`"
+          :numbers="selfPlayStore.getPillarNumbers(n)"
         />
       </div>
     </template>
