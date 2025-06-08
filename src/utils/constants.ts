@@ -31,9 +31,9 @@ export const MIN_ZHU_PILLAR_COUNT = 9
 
 export const MOBILE_MIN_ZHU_PILLAR_COUNT = 8
 
-export const MIN_TIAN_ZHU_PILLAR_COUNT = 8
+export const MIN_TIAN_ZHU_PILLAR_COUNT = 8 // 不包含特碼柱
 
-export const MOBILE_MIN_TIAN_ZHU_PILLAR_COUNT = 7
+export const MOBILE_MIN_TIAN_ZHU_PILLAR_COUNT = 8 // 不包含特碼柱
 
 export const DUOXUANBUZHONG_DUOZU_PILLAR_COUNT = 8
 
