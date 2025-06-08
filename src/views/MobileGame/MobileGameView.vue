@@ -23,7 +23,7 @@ const { isSpanOpened, currentSpanInfo } = storeToRefs(gameStore)
     <MobileGameStatus />
     <MobileSpanResultsSwitcher />
 
-    <div class="w-full flex-1 overflow-y-auto">
+    <div class="w-full flex-1 overflow-y-auto" id="mobileGameViewContainer">
       <template v-if="currentSpanInfo && !isSpanOpened">
         <MobileClosedGameMessage />
       </template>

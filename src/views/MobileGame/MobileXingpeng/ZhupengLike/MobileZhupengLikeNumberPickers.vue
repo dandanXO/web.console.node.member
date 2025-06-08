@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, type StyleValue } from 'vue'
+import { computed, nextTick, onBeforeMount, type StyleValue } from 'vue'
 
 import { useGameStore, useXingpengPlayStore } from '@/stores'
-import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
+import { MOBILE_MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
@@ -15,6 +15,20 @@ const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
   return { gridTemplateRows: `repeat(${rowsCount},minmax(0,1fr))` }
 })
+
+const handleAddPillar = async () => {
+  selfPlayStore.pillarCount++
+  await nextTick()
+  const outerContainerEl = document.getElementById('mobileGameViewContainer')
+  outerContainerEl?.scrollTo({
+    top: outerContainerEl?.scrollHeight,
+    behavior: 'smooth',
+  })
+}
+
+onBeforeMount(() => {
+  selfPlayStore.pillarCount = MOBILE_MIN_ZHU_PILLAR_COUNT
+})
 </script>
 <template>
   <!-- 先選好柱 -->
@@ -24,12 +38,18 @@ const gridCellsStyle = computed<StyleValue>(() => {
     class="flex flex-col gap-4 p-2.5"
   >
     <MobileXingpengPillarPicker
-      v-for="n in MIN_ZHU_PILLAR_COUNT"
+      v-for="n in selfPlayStore.pillarCount"
       :key="n"
       clearable
       :index="n - 1"
       @click="selfPlayStore.setCurrentPillarIndex(n - 1)"
     />
+
+    <div class="mt-1 flex items-center justify-center">
+      <div class="rounded-full bg-[#686767] p-1" @click="handleAddPillar">
+        <img class="block h-4 w-4" src="@/assets/images/mobile/pillar-add-numbers.svg" alt="add" />
+      </div>
+    </div>
   </div>
 
   <div

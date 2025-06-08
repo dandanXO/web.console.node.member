@@ -3,7 +3,6 @@ import { ref, toRef } from 'vue'
 
 import { getErrorMessageKey } from '@/utils/error'
 import { useXingpengBetResult } from '@/composables'
-import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { useBetStore, useXingpengPlayStore } from '@/stores'
 import { BetResultOrderStatus, type XingpengBetReqMsg, type XingpengBetRspData } from '@/types'
 
@@ -79,10 +78,10 @@ defineExpose({ showModal, addRspData, close })
 
         <div v-if="selfPlayStore.isZhupeng" class="bg-[#383838] p-2">
           <MobileXingpengPillarNumberList
-            v-for="n in MIN_ZHU_PILLAR_COUNT"
-            :key="n"
-            :index="n - 1"
-            :numbers="sets[n - 1]?.map(Number)"
+            v-for="(set, index) in sets"
+            :key="index"
+            :index="index"
+            :numbers="set?.map(Number)"
           />
         </div>
         <div v-else-if="selfPlayStore.isShuangxingLianzhupeng" class="bg-[#383838] p-2">

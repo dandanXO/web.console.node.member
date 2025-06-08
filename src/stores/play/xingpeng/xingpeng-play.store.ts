@@ -41,6 +41,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   } = useSelectedNumbers()
 
   const {
+    pillarCount,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
@@ -155,6 +156,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
     addSelectedNumbers,
     isSameSelectedNumbers,
     hasCurrentPillar,
+    pillarCount,
     currentPillarIndex,
     numberPillarMap,
     togglePillarNumber,

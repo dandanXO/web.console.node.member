@@ -1,6 +1,8 @@
 import { computed, ref } from 'vue'
 
 export const useZhupengPicker = () => {
+  const pillarCount = ref(0)
+
   const currentPillarIndex = ref<number>()
 
   const hasCurrentPillar = computed(() => currentPillarIndex.value !== undefined)
@@ -108,6 +110,7 @@ export const useZhupengPicker = () => {
   }
 
   return {
+    pillarCount,
     currentPillarIndex,
     hasCurrentPillar,
     numberPillarMap,
