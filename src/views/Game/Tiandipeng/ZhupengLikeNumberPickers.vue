@@ -63,10 +63,8 @@ const handleAddPillar = async () => {
         <div class="flex flex-col">
           <!-- headers -->
           <div
-            class="flex h-[30px] items-center bg-[#7E7E7E] p-[15px] font-noto-sans-tc text-white"
+            class="flex h-[30px] items-center justify-center bg-[#7E7E7E] p-[15px] font-noto-sans-tc text-white"
           >
-            <span class="text-sm font-bold">{{ title }}</span>
-            <div class="flex-1"></div>
             <span class="text-xs">{{ $t('tiandipengNumberPickers.selectZhuAndThenNumbers') }}</span>
           </div>
 
