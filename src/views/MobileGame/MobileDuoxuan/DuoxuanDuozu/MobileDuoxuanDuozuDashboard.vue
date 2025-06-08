@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 import {
   ErrorCode,
@@ -21,7 +21,6 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
-import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileDuoxuanNumberPickers from '../MobileDuoxuanNumberPickers.vue'
@@ -107,9 +106,7 @@ const toggleBetBottomModal = (v: boolean) => {
 }
 
 const toastSuccess = () => {
-  toast.success(t('shuangmianDashboard.betSuccess'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
+  toast.success(t('shuangmianDashboard.betSuccess'))
 }
 
 const confirmBetResultModal = () => {
@@ -135,12 +132,7 @@ const bindEvents = () => {
       if (isSuccess || isBetError) {
         betResultModalRef.value?.addRspData(data)
       } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-          options: {
-            closeButton: h('img', { src: toastCloseIcon }),
-          },
-        })
+        showErrorToast({ code: data.msg.code || data.err })
       }
     } else {
       // 正式單
@@ -150,12 +142,7 @@ const bindEvents = () => {
         toggleBetBottomModal(false)
         selfPlayStore.resetNumberPickers()
       } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-          options: {
-            closeButton: h('img', { src: toastCloseIcon }),
-          },
-        })
+        showErrorToast({ code: data.msg.code || data.err })
       }
       showConfirmLoading.value = false
     }
