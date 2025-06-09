@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import VueCountdown from '@chenfengyuan/vue-countdown'
+import BigNumber from 'bignumber.js'
 
 import { useGameStore, useAuthStore } from '@/stores'
 import { SpanStatus } from '@/types'
@@ -16,7 +17,9 @@ const isDetailOpen = ref(false)
 
 const userBalance = computed(() => {
   // TODO: 未來新增用戶多組 wallets 時, 判別要取哪個 wallet 的邏輯
-  return authStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0
+  return new BigNumber(
+    authStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0,
+  ).toFixed(0)
 })
 
 const closedAt = computed(() => {
