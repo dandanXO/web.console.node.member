@@ -146,7 +146,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
             betType: QiuseTypes.single,
             pickType: props.pickType,
             serial: props.tabIndex.toString(),
-          }) && 'bg-gray-300', // TODO: 設計稿目前沒有 disabled 的狀態
+          }) && 'bg-[#AAAAAA]',
         ]"
       >
         <span
