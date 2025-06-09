@@ -279,7 +279,7 @@ watch(zhengmaNavId, (newVal) => {
       {{
         zhengmaNavId !== ZhengmaNavId.shuangmian
           ? $t(`zhengmaNav.nthBall`, { number: selfPlayStore.zhengmaBallIndex })
-          : $t(`zhengmaNav.${zhengmaNavId}`)
+          : `${$t(`zhengmaNav.${zhengmaNavId}`)} ${$t(`zhengmaNav.nthBall`, { number: selfPlayStore.zhengmaBallIndex })}`
       }}
     </template>
 
