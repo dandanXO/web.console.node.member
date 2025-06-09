@@ -30,13 +30,6 @@ const headerTitle = computed(() => {
     <div class="flex-1 rounded-br-[20px] bg-white">
       <!-- 選號器組件 -->
       <div class="flex flex-col">
-        <!-- headers -->
-        <div class="flex h-[30px] items-center bg-[#7E7E7E] p-[15px] font-noto-sans-tc text-white">
-          <span class="text-sm font-bold">{{ headerTitle }}</span>
-          <div class="flex-1"></div>
-          <span class="text-xs">{{ $t('xingpengNumberPickers.pleaseSelectNumbers') }}</span>
-        </div>
-
         <!-- grid cells -->
         <div
           class="grid grid-flow-col border-l-[1px] border-t-[1px] border-[#ECECEC] bg-white"
