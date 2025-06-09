@@ -211,6 +211,16 @@ export const temaZhengmaShuangmianPickerItems: MobileShuangmianBetItem[] = [
     symbol: 'E',
     color: 'blue',
   },
+  {
+    label: 'tailBig',
+    symbol: 'DT_L',
+    color: 'red',
+  },
+  {
+    label: 'tailSmall',
+    symbol: 'DT_S',
+    color: 'blue',
+  },
 ]
 
 export const MAX_RECONNECT_ATTEMPTS = 2
