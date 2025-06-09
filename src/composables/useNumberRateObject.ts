@@ -1,38 +1,19 @@
 import BigNumber from 'bignumber.js'
 import { computed, type Ref } from 'vue'
 
-import { useAuthStore, useQuancheTemaZhengmaPlayStore, useXingpengPlayStore } from '@/stores'
-import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
-import type { XingpengPlayType } from '@/types'
+import { useAuthStore } from '@/stores'
+import type { PlayControlRewardOption } from '@/types'
 import { getValidRateChangeBn } from '@/utils/rate'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
-export const useNumberRateObject = (number: Ref<number>, activeXingpengOdds?: Ref<string>) => {
-  const selfPlayStore = useQuancheTemaZhengmaPlayStore()
-  const { getXingpengNumberRewardOptionMap, getXingpengNumberRetainOptionMap } =
-    useXingpengPlayStore()
+export const useNumberRateObject = ({
+  rewardRateObj,
+  retainRateObj,
+}: {
+  rewardRateObj: Ref<PlayControlRewardOption | undefined>
+  retainRateObj: Ref<PlayControlRewardOption | undefined>
+}) => {
   const authStore = useAuthStore()
-
-  const paddedNumber = computed(() => padLeadingZero(number.value, 2))
-
-  const rewardRateObj = computed(() => {
-    if (activeXingpengOdds) {
-      const playType = activeXingpengOdds.value as XingpengPlayType
-      const rewardRateMap = getXingpengNumberRewardOptionMap(paddedNumber.value)
-      return rewardRateMap[playType]
-    }
-
-    return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
-  })
-
-  const retainRateObj = computed(() => {
-    if (activeXingpengOdds) {
-      const playType = activeXingpengOdds.value as XingpengPlayType
-      const retainRateMap = getXingpengNumberRetainOptionMap(paddedNumber.value)
-      return retainRateMap[playType]
-    }
-
-    return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
-  })
 
   const rewardRate = computed<string>(() => {
     if (!rewardRateObj.value) return ''
@@ -101,7 +82,6 @@ export const useNumberRateObject = (number: Ref<number>, activeXingpengOdds?: Re
   })
 
   return {
-    paddedNumber,
     rewardRate,
     retainRate,
     rate,

@@ -5,6 +5,8 @@ import { useXingpengPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
+import { padLeadingZero } from '@/utils/numbers'
+import type { XingpengPlayType } from '@/types'
 
 interface Props {
   number: number
@@ -15,10 +17,19 @@ const props = defineProps<Props>()
 
 const selfPlayStore = useXingpengPlayStore()
 
-const { paddedNumber, rate } = useNumberRateObject(
-  computed(() => props.number),
-  computed(() => props.activeOdds),
-)
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+const rewardRateObj = computed(() => {
+  const rewardRateMap = selfPlayStore.getXingpengNumberRewardOptionMap(paddedNumber.value)
+  return rewardRateMap[props.activeOdds as XingpengPlayType]
+})
+
+const retainRateObj = computed(() => {
+  const retainRateMap = selfPlayStore.getXingpengNumberRetainOptionMap(paddedNumber.value)
+  return retainRateMap[props.activeOdds as XingpengPlayType]
+})
+
+const { rate } = useNumberRateObject({ rewardRateObj, retainRateObj })
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {

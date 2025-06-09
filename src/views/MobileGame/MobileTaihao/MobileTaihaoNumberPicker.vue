@@ -3,8 +3,9 @@ import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import { useAuthStore, useTaihaoPlayStore } from '@/stores'
-import { useNumberRateObject } from '@/composables'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+// TODO: 可以改用 MobileNumberPicker 搭配這個 composable
+// import { useNumberRateObject } from '@/composables'
+import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   number: number
@@ -12,7 +13,13 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const { paddedNumber } = useNumberRateObject(computed(() => props.number))
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+// const { rate } = useNumberRateObject({
+//   rewardRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate),
+//   retainRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate),
+// })
+
 const selfPlayStore = useTaihaoPlayStore()
 const authStore = useAuthStore()
 
