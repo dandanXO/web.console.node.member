@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
-import { computed, h, onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 import {
   ErrorCode,
@@ -23,7 +23,6 @@ import { isErrorCodeWithinSeries } from '@/utils/error'
 import { getQiuseFullBetType } from '@/utils/play'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
-import toastCloseIcon from '@/assets/images/toast-close-icon.svg'
 import MobileQiuseNavbar from './MobileQiuseNavbar.vue'
 import MobileQiusePickers from './MobileQiusePickers.vue'
 import MobileQiuseBetInput from './MobileQiuseBetInput.vue'
@@ -121,9 +120,7 @@ const toggleBetBottomModal = (v: boolean) => {
 }
 
 const toastSuccess = () => {
-  toast.success(t('shuangmianDashboard.betSuccess'), {
-    closeButton: h('img', { src: toastCloseIcon }),
-  })
+  toast.success(t('shuangmianDashboard.betSuccess'))
 }
 
 const showBetConfirmModal = () => {
@@ -175,12 +172,7 @@ const bindEvents = () => {
       } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
         showBetErrorModal()
       } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-          options: {
-            closeButton: h('img', { src: toastCloseIcon }),
-          },
-        })
+        showErrorToast({ code: data.msg.code || data.err })
       }
     } else {
       // 正式單
@@ -189,12 +181,7 @@ const bindEvents = () => {
         toggleBetBottomModal(false)
         closeConfirmModal()
       } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-          options: {
-            closeButton: h('img', { src: toastCloseIcon }),
-          },
-        })
+        showErrorToast({ code: data.msg.code || data.err })
       }
     }
   })
