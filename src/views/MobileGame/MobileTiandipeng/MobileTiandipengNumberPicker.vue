@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import { useAuthStore, useTiandipengPlayStore } from '@/stores'
-import { toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { getValidRateChangeBn } from '@/utils/rate'
 import type {
   TiandipengBetCountType,
@@ -11,7 +11,7 @@ import type {
   PlayControlRetainOption,
 } from '@/types'
 import { qiuseSets } from '@/utils/constants'
-import { useNumberRateObject } from '@/composables'
+// import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
@@ -24,8 +24,9 @@ const props = defineProps<Props>()
 const selfPlayStore = useTiandipengPlayStore()
 const authStore = useAuthStore()
 
-// TODO: 根據狀態二三四五星之一賠率顯示
-const { paddedNumber } = useNumberRateObject(computed(() => props.number))
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+// const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const currentPillarType = computed(() =>
   selfPlayStore.currentPillarIndex === 0 ? 'special' : 'general',

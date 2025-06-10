@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
+import { padLeadingZero } from '@/utils/numbers'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
@@ -14,7 +15,12 @@ const props = defineProps<Props>()
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 
-const { paddedNumber, rate, rateTextColor } = useNumberRateObject(computed(() => props.number))
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+const { rate, rateTextColor } = useNumberRateObject({
+  rewardRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate),
+  retainRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate),
+})
 
 const isSelected = computed<boolean>(() => selfPlayStore.selectedNumbersSet.has(props.number))
 

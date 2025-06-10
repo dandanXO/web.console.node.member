@@ -172,7 +172,7 @@ onMounted(() => {
 
 <template>
   <div class="pb-24">
-    <MobileLianpengNumberPickers />
+    <MobileLianpengNumberPickers :active-odds="activeOdds" />
   </div>
 
   <MobileBetBottomSheet

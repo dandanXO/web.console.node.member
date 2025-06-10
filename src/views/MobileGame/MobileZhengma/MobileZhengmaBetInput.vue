@@ -1,16 +1,23 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useBetStore } from '@/stores'
+import { useBetStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { useNumberRateObject } from '@/composables'
+import { padLeadingZero } from '@/utils/numbers'
 
 const props = defineProps<{ number: number; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
 const betStore = useBetStore()
+const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 
-const { paddedNumber, rate } = useNumberRateObject(computed(() => props.number))
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+const { rate } = useNumberRateObject({
+  rewardRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate),
+  retainRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate),
+})
 
 const betUnits = computed(() => {
   const v = betStore.danmaBetsMap.get(props.number.toString())
