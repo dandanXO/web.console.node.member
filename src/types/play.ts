@@ -1,3 +1,5 @@
+export type MainPlayNav = 'HOT' | 'SINGLE' | 'LIANMA' | 'DUOXUAN' | 'SHENGXIAO'
+
 export type MainPlayType =
   | 'QUANCHE' // 全車
   | 'TEMA' // 特碼
