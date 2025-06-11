@@ -130,9 +130,9 @@ export const useAppStore = defineStore('app', () => {
     return orderedXiaosSets
   })
 
-  const getZodiacByNumber = (number: number): string | undefined => {
+  const getZodiacByNumber = (number: string): string | undefined => {
     for (const [zodiac, numbers] of Object.entries(orderedXiaosSets.value)) {
-      if (numbers.has(number)) {
+      if (numbers.has(parseInt(number))) {
         return zodiac
       }
     }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
 import type { ZodiacType } from '@/types/enums'
 import { getBallColorByNumber } from '@/utils/game'
@@ -15,7 +15,7 @@ const props = defineProps<{
 
 const betUnits = ref<number>()
 
-const getBallStyles = (number: number): string[] => {
+const getBallStyles = (number: string): string[] => {
   const styleMap = {
     red: ['border-[#FF7171]', 'bg-wave-red'],
     blue: ['border-[#4A9BF9]', 'bg-wave-blue'],
@@ -46,7 +46,7 @@ const getBallStyles = (number: number): string[] => {
       <div
         v-for="number in zodiacSets"
         :key="number"
-        :class="getBallStyles(number)"
+        :class="getBallStyles(number.toString())"
         class="flex h-[30px] w-[30px] items-center justify-center rounded-full border font-montserrat text-[20px] font-bold text-white"
       >
         {{ padLeadingZero(number, 2) }}

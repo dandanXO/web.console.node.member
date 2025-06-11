@@ -16,7 +16,7 @@ defineProps<{
       v-if="number"
       :class="[
         'flex h-[24px] w-[24px] items-center justify-center rounded-full font-montserrat text-[15px] font-bold text-white',
-        `bg-wave-${getBallColorByNumber(parseInt(number, 10))}`,
+        `bg-wave-${getBallColorByNumber(number)}`,
       ]"
     >
       {{ padLeadingZero(number, 2) }}
@@ -29,7 +29,7 @@ defineProps<{
       />
     </div>
     <div v-if="number" class="font-noto-sans-tc text-[12px] text-txt-card-tit">
-      {{ $t(`zodiac.${appStore.getZodiacByNumber(parseInt(number, 10))}`) }}
+      {{ $t(`zodiac.${appStore.getZodiacByNumber(number)}`) }}
     </div>
   </div>
 </template>
