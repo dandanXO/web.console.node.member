@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 import BigNumber from 'bignumber.js'
+import ScrollArea from '@/components/ScrollArea'
 
 import { useGameStore, useAuthStore } from '@/stores'
 import { SpanStatus } from '@/types'
@@ -47,43 +48,51 @@ const countDownTime = computed(() => {
 </script>
 
 <template>
-  <div class="flex h-[35px] w-full items-center justify-between bg-main-900 px-2 text-[13px]">
-    <div class="flex items-center">
-      <div v-if="!!spanStatus" class="mr-2 font-arial text-[13px] font-bold text-[#FDFFAB]">
-        {{ gameStore.currentGameSetting?.span?.code + $t('gameNav.span') }}
-      </div>
-      <div
-        class="rounded-[4px] px-[4px] py-[2px] text-[12px] text-white"
-        :class="isSpanOpened ? 'bg-wave-red' : 'bg-wave-blue'"
-      >
-        {{ isSpanOpened ? $t('gameNav.opened') : $t('gameNav.closed') }}
-      </div>
-      <div
-        v-if="countDownTime > 0"
-        class="flex flex-1 items-center gap-[2px] px-2 py-0.5 text-[14px] text-white"
-      >
-        {{ isSpanOpened ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
-        <VueCountdown
-          :time="countDownTime"
-          v-slot="{ hours, minutes, seconds }"
-          :transform="transformDaysToHours"
+  <ScrollArea class="w-full bg-main-900">
+    <div class="flex h-[35px] items-center justify-between text-nowrap px-2 text-[13px]">
+      <div class="flex items-center">
+        <div v-if="!!spanStatus" class="mr-2 font-arial text-[13px] font-bold text-[#FDFFAB]">
+          {{ gameStore.currentGameSetting?.span?.code + $t('gameNav.span') }}
+        </div>
+        <div
+          class="rounded-[4px] px-[4px] py-[2px] text-[12px] text-white"
+          :class="isSpanOpened ? 'bg-wave-red' : 'bg-wave-blue'"
         >
-          {{ padLeadingZero(hours, 2) }}:{{ padLeadingZero(minutes, 2) }}:{{
-            padLeadingZero(seconds, 2)
-          }}
-        </VueCountdown>
+          {{ isSpanOpened ? $t('gameNav.opened') : $t('gameNav.closed') }}
+        </div>
+        <div
+          v-if="countDownTime > 0"
+          class="flex flex-1 items-center gap-[2px] px-2 py-0.5 text-[14px] text-white"
+        >
+          {{ isSpanOpened ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
+          <VueCountdown
+            :time="countDownTime"
+            v-slot="{ hours, minutes, seconds }"
+            :transform="transformDaysToHours"
+          >
+            {{ padLeadingZero(hours, 2) }}:{{ padLeadingZero(minutes, 2) }}:{{
+              padLeadingZero(seconds, 2)
+            }}
+          </VueCountdown>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center">
+        <div
+          tabindex="0"
+          class="flex shrink-0 cursor-pointer items-center gap-[2px] font-medium text-white"
+        >
+          <img src="@/assets/images/topbar-dollar-icon.svg" />
+          <span class="font-bold">{{ userBalance }}</span>
+        </div>
+        <div
+          class="ml-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#FFD156]"
+        >
+          <img
+            src="@/assets/images/mobile/arrow-close.svg"
+            :class="{ 'rotate-180': isDetailOpen }"
+          />
+        </div>
       </div>
     </div>
-    <div class="flex items-center">
-      <div tabindex="0" class="flex cursor-pointer items-center gap-[2px] font-medium text-white">
-        <img src="@/assets/images/topbar-dollar-icon.svg" />
-        <span class="font-bold">{{ userBalance }}</span>
-      </div>
-      <div
-        class="ml-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#FFD156]"
-      >
-        <img src="@/assets/images/mobile/arrow-close.svg" :class="{ 'rotate-180': isDetailOpen }" />
-      </div>
-    </div>
-  </div>
+  </ScrollArea>
 </template>
