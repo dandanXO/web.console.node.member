@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { BigNumber } from 'bignumber.js'
 
-import { useAuthStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useAuthStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import type { MobileShuangmianBetItem } from '@/types'
 
 interface Props {
@@ -12,8 +13,21 @@ defineProps<Props>()
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const authStore = useAuthStore()
+const gameStore = useGameStore()
+
+const shuangmianDisplaySettings = computed(() => {
+  return gameStore.currentGameSubPlaySettingsMap.get('SHUANGMIAN')
+})
+
+const isSymbolEnabled = (symbol: string) => {
+  return !!selfPlayStore.shuangMianPlayStepMap[symbol]?.enabled
+}
 
 const handleToggleShuangmianBetType = (betType: string) => {
+  if (!isSymbolEnabled(betType)) {
+    return
+  }
+
   selfPlayStore.toggleSelectedSymbol(betType)
 }
 
@@ -48,9 +62,11 @@ const getOddsTextColorClass = (symbol: string) => {
   <div class="grid grid-cols-2 gap-2.5 p-2.5">
     <div
       v-for="item in items"
+      v-show="shuangmianDisplaySettings?.set.get(item.symbol)"
       @click="handleToggleShuangmianBetType(item.symbol)"
       :key="item.symbol"
       :class="[
+        !isSymbolEnabled(item.symbol) ? 'border-none bg-[#aaaaaa]' : '',
         'flex h-[44px] items-center justify-start rounded-[8px] border border-bw-300 px-[10px]',
         isSelected(item.symbol)
           ? `bg-wave-${item.color} text-white border-wave-${item.color}`
