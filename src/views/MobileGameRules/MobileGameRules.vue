@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import MobileTopNav from '@/components/MobileTopNav/MobileTopNav.vue'
-import MobilePlayNavbar from '../MobileGame/MobilePlayNavbar.vue'
+import MobilePlayNavbar from '@/components/MobilePlayNavbar'
 import MobileGameRulesDetail from './MobileGameRulesDetail.vue'
 </script>
 <template>

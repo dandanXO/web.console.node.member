@@ -3,10 +3,11 @@ import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import { useGameStore } from '@/stores'
+import MobilePlayNavbar from '@/components/MobilePlayNavbar'
+
 import MobileGameNavbar from './MobileGameNavbar.vue'
 import MobileGameStatus from './MobileGameStatus.vue'
 import MobileSpanResultsSwitcher from './MobileSpanResultsSwitcher.vue'
-import MobilePlayNavbar from './MobilePlayNavbar.vue'
 import MobileGameDashboard from './MobileGameDashboard.vue'
 import MobilePlaysModal from './MobilePlaysModal.vue'
 import MobileClosedGameMessage from './MobileClosedGameMessage.vue'
