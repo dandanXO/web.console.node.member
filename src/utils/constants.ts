@@ -362,3 +362,24 @@ export const DEFAULT_GAME_RESULT = {
 }
 
 export const TOLERANCE_CHANGE = 0.01
+
+/** 特尾三倍數表 number:線數 multiple: 倍數 */
+export const tailMultiples = [
+  { number: 2, multiple: 220 },
+  { number: 3, multiple: 220 },
+  { number: 4, multiple: 220 },
+  { number: 5, multiple: 220 },
+  { number: 6, multiple: 220 },
+  { number: 7, multiple: 250 },
+  { number: 8, multiple: 250 },
+  { number: 9, multiple: 250 },
+  { number: 10, multiple: 250 },
+  { number: 11, multiple: 250 },
+  { number: 12, multiple: 220 },
+  { number: 13, multiple: 220 },
+  { number: 14, multiple: 220 },
+  { number: 15, multiple: 220 },
+  { number: 16, multiple: 220 },
+  { number: 17, multiple: 220 },
+  { number: 18, multiple: 220 },
+]
