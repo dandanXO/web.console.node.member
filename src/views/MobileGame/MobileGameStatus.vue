@@ -18,9 +18,11 @@ const isDetailOpen = ref(false)
 
 const userBalance = computed(() => {
   // TODO: 未來新增用戶多組 wallets 時, 判別要取哪個 wallet 的邏輯
-  return new BigNumber(
-    authStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0,
-  ).toFixed(0)
+  return new BigNumber(authStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0)
+    .toNumber()
+    .toLocaleString('en-US', {
+      maximumFractionDigits: 2,
+    })
 })
 
 const closedAt = computed(() => {
@@ -94,5 +96,20 @@ const countDownTime = computed(() => {
         </div>
       </div>
     </div>
+<<<<<<< HEAD
   </ScrollArea>
+=======
+    <div class="flex items-center">
+      <div tabindex="0" class="flex cursor-pointer items-center gap-[2px] font-medium text-white">
+        <img src="@/assets/images/topbar-dollar-icon.svg" class="mr-[3px]" />
+        <span class="font-bold text-[#FDFFAB]">{{ userBalance }}</span>
+      </div>
+      <div
+        class="ml-2 flex h-[19px] w-[19px] items-center justify-center rounded-full bg-[#FFD156]"
+      >
+        <img src="@/assets/images/mobile/arrow-close.svg" :class="{ 'rotate-180': isDetailOpen }" />
+      </div>
+    </div>
+  </div>
+>>>>>>> be00178d ([SL-1010] 1.fix header UI broken after figma is updated)
 </template>
