@@ -42,11 +42,25 @@ export const useSpanStore = defineStore('span', () => {
     page = 1,
     size = 20,
     gameId,
+    spanCode,
   }: {
     page?: number
     size?: number
     gameId: GameTypeId
+    spanCode?: string
   }) => {
+    const query: {
+      page: number
+      size: number
+      span_code?: string
+    } = {
+      page,
+      size,
+    }
+    if (spanCode) {
+      query.span_code = spanCode
+    }
+
     // WS: 03.01
     socketStore.emit({
       action: 'REQ.GET.game.spans',
@@ -54,10 +68,7 @@ export const useSpanStore = defineStore('span', () => {
         route: {
           game_id: gameId,
         },
-        query: {
-          page,
-          size,
-        },
+        query,
       },
     })
   }
