@@ -117,7 +117,6 @@ const clearBetBottomModal = () => {
     focusSymbol()
   }
 
-  betBottomModalOpen.value = false
   numpadRef.value?.clear()
 }
 
