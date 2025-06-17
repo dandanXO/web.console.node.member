@@ -90,7 +90,7 @@ defineExpose({
 
       <div v-else-if="selfPlayStore.isTianZhupeng" class="bg-[#383838] p-2">
         <MobileTiandipengPillarNumberList
-          v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
+          v-for="n in sets.length"
           :key="n"
           :index="n - 1"
           :title="

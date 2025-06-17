@@ -17,7 +17,7 @@ import {
   useSocketStore,
   useXingpengPlayStore,
 } from '@/stores'
-import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_ZHU_PILLAR_COUNT, MOBILE_MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { useIsComponentActive, useFallbackToast } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
@@ -185,6 +185,7 @@ const bindEvents = () => {
         cancelBetResultModal()
         toggleBetBottomModal(false)
         selfPlayStore.resetNumberPickers({ isMobile: true })
+        selfPlayStore.pillarCount = MOBILE_MIN_ZHU_PILLAR_COUNT
       } else {
         showErrorToast({ code: data.msg.code || data.err })
       }
@@ -263,7 +264,7 @@ onMounted(() => {
     <template #bet-number-list>
       <div v-if="selfPlayStore.isZhupeng" class="bg-[#383838] p-2">
         <MobileXingpengPillarNumberList
-          v-for="n in MIN_ZHU_PILLAR_COUNT"
+          v-for="n in selfPlayStore.pillarCount"
           :key="n"
           :index="n - 1"
           :numbers="selfPlayStore.getPillarNumbers(n - 1)"
