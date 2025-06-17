@@ -47,7 +47,12 @@ const handleChipClick = (chip: number) => {
       <input
         ref="inputRef"
         type="number"
-        class="focus:border-1 input h-6 w-[168px] rounded-[3px] border-none bg-bw-200 pr-6 text-end text-[12px] text-txt-placeholder focus:border-none focus:outline-none focus:placeholder:text-transparent"
+        class="focus:border-1 input h-6 w-[168px] rounded-[3px] bg-bw-200 pr-6 text-end text-[12px] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:bg-bw-300"
+        :class="{
+          'border-none': !selfPlayStore.tewei3BetAmount,
+          'border-1 border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base':
+            selfPlayStore.tewei3BetAmount,
+        }"
         :value="selfPlayStore.tewei3BetAmount"
         :placeholder="authStore.isOddsMode ? '0' : '0.00'"
         @input="handleInput"

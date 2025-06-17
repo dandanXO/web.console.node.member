@@ -1,16 +1,23 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useBetStore } from '@/stores'
+import { useBetStore, useTaihaoPlayStore } from '@/stores'
 import { useNumberRateObject } from '@/composables'
+import { padLeadingZero } from '@/utils/numbers'
 
 const props = defineProps<{ number: number; focused: boolean }>()
 
 defineEmits(['input-focus', 'input-click'])
 
 const betStore = useBetStore()
+const selfPlayStore = useTaihaoPlayStore()
 
-const { paddedNumber, rate } = useNumberRateObject(computed(() => props.number))
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+const { rate } = useNumberRateObject({
+  rewardRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate),
+  retainRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate),
+})
 
 const betUnits = computed(() => {
   const v = betStore.danmaBetsMap.get(props.number.toString())
@@ -28,8 +35,7 @@ const betUnits = computed(() => {
       <span class="text-txt-card-base">@</span>
 
       <span class="text-wave-red">
-        <!-- TODO: 等待 ws 整合 -->
-        {{ rate || '2.19' }}
+        {{ rate }}
       </span>
     </div>
 

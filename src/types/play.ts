@@ -164,6 +164,8 @@ export type ShuangmianSymbol =
   | 'DS_S' // Digits sum small 數字合小
   | 'DS_O' // Digits sum odd 數字合單
   | 'DS_E' // Digits sum even 數字合雙
+  | 'DT_L' // Digits tail large 數字尾大
+  | 'DT_S' // Digits tail small 數字尾小
 
 export interface MobileShuangmianBetItem {
   label: string

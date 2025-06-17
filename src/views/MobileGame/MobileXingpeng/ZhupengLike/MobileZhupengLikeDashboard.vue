@@ -208,7 +208,7 @@ onMounted(() => {
 
 <template>
   <div :class="pickerWrapperClass">
-    <MobileZhupengLikeNumberPickers />
+    <MobileZhupengLikeNumberPickers :active-odds="activeOdds" />
   </div>
 
   <MobileBetBottomSheet

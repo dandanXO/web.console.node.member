@@ -5,17 +5,31 @@ import { useXingpengPlayStore } from '@/stores'
 import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
+import { padLeadingZero } from '@/utils/numbers'
+import type { XingpengPlayType } from '@/types'
 
 interface Props {
   number: number
+  activeOdds: string
 }
 
 const props = defineProps<Props>()
 
 const selfPlayStore = useXingpengPlayStore()
 
-// TODO: 根據狀態二三四五星之一賠率顯示
-const { paddedNumber } = useNumberRateObject(computed(() => props.number))
+const paddedNumber = computed(() => padLeadingZero(props.number, 2))
+
+const rewardRateObj = computed(() => {
+  const rewardRateMap = selfPlayStore.getXingpengNumberRewardOptionMap(paddedNumber.value)
+  return rewardRateMap[props.activeOdds as XingpengPlayType]
+})
+
+const retainRateObj = computed(() => {
+  const retainRateMap = selfPlayStore.getXingpengNumberRetainOptionMap(paddedNumber.value)
+  return retainRateMap[props.activeOdds as XingpengPlayType]
+})
+
+const { rate } = useNumberRateObject({ rewardRateObj, retainRateObj })
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {
@@ -88,7 +102,7 @@ const handleToggleNumber = (idx: number) => {
 
 <template>
   <MobileNumberPicker
-    :rate="'76.4'"
+    :rate="rate"
     :disabled="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"

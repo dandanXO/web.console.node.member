@@ -61,7 +61,7 @@ defineExpose({ close })
       class="modal-box flex flex-col overflow-hidden bg-bw-200 p-0"
       :class="{
         'w-[calc(100%-20px)] rounded-lg': !isBottom,
-        'mt-[70px] max-h-[calc(100vh-70px)] w-full rounded-t-lg shadow-[-2px_4px_0_#00000040]':
+        'mt-[70px] max-h-[calc(100dvh-70px)] w-full rounded-t-lg shadow-[-2px_4px_0_#00000040]':
           isBottom,
       }"
     >
@@ -72,7 +72,7 @@ defineExpose({ close })
           <slot name="title" />
 
           <button
-            class="absolute right-0 top-0 flex min-h-11 w-11 items-center justify-center"
+            class="absolute right-0 top-0 flex min-h-11 w-11 items-center justify-center focus-visible:outline-none"
             @click="close()"
           >
             <img class="h-4 w-4" src="@/assets/images/bottom-modal-close-icon.svg" alt="close" />

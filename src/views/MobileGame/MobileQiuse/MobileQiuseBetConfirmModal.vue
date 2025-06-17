@@ -42,6 +42,7 @@ defineExpose({ showModal, close })
     ref="modal"
     confirm-locale-key="confirmToBet"
     v-model="open"
+    :show-confirm-loading="betStore.isConfirmBetLoading"
     @cancel="$emit('cancel')"
     @confirm="$emit('confirm')"
     @after-close="$emit('cancel')"
