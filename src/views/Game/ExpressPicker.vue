@@ -167,6 +167,7 @@ const handleAddSumSelection = (type: SumSelectionType) => {
         <div class="text-[13px]">{{ $t('expressPicker.number') }}</div>
         <input
           class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          :class="`${expressEnterNumber ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
           v-model="expressEnterNumber"
           type="number"
           placeholder="0"
@@ -186,6 +187,7 @@ const handleAddSumSelection = (type: SumSelectionType) => {
         </div>
         <input
           class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          :class="`${expressEnterUnits ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
           v-model="expressEnterUnits"
           placeholder="0"
           @keydown="preventNonNumberKeyDown"
@@ -321,8 +323,10 @@ const handleAddSumSelection = (type: SumSelectionType) => {
 
       <div class="flex items-center justify-between gap-3 text-nowrap">
         <div class="text-[13px] font-[400]">{{ $t('expressPicker.accumulate') }}</div>
+
         <input
-          class="input input-xs min-w-[125px] flex-1 rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:border-none focus:outline-none focus:placeholder:text-transparent"
+          class="input input-xs min-w-[125px] flex-1 rounded-[3px] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:outline-none focus:placeholder:text-transparent"
+          :class="`${expressAddUnits ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
           v-model="expressAddUnits"
           type="number"
           placeholder="0"

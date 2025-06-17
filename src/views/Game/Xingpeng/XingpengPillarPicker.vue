@@ -12,8 +12,8 @@ const selectedNumbers = computed(() => selfPlayStore.getPillarNumbers(props.inde
 
 const pillarContentClass = computed(() => {
   const isCurrentPillar = selfPlayStore.currentPillarIndex === props.index
-  const hasEmptyPrevPillar = selfPlayStore.hasEmptyPillarInRange(props.index)
-  const isHoverable = !isCurrentPillar && !hasEmptyPrevPillar
+  const emptyIndex = selfPlayStore.findEmptyPillarInRange(props.index)
+  const isHoverable = !isCurrentPillar && emptyIndex < 0
 
   return {
     'bg-bw-100': !isCurrentPillar,

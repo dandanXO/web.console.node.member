@@ -18,6 +18,7 @@ const pageSize = ref(20)
 const total = ref(0)
 const orderFilterType = ref('newest')
 const gameFilterId = ref<GameTypeId>((route.params.gameId as GameTypeId) ?? 'LOTTOSIX')
+const spanCode = ref('')
 
 const orderFilterList = [
   {
@@ -31,11 +32,12 @@ const orderFilterList = [
 ]
 
 const handleClickFilter = () => {
-  // TODO: 串接期數 input 的值
+  currentPage.value = 1
   spanStore.getGameResultsFromWs({
     page: currentPage.value,
     size: pageSize.value,
     gameId: gameFilterId.value || gameStore.currentGameId,
+    spanCode: spanCode.value,
   })
 }
 
@@ -77,6 +79,7 @@ watch(
       page: newCurrentPage,
       size: newPageSize,
       gameId: newGameFilterId || gameStore.currentGameId,
+      spanCode: spanCode.value,
     })
   },
   {
@@ -187,6 +190,7 @@ onMounted(() => {
             class="input input-sm flex h-[30px] w-[163px] items-center rounded-[3px] bg-bw-100 px-[10px] py-[2px] text-[13px]"
           >
             <input
+              v-model="spanCode"
               :placeholder="t('gameResults.inputSpan')"
               class="flex-1 bg-transparent font-noto-sans-tc font-[400] focus:border-none focus:outline-none focus:placeholder:text-transparent"
             />

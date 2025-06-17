@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import { useToast } from 'vue-toastification'
 import { computed, nextTick, onBeforeMount, type StyleValue } from 'vue'
 
 import type { TiandipengBetCountType } from '@/types'
@@ -10,6 +12,8 @@ import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
 const DEFAULT_COLS_COUNT = 5
 defineProps<{ activeOdds: TiandipengBetCountType }>()
 
+const { t } = useI18n()
+const toast = useToast()
 const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
 
@@ -26,6 +30,16 @@ const handleAddPillar = async () => {
     top: outerContainerEl?.scrollHeight,
     behavior: 'smooth',
   })
+}
+
+const setCurrentPillarIndex = (index: number) => {
+  const emptyIndex = selfPlayStore.findEmptyPillarInRange(index)
+  if (emptyIndex > -1) {
+    if (emptyIndex === 0) toast.error(t('pillarPicker.reselectTemaPillar'))
+    else toast.error(t('pillarPicker.reselectPillar', { pillar: t(`number.${emptyIndex + 1}`) }))
+    return
+  }
+  selfPlayStore.setCurrentPillarIndex(index)
 }
 
 onBeforeMount(() => {
@@ -74,7 +88,7 @@ onBeforeMount(() => {
       clearable
       :index="n"
       :title="String(n)"
-      @click="selfPlayStore.setCurrentPillarIndex(n)"
+      @click="setCurrentPillarIndex(n)"
     />
 
     <div class="mt-1 flex items-center justify-center">

@@ -92,7 +92,7 @@ onMounted(() => {
 
   <div
     v-if="navId === ZhengmaNavId.ballPicker"
-    class="flex h-[44px] w-full items-center justify-between gap-2 bg-[#e6e6e6] px-[6px] py-[4px]"
+    class="flex h-[44px] w-full items-center justify-between gap-2 text-nowrap bg-[#e6e6e6] px-[6px] py-[4px]"
   >
     <button
       v-for="item in 6"

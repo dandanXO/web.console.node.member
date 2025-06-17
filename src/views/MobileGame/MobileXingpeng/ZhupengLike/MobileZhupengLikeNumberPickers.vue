@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import { useToast } from 'vue-toastification'
 import { computed, nextTick, onBeforeMount, type StyleValue } from 'vue'
 
 import { useGameStore, useXingpengPlayStore } from '@/stores'
@@ -6,8 +8,16 @@ import { MOBILE_MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import MobileXingpengPillarPicker from '../MobileXingpengPillarPicker.vue'
 import MobileXingpengNumberPicker from '../MobileXingpengNumberPicker.vue'
 
+interface Props {
+  activeOdds: string
+}
+
+defineProps<Props>()
+
 const DEFAULT_COLS_COUNT = 5
 
+const { t } = useI18n()
+const toast = useToast()
 const gameStore = useGameStore()
 const selfPlayStore = useXingpengPlayStore()
 
@@ -26,6 +36,15 @@ const handleAddPillar = async () => {
   })
 }
 
+const setCurrentPillarIndex = (index: number) => {
+  const emptyIndex = selfPlayStore.findEmptyPillarInRange(index)
+  if (emptyIndex > -1) {
+    toast.error(t('pillarPicker.reselectPillar', { pillar: t(`number.${emptyIndex + 1}`) }))
+    return
+  }
+  selfPlayStore.setCurrentPillarIndex(index)
+}
+
 onBeforeMount(() => {
   selfPlayStore.pillarCount = MOBILE_MIN_ZHU_PILLAR_COUNT
 })
@@ -42,7 +61,7 @@ onBeforeMount(() => {
       :key="n"
       clearable
       :index="n - 1"
-      @click="selfPlayStore.setCurrentPillarIndex(n - 1)"
+      @click="setCurrentPillarIndex(n - 1)"
     />
 
     <div class="mt-1 flex items-center justify-center">
@@ -107,7 +126,7 @@ onBeforeMount(() => {
       :key="index"
       class="flex items-center justify-center text-white"
     >
-      <MobileXingpengNumberPicker :number="index" />
+      <MobileXingpengNumberPicker :number="index" :active-odds="activeOdds" />
     </div>
   </div>
 </template>
