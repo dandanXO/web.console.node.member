@@ -125,7 +125,7 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
   )
 
   return {
-    currentMainPlayId: readonly(currentMainPlayId),
+    currentMainPlayId,
     currentDetailPlayId,
     currentStepData,
     updateMainPlayId,
