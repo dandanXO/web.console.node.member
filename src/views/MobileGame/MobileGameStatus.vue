@@ -18,9 +18,11 @@ const isDetailOpen = ref(false)
 
 const userBalance = computed(() => {
   // TODO: 未來新增用戶多組 wallets 時, 判別要取哪個 wallet 的邏輯
-  return new BigNumber(
-    authStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0,
-  ).toFixed(0)
+  return new BigNumber(authStore.userInfo?.wallets?.find((item) => item.balance)?.balance ?? 0)
+    .toNumber()
+    .toLocaleString('en-US', {
+      maximumFractionDigits: 2,
+    })
 })
 
 const closedAt = computed(() => {
@@ -49,20 +51,22 @@ const countDownTime = computed(() => {
 
 <template>
   <ScrollArea class="w-full bg-main-900">
-    <div class="flex h-[35px] items-center justify-between text-nowrap px-2 text-[13px]">
-      <div class="flex items-center">
-        <div v-if="!!spanStatus" class="mr-2 font-arial text-[13px] font-bold text-[#FDFFAB]">
+    <div
+      class="flex h-[35px] items-center justify-between text-nowrap px-[5px] font-arial text-[13px]"
+    >
+      <div class="flex items-center gap-[5px]">
+        <div v-if="!!spanStatus" class="font-arial text-[13px] font-bold text-[#FDFFAB]">
           {{ gameStore.currentGameSetting?.span?.code + $t('gameNav.span') }}
         </div>
         <div
-          class="rounded-[4px] px-[4px] py-[2px] text-[12px] text-white"
+          class="rounded-[3px] px-[4px] py-[2px] text-[11px] text-white"
           :class="isSpanOpened ? 'bg-wave-red' : 'bg-wave-blue'"
         >
           {{ isSpanOpened ? $t('gameNav.opened') : $t('gameNav.closed') }}
         </div>
         <div
           v-if="countDownTime > 0"
-          class="flex flex-1 items-center gap-[2px] px-2 py-0.5 text-[14px] text-white"
+          class="flex flex-1 items-center gap-[2px] py-0.5 text-[11px] font-bold text-white"
         >
           {{ isSpanOpened ? $t('gameNav.tillClose') : $t('gameNav.tillOpen') }}
           <VueCountdown
@@ -81,11 +85,11 @@ const countDownTime = computed(() => {
           tabindex="0"
           class="flex shrink-0 cursor-pointer items-center gap-[2px] font-medium text-white"
         >
-          <img src="@/assets/images/topbar-dollar-icon.svg" />
-          <span class="font-bold">{{ userBalance }}</span>
+          <img src="@/assets/images/topbar-dollar-icon.svg" class="mr-[3px]" />
+          <span class="font-bold text-[#FDFFAB]">{{ userBalance }}</span>
         </div>
         <div
-          class="ml-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#FFD156]"
+          class="ml-2 flex h-[19px] w-[19px] items-center justify-center rounded-full bg-[#FFD156]"
         >
           <img
             src="@/assets/images/mobile/arrow-close.svg"
