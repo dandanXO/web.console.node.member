@@ -111,6 +111,21 @@ const router = createRouter({
       },
     },
     {
+      path: '/game/:gameId',
+      name: 'game-without-play',
+      redirect: (to) => ({
+        name: 'game',
+        params: {
+          gameId: to.params.gameId,
+          playId: 'QUANCHE', // Default playId from app.store.ts
+        },
+      }),
+      meta: {
+        requiresAuth: true,
+      },
+    },
+
+    {
       path: '/game/orders/:gameId',
       name: 'game-orders',
       components: {
