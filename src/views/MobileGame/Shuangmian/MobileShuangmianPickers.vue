@@ -52,9 +52,7 @@ const getOddsTextColorClass = (symbol: string) => {
       :key="item.symbol"
       :class="[
         'flex h-[44px] items-center justify-start rounded-[8px] border border-bw-300 px-[10px]',
-        isSelected(item.symbol)
-          ? `bg-wave-${item.color} text-white border-wave-${item.color}`
-          : 'bg-[#FFEAEA]',
+        isSelected(item.symbol) ? `border-main-900 bg-main-900 text-white` : 'bg-bw-50',
       ]"
     >
       <span
