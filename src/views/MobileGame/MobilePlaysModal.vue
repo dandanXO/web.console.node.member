@@ -28,7 +28,7 @@ const handlePlayClick = (playTypeId: string) => {
     <div class="flex-1 overflow-y-auto bg-white p-[20px]">
       <div class="grid grid-cols-2 gap-[10px]">
         <button
-          v-for="playType in appStore.playNavList"
+          v-for="playType in appStore.mobilePlayNavList"
           :key="playType.id"
           :class="getActivePlayClass(playType.id)"
           @click="handlePlayClick(playType.id)"
