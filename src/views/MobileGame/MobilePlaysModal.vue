@@ -15,7 +15,7 @@ const getActivePlayClass = (playTypeId: string) => {
 }
 
 const handlePlayClick = (playTypeId: string) => {
-  playStore.currentMainPlayId = playTypeId as MainPlayType
+  playStore.updateMainPlayId(playTypeId as MainPlayType)
   open.value = false
 }
 </script>
