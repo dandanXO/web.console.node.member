@@ -22,7 +22,7 @@ const playNavTabs: {
   },
   {
     title: '單碼',
-    id: 'SINGLE',
+    id: 'DANMA',
     children: [
       { title: '全車', id: 'QUANCHE' },
       { title: '正碼', id: 'ZHENGMA' },

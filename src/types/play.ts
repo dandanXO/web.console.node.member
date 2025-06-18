@@ -1,4 +1,4 @@
-export type MainPlayNav = 'HOT' | 'SINGLE' | 'LIANMA' | 'DUOXUAN' | 'SHENGXIAO'
+export type MainPlayNav = 'HOT' | 'DANMA' | 'LIANMA' | 'DUOXUAN' | 'SHENGXIAO'
 
 export type MainPlayType =
   | 'QUANCHE' // 全車
