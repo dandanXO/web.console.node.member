@@ -10,28 +10,36 @@ const { t } = useI18n()
 const props = defineProps<{
   spanInfo: {
     result: {
-      general: number[]
-      special: number[]
-      taihao: number[]
-      tesan: number[]
+      general: string[]
+      special: string[]
+      TAIHAO: string[]
+      TEWEI3?: string
     }
   }
 }>()
 
-const isBig = computed(() => isBigNumbers(getSumByNumbers(props.spanInfo.result.general)))
-const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.general)))
+const isBig = computed(() =>
+  isBigNumbers(getSumByNumbers(props.spanInfo.result.general.map(Number))),
+)
+const isOdd = computed(() =>
+  isOddNumbers(getSumByNumbers(props.spanInfo.result.general.map(Number))),
+)
+
+const isTaihaoEmpty = computed(() => {
+  return props.spanInfo.result.TAIHAO.every((item) => item === '')
+})
 </script>
 
 <template>
   <div class="flex w-full items-center justify-center font-[noto-sans-tc] text-[12px] font-medium">
-    <div class="flex w-full max-w-[315px]">
+    <div class="mx-auto flex">
       <div class="flex px-2 text-[#707070]">
-        <div class="mr-1">
+        <div class="mr-1 flex">
           <span class="mr-1 font-bold text-bw-200">
             {{ t('gameResults.sum') }}
           </span>
           <span class="text-white">
-            {{ getSumByNumbers(props.spanInfo.result.general) }}
+            {{ getSumByNumbers(props.spanInfo.result.general.map(Number)) }}
           </span>
         </div>
         /
@@ -45,24 +53,22 @@ const isOdd = computed(() => isOddNumbers(getSumByNumbers(props.spanInfo.result.
       </div>
       <div class="mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
       <div class="flex">
-        <div class="mr-1">
-          <span class="mr-1 font-bold text-bw-200">
-            {{ t('gameResults.taihao') }}
-          </span>
-          <span class="text-txt-attention-normal">{{
-            props.spanInfo.result.taihao.map((item) => padLeadingZero(item, 2)).join(',')
-          }}</span>
-        </div>
+        <span class="mr-1 text-nowrap font-bold text-bw-200">
+          {{ t('gameResults.taihao') }}
+        </span>
+        <span class="text-txt-attention-normal" v-if="!isTaihaoEmpty">
+          {{ props.spanInfo.result.TAIHAO.map((item) => padLeadingZero(item, 2)).join(',') }}
+        </span>
+        <span v-else class="text-bw-200">?</span>
       </div>
       <div class="ml-[10px] mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
 
       <div class="flex">
-        <div class="mr-1">
-          <span class="mr-1 font-bold text-bw-200">{{ t('gameResults.tesan') }}</span>
-          <span class="text-txt-attention-normal">{{
-            props.spanInfo.result.tesan.map((item) => padLeadingZero(item, 2)).join(',')
-          }}</span>
-        </div>
+        <span class="mr-1 text-nowrap font-bold text-bw-200">{{ t('gameResults.tesan') }}</span>
+        <span class="text-txt-attention-normal" v-if="props.spanInfo.result.TEWEI3">
+          {{ padLeadingZero(props.spanInfo.result.TEWEI3, 2) }}
+        </span>
+        <span v-else class="text-bw-200">?</span>
       </div>
     </div>
   </div>

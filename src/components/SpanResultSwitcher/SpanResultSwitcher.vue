@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, watch, toRef } from 'vue'
+import { computed, ref, watch, toRef } from 'vue'
 
 import { useAppStore, useGameStore, useSpanStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
@@ -55,7 +55,7 @@ const sumOddEven = computed(() => {
   return isOddNumbers(sum.value) ? 'O' : 'E'
 })
 
-const getBallStyles = (number: number): string[] => {
+const getBallStyles = (number: string): string[] => {
   const styleMap = {
     red: ['border-[#FF7171]', 'bg-wave-red'],
     blue: ['border-[#4A9BF9]', 'bg-wave-blue'],
@@ -159,13 +159,13 @@ watch(
           <div
             :class="[
               'flex h-[24px] w-[24px] items-center justify-center rounded-full border text-[16px] font-[900]',
-              getBallStyles(parseInt(number)),
+              getBallStyles(number),
             ]"
           >
             {{ padLeadingZero(number, 2) }}
           </div>
           <div class="ml-[3px] text-[11px]">
-            {{ $t(`zodiac.${appStore.getZodiacByNumber(parseInt(number))}`) }}
+            {{ $t(`zodiac.${appStore.getZodiacByNumber(number)}`) }}
           </div>
         </template>
         <template v-else>
@@ -186,13 +186,13 @@ watch(
           <div
             :class="[
               'flex h-[24px] w-[24px] items-center justify-center rounded-full border text-[16px] font-[900]',
-              getBallStyles(parseInt(number)),
+              getBallStyles(number),
             ]"
           >
             {{ padLeadingZero(number, 2) }}
           </div>
           <div class="ml-[3px] text-[11px] text-[#FF999E]">
-            {{ $t(`zodiac.${appStore.getZodiacByNumber(parseInt(number))}`) }}
+            {{ $t(`zodiac.${appStore.getZodiacByNumber(number)}`) }}
           </div>
         </template>
         <template v-else>

@@ -11,7 +11,7 @@ defineProps<{
 }>()
 
 const getBallBorderClass = (ball: string) => {
-  const color = getBallColorByNumber(parseInt(ball, 10))
+  const color = getBallColorByNumber(ball)
 
   switch (color) {
     case 'blue':
@@ -32,7 +32,7 @@ const getBallBorderClass = (ball: string) => {
       v-if="ball"
       :class="[
         'flex h-[20px] w-[21px] items-center justify-center rounded-full border px-[1px] py-[3px] font-arial-black text-[12px] font-[900] text-white',
-        `bg-wave-${getBallColorByNumber(parseInt(ball, 10))}`,
+        `bg-wave-${getBallColorByNumber(ball)}`,
         getBallBorderClass(ball),
       ]"
     >
@@ -52,7 +52,7 @@ const getBallBorderClass = (ball: string) => {
       />
     </div>
     <div v-if="ball" class="font-noto-sans-tc text-[12px] font-[400] text-white">
-      {{ $t(`zodiac.${appStore.getZodiacByNumber(parseInt(ball, 10))}`) }}
+      {{ $t(`zodiac.${appStore.getZodiacByNumber(ball)}`) }}
     </div>
   </div>
 </template>

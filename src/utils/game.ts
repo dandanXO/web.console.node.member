@@ -1,8 +1,8 @@
 import { qiuseSets } from './constants'
 
-export const getBallColorByNumber = (number: number): string | undefined => {
+export const getBallColorByNumber = (number: string): string | undefined => {
   for (const [color, numbers] of Object.entries(qiuseSets)) {
-    if (numbers.has(number)) {
+    if (numbers.has(parseInt(number))) {
       return color
     }
   }
