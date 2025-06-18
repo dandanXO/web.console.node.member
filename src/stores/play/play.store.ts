@@ -34,7 +34,27 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
   const currentMainPlayId = computed({
     get: () => {
       const playId = route.params.playId
-      return appStore.isValidPlayId(playId) ? playId : appStore.getDefaultPlayId()
+      const gameId = route.params.gameId
+      const defaultPlayId = appStore.getDefaultPlayId()
+
+      // Guard against undefined route params during page refresh
+      if (!playId || !gameId) {
+        return defaultPlayId
+      }
+
+      if (appStore.isValidPlayId(playId)) {
+        return playId
+      }
+
+      // Invalid playId - update URL and return default
+      router.replace({
+        name: 'game',
+        params: {
+          gameId,
+          playId: defaultPlayId,
+        },
+      })
+      return defaultPlayId
     },
     set(v) {
       router.push({ name: 'game', params: { playId: v } })
