@@ -96,11 +96,8 @@ export const useExpressPicker = () => {
         break
       }
       case QuickSelectionType.big: {
-        for (
-          let num = Math.ceil(gameStore.currentGameNumbersCount / 2);
-          num <= gameStore.currentGameNumbersCount;
-          num++
-        ) {
+        const medianNumber = Math.floor(gameStore.currentGameNumbersCount / 2)
+        for (let num = medianNumber + 1; num <= medianNumber * 2; num++) {
           arr.push(num)
         }
         break
