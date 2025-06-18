@@ -219,7 +219,7 @@ const getOrderStatusText = (status: number) => {
     </div>
 
     <!-- 投注列表 -->
-    <div class="max-h-[calc(100vh-200px)] w-full min-w-[555px] overflow-y-auto">
+    <div class="max-h-[calc(100dvh-200px)] w-full min-w-[555px] overflow-y-auto">
       <table class="w-full">
         <thead>
           <tr class="border-b-[3px] border-[#FFEC87] bg-[#646464] font-noto-sans-tc">
