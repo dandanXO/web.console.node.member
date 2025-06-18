@@ -110,8 +110,6 @@ export const useAppStore = defineStore('app', () => {
     return tab?.children ?? []
   })
 
-  const validPlayNavs = computed(() => new Set(playNavTabs.map((tab) => tab.id)))
-
   const validPlayIds = computed(
     () => new Set(playNavTabs.flatMap((tab) => tab.children.map((child) => child.id))),
   )
