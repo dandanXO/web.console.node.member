@@ -100,7 +100,7 @@ const router = createRouter({
       },
     },
     {
-      path: '/game/:gameId',
+      path: '/game/:gameId/:playId',
       name: 'game',
       components: {
         pc: () => import('../views/Game/GameView.vue'),

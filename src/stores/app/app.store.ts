@@ -2,13 +2,13 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
-import type { MainPlayType } from '@/types'
+import type { MainPlayNav, MainPlayType } from '@/types'
 import { localStorageKeys, fallbackXiaosSets, xiaosNumbersOrder } from '@/utils/constants'
 import { useGameStore } from '@/stores'
 
 const playNavTabs: {
   title: string
-  id: string
+  id: MainPlayNav
   children: { title: string; id: MainPlayType }[]
 }[] = [
   {
@@ -97,7 +97,8 @@ enum DesignTheme {
 export const useAppStore = defineStore('app', () => {
   const gameStore = useGameStore()
 
-  const currentGameTab = ref('HOT')
+  const currentGameTab = ref<MainPlayNav>('HOT')
+
   const uiTheme = ref<DesignTheme>(
     (localStorage.getItem(localStorageKeys.userSettingsTheme) as DesignTheme) || DesignTheme.modern,
   )
@@ -108,6 +109,12 @@ export const useAppStore = defineStore('app', () => {
     const tab = playNavTabs.find((tab) => tab.id === currentGameTab.value)
     return tab?.children ?? []
   })
+
+  const validPlayNavs = computed(() => new Set(playNavTabs.map((tab) => tab.id)))
+
+  const validPlayIds = computed(
+    () => new Set(playNavTabs.flatMap((tab) => tab.children.map((child) => child.id))),
+  )
 
   // TODO: 之後需要串接 API 這邊就不會 hardcode, 要隨著玩法開關訊號動態 compute list
   const mobilePlayNavList = computed(() => {
@@ -143,7 +150,15 @@ export const useAppStore = defineStore('app', () => {
     return playNavTabs[0].children[0].id
   }
 
-  const setCurrentGameTab = (value: string) => {
+  const isValidPlayId = (playId: any): playId is MainPlayType => {
+    return validPlayIds.value.has(playId)
+  }
+
+  const getMatchedNavId = (playId: MainPlayType) => {
+    return playNavTabs.find((tab) => tab.children.find((child) => child.id === playId))?.id
+  }
+
+  const setCurrentGameTab = (value: MainPlayNav) => {
     currentGameTab.value = value
   }
 
@@ -165,6 +180,8 @@ export const useAppStore = defineStore('app', () => {
     orderedXiaosSets,
     getZodiacByNumber,
     getDefaultPlayId,
+    isValidPlayId,
+    getMatchedNavId,
     setCurrentGameTab,
     updateLocale,
     toggleUiTheme,

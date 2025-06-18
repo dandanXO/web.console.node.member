@@ -4,7 +4,7 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 
 import { type GameSetting, SpanStatus, type GameTypeId } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { useAuthStore } from '@/stores'
+import { useAppStore, useAuthStore, usePlayStore } from '@/stores'
 
 import lottoSixPath from '@/assets/images/lobby-lottosix.png'
 import lotto649Path from '@/assets/images/lobby-lotto649.png'
@@ -29,7 +29,11 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const appStore = useAppStore()
+
 const authStore = useAuthStore()
+
+const playStore = usePlayStore()
 
 const bgStyle = computed(() => ({
   backgroundImage: `url(${GAME_BACKGROUND_IMAGE_MAP[props.gameSetting.id]})`,
@@ -114,6 +118,7 @@ const countDownTime = computed<number>(() => {
           name: 'game',
           params: {
             gameId: gameSetting.id,
+            playId: playStore.currentMainPlayId,
           },
         }"
       >

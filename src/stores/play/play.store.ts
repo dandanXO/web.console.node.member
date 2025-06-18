@@ -1,5 +1,6 @@
-import { readonly, ref, watch, computed, type Ref, type ComputedRef } from 'vue'
 import { defineStore } from 'pinia'
+import { useRoute, useRouter } from 'vue-router'
+import { readonly, ref, watch, computed, type Ref, type ComputedRef } from 'vue'
 
 import {
   ErrorCode,
@@ -22,13 +23,23 @@ interface PlayStoreReturn {
 }
 
 export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
+  const route = useRoute()
+  const router = useRouter()
   const socketStore = useSocketStore()
   const gameStore = useGameStore()
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const appStore = useAppStore()
 
   // 主玩法 ID（對應 PlayNav 第一層的 id）
-  const currentMainPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
+  const currentMainPlayId = computed({
+    get: () => {
+      const playId = route.params.playId
+      return appStore.isValidPlayId(playId) ? playId : appStore.getDefaultPlayId()
+    },
+    set(v) {
+      router.push({ name: 'game', params: { playId: v } })
+    },
+  })
 
   // WS 請求用的子玩法 ID（如星碰下有分為連碰or柱碰；若無子玩法之玩法，則同主玩法 ID）
   const currentDetailPlayId = computed<DetailPlayType>(() => {

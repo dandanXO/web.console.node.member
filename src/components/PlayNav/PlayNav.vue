@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia'
 
 import { useAppStore, usePlayStore, useGameStore } from '@/stores'
 import SpanResultSwitcher from '@/components/SpanResultSwitcher'
+import { onBeforeMount } from 'vue'
 
 const appStore = useAppStore()
 const playStore = usePlayStore()
@@ -16,6 +17,11 @@ const getPlayButtonClass = (id: string, currentId: string) => {
     return 'border-transparent hover:bg-[#5E5E5E] hover:text-white'
   }
 }
+
+onBeforeMount(() => {
+  const matchedNavId = appStore.getMatchedNavId(playStore.currentMainPlayId)
+  matchedNavId && appStore.setCurrentGameTab(matchedNavId)
+})
 </script>
 
 <template>
