@@ -29,6 +29,8 @@ export const ZHENGMA_BALLS_COUNT = 6
 
 export const MIN_ZHU_PILLAR_COUNT = 9
 
+export const MAX_ZHU_PILLAR_COUNT = 49
+
 export const MOBILE_MIN_ZHU_PILLAR_COUNT = 8
 
 export const MIN_TIAN_ZHU_PILLAR_COUNT = 8 // 不包含特碼柱
