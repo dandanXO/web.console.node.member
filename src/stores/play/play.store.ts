@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
-import { readonly, ref, watch, computed, type Ref, type ComputedRef } from 'vue'
+import { ref, watch, computed, type Ref, type ComputedRef, type WritableComputedRef } from 'vue'
 
 import {
   ErrorCode,
@@ -13,7 +13,7 @@ import {
 import { useGameStore, useSocketStore, useDuoxuanPlayStore, useAppStore } from '@/stores'
 
 interface PlayStoreReturn {
-  currentMainPlayId: Ref<MainPlayType>
+  currentMainPlayId: WritableComputedRef<MainPlayType>
   currentDetailPlayId: ComputedRef<DetailPlayType>
   currentStepData: Ref<Step | undefined>
   updateMainPlayId: (id: MainPlayType) => void
@@ -57,7 +57,10 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
       return defaultPlayId
     },
     set(v) {
-      router.push({ name: 'game', params: { playId: v } })
+      router.push({
+        name: 'game',
+        params: { playId: v },
+      })
     },
   })
 
