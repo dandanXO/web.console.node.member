@@ -5,7 +5,10 @@ import { computed, nextTick, onBeforeMount, type StyleValue } from 'vue'
 
 import type { TiandipengBetCountType } from '@/types'
 import { useGameStore, useTiandipengPlayStore } from '@/stores'
-import { MOBILE_MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
+import {
+  MOBILE_MAX_TIAN_ZHU_PILLAR_COUNT,
+  MOBILE_MIN_TIAN_ZHU_PILLAR_COUNT,
+} from '@/utils/constants'
 import MobileTiandipengPillarPicker from '../MobileTiandipengPillarPicker.vue'
 import MobileTiandipengNumberPicker from '../MobileTiandipengNumberPicker.vue'
 
@@ -23,6 +26,7 @@ const gridCellsStyle = computed<StyleValue>(() => {
 })
 
 const handleAddPillar = async () => {
+  if (selfPlayStore.pillarCount >= MOBILE_MAX_TIAN_ZHU_PILLAR_COUNT) return
   selfPlayStore.pillarCount++
   await nextTick()
   const outerContainerEl = document.getElementById('mobileGameViewContainer')
@@ -91,7 +95,10 @@ onBeforeMount(() => {
       @click="setCurrentPillarIndex(n)"
     />
 
-    <div class="mt-1 flex items-center justify-center">
+    <div
+      v-if="selfPlayStore.pillarCount < MOBILE_MAX_TIAN_ZHU_PILLAR_COUNT"
+      class="mt-1 flex items-center justify-center"
+    >
       <div class="rounded-full bg-[#686767] p-1" @click="handleAddPillar">
         <img class="block h-4 w-4" src="@/assets/images/mobile/pillar-add-numbers.svg" alt="add" />
       </div>

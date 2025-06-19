@@ -1,28 +1,17 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
-import { computed, nextTick, ref, type StyleValue } from 'vue'
+import { computed, nextTick, onBeforeMount, type StyleValue } from 'vue'
 
 import { useGameStore, useXingpengPlayStore } from '@/stores'
-import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_ZHU_PILLAR_COUNT, MAX_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import BetActions from '@/components/BetActions'
 import ScrollArea from '@/components/ScrollArea'
 import XingpengNumberPicker from './XingpengNumberPicker.vue'
 import XingpengPillarPicker from './XingpengPillarPicker.vue'
 
-const { t } = useI18n()
 const gameStore = useGameStore()
 const selfPlayStore = useXingpengPlayStore()
 
 const DEFAULT_COLS_COUNT = 5
-
-const pillarCount = ref(MIN_ZHU_PILLAR_COUNT)
-
-const title = computed(() => {
-  if (selfPlayStore.isZhupeng) return t('xingpengNumberPickers.zhupeng')
-  if (selfPlayStore.isShuangxingLianzhupeng) return t('xingpengNumberPickers.shuangxinglianzhupeng')
-  if (selfPlayStore.isShuanglianpeng) return t('xingpengNumberPickers.shuanglianpeng')
-  return ''
-})
 
 const gridCellsStyle = computed<StyleValue>(() => {
   const rowsCount = Math.ceil(gameStore.currentGameNumbersCount / DEFAULT_COLS_COUNT)
@@ -50,10 +39,15 @@ const scrollToPillar = (index: number) => {
 }
 
 const handleAddPillar = async () => {
-  pillarCount.value++
+  if (selfPlayStore.pillarCount >= MAX_ZHU_PILLAR_COUNT) return
+  selfPlayStore.pillarCount++
   await nextTick()
-  scrollToPillar(pillarCount.value - 1)
+  scrollToPillar(selfPlayStore.pillarCount - 1)
 }
+
+onBeforeMount(() => {
+  selfPlayStore.pillarCount = MIN_ZHU_PILLAR_COUNT
+})
 </script>
 
 <template>
@@ -100,7 +94,7 @@ const handleAddPillar = async () => {
           :options="{ scrollbars: { theme: 'os-theme-dark' } }"
         >
           <XingpengPillarPicker
-            v-for="n in pillarCount"
+            v-for="n in selfPlayStore.pillarCount"
             :key="n"
             :index="n - 1"
             class="min-w-[55px]"
@@ -109,10 +103,18 @@ const handleAddPillar = async () => {
           />
         </ScrollArea>
         <div
-          class="flex min-w-[55px] cursor-pointer items-center justify-center bg-bw-100"
+          class="flex min-w-[55px] items-center justify-center bg-bw-100"
+          :class="{
+            'cursor-pointer': selfPlayStore.pillarCount < MAX_ZHU_PILLAR_COUNT,
+            'cursor-not-allowed': selfPlayStore.pillarCount >= MAX_ZHU_PILLAR_COUNT,
+          }"
           @click="handleAddPillar"
         >
-          <img class="block h-[18px] w-[18px]" src="@/assets/images/plus-zhu-icon.svg" alt="add" />
+          <img
+            class="block h-[18px] w-[18px] select-none"
+            src="@/assets/images/plus-zhu-icon.svg"
+            alt="add"
+          />
         </div>
       </template>
       <template v-else-if="selfPlayStore.isShuangxingLianzhupeng">

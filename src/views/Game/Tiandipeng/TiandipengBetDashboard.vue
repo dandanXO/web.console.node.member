@@ -92,6 +92,7 @@ const bindEvents = () => {
         toast.success(t('shuangmianDashboard.betSuccess'))
         betResultModalRef.value?.close()
         selfPlayStore.resetNumberPickers()
+        selfPlayStore.pillarCount = MIN_TIAN_ZHU_PILLAR_COUNT
       } else {
         showErrorToast({
           code: data.msg.code || data.err,
@@ -134,7 +135,7 @@ onMounted(() => {
       <div v-if="selfPlayStore.isTianZhupeng" class="flex flex-col px-[10px]">
         <ZhupengLikeSelectedNumberList :index="0" :title="$t('tiandipengBetDashboard.tema')" />
         <ZhupengLikeSelectedNumberList
-          v-for="n in MIN_TIAN_ZHU_PILLAR_COUNT"
+          v-for="n in selfPlayStore.pillarCount"
           :key="n"
           :index="n"
           :title="String(n)"
