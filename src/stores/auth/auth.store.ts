@@ -76,13 +76,13 @@ export const useAuthStore = defineStore('auth', () => {
         userInfo.value = user
         localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
-        playStore.resetPlayId()
         socketStore.connect()
         router.push({ name: 'lobby' })
       } else {
         handleLoginError()
       }
     } catch (err) {
+      console.error(err)
       handleLoginError()
     }
   }
@@ -106,8 +106,6 @@ export const useAuthStore = defineStore('auth', () => {
           userInfo.value = user
           localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
-          playStore.resetPlayId()
-
           console.log('New login auth token init WS') // FIXME: Temp debug purpose, remove later  (SL-672)
           socketStore.connect()
           router.push({ name: 'lobby' })
@@ -116,6 +114,7 @@ export const useAuthStore = defineStore('auth', () => {
         handleLoginError()
       }
     } catch (err) {
+      console.error(err)
       handleLoginError()
     }
   }
