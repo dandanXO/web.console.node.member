@@ -33,11 +33,15 @@ export const MAX_ZHU_PILLAR_COUNT = 49
 
 export const MOBILE_MIN_ZHU_PILLAR_COUNT = 8
 
+export const MOBILE_MAX_ZHU_PILLAR_COUNT = 49
+
 export const MIN_TIAN_ZHU_PILLAR_COUNT = 8 // 不包含特碼柱
 
 export const MAX_TIAN_ZHU_PILLAR_COUNT = 48
 
 export const MOBILE_MIN_TIAN_ZHU_PILLAR_COUNT = 8 // 不包含特碼柱
+
+export const MOBILE_MAX_TIAN_ZHU_PILLAR_COUNT = 48
 
 export const DUOXUANBUZHONG_DUOZU_PILLAR_COUNT = 8
 
