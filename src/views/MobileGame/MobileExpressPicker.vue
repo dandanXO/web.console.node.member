@@ -114,7 +114,10 @@ onMounted(() => {
       ref="pickerRef"
       class="bg-[#E6E6E6] font-noto-sans-tc text-sm font-medium text-txt-card-base"
     >
-      <div v-if="featureFlags.lineSelect" class="flex items-center gap-2 px-1.5 py-1">
+      <div
+        v-if="featureFlags.lineSelect"
+        class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
+      >
         <div class="flex min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.lines') }}
         </div>
@@ -131,7 +134,10 @@ onMounted(() => {
         </div>
       </div>
 
-      <div v-if="featureFlags.tensSelect" class="flex items-center gap-2 px-1.5 py-1">
+      <div
+        v-if="featureFlags.tensSelect"
+        class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
+      >
         <div class="flex min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.tensDigit') }}
         </div>
@@ -148,7 +154,10 @@ onMounted(() => {
         </div>
       </div>
 
-      <div v-if="featureFlags.onesSelect" class="flex items-center gap-2 px-1.5 py-1">
+      <div
+        v-if="featureFlags.onesSelect"
+        class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
+      >
         <div class="flex min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.onesDigit') }}
         </div>
@@ -166,7 +175,7 @@ onMounted(() => {
       </div>
 
       <template v-if="featureFlags.zodiacSelect">
-        <div class="flex items-center gap-2 px-1.5 py-1">
+        <div class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1">
           <div class="flex min-w-11 items-center justify-center">
             {{ $t('mobileExpressPicker.zodiac') }}
           </div>
