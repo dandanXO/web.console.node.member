@@ -19,17 +19,20 @@ const selfPlayStore = useXingpengPlayStore()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
-const rewardRateObj = computed(() => {
-  const rewardRateMap = selfPlayStore.getXingpengNumberRewardOptionMap(paddedNumber.value)
-  return rewardRateMap[props.activeOdds as XingpengPlayType]
+const { rate, rateTextColor } = useNumberRateObject({
+  rewardRateObj: computed(
+    () =>
+      selfPlayStore.getXingpengNumberRewardOptionMap(paddedNumber.value)[
+        props.activeOdds as XingpengPlayType
+      ],
+  ),
+  retainRateObj: computed(
+    () =>
+      selfPlayStore.getXingpengNumberRetainOptionMap(paddedNumber.value)[
+        props.activeOdds as XingpengPlayType
+      ],
+  ),
 })
-
-const retainRateObj = computed(() => {
-  const retainRateMap = selfPlayStore.getXingpengNumberRetainOptionMap(paddedNumber.value)
-  return retainRateMap[props.activeOdds as XingpengPlayType]
-})
-
-const { rate } = useNumberRateObject({ rewardRateObj, retainRateObj })
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isZhupengLike) {
@@ -40,20 +43,10 @@ const isSelected = computed<boolean>(() => {
 })
 
 const isNumberEnabled = computed<boolean>(() => {
-  return true
-  // TODO: SL-542
-  // return selfPlayStore.isXingpengNumberEnabled(currentXingpengNavId.value, padLeadingZero(props.number, 2))
-})
-
-const isDisabled = computed<boolean>(() => {
-  if (selfPlayStore.isZhupengLike) {
-    const hasPillarIndex = selfPlayStore.numberPillarMap[props.number] !== undefined
-    const isPillarNumber =
-      selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
-    return hasPillarIndex && !isPillarNumber
-  }
-
-  return false
+  return !!selfPlayStore.isXingpengNumberEnabled(
+    props.activeOdds as XingpengPlayType,
+    paddedNumber.value,
+  )
 })
 
 // TODO: 從後端取得被特殊標記的球號
@@ -88,7 +81,7 @@ const ballClass = computed(() => {
 })
 
 const rateClass = computed(() => {
-  return ['text-wave-blue', { '!bg-txt-attention-disable ': isDisabled.value }]
+  return [rateTextColor.value, { '!bg-txt-attention-disable ': !isNumberEnabled.value }]
 })
 
 const handleToggleNumber = (idx: number) => {
