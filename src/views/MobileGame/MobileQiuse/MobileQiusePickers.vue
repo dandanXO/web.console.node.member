@@ -146,7 +146,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
             betType: QiuseTypes.single,
             pickType: props.pickType,
             serial: props.tabIndex.toString(),
-          }) && 'bg-[#AAAAAA]',
+          }) && '!bg-[#AAAAAA]',
         ]"
       >
         <span
@@ -185,7 +185,7 @@ const getOddsTextColorClass = (changeBn: BigNumber) => {
             betType: betItem.betType,
             pickType: props.pickType,
             serial: props.tabIndex.toString(),
-          }) && 'bg-[#AAAAAA]',
+          }) && '!bg-[#AAAAAA]',
         ]"
       >
         <span
