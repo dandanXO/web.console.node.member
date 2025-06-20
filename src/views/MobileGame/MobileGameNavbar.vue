@@ -4,10 +4,11 @@ import { useRouter, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
 import MobileGameSelect from '@/components/MobileGameSelect'
-import { useGameStore } from '@/stores'
+import { useGameStore, usePlayStore } from '@/stores'
 
 const gameStore = useGameStore()
 const { currentGameId } = storeToRefs(gameStore)
+const playStore = usePlayStore()
 const router = useRouter()
 const route = useRoute()
 
@@ -33,6 +34,7 @@ const handleBackToGame = () => {
     name: 'game',
     params: {
       gameId: currentGameId.value,
+      playId: playStore.currentMainPlayId,
     },
   })
 }
