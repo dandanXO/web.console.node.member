@@ -152,7 +152,7 @@ const router = createRouter({
       name: 'game-rules',
       components: {
         pc: () => import('../views/Rules/RulesView.vue'),
-        mobile: () => import('../views/Rules/RulesView.vue'),
+        mobile: () => import('../views/MobileGameRules/MobileGameRules.vue'),
       },
       meta: {
         requiresAuth: true,
