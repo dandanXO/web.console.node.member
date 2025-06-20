@@ -116,9 +116,9 @@ onMounted(() => {
     >
       <div
         v-if="featureFlags.lineSelect"
-        class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
+        class="flex items-start gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
       >
-        <div class="flex min-w-11 items-center justify-center">
+        <div class="flex h-9 min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.lines') }}
         </div>
 
@@ -138,7 +138,7 @@ onMounted(() => {
         v-if="featureFlags.tensSelect"
         class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
       >
-        <div class="flex min-w-11 items-center justify-center">
+        <div class="flex min-w-11 items-start justify-center">
           {{ $t('mobileExpressPicker.tensDigit') }}
         </div>
 
@@ -156,9 +156,9 @@ onMounted(() => {
 
       <div
         v-if="featureFlags.onesSelect"
-        class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
+        class="flex items-start gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
       >
-        <div class="flex min-w-11 items-center justify-center">
+        <div class="flex h-9 min-w-11 items-center justify-center">
           {{ $t('mobileExpressPicker.onesDigit') }}
         </div>
 
@@ -175,8 +175,8 @@ onMounted(() => {
       </div>
 
       <template v-if="featureFlags.zodiacSelect">
-        <div class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1">
-          <div class="flex min-w-11 items-center justify-center">
+        <div class="flex items-start gap-2 border-b border-[#d0d0d0] px-1.5 py-1">
+          <div class="flex h-9 min-w-11 items-center justify-center">
             {{ $t('mobileExpressPicker.zodiac') }}
           </div>
 
@@ -192,8 +192,8 @@ onMounted(() => {
           </div>
         </div>
 
-        <div v-if="featureFlags.quickSelect" class="flex items-center gap-2 px-1.5 py-1">
-          <div class="flex min-w-11 items-center justify-center">
+        <div v-if="featureFlags.quickSelect" class="flex items-start gap-2 px-1.5 py-1">
+          <div class="flex h-9 min-w-11 items-center justify-center">
             {{ $t('mobileExpressPicker.express') }}
           </div>
 
