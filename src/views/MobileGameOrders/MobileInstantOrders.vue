@@ -265,7 +265,7 @@ const getOrderStatusText = (status: number) => {
               <td class="min-w-[176px] px-[5px] py-[8px]">
                 <div class="flex items-center justify-between">
                   <div class="font-roboto font-bold">
-                    {{ order.id?.slice(0, 10) }}
+                    {{ order.id }}
                   </div>
                   <span
                     class="ml-[10px] font-roboto text-[11px] font-normal leading-[18px] text-wave-red"
@@ -274,7 +274,13 @@ const getOrderStatusText = (status: number) => {
                   </span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <div class="text-[#FFEC87]">{{ order.amount }}</div>
+                  <div class="text-[#FFEC87]">
+                    {{
+                      new BigNumber(order.amount ?? 0).toNumber().toLocaleString('en-US', {
+                        maximumFractionDigits: 0,
+                      })
+                    }}
+                  </div>
                   <div class="text-right text-bw-100">
                     {{ toFixedWithoutTrailingZero(order.balance_after_created || 0, 0) }}
                   </div>
@@ -341,7 +347,7 @@ const getOrderStatusText = (status: number) => {
                       <span class="mr-1 font-bold text-[#E4D37B]">
                         {{
                           $t('gameOrders.totalBetsCount', {
-                            count: order.slips.length,
+                            count: order.slips_total,
                           })
                         }}
                       </span>

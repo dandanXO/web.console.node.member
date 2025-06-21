@@ -15,6 +15,7 @@ import { useGameStore, useSocketStore, useDuoxuanPlayStore, useAppStore } from '
 interface PlayStoreReturn {
   currentMainPlayId: WritableComputedRef<MainPlayType>
   currentDetailPlayId: ComputedRef<DetailPlayType>
+  previousMainPlayId: Ref<MainPlayType>
   currentStepData: Ref<Step | undefined>
   updateMainPlayId: (id: MainPlayType) => void
   resetPlayId: () => void
@@ -79,6 +80,9 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
   })
   const isEventsBinded = ref(false)
   const currentStepData = ref<Step>()
+
+  // 記錄上一次的 main playId，不受路由影響
+  const previousMainPlayId = ref<MainPlayType>(appStore.getDefaultPlayId())
 
   const getGameStepOfPlay = ({
     gameId,
@@ -158,9 +162,18 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
     },
   )
 
+  // 投注記錄按下返回遊戲的時候, 需要紀錄上一次的玩法,
+  // currentMainPlayId 在切換路由的時候會被重置, 因此需要監聽 currentMainPlayId 的變化
+  watch(currentMainPlayId, (newPlayId, oldPlayId) => {
+    if (oldPlayId && oldPlayId !== newPlayId) {
+      previousMainPlayId.value = oldPlayId
+    }
+  })
+
   return {
     currentMainPlayId,
     currentDetailPlayId,
+    previousMainPlayId,
     currentStepData,
     updateMainPlayId,
     resetPlayId,
