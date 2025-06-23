@@ -25,7 +25,7 @@ const orderStore = useOrderStore()
 
 const { getPlayTypeText } = usePlayTypeText()
 const { isComponentActive } = useIsComponentActive()
-const { currentOrder, orderSlips, currentPage, clearOrderSlips, getOrderSlipsFromWs } =
+const { currentOrder, orderSlips, currentPage, total, clearOrderSlips, getOrderSlipsFromWs } =
   useOrderSlips()
 
 const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
@@ -75,6 +75,7 @@ const bindEvents = () => {
       if (data.err === ErrorCode.success) {
         orderSlips.value = data.msg.slips
         currentPage.value = data.msg.page.index || 1
+        total.value = data.msg.page.total
         orderSlipsModalRef.value?.showModal()
       }
     },
@@ -249,6 +250,7 @@ onMounted(() => {
     @confirm="handleCloseOrderSlipsModal"
     @cancel="handleCloseOrderSlipsModal"
     :current-page="currentPage"
+    :total="total"
     @update:current-page="getOrderSlipsFromWs({ order: currentOrder!, page: $event })"
   />
 </template>

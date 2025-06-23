@@ -11,6 +11,8 @@ export const useOrderSlips = () => {
 
   const currentPage = ref(1)
 
+  const total = ref(1)
+
   const getOrderSlipsFromWs = ({
     order: _order,
     page = 1,
@@ -46,6 +48,7 @@ export const useOrderSlips = () => {
     currentOrder,
     orderSlips,
     currentPage,
+    total,
     clearOrderSlips,
     getOrderSlipsFromWs,
   }
