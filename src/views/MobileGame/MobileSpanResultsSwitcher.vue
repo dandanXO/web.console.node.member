@@ -99,7 +99,7 @@ onMounted(() => {
 
         <div
           class="absolute right-[10px] flex h-[14px] w-[14px] items-center justify-center rounded-full bg-[#6e6e6e]"
-          :class="isDetailOpen ? 'bottom-[7px]' : 'top-1/4'"
+          :class="isDetailOpen ? 'bottom-[15px]' : 'top-1/4'"
         >
           <img
             src="@/assets/images/mobile/arrow-close.svg"
