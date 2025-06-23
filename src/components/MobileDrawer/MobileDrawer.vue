@@ -7,6 +7,11 @@ import { useAuthStore, useGameStore } from '@/stores'
 import SwitchLang from '@/assets/images/mobile/switch-lang.svg'
 import SwitchMobile from '@/assets/images/mobile/switch-mobile.svg'
 import Logout from '@/assets/images/mobile/mobile-logout.svg'
+import Lang from '@/assets/images/mobile/switch-lang.svg'
+import Mobile from '@/assets/images/mobile/switch-mobile.svg'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const authStore = useAuthStore()
 const gameStore = useGameStore()
@@ -38,6 +43,7 @@ const handleClickMenu = (item: MenuItem) => {
   if (item.routeName) {
     router.push({ name: item.routeName, params: item.params })
   }
+
   hideDrawer()
 }
 
@@ -50,7 +56,7 @@ interface MenuItem {
 }
 
 const lobbyMenuItems: MenuItem[] = [
-  { text: 'lobbyNav.reports', onClick: handleClickMenu },
+  { text: t('lobbyNav.reports'), onClick: handleClickMenu },
   // TODO: Lobby 入口需要重構，以解耦 currentGameId (SL-616)
   // {
   //   text: 'lobbyNav.gameOrders',
@@ -58,49 +64,59 @@ const lobbyMenuItems: MenuItem[] = [
   //   params: { gameId: gameStore.currentGameId },
   //   onClick: handleClickMenu,
   // },
-  { text: 'lobbyNav.gameRules', onClick: handleClickMenu },
-  { text: 'lobbyNav.announcements', onClick: handleClickMenu },
-  { text: 'lobbyNav.personalInfo', onClick: handleClickMenu },
+  { text: t('lobbyNav.gameRules'), onClick: handleClickMenu },
+  { text: t('lobbyNav.announcements'), onClick: handleClickMenu },
+  { text: t('lobbyNav.personalInfo'), onClick: handleClickMenu },
   {
-    text: 'lobbyNav.switchLanguage',
+    text: t('lobbyNav.switchLanguage'),
     icon: SwitchLang,
     onClick: handleClickMenu,
   },
   {
-    text: 'lobbyNav.switchMobile',
+    text: t('lobbyNav.switchMobile'),
     icon: SwitchMobile,
     onClick: handleClickMenu,
   },
   {
-    text: 'topNav.logout',
+    text: t('topNav.logout'),
     icon: Logout,
     onClick: handleLogout,
   },
 ]
 
 const gameMenuItems: MenuItem[] = [
-  { text: 'gameNav.announcementsHistory', onClick: handleClickMenu },
-  { text: 'gameNav.contactUs', onClick: handleClickMenu },
-  { text: 'gameNav.rules', onClick: handleClickMenu },
-  { text: 'gameNav.currentSpanOrders', onClick: handleClickMenu },
-  { text: 'gameNav.personalInfo', onClick: handleClickMenu },
-  { text: 'gameNav.changePassword', onClick: handleClickMenu },
+  { text: t('gameNav.announcementsHistory'), onClick: handleClickMenu },
+  { text: t('gameNav.contactUs'), onClick: handleClickMenu },
   {
-    text: 'gameNav.gameResults',
+    text: t('gameNav.rules'),
+    routeName: 'game-rules',
+    params: { gameId: gameStore.currentGameId },
+    onClick: handleClickMenu,
+  },
+  { text: t('gameNav.currentSpanOrders'), onClick: handleClickMenu },
+  {
+    text: t('gameNav.personalInfo'),
+    routeName: 'personal-info',
+    params: { gameId: gameStore.currentGameId },
+    onClick: handleClickMenu,
+  },
+  { text: t('gameNav.changePassword'), onClick: handleClickMenu },
+  {
+    text: t('gameNav.gameResults'),
     routeName: 'game-results',
     params: { gameId: gameStore.currentGameId },
     onClick: handleClickMenu,
   },
   {
-    text: 'gameNav.gameOrders',
+    text: t('gameNav.gameOrders'),
     routeName: 'game-orders',
     params: { gameId: gameStore.currentGameId },
     onClick: handleClickMenu,
   },
-  { text: 'gameNav.reports', onClick: handleClickMenu },
-  { text: 'gameNav.ledger', onClick: handleClickMenu },
-  { text: 'gameNav.gameReportConnect', onClick: handleClickMenu },
-  { text: 'gameNav.logout', onClick: handleLogout },
+  { text: t('gameNav.reports'), onClick: handleClickMenu },
+  { text: t('gameNav.lang'), onClick: handleClickMenu, icon: Lang },
+  { text: t('gameNav.mobile'), onClick: handleClickMenu, icon: Mobile },
+  { text: t('gameNav.logout'), onClick: handleLogout, icon: Logout },
 ]
 
 const currentMenuItems = computed(() => {
@@ -146,7 +162,7 @@ onUnmounted(() => {
             class="bg-neutral-focus h-[60px] w-[60px] rounded-full text-neutral-content"
           />
         </div>
-        <div class="mb-[10px] h-[40px]">
+        <div class="mb-[10px] text-center">
           <div class="mt-2 text-sm font-bold text-main-400">{{ authStore.userInfo.username }}</div>
           <div class="text-sm text-[#D2D2D2]">[{{ authStore.userInfo.name }}]</div>
         </div>
@@ -175,13 +191,13 @@ onUnmounted(() => {
             v-if="item.icon"
             for="super-lottery-drawer"
             aria-label="close sidebar"
-            class="flex w-full items-center p-0"
+            class="flex w-full items-center gap-1 p-0"
           >
-            <img :src="item.icon" class="mr-2 h-5 w-5 p-0" />
-            {{ $t(item.text) }}
+            <img :src="item.icon" class="h-5 w-5 p-0" />
+            {{ item.text }}
           </label>
           <template v-else>
-            {{ $t(item.text) }}
+            {{ item.text }}
           </template>
         </li>
       </ul>

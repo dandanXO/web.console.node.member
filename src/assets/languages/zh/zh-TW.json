@@ -45,15 +45,15 @@
     "changePassword": "修改密碼",
     "gameResults": "開球結果",
     "gameOrders": "投注記錄",
-    "ledger": "總帳",
     "reports": "報表",
+    "lang": "語系切換",
+    "mobile": "切換手機版",
     "backToGame": "返回遊戲",
     "span": "期",
     "opened": "已開盤",
     "closed": "已關盤",
     "tillOpen": "距開盤",
     "tillClose": "距關盤",
-    "gameReportConnect": "介接遊戲報表",
     "logout": "登出"
   },
   "gameStatus": {
