@@ -59,6 +59,29 @@ export const useExpressPicker = () => {
     return arr
   }
 
+  const getTewei3NumbersByOnes = (digit: number, selectedLine: number) => {
+    const arr = []
+    const startRange = selectedLine
+    const endRange = selectedLine + 100
+
+    let num = startRange + digit
+
+    if (num % 10 !== digit) {
+      num = Math.floor(num / 10) * 10 + digit
+    }
+
+    if (num < startRange) {
+      num += 10
+    }
+
+    while (num < endRange) {
+      arr.push(num)
+      num += 10
+    }
+
+    return arr
+  }
+
   const getNumbersByZodiac = (zodiac: ZodiacType) => {
     const zodiacArr = [...appStore.orderedXiaosSets[zodiac]]
     return zodiacArr.filter((num) => num <= gameStore.currentGameNumbersCount)
@@ -158,6 +181,7 @@ export const useExpressPicker = () => {
     getNumbersByLine,
     getNumbersByTens,
     getNumbersByOnes,
+    getTewei3NumbersByOnes,
     getNumbersByZodiac,
     getNumbersByQuickType,
     getNumbersBySumType,

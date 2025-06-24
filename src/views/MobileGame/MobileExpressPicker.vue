@@ -32,6 +32,7 @@ const {
   getNumbersByOnes,
   getNumbersByZodiac,
   getNumbersByQuickType,
+  getTewei3NumbersByOnes,
 } = useExpressPicker()
 
 const pickerRef = ref<HTMLElement | null>(null)
@@ -83,29 +84,6 @@ const handleAddLineNumberQuickSelection = (digit: number) => {
 const handleAddTensDigitQuickSelection = (digit: number) => {
   const arr = getNumbersByTens(digit)
   quickSelect(arr)
-}
-
-const getTewei3NumbersByOnes = (digit: number, selectedLine: number) => {
-  const arr = []
-  const startRange = selectedLine
-  const endRange = selectedLine + 100
-
-  let num = startRange + digit
-
-  if (num % 10 !== digit) {
-    num = Math.floor(num / 10) * 10 + digit
-  }
-
-  if (num < startRange) {
-    num += 10
-  }
-
-  while (num < endRange) {
-    arr.push(num)
-    num += 10
-  }
-
-  return arr
 }
 
 const handleAddOnesDigitQuickSelection = (digit: number) => {
