@@ -104,7 +104,13 @@ watch(
 )
 
 watch(
-  () => [currentPage.value, pageSize, gameStore.currentGameId, gameStore.currentSpanInfo],
+  () => [
+    currentPage.value,
+    pageSize,
+    gameStore.currentGameId,
+    gameStore.currentSpanInfo,
+    props.orderStatus,
+  ],
   ([newPage, newPageSize, newGameId, newSpanInfo]) => {
     if (!newGameId || !newSpanInfo) return
 
