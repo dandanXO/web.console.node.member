@@ -13,7 +13,10 @@ interface FeatureFlags {
   quickSelect: boolean
 }
 
-const props = defineProps<{ featureFlagsOverride?: Partial<FeatureFlags> }>()
+const props = defineProps<{
+  featureFlagsOverride?: Partial<FeatureFlags>
+  selectedTewei3Line?: number
+}>()
 
 const emit = defineEmits<{
   (e: 'quickSelect', numbers: number[]): void
@@ -82,9 +85,37 @@ const handleAddTensDigitQuickSelection = (digit: number) => {
   quickSelect(arr)
 }
 
+const getTewei3NumbersByOnes = (digit: number, selectedLine: number) => {
+  const arr = []
+  const startRange = selectedLine
+  const endRange = selectedLine + 100
+
+  let num = startRange + digit
+
+  if (num % 10 !== digit) {
+    num = Math.floor(num / 10) * 10 + digit
+  }
+
+  if (num < startRange) {
+    num += 10
+  }
+
+  while (num < endRange) {
+    arr.push(num)
+    num += 10
+  }
+
+  return arr
+}
+
 const handleAddOnesDigitQuickSelection = (digit: number) => {
-  const arr = getNumbersByOnes(digit)
-  quickSelect(arr)
+  if (playStore.currentMainPlayId === 'TEWEI3' && props.selectedTewei3Line !== undefined) {
+    const arr = getTewei3NumbersByOnes(digit, props.selectedTewei3Line)
+    quickSelect(arr)
+  } else {
+    const arr = getNumbersByOnes(digit)
+    quickSelect(arr)
+  }
 }
 
 const handleAddZodiacSelection = (zodiac: ZodiacType) => {

@@ -22,7 +22,16 @@ const toggleExpressOpen = () => {
 }
 
 const handleQuickSelect = (numbers: number[]) => {
-  console.log('??', numbers)
+  const enabledNumbers = numbers.filter(
+    (num) => selfPlayStore.playStepMap[padLeadingZero(num, 3)]?.enabled,
+  )
+
+  if (selfPlayStore.isSameSelectedNumbers(enabledNumbers)) {
+    selfPlayStore.clearSelectedNumbers()
+  } else {
+    selfPlayStore.clearSelectedNumbers()
+    selfPlayStore.addSelectedNumbers(enabledNumbers)
+  }
 }
 </script>
 
@@ -53,9 +62,10 @@ const handleQuickSelect = (numbers: number[]) => {
   </div>
   <MobileExpressPicker
     v-model="expressPickerOpen"
+    :selected-tewei3-line="selectedTewei3Line"
     :feature-flags-override="{
       lineSelect: false,
-      tensSelect: true,
+      tensSelect: false,
       onesSelect: true,
       zodiacSelect: false,
       quickSelect: false,
