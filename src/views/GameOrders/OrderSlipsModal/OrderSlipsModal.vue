@@ -16,6 +16,7 @@ interface Props {
   onCancel: () => void
   order?: Order<OrderDataType<any>>
   orderSlips?: OrderDetailSlip[]
+  total: number
 }
 
 defineProps<Props>()
@@ -200,7 +201,7 @@ defineExpose({ showModal, close })
       <TablePagination
         class="mt-4 px-2.5"
         show-rows-per-page
-        :total-count="100"
+        :total-count="total"
         v-model:current-page="currentPage"
         :page-size="10"
       />
