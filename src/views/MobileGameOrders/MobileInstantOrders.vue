@@ -39,7 +39,6 @@ const summaryResult = computed(() => {
 })
 
 const summaryPotentialWin = computed(() => {
-  console.log(orderStore.gameOrderTotalSummary)
   if (
     !orderStore.gameOrderTotalSummary ||
     !orderStore.gameOrderTotalSummary.expect_reward_amount_2 ||
