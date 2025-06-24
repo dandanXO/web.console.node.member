@@ -40,7 +40,7 @@ onMounted(() => {
         <table class="table table-xs relative w-[calc(100vw+432px)]">
           <thead class="relative z-[2]">
             <tr
-              class="sticky top-0 h-[30px] border-b-[3px] border-b-[#FFEC87] bg-[#646464] font-noto-sans-tc text-[12px] font-[500] text-white"
+              class="sticky top-0 z-[2] h-[30px] border-b-[3px] border-b-[#FFEC87] bg-[#646464] font-noto-sans-tc text-[12px] font-[500] text-white"
             >
               <th
                 class="sticky left-0 top-0 z-[2] w-[92px] min-w-[92px] bg-[#646464] py-[6px] pl-[8px] pr-[8px]"
@@ -75,7 +75,7 @@ onMounted(() => {
           <tbody class="relative z-[1]">
             <tr v-for="spanInfo in formattedGameResults" :key="spanInfo.id">
               <td
-                class="sticky left-0 z-[2] w-[92px] min-w-[92px] border-r-2 border-r-[#494949] bg-bw-800 px-[5px]"
+                class="sticky left-0 z-[1] w-[92px] min-w-[92px] border-r-2 border-r-[#494949] bg-bw-800 px-[5px]"
               >
                 <div class="flex flex-col items-center">
                   <span class="text-[12px] font-[500]">{{
