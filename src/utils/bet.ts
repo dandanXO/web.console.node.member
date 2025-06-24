@@ -178,7 +178,7 @@ export const generateTaihaoTewei3Slips = ({
         slips.push({
           data: {
             amount: String(unit),
-            symbol: padLeadingZero(number, 2),
+            symbol: padLeadingZero(number, 3),
           },
         })
       }
