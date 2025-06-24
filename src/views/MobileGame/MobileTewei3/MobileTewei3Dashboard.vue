@@ -156,13 +156,17 @@ onMounted(() => {
 </script>
 
 <template>
-  <MobileTewei3Navbar v-model:linePanelExpanded="linePanelExpanded" />
-  <MobileTewei3LinePickerModal
-    v-model:linePanelExpanded="linePanelExpanded"
-    v-model:selectedTewei3Line="selectedTewei3Line"
-  />
-  <MobileTewei3NumberPickers :selectedTewei3Line="selectedTewei3Line" />
-
+  <div class="pb-20">
+    <MobileTewei3Navbar
+      v-model:linePanelExpanded="linePanelExpanded"
+      :selectedTewei3Line="selectedTewei3Line"
+    />
+    <MobileTewei3LinePickerModal
+      v-model:linePanelExpanded="linePanelExpanded"
+      v-model:selectedTewei3Line="selectedTewei3Line"
+    />
+    <MobileTewei3NumberPickers :selectedTewei3Line="selectedTewei3Line" />
+  </div>
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!selfPlayStore.selectedNumbersSet.size"
     :number-count="selfPlayStore.selectedNumbersSet.size"

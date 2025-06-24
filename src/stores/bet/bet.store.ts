@@ -341,11 +341,13 @@ export const useBetStore = defineStore('bet', () => {
         case 'TAIHAO': {
           clearDanmaBetsMap()
           taihaoPlayStore.clearSelectedNumbers()
+          taihaoPlayStore.updateTaihaoBetAmount(0)
           break
         }
         case 'TEWEI3': {
           clearDanmaBetsMap()
           tewei3PlayStore.clearSelectedNumbers()
+          tewei3PlayStore.updateTewei3BetAmount(0)
           break
         }
         default: {
