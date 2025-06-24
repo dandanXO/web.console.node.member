@@ -444,7 +444,8 @@
   },
   "pillarPicker": {
     "reselectTemaPillar": "特碼柱沒選號，請重新選定！",
-    "reselectPillar": "第{pillar}柱沒選號，請重新選定！"
+    "reselectPillar": "第{pillar}柱沒選號，請重新選定！",
+    "addPillarSuccess": "加柱成功"
   },
   "xingpengPillarPicker": {
     "lian2xing": "連二星",

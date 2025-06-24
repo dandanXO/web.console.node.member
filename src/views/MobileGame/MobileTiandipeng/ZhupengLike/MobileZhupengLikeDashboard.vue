@@ -117,6 +117,11 @@ const handleBetNumpadUpdate = (value: string) => {
   }
 }
 
+const confirmToAddPillar = () => {
+  if (selfPlayStore.getPillarNumbers().length > 0) toast.success(t('pillarPicker.addPillarSuccess'))
+  selfPlayStore.resetCurrentPillarIndex()
+}
+
 const openBetBottomModal = () => {
   if (!selfPlayStore.isPillarsContinuous) {
     const emptyIndex = selfPlayStore.getFirstEmptyPillarIndex(MIN_TIAN_ZHU_PILLAR_COUNT)
@@ -226,7 +231,7 @@ onMounted(() => {
     :number-count="selfPlayStore.getPillarNumbers().length"
     :confirm-text="$t('mobileSheet.confirmToAddPillar')"
     @clear="selfPlayStore.clearPillarNumbers()"
-    @confirm="selfPlayStore.resetCurrentPillarIndex()"
+    @confirm="confirmToAddPillar()"
   >
     <template #prepend-show>
       <div
