@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { padLeadingZero } from '@/utils/numbers'
+import { useTewei3PlayStore } from '@/stores'
+import MobileExpressPicker from '../MobileExpressPicker.vue'
 
 const linePanelExpanded = defineModel<boolean>('linePanelExpanded', { required: true })
 
@@ -7,8 +10,19 @@ defineProps<{
   selectedTewei3Line: number
 }>()
 
+const selfPlayStore = useTewei3PlayStore()
+const expressPickerOpen = ref(false)
+
 const handleExpandLinePanel = () => {
   linePanelExpanded.value = !linePanelExpanded.value
+}
+
+const toggleExpressOpen = () => {
+  expressPickerOpen.value = !expressPickerOpen.value
+}
+
+const handleQuickSelect = (numbers: number[]) => {
+  console.log('??', numbers)
 }
 </script>
 
@@ -25,5 +39,27 @@ const handleExpandLinePanel = () => {
     >
       <img class="mt-px h-[14px] w-[14px]" src="@/assets/images/expand-icon.svg" />
     </span>
+    <a
+      role="tab"
+      @click="toggleExpressOpen"
+      class="tab h-[40px] gap-[3px] font-noto-sans-tc text-[15px] font-medium text-bw-200"
+    >
+      <span>
+        {{ $t('tewei3.express') }}
+      </span>
+
+      <img class="mt-px" src="@/assets/images/expand-icon.svg" />
+    </a>
   </div>
+  <MobileExpressPicker
+    v-model="expressPickerOpen"
+    :feature-flags-override="{
+      lineSelect: false,
+      tensSelect: true,
+      onesSelect: true,
+      zodiacSelect: false,
+      quickSelect: false,
+    }"
+    @quickSelect="handleQuickSelect"
+  />
 </template>
