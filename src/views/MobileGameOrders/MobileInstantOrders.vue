@@ -39,6 +39,7 @@ const summaryResult = computed(() => {
 })
 
 const summaryPotentialWin = computed(() => {
+  console.log(orderStore.gameOrderTotalSummary)
   if (
     !orderStore.gameOrderTotalSummary ||
     !orderStore.gameOrderTotalSummary.expect_reward_amount_2 ||
@@ -231,7 +232,7 @@ const getOrderStatusText = (status: number) => {
         <thead>
           <tr class="border-b-[3px] border-[#FFEC87] bg-[#646464] font-noto-sans-tc">
             <th class="text-left text-[12px] text-white"></th>
-            <th class="w-[176px] py-[6px] text-left text-[12px] text-white">
+            <th class="w-[205px] py-[6px] text-left text-[12px] text-white">
               <div class="flex justify-between px-[5px]">
                 <span class="font-[500]">{{ $t('gameOrders.betAmount') }}</span>
                 <span class="font-[500]">{{ $t('gameOrders.balanceAfterBet') }}</span>
