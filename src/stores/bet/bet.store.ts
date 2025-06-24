@@ -1,5 +1,6 @@
 import { ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
+import BigNumber from 'bignumber.js'
 
 import {
   ErrorCode,
@@ -66,8 +67,8 @@ export const useBetStore = defineStore('bet', () => {
 
   // 當 03.99 回傳測試注單成功時, 用以記錄成功注單以展示 user preview
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
-  const testBetConfirmTotalAmount = ref<string>()
-  const testBetConfirmTotalSlips = ref<number>()
+  const testBetConfirmTotalAmount = ref<string>('0')
+  const testBetConfirmTotalSlips = ref<number>(0)
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const danmaTestBetErrors = ref<TestBetError[]>([])
@@ -113,6 +114,9 @@ export const useBetStore = defineStore('bet', () => {
     isTest?: boolean
     isShuangmian?: boolean
   } = {}) => {
+    testBetConfirmTotalSlips.value = 0
+    testBetConfirmTotalAmount.value = '0'
+
     const generateDanmaOrder = (slips: Slip[]): Order => ({
       game_id: gameStore.currentGameId,
       play_id: playStore.currentMainPlayId,
@@ -290,8 +294,15 @@ export const useBetStore = defineStore('bet', () => {
   ) => {
     if (data.err === ErrorCode.success) {
       testBetConfirmSlips.value = generateTestBetConfirmSlips(data.msg.orders)
-      testBetConfirmTotalAmount.value = getTestBetConfirmTotalAmount(data.msg.orders)
-      testBetConfirmTotalSlips.value = getTestBetConfirmTotalSlips(data.msg.orders)
+
+      /*
+        某些玩法收到的WS訊號會是多筆, 因此每次PostBets都要先清除 amount, total
+        再來計算總金額, 總注數
+      */
+      testBetConfirmTotalAmount.value = new BigNumber(testBetConfirmTotalAmount.value)
+        .plus(getTestBetConfirmTotalAmount(data.msg.orders))
+        .toString()
+      testBetConfirmTotalSlips.value += getTestBetConfirmTotalSlips(data.msg.orders)
       return
     } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
       switch (playId) {
