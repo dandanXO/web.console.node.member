@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
 
         <!-- Buttons -->
         <div class="flex justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
-          <BetActions @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+          <BetActions :hidePlaceBet="true" @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
         </div>
       </div>
     </div>
