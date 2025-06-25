@@ -34,6 +34,11 @@ defineProps<Props>()
     {{ slip.data.data.set.join(', ') }}
   </td>
 
+  <!-- 特尾三 投注內容 -->
+  <td v-else-if="slip.play_id.startsWith('TEWEI3')" class="text-wave-blue">
+    {{ slip.data.data.symbol }}
+  </td>
+
   <!-- 預設 投注內容 -->
   <td v-else class="text-wave-blue">{{ slip.data.data.number }}</td>
 </template>
