@@ -209,16 +209,16 @@ onMounted(() => {
               {{ order.amount }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-card-base">
-              {{ toFixedWithoutTrailingZero(order.balance_after_created || 0, 0) }}
+              {{ toFixedWithoutTrailingZero(order.balance_after_created, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-card-base">
-              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).potentialWin || 0, 0) }}
+              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).potentialWin, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
-              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).returnAmount || 0, 0) }}
+              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).returnAmount, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
-              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).result || 0, 0) }}
+              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).result, 0) }}
             </td>
             <td>
               <div class="delete-icon text-red h-[18px] w-[18px] cursor-pointer"></div>

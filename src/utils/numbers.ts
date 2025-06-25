@@ -1,5 +1,3 @@
-import BigNumber from 'bignumber.js'
-
 /**
  * 填補 0 開頭字串
  *
@@ -36,22 +34,29 @@ export const getDigitsSum = (num: number) =>
  * - 10.10 => "10.1"
  * - 10.12 => "10.12"
  * - 10.120 => "10.12"
- * - Invalid input => "0"
+ * - -300.00 => "-300.00"
+ * - Invalid input => ""
  */
-export const toFixedWithoutTrailingZero = (num: number | string, digits = 2): string => {
+export const toFixedWithoutTrailingZero = (
+  num: number | string | undefined,
+  digits = 2,
+): string => {
   if (typeof num !== 'number' && typeof num !== 'string') {
     return ''
   }
 
-  const bn = new BigNumber(num)
-
-  if (bn.isNaN()) {
+  const numberValue = typeof num === 'string' ? parseFloat(num) : num
+  if (isNaN(numberValue)) {
     return ''
   }
 
+  const fixedString = numberValue.toFixed(digits)
+
   // Regular expression explanation:
-  // \.?    - Matches an optional decimal point
-  // 0+     - Matches one or more zeros
-  // $      - Ensures the match is at the end of the string
-  return bn.toFixed(digits).replace(/\.?0+$/, '')
+  // \.      - Matches a decimal point (required)
+  // 0+      - Matches one or more zeros
+  // $       - Ensures the match is at the end of the string
+  const result = fixedString.replace(/\.0+$/, '')
+
+  return result
 }
