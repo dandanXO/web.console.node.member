@@ -17,7 +17,12 @@ defineProps<Props>()
     >
       <!-- 球號 -->
       <span class="text-txt-plateB">
-        {{ slip.data.data!.number }}
+        <template v-if="slip.data.data!.number">
+          {{ slip.data.data!.number }}
+        </template>
+        <template v-else>
+          {{ slip.data.data!.symbol }}
+        </template>
       </span>
 
       <!-- 分隔符 -->
