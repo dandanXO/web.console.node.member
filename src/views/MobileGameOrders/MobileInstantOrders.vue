@@ -290,12 +290,14 @@ const getOrderStatusText = (status: number) => {
               </td>
               <td>
                 <div class="pt-[18px] text-right text-txt-plateB">
-                  {{ getOrderBetResultObject(order).returnAmount ?? '-' }}
+                  {{
+                    toFixedWithoutTrailingZero(getOrderBetResultObject(order).returnAmount || 0, 0)
+                  }}
                 </div>
               </td>
               <td class="pr-[5px]">
                 <div class="min-w-[100px] pt-[18px] text-right text-txt-plateB">
-                  {{ getOrderBetResultObject(order).result ?? '-' }}
+                  {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).result || 0, 0) }}
                 </div>
               </td>
             </tr>

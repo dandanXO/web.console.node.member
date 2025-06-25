@@ -215,10 +215,10 @@ onMounted(() => {
               {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).potentialWin || 0, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
-              {{ getOrderBetResultObject(order).returnAmount }}
+              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).returnAmount || 0, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
-              {{ getOrderBetResultObject(order).result }}
+              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).result || 0, 0) }}
             </td>
             <td>
               <div class="delete-icon text-red h-[18px] w-[18px] cursor-pointer"></div>
