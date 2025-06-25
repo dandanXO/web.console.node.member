@@ -67,6 +67,7 @@ const handleQuickSelect = (numbers: number[]) => {
     :selected-tewei3-line="selectedTewei3Line"
     :feature-flags-override="{
       lineSelect: false,
+      hundredsSelect: true,
       tensSelect: false,
       onesSelect: true,
       zodiacSelect: false,

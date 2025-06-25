@@ -177,6 +177,18 @@ export const useExpressPicker = () => {
     return arr
   }
 
+  const getNumbersByHundreds = (digit: number) => {
+    const arr: number[] = []
+    const startRange = digit * 100
+    const endRange = digit * 100 + 100
+
+    for (let num = startRange; num < endRange; num++) {
+      arr.push(num)
+    }
+
+    return arr
+  }
+
   return {
     getNumbersByLine,
     getNumbersByTens,
@@ -185,5 +197,6 @@ export const useExpressPicker = () => {
     getNumbersByZodiac,
     getNumbersByQuickType,
     getNumbersBySumType,
+    getNumbersByHundreds,
   }
 }
