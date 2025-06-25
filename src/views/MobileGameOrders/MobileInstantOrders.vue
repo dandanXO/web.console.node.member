@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch, computed, nextTick, watchEffect } from 'vue'
+import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import { useGameStore, useOrderStore } from '@/stores'
@@ -24,10 +24,6 @@ const isLoading = ref(false)
 const loadingTarget = ref<HTMLDivElement | null>(null)
 const pageSize = 20 // Mobile 無法選擇 Page Size
 const activeOrder = ref<Order<OrderDataType<any>> | null>(null)
-
-watchEffect(() => {
-  console.log('activeOrder', activeOrder.value)
-})
 
 const summaryResult = computed(() => {
   if (
