@@ -28,7 +28,6 @@ import {
   generateQuancheTemaZhengmaSlips,
   generateQiuseSlips,
   generateShuangmianSlips,
-  generateTaihaoTewei3Slips,
   generateDanmaTestBetErrors,
   generateTestBetConfirmSlips,
   getTestBetConfirmTotalAmount,
@@ -37,6 +36,8 @@ import {
   generateTiandipengOrders,
   generateDuoxuanFuxuanOrders,
   generateDuoxuanDuozuOrders,
+  generateTaihaoSlips,
+  generateTewei3Slips,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -173,7 +174,7 @@ export const useBetStore = defineStore('bet', () => {
       }
 
       case 'TAIHAO': {
-        slips = generateTaihaoTewei3Slips({
+        slips = generateTaihaoSlips({
           isOddsMode: authStore.isOddsMode,
           betsMap: danmaBetsMap.value,
         })
@@ -186,7 +187,7 @@ export const useBetStore = defineStore('bet', () => {
       }
 
       case 'TEWEI3': {
-        slips = generateTaihaoTewei3Slips({
+        slips = generateTewei3Slips({
           isOddsMode: authStore.isOddsMode,
           betsMap: danmaBetsMap.value,
         })
