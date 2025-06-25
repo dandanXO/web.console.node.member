@@ -15,6 +15,7 @@ import {
 } from '@/types'
 import { usePlayTypeText, useIsComponentActive, useOrderSlips } from '@/composables'
 import { useOrderStore } from '@/stores'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import { OrderSlipsModal } from './OrderSlipsModal'
@@ -208,10 +209,10 @@ onMounted(() => {
               {{ order.amount }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-card-base">
-              {{ order.amount }}
+              {{ toFixedWithoutTrailingZero(order.balance_after_created || 0, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-card-base">
-              {{ getOrderBetResultObject(order).potentialWin }}
+              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).potentialWin || 0, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
               {{ getOrderBetResultObject(order).returnAmount }}

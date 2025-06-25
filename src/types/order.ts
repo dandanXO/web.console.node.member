@@ -58,7 +58,7 @@ export interface Order<D = string> {
   slips: Slip[]
   amount?: string
   data?: D
-  balance_after_created?: string
+  balance_after_created?: string // 投注後餘額
   balance_after_redeemed?: string
   balance_before_created?: string
   balance_before_redeemed?: string

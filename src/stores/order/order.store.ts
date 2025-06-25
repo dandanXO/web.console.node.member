@@ -64,7 +64,7 @@ export const useOrderStore = defineStore('order', () => {
           claimed_at: '',
           created_at: '',
           fields:
-            'game|span|slips|refund_amount|reward_amount|rebate_amount|remain_amount|expect_reward_amount_1|expect_reward_amount_2',
+            'game|span|slips|refund_amount|reward_amount|rebate_amount|remain_amount|expect_reward_amount_1|expect_reward_amount_2|balance_before_created|balance_after_created',
         },
       },
     })

@@ -6,6 +6,7 @@ import BigNumber from 'bignumber.js'
 
 import { useGameStore, useOrderStore } from '@/stores'
 import { OrderStatus, type Order, type OrderDataType } from '@/types'
+import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import MobileSlipsContent from './MobileSlipsContent.vue'
 
 const props = defineProps<{
@@ -198,16 +199,16 @@ const getOrderStatusText = (status: number) => {
 
       <div class="flex w-[100px] flex-col items-end justify-start pl-[5px]">
         <span class="text-[11px] font-[500] text-white">{{ $t('gameOrders.betAmount') }} </span>
-        <span class="font-roboto text-[12px] font-[500] text-[#FFEC87]">{{
-          orderStore.gameOrderTotalSummary?.amount
-        }}</span>
+        <span class="font-roboto text-[12px] font-[500] text-[#FFEC87]">
+          {{ orderStore.gameOrderTotalSummary?.amount }}
+        </span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center pl-[5px]">
         <span class="text-[11px] font-[500] text-white">
           {{ $t('gameOrders.potentialWin') }}
         </span>
-        <span class="text-right font-roboto text-[12px] font-[500] text-white"
-          >{{ summaryPotentialWin }}
+        <span class="text-right font-roboto text-[12px] font-[500] text-white">
+          {{ summaryPotentialWin }}
         </span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center">
@@ -275,14 +276,16 @@ const getOrderStatusText = (status: number) => {
                 <div class="flex items-center justify-between">
                   <div class="text-[#FFEC87]">{{ order.amount }}</div>
                   <div class="text-right text-bw-100">
-                    {{ order.balance_after_created ?? '-' }}
+                    {{ toFixedWithoutTrailingZero(order.balance_after_created || 0, 0) }}
                   </div>
                 </div>
               </td>
 
               <td>
                 <div class="pt-[18px] text-right text-bw-100">
-                  {{ getOrderBetResultObject(order).potentialWin ?? '-' }}
+                  {{
+                    toFixedWithoutTrailingZero(getOrderBetResultObject(order).potentialWin || 0, 0)
+                  }}
                 </div>
               </td>
               <td>
