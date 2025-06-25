@@ -1,19 +1,18 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
-import dayjs from 'dayjs'
-import { useI18n } from 'vue-i18n'
+import { ref, onMounted, onUnmounted, watch, computed, nextTick, watchEffect } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import { useGameStore, useOrderStore } from '@/stores'
 import { OrderStatus, type Order, type OrderDataType } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { MobileDynamicSlipsContent } from './MobileSlipsContent'
+
+import MobileSlipsBottomSheet from './MobileSlipsBottomSheet.vue'
+import { getOrderStatusClass, getOrderStatusText } from './utils'
 
 const props = defineProps<{
   orderStatus: OrderStatus | 'ALL'
 }>()
 
-const { t } = useI18n()
 const gameStore = useGameStore()
 const orderStore = useOrderStore()
 
@@ -24,6 +23,11 @@ const hasMore = ref(true)
 const isLoading = ref(false)
 const loadingTarget = ref<HTMLDivElement | null>(null)
 const pageSize = 20 // Mobile 無法選擇 Page Size
+const activeOrder = ref<Order<OrderDataType<any>> | null>(null)
+
+watchEffect(() => {
+  console.log('activeOrder', activeOrder.value)
+})
 
 const summaryResult = computed(() => {
   if (
@@ -50,12 +54,6 @@ const summaryPotentialWin = computed(() => {
     new BigNumber(orderStore.gameOrderTotalSummary?.remain_amount || 0),
   )
 })
-
-const isSameSlipAmount = (order: Order<OrderDataType<any>>) => {
-  const hasSets = order.data?.slips[0]?.data.sets?.length
-  const hasSet = order.data?.slips[0]?.data.set?.length
-  return hasSets || hasSet
-}
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -158,6 +156,17 @@ const resetBasicCondition = () => {
   isLoading.value = false
 }
 
+/**
+ * 點擊投注列表 row
+ */
+const handleRowClick = (id: string) => {
+  const order = orders.value.find((order) => order.id === id)
+
+  if (!order) return
+
+  activeOrder.value = order
+}
+
 onMounted(async () => {
   resetBasicCondition()
 
@@ -171,21 +180,6 @@ onMounted(async () => {
 onUnmounted(() => {
   observer.disconnect()
 })
-
-const handleRowClick = (id: string) => {
-  activeRowIds.value.has(id) ? activeRowIds.value.delete(id) : activeRowIds.value.add(id)
-}
-
-const getOrderStatusText = (status: number) => {
-  switch (status) {
-    case OrderStatus.CREATED:
-      return t('gameOrders.unsettled')
-    case OrderStatus.REDEEMED:
-      return t('gameOrders.settled')
-    default:
-      return '-'
-  }
-}
 </script>
 
 <template>
@@ -268,7 +262,8 @@ const getOrderStatusText = (status: number) => {
                     {{ order.id }}
                   </div>
                   <span
-                    class="ml-[10px] font-roboto text-[11px] font-normal leading-[18px] text-wave-red"
+                    class="ml-[10px] font-roboto text-[11px] font-normal leading-[18px]"
+                    :class="getOrderStatusClass(order.status as OrderStatus)"
                   >
                     {{ getOrderStatusText(order.status as OrderStatus) }}
                   </span>
@@ -307,58 +302,6 @@ const getOrderStatusText = (status: number) => {
                 </div>
               </td>
             </tr>
-
-            <!-- 展開的詳細資訊行 -->
-            <tr v-if="activeRowIds.has(order.id!)" class="last:border-b last:border-[#646464]">
-              <td class="bg-[#262626] font-noto-sans-tc text-[12px]" colspan="6">
-                <div class="py-[8px] pl-[27px] pr-[8px]">
-                  <div class="flex flex-col">
-                    <div class="flex justify-between py-[5px]">
-                      <div class="font-noto-sans-tc text-[12px] text-white">
-                        {{ $t(`games.${order.game?.id}`) }}
-                        <span class="font-roboto font-[700] text-[#FFF7CD]">
-                          {{ order.span?.code }}
-                          {{ $t('gameOrders.period') }}
-                        </span>
-                      </div>
-                      <div class="font-roboto text-[11px] text-bw-300">
-                        {{ dayjs(order.slips[0]?.created_at).format('MM-DD HH:mm:ss') }}
-                      </div>
-                    </div>
-
-                    <MobileDynamicSlipsContent :order="order" />
-
-                    <!-- 碰類玩法顯示 下注金額*注數 -->
-                    <div v-if="isSameSlipAmount(order)" class="pt-[5px] font-medium">
-                      <span>$</span>
-                      <span>{{ order.data?.slips[0].data.amount ?? '-' }}</span>
-                      <span class="mx-0.5">X</span>
-                      <span class="text-[#E4D37B]">
-                        {{ order.slips_total }}
-                      </span>
-                      <span class="mx-0.5 text-[#E4D37B]">{{ $t('gameOrders.bets') }}</span>
-                      <span class="mx-0.5">=</span>
-                      <span>
-                        ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
-                      </span>
-                    </div>
-
-                    <div v-else class="pt-[5px]">
-                      <span class="mr-1 font-bold text-[#E4D37B]">
-                        {{
-                          $t('gameOrders.totalBetsCount', {
-                            count: order.slips_total,
-                          })
-                        }}
-                      </span>
-                      <span>
-                        ${{ order.amount ? parseFloat(order.amount).toLocaleString() : '-' }}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </td>
-            </tr>
           </template>
         </tbody>
       </table>
@@ -370,4 +313,6 @@ const getOrderStatusText = (status: number) => {
       </div>
     </div>
   </div>
+
+  <MobileSlipsBottomSheet :active-order="activeOrder" @close="activeOrder = null" />
 </template>
