@@ -25,7 +25,7 @@ const currentComponent = computed(() => {
     case playId.value === 'QIUSE':
       return markRaw(QiuseSlipsContent)
 
-    case playId.value === 'TEWEI3':
+    case playId.value === 'TEWEI3' || playId.value === 'TAIHAO':
       return markRaw(Tewei3SlipsContent)
 
     case playId.value.startsWith('DUOXUAN'):

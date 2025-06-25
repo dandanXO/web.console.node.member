@@ -56,7 +56,10 @@ const playId = computed(() => props.order.data?.play_id)
     </div>
 
     <!-- 特尾三 -->
-    <div v-else-if="playId?.startsWith('TEWEI3')" class="text-wave-blue">
+    <div
+      v-else-if="playId?.startsWith('TEWEI3') || playId?.startsWith('TAIHAO')"
+      class="text-wave-blue"
+    >
       {{ order.data?.slips.map((slip: any) => slip.data.symbol).join(', ') }}
     </div>
 

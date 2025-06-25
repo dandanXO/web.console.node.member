@@ -35,7 +35,10 @@ defineProps<Props>()
   </td>
 
   <!-- 特尾三 投注內容 -->
-  <td v-else-if="slip.play_id.startsWith('TEWEI3')" class="text-wave-blue">
+  <td
+    v-else-if="slip.play_id.startsWith('TEWEI3') || slip.play_id.startsWith('TAIHAO')"
+    class="text-wave-blue"
+  >
     {{ slip.data.data.symbol }}
   </td>
 
