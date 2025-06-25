@@ -4,7 +4,7 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
-import { useGameStore, useAuthStore } from '@/stores'
+import { useGameStore, useAuthStore, usePlayStore } from '@/stores'
 import { SpanStatus } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { transformDaysToHours } from '@/utils/time'
@@ -12,9 +12,10 @@ import { transformDaysToHours } from '@/utils/time'
 import homeIconPath from '@/assets/images/home-icon.svg'
 import backToGameIconPath from '@/assets/images/back-to-game-icon.svg'
 
-const gameStore = useGameStore()
-const authStore = useAuthStore()
 const route = useRoute()
+const authStore = useAuthStore()
+const gameStore = useGameStore()
+const playStore = usePlayStore()
 
 interface NavItem {
   name: string
@@ -58,7 +59,7 @@ const navItems = computed<NavItem[]>(() => {
             name: 'game',
             label: 'gameNav.backToGame',
             icon: backToGameIconPath,
-            params: { gameId: gameStore.currentGameId },
+            params: { gameId: gameStore.currentGameId, playId: playStore.currentMainPlayId },
           },
         ]
       : []
