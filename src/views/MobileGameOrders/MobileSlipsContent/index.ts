@@ -5,3 +5,4 @@ export { default as MobileLianpengSlipsContent } from './MobileLianpengSlipsCont
 export { default as MobileZhupengSlipsContent } from './MobileZhupengSlipsContent.vue'
 export { default as MobileLianzhupengSlipsContent } from './MobileLianzhupengSlipsContent.vue'
 export { default as MobileDuoxuanFuxuanSlipsContent } from './MobileDuoxuanFuxuanSlipsContent.vue'
+export { default as MobileTaihoaTewei3SlipsContent } from './MobileTaihoaTewei3SlipsContent.vue'
