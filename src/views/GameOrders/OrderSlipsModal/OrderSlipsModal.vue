@@ -191,7 +191,7 @@ defineExpose({ showModal, close })
 
             <!-- 可贏 -->
             <td class="text-right">
-              {{ getSlipPotentialWin(slip) }}
+              {{ toFixedWithoutTrailingZero(getSlipPotentialWin(slip), 0) }}
             </td>
           </tr>
         </tbody>
