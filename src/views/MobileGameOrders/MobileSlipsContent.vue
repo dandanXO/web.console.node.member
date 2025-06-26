@@ -12,6 +12,7 @@ import {
   MobileLianzhupengSlipsContent,
   MobileZhupengSlipsContent,
   MobileDuoxuanFuxuanSlipsContent,
+  MobileTaihoaTewei3SlipsContent,
 } from './MobileSlipsContent'
 
 interface Props {
@@ -28,6 +29,9 @@ const currentComponent = computed(() => {
   switch (true) {
     case playId.value === 'QIUSE':
       return markRaw(MobileQiuseSlipsContent)
+
+    case playId.value === 'TEWEI3' || playId.value === 'TAIHAO':
+      return markRaw(MobileTaihoaTewei3SlipsContent)
 
     case playId.value.startsWith('DUOXUAN'):
       return markRaw(MobileDuoxuanFuxuanSlipsContent)

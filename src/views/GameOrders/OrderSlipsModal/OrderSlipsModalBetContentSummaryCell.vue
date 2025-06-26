@@ -55,6 +55,14 @@ const playId = computed(() => props.order.data?.play_id)
       <TiandipengSlipsContent :order="order" show-all />
     </div>
 
+    <!-- 特尾三 -->
+    <div
+      v-else-if="playId?.startsWith('TEWEI3') || playId?.startsWith('TAIHAO')"
+      class="text-wave-blue"
+    >
+      {{ order.data?.slips.map((slip: any) => slip.data.symbol).join(', ') }}
+    </div>
+
     <!-- 預設、正碼、特碼 -->
     <div v-else class="text-wave-blue">
       {{ order.data?.slips.map((slip: any) => slip.data.number).join(', ') }}

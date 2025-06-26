@@ -10,6 +10,7 @@ import ZhupengSlipsContent from './ZhupengSlipsContent.vue'
 import LianzhupengSlipsContent from './LianzhupengSlipsContent.vue'
 import DuoxuanFuxuanSlipsContent from './DuoxuanFuxuanSlipsContent.vue'
 import TiandipengSlipsContent from './TiandipengSlipsContent.vue'
+import TaihoaTewei3SlipsContent from './TaihoaTewei3SlipsContent.vue'
 
 interface Props {
   order: Order<OrderDataType<any>>
@@ -23,6 +24,9 @@ const currentComponent = computed(() => {
   switch (true) {
     case playId.value === 'QIUSE':
       return markRaw(QiuseSlipsContent)
+
+    case playId.value === 'TEWEI3' || playId.value === 'TAIHAO':
+      return markRaw(TaihoaTewei3SlipsContent)
 
     case playId.value.startsWith('DUOXUAN'):
       return markRaw(DuoxuanFuxuanSlipsContent)
