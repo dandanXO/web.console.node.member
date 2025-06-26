@@ -7,13 +7,17 @@ import { useExpressPicker } from '@/composables'
 
 interface FeatureFlags {
   lineSelect: boolean
+  hundredsSelect: boolean
   tensSelect: boolean
   onesSelect: boolean
   zodiacSelect: boolean
   quickSelect: boolean
 }
 
-const props = defineProps<{ featureFlagsOverride?: Partial<FeatureFlags> }>()
+const props = defineProps<{
+  featureFlagsOverride?: Partial<FeatureFlags>
+  selectedTewei3Line?: number
+}>()
 
 const emit = defineEmits<{
   (e: 'quickSelect', numbers: number[]): void
@@ -29,6 +33,8 @@ const {
   getNumbersByOnes,
   getNumbersByZodiac,
   getNumbersByQuickType,
+  getTewei3NumbersByOnes,
+  getNumbersByHundreds,
 } = useExpressPicker()
 
 const pickerRef = ref<HTMLElement | null>(null)
@@ -37,12 +43,15 @@ const height = ref()
 
 const featureFlags = computed<FeatureFlags>(() => ({
   lineSelect: false,
+  hundredsSelect: false,
   tensSelect: true,
   onesSelect: true,
   zodiacSelect: true,
   quickSelect: true,
   ...props.featureFlagsOverride,
 }))
+
+const hundredsCount = 10
 
 const tensCount = computed(() => {
   return playStore.currentMainPlayId === 'TAIHAO' ? 10 : 5
@@ -82,9 +91,19 @@ const handleAddTensDigitQuickSelection = (digit: number) => {
   quickSelect(arr)
 }
 
-const handleAddOnesDigitQuickSelection = (digit: number) => {
-  const arr = getNumbersByOnes(digit)
+const handleHundredsDigitQuickSelection = (digit: number) => {
+  const arr = getNumbersByHundreds(digit)
   quickSelect(arr)
+}
+
+const handleAddOnesDigitQuickSelection = (digit: number) => {
+  if (playStore.currentMainPlayId === 'TEWEI3' && props.selectedTewei3Line !== undefined) {
+    const arr = getTewei3NumbersByOnes(digit, props.selectedTewei3Line)
+    quickSelect(arr)
+  } else {
+    const arr = getNumbersByOnes(digit)
+    quickSelect(arr)
+  }
 }
 
 const handleAddZodiacSelection = (zodiac: ZodiacType) => {
@@ -128,6 +147,26 @@ onMounted(() => {
             :key="n"
             class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
             @click="handleAddLineNumberQuickSelection(n - 1)"
+          >
+            {{ n - 1 }}
+          </div>
+        </div>
+      </div>
+
+      <div
+        v-if="featureFlags.hundredsSelect"
+        class="flex items-center gap-2 border-b border-[#d0d0d0] px-1.5 py-1"
+      >
+        <div class="flex min-w-11 items-start justify-center">
+          {{ $t('mobileExpressPicker.tensDigit') }}
+        </div>
+
+        <div class="grid flex-1 grid-cols-5 gap-2">
+          <div
+            v-for="n in hundredsCount"
+            :key="n"
+            class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
+            @click="handleHundredsDigitQuickSelection(n - 1)"
           >
             {{ n - 1 }}
           </div>

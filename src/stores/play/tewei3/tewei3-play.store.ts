@@ -16,8 +16,8 @@ export const useTewei3PlayStore = defineStore('tewei3-play', () => {
     toggleSelectedNumber,
     clearSelectedNumbers,
     // hasSelectedNumbers,
-    // addSelectedNumbers,
-    // isSameSelectedNumbers,
+    addSelectedNumbers,
+    isSameSelectedNumbers,
   } = useSelectedNumbers()
 
   const tewei3BetAmount = ref(0)
@@ -66,6 +66,8 @@ export const useTewei3PlayStore = defineStore('tewei3-play', () => {
     selectedNumbersSet,
     toggleSelectedNumber,
     clearSelectedNumbers,
+    addSelectedNumbers,
+    isSameSelectedNumbers,
     resetNumberPickers,
   }
 })

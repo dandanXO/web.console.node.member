@@ -161,7 +161,36 @@ export const generateShuangmianSlips = ({
   return slips
 }
 
-export const generateTaihaoTewei3Slips = ({
+export const generateTaihaoSlips = ({
+  isOddsMode,
+  betsMap,
+}: {
+  isOddsMode: boolean
+  betsMap: Map<string, number>
+}) => {
+  const slips: Slip[] = []
+
+  if (isOddsMode) {
+    if (betsMap.size === 0) return slips
+
+    betsMap.forEach((unit, number) => {
+      if (BigNumber(unit).gt(0)) {
+        slips.push({
+          data: {
+            amount: String(unit),
+            symbol: padLeadingZero(number, 2),
+          },
+        })
+      }
+    })
+  } else {
+    // TODO: 成本盤 slips
+  }
+
+  return slips
+}
+
+export const generateTewei3Slips = ({
   isOddsMode,
   betsMap,
 }: {
