@@ -7,7 +7,7 @@ import BigNumber from 'bignumber.js'
 import { useGameStore, useOrderStore } from '@/stores'
 import { OrderStatus, type Order, type OrderDataType } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import MobileSlipsContent from './MobileSlipsContent.vue'
+import { MobileDynamicSlipsContent } from './MobileSlipsContent'
 
 const props = defineProps<{
   orderStatus: OrderStatus | 'ALL'
@@ -320,7 +320,7 @@ const getOrderStatusText = (status: number) => {
                       </div>
                     </div>
 
-                    <MobileSlipsContent :order="order" />
+                    <MobileDynamicSlipsContent :order="order" />
 
                     <!-- 碰類玩法顯示 下注金額*注數 -->
                     <div v-if="isSameSlipAmount(order)" class="pt-[5px] font-medium">
@@ -328,7 +328,7 @@ const getOrderStatusText = (status: number) => {
                       <span>{{ order.data?.slips[0].data.amount ?? '-' }}</span>
                       <span class="mx-0.5">X</span>
                       <span class="text-[#E4D37B]">
-                        {{ order.slips.length }}
+                        {{ order.slips_total }}
                       </span>
                       <span class="mx-0.5 text-[#E4D37B]">{{ $t('gameOrders.bets') }}</span>
                       <span class="mx-0.5">=</span>
