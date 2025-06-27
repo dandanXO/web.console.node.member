@@ -6,5 +6,5 @@ export const getSlipPotentialWin = (
 ) => {
   const potentialWin = new BigNumber(slip.expect_reward_amount_2).minus(slip.remain_amount)
   if (potentialWin.isNaN()) return '-'
-  return potentialWin.toNumber().toLocaleString('en', { maximumFractionDigits: 2 })
+  return potentialWin.toNumber().toLocaleString('en', { maximumFractionDigits: 0 })
 }
