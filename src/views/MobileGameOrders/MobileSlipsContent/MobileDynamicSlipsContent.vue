@@ -4,16 +4,15 @@ import { computed, markRaw } from 'vue'
 import { usePlayTypeText } from '@/composables'
 import type { Order, OrderDataType } from '@/types'
 
-import {
-  MobileDefaultSlipsContent,
-  MobileQiuseSlipsContent,
-  MobileShuangmianSlipsContent,
-  MobileLianpengSlipsContent,
-  MobileLianzhupengSlipsContent,
-  MobileZhupengSlipsContent,
-  MobileDuoxuanFuxuanSlipsContent,
-  MobileTaihoaTewei3SlipsContent,
-} from './MobileSlipsContent'
+import MobileDefaultSlipsContent from './MobileDefaultSlipsContent.vue'
+import MobileQiuseSlipsContent from './MobileQiuseSlipsContent.vue'
+import MobileShuangmianSlipsContent from './MobileShuangmianSlipsContent.vue'
+import MobileTiandipengSlipsContent from './MobileTiandipengSlipsContent.vue'
+import MobileLianpengSlipsContent from './MobileLianpengSlipsContent.vue'
+import MobileLianzhupengSlipsContent from './MobileLianzhupengSlipsContent.vue'
+import MobileZhupengSlipsContent from './MobileZhupengSlipsContent.vue'
+import MobileDuoxuanFuxuanSlipsContent from './MobileDuoxuanFuxuanSlipsContent.vue'
+import MobileTaihaoTewei3SlipsContent from './MobileTaihaoTewei3SlipsContent.vue'
 
 interface Props {
   order: Order<OrderDataType<any>>
@@ -31,13 +30,16 @@ const currentComponent = computed(() => {
       return markRaw(MobileQiuseSlipsContent)
 
     case playId.value === 'TEWEI3' || playId.value === 'TAIHAO':
-      return markRaw(MobileTaihoaTewei3SlipsContent)
+      return markRaw(MobileTaihaoTewei3SlipsContent)
 
     case playId.value.startsWith('DUOXUAN'):
       return markRaw(MobileDuoxuanFuxuanSlipsContent)
 
     case playId.value.endsWith('_SHUANGMIAN'):
       return markRaw(MobileShuangmianSlipsContent)
+
+    case playId.value.startsWith('TIANDIPENG'):
+      return markRaw(MobileTiandipengSlipsContent)
 
     case playId.value.endsWith('_LIANPENG'):
       return markRaw(MobileLianpengSlipsContent)
