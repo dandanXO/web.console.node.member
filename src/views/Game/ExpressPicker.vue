@@ -164,19 +164,32 @@ const handleAddSumSelection = (type: SumSelectionType) => {
       </div>
 
       <div class="flex items-center justify-between">
-        <div class="text-[13px]">{{ $t('expressPicker.number') }}</div>
-        <input
-          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
-          :class="`${expressEnterNumber ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
-          v-model="expressEnterNumber"
-          type="number"
-          placeholder="0"
-          @keydown="preventNonNumberKeyDown"
-          @keypress.enter="handleEnterKeydown"
-          min="1"
-          :max="currentGameNumbersCount"
-          step="1"
-        />
+        <div class="text-[13px]">{{ $t('expressPicker.number') }}A</div>
+        <label
+          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base"
+          :class="`${expressEnterNumber ? 'border-wave-blue bg-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
+          style="display: flex; align-items: center"
+        >
+          <input
+            v-model="expressEnterNumber"
+            type="number"
+            class="w-full flex-1 border-none bg-transparent text-center text-[12px] font-[500] text-txt-card-base outline-none placeholder:text-txt-card-base"
+            placeholder="0"
+            @keydown="preventNonNumberKeyDown"
+            @keypress.enter="handleEnterKeydown"
+            min="1"
+            :max="currentGameNumbersCount"
+            step="1"
+            style="background: transparent"
+          />
+          <img
+            v-show="expressEnterNumber"
+            class="mr-[-6px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
+            src="@/assets/images/modal-close-icon.svg"
+            alt="close button"
+            @click="expressEnterNumber = ''"
+          />
+        </label>
 
         <div class="text-[13px]">
           {{
@@ -185,17 +198,31 @@ const handleAddSumSelection = (type: SumSelectionType) => {
               : $t('expressPicker.units')
           }}
         </div>
-        <input
-          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent"
-          :class="`${expressEnterUnits ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
-          v-model="expressEnterUnits"
-          placeholder="0"
-          @keydown="preventNonNumberKeyDown"
-          @keydown.enter="handleEnterKeydown"
-          :min="minBetUnits"
-          :max="maxBetUnits"
-          :step="minBetUnits"
-        />
+        <label
+          class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base"
+          :class="`${expressEnterUnits ? 'border-wave-blue bg-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
+          style="display: flex; align-items: center"
+        >
+          <input
+            v-model="expressEnterUnits"
+            type="number"
+            class="w-full flex-1 border-none bg-transparent text-center text-[12px] font-[500] text-txt-card-base outline-none placeholder:text-txt-card-base"
+            placeholder="0"
+            @keydown="preventNonNumberKeyDown"
+            @keydown.enter="handleEnterKeydown"
+            :min="minBetUnits"
+            :max="maxBetUnits"
+            :step="minBetUnits"
+            style="background: transparent"
+          />
+          <img
+            v-show="expressEnterUnits"
+            class="mr-[-6px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
+            src="@/assets/images/modal-close-icon.svg"
+            alt="close button"
+            @click="expressEnterUnits = ''"
+          />
+        </label>
       </div>
     </div>
 
@@ -324,17 +351,30 @@ const handleAddSumSelection = (type: SumSelectionType) => {
       <div class="flex items-center justify-between gap-3 text-nowrap">
         <div class="text-[13px] font-[400]">{{ $t('expressPicker.accumulate') }}</div>
 
-        <input
-          class="input input-xs min-w-[125px] flex-1 rounded-[3px] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus:outline-none focus:placeholder:text-transparent"
-          :class="`${expressAddUnits ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
-          v-model="expressAddUnits"
-          type="number"
-          placeholder="0"
-          @keydown="preventNonNumberKeyDown"
-          :min="minBetUnits"
-          :max="maxBetUnits"
-          :step="minBetUnits"
-        />
+        <label
+          class="input input-xs min-w-[125px] flex-1 rounded-[3px] py-[2px] text-center text-[12px] font-[500] text-[#66666670] focus-within:outline-none focus:placeholder:text-transparent"
+          :class="`${expressAddUnits ? 'border-wave-blue bg-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
+          style="display: flex; align-items: center"
+        >
+          <input
+            v-model="expressAddUnits"
+            type="number"
+            class="flex-1 border-none bg-transparent text-center text-[12px] font-[500] outline-none placeholder:text-txt-card-base"
+            placeholder="0"
+            @keydown="preventNonNumberKeyDown"
+            :min="minBetUnits"
+            :max="maxBetUnits"
+            :step="minBetUnits"
+            style="background: transparent"
+          />
+          <img
+            v-show="expressAddUnits"
+            class="mr-[-6px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
+            src="@/assets/images/modal-close-icon.svg"
+            alt="close button"
+            @click="expressAddUnits = ''"
+          />
+        </label>
         <div class="text-[13px] font-[400]">
           {{ authStore.isOddsMode ? $t('expressPicker.yuan') : $t('expressPicker.unit') }}
         </div>

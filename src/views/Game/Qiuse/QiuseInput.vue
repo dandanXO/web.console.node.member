@@ -68,25 +68,44 @@ const handleChipClick = (chip: number) => {
   const newUnits = new BigNumber(currentUnits || 0).plus(chip).toNumber()
   betStore.updateDanmaBetsMap(fullBetType, newUnits)
 }
+
+const handleClearInput = () => {
+  const fullBetType = getQiuseFullBetType({
+    color: props.color as QiuseColors,
+    type: currentBetType.value,
+  })
+  betStore.updateDanmaBetsMap(fullBetType, 0)
+}
 </script>
 
 <template>
   <div class="dropdown dropdown-top">
-    <input
-      @input="(e) => handleInput(e, betItem.betType)"
-      @focus="() => handleInputFocus(betItem.betType)"
-      @keydown="preventNonNumberKeyDown"
-      :value="betUnits(betItem.betType)"
-      :placeholder="authStore.isOddsMode ? '0' : '0.00'"
-      :min="minBetUnits"
-      :max="maxBetUnits"
-      :step="minBetUnits"
-      :disabled="!enabled"
-      :class="`${betUnits(betItem.betType) ? 'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
-      type="number"
-      ref="inputRef"
-      class="input input-sm mr-2.5 flex h-[23px] w-[192px] min-w-[45px] rounded-[3px] py-[2px] text-end text-[12px] focus:border-none focus:bg-bw-600 focus:outline-none focus:placeholder:text-transparent disabled:border-none disabled:bg-bw-300"
-    />
+    <label
+      class="input input-sm mr-2.5 flex h-[23px] w-[192px] min-w-[45px] items-center gap-[3px] rounded-[3px] py-[2px] focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base disabled:border-none disabled:bg-bw-300"
+      :class="`${betUnits(betItem.betType) ? 'border-wave-blue bg-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
+    >
+      <input
+        class="flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
+        @input="(e) => handleInput(e, betItem.betType)"
+        @focus="() => handleInputFocus(betItem.betType)"
+        @keydown="preventNonNumberKeyDown"
+        :value="betUnits(betItem.betType)"
+        :placeholder="authStore.isOddsMode ? '0' : '0.00'"
+        :min="minBetUnits"
+        :max="maxBetUnits"
+        :step="minBetUnits"
+        :disabled="!enabled"
+        type="number"
+        ref="inputRef"
+      />
+      <img
+        v-show="betUnits(betItem.betType)"
+        class="mr-[-8px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
+        src="@/assets/images/modal-close-icon.svg"
+        alt="close button"
+        @click="handleClearInput"
+      />
+    </label>
     <ChipSelector
       :chips="TEMP_CHIPS"
       :inputRef="inputRef"

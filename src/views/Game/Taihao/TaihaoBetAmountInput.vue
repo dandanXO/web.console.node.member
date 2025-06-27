@@ -33,6 +33,14 @@ const handleChipClick = (chip: number) => {
     betStore.updateDanmaBetsMap(number.toString(), selfPlayStore.taihaoBetAmount)
   }
 }
+
+const handleClearInput = () => {
+  selfPlayStore.updateTaihaoBetAmount(0)
+
+  for (const number of selfPlayStore.selectedNumbersSet) {
+    betStore.updateDanmaBetsMap(number.toString(), 0)
+  }
+}
 </script>
 
 <template>
@@ -42,21 +50,31 @@ const handleChipClick = (chip: number) => {
     </div>
 
     <div class="relative">
-      <input
-        ref="inputRef"
-        type="number"
-        class="focus:border-1 input h-6 w-[168px] rounded-[3px] bg-bw-200 pr-6 text-end text-[12px] text-txt-card-base focus:border-none focus:outline-none focus:placeholder:text-transparent disabled:bg-bw-300"
+      <label
+        class="input flex h-6 w-[168px] items-center gap-[3px] rounded-[3px] pr-6 focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base disabled:bg-bw-300"
         :class="{
-          'border-none': !selfPlayStore.taihaoBetAmount,
-          'border-1 border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base':
-            selfPlayStore.taihaoBetAmount,
+          'bg-bw-200 text-txt-card-base': !selfPlayStore.taihaoBetAmount,
+          'border-wave-blue bg-white text-txt-card-base': selfPlayStore.taihaoBetAmount,
         }"
-        :value="selfPlayStore.taihaoBetAmount || undefined"
-        :placeholder="authStore.isOddsMode ? '0' : '0.00'"
-        @input="handleInput"
-        @keydown="preventNonNumberKeyDown"
-        @focus="handleInputFocus"
-      />
+      >
+        <input
+          ref="inputRef"
+          type="number"
+          class="flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
+          :value="selfPlayStore.taihaoBetAmount || undefined"
+          :placeholder="authStore.isOddsMode ? '0' : '0.00'"
+          @input="handleInput"
+          @keydown="preventNonNumberKeyDown"
+          @focus="handleInputFocus"
+        />
+        <img
+          v-show="selfPlayStore.taihaoBetAmount"
+          class="mr-[-8px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
+          src="@/assets/images/modal-close-icon.svg"
+          alt="close button"
+          @click="handleClearInput"
+        />
+      </label>
       <ChipSelector
         class="absolute -top-1 right-0 -translate-y-full"
         :chips="CHIP_AMOUNTS"

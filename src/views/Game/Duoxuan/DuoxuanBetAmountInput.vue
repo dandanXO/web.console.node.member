@@ -47,6 +47,10 @@ const handleChipClick = (chip: number) => {
     incrementAmount: chip,
   })
 }
+
+const handleClearInput = () => {
+  betStore.updateDuoxuanBetsMap({ play: selfPlayStore.currentDuoxuanId, amount: 0 })
+}
 </script>
 
 <template>
@@ -56,22 +60,32 @@ const handleChipClick = (chip: number) => {
     </div>
 
     <div class="relative">
-      <input
-        ref="inputRef"
-        type="number"
-        class="focus:border-1 input h-6 w-[168px] rounded-[3px] bg-bw-200 pr-6 text-end text-[12px] text-txt-card-base focus:outline-none focus:placeholder:text-transparent disabled:bg-bw-300"
+      <label
+        class="input flex h-6 w-[168px] items-center gap-[3px] rounded-[3px] pr-6 focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base disabled:bg-bw-300"
         :class="{
           'pointer-events-none': isDisabled,
-          'border-none': !betAmount,
-          ' border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base':
-            betAmount,
+          'bg-bw-200 text-txt-card-base': !betAmount,
+          'border-wave-blue bg-white text-txt-card-base': betAmount,
         }"
-        :value="betAmount"
-        :placeholder="authStore.isOddsMode ? '0' : '0.00'"
-        @input="handleInput"
-        @keydown="preventNonNumberKeyDown"
-        @focus="handleInputFocus"
-      />
+      >
+        <input
+          ref="inputRef"
+          type="number"
+          class="flex-1 border-none text-end text-[12px] text-txt-card-base outline-none placeholder:text-txt-card-base"
+          :value="betAmount"
+          :placeholder="authStore.isOddsMode ? '0' : '0.00'"
+          @input="handleInput"
+          @keydown="preventNonNumberKeyDown"
+          @focus="handleInputFocus"
+        />
+        <img
+          v-show="betAmount"
+          class="mr-[-8px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
+          src="@/assets/images/modal-close-icon.svg"
+          alt="close button"
+          @click="handleClearInput"
+        />
+      </label>
       <ChipSelector
         class="absolute -top-1 right-0 -translate-y-full"
         :chips="CHIP_AMOUNTS"
