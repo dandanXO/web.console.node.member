@@ -17,6 +17,14 @@ const props = defineProps<Props>()
 
 const emit = defineEmits<Emits>()
 
+const playId = computed(() => props.order.data!.play_id)
+
+const showEllipsis = computed(() => {
+  if (playId.value.startsWith('TIANDIPENG') && playId.value.endsWith('LIANPENG')) return false
+
+  return (props.order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT
+})
+
 /** 是否每一注單的下注金額都相同 (星碰、特串、多選等等) */
 const hasSameSlipAmount = computed(() => {
   const hasSets = props.order.data?.slips[0]?.data.sets?.length
@@ -29,12 +37,7 @@ const hasSameSlipAmount = computed(() => {
   <div class="flex flex-col">
     <DynamicSlipsContent :order="order" />
 
-    <div
-      v-if="(order.slips_total ?? 0) > MIN_SHOWING_SLIPS_COUNT"
-      class="font-medium text-txt-card-base"
-    >
-      ⋯
-    </div>
+    <div v-if="showEllipsis" class="font-medium text-txt-card-base">⋯</div>
 
     <!-- 碰類玩法顯示 下注金額*注數 -->
     <div v-if="hasSameSlipAmount" class="mt-[5px] font-bold">
