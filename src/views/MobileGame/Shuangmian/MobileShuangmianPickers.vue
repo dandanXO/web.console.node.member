@@ -66,7 +66,7 @@ const getOddsTextColorClass = (symbol: string) => {
       @click="handleToggleShuangmianBetType(item.symbol)"
       :key="item.symbol"
       :class="[
-        !isSymbolEnabled(item.symbol) ? 'border-none bg-[#aaaaaa]' : '',
+        !isSymbolEnabled(item.symbol) ? 'border-none !bg-[#aaaaaa]' : '',
         'flex h-[44px] items-center justify-start rounded-[8px] border border-bw-300 px-[10px]',
         isSelected(item.symbol) ? `border-main-900 bg-main-900 text-white` : 'bg-bw-50',
       ]"
