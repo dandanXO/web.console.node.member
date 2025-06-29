@@ -31,14 +31,13 @@ import {
   generateShuangmianSlips,
   generateDanmaTestBetErrors,
   generateTestBetConfirmSlips,
-  getTestBetConfirmTotalAmount,
-  getTestBetConfirmTotalSlips,
   generateXingpengOrders,
   generateTiandipengOrders,
   generateDuoxuanFuxuanOrders,
   generateDuoxuanDuozuOrders,
   generateTaihaoSlips,
   generateTewei3Slips,
+  calculateAccumulatedTestBetConfirmState,
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
@@ -69,6 +68,26 @@ export const useBetStore = defineStore('bet', () => {
   const testBetConfirmSlips = ref<TestBetConfirmSlip[]>([])
   const testBetConfirmTotalAmount = ref<string>('0')
   const testBetConfirmTotalSlips = ref<number>(0)
+
+  const clearTestBetConfirmState = () => {
+    testBetConfirmSlips.value = []
+    testBetConfirmTotalAmount.value = '0'
+    testBetConfirmTotalSlips.value = 0
+  }
+
+  const updateTestBetConfirmTotalsWithAccumulation = (orders: Order[], playId: DetailPlayType) => {
+    const currentState = {
+      slips: testBetConfirmSlips.value,
+      totalAmount: testBetConfirmTotalAmount.value,
+      totalSlips: testBetConfirmTotalSlips.value,
+    }
+
+    const newState = calculateAccumulatedTestBetConfirmState(currentState, orders, playId)
+
+    testBetConfirmSlips.value = newState.slips
+    testBetConfirmTotalAmount.value = newState.totalAmount
+    testBetConfirmTotalSlips.value = newState.totalSlips
+  }
 
   // 當 03.99 回傳測試注單錯誤時, 用以記錄錯誤的注單, key值為錯誤代碼, value為錯誤注單的號碼array
   const danmaTestBetErrors = ref<TestBetError[]>([])
@@ -114,8 +133,11 @@ export const useBetStore = defineStore('bet', () => {
     isTest?: boolean
     isShuangmian?: boolean
   } = {}) => {
-    testBetConfirmTotalSlips.value = 0
-    testBetConfirmTotalAmount.value = '0'
+    if (isTest) {
+      clearTestBetConfirmState()
+    } else {
+      isConfirmBetLoading.value = true
+    }
 
     const generateDanmaOrder = (slips: Slip[]): Order => ({
       game_id: gameStore.currentGameId,
@@ -123,10 +145,6 @@ export const useBetStore = defineStore('bet', () => {
       span_id: gameStore.currentGameSetting?.span?.id!,
       slips,
     })
-
-    if (!isTest) {
-      isConfirmBetLoading.value = true
-    }
 
     let slips: Slip[] = []
     const orders: Order[] = []
@@ -293,16 +311,7 @@ export const useBetStore = defineStore('bet', () => {
     data: SocketResponseData<{ test: boolean; orders: Order[] }>,
   ) => {
     if (data.err === ErrorCode.success) {
-      testBetConfirmSlips.value = generateTestBetConfirmSlips(data.msg.orders)
-
-      /*
-        某些玩法收到的WS訊號會是多筆, 因此每次PostBets都要先清除 amount, total
-        再來計算總金額, 總注數
-      */
-      testBetConfirmTotalAmount.value = new BigNumber(testBetConfirmTotalAmount.value)
-        .plus(getTestBetConfirmTotalAmount(data.msg.orders))
-        .toString()
-      testBetConfirmTotalSlips.value += getTestBetConfirmTotalSlips(data.msg.orders)
+      updateTestBetConfirmTotalsWithAccumulation(data.msg.orders, playId)
       return
     } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
       switch (playId) {
