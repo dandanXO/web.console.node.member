@@ -6,6 +6,7 @@ import BigNumber from 'bignumber.js'
 import { useAuthStore, useBetStore, useGameStore, useTaihaoPlayStore } from '@/stores'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
+import { getValidRateChangeBn } from '@/utils/rate'
 import ChipSelector from '../ChipSelector.vue'
 
 interface Props {
@@ -54,6 +55,24 @@ const retainRate = computed<string>(() => {
   const changeBn = changeBn0.plus(changeBn1)
 
   return baseBn.plus(changeBn).toString()
+})
+
+const rateDisplayClasses = computed(() => {
+  if (
+    (authStore.isOddsMode && !rewardRateObj.value) ||
+    (!authStore.isOddsMode && !retainRateObj.value)
+  )
+    return ''
+
+  const changeBn = getValidRateChangeBn(
+    authStore.isOddsMode ? rewardRateObj.value : retainRateObj.value,
+  )
+
+  return changeBn.isZero()
+    ? 'text-wave-blue'
+    : (authStore.isOddsMode ? !changeBn.isPositive() : changeBn.isPositive())
+      ? 'text-wave-red'
+      : 'text-wave-green'
 })
 
 const betUnits = computed(() => {
@@ -127,7 +146,10 @@ const handleChipClick = (chip: number) => {
 
     <div class="flex w-7/12 flex-col gap-[3px] p-1">
       <!-- 本金 (信用版) or 賠率 (現金版) -->
-      <div class="flex h-5 items-center justify-end text-[16px] font-[700] text-txt-attention">
+      <div
+        class="flex h-5 items-center justify-end text-[16px] font-[700]"
+        :class="rateDisplayClasses"
+      >
         {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
       </div>
 
