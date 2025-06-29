@@ -17,6 +17,7 @@ interface Props {
   showCancelButton?: boolean
   disableBackdrop?: boolean
 }
+
 withDefaults(defineProps<Props>(), {
   showConfirmButton: true,
   showConfirmLoading: false,
@@ -27,9 +28,10 @@ withDefaults(defineProps<Props>(), {
 const dialogRef = ref<HTMLDialogElement | null>(null)
 
 const emit = defineEmits<{
-  (e: 'onCloseModal'): void
-  (e: 'onCancelModal'): void
-  (e: 'onConfirmModal'): void
+  (e: 'close'): void
+  (e: 'cancel'): void
+  (e: 'confirm'): void
+  (e: 'dismiss'): void
 }>()
 
 defineExpose({
@@ -66,7 +68,7 @@ defineExpose({
           class="ml-auto mr-[-15px] h-[40px] w-[40px] cursor-pointer p-[10px]"
           src="@/assets/images/modal-close-icon.svg"
           alt="close button"
-          @click="emit('onCloseModal')"
+          @click="emit('close'), emit('dismiss')"
         />
       </div>
       <div :class="bodyClass">
@@ -77,7 +79,7 @@ defineExpose({
         <button
           v-if="showCancelButton"
           class="btn h-fit min-h-[30px] rounded-[20px] border-[#666] bg-[#666] px-[20px] py-[5px] text-[12px] font-[700] text-white hover:border-txt-card-tit hover:bg-txt-card-tit"
-          @click="emit('onCancelModal')"
+          @click="emit('cancel'), emit('dismiss')"
         >
           {{ cancelButtonText || $t('modal.cancel') }}
         </button>
@@ -86,7 +88,7 @@ defineExpose({
           v-if="showConfirmButton"
           class="btn h-fit min-h-[30px] rounded-[20px] border-main-700 bg-main-700 px-[20px] py-[5px] text-[13px] font-[700] text-white hover:border-main-900 hover:bg-main-900"
           :class="{ 'pointer-events-none border-wave-gray bg-wave-gray': showConfirmLoading }"
-          @click="emit('onConfirmModal')"
+          @click="emit('confirm')"
         >
           <span v-if="showConfirmLoading" class="loading loading-spinner loading-xs absolute" />
           <!-- 使用 invisible 維持 button 原有寬度 -->
@@ -97,7 +99,7 @@ defineExpose({
       </div>
     </div>
     <form v-if="!disableBackdrop" method="dialog" class="modal-backdrop">
-      <button class="cursor-default" @click="emit('onCloseModal')">Close</button>
+      <button class="cursor-default" @click="emit('close'), emit('dismiss')">Close</button>
     </form>
   </dialog>
 </template>

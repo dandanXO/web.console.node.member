@@ -45,7 +45,7 @@ const handleConfirmBet = () => {
   betStore.postBetsToWs()
 }
 
-const handleCancelBet = () => {
+const handleDismissBet = () => {
   betResultModalRef.value?.close()
   showConfirmLoading.value = false
 }
@@ -152,8 +152,8 @@ onMounted(() => {
       ref="betResultModalRef"
       :bet-req-msg="betReqMsg"
       :show-confirm-loading="showConfirmLoading"
-      :on-confirm="handleConfirmBet"
-      :on-cancel="handleCancelBet"
+      @confirm="handleConfirmBet"
+      @dismiss="handleDismissBet"
     />
   </div>
 </template>

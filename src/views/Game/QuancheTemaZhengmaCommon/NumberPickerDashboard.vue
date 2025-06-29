@@ -56,7 +56,7 @@ const handleConfirmBet = () => {
   betStore.postBetsToWs()
 }
 
-const handleCancelBet = () => {
+const handleDismissBet = () => {
   betConfirmModal.value?.close()
   betStore.updateConfirmBetLoading(false)
 }
@@ -161,8 +161,8 @@ onBeforeUnmount(() => {
     <DanmaBetConfirmModal
       ref="betConfirmModal"
       :show-confirm-loading="betStore.isConfirmBetLoading"
-      :on-confirm="handleConfirmBet"
-      :on-cancel="handleCancelBet"
+      @confirm="handleConfirmBet"
+      @dismiss="handleDismissBet"
     />
 
     <DanmaBetErrorModal ref="betErrorModal" />

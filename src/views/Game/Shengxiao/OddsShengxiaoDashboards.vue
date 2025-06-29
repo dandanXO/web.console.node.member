@@ -86,7 +86,7 @@ onMounted(() => {
   <ShengxiaoBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
-    :on-confirm="handleConfirmBet"
-    :on-cancel="() => betResultModalRef?.close()"
+    @confirm="handleConfirmBet"
+    @dismiss="() => betResultModalRef?.close()"
   />
 </template>
