@@ -1,6 +1,7 @@
 import type { QiuseColors, QiuseTypes } from '@/types'
 import type { Order } from '@/types/order'
 import type { DetailPlayType } from '@/types/play'
+import BigNumber from 'bignumber.js'
 
 export const isQuancheTemaZhengmaOrder = (order: Order) => {
   return order.play_id === 'QUANCHE' || order.play_id === 'TEMA' || order.play_id === 'ZHENGMA'
@@ -38,4 +39,18 @@ export const getQiuseFullBetType = ({ color, type }: { color: QiuseColors; type:
 
 export const isTaihaoTewei3 = (playId: string | DetailPlayType): boolean => {
   return ['TAIHAO', 'TEWEI3'].includes(playId)
+}
+
+export const getXingpengFormattedOdds = (odds: string) => {
+  /*
+    當星碰的賠率超過5位數的時候, 隱藏小數點 
+   */
+
+  const oddsBn = new BigNumber(odds)
+
+  if (oddsBn.isGreaterThan(100000)) {
+    return oddsBn.integerValue(BigNumber.ROUND_DOWN).toString()
+  }
+
+  return odds
 }
