@@ -18,7 +18,13 @@ const inputRef = ref<HTMLInputElement>()
 const currentNumber = computed<number>(() => props.tabIndex * 100 + props.number)
 const paddedNumber = computed(() => padLeadingZero(currentNumber.value, 3))
 
+const isNumberEnabled = computed<boolean>(() => {
+  return !!selfPlayStore.playStepMap[paddedNumber.value]?.enabled
+})
+
 const handleToggleNumber = () => {
+  if (!isNumberEnabled.value) return
+
   selfPlayStore.toggleSelectedNumber(currentNumber.value)
   if (isSelected.value) inputRef.value?.focus()
 }
@@ -61,7 +67,10 @@ const retainRate = computed<string>(() => {
 <template>
   <div
     @click="handleToggleNumber"
-    :class="isSelected ? 'bg-txt-attention-light' : null"
+    :class="[
+      isSelected ? 'bg-txt-attention-light' : null,
+      !isNumberEnabled ? '!bg-txt-attention-disable' : null,
+    ]"
     class="flex w-[94px] cursor-pointer items-center justify-between border-b-[1px] border-r-[1px] border-[#ECECEC] px-[4px] py-[7px]"
   >
     <div
