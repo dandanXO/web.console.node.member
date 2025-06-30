@@ -16,6 +16,7 @@ const socketStore = useSocketStore()
 const { isMobile } = useIsMobile()
 
 watch(isMobile, (newValue) => {
+  // FIXME: Trigger build (remove this line later)
   if (newValue) {
     setRootFontSize()
   } else {
