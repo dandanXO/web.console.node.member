@@ -4,6 +4,7 @@ import BigNumber from 'bignumber.js'
 
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { useAuthStore, useTewei3PlayStore } from '@/stores'
+import { getValidRateChangeBn } from '@/utils/rate'
 
 const props = defineProps<{
   number: number
@@ -62,6 +63,24 @@ const retainRate = computed<string>(() => {
 
   return baseBn.plus(changeBn).toString()
 })
+
+const rateDisplayClasses = computed(() => {
+  if (
+    (authStore.isOddsMode && !rewardRateObj.value) ||
+    (!authStore.isOddsMode && !retainRateObj.value)
+  )
+    return ''
+
+  const changeBn = getValidRateChangeBn(
+    authStore.isOddsMode ? rewardRateObj.value : retainRateObj.value,
+  )
+
+  return changeBn.isZero()
+    ? 'text-wave-blue'
+    : (authStore.isOddsMode ? !changeBn.isPositive() : changeBn.isPositive())
+      ? 'text-wave-red'
+      : 'text-wave-green'
+})
 </script>
 
 <template>
@@ -78,7 +97,7 @@ const retainRate = computed<string>(() => {
     >
       {{ padLeadingZero(currentNumber, 3) }}
     </div>
-    <div class="font-montserrat text-[16px] font-[700] text-wave-red">
+    <div class="font-montserrat text-[16px] font-[700]" :class="rateDisplayClasses">
       {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
     </div>
   </div>
