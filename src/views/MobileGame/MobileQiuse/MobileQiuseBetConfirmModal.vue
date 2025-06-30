@@ -55,50 +55,52 @@ defineExpose({ showModal, close })
       <slot name="subtitle" />
     </template>
 
-    <div
-      v-for="slip in betStore.testBetConfirmSlips"
-      :key="slip.play_id"
-      class="mb-[15px] mt-[30px] flex flex-col"
-    >
-      <div class="grid w-full grid-cols-2 content-between items-center justify-between">
-        <div
-          v-for="info in slip.slipInfo"
-          :key="info.number"
-          class="flex items-center gap-[5px] p-[5px]"
-        >
-          <span :class="[getSlipTextColor(info), 'text-[15px] font-[700]']">{{
-            $t(`qiuse.${info.symbol}`)
-          }}</span>
-          <span>@</span>
-          <span class="text-[15px] font-[400] text-wave-red">{{
-            toFixedWithoutTrailingZero(info.reward_rate, 2)
-          }}</span>
-          <span class="text-[14px] font-[700] text-txt-base">${{ info.amount }}</span>
-        </div>
-      </div>
-
+    <div class="max-h-[calc(85dvh-105px)] overflow-y-auto">
       <div
-        v-show="
-          slip.play_id !==
-          betStore.testBetConfirmSlips[betStore.testBetConfirmSlips.length - 1].play_id
-        "
-        class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
-      ></div>
-    </div>
+        v-for="slip in betStore.testBetConfirmSlips"
+        :key="slip.play_id"
+        class="mb-[15px] mt-[30px] flex flex-col"
+      >
+        <div class="grid w-full grid-cols-2 content-between items-center justify-between">
+          <div
+            v-for="info in slip.slipInfo"
+            :key="info.number"
+            class="flex items-center gap-[5px] p-[5px]"
+          >
+            <span :class="[getSlipTextColor(info), 'text-[15px] font-[700]']">{{
+              $t(`qiuse.${info.symbol}`)
+            }}</span>
+            <span>@</span>
+            <span class="text-[15px] font-[400] text-wave-red">{{
+              toFixedWithoutTrailingZero(info.reward_rate, 2)
+            }}</span>
+            <span class="text-[14px] font-[700] text-txt-base">${{ info.amount }}</span>
+          </div>
+        </div>
 
-    <div class="flex min-h-8 items-center bg-[#494949] p-1.5 font-arial text-sm">
-      <div class="flex items-center gap-1">
-        <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
-        <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-[#83B4FF]">{{ betStore.testBetConfirmTotalSlips }}</span>
+        <div
+          v-show="
+            slip.play_id !==
+            betStore.testBetConfirmSlips[betStore.testBetConfirmSlips.length - 1].play_id
+          "
+          class="divider my-[5px] before:h-[1px] before:bg-[#E8E8E8] after:h-[1px] after:bg-[#E8E8E8]"
+        ></div>
       </div>
 
-      <div class="flex-1"></div>
+      <div class="flex min-h-8 items-center bg-[#494949] p-1.5 font-arial text-sm">
+        <div class="flex items-center gap-1">
+          <span class="font-bold text-white">{{ $t('mobileModal.slipCount') }}</span>
+          <span class="font-bold text-[#888]">|</span>
+          <span class="font-bold text-[#83B4FF]">{{ betStore.testBetConfirmTotalSlips }}</span>
+        </div>
 
-      <div class="flex items-center gap-1">
-        <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
-        <span class="font-bold text-[#888]">|</span>
-        <span class="font-bold text-main-400">{{ betStore.testBetConfirmTotalAmount }}</span>
+        <div class="flex-1"></div>
+
+        <div class="flex items-center gap-1">
+          <span class="font-bold text-white">{{ $t('mobileModal.betAmount') }}</span>
+          <span class="font-bold text-[#888]">|</span>
+          <span class="font-bold text-main-400">{{ betStore.testBetConfirmTotalAmount }}</span>
+        </div>
       </div>
     </div>
   </MobileModal>
