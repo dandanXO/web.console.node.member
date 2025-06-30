@@ -561,3 +561,34 @@ export const getTestBetConfirmTotalAmount = (orders: Order[]): string => {
 export const getTestBetConfirmTotalSlips = (orders: Order[]): number => {
   return orders.reduce((total, order) => total + order.slips.length, 0)
 }
+
+export const needsTestBetAccumulation = (playId: string): boolean => {
+  const multiOrderPlayTypes = ['XINGPENG', 'TIANDIPENG', 'DUOXUAN']
+  return multiOrderPlayTypes.some((keyword) => playId.includes(keyword))
+}
+
+export const calculateAccumulatedTestBetConfirmState = (
+  currentState: { slips: TestBetConfirmSlip[]; totalAmount: string; totalSlips: number },
+  newOrders: Order[],
+  playId: string,
+) => {
+  if (needsTestBetAccumulation(playId)) {
+    const newSlips = generateTestBetConfirmSlips(newOrders)
+    const newTotalAmount = new BigNumber(currentState.totalAmount)
+      .plus(getTestBetConfirmTotalAmount(newOrders))
+      .toString()
+    const newTotalSlips = currentState.totalSlips + getTestBetConfirmTotalSlips(newOrders)
+
+    return {
+      slips: [...currentState.slips, ...newSlips],
+      totalAmount: newTotalAmount,
+      totalSlips: newTotalSlips,
+    }
+  } else {
+    return {
+      slips: generateTestBetConfirmSlips(newOrders),
+      totalAmount: getTestBetConfirmTotalAmount(newOrders),
+      totalSlips: getTestBetConfirmTotalSlips(newOrders),
+    }
+  }
+}
