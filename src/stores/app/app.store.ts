@@ -35,8 +35,8 @@ const playNavTabs: {
       // { title: '過關', id: Math.random() },
       // { title: '七碼位數', id: Math.random() },
 
-      { title: '生肖雙面', id: 'SHENGXIAO_SHUANGMIAN' },
-      { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
+      // { title: '生肖雙面', id: 'SHENGXIAO_SHUANGMIAN' },
+      // { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
     ],
   },
   {
@@ -47,9 +47,9 @@ const playNavTabs: {
       { title: '天地碰', id: 'TIANDIPENG' },
       { title: '多選不中 - 複選', id: 'DUOXUANBUZHONG_FUXUAN' },
       { title: '多選不中 - 多組', id: 'DUOXUANBUZHONG_DUOZU' },
-      { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
-      { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
-      { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
+      // { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
+      // { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
+      // { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
     ],
   },
   {
@@ -58,19 +58,19 @@ const playNavTabs: {
     children: [
       { title: '多選不中 - 複選', id: 'DUOXUANBUZHONG_FUXUAN' },
       { title: '多選不中 - 多組', id: 'DUOXUANBUZHONG_DUOZU' },
-      { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
-      { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
+      // { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
+      // { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
     ],
   },
-  {
-    title: '生肖',
-    id: 'SHENGXIAO',
-    children: [
-      { title: '生肖/雙面', id: 'SHENGXIAO_SHUANGMIAN' },
-      { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
-      { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
-    ],
-  },
+  // {
+  //   title: '生肖',
+  //   id: 'SHENGXIAO',
+  //   children: [
+  //     { title: '生肖/雙面', id: 'SHENGXIAO_SHUANGMIAN' },
+  //     { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
+  //     { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
+  //   ],
+  // },
 ]
 
 // Mobile 支援的玩法
