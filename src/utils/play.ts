@@ -41,16 +41,16 @@ export const isTaihaoTewei3 = (playId: string | DetailPlayType): boolean => {
   return ['TAIHAO', 'TEWEI3'].includes(playId)
 }
 
-export const getXingpengFormattedOdds = (odds: string) => {
+export const formatXingpengRate = (value: string) => {
   /*
-    當星碰的賠率超過5位數的時候, 隱藏小數點 
+    當星碰的數值超過5位數的時候, 隱藏小數點 
    */
 
-  const oddsBn = new BigNumber(odds)
+  const valueBn = new BigNumber(value)
 
-  if (oddsBn.isGreaterThan(100000)) {
-    return oddsBn.integerValue(BigNumber.ROUND_DOWN).toString()
+  if (valueBn.isGreaterThanOrEqualTo(10000)) {
+    return valueBn.integerValue(BigNumber.ROUND_DOWN).toString()
   }
 
-  return odds
+  return value
 }
