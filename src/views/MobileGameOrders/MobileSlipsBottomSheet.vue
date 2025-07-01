@@ -2,6 +2,7 @@
 import dayjs from 'dayjs'
 import BigNumber from 'bignumber.js'
 import { computed, onMounted, watch } from 'vue'
+import { storeToRefs } from 'pinia'
 
 import type { Order, OrderDataType, OrderStatus, Slip } from '@/types'
 import { MobileBottomSheet } from '@/components/MobileBottomSheet'
@@ -11,7 +12,6 @@ import { useSlipsStore } from '@/stores/order/slips.store'
 
 import { getOrderStatusClass, getOrderStatusText } from './utils'
 import MobileSlipsContent from './MobileSlipsContent.vue'
-import { storeToRefs } from 'pinia'
 
 const props = defineProps<{
   activeOrder: Order<OrderDataType> | null
@@ -35,7 +35,7 @@ const getSlipPotentialWin = (slip: Slip) => {
   const expectRewardAmount2 = new BigNumber(slip.expect_reward_amount_2 || 0)
   const remainAmount = new BigNumber(slip.remain_amount || 0)
 
-  return expectRewardAmount2.minus(remainAmount).toString()
+  return toFixedWithoutTrailingZero(expectRewardAmount2.minus(remainAmount).toString(), 0)
 }
 
 const handleClickPrevPage = () => {
