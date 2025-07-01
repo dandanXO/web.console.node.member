@@ -83,6 +83,12 @@ export const ErrorMessages: { [key: string]: string } = {
   '1000': 'SITE_FAILED', // 站台相關異常
   '1001': 'SITE_FAILED_REASON_UNKNOWN', // 站台相關異常：不明原因
   '1011': 'SITE_FAILED_REASON_NOT_EXIST', // 站台相關異常：站台不存在
+  '1100': 'ORDER_FAILED', // 訂單相關異常
+  '1101': 'ORDER_FAILED_REASON_UNKNOWN', // 訂單相關異常：不明原因
+  '1111': 'ORDER_FAILED_REASON_NOT_EXIST', // 訂單相關異常：站台不存在
+  '1200': 'SLIP_FAILED', // 注單相關異常
+  '1201': 'SLIP_FAILED_REASON_UNKNOWN', // 注單相關異常：不明原因
+  '1211': 'SLIP_FAILED_REASON_NOT_EXIST', // 注單相關異常：站台不存在
   '10000': 'GAMETYPE_FAILED', // 遊戲類別相關異常
   '10001': 'GAMETYPE_FAILED_REASON_UNKNOWN', // 遊戲類別相關異常：不明原因
   '10002': 'GAMETYPE_FAILED_REASON_NOT_EXIST', // 遊戲類別相關異常：遊戲類別不存在
