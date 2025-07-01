@@ -2,13 +2,12 @@
 import dayjs from 'dayjs'
 import BigNumber from 'bignumber.js'
 import { computed, onMounted, watch } from 'vue'
-import { storeToRefs } from 'pinia'
 
 import type { Order, OrderDataType, OrderStatus, Slip } from '@/types'
 import { MobileBottomSheet } from '@/components/MobileBottomSheet'
 import { usePlayTypeText } from '@/composables'
+import { useOrderSlips } from '@/composables/useOrderSlips'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { useSlipsStore } from '@/stores/order/slips.store'
 
 import { getOrderStatusClass, getOrderStatusText } from './utils'
 import MobileSlipsContent from './MobileSlipsContent.vue'
@@ -19,8 +18,7 @@ const props = defineProps<{
 
 defineEmits(['close'])
 
-const { orderSlips, pagination } = storeToRefs(useSlipsStore())
-const { getOrderSlipsFromWs, bindEvents } = useSlipsStore()
+const { orderSlips, pagination, getOrderSlipsFromWs, bindEvents } = useOrderSlips()
 
 const { getPlayTypeText } = usePlayTypeText()
 const playId = computed(() => props.activeOrder?.data?.play_id ?? '')

@@ -3,17 +3,8 @@ import dayjs from 'dayjs'
 import BigNumber from 'bignumber.js'
 import { computed, onMounted, ref } from 'vue'
 
-import { useSocketStore } from '@/stores'
-import {
-  ErrorCode,
-  OrderStatus,
-  type Order,
-  type OrderDataType,
-  type OrderDetailSlip,
-  type Pagination,
-  type SocketResponseData,
-} from '@/types'
-import { usePlayTypeText, useIsComponentActive, useOrderSlips } from '@/composables'
+import { OrderStatus, type Order, type OrderDataType } from '@/types'
+import { usePlayTypeText, useOrderSlips } from '@/composables'
 import { useOrderStore } from '@/stores'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
@@ -21,15 +12,13 @@ import EmptySlipsIcon from '@/assets/images/empty-slips-icon.svg'
 import { OrderSlipsModal } from './OrderSlipsModal'
 import CollapsibleSlips from './CollapsibleSlips.vue'
 
-const socketStore = useSocketStore()
 const orderStore = useOrderStore()
 
 const { getPlayTypeText } = usePlayTypeText()
-const { isComponentActive } = useIsComponentActive()
-const { currentOrder, orderSlips, currentPage, total, clearOrderSlips, getOrderSlipsFromWs } =
-  useOrderSlips()
+const { orderSlips, pagination, clearOrderSlips, getOrderSlipsFromWs, bindEvents } = useOrderSlips()
 
 const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null)
+const currentOrder = ref<Order<OrderDataType>>()
 
 const getOrderBetResultObject = (order: Order<OrderDataType>) => {
   const expectRewardAmount2 = new BigNumber(order.expect_reward_amount_2 || 0)
@@ -57,30 +46,15 @@ const summaryResult = computed(() => {
   )
 })
 
-const handleOpenOrderDetailModal = (order: Order<OrderDataType<any>>) => {
-  getOrderSlipsFromWs({ order })
+const handleOpenOrderDetailModal = (order: Order<OrderDataType>) => {
+  currentOrder.value = order
+  getOrderSlipsFromWs({ orderId: order.id! })
+  orderSlipsModalRef.value?.showModal()
 }
 
 const handleDismissOrderSlipsModal = () => {
   orderSlipsModalRef.value?.close()
   clearOrderSlips()
-}
-
-const bindEvents = () => {
-  // WS: 01.03
-  socketStore.on(
-    'RSP.GET.user.order.slips',
-    (data: SocketResponseData<{ slips: OrderDetailSlip[]; page: Pagination }>) => {
-      if (!isComponentActive.value) return
-
-      if (data.err === ErrorCode.success) {
-        orderSlips.value = data.msg.slips
-        currentPage.value = data.msg.page.index || 1
-        total.value = data.msg.page.total
-        orderSlipsModalRef.value?.showModal()
-      }
-    },
-  )
 }
 
 onMounted(() => {
@@ -248,11 +222,11 @@ onMounted(() => {
     ref="orderSlipsModalRef"
     :order="currentOrder"
     :order-slips="orderSlips"
+    :current-page="pagination.index"
+    :total="pagination.total"
     @confirm="handleDismissOrderSlipsModal"
     @dismiss="handleDismissOrderSlipsModal"
-    :current-page="currentPage"
-    :total="total"
-    @update:current-page="getOrderSlipsFromWs({ order: currentOrder!, page: $event })"
+    @update:current-page="getOrderSlipsFromWs({ orderId: currentOrder!.id!, page: $event })"
   />
 </template>
 
