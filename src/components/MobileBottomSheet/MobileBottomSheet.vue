@@ -1,6 +1,7 @@
 <script setup lang="ts">
-defineProps<{
+const { overlay = true } = defineProps<{
   open?: boolean
+  overlay?: boolean
   /** bottom sheet title */
   title?: string
 }>()
@@ -14,7 +15,7 @@ defineEmits(['close'])
       <!-- overlay -->
       <Transition name="overlay-fade">
         <div
-          v-if="open"
+          v-if="open && overlay"
           class="fixed inset-0 z-40 bg-black bg-opacity-60"
           @click="$emit('close')"
         ></div>
