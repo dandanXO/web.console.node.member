@@ -51,7 +51,7 @@ const handleChipClick = (chip: number) => {
           'border-1 border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base':
             selfPlayStore.taihaoBetAmount,
         }"
-        :value="selfPlayStore.taihaoBetAmount"
+        :value="selfPlayStore.taihaoBetAmount || undefined"
         :placeholder="authStore.isOddsMode ? '0' : '0.00'"
         @input="handleInput"
         @keydown="preventNonNumberKeyDown"
