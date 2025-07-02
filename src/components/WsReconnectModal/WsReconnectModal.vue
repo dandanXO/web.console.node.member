@@ -41,7 +41,7 @@ watchEffect(() => {
     :show-cancel-button="false"
     :show-confirm-button="status === 'CLOSED' && isReconnectFailed"
     :disable-backdrop="true"
-    @on-confirm-modal="handleLogout()"
+    @confirm="handleLogout()"
   >
     <template #title>
       <div class="flex w-full items-center">

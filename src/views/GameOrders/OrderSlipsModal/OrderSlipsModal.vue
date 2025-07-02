@@ -12,14 +12,19 @@ import OrderSlipsModalBetContentSummaryCell from './OrderSlipsModalBetContentSum
 import OrderSlipsModalBetContentCell from './OrderSlipsModalBetContentCell.vue'
 
 interface Props {
-  onConfirm: () => void
-  onCancel: () => void
   order?: Order<OrderDataType<any>>
   orderSlips?: OrderDetailSlip[]
   total: number
 }
 
+interface Emits {
+  (e: 'confirm'): void
+  (e: 'dismiss'): void
+}
+
 defineProps<Props>()
+
+defineEmits<Emits>()
 
 const currentPage = defineModel<number>('currentPage')
 
@@ -43,8 +48,8 @@ defineExpose({ showModal, close })
     :confirm-button-text="$t('modal.confirm')"
     show-close-button
     :show-cancel-button="false"
-    @onConfirmModal="onConfirm"
-    @onCloseModal="onCancel"
+    @confirm="$emit('confirm')"
+    @dismiss="$emit('dismiss')"
     class="min-w-[1000px]"
   >
     <template #title>

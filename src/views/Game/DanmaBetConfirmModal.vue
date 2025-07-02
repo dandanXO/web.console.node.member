@@ -9,11 +9,16 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
   showConfirmLoading?: boolean
-  onConfirm: () => void
-  onCancel: () => void
+}
+
+interface Emits {
+  (e: 'confirm'): void
+  (e: 'dismiss'): void
 }
 
 defineProps<Props>()
+
+defineEmits<Emits>()
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const gameStore = useGameStore()
@@ -37,9 +42,8 @@ defineExpose({ showModal, close })
     :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
     :show-confirm-loading="showConfirmLoading"
     show-close-button
-    @onConfirmModal="onConfirm"
-    @onCancelModal="onCancel"
-    @onCloseModal="onCancel"
+    @confirm="$emit('confirm')"
+    @dismiss="$emit('dismiss')"
     class="min-w-[500px]"
   >
     <template v-slot:title>

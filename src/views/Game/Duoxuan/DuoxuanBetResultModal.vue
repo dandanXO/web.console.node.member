@@ -11,11 +11,16 @@ import BaseModal from '@/components/BaseModal'
 interface Props {
   betReqMsg?: DuoxuanBetReqMsg
   showConfirmLoading?: boolean
-  onConfirm: () => void
-  onCancel: () => void
+}
+
+interface Emits {
+  (e: 'confirm'): void
+  (e: 'dismiss'): void
 }
 
 const props = defineProps<Props>()
+
+defineEmits<Emits>()
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
@@ -57,9 +62,8 @@ defineExpose({ showModal, close, addRspData })
     show-close-button
     :show-confirm-button="isAbleToBet"
     :show-confirm-loading="showConfirmLoading"
-    @onConfirmModal="onConfirm"
-    @onCancelModal="onCancel"
-    @onCloseModal="onCancel"
+    @confirm="$emit('confirm')"
+    @dismiss="$emit('dismiss')"
     class="min-w-[500px]"
   >
     <template #title>

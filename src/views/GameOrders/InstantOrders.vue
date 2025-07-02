@@ -61,7 +61,7 @@ const handleOpenOrderDetailModal = (order: Order<OrderDataType<any>>) => {
   getOrderSlipsFromWs({ order })
 }
 
-const handleCloseOrderSlipsModal = () => {
+const handleDismissOrderSlipsModal = () => {
   orderSlipsModalRef.value?.close()
   clearOrderSlips()
 }
@@ -248,8 +248,8 @@ onMounted(() => {
     ref="orderSlipsModalRef"
     :order="currentOrder"
     :order-slips="orderSlips"
-    @confirm="handleCloseOrderSlipsModal"
-    @cancel="handleCloseOrderSlipsModal"
+    @confirm="handleDismissOrderSlipsModal"
+    @dismiss="handleDismissOrderSlipsModal"
     :current-page="currentPage"
     :total="total"
     @update:current-page="getOrderSlipsFromWs({ order: currentOrder!, page: $event })"

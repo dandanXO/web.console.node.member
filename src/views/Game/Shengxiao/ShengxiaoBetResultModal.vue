@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, toRef } from 'vue'
+import { ref, toRef } from 'vue'
 
 import { useGameStore } from '@/stores'
-import { tKey } from '@/utils/i18n'
 import { getErrorMessageKey } from '@/utils/error'
 import { useDuoxuanBetResult } from '@/composables'
 import { BetResultOrderStatus, type ShengxiaoBetReqMsg, type ShengxiaoBetRspData } from '@/types'
@@ -11,11 +10,16 @@ import BaseModal from '@/components/BaseModal'
 // TODO: 目前還不清楚資料結構, 後續要改成 ShengxiaoBetResultModal
 interface Props {
   betReqMsg?: ShengxiaoBetReqMsg
-  onConfirm: () => void
-  onCancel: () => void
+}
+
+interface Emits {
+  (e: 'confirm'): void
+  (e: 'dismiss'): void
 }
 
 const props = defineProps<Props>()
+
+defineEmits<Emits>()
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
@@ -55,9 +59,8 @@ defineExpose({ showModal, close, addRspData })
     :confirm-button-text="$t('shuangmianDashboard.betConfirm')"
     show-close-button
     :show-confirm-button="isAbleToBet"
-    @onConfirmModal="onConfirm"
-    @onCancelModal="onCancel"
-    @onCloseModal="onCancel"
+    @confirm="$emit('confirm')"
+    @dismiss="$emit('dismiss')"
     class="min-w-[500px]"
   >
     <template #title>

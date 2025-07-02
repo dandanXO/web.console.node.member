@@ -24,7 +24,7 @@ defineExpose({
     ref="modal"
     :title="$t('shuangmianDashboard.betFailed')"
     :show-cancel-button="false"
-    @onConfirmModal="modal?.close()"
+    @confirm="modal?.close()"
   >
     <template v-slot:title>
       <div

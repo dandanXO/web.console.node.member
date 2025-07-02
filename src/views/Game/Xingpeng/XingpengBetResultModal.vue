@@ -10,11 +10,16 @@ import { getErrorMessageKey } from '@/utils/error'
 interface Props {
   betReqMsg?: XingpengBetReqMsg
   showConfirmLoading?: boolean
-  onConfirm: () => void
-  onCancel: () => void
+}
+
+interface Emits {
+  (e: 'confirm'): void
+  (e: 'dismiss'): void
 }
 
 const props = defineProps<Props>()
+
+defineEmits<Emits>()
 
 const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 
@@ -61,9 +66,8 @@ defineExpose({ showModal, close, addRspData })
     show-close-button
     :show-confirm-loading="showConfirmLoading"
     :show-confirm-button="isAbleToBet"
-    @onConfirmModal="onConfirm"
-    @onCancelModal="onCancel"
-    @onCloseModal="onCancel"
+    @confirm="$emit('confirm')"
+    @dismiss="$emit('dismiss')"
     class="min-w-[500px]"
   >
     <template #title>
