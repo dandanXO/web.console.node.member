@@ -33,5 +33,6 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+CLAUDE.md
 
 *.tsbuildinfo
