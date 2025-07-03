@@ -395,3 +395,25 @@ export const tailMultiples = [
   { number: 17, multiple: 220 },
   { number: 18, multiple: 220 },
 ]
+
+export const LOBBY_NAV_VISIBILITY: Record<string, boolean> = {
+  'lobby-game-results': true,
+  reports: false,
+  'lobby-orders': true,
+  'lobby-rules': false,
+  announcements: false,
+  'lobby-personal-info': false,
+}
+
+export const GAME_NAV_VISIBILITY: Record<string, boolean> = {
+  lobby: true,
+  announcements: false,
+  'contact-us': false,
+  'game-rules': false,
+  'personal-info': false,
+  'change-password': false,
+  'game-results': true,
+  'game-orders': true,
+  reports: false,
+  game: true, // 返回遊戲為 conditionalItem, 由 route.name 控制, 這裏設定為 true
+}

@@ -11,6 +11,7 @@ import { transformDaysToHours } from '@/utils/time'
 
 import homeIconPath from '@/assets/images/home-icon.svg'
 import backToGameIconPath from '@/assets/images/back-to-game-icon.svg'
+import { GAME_NAV_VISIBILITY } from '@/utils/constants'
 
 const route = useRoute()
 const authStore = useAuthStore()
@@ -27,8 +28,8 @@ interface NavItem {
 const navItems = computed<NavItem[]>(() => {
   const baseItems: NavItem[] = [
     { name: 'lobby', label: 'gameNav.lobby', icon: homeIconPath },
-    { name: 'lobby', label: 'gameNav.announcementsHistory' },
-    { name: 'lobby', label: 'gameNav.contactUs' },
+    { name: 'announcements', label: 'gameNav.announcementsHistory' },
+    { name: 'contact-us', label: 'gameNav.contactUs' },
     {
       name: 'game-rules',
       label: 'gameNav.rules',
@@ -39,7 +40,7 @@ const navItems = computed<NavItem[]>(() => {
       label: 'gameNav.personalInfo',
       params: { gameId: gameStore.currentGameId },
     },
-    { name: 'lobby', label: 'gameNav.changePassword' },
+    { name: 'change-password', label: 'gameNav.changePassword' },
     {
       name: 'game-results',
       label: 'gameNav.gameResults',
@@ -64,7 +65,7 @@ const navItems = computed<NavItem[]>(() => {
         ]
       : []
 
-  return baseItems.concat(conditionalItems)
+  return baseItems.concat(conditionalItems).filter((item) => GAME_NAV_VISIBILITY[item.name])
 })
 
 const { isSpanOpened, spanStatus } = storeToRefs(gameStore)

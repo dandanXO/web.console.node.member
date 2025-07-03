@@ -10,6 +10,7 @@ import ledgerIcon from '@/assets/images/ledger-icon.svg'
 import rulesIcon from '@/assets/images/rules-icon.svg'
 import announcementsIcon from '@/assets/images/announcements-icon.svg'
 import profileIcon from '@/assets/images/profile-icon.svg'
+import { LOBBY_NAV_VISIBILITY } from '@/utils/constants'
 
 interface NavLink {
   id: string
@@ -62,7 +63,7 @@ const NAV_LINKS: NavLink[] = [
 const authStore = useAuthStore()
 const route = useRoute()
 
-const navLinks = ref<NavLink[]>(NAV_LINKS)
+const navLinks = ref<NavLink[]>(NAV_LINKS.filter((link) => LOBBY_NAV_VISIBILITY[link.id]))
 
 const totalAllowance = ref(1000000)
 const usedTotalAllowance = ref(2650)
