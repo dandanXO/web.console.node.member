@@ -1241,7 +1241,8 @@
     "title": "斷線提示",
     "reconnecting": "目前與伺服器重新連線中⋯⋯",
     "disconnected": "目前與伺服器斷線",
-    "confirm": "確認"
+    "reconnect": "重連",
+    "logout": "登出"
   },
   "pagination": {
     "showPerPage": "每頁顯示",
