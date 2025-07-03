@@ -93,7 +93,6 @@ const gameMenuItems: MenuItem[] = [
     params: { gameId: gameStore.currentGameId },
     onClick: handleClickMenu,
   },
-  { text: t('gameNav.currentSpanOrders'), onClick: handleClickMenu },
   {
     text: t('gameNav.personalInfo'),
     routeName: 'personal-info',
