@@ -20,6 +20,8 @@ const betAmount = computed(() => {
   return amount !== 0 ? amount : undefined
 })
 
+const isDisabled = computed(() => !betStore.activeTiandipengBetCounts[props.play])
+
 const handleInput = (e: Event) => {
   const amount = +(e.target as HTMLInputElement).value
   betStore.updateTiandipengBetsMap({ play: props.play, amount })
@@ -44,6 +46,7 @@ const handleChipClick = (chip: number) => {
       type="number"
       class="focus:border-1 input h-6 w-[68px] rounded-[3px] bg-bw-200 pr-6 text-end text-[12px] text-txt-card-base focus:outline-none focus:placeholder:text-transparent disabled:bg-bw-300"
       :class="{
+        'pointer-events-none': isDisabled,
         'border-none': !betAmount,
         'border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base':
           betAmount,

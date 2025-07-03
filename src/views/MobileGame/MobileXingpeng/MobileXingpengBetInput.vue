@@ -25,7 +25,7 @@ const isDisabled = computed(() => !betCount.value)
     <div class="flex items-center gap-[3px] p-[5px] font-arial">
       {{ $t(`xingpengBetCountType.${betType}`) }}
       <span class="font-bold text-wave-blue">{{ betCount }}</span>
-      碰
+      {{ $t('xingpengBetDashboard.peng') }}
     </div>
 
     <div class="flex-1"></div>
