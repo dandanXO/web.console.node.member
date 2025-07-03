@@ -210,9 +210,9 @@ const handleAddSumSelection = (type: SumSelectionType) => {
           v-for="item in 10"
           :key="item"
           class="flex h-[30px] w-[30px] cursor-pointer select-none items-center justify-center rounded-full bg-[#D7D7D7] text-[14px] font-[500] text-txt-card-base hover:bg-main-700 hover:text-white"
-          @click="handleAddLineNumberQuickSelection(item - 1)"
+          @click="handleAddLineNumberQuickSelection(item)"
         >
-          {{ item - 1 }}
+          {{ item }}
         </div>
       </div>
     </div>

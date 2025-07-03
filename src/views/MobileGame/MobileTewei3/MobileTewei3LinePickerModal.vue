@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { MobileModal } from '@/components/MobileModal'
 
 import { padLeadingZero } from '@/utils/numbers'
