@@ -26,8 +26,7 @@ const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(nu
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 
 const handleClearNumberPickers = () => {
-  betStore.clearDanmaBetsMap()
-  selfPlayStore.updateTaihaoBetAmount(0)
+  selfPlayStore.resetNumberPickers()
 }
 
 const handleTestConfirmBet = () => {

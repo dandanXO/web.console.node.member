@@ -53,7 +53,7 @@ const handleChipClick = (chip: number) => {
           'border-1 border-wave-blue bg-[#929292] bg-gradient-to-b from-white to-white text-txt-card-base':
             selfPlayStore.tewei3BetAmount,
         }"
-        :value="selfPlayStore.tewei3BetAmount"
+        :value="selfPlayStore.tewei3BetAmount || undefined"
         :placeholder="authStore.isOddsMode ? '0' : '0.00'"
         @input="handleInput"
         @keydown="preventNonNumberKeyDown"
