@@ -30,7 +30,7 @@ const updateTime = () => {
 const hideDrawer = () => {
   const drawerCheckbox = document.getElementById('super-lottery-drawer') as HTMLInputElement
   if (drawerCheckbox) {
-    drawerCheckbox.checked = false
+    drawerCheckbox.checked = true
   }
 }
 
