@@ -29,10 +29,12 @@
     "@vueuse/core": "^13.0.0",
     "axios": "^1.6.7",
     "bignumber.js": "^9.1.2",
+    "clsx": "^2.1.1",
     "dayjs": "^1.11.13",
     "lodash-es": "^4.17.21",
     "overlayscrollbars-vue": "^0.5.9",
     "pinia": "^2.1.7",
+    "tailwind-merge": "^3.3.1",
     "vee-validate": "^4.12.6",
     "vue": "^3.4.15",
     "vue-i18n": "^9.10.2",
@@ -79,5 +81,6 @@
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged",
     "pre-push": "npm run type-check"
-  }
+  },
+  "packageManager": "pnpm@9.14.4+sha512.c8180b3fbe4e4bca02c94234717896b5529740a6cbadf19fa78254270403ea2f27d4e1d46a08a0f56c89b63dc8ebfd3ee53326da720273794e6200fcf0d184ab"
 }
