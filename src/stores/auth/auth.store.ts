@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
+import { useStorage } from '@vueuse/core'
 
 import { authenticate, getUserInfo } from '@/api'
 import {
@@ -16,13 +17,11 @@ import {
   type WalletInfo,
 } from '@/types'
 import { localStorageKeys } from '@/utils/constants'
-import { usePlayStore, useSocketStore } from '@/stores'
+import { useSocketStore } from '@/stores'
 
 export const useAuthStore = defineStore('auth', () => {
-  const userInfo = ref<UserInfo | null>(
-    JSON.parse(localStorage.getItem(localStorageKeys.userInfo) ?? '{}'),
-  )
-  const authToken = ref<string>(localStorage.getItem(localStorageKeys.authToken) ?? '')
+  const userInfo = useStorage<UserInfo>(localStorageKeys.userInfo, {} as UserInfo)
+  const authToken = useStorage<string>(localStorageKeys.authToken, '')
   const isLogin = computed<boolean>(() => {
     return !!(userInfo.value && Object.keys(userInfo.value).length && authToken.value)
   })
@@ -38,7 +37,6 @@ export const useAuthStore = defineStore('auth', () => {
   const toast = useToast()
   const { t } = useI18n()
   const socketStore = useSocketStore()
-  const playStore = usePlayStore()
 
   const handleLoginError = (errorMessage?: string) => {
     router.push({ name: 'login' })
@@ -61,7 +59,6 @@ export const useAuthStore = defineStore('auth', () => {
 
       const token = authenticateRes.msg?.token
       authToken.value = token
-      localStorage.setItem(localStorageKeys.authToken, token)
 
       const userInfoRes = await getUserInfo()
 
@@ -74,7 +71,6 @@ export const useAuthStore = defineStore('auth', () => {
 
       if (token && uid) {
         userInfo.value = user
-        localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
         socketStore.connect()
         router.push({ name: 'lobby' })
@@ -91,7 +87,6 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       if (token) {
         authToken.value = token
-        localStorage.setItem(localStorageKeys.authToken, token)
 
         const userInfoRes = await getUserInfo()
 
@@ -104,7 +99,6 @@ export const useAuthStore = defineStore('auth', () => {
 
         if (uid) {
           userInfo.value = user
-          localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
 
           console.log('New login auth token init WS') // FIXME: Temp debug purpose, remove later  (SL-672)
           socketStore.connect()
@@ -120,10 +114,8 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   const logout = () => {
-    userInfo.value = null
+    userInfo.value = {} as UserInfo
     authToken.value = ''
-    localStorage.removeItem(localStorageKeys.userInfo)
-    localStorage.removeItem(localStorageKeys.authToken)
     socketStore.disconnect()
     router.push({ name: 'login' })
   }
@@ -142,7 +134,6 @@ export const useAuthStore = defineStore('auth', () => {
 
   const updateUserInfo = (user: UserInfo) => {
     userInfo.value = user
-    localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(user))
   }
 
   const updateUserWallets = (wallets: WalletInfo[]) => {
@@ -152,7 +143,6 @@ export const useAuthStore = defineStore('auth', () => {
       ...userInfo.value,
       wallets,
     }
-    localStorage.setItem(localStorageKeys.userInfo, JSON.stringify(userInfo.value))
   }
 
   const bindEvents = () => {
