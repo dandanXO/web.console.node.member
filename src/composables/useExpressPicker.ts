@@ -8,17 +8,22 @@ export const useExpressPicker = () => {
   const gameStore = useGameStore()
   const playStore = usePlayStore()
 
+  /**
+   * 取得該線排所有球號
+   * @param digit - 介於 1 到 10 之間
+   */
   const getNumbersByLine = (digit: number) => {
-    // digit = 0 => arr = [00, 11, 22, ..., 77, 88, 99]
     // digit = 1 => arr = [01, 12, 23, ..., 78, 89, 90]
     // digit = 2 => arr = [02, 13, 24, ..., 79, 80, 91]
     // ...
     // digit = 9 => arr = [09, 10, 21, ..., 76, 87, 98]
-    // 按規律得知：從 digit 開始疊加 11*n，遇到尾數 9 則進位乙次，再繼續疊加 11*n
-
+    // digit = 10 => arr = [00, 11, 22, ..., 77, 88, 99]
+    // 按規律得知：
+    // 1. 遇 digit=10 從 0 開始疊加
+    const start = digit === 10 ? 0 : digit
+    // 2. 從 digit 開始疊加 11*n，遇到尾數 9 則進位乙次，再繼續疊加 11*n
     const arr = []
-
-    for (let num = digit; num <= 99; num += 11) {
+    for (let num = start; num <= 99; num += 11) {
       arr.push(num)
       if (num % 10 === 9) {
         num += 1

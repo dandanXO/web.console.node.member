@@ -146,9 +146,9 @@ onMounted(() => {
             v-for="n in linesCount"
             :key="n"
             class="flex h-9 items-center justify-center rounded-lg bg-bw-200 active:bg-main-700 active:text-white"
-            @click="handleAddLineNumberQuickSelection(n - 1)"
+            @click="handleAddLineNumberQuickSelection(n)"
           >
-            {{ n - 1 }}
+            {{ n }}
           </div>
         </div>
       </div>
