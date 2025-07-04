@@ -28,28 +28,34 @@ const isOdd = computed(() =>
 const isTaihaoEmpty = computed(() => {
   return props.spanInfo.result.TAIHAO.every((item) => item === '')
 })
+
+const sum = computed(() => {
+  return getSumByNumbers(props.spanInfo.result.general.map(Number))
+})
 </script>
 
 <template>
   <div class="flex w-full items-center justify-center font-[noto-sans-tc] text-[12px] font-medium">
     <div class="mx-auto flex">
       <div class="flex px-2 text-[#707070]">
-        <div class="mr-1 flex">
-          <span class="mr-1 font-bold text-bw-200">
-            {{ t('gameResults.sum') }}
+        <span class="mr-1 font-bold text-bw-200">
+          {{ t('gameResults.sum') }}
+        </span>
+
+        <template v-if="sum">
+          <span class="mr-1 text-white">
+            {{ sum }}
           </span>
-          <span class="text-white">
-            {{ getSumByNumbers(props.spanInfo.result.general.map(Number)) }}
-          </span>
-        </div>
-        /
-        <div class="ml-1 mr-1 text-[#83B4FF]">
-          {{ t(`gameResults.${isBig ? 'L' : 'S'}`) }}
-        </div>
-        /
-        <div class="ml-1 text-txt-attention-normal">
-          {{ t(`gameResults.${isOdd ? 'O' : 'E'}`) }}
-        </div>
+          /
+          <div class="ml-1 mr-1 text-[#83B4FF]">
+            {{ t(`gameResults.${isBig ? 'L' : 'S'}`) }}
+          </div>
+          /
+          <div class="ml-1 text-txt-attention-normal">
+            {{ t(`gameResults.${isOdd ? 'O' : 'E'}`) }}
+          </div>
+        </template>
+        <span v-else class="text-bw-200">?</span>
       </div>
       <div class="mr-[10px] h-[18px] w-[1px] bg-[#E8E8E8] opacity-30"></div>
       <div class="flex">
