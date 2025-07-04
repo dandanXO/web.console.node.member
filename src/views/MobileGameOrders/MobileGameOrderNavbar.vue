@@ -35,7 +35,9 @@ const toggleMenu = () => {
       <span class="font-poppins text-[17px] font-semibold">{{ $t('gameOrders.title') }}</span>
       <span class="font-poppins text-[14px]"> | {{ $t(currentLabel) }}</span>
     </div>
+    <!-- TODO: 隱藏分類項目, 等待實作完成後再顯示 -->
     <div
+      v-show="false"
       @click="toggleMenu"
       class="flex h-[31px] w-[91px] items-center justify-center rounded-full bg-[#686767] px-[10px] py-[5px] text-white"
     >
@@ -44,9 +46,7 @@ const toggleMenu = () => {
         src="@/assets/images/mobile/arrow-right-active-icon.svg"
         alt="arrow-right"
       />
-      <span class="font-poppins text-[14px] font-semibold">
-        {{ $t(labelToSwitch) }}
-      </span>
+      <span class="font-poppins text-[14px] font-semibold"> {{ $t(labelToSwitch) }} </span>
     </div>
   </div>
 </template>
