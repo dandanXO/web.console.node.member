@@ -75,6 +75,8 @@ const amount = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
+  console.log('selfPlayStore.isTianZhupeng', selfPlayStore.isTianZhupeng)
+  console.log('selfPlayStore.hasCurrentPillar', selfPlayStore.hasCurrentPillar)
   if (selfPlayStore.isTianZhupeng)
     return {
       'pb-24': selfPlayStore.hasCurrentPillar,
@@ -82,7 +84,7 @@ const pickerWrapperClass = computed(() => {
     }
 
   return {
-    'pb-16': selfPlayStore.hasCurrentPillar,
+    'pb-24': selfPlayStore.hasCurrentPillar,
     'h-[calc(100%-64px)]':
       !selfPlayStore.hasCurrentPillar && !selfPlayStore.selectedPillarNumbers.length,
     'h-full pb-16': !selfPlayStore.hasCurrentPillar && selfPlayStore.selectedPillarNumbers.length,
