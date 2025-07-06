@@ -75,8 +75,6 @@ const amount = computed(() => {
 })
 
 const pickerWrapperClass = computed(() => {
-  console.log('selfPlayStore.isTianZhupeng', selfPlayStore.isTianZhupeng)
-  console.log('selfPlayStore.hasCurrentPillar', selfPlayStore.hasCurrentPillar)
   if (selfPlayStore.isTianZhupeng)
     return {
       'pb-24': selfPlayStore.hasCurrentPillar,
