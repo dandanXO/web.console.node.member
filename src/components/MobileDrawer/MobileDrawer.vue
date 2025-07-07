@@ -56,7 +56,7 @@ interface MenuItem {
 }
 
 const lobbyMenuItems: MenuItem[] = [
-  { text: t('lobbyNav.reports'), onClick: handleClickMenu },
+  // { text: t('lobbyNav.reports'), onClick: handleClickMenu },
   // TODO: Lobby 入口需要重構，以解耦 currentGameId (SL-616)
   // {
   //   text: 'lobbyNav.gameOrders',
@@ -65,18 +65,18 @@ const lobbyMenuItems: MenuItem[] = [
   //   onClick: handleClickMenu,
   // },
   { text: t('lobbyNav.gameRules'), onClick: handleClickMenu },
-  { text: t('lobbyNav.announcements'), onClick: handleClickMenu },
-  { text: t('lobbyNav.personalInfo'), onClick: handleClickMenu },
-  {
-    text: t('lobbyNav.switchLanguage'),
-    icon: SwitchLang,
-    onClick: handleClickMenu,
-  },
-  {
-    text: t('lobbyNav.switchMobile'),
-    icon: SwitchMobile,
-    onClick: handleClickMenu,
-  },
+  // { text: t('lobbyNav.announcements'), onClick: handleClickMenu },
+  // { text: t('lobbyNav.personalInfo'), onClick: handleClickMenu },
+  // {
+  //   text: t('lobbyNav.switchLanguage'),
+  //   icon: SwitchLang,
+  //   onClick: handleClickMenu,
+  // },
+  // {
+  //   text: t('lobbyNav.switchMobile'),
+  //   icon: SwitchMobile,
+  //   onClick: handleClickMenu,
+  // },
   {
     text: t('topNav.logout'),
     icon: Logout,
@@ -85,21 +85,21 @@ const lobbyMenuItems: MenuItem[] = [
 ]
 
 const gameMenuItems: MenuItem[] = [
-  { text: t('gameNav.announcementsHistory'), onClick: handleClickMenu },
-  { text: t('gameNav.contactUs'), onClick: handleClickMenu },
+  // { text: t('gameNav.announcementsHistory'), onClick: handleClickMenu },
+  // { text: t('gameNav.contactUs'), onClick: handleClickMenu },
   {
     text: t('gameNav.rules'),
     routeName: 'game-rules',
     params: { gameId: gameStore.currentGameId },
     onClick: handleClickMenu,
   },
-  {
-    text: t('gameNav.personalInfo'),
-    routeName: 'personal-info',
-    params: { gameId: gameStore.currentGameId },
-    onClick: handleClickMenu,
-  },
-  { text: t('gameNav.changePassword'), onClick: handleClickMenu },
+  // {
+  //   text: t('gameNav.personalInfo'),
+  //   routeName: 'personal-info',
+  //   params: { gameId: gameStore.currentGameId },
+  //   onClick: handleClickMenu,
+  // },
+  // { text: t('gameNav.changePassword'), onClick: handleClickMenu },
   {
     text: t('gameNav.gameResults'),
     routeName: 'game-results',
@@ -112,9 +112,9 @@ const gameMenuItems: MenuItem[] = [
     params: { gameId: gameStore.currentGameId },
     onClick: handleClickMenu,
   },
-  { text: t('gameNav.reports'), onClick: handleClickMenu },
-  { text: t('gameNav.lang'), onClick: handleClickMenu, icon: Lang },
-  { text: t('gameNav.mobile'), onClick: handleClickMenu, icon: Mobile },
+  // { text: t('gameNav.reports'), onClick: handleClickMenu },
+  // { text: t('gameNav.lang'), onClick: handleClickMenu, icon: Lang },
+  // { text: t('gameNav.mobile'), onClick: handleClickMenu, icon: Mobile },
   { text: t('gameNav.logout'), onClick: handleLogout, icon: Logout },
 ]
 
