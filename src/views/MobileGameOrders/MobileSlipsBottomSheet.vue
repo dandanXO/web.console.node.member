@@ -10,7 +10,7 @@ import { useOrderSlips } from '@/composables/useOrderSlips'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import { getOrderStatusClass, getOrderStatusText } from './utils'
-import MobileSlipsContent from './MobileSlipsContent.vue'
+import { MobileDynamicSlipsContent } from './MobileSlipsContent'
 
 const props = defineProps<{
   activeOrder: Order<OrderDataType> | null
@@ -90,7 +90,7 @@ onMounted(() => {
               </div>
             </div>
 
-            <MobileSlipsContent :order="activeOrder" />
+            <MobileDynamicSlipsContent :order="activeOrder" />
 
             <!-- 碰類玩法顯示 下注金額*注數 -->
             <div v-if="isSameSlipAmount(activeOrder)" class="pt-[5px] font-medium">
