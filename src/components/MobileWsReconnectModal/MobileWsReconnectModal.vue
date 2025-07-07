@@ -4,6 +4,7 @@ import { storeToRefs } from 'pinia'
 import { useRoute } from 'vue-router'
 
 import { useSocketStore, useAuthStore } from '@/stores'
+import PillButton from '@/components/PillButton'
 
 const modalRef = ref<HTMLDialogElement | null>(null)
 
@@ -11,6 +12,11 @@ const socketStore = useSocketStore()
 const authStore = useAuthStore()
 const { status, isReconnectFailed } = storeToRefs(socketStore)
 const route = useRoute()
+
+const handleReconnect = async () => {
+  await socketStore.waitForWsConnection()
+  modalRef.value?.close()
+}
 
 const handleLogout = () => {
   authStore.logout()
@@ -71,16 +77,20 @@ watchEffect(() => {
         </div>
       </div>
 
-      <div
-        v-if="status === 'CLOSED' && isReconnectFailed"
-        class="align-center flex justify-center gap-2.5 bg-bw-100 p-1.5"
-      >
-        <button
+      <div class="align-center flex justify-center gap-2.5 bg-bw-100 p-1.5">
+        <PillButton
+          class="btn h-10 min-h-10 w-[58px] rounded-lg border-none bg-main-700 px-[10px] font-noto-sans-tc font-bold text-white"
+          @click="handleReconnect"
+        >
+          {{ $t('reconnectModal.reconnect') }}
+        </PillButton>
+
+        <PillButton
           class="btn h-10 min-h-10 w-[58px] rounded-lg border-none bg-main-700 px-[10px] font-noto-sans-tc font-bold text-white"
           @click="handleLogout"
         >
-          {{ $t('reconnectModal.confirm') }}
-        </button>
+          {{ $t('reconnectModal.logout') }}
+        </PillButton>
       </div>
     </div>
   </dialog>

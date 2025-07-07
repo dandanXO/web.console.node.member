@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 
 import { useSocketStore, useAuthStore } from '@/stores'
 import BaseModal from '@/components/BaseModal'
+import PillButton from '@/components/PillButton'
 
 const modalRef = ref<InstanceType<typeof BaseModal> | null>(null)
 
@@ -12,6 +13,11 @@ const socketStore = useSocketStore()
 const authStore = useAuthStore()
 const { status, isReconnectFailed } = storeToRefs(socketStore)
 const route = useRoute()
+
+const handleReconnect = async () => {
+  await socketStore.waitForWsConnection()
+  modalRef.value?.close()
+}
 
 const handleLogout = () => {
   authStore.logout()
@@ -37,11 +43,9 @@ watchEffect(() => {
   <BaseModal
     ref="modalRef"
     model-class="w-[500px] max-w-[initial]"
-    :confirm-button-text="$t('reconnectModal.confirm')"
+    :show-confirm-button="false"
     :show-cancel-button="false"
-    :show-confirm-button="status === 'CLOSED' && isReconnectFailed"
     :disable-backdrop="true"
-    @confirm="handleLogout()"
   >
     <template #title>
       <div class="flex w-full items-center">
@@ -52,6 +56,22 @@ watchEffect(() => {
         />
         {{ $t('reconnectModal.title') }}
       </div>
+    </template>
+
+    <template #customFooter>
+      <PillButton
+        class="border-main-700 bg-main-700 text-white hover:border-main-900 hover:bg-main-900"
+        @click="handleReconnect"
+      >
+        {{ $t('reconnectModal.reconnect') }}
+      </PillButton>
+
+      <PillButton
+        class="border-main-700 bg-main-700 text-white hover:border-main-900 hover:bg-main-900"
+        @click="handleLogout"
+      >
+        {{ $t('reconnectModal.logout') }}
+      </PillButton>
     </template>
 
     <div class="flex min-h-[80px] items-center justify-center text-txt-card-tit">

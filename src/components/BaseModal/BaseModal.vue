@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import PillButton from '../PillButton'
 
 defineOptions({
   inheritAttrs: false,
@@ -68,25 +69,27 @@ defineExpose({
           class="ml-auto mr-[-15px] h-[40px] w-[40px] cursor-pointer p-[10px]"
           src="@/assets/images/modal-close-icon.svg"
           alt="close button"
-          @click="emit('close'), emit('dismiss')"
+          @click="(emit('close'), emit('dismiss'))"
         />
       </div>
       <div :class="bodyClass">
         <slot />
       </div>
+
       <div class="flex items-center justify-center gap-[10px] pt-[10px]">
-        <!-- TODO: Make into SFC (PillButton) -->
-        <button
+        <slot name="customFooter" />
+
+        <PillButton
           v-if="showCancelButton"
-          class="btn h-fit min-h-[30px] rounded-[20px] border-[#666] bg-[#666] px-[20px] py-[5px] text-[12px] font-[700] text-white hover:border-txt-card-tit hover:bg-txt-card-tit"
-          @click="emit('cancel'), emit('dismiss')"
+          class="border-[#666] bg-[#666] text-white hover:border-txt-card-tit hover:bg-txt-card-tit"
+          @click="(emit('cancel'), emit('dismiss'))"
         >
           {{ cancelButtonText || $t('modal.cancel') }}
-        </button>
-        <!-- TODO: Make into SFC (PillButton) -->
-        <button
+        </PillButton>
+
+        <PillButton
           v-if="showConfirmButton"
-          class="btn h-fit min-h-[30px] rounded-[20px] border-main-700 bg-main-700 px-[20px] py-[5px] text-[13px] font-[700] text-white hover:border-main-900 hover:bg-main-900"
+          class="border-main-700 bg-main-700 text-white hover:border-main-900 hover:bg-main-900"
           :class="{ 'pointer-events-none border-wave-gray bg-wave-gray': showConfirmLoading }"
           @click="emit('confirm')"
         >
@@ -95,11 +98,11 @@ defineExpose({
           <span :class="{ invisible: showConfirmLoading }">
             {{ confirmButtonText || $t('modal.confirm') }}
           </span>
-        </button>
+        </PillButton>
       </div>
     </div>
     <form v-if="!disableBackdrop" method="dialog" class="modal-backdrop">
-      <button class="cursor-default" @click="emit('close'), emit('dismiss')">Close</button>
+      <button class="cursor-default" @click="(emit('close'), emit('dismiss'))">Close</button>
     </form>
   </dialog>
 </template>
