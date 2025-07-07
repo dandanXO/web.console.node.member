@@ -4,9 +4,9 @@ import { useRoute } from 'vue-router'
 
 import MobileTopNav from '@/components/MobileTopNav/MobileTopNav.vue'
 import MobileGameNavbar from '../MobileGame/MobileGameNavbar.vue'
+import MobileGameStatus from '../MobileGame/MobileGameStatus.vue'
 
 import MobileGameResults from './MobileGameResults.vue'
-import MobileGameInfoBar from './MobileGameInfoBar.vue'
 
 const route = useRoute()
 const isLobbyGameResults = computed(() => route.name === 'lobby-game-results')
@@ -20,7 +20,7 @@ const isLobbyGameResults = computed(() => route.name === 'lobby-game-results')
     </template>
     <template v-else>
       <MobileGameNavbar />
-      <MobileGameInfoBar />
+      <MobileGameStatus />
     </template>
 
     <MobileGameResults />
