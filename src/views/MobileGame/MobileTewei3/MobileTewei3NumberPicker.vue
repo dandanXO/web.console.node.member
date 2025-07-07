@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useTewei3PlayStore } from '@/stores'
-import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
+import { useTewei3PlayStore } from '@/stores'
+import { padLeadingZero } from '@/utils/numbers'
+import { useNumberRateObject } from '@/composables'
 
 interface Props {
   number: number
@@ -12,46 +12,18 @@ interface Props {
 const props = defineProps<Props>()
 
 const selfPlayStore = useTewei3PlayStore()
-const authStore = useAuthStore()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 3))
 
 const isSelected = computed<boolean>(() => selfPlayStore.selectedNumbersSet.has(props.number))
 
-const rewardRateObj = computed(() => {
-  return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
-})
-
-const retainRateObj = computed(() => {
-  return selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate
-})
-
-const rewardRate = computed<string>(() => {
-  if (!rewardRateObj.value) return ''
-
-  const baseBn = new BigNumber(rewardRateObj.value.base)
-  const changeBn0 = new BigNumber(rewardRateObj.value.change0)
-  const changeBn1 = new BigNumber(rewardRateObj.value.change1)
-  const changeBn = changeBn0.plus(changeBn1)
-
-  return baseBn.plus(changeBn).toString()
-})
-
-const retainRate = computed<string>(() => {
-  if (!retainRateObj.value) return ''
-
-  const baseBn = new BigNumber(retainRateObj.value.base)
-  const changeBn0 = new BigNumber(retainRateObj.value.change0)
-  const changeBn1 = new BigNumber(retainRateObj.value.change1)
-  const changeBn = changeBn0.plus(changeBn1)
-
-  return baseBn.plus(changeBn).toString()
+const { rate, rateTextColor } = useNumberRateObject({
+  rewardRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate),
+  retainRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate),
 })
 
 const isNumberEnabled = computed<boolean>(() => {
-  // TODO: 目前沒有訊號, 先固定為 true方便開發
-  //return selfPlayStore.playStepMap[paddedNumber.value]?.enabled || false
-  return true
+  return selfPlayStore.playStepMap[paddedNumber.value]?.enabled || false
 })
 
 // TODO: 從後端取得被特殊標記的球號
@@ -63,10 +35,6 @@ const ballClass = computed(() => {
     'border border-[#4A9BF9]',
     { '!border-[3px] !border-[#FFEC87]': isSelected.value },
   ]
-})
-
-const rateClass = computed(() => {
-  return ['text-wave-blue', { '!bg-txt-attention-disable ': !isNumberEnabled.value }]
 })
 
 const handleToggleNumber = (index: number) => {
@@ -95,9 +63,9 @@ const handleToggleNumber = (index: number) => {
 
     <div
       class="h-[40px] w-full rounded-[3px] bg-white px-1 pb-[1px] pt-[20px] text-center font-roboto text-[15px] font-black shadow-[0_0_4px_0_#FFFFFFBD]"
-      :class="rateClass"
+      :class="[rateTextColor, { '!bg-txt-attention-disable shadow-none': !isNumberEnabled }]"
     >
-      {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
+      {{ rate }}
     </div>
   </div>
 </template>

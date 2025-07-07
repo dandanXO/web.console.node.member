@@ -15,7 +15,7 @@ const props = defineProps<Props>()
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
-const { rate } = useNumberRateObject({
+const { rate, rateTextColor } = useNumberRateObject({
   rewardRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate),
   retainRateObj: computed(() => selfPlayStore.playStepMap[paddedNumber.value]?.retain_rate),
 })
@@ -40,7 +40,7 @@ const ballClass = computed(() => {
 })
 
 const rateClass = computed(() => {
-  return ['text-wave-blue', { '!bg-txt-attention-disable ': !isNumberEnabled.value }]
+  return [rateTextColor.value, { '!bg-txt-attention-disable ': !isNumberEnabled.value }]
 })
 
 const handleToggleNumber = (index: number) => {
