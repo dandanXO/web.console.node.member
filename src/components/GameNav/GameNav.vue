@@ -59,7 +59,7 @@ const navItems = computed<NavItem[]>(() => {
             name: 'game',
             label: 'gameNav.backToGame',
             icon: backToGameIconPath,
-            params: { gameId: gameStore.currentGameId, playId: playStore.currentMainPlayId },
+            params: { gameId: gameStore.currentGameId, playId: playStore.previousMainPlayId },
           },
         ]
       : []
