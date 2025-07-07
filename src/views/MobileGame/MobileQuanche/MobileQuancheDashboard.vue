@@ -268,7 +268,7 @@ watch(quancheNavId, (newVal) => {
     </template>
 
     <template #bet-input-list>
-      <div class="grid grid-cols-2 gap-2.5 p-2.5">
+      <div class="p-2.5">
         <template v-if="quancheNavId !== QuancheNavId.shuangmian">
           <MobileQuancheBetInput
             :number="number"
