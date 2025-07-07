@@ -82,7 +82,7 @@ const pickerWrapperClass = computed(() => {
     }
 
   return {
-    'pb-16': selfPlayStore.hasCurrentPillar,
+    'pb-24': selfPlayStore.hasCurrentPillar,
     'h-[calc(100%-64px)]':
       !selfPlayStore.hasCurrentPillar && !selfPlayStore.selectedPillarNumbers.length,
     'h-full pb-16': !selfPlayStore.hasCurrentPillar && selfPlayStore.selectedPillarNumbers.length,
