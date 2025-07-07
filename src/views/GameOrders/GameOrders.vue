@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
 import { useGameStore, useOrderStore } from '@/stores'
-import { SpanStatus, OrderStatus, type CategorizedItem, type GameTypeId } from '@/types'
+import { OrderStatus, type CategorizedItem, type GameTypeId } from '@/types'
 import BoundedContentCard from '@/components/BoundedContentCard'
 import TablePagination from '@/components/TablePagination'
 
@@ -59,10 +59,12 @@ const ordersTabs = [
   {
     label: t('gameOrders.instantOrders'),
     value: 'instantOrders',
+    visible: true,
   },
   {
     label: t('gameOrders.categorizedOrders'),
     value: 'categorizedOrders',
+    visible: false,
   },
 ]
 
@@ -145,6 +147,7 @@ onMounted(() => {
         <div class="result-tabs tabs-m tabs-bordered flex items-center gap-[10px]" role="tablist">
           <button
             v-for="tab in ordersTabs"
+            v-show="tab.visible"
             :key="tab.value"
             role="tab"
             class="tab text-[13px] font-[700]"
