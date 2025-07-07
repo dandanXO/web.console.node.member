@@ -119,7 +119,9 @@ onUnmounted(() => {
     class="relative flex w-full items-center justify-end gap-4 bg-main-900 px-6 py-1 text-[14px] text-white"
   >
     <!-- TODO: Fetch marquee content from API -->
-    <div class="mr-auto font-[500]">{{ $t('topNav.announcements') }} ｜ {{ announcementText }}</div>
+    <div v-show="false" class="mr-auto font-[500]">
+      {{ $t('topNav.announcements') }} ｜ {{ announcementText }}
+    </div>
 
     <div class="flex items-center gap-[5px] font-medium">
       <img src="@/assets/images/topbar-user-icon.svg" />
@@ -127,12 +129,13 @@ onUnmounted(() => {
     </div>
 
     <div class="dropdown dropdown-bottom">
-      <div tabindex="0" class="flex cursor-pointer items-center gap-[5px] font-medium">
+      <div tabindex="0" class="flex items-center gap-[5px] font-medium">
         <img src="@/assets/images/topbar-dollar-icon.svg" />
         <span class="font-normal">{{ userBalance }}</span>
       </div>
 
       <div
+        v-if="false"
         tabindex="0"
         class="menu dropdown-content -left-2 z-[1] translate-y-1 rounded-b-lg bg-white px-5 pb-[15px] pt-2.5 shadow-[0_0_13px_0_rgba(0,0,0,0.45)]"
       >
@@ -178,7 +181,7 @@ onUnmounted(() => {
     </button>
 
     <!-- TODO: Mobile mode -->
-    <button>
+    <button v-show="false">
       <img class="min-h-[20px] min-w-[20px]" src="@/assets/images/mobile-icon.svg" alt="Mobile" />
     </button>
 

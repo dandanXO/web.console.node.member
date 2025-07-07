@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
 import { useAuthStore } from '@/stores'
+import { LOBBY_NAV_VISIBILITY } from '@/utils/constants'
 import kickOffIcon from '@/assets/images/kickoff-icon.svg'
 import reportsIcon from '@/assets/images/reports-icon.svg'
 import ledgerIcon from '@/assets/images/ledger-icon.svg'
@@ -62,7 +63,7 @@ const NAV_LINKS: NavLink[] = [
 const authStore = useAuthStore()
 const route = useRoute()
 
-const navLinks = ref<NavLink[]>(NAV_LINKS)
+const navLinks = ref<NavLink[]>(NAV_LINKS.filter((link) => LOBBY_NAV_VISIBILITY[link.id] !== false))
 
 const totalAllowance = ref(1000000)
 const usedTotalAllowance = ref(2650)
