@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import BigNumber from 'bignumber.js'
 
-import { useAuthStore, useTiandipengPlayStore } from '@/stores'
-import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
-import { getValidRateChangeBn } from '@/utils/rate'
+import { useTiandipengPlayStore } from '@/stores'
+import { padLeadingZero } from '@/utils/numbers'
 import type {
   TiandipengBetCountType,
   PlayControlRewardOption,
   PlayControlRetainOption,
+  TiandipengPlayType,
 } from '@/types'
 import { qiuseSets } from '@/utils/constants'
-// import { useNumberRateObject } from '@/composables'
+import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
 interface Props {
@@ -22,11 +21,25 @@ interface Props {
 const props = defineProps<Props>()
 
 const selfPlayStore = useTiandipengPlayStore()
-const authStore = useAuthStore()
+
+const { rate, rateTextColor } = useNumberRateObject({
+  rewardRateObj: computed(() => {
+    const rewardOptionMap = selfPlayStore.getTiandipengNumberRewardOptionMap(
+      paddedNumber.value,
+      currentPillarType.value,
+    ) as any
+    return rewardOptionMap[props.activeOdds] as PlayControlRewardOption | undefined
+  }),
+  retainRateObj: computed(() => {
+    const retainOptionMap = selfPlayStore.getTiandipengNumberRetainOptionMap(
+      paddedNumber.value,
+      currentPillarType.value,
+    ) as any
+    return retainOptionMap[props.activeOdds] as PlayControlRetainOption | undefined
+  }),
+})
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
-
-// const { paddedNumber } = useNumberRateObject(computed(() => props.number))
 
 const currentPillarType = computed(() =>
   selfPlayStore.currentPillarIndex === 0 ? 'special' : 'general',
@@ -41,20 +54,9 @@ const isSelected = computed<boolean>(() => {
 })
 
 const isNumberEnabled = computed<boolean>(() => {
-  return true
-  // TODO: SL-542
-  // return !selfPlayStore.isTiandipengNumberEnabled(currentTiandipengNavId.value, padLeadingZero(props.number, 2))
-})
-
-const isDisabled = computed<boolean>(() => {
-  if (selfPlayStore.isTianZhupengLike) {
-    const hasPillarIndex = selfPlayStore.numberPillarMap[props.number] !== undefined
-    const isPillarNumber =
-      selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
-    return hasPillarIndex && !isPillarNumber
-  }
-
-  return false
+  // FIXME: 當前盤面類型 server 有缺 play 未來需要修正
+  const play = props.activeOdds as TiandipengPlayType
+  return !!selfPlayStore.isTiandipengNumberEnabled(play, paddedNumber.value)
 })
 
 // TODO: 從後端取得被特殊標記的球號
@@ -88,6 +90,10 @@ const ballClass = computed(() => {
   ]
 })
 
+const rateClass = computed(() => {
+  return [rateTextColor.value, { '!bg-txt-attention-disable ': !isNumberEnabled.value }]
+})
+
 const handleToggleNumber = (idx: number) => {
   if (selfPlayStore.isTianZhupengLike) {
     selfPlayStore.togglePillarNumber(idx)
@@ -95,66 +101,6 @@ const handleToggleNumber = (idx: number) => {
     selfPlayStore.toggleSelectedNumber(idx)
   }
 }
-
-const rewardRateOpt = computed(() => {
-  const rewardOptionMap = selfPlayStore.getTiandipengNumberRewardOptionMap(
-    paddedNumber.value,
-    currentPillarType.value,
-  ) as any
-  return rewardOptionMap[props.activeOdds] as PlayControlRewardOption | undefined
-})
-
-const retainRateOpt = computed(() => {
-  const retainOptionMap = selfPlayStore.getTiandipengNumberRetainOptionMap(
-    paddedNumber.value,
-    currentPillarType.value,
-  ) as any
-  return retainOptionMap[props.activeOdds] as PlayControlRetainOption | undefined
-})
-
-const rewardRate = computed(() => {
-  const baseBn = new BigNumber(rewardRateOpt.value?.base ?? '0')
-  const changeBn0 = new BigNumber(rewardRateOpt.value?.change0 ?? '0')
-  const changeBn1 = new BigNumber(rewardRateOpt.value?.change1 ?? '0')
-  const changeBn = changeBn0.plus(changeBn1)
-
-  if (baseBn.isZero()) return '--'
-  return baseBn.plus(changeBn).toString()
-})
-
-const retainRate = computed(() => {
-  if (!retainRateOpt.value) return ''
-  const baseBn = new BigNumber(retainRateOpt.value.base ?? '0')
-  const changeBn0 = new BigNumber(retainRateOpt.value.change0 ?? '0')
-  const changeBn1 = new BigNumber(retainRateOpt.value.change1 ?? '0')
-  const changeBn = changeBn0.plus(changeBn1)
-
-  if (baseBn.isZero()) return '--'
-  return baseBn.plus(changeBn).toString()
-})
-
-const noRateOpt = computed(() => {
-  return !!rewardRateOpt.value || !!retainRateOpt.value
-})
-
-const changeClass = computed(() => {
-  if (isDisabled.value) return '!bg-txt-attention-disable'
-  if (!noRateOpt.value) return 'text-wave-gray'
-
-  const changeBn = getValidRateChangeBn(
-    authStore.isOddsMode ? rewardRateOpt.value : retainRateOpt.value,
-  )
-
-  return changeBn.isZero()
-    ? 'text-wave-blue'
-    : (authStore.isOddsMode ? changeBn.isNegative() : changeBn.isPositive())
-      ? 'text-wave-red'
-      : 'text-wave-green'
-})
-
-const rate = computed(() =>
-  toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate.value : retainRate.value, 2),
-)
 </script>
 
 <template>
@@ -165,7 +111,7 @@ const rate = computed(() =>
     :number="paddedNumber"
     :selected="isSelected"
     :ball-class="ballClass"
-    :rate-class="changeClass"
+    :rate-class="rateClass"
     @click="handleToggleNumber(number)"
   />
 </template>
