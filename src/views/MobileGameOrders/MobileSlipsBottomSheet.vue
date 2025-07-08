@@ -84,7 +84,7 @@ onMounted(() => {
             </div>
 
             <div class="mb-4 flex gap-4">
-              <div class="text-white">{{ activeOrder.span?.id }}</div>
+              <div class="text-white">{{ activeOrder.id }}</div>
               <div :class="getOrderStatusClass(activeOrder.status as OrderStatus)">
                 {{ getOrderStatusText(activeOrder.status as OrderStatus) }}
               </div>
@@ -95,10 +95,9 @@ onMounted(() => {
             <!-- 碰類玩法顯示 下注金額*注數 -->
             <div v-if="isSameSlipAmount(activeOrder)" class="pt-[5px] font-medium">
               <span class="text-white">$</span>
-              <!-- <span>{{ activeOrder.data?.slips[0].data.amount ?? '-' }}</span> -->
               <span class="mx-0.5 text-white">X</span>
               <span class="text-[#E4D37B]">
-                {{ activeOrder.slips.length }}
+                {{ activeOrder.slips_total }}
               </span>
               <span class="mx-0.5 text-[#E4D37B]">{{ $t('gameOrders.bets') }}</span>
               <span class="mx-0.5 text-white">=</span>
@@ -111,7 +110,7 @@ onMounted(() => {
               <span class="mr-1 font-bold text-[#E4D37B]">
                 {{
                   $t('gameOrders.totalBetsCount', {
-                    count: activeOrder.slips.length,
+                    count: activeOrder.slips_total,
                   })
                 }}
               </span>

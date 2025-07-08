@@ -1,23 +1,25 @@
 <script setup lang="ts">
-import type { Order, OrderDataType } from '@/types'
+import type { Order, OrderDataType, Slip } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 interface Props {
-  order: Order<OrderDataType>
+  order: Order<OrderDataType<{ data: Slip }>>
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+
+console.log(props.order.data?.slips)
 </script>
 <template>
   <div class="inline-grid w-full grid-cols-3 py-[5px]">
     <div
-      v-for="(slip, slipIndex) in order.slips"
+      v-for="(slip, slipIndex) in order.data?.slips"
       :key="slipIndex"
       class="flex items-center gap-0.5 whitespace-nowrap font-medium"
     >
       <!-- 球號 -->
       <span class="text-txt-plateB">
-        {{ $t(`qiuse.${slip.data.data!.symbol}`) }}
+        {{ $t(`qiuse.${slip.data?.symbol}`) }}
       </span>
 
       <!-- 分隔符 -->
@@ -29,7 +31,7 @@ defineProps<Props>()
       </span>
 
       <!-- 下注金額 -->
-      <span>${{ slip.amount ?? '-' }}</span>
+      <span>${{ slip.data.amount ?? '-' }}</span>
     </div>
   </div>
 </template>
