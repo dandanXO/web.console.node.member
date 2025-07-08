@@ -30,7 +30,7 @@ const updateTime = () => {
 const hideDrawer = () => {
   const drawerCheckbox = document.getElementById('super-lottery-drawer') as HTMLInputElement
   if (drawerCheckbox) {
-    drawerCheckbox.checked = true
+    drawerCheckbox.checked = false
   }
 }
 
@@ -42,9 +42,8 @@ const handleLogout = () => {
 const handleClickMenu = (item: MenuItem) => {
   if (item.routeName) {
     router.push({ name: item.routeName, params: item.params })
+    hideDrawer()
   }
-
-  hideDrawer()
 }
 
 interface MenuItem {
@@ -186,15 +185,10 @@ onUnmounted(() => {
           @click="item.onClick && item.onClick(item)"
           class="h-[39px]"
         >
-          <label
-            v-if="item.icon"
-            for="super-lottery-drawer"
-            aria-label="close sidebar"
-            class="flex w-full items-center gap-1 p-0"
-          >
+          <div v-if="item.icon" class="flex w-full items-center gap-1 p-0">
             <img :src="item.icon" class="h-5 w-5 p-0" />
             {{ item.text }}
-          </label>
+          </div>
           <template v-else>
             {{ item.text }}
           </template>
