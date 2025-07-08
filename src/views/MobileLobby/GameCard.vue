@@ -71,7 +71,6 @@ const countDownTime = computed<number>(() => {
       params: {
         gameId: gameSetting.id,
         playId: playStore.currentMainPlayId,
-        spanId: gameSetting.span?.id,
       },
     }"
   >
