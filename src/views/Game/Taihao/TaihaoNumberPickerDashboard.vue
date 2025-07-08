@@ -5,6 +5,7 @@ import { onBeforeUnmount } from 'vue'
 import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTaihaoPlayStore } from '@/stores'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
+import TaihaoExpressPicker from './TaihaoExpressPicker.vue'
 import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
 
 const authStore = useAuthStore()
@@ -62,20 +63,28 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <ExpressPicker
-        :feature-flags-override="{
-          quickInput: true,
-          lineSelect: true,
-          onesSelectHr: false,
-          zodiacSelect: false,
-          zodiacSelectHr: false,
-          quickSelect: false,
-          quickSelectHr: false,
-          sumSelect: false,
-          addBets: false,
-        }"
-        @quick-select="handleQuickSelect"
-      />
+      <div class="flex flex-col">
+        <!-- 快速輸入 -->
+        <TaihaoExpressPicker />
+
+        <!-- 其他快選功能 (ExpressPicker without quickInput) -->
+        <div class="flex-1 overflow-hidden rounded-bl-[20px]">
+          <ExpressPicker
+            :feature-flags-override="{
+              quickInput: false,
+              lineSelect: true,
+              onesSelectHr: false,
+              zodiacSelect: false,
+              zodiacSelectHr: false,
+              quickSelect: false,
+              quickSelectHr: false,
+              sumSelect: false,
+              addBets: false,
+            }"
+            @quick-select="handleQuickSelect"
+          />
+        </div>
+      </div>
 
       <!-- 選號區 -->
       <div class="flex flex-col">

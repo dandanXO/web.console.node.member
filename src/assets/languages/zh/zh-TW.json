@@ -217,7 +217,10 @@
     "express": "快選",
     "lines": "線數",
     "tens": "頭數",
-    "ones": "尾數"
+    "ones": "尾數",
+    "expressPickNumber": "快速選號",
+    "pressEnter": "輸入完按 Enter",
+    "number": "號碼"
   },
   "tewei3": {
     "numbers": "號碼",
