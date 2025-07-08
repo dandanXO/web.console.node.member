@@ -1248,5 +1248,12 @@
     "showPerPage": "每頁顯示",
     "bet": "注",
     "total": "共"
+  },
+  "betSlip": {
+    "content": "投注內容",
+    "odds": "賠率",
+    "bet": "投注",
+    "potentialWin": "可贏",
+    "betsCount": "注數"
   }
 }

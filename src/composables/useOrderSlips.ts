@@ -1,26 +1,25 @@
 import { ref } from 'vue'
 import { useSocketStore } from '@/stores'
-import { type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
+import { ErrorCode, type SocketResponseData, type Pagination, type OrderDetailSlip } from '@/types'
 
 export const useOrderSlips = () => {
   const socketStore = useSocketStore()
 
-  const currentOrder = ref<Order<OrderDataType<any>>>()
-
   const orderSlips = ref<OrderDetailSlip[]>()
 
-  const currentPage = ref(1)
+  const pagination = ref<Pagination>({
+    size: 10,
+    index: 1,
+    total: 0,
+  })
 
-  const total = ref(1)
+  const updateOrderSlips = (slips: OrderDetailSlip[], newPagination: Pagination) => {
+    orderSlips.value = slips
+    pagination.value = newPagination
+  }
 
-  const getOrderSlipsFromWs = ({
-    order: _order,
-    page = 1,
-  }: {
-    order: Order<OrderDataType<any>>
-    page?: number
-  }) => {
-    currentOrder.value = _order
+  const getOrderSlipsFromWs = ({ orderId, page = 1 }: { orderId: string; page?: number }) => {
+    clearOrderSlips()
 
     // WS: 01.10
     socketStore.emit({
@@ -28,7 +27,7 @@ export const useOrderSlips = () => {
       data: {
         route: {
           user_id: 'me',
-          order_id: _order.id,
+          order_id: orderId,
         },
         query: {
           page,
@@ -39,17 +38,36 @@ export const useOrderSlips = () => {
   }
 
   const clearOrderSlips = () => {
-    currentOrder.value = undefined
     orderSlips.value = undefined
-    currentPage.value = 1
+    pagination.value = {
+      size: 10,
+      index: 1,
+      total: 0,
+    }
+  }
+
+  const bindEvents = () => {
+    // WS: 01.10
+    socketStore.on(
+      'RSP.GET.user.order.slips',
+      (
+        data: SocketResponseData<{
+          slips: OrderDetailSlip[]
+          page: Pagination
+        }>,
+      ) => {
+        if (data.err === ErrorCode.success) {
+          updateOrderSlips(data.msg.slips, data.msg.page)
+        }
+      },
+    )
   }
 
   return {
-    currentOrder,
     orderSlips,
-    currentPage,
-    total,
+    pagination,
     clearOrderSlips,
     getOrderSlipsFromWs,
+    bindEvents,
   }
 }

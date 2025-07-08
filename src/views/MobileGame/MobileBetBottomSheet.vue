@@ -16,7 +16,7 @@ defineEmits(['clear', 'confirm'])
 </script>
 
 <template>
-  <MobileBottomSheet open>
+  <MobileBottomSheet :open="open" :overlay="false">
     <!-- 固定顯示的內容：如星碰的賠率切換 -->
     <slot name="prepend-show" />
 
