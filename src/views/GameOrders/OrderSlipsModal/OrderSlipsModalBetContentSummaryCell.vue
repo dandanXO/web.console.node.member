@@ -10,6 +10,7 @@ import {
 
 interface Props {
   order: Order<OrderDataType<any>>
+  isMobile?: boolean
 }
 
 const props = defineProps<Props>()
@@ -21,51 +22,50 @@ const playId = computed(() => props.order.data?.play_id)
 
 <template>
   <td class="align-top">
-    <div class="text-txt-card-base">
+    <div :class="isMobile ? 'text-bw-100' : 'text-txt-card-base'">
       {{ getPlayTypeText(order) }}
     </div>
 
-    <!-- 球色 -->
-    <div v-if="playId === 'QIUSE'" class="text-wave-blue">
-      {{ order.data?.slips.map((slip: any) => $t(`qiuse.${slip.data!.symbol}`)).join('、') }}
-    </div>
+    <div :class="isMobile ? 'text-txt-plateB' : 'text-wave-blue'">
+      <!-- 球色 -->
+      <div v-if="playId === 'QIUSE'">
+        {{ order.data?.slips.map((slip: any) => $t(`qiuse.${slip.data!.symbol}`)).join('、') }}
+      </div>
 
-    <!-- 雙面 投注內容 -->
-    <div v-else-if="playId?.endsWith('_SHUANGMIAN')" class="text-wave-blue">
-      {{ order.data?.slips.map((slip: any) => $t(`shuangmian.${slip.data!.symbol}`)).join('、') }}
-    </div>
+      <!-- 雙面 投注內容 -->
+      <div v-else-if="playId?.endsWith('_SHUANGMIAN')">
+        {{ order.data?.slips.map((slip: any) => $t(`shuangmian.${slip.data!.symbol}`)).join('、') }}
+      </div>
 
-    <!-- 星連碰 -->
-    <div v-else-if="playId?.match(/XINGPENG\d+_LIANPENG/)" class="text-wave-blue">
-      {{ order.data?.slips[0].data.sets[0].join(', ') }}
-    </div>
+      <!-- 星連碰 -->
+      <div v-else-if="playId?.match(/XINGPENG\d+_LIANPENG/)">
+        {{ order.data?.slips[0].data.sets[0].join(', ') }}
+      </div>
 
-    <!-- 星柱碰 -->
-    <div v-else-if="playId?.match(/XINGPENG\d+_ZHUPENG/)">
-      <ZhupengSlipsContent :order="order" show-all />
-    </div>
+      <!-- 星柱碰 -->
+      <div v-else-if="playId?.match(/XINGPENG\d+_ZHUPENG/)">
+        <ZhupengSlipsContent :order="order" show-all />
+      </div>
 
-    <!-- 星連柱碰 -->
-    <div v-else-if="playId?.match(/XINGPENG\d+_LIANZHUPENG/)">
-      <LianzhupengSlipsContent :order="order" />
-    </div>
+      <!-- 星連柱碰 -->
+      <div v-else-if="playId?.match(/XINGPENG\d+_LIANZHUPENG/)">
+        <LianzhupengSlipsContent :order="order" />
+      </div>
 
-    <!-- 天地碰 -->
-    <div v-else-if="playId?.startsWith('TIANDIPENG')">
-      <TiandipengSlipsContent :order="order" show-all />
-    </div>
+      <!-- 天地碰 -->
+      <div v-else-if="playId?.startsWith('TIANDIPENG')">
+        <TiandipengSlipsContent :order="order" show-all />
+      </div>
 
-    <!-- 特尾三 -->
-    <div
-      v-else-if="playId?.startsWith('TEWEI3') || playId?.startsWith('TAIHAO')"
-      class="text-wave-blue"
-    >
-      {{ order.data?.slips.map((slip: any) => slip.data.symbol).join(', ') }}
-    </div>
+      <!-- 特尾三 -->
+      <div v-else-if="playId?.startsWith('TEWEI3') || playId?.startsWith('TAIHAO')">
+        {{ order.data?.slips.map((slip: any) => slip.data.symbol).join(', ') }}
+      </div>
 
-    <!-- 預設、正碼、特碼 -->
-    <div v-else class="text-wave-blue">
-      {{ order.data?.slips.map((slip: any) => slip.data.number).join(', ') }}
+      <!-- 預設、正碼、特碼 -->
+      <div v-else>
+        {{ order.data?.slips.map((slip: any) => slip.data.number).join(', ') }}
+      </div>
     </div>
   </td>
 </template>

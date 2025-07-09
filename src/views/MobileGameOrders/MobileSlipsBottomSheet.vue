@@ -8,9 +8,8 @@ import { MobileBottomSheet } from '@/components/MobileBottomSheet'
 import { usePlayTypeText } from '@/composables'
 import { useOrderSlips } from '@/composables/useOrderSlips'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-
+import OrderSlipsModalBetContentSummaryCell from '@/views/GameOrders/OrderSlipsModal/OrderSlipsModalBetContentSummaryCell.vue'
 import { getOrderStatusClass, getOrderStatusText } from './utils'
-import { MobileDynamicSlipsContent } from './MobileSlipsContent'
 
 const props = defineProps<{
   activeOrder: Order<OrderDataType> | null
@@ -90,7 +89,7 @@ onMounted(() => {
               </div>
             </div>
 
-            <MobileDynamicSlipsContent :order="activeOrder" />
+            <OrderSlipsModalBetContentSummaryCell :order="activeOrder" is-mobile />
 
             <!-- 碰類玩法顯示 下注金額*注數 -->
             <div v-if="isSameSlipAmount(activeOrder)" class="pt-[5px] font-medium">
