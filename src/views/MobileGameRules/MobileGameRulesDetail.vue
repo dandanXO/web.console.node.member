@@ -50,8 +50,8 @@ import { padLeadingZero } from '@/utils/numbers'
             <span>全車玩法(有封牌機制)</span>
           </div>
           <div class="ml-3 mt-2 text-xs">
-            <div class="text-[#fe314d]">下注金額：固定賠率 = 1：5.9375</div>
-            <div class="text-[#C8C8C8]">1車4800元，中獎金額28,500元。</div>
+            <div class="text-[#fe314d]">1車4800元，中獎金額28,500元。</div>
+            <div class="text-[#C8C8C8]">下注金額：固定賠率 = 1：5.9375</div>
           </div>
         </div>
         <div>
@@ -130,21 +130,23 @@ import { padLeadingZero } from '@/utils/numbers'
           <div class="ml-3 mt-2 text-xs">
             <div class="font-normal text-[#C8C8C8]">價格一律相同。</div>
             <div class="font-normal text-[#C8C8C8]">
-              <span>去除</span>
-              <span>號碼必須小於10個。</span>
               <div>
-                <span>主支</span>
+                <span class="text-[#fe314d]">去除 </span>
+                <span>號碼必須小於10個。</span>
+              </div>
+              <div>
+                <span class="text-[#fe314d]">主支 </span>
                 <span>號碼必須大於39個。</span>
               </div>
               <div>
-                <span>去除</span>
+                <span class="text-[#fe314d]">去除 </span>
                 <span>下注金額不可大於</span>
-                <span>主支</span>
+                <span class="text-[#fe314d]"> 主支 </span>
                 <span>下注金額的4倍。</span>
               </div>
               <div>
-                <span>主支</span>
-                <span>去除</span>
+                <span class="text-[#fe314d]">主支 </span>
+                <span class="text-[#fe314d]">去除 </span>
                 <span>與</span>
                 <span>必須一同輸入才可送出。</span>
               </div>
@@ -162,23 +164,23 @@ import { padLeadingZero } from '@/utils/numbers'
             </div>
             <div class="font-normal text-white">注意：</div>
             <div class="font-normal text-[#C8C8C8]">
-              <div>
+              <div class="flex items-center gap-1">
                 <img src="@/assets/images/mobile/ico_rule.svg" alt="" class="mr-1" />
                 <span>三星全車下注一筆單最少選擇5個號碼。</span>
               </div>
-              <div>
+              <div class="flex items-center gap-1">
                 <img src="@/assets/images/mobile/ico_rule.svg" alt="" class="mr-1" />
                 <span>六合彩：每一個號碼的全車組合為1128組。</span>
               </div>
-              <div>
+              <div class="flex items-center gap-1">
                 <img src="@/assets/images/mobile/ico_rule.svg" alt="" class="mr-1" />
                 <span>大樂透：每一個號碼的全車組合為1128組。</span>
               </div>
-              <div>
+              <div class="flex items-center gap-1">
                 <img src="@/assets/images/mobile/ico_rule.svg" alt="" class="mr-1" />
                 <span>539：每一個號碼的全車組合為703組。</span>
               </div>
-              <div>
+              <div class="flex items-center gap-1">
                 <img src="@/assets/images/mobile/ico_rule.svg" alt="" class="mr-1" />
                 <span>威力彩：每一個號碼的全車組合為666組。</span>
               </div>
@@ -280,21 +282,24 @@ import { padLeadingZero } from '@/utils/numbers'
           </div>
           <div class="ml-3 mt-2 text-xs">
             <div>
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">天碰2</span>
-                <span> | 賠率240倍，2個號碼為一注，前一號為特別號，後一號為正碼1-6</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">天碰2</span>
+                <span>|</span>
+                <span>賠率240倍，2個號碼為一注，前一號為特別號，後一號為正碼1-6</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">天碰3</span>
-                <span> | 賠率1800倍，3個號碼為一注，前一號為特別號，後二碼為正碼1-6。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">天碰3</span>
+                <span>|</span>
+                <span>賠率1800倍，3個號碼為一注，前一號為特別號，後二碼為正碼1-6。</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">天碰4</span>
-                <span> | 賠率1800倍，4個號碼為一注，前一號為特別號，後三碼為正碼1-6。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">天碰4</span>
+                <span>|</span>
+                <span>賠率1800倍，4個號碼為一注，前一號為特別號，後三碼為正碼1-6。</span>
               </div>
             </div>
           </div>
@@ -318,42 +323,47 @@ import { padLeadingZero } from '@/utils/numbers'
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">單碰</span>
-                <span> | 單碰玩法不論打幾組，一律以當時大盤調整賠率為依據。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">單碰</span>
+                <span>|</span>
+                <span>單碰玩法不論打幾組，一律以當時大盤調整賠率為依據。</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">連碰</span>
-                <span> | 最少4個號碼。可用直接點號或快速選項，消除號碼直接點掉即可。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">連碰</span>
+                <span>|</span>
+                <span>最少4個號碼。可用直接點號或快速選項，消除號碼直接點掉即可。</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">柱碰</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">柱碰</span>
+                <span>|</span>
                 <span>
-                  |
                   最少有一柱超過一個號碼。最少4柱。5柱以上(含)時，其中1柱至少有2個號碼，否則一律不算組數，以散單計算。</span
                 >
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">雙星連碰柱</span>
-                <span> | 先選擇二星連碰號碼，再選柱碰號碼組成四星，柱碰號碼最少2柱。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">雙星連碰柱</span>
+                <span>|</span>
+                <span>先選擇二星連碰號碼，再選柱碰號碼組成四星，柱碰號碼最少2柱。</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">三星連碰柱</span>
-                <span> | 先選擇三星連碰號碼，再選柱碰號碼組成四星。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">三星連碰柱</span>
+                <span>|</span>
+                <span>先選擇三星連碰號碼，再選柱碰號碼組成四星。</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">雙連碰</span>
-                <span> | 選擇兩組二星連碰號碼組成四星。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">雙連碰</span>
+                <span>|</span>
+                <span>選擇兩組二星連碰號碼組成四星。</span>
               </div>
             </div>
           </div>
@@ -377,21 +387,25 @@ import { padLeadingZero } from '@/utils/numbers'
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">單碰</span>
-                <span> | 單碰玩法不論打幾組，一律以當時大盤調整賠率為依據。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">單碰</span>
+                <span>|</span>
+                <span>單碰玩法不論打幾組，一律以當時大盤調整賠率為依據。</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">連碰</span>
-                <span> | 最少5個號碼。可用直接點號或快速選項，消除號碼直接點掉即可。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">連碰</span>
+                <span>|</span>
+                <span>最少5個號碼。可用直接點號或快速選項，消除號碼直接點掉即可。</span>
               </div>
             </div>
             <div class="mt-2">
-              <div class="font-normal text-[#C8C8C8]">
-                <span class="text-[#FFEC87]">柱碰</span>
-                <span> | 最少有一柱超過一個號碼。最少5柱。</span>
+              <div class="flex gap-1 font-normal text-[#C8C8C8]">
+                <span class="text-nowrap text-[#FFEC87]">柱碰</span>
+                <span>|</span>
+                <span class="text-[#fe314d]">最少有一柱超過一個號碼。</span>
+                <span>最少5柱。</span>
               </div>
             </div>
           </div>
