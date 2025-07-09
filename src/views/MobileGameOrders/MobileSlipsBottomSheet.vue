@@ -5,10 +5,10 @@ import { computed, onMounted, watch } from 'vue'
 
 import type { Order, OrderDataType, OrderStatus, Slip } from '@/types'
 import { MobileBottomSheet } from '@/components/MobileBottomSheet'
+import OrderSlipsModalBetContentSummaryCell from '@/components/OrderSlipsModalBetContentSummaryCell'
 import { usePlayTypeText } from '@/composables'
 import { useOrderSlips } from '@/composables/useOrderSlips'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
-import OrderSlipsModalBetContentSummaryCell from '@/views/GameOrders/OrderSlipsModal/OrderSlipsModalBetContentSummaryCell.vue'
 import { getOrderStatusClass, getOrderStatusText } from './utils'
 
 const props = defineProps<{

@@ -6,7 +6,7 @@ import {
   ZhupengSlipsContent,
   LianzhupengSlipsContent,
   TiandipengSlipsContent,
-} from '../SlipsContent'
+} from '@/views/GameOrders/SlipsContent'
 
 interface Props {
   order: Order<OrderDataType<any>>
