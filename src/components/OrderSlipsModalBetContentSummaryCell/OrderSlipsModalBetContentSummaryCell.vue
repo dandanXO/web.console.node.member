@@ -44,17 +44,17 @@ const playId = computed(() => props.order.data?.play_id)
 
       <!-- 星柱碰 -->
       <div v-else-if="playId?.match(/XINGPENG\d+_ZHUPENG/)">
-        <ZhupengSlipsContent :order="order" show-all />
+        <ZhupengSlipsContent :order="order" show-all :is-mobile="isMobile" />
       </div>
 
       <!-- 星連柱碰 -->
       <div v-else-if="playId?.match(/XINGPENG\d+_LIANZHUPENG/)">
-        <LianzhupengSlipsContent :order="order" />
+        <LianzhupengSlipsContent :order="order" :is-mobile="isMobile" />
       </div>
 
       <!-- 天地碰 -->
       <div v-else-if="playId?.startsWith('TIANDIPENG')">
-        <TiandipengSlipsContent :order="order" show-all />
+        <TiandipengSlipsContent :order="order" show-all :is-mobile="isMobile" />
       </div>
 
       <!-- 特尾三 -->

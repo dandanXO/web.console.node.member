@@ -6,6 +6,7 @@ import { MIN_SHOWING_SLIPS_COUNT } from '@/utils/constants'
 interface Props {
   order: Order<OrderDataType<Array<{ data: { sets: string[][]; amount: string } }>>>
   showAll?: boolean
+  isMobile?: boolean
 }
 
 const props = defineProps<Props>()
@@ -24,9 +25,11 @@ const visibleSets = computed(() =>
     v-for="(set, setIdx) in visibleSets"
     :key="setIdx"
   >
-    <div class="flex self-start text-txt-card-base">
+    <div class="self-star flex" :class="isMobile ? 'text-bw-100' : 'text-txt-card-base'">
       {{ $t('xingpengBetDashboard.zhu') }}{{ setIdx + 1 }}/
     </div>
-    <div class="flex-1 text-[13px] text-wave-blue">{{ set.join(', ') }}</div>
+    <div class="flex-1 text-[13px]">
+      {{ set.join(', ') }}
+    </div>
   </div>
 </template>
