@@ -81,8 +81,13 @@ const handleClearInput = () => {
 <template>
   <div class="dropdown dropdown-top">
     <label
-      class="input input-sm mr-2.5 flex h-[23px] w-[192px] min-w-[45px] items-center gap-[3px] rounded-[3px] py-[2px] focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base disabled:border-none disabled:bg-bw-300"
-      :class="`${betUnits(betItem.betType) ? 'border-wave-blue bg-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
+      class="input input-sm mr-2.5 flex h-[23px] w-[192px] min-w-[45px] items-center gap-[3px] rounded-[3px] py-[2px] focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base"
+      :class="[
+        betUnits(betItem.betType)
+          ? 'border-wave-blue bg-white text-txt-card-base'
+          : 'bg-bw-200 text-txt-card-base',
+        !enabled ? 'border-none !bg-bw-300' : '',
+      ]"
     >
       <input
         class="flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
