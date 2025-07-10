@@ -6,7 +6,7 @@ import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTewei3PlaySto
 import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions/'
 import { padLeadingZero } from '@/utils/numbers'
-import Tewei3ExpressPicker from './Tewei3ExpressPicker.vue'
+import ExpressNumberPicker from '@/components/ExpressNumberPicker'
 import Tewei3NumberPickers from './Tewei3NumberPickers.vue'
 
 const authStore = useAuthStore()
@@ -70,7 +70,14 @@ onBeforeUnmount(() => {
 
     <div class="flex">
       <!-- 快選區 -->
-      <Tewei3ExpressPicker />
+      <ExpressNumberPicker
+        :min-number="0"
+        :max-number="999"
+        translation-prefix="tewei3"
+        rounded-class="rounded-bl-[20px]"
+        :selected-numbers-set="selfPlayStore.selectedNumbersSet"
+        :toggle-selected-number="selfPlayStore.toggleSelectedNumber"
+      />
 
       <!-- 選號區 -->
       <div class="flex flex-col">
@@ -96,7 +103,11 @@ onBeforeUnmount(() => {
 
         <!-- Buttons -->
         <div class="flex justify-end rounded-br-[20px] bg-bw-100 px-[15px] py-[8px]">
-          <BetActions :hidePlaceBet="true" @clearAll="handleClearNumberPickers" @placeBet="handleTestConfirmBet" />
+          <BetActions
+            :hidePlaceBet="true"
+            @clearAll="handleClearNumberPickers"
+            @placeBet="handleTestConfirmBet"
+          />
         </div>
       </div>
     </div>

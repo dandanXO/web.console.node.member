@@ -1,26 +1,36 @@
-<!-- TODO: 這個 SFC 沒必要，直接用 ExpressPicker 即可 -->
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, withDefaults } from 'vue'
 
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
-import { useTewei3PlayStore } from '@/stores'
+
+interface Props {
+  minNumber: number
+  maxNumber: number
+  translationPrefix: string
+  selectedNumbersSet: Set<number>
+  toggleSelectedNumber: (num: number) => void
+  customValidator?: (num: number) => boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {})
 
 const expressEnterNumber = ref()
 
-const selfPlayStore = useTewei3PlayStore()
-
-const minNumber = 0
-const maxNumber = 999
-
 const validateEnterNumber = (num: number) => {
-  return Number.isInteger(num) && num >= minNumber && num <= maxNumber
+  const basicValidation = Number.isInteger(num) && num >= props.minNumber && num <= props.maxNumber
+
+  if (props.customValidator) {
+    return basicValidation && props.customValidator(num)
+  }
+
+  return basicValidation
 }
 
 const handleEnterKeydown = () => {
   const parsedNum = parseInt(expressEnterNumber.value)
   if (expressEnterNumber.value !== '' && validateEnterNumber(parsedNum)) {
-    if (!selfPlayStore.selectedNumbersSet.has(parsedNum)) {
-      selfPlayStore.toggleSelectedNumber(parsedNum)
+    if (!props.selectedNumbersSet.has(parsedNum)) {
+      props.toggleSelectedNumber(parsedNum)
     }
     expressEnterNumber.value = ''
   }
@@ -28,20 +38,20 @@ const handleEnterKeydown = () => {
 </script>
 <template>
   <div
-    class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
+    class="flex min-w-[200px] flex-col rounded-tl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
   >
     <div class="flex flex-col gap-2">
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">
-          {{ $t('tewei3.expressPickNumber') }}
+          {{ $t(`${translationPrefix}.expressPickNumber`) }}
         </div>
         <div class="font-noto-sans-tc text-[12px] text-white">
-          {{ $t('tewei3.pressEnter') }}
+          {{ $t(`${translationPrefix}.pressEnter`) }}
         </div>
       </div>
 
       <div class="flex items-center justify-between">
-        <div class="text-[13px]">{{ $t('tewei3.number') }}</div>
+        <div class="text-[13px]">{{ $t(`${translationPrefix}.number`) }}</div>
         <input
           v-model="expressEnterNumber"
           @keydown="preventNonNumberKeyDown"

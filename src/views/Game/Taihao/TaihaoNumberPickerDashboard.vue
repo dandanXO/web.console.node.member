@@ -5,7 +5,7 @@ import { onBeforeUnmount } from 'vue'
 import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTaihaoPlayStore } from '@/stores'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
-import TaihaoExpressPicker from './TaihaoExpressPicker.vue'
+import ExpressNumberPicker from '@/components/ExpressNumberPicker'
 import TaihaoNumberPickers from './TaihaoNumberPickers.vue'
 
 const authStore = useAuthStore()
@@ -65,7 +65,13 @@ onBeforeUnmount(() => {
       <!-- 快選區 -->
       <div class="flex flex-col">
         <!-- 快速輸入 -->
-        <TaihaoExpressPicker />
+        <ExpressNumberPicker
+          :min-number="0"
+          :max-number="99"
+          translation-prefix="taihao"
+          :selected-numbers-set="selfPlayStore.selectedNumbersSet"
+          :toggle-selected-number="selfPlayStore.toggleSelectedNumber"
+        />
 
         <!-- 其他快選功能 (ExpressPicker without quickInput) -->
         <div class="flex-1 overflow-hidden rounded-bl-[20px]">
