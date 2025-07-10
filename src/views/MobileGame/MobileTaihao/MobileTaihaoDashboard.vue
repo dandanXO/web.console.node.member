@@ -191,7 +191,7 @@ onMounted(() => {
     </template>
 
     <template #bet-input-list>
-      <div class="grid grid-cols-2 gap-2.5 p-2.5">
+      <div class="p-2.5">
         <MobileTaihaoBetInput
           :number="number"
           :focused="focusedNumber === number"

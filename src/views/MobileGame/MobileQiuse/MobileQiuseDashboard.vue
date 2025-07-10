@@ -226,7 +226,7 @@ onMounted(() => {
     </template>
 
     <template #bet-input-list>
-      <div class="grid grid-cols-2 gap-2.5 p-2.5">
+      <div class="p-2.5">
         <MobileQiuseBetInput
           v-for="fullBetType in selfPlayStore.sortedSelectedSymbols"
           :key="fullBetType"
