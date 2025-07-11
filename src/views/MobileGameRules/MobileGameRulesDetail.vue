@@ -341,8 +341,11 @@ import { padLeadingZero } from '@/utils/numbers'
                 <span class="text-nowrap text-[#FFEC87]">柱碰</span>
                 <span>|</span>
                 <span>
-                  最少有一柱超過一個號碼。最少4柱。5柱以上(含)時，其中1柱至少有2個號碼，否則一律不算組數，以散單計算。</span
-                >
+                  <span class="text-[#fe314d]">最少有一柱超過一個號碼。</span>
+                  <span>
+                    最少4柱。5柱以上(含)時，其中1柱至少有2個號碼，否則一律不算組數，以散單計算。
+                  </span>
+                </span>
               </div>
             </div>
             <div class="mt-2">
