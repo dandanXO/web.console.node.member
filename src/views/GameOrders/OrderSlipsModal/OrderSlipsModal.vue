@@ -8,7 +8,7 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
 import TablePagination from '@/components/TablePagination'
-import OrderSlipsModalBetContentSummaryCell from './OrderSlipsModalBetContentSummaryCell.vue'
+import OrderSlipsModalBetContentSummaryCell from '@/components/OrderSlipsModalBetContentSummaryCell'
 import OrderSlipsModalBetContentCell from './OrderSlipsModalBetContentCell.vue'
 
 interface Props {
