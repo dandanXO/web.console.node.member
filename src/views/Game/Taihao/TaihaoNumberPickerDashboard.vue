@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia'
 import { onBeforeUnmount } from 'vue'
 
 import { useAuthStore, useBetStore, useGameStore, usePlayStore, useTaihaoPlayStore } from '@/stores'
+import { padLeadingZero } from '@/utils/numbers'
 import BetActions from '@/components/BetActions/'
 import ExpressPicker from '../ExpressPicker.vue'
 import ExpressNumberPicker from '@/components/ExpressNumberPicker'
@@ -29,6 +30,13 @@ const handleQuickSelect = (numbers: number[]) => {
   } else {
     selfPlayStore.addSelectedNumbers(numbers)
   }
+}
+
+// 檢查是否被封牌
+const validateNumberEnabled = (num: number) => {
+  const numStr = padLeadingZero(num, 2)
+  const playStep = selfPlayStore.playStepMap[numStr]
+  return playStep ? playStep.enabled : false
 }
 
 onBeforeUnmount(() => {
@@ -71,6 +79,7 @@ onBeforeUnmount(() => {
           translation-prefix="taihao"
           :selected-numbers-set="selfPlayStore.selectedNumbersSet"
           :toggle-selected-number="selfPlayStore.toggleSelectedNumber"
+          :custom-validator="validateNumberEnabled"
         />
 
         <!-- 其他快選功能 (ExpressPicker without quickInput) -->

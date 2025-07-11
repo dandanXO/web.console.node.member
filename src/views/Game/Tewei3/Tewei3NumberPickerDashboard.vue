@@ -38,6 +38,13 @@ const handleTabClick = (newTabIndex: number) => {
   tewei3BallIndex.value = tewei3Tabs[newTabIndex].value
 }
 
+// 檢查是否被封牌
+const validateNumberEnabled = (num: number) => {
+  const numStr = padLeadingZero(num, 3)
+  const playStep = selfPlayStore.playStepMap[numStr]
+  return playStep ? playStep.enabled : false
+}
+
 onBeforeUnmount(() => {
   selfPlayStore.resetNumberPickers()
   selfPlayStore.updateTewei3BetAmount(0)
@@ -74,9 +81,9 @@ onBeforeUnmount(() => {
         :min-number="0"
         :max-number="999"
         translation-prefix="tewei3"
-        rounded-class="rounded-bl-[20px]"
         :selected-numbers-set="selfPlayStore.selectedNumbersSet"
         :toggle-selected-number="selfPlayStore.toggleSelectedNumber"
+        :custom-validator="validateNumberEnabled"
       />
 
       <!-- 選號區 -->
