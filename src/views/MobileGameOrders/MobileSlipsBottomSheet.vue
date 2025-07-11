@@ -17,10 +17,11 @@ const props = defineProps<{
 
 defineEmits(['close'])
 
-const { orderSlips, pagination, getOrderSlipsFromWs, bindEvents } = useOrderSlips()
+const { orderSlips, pagination, getOrderSlipsFromWs, bindEvents, clearOrderSlips } = useOrderSlips()
 
 const { getPlayTypeText } = usePlayTypeText()
 const playId = computed(() => props.activeOrder?.data?.play_id ?? '')
+const open = computed(() => !!props.activeOrder)
 
 const isSameSlipAmount = (order: Order<OrderDataType<any>>) => {
   const hasSets = order.data?.slips[0]?.data.sets?.length
@@ -58,13 +59,19 @@ watch([() => props.activeOrder?.id, () => pagination.value.index], () => {
   }
 })
 
+watch(open, () => {
+  if (!open.value) {
+    clearOrderSlips()
+  }
+})
+
 onMounted(() => {
   bindEvents()
 })
 </script>
 
 <template>
-  <MobileBottomSheet :open="!!activeOrder" title="注數列表" @close="$emit('close')">
+  <MobileBottomSheet :open="open" title="注數列表" @close="$emit('close')">
     <div v-if="activeOrder" class="last:border-b last:border-[#646464]">
       <div class="bg-[#262626] font-noto-sans-tc text-[12px]" colspan="6">
         <div class="py-[8px] pl-[27px] pr-[8px]">
