@@ -146,17 +146,13 @@ const handleAddSumSelection = (type: SumSelectionType) => {
 </script>
 <template>
   <div
-    class="flex min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
+    class="flex h-full min-w-[200px] flex-col rounded-bl-[20px] bg-[#494949] px-[10px] py-[8px] text-white"
   >
     <!-- 快速輸入 -->
     <div v-show="featureFlags.quickInput" class="flex flex-col gap-2">
       <div class="flex justify-between">
         <div class="text-[13px] font-[700]">
-          {{
-            playStore.currentMainPlayId === 'TAIHAO'
-              ? $t('expressPicker.quickSelection')
-              : $t('expressPicker.fullUnit')
-          }}
+          {{ $t('expressPicker.fullUnit') }}
         </div>
         <div class="font-noto-sans-tc text-[12px] text-white">
           {{ $t('expressPicker.confirmWithEnter') }}
@@ -191,13 +187,7 @@ const handleAddSumSelection = (type: SumSelectionType) => {
           />
         </label>
 
-        <div class="text-[13px]">
-          {{
-            playStore.currentMainPlayId === 'TAIHAO'
-              ? $t('expressPicker.amount')
-              : $t('expressPicker.units')
-          }}
-        </div>
+        <div class="text-[13px]">{{ $t('expressPicker.units') }}</div>
         <label
           class="input input-xs w-[52px] rounded-[3px] bg-[#D7D7D7] py-[2px] text-center text-[12px] font-[500] text-txt-card-base focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base"
           :class="`${expressEnterUnits ? 'border-wave-blue bg-white to-white text-txt-card-base' : 'bg-bw-200 text-txt-card-base'}`"
