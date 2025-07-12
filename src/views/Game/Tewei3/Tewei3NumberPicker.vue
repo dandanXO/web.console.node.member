@@ -81,6 +81,17 @@ const rateDisplayClasses = computed(() => {
       ? 'text-wave-red'
       : 'text-wave-green'
 })
+
+const displayRate = computed(() => {
+  const rate = authStore.isOddsMode ? rewardRate.value : retainRate.value
+
+  // 當個位數賠率超出 4 位數時，不顯示小數點，以防球號變形
+  if (Number(rate) >= 1000) {
+    return toFixedWithoutTrailingZero(rate, 0)
+  }
+
+  return toFixedWithoutTrailingZero(rate, 2)
+})
 </script>
 
 <template>
@@ -98,7 +109,7 @@ const rateDisplayClasses = computed(() => {
       {{ padLeadingZero(currentNumber, 3) }}
     </div>
     <div class="font-montserrat text-[16px] font-[700]" :class="rateDisplayClasses">
-      {{ toFixedWithoutTrailingZero(authStore.isOddsMode ? rewardRate : retainRate, 2) }}
+      {{ displayRate }}
     </div>
   </div>
 </template>
