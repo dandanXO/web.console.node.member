@@ -44,6 +44,7 @@ watch(currentGameId, (newGameId) => {
     name: 'game',
     params: {
       gameId: newGameId,
+      playId: playStore.currentMainPlayId,
     },
   })
 })
@@ -99,7 +100,8 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .mobile-top-bg {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%),
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%),
     linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%), var(--body, #2e2e2e);
 }
 </style>
