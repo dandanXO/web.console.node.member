@@ -53,11 +53,13 @@ const isSelected = computed<boolean>(() => {
   }
 })
 
-const isNumberEnabled = computed<boolean>(() => {
-  // FIXME: 當前盤面類型 server 有缺 play 未來需要修正
-  const play = props.activeOdds as TiandipengPlayType
-  return !!selfPlayStore.isTiandipengNumberEnabled(play, paddedNumber.value)
+const isNumberAllDisabled = computed<boolean>(() => {
+  return selfPlayStore.isTiandipengNumberAllDisabled(paddedNumber.value)
 })
+
+const isDisabled = computed<boolean>(() =>
+  selfPlayStore.isTiandipengNumberDisabled(paddedNumber.value),
+)
 
 // TODO: 從後端取得被特殊標記的球號
 const isMarked = computed(() => props.number === 2)
@@ -91,7 +93,10 @@ const ballClass = computed(() => {
 })
 
 const rateClass = computed(() => {
-  return [rateTextColor.value, { '!bg-txt-attention-disable ': !isNumberEnabled.value }]
+  return [
+    rateTextColor.value,
+    { '!bg-txt-attention-disable ': isNumberAllDisabled.value || isDisabled.value },
+  ]
 })
 
 const handleToggleNumber = (idx: number) => {
@@ -106,7 +111,7 @@ const handleToggleNumber = (idx: number) => {
 <template>
   <MobileNumberPicker
     :rate="rate"
-    :disabled="!isNumberEnabled"
+    :disabled="isDisabled || isNumberAllDisabled"
     :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"
