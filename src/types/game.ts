@@ -120,6 +120,7 @@ type BaseGameResultInfo = {
 }
 
 export type DetailGameResultInfo = {
+  NS: number | undefined // 總和
   QUANCHE_NS_OE: string // UI目前無使用
   QUANCHE_NS_LS: string // UI目前無使用
   ZHENGMA_OE: string[] // 正碼單雙

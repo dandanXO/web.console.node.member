@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { getSumByNumbers, isBigNumbers, isOddNumbers } from '@/utils/game'
+import { isBigNumbers, isOddNumbers } from '@/utils/game'
 
 import { padLeadingZero } from '@/utils/numbers'
 
@@ -14,23 +14,17 @@ const props = defineProps<{
       special: string[]
       TAIHAO: string[]
       TEWEI3?: string
+      NS?: number
     }
   }
 }>()
 
-const isBig = computed(() =>
-  isBigNumbers(getSumByNumbers(props.spanInfo.result.general.map(Number))),
-)
-const isOdd = computed(() =>
-  isOddNumbers(getSumByNumbers(props.spanInfo.result.general.map(Number))),
-)
+const sum = computed(() => props.spanInfo.result.NS)
+const isBig = computed(() => isBigNumbers(sum.value ?? 0))
+const isOdd = computed(() => isOddNumbers(sum.value ?? 0))
 
 const isTaihaoEmpty = computed(() => {
   return props.spanInfo.result.TAIHAO.every((item) => item === '')
-})
-
-const sum = computed(() => {
-  return getSumByNumbers(props.spanInfo.result.general.map(Number))
 })
 </script>
 
