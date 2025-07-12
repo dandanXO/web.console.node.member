@@ -12,7 +12,6 @@ import type {
 import { xingpengPlays } from '@/utils/constants'
 import { useXingpengNavId } from './useXingpengNavId'
 import { useSelectedNumbers, useZhupengPicker } from '@/composables'
-import { formatXingpengRate } from '@/utils/play'
 
 export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
   const authStore = useAuthStore()
@@ -90,14 +89,10 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
         const numberData = xingpengControlModeDataMap.value?.[play]?.number[number]
         const hasRewardRate = numberData && 'reward_rate' in numberData
         const rewardRate = hasRewardRate ? numberData.reward_rate : undefined
-        const formattedRewardRate = {
-          base: formatXingpengRate(rewardRate?.base ?? '0'),
-          change0: formatXingpengRate(rewardRate?.change0 ?? '0'),
-          change1: formatXingpengRate(rewardRate?.change1 ?? '0'),
-        }
+
         return {
           ...acc,
-          [play]: formattedRewardRate,
+          [play]: rewardRate,
         }
       },
       {},
@@ -111,12 +106,7 @@ export const useXingpengPlayStore = defineStore('xingpeng-play', () => {
         const hasRetainRate = numberData && 'retain_rate' in numberData
         const retainRate = hasRetainRate ? numberData.retain_rate : undefined
 
-        const formattedRetainRate = {
-          base: formatXingpengRate(retainRate?.base ?? '0'),
-          change0: formatXingpengRate(retainRate?.change0 ?? '0'),
-          change1: formatXingpengRate(retainRate?.change1 ?? '0'),
-        }
-        return { ...acc, [play]: formattedRetainRate }
+        return { ...acc, [play]: retainRate }
       },
       {},
     )
