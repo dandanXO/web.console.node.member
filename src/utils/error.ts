@@ -78,6 +78,7 @@ export const ErrorMessages: { [key: string]: string } = {
   '813': 'USER_FAILED_REASON_SPAN_LIMIT_OVER_THAN_SPAN_LIMIT_OF_PARENT', // 用戶相關異常：遊戲玩法的單期上限和回丟超過上層用戶的單期上限
   '814': 'USER_FAILED_REASON_SIDE_LIMIT_OVER_THAN_SIDE_LIMIT_OF_PARENT', // 用戶相關異常：遊戲玩法的單邊上限和回丟超過上層用戶的單邊上限
   '815': 'USER_FAILED_REASON_REWARD_LIMIT_OVER_THAN_REWARD_LIMIT_OF_PARENT', // 用戶相關異常：遊戲玩法的贏額上限和回丟超過上層用戶的贏額上限
+  '816': 'USER_FAILED_REASON_EQUITY_RATE_TAKE_LOWER_THAN_EQUITY_RATE_TAKE_OF_SUBUSER', // 用戶相關異常：遊戲玩法的佔成小於下層用戶的佔成
   '890': 'USER_FAILED_REASON_NO_MATCHED_ROLE', // 用戶相關異常：用戶無對應角色
   '891': 'USER_FAILED_REASON_NO_MATCHED_PERMISSION', // 用戶相關異常：用戶無對應權限
   '1000': 'SITE_FAILED', // 站台相關異常
