@@ -1,5 +1,6 @@
 .env
 .env.develop
+.env.testing
 .env.staging
 .env.release
 .cursor
