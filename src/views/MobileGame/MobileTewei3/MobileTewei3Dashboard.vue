@@ -1,19 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useToast } from 'vue-toastification'
 
 import { padLeadingZero } from '@/utils/numbers'
-import { isErrorCodeWithinSeries } from '@/utils/error'
-import { ErrorCode, type Order, type SocketResponseData } from '@/types'
-import {
-  useBetStore,
-  useGameStore,
-  usePlayStore,
-  useSocketStore,
-  useTewei3PlayStore,
-} from '@/stores'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useBetStore, useGameStore, usePlayStore, useTewei3PlayStore } from '@/stores'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileDanmaBetErrorModal.vue'
@@ -23,17 +13,14 @@ import MobileTewei3Navbar from './MobileTewei3Navbar.vue'
 import MobileTewei3LinePickerModal from './MobileTewei3LinePickerModal.vue'
 import MobileTewei3NumberPickers from './MobileTewei3NumberPickers.vue'
 import MobileTewei3BetInput from './MobileTewei3BetInput.vue'
+import { useMobileBetUiEvents } from '@/composables'
 
 const { t } = useI18n()
-const toast = useToast()
-const { showErrorToast } = useFallbackToast()
-const { isComponentActive } = useIsComponentActive()
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const selfPlayStore = useTewei3PlayStore()
 const betStore = useBetStore()
-const socketStore = useSocketStore()
 
 const linePanelExpanded = ref(false)
 const selectedTewei3Line = ref(0)
@@ -86,10 +73,6 @@ const toggleBetBottomModal = (v: boolean) => {
   !v && clearBetBottomModal()
 }
 
-const toastSuccess = () => {
-  toast.success(t('shuangmianDashboard.betSuccess'))
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -123,35 +106,22 @@ const closeBetErrorModal = () => {
   betErrorModalRef.value?.close()
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      // 測試單
-      if (data.err === ErrorCode.success) {
-        showBetConfirmModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        showBetErrorModal()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    } else {
-      // 正式單
-      if (data.err === ErrorCode.success) {
-        toastSuccess()
-        toggleBetBottomModal(false)
-        selfPlayStore.clearSelectedNumbers()
-        closeConfirmModal()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    }
-  })
-}
+const { bindMobileBetUiEvents } = useMobileBetUiEvents({
+  onTestBetSuccess: () => {
+    showBetConfirmModal()
+  },
+  onTestBetError: () => {
+    showBetErrorModal()
+  },
+  onPostBetSuccess: () => {
+    toggleBetBottomModal(false)
+    selfPlayStore.clearSelectedNumbers()
+    closeConfirmModal()
+  },
+})
 
 onMounted(() => {
-  bindEvents()
+  bindMobileBetUiEvents()
 })
 </script>
 

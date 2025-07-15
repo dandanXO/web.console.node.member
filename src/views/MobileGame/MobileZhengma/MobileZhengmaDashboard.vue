@@ -1,24 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useToast } from 'vue-toastification'
 
-import {
-  ErrorCode,
-  ZhengmaNavId,
-  type Order,
-  type SocketResponseData,
-  type ShuangmianSymbol,
-} from '@/types'
-import {
-  useBetStore,
-  useGameStore,
-  usePlayStore,
-  useQuancheTemaZhengmaPlayStore,
-  useSocketStore,
-} from '@/stores'
-import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { ZhengmaNavId, type ShuangmianSymbol } from '@/types'
+import { useBetStore, useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import { temaZhengmaShuangmianPickerItems } from '@/utils/constants'
 
@@ -31,13 +16,10 @@ import MobileZhengmaNumberPickers from './MobileZhengmaNumberPickers.vue'
 import MobileZhengmaBetInput from './MobileZhengmaBetInput.vue'
 import MobileShuangmianBetInput from '../Shuangmian/MobileShuangmianBetInput.vue'
 import MobileShuangmianPickers from '../Shuangmian/MobileShuangmianPickers.vue'
+import { useMobileBetUiEvents } from '@/composables'
 
 const { t } = useI18n()
-const { showErrorToast } = useFallbackToast()
-const toast = useToast()
-const { isComponentActive } = useIsComponentActive()
 
-const socketStore = useSocketStore()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const playStore = usePlayStore()
 const gameStore = useGameStore()
@@ -132,10 +114,6 @@ const toggleBetBottomModal = (v: boolean) => {
   !v && clearBetBottomModal()
 }
 
-const toastSuccess = () => {
-  toast.success(t('shuangmianDashboard.betSuccess'))
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -173,34 +151,21 @@ const closeBetErrorModal = () => {
   betErrorModalRef.value?.close()
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      // 測試單
-      if (data.err === ErrorCode.success) {
-        showBetConfirmModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        showBetErrorModal()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    } else {
-      // 正式單
-      if (data.err === ErrorCode.success) {
-        toastSuccess()
-        toggleBetBottomModal(false)
-        closeConfirmModal()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    }
-  })
-}
+const { bindMobileBetUiEvents } = useMobileBetUiEvents({
+  onTestBetSuccess: () => {
+    showBetConfirmModal()
+  },
+  onTestBetError: () => {
+    showBetErrorModal()
+  },
+  onPostBetSuccess: () => {
+    toggleBetBottomModal(false)
+    closeConfirmModal()
+  },
+})
 
 onMounted(() => {
-  bindEvents()
+  bindMobileBetUiEvents()
 })
 
 watch(zhengmaNavId, (newVal) => {

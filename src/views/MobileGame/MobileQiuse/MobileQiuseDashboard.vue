@@ -1,27 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useToast } from 'vue-toastification'
 import { computed, onMounted, ref } from 'vue'
 
-import {
-  ErrorCode,
-  QiuseNavId,
-  QiuseColors,
-  QiusePickType,
-  type Order,
-  type SocketResponseData,
-  type QiuseTypes,
-} from '@/types'
-import {
-  useBetStore,
-  useGameStore,
-  usePlayStore,
-  useQiusePlayStore,
-  useSocketStore,
-} from '@/stores'
-import { isErrorCodeWithinSeries } from '@/utils/error'
+import { QiuseNavId, QiuseColors, QiusePickType, type QiuseTypes } from '@/types'
+import { useBetStore, useGameStore, usePlayStore, useQiusePlayStore } from '@/stores'
 import { getQiuseFullBetType } from '@/utils/play'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useMobileBetUiEvents } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import MobileQiuseNavbar from './MobileQiuseNavbar.vue'
 import MobileQiusePickers from './MobileQiusePickers.vue'
@@ -33,17 +17,11 @@ import MobileBetConfirmModal from './MobileQiuseBetConfirmModal.vue'
 import MobileBetErrorModal from './MobileQiuseBetErrorModal.vue'
 
 const { t } = useI18n()
-const { showErrorToast } = useFallbackToast()
-const toast = useToast()
-
-const socketStore = useSocketStore()
 
 const gameStore = useGameStore()
 const selfPlayStore = useQiusePlayStore()
 const playStore = usePlayStore()
 const betStore = useBetStore()
-
-const { isComponentActive } = useIsComponentActive()
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -119,10 +97,6 @@ const toggleBetBottomModal = (v: boolean) => {
   !v && clearBetBottomModal()
 }
 
-const toastSuccess = () => {
-  toast.success(t('shuangmianDashboard.betSuccess'))
-}
-
 const showBetConfirmModal = () => {
   betBottomSheetOpen.value = false
   betBottomModalOpen.value = false
@@ -161,34 +135,21 @@ const parseBetType = (type: string) => {
   return { color: color as QiuseColors, betType: betType as QiuseTypes }
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      // 測試單
-      if (data.err === ErrorCode.success) {
-        showBetConfirmModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        showBetErrorModal()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    } else {
-      // 正式單
-      if (data.err === ErrorCode.success) {
-        toastSuccess()
-        toggleBetBottomModal(false)
-        closeConfirmModal()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    }
-  })
-}
+const { bindMobileBetUiEvents } = useMobileBetUiEvents({
+  onTestBetSuccess: () => {
+    showBetConfirmModal()
+  },
+  onTestBetError: () => {
+    showBetErrorModal()
+  },
+  onPostBetSuccess: () => {
+    toggleBetBottomModal(false)
+    closeConfirmModal()
+  },
+})
 
 onMounted(() => {
-  bindEvents()
+  bindMobileBetUiEvents()
 })
 </script>
 
