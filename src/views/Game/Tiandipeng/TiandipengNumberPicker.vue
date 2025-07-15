@@ -33,17 +33,9 @@ const isNumberAllDisabled = computed<boolean>(() => {
   return !selfPlayStore.isTiandipengNumberAllDisabled(paddedNumber.value)
 })
 
-const isDisabled = computed<boolean>(() => {
-  if (selfPlayStore.isTianZhupengLike) {
-    const hasPillarIndex = selfPlayStore.numberPillarMap[props.number] !== undefined
-    return (
-      hasPillarIndex &&
-      selfPlayStore.numberPillarMap[props.number] !== selfPlayStore.currentPillarIndex
-    )
-  }
-
-  return false
-})
+const isDisabled = computed<boolean>(() =>
+  selfPlayStore.isTiandipengNumberDisabled(paddedNumber.value),
+)
 
 const isWarning = computed<boolean>(() => gameStore.warningNumbersSet.has(props.number))
 
