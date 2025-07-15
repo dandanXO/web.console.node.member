@@ -184,9 +184,9 @@ const handleClearInput = () => {
       <div class="flex items-center font-[500] text-[#666666]">
         <div class="dropdown dropdown-top">
           <label
-            class="input flex h-[22px] w-[70px] min-w-[65px] items-center gap-[3px] rounded-[3px] border-none bg-bw-200 px-[8px] py-[2px] focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base"
+            class="input flex h-[22px] w-[70px] min-w-[65px] items-center gap-[3px] rounded-[3px] bg-bw-200 px-[8px] py-[2px] focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base"
             :class="[
-              betUnits ? 'border-wave-blue bg-white' : ' text-txt-card-base',
+              betUnits ? 'border-wave-blue bg-white' : ' border-none text-txt-card-base',
               !isNumberEnabled ? '!bg-bw-300' : '',
             ]"
           >
@@ -197,8 +197,8 @@ const handleClearInput = () => {
               :value="betUnits"
               @input="handleInput"
               @focus="handleInputFocus"
-              :placeholder="authStore.isOddsMode ? '0' : '0.00'"
               @keydown="preventNonNumberKeyDown"
+              :placeholder="authStore.isOddsMode ? '0' : '0.00'"
               :min="minBetUnits"
               :max="maxBetUnits"
               :step="minBetUnits"
