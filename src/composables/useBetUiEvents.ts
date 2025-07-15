@@ -104,7 +104,6 @@ interface UseMobileBetEventsOptions {
   onTestBetSuccess?: () => void
   onTestBetError?: () => void
   onPostBetSuccess?: () => void
-  onErrorToast?: (code: string | number) => void
 }
 
 export const useMobileBetUiEvents = ({
@@ -112,7 +111,6 @@ export const useMobileBetUiEvents = ({
   onTestBetSuccess,
   onTestBetError,
   onPostBetSuccess,
-  onErrorToast,
 }: UseMobileBetEventsOptions) => {
   const socketStore = useSocketStore()
   const betStore = useBetStore()
@@ -137,11 +135,7 @@ export const useMobileBetUiEvents = ({
             onTestBetError?.()
           } else {
             const errorCode = data.msg.code || data.err
-            if (onErrorToast) {
-              onErrorToast(errorCode)
-            } else {
-              showErrorToast({ code: errorCode })
-            }
+            showErrorToast({ code: errorCode })
           }
         } else {
           // 正式單
@@ -150,11 +144,7 @@ export const useMobileBetUiEvents = ({
             onPostBetSuccess?.()
           } else {
             const errorCode = data.msg.code || data.err
-            if (onErrorToast) {
-              onErrorToast(errorCode)
-            } else {
-              showErrorToast({ code: errorCode })
-            }
+            showErrorToast({ code: errorCode })
           }
 
           betStore.updateConfirmBetLoading(false)

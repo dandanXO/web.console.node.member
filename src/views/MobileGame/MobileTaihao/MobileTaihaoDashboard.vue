@@ -5,7 +5,7 @@ import { computed, onMounted } from 'vue'
 
 import { padLeadingZero } from '@/utils/numbers'
 import { useBetStore, useGameStore, usePlayStore, useTaihaoPlayStore } from '@/stores'
-import { useMobileBetUiEvents, useFallbackToast } from '@/composables'
+import { useMobileBetUiEvents } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileDanmaBetErrorModal.vue'
@@ -16,7 +16,6 @@ import MobileTaihaoNumberPickers from './MobileTaihaoNumberPickers.vue'
 import MobileTaihaoBetInput from './MobileTaihaoBetInput.vue'
 
 const { t } = useI18n()
-const { showErrorToast } = useFallbackToast()
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
@@ -116,9 +115,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
     toggleBetBottomModal(false)
     selfPlayStore.clearSelectedNumbers()
     closeConfirmModal()
-  },
-  onErrorToast: (code) => {
-    showErrorToast({ code })
   },
 })
 

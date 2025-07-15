@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { QuancheNavId, type ShuangmianSymbol } from '@/types'
 import { useBetStore, useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
-import { useMobileBetUiEvents, useFallbackToast } from '@/composables'
+import { useMobileBetUiEvents } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import { quancheShuangmianPickerItems } from '@/utils/constants'
 
@@ -19,7 +19,6 @@ import MobileShuangmianBetInput from '../Shuangmian/MobileShuangmianBetInput.vue
 import MobileShuangmianPickers from '../Shuangmian/MobileShuangmianPickers.vue'
 
 const { t } = useI18n()
-const { showErrorToast } = useFallbackToast()
 
 const gameStore = useGameStore()
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
@@ -162,9 +161,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   onPostBetSuccess: () => {
     toggleBetBottomModal(false)
     closeConfirmModal()
-  },
-  onErrorToast: (code) => {
-    showErrorToast({ code })
   },
 })
 
