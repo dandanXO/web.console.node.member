@@ -97,3 +97,73 @@ export const useBetUiEvents = ({
     bindBetUiEvents,
   }
 }
+
+// Mobile 端專用的 BetUiEvents
+interface UseMobileBetEventsOptions {
+  successMessageKey?: string
+  onTestBetSuccess?: () => void
+  onTestBetError?: () => void
+  onPostBetSuccess?: () => void
+  onErrorToast?: (code: string | number) => void
+}
+
+export const useMobileBetUiEvents = ({
+  successMessageKey = 'shuangmianDashboard.betSuccess',
+  onTestBetSuccess,
+  onTestBetError,
+  onPostBetSuccess,
+  onErrorToast,
+}: UseMobileBetEventsOptions) => {
+  const socketStore = useSocketStore()
+  const betStore = useBetStore()
+
+  const { t } = useI18n()
+  const toast = useToast()
+
+  const { isComponentActive } = useIsComponentActive()
+  const { showErrorToast } = useFallbackToast()
+
+  const bindMobileBetUiEvents = () => {
+    socketStore.on(
+      'RSP.POST.bet',
+      (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+        if (!isComponentActive.value) return
+
+        if (data.msg.test) {
+          // 測試單
+          if (data.err === ErrorCode.success) {
+            onTestBetSuccess?.()
+          } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+            onTestBetError?.()
+          } else {
+            const errorCode = data.msg.code || data.err
+            if (onErrorToast) {
+              onErrorToast(errorCode)
+            } else {
+              showErrorToast({ code: errorCode })
+            }
+          }
+        } else {
+          // 正式單
+          if (data.err === ErrorCode.success) {
+            toast.success(t(successMessageKey))
+            onPostBetSuccess?.()
+          } else {
+            const errorCode = data.msg.code || data.err
+            if (onErrorToast) {
+              onErrorToast(errorCode)
+            } else {
+              showErrorToast({ code: errorCode })
+            }
+          }
+
+          betStore.updateConfirmBetLoading(false)
+        }
+      },
+    )
+  }
+
+  return {
+    bindMobileBetUiEvents,
+  }
+}
