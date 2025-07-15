@@ -1,19 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useBetStore, useSocketStore, useTiandipengPlayStore } from '@/stores'
-import {
-  ErrorCode,
-  type TiandipengBetCountType,
-  type XingpengBetReqMsg,
-  type XingpengBetRspData,
-} from '@/types'
+import { useBetStore, useTiandipengPlayStore } from '@/stores'
+import { type TiandipengBetCountType, type XingpengBetReqMsg } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
 import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
-import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useBetUiEvents } from '@/composables'
 import BetActions from '@/components/BetActions/'
 import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
@@ -24,14 +17,19 @@ const betResultModalRef = ref<InstanceType<typeof TiandipengBetResultModal> | nu
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 const betReqMsg = ref<XingpengBetReqMsg>()
 
-const toast = useToast()
 const { t } = useI18n()
-const { isComponentActive } = useIsComponentActive()
-const { showErrorToast } = useFallbackToast()
 
-const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useTiandipengPlayStore()
+
+const { bindBetUiEvents } = useBetUiEvents({
+  betConfirmModal: betResultModalRef,
+  betErrorModal,
+  onPostBetSuccess: () => {
+    selfPlayStore.resetNumberPickers()
+    selfPlayStore.pillarCount = MIN_TIAN_ZHU_PILLAR_COUNT
+  },
+})
 
 const title = computed(() => {
   if (selfPlayStore.isTianLianpeng) return t('tiandipengBetDashboard.tianlianpeng')
@@ -72,42 +70,12 @@ const handleDismissBet = () => {
   betStore.updateConfirmBetLoading(false)
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      // 測試單
-      const isSuccess = data.err === ErrorCode.success
-      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
-      if (isSuccess || isBetError) {
-        betResultModalRef.value?.addRspData(data)
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    } else {
-      if (data.err === ErrorCode.success) {
-        toast.success(t('shuangmianDashboard.betSuccess'))
-        betResultModalRef.value?.close()
-        selfPlayStore.resetNumberPickers()
-        selfPlayStore.pillarCount = MIN_TIAN_ZHU_PILLAR_COUNT
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    }
-  })
-}
-
 onBeforeMount(() => {
   betStore.clearTiandipengBetsMap()
 })
 
 onMounted(() => {
-  bindEvents()
+  bindBetUiEvents()
 })
 </script>
 <template>

@@ -23,6 +23,7 @@ interface UseBetEventsOptions {
   betErrorModal: Ref<BetErrorModal | InstanceType<typeof DanmaBetErrorModal> | null>
   successMessageKey?: string
   isOrderValid?: (orders: Order[]) => boolean
+  onPostBetSuccess?: () => void
 }
 
 export const useBetUiEvents = ({
@@ -30,6 +31,7 @@ export const useBetUiEvents = ({
   betErrorModal,
   successMessageKey = 'shuangmianDashboard.betSuccess',
   isOrderValid = () => true,
+  onPostBetSuccess,
 }: UseBetEventsOptions) => {
   const socketStore = useSocketStore()
   const betStore = useBetStore()
@@ -55,9 +57,19 @@ export const useBetUiEvents = ({
 
         if (data.msg.test) {
           if (data.err === ErrorCode.success) {
-            betConfirmModal.value?.showModal()
+            // 檢查是否有 addRspData 方法，如果有就使用它，否則使用 showModal
+            if (betConfirmModal.value && 'addRspData' in betConfirmModal.value) {
+              ;(betConfirmModal.value as any).addRspData(data)
+            } else {
+              betConfirmModal.value?.showModal()
+            }
           } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            betErrorModal.value?.showModal()
+            // 錯誤情況也檢查 addRspData
+            if (betConfirmModal.value && 'addRspData' in betConfirmModal.value) {
+              ;(betConfirmModal.value as any).addRspData(data)
+            } else {
+              betErrorModal.value?.showModal()
+            }
           } else {
             showErrorToast({
               code: data.msg.code || data.err,
@@ -67,6 +79,7 @@ export const useBetUiEvents = ({
           if (data.err === ErrorCode.success) {
             toast.success(t(successMessageKey))
             betConfirmModal.value?.close()
+            onPostBetSuccess?.()
           } else {
             showErrorToast({
               code: data.msg.code || data.err,
