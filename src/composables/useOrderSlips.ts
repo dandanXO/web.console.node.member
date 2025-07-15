@@ -19,8 +19,6 @@ export const useOrderSlips = () => {
   }
 
   const getOrderSlipsFromWs = ({ orderId, page = 1 }: { orderId: string; page?: number }) => {
-    clearOrderSlips()
-
     // WS: 01.10
     socketStore.emit({
       action: 'REQ.GET.user.order.slips',
