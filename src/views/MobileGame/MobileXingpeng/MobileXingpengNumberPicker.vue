@@ -7,6 +7,7 @@ import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 import { padLeadingZero } from '@/utils/numbers'
 import type { XingpengPlayType } from '@/types'
+import { formatXingpengRate } from '@/utils/play'
 
 interface Props {
   number: number
@@ -95,7 +96,7 @@ const handleToggleNumber = (idx: number) => {
 
 <template>
   <MobileNumberPicker
-    :rate="rate"
+    :rate="formatXingpengRate(rate)"
     :disabled="!isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"
