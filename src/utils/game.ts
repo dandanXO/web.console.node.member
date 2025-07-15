@@ -9,10 +9,6 @@ export const getBallColorByNumber = (number: string): string | undefined => {
   return ''
 }
 
-export const getSumByNumbers = (numbers: number[]): number => {
-  return numbers.reduce((acc, curr) => acc + curr, 0)
-}
-
 export const isBigNumbers = (number: number): boolean => {
   return number >= 151
 }

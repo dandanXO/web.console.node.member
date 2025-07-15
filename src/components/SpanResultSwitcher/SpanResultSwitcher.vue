@@ -4,7 +4,7 @@ import { computed, ref, watch, toRef } from 'vue'
 import { useAppStore, useGameStore, useSpanStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameResults } from '@/composables/useGameResults'
-import { getBallColorByNumber, getSumByNumbers, isBigNumbers, isOddNumbers } from '@/utils/game'
+import { getBallColorByNumber, isBigNumbers, isOddNumbers } from '@/utils/game'
 
 const appStore = useAppStore()
 const gameStore = useGameStore()
@@ -45,6 +45,11 @@ const tesanDisplay = computed(() => {
   return currentResult.value?.result?.TEWEI3 || '?'
 })
 
+const sum = computed(() => {
+  if (!currentResult.value) return null
+  return currentResult.value.result.NS
+})
+
 const sumBigSmall = computed(() => {
   if (!sum.value) return '-'
   return isBigNumbers(sum.value) ? 'L' : 'S'
@@ -65,27 +70,6 @@ const getBallStyles = (number: string): string[] => {
   const ballColor = getBallColorByNumber(number) as keyof typeof styleMap
   return styleMap[ballColor]
 }
-
-const parseNumbers = (items: string[]): number[] => {
-  return items.map((item) => parseInt(item)).filter((item) => !isNaN(item))
-}
-
-const sum = computed(() => {
-  if (!currentResult.value) return null
-
-  const generalNumbers = currentResult.value.result.general
-  const specialNumbers = currentResult.value.result.special
-
-  if (
-    generalNumbers.some((item) => isNaN(parseInt(item))) ||
-    specialNumbers.some((item) => isNaN(parseInt(item)))
-  ) {
-    return null
-  }
-
-  const allNumbers = [...parseNumbers(generalNumbers), ...parseNumbers(specialNumbers)]
-  return getSumByNumbers(allNumbers)
-})
 
 const handleClickPrevResult = () => {
   currentResultIndex.value = currentResultIndex.value - 1
