@@ -1,6 +1,5 @@
 import { ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
-import BigNumber from 'bignumber.js'
 
 import {
   ErrorCode,
@@ -30,7 +29,6 @@ import {
   generateQiuseSlips,
   generateShuangmianSlips,
   generateDanmaTestBetErrors,
-  generateTestBetConfirmSlips,
   generateXingpengOrders,
   generateTiandipengOrders,
   generateDuoxuanFuxuanOrders,
@@ -47,7 +45,12 @@ import { useShuangmianBets } from './useShuangmianBets'
 import { useXingpengBets } from './useXingpengBets'
 import { useTiandipengBets } from './useTiandipengBets'
 import { useDuoxuanBets } from './useDuoxuanBets'
-import { lianpengPlayIdMap, zhupengPlayIdMap } from '@/utils/constants'
+import {
+  lianpengPlayIdMap,
+  MIN_TIAN_ZHU_PILLAR_COUNT,
+  MIN_ZHU_PILLAR_COUNT,
+  zhupengPlayIdMap,
+} from '@/utils/constants'
 
 export const useBetStore = defineStore('bet', () => {
   const authStore = useAuthStore()
@@ -357,6 +360,7 @@ export const useBetStore = defineStore('bet', () => {
         }
         case 'XINGPENG': {
           xingpengPlayStore.resetNumberPickers()
+          xingpengPlayStore.pillarCount = MIN_ZHU_PILLAR_COUNT
           break
         }
         case 'TAIHAO': {
@@ -369,6 +373,16 @@ export const useBetStore = defineStore('bet', () => {
           clearDanmaBetsMap()
           tewei3PlayStore.clearSelectedNumbers()
           tewei3PlayStore.updateTewei3BetAmount(0)
+          break
+        }
+        case 'TIANDIPENG': {
+          tiandipengPlayStore.resetNumberPickers()
+          tiandipengPlayStore.pillarCount = MIN_TIAN_ZHU_PILLAR_COUNT
+          break
+        }
+        case 'DUOXUANBUZHONG_FUXUAN':
+        case 'DUOXUANBUZHONG_DUOZU': {
+          duoxuanPlayStore.resetNumberPickers()
           break
         }
         default: {

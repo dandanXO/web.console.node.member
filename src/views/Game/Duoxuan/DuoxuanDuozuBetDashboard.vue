@@ -19,9 +19,6 @@ const betReqMsg = ref<DuoxuanBetReqMsg>()
 const { bindBetUiEvents } = useBetUiEvents({
   betConfirmModal: betResultModalRef,
   betErrorModal: ref(null),
-  onPostBetSuccess: () => {
-    selfPlayStore.resetNumberPickers()
-  },
 })
 
 const displayingDuozuSets = computed(() => {

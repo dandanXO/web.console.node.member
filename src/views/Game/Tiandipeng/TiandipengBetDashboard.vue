@@ -5,7 +5,6 @@ import { ref, onMounted, onBeforeMount, computed } from 'vue'
 import { useBetStore, useTiandipengPlayStore } from '@/stores'
 import { type TiandipengBetCountType, type XingpengBetReqMsg } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { useBetUiEvents } from '@/composables'
 import BetActions from '@/components/BetActions/'
 import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
@@ -25,10 +24,6 @@ const selfPlayStore = useTiandipengPlayStore()
 const { bindBetUiEvents } = useBetUiEvents({
   betConfirmModal: betResultModalRef,
   betErrorModal,
-  onPostBetSuccess: () => {
-    selfPlayStore.resetNumberPickers()
-    selfPlayStore.pillarCount = MIN_TIAN_ZHU_PILLAR_COUNT
-  },
 })
 
 const title = computed(() => {

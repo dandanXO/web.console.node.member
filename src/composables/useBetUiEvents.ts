@@ -23,7 +23,6 @@ interface UseBetEventsOptions {
   betErrorModal: Ref<BetErrorModal | InstanceType<typeof DanmaBetErrorModal> | null>
   successMessageKey?: string
   isOrderValid?: (orders: Order[]) => boolean
-  onPostBetSuccess?: () => void
 }
 
 export const useBetUiEvents = ({
@@ -31,7 +30,6 @@ export const useBetUiEvents = ({
   betErrorModal,
   successMessageKey = 'shuangmianDashboard.betSuccess',
   isOrderValid = () => true,
-  onPostBetSuccess,
 }: UseBetEventsOptions) => {
   const socketStore = useSocketStore()
   const betStore = useBetStore()
@@ -79,7 +77,6 @@ export const useBetUiEvents = ({
           if (data.err === ErrorCode.success) {
             toast.success(t(successMessageKey))
             betConfirmModal.value?.close()
-            onPostBetSuccess?.()
           } else {
             showErrorToast({
               code: data.msg.code || data.err,
