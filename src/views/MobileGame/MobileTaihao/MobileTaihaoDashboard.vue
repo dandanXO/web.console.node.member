@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { computed, onMounted } from 'vue'
 
 import { padLeadingZero } from '@/utils/numbers'
@@ -14,8 +13,6 @@ import MobileBetBottomModal from '../MobileBetBottomModal.vue'
 import MobileTaihaoNavbar from './MobileTaihaoNavbar.vue'
 import MobileTaihaoNumberPickers from './MobileTaihaoNumberPickers.vue'
 import MobileTaihaoBetInput from './MobileTaihaoBetInput.vue'
-
-const { t } = useI18n()
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
@@ -113,7 +110,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   },
   onPostBetSuccess: () => {
     toggleBetBottomModal(false)
-    selfPlayStore.clearSelectedNumbers()
     closeConfirmModal()
   },
 })

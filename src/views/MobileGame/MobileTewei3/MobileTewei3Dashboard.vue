@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 
 import { padLeadingZero } from '@/utils/numbers'
 import { useBetStore, useGameStore, usePlayStore, useTewei3PlayStore } from '@/stores'
@@ -14,8 +13,6 @@ import MobileTewei3LinePickerModal from './MobileTewei3LinePickerModal.vue'
 import MobileTewei3NumberPickers from './MobileTewei3NumberPickers.vue'
 import MobileTewei3BetInput from './MobileTewei3BetInput.vue'
 import { useMobileBetUiEvents } from '@/composables'
-
-const { t } = useI18n()
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
@@ -115,7 +112,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   },
   onPostBetSuccess: () => {
     toggleBetBottomModal(false)
-    selfPlayStore.clearSelectedNumbers()
     closeConfirmModal()
   },
 })

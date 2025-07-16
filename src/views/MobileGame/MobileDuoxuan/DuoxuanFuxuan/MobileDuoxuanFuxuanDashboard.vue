@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useToast } from 'vue-toastification'
 import { computed, onMounted, ref } from 'vue'
 
 import { type DuoxuanBetReqMsg, type DuoxuanBuzhongPlayType } from '@/types'
@@ -15,9 +13,6 @@ import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
 import MobileDuoxuanBetResultModal from '../MobileDuoxuanBetResultModal.vue'
 import MobileDuoxuanBetInput from '../MobileDuoxuanBetInput.vue'
 import MobileDuoxuanNumberPickers from '../MobileDuoxuanNumberPickers.vue'
-
-const { t } = useI18n()
-const toast = useToast()
 
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
@@ -111,7 +106,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   onPostBetSuccess: () => {
     cancelBetResultModal()
     toggleBetBottomModal(false)
-    selfPlayStore.resetNumberPickers()
   },
 })
 

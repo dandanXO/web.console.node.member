@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import { computed, onMounted, ref } from 'vue'
 
 import { type TiandipengBetCountType } from '@/types'
@@ -15,8 +14,6 @@ import MobileTiandipengBetInput from '../MobileTiandipengBetInput.vue'
 import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
 
 const activeBetTypes: TiandipengBetCountType[] = ['TIANDIPENG2', 'TIANDIPENG3', 'TIANDIPENG4']
-
-const { t } = useI18n()
 
 const selfPlayStore = useTiandipengPlayStore()
 const playStore = usePlayStore()
@@ -124,7 +121,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   },
   onPostBetSuccess: () => {
     toggleBetBottomModal(false)
-    selfPlayStore.clearSelectedNumbers()
     closeConfirmModal()
   },
 })

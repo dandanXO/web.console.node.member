@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useToast } from 'vue-toastification'
 import { computed, onMounted, ref } from 'vue'
 
 import { type XingpengBetCountType, type XingpengBetReqMsg } from '@/types'
@@ -16,9 +14,6 @@ import MobileXingpengBetInput from '../MobileXingpengBetInput.vue'
 import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
-
-const { t } = useI18n()
-const toast = useToast()
 
 const gameStore = useGameStore()
 const playStore = usePlayStore()
@@ -118,7 +113,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   onPostBetSuccess: () => {
     cancelBetResultModal()
     toggleBetBottomModal(false)
-    selfPlayStore.resetNumberPickers()
   },
 })
 

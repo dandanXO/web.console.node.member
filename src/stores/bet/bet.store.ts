@@ -39,6 +39,7 @@ import {
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
+import { useIsMobile } from '@/composables/useIsMobile'
 
 import { useDanmaBets } from './useDanmaBets'
 import { useShuangmianBets } from './useShuangmianBets'
@@ -49,6 +50,7 @@ import {
   lianpengPlayIdMap,
   MIN_TIAN_ZHU_PILLAR_COUNT,
   MIN_ZHU_PILLAR_COUNT,
+  MOBILE_MIN_ZHU_PILLAR_COUNT,
   zhupengPlayIdMap,
 } from '@/utils/constants'
 
@@ -64,6 +66,7 @@ export const useBetStore = defineStore('bet', () => {
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const taihaoPlayStore = useTaihaoPlayStore()
   const tewei3PlayStore = useTewei3PlayStore()
+  const { isMobile } = useIsMobile()
 
   const isConfirmBetLoading = ref(false)
 
@@ -359,8 +362,10 @@ export const useBetStore = defineStore('bet', () => {
           break
         }
         case 'XINGPENG': {
-          xingpengPlayStore.resetNumberPickers()
-          xingpengPlayStore.pillarCount = MIN_ZHU_PILLAR_COUNT
+          xingpengPlayStore.resetNumberPickers({ isMobile: isMobile.value })
+          xingpengPlayStore.pillarCount = isMobile.value
+            ? MOBILE_MIN_ZHU_PILLAR_COUNT
+            : MIN_ZHU_PILLAR_COUNT
           break
         }
         case 'TAIHAO': {
@@ -376,8 +381,10 @@ export const useBetStore = defineStore('bet', () => {
           break
         }
         case 'TIANDIPENG': {
-          tiandipengPlayStore.resetNumberPickers()
-          tiandipengPlayStore.pillarCount = MIN_TIAN_ZHU_PILLAR_COUNT
+          tiandipengPlayStore.resetNumberPickers({ isMobile: isMobile.value })
+          tiandipengPlayStore.pillarCount = isMobile.value
+            ? MOBILE_MIN_ZHU_PILLAR_COUNT
+            : MIN_TIAN_ZHU_PILLAR_COUNT
           break
         }
         case 'DUOXUANBUZHONG_FUXUAN':

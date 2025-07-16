@@ -97,7 +97,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   onPostBetSuccess: () => {
     cancelBetResultModal()
     toggleBetBottomModal(false)
-    selfPlayStore.resetNumberPickers()
   },
 })
 

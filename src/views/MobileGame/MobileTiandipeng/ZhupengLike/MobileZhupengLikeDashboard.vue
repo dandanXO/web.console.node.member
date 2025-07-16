@@ -6,7 +6,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 
 import { type TiandipengBetCountType, type XingpengBetReqMsg } from '@/types'
 import { useBetStore, useGameStore, usePlayStore, useTiandipengPlayStore } from '@/stores'
-import { MIN_TIAN_ZHU_PILLAR_COUNT, MOBILE_MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
+import { MIN_TIAN_ZHU_PILLAR_COUNT } from '@/utils/constants'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
@@ -152,8 +152,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
   onPostBetSuccess: () => {
     cancelBetConfirmModal()
     toggleBetBottomModal(false)
-    selfPlayStore.resetNumberPickers({ isMobile: true })
-    selfPlayStore.pillarCount = MOBILE_MIN_ZHU_PILLAR_COUNT
   },
 })
 

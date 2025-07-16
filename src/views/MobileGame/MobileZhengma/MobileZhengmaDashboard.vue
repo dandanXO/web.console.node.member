@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
 
 import { ZhengmaNavId, type ShuangmianSymbol } from '@/types'
 import { useBetStore, useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
@@ -17,8 +16,6 @@ import MobileZhengmaBetInput from './MobileZhengmaBetInput.vue'
 import MobileShuangmianBetInput from '../Shuangmian/MobileShuangmianBetInput.vue'
 import MobileShuangmianPickers from '../Shuangmian/MobileShuangmianPickers.vue'
 import { useMobileBetUiEvents } from '@/composables'
-
-const { t } = useI18n()
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const playStore = usePlayStore()
