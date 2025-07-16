@@ -76,6 +76,10 @@ const handleClearInput = () => {
   })
   betStore.updateDanmaBetsMap(fullBetType, 0)
 }
+
+const handleInputBet = (e: Event) => {
+  handleInput(e, props.betItem.betType)
+}
 </script>
 
 <template>
@@ -91,7 +95,7 @@ const handleClearInput = () => {
     >
       <input
         class="flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
-        @input="(e) => handleInput(e, betItem.betType)"
+        @input="handleInputBet"
         @focus="() => handleInputFocus(betItem.betType)"
         @keydown="preventNonNumberKeyDown"
         :value="betUnits(betItem.betType)"
