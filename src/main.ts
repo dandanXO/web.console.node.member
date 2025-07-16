@@ -48,3 +48,6 @@ app.use(i18n)
 app.use(createPinia())
 
 app.mount('#app')
+
+// 在 mount 之後移除 loading
+document.body.classList.remove('loading')
