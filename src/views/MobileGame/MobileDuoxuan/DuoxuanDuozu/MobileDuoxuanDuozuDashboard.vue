@@ -1,25 +1,11 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useToast } from 'vue-toastification'
 import { computed, onMounted, ref, watch } from 'vue'
 
-import {
-  ErrorCode,
-  type DuoxuanBetRspData,
-  type DuoxuanBetReqMsg,
-  type DuoxuanBuzhongPlayType,
-} from '@/types'
-import {
-  useBetStore,
-  useDuoxuanPlayStore,
-  useGameStore,
-  usePlayStore,
-  useSocketStore,
-} from '@/stores'
-import { isErrorCodeWithinSeries } from '@/utils/error'
+import { type DuoxuanBetReqMsg, type DuoxuanBuzhongPlayType } from '@/types'
+import { useBetStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
 import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useMobileBetUiEvents } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
@@ -28,12 +14,6 @@ import MobileDuoxuanPillarPickerList from '../MobileDuoxuanPillarPickerList.vue'
 import MobileDuoxuanDuozuBetInputs from './MobileDuoxuanDuozuBetInputs.vue'
 import MobileDuoxuanDuozuBetResultModal from './MobileDuoxuanDuozuBetResultModal.vue'
 
-const { t } = useI18n()
-const { isComponentActive } = useIsComponentActive()
-const toast = useToast()
-const { showErrorToast } = useFallbackToast()
-
-const socketStore = useSocketStore()
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
 const gameStore = useGameStore()
@@ -50,8 +30,6 @@ const betBottomModalOpen = ref(false)
 const focusedBetType = ref<DuoxuanBuzhongPlayType>(selfPlayStore.currentDuoxuanId)
 
 const betReqMsg = ref<DuoxuanBetReqMsg>()
-
-const showConfirmLoading = ref(false)
 
 const displayPillarList = ref<boolean>(false)
 
@@ -105,49 +83,22 @@ const toggleBetBottomModal = (v: boolean) => {
   !v && clearBetBottomModal()
 }
 
-const toastSuccess = () => {
-  toast.success(t('shuangmianDashboard.betSuccess'))
-}
-
 const confirmBetResultModal = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
 const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
-  betBottomSheetOpen.value = true
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: DuoxuanBetRspData) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      // 測試單
-      const isSuccess = data.err === ErrorCode.success
-      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
-      if (isSuccess || isBetError) {
-        betResultModalRef.value?.addRspData(data)
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    } else {
-      // 正式單
-      if (data.err === ErrorCode.success) {
-        toastSuccess()
-        cancelBetResultModal()
-        toggleBetBottomModal(false)
-        selfPlayStore.resetNumberPickers()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-      showConfirmLoading.value = false
-    }
-  })
-}
+const { bindMobileBetUiEvents } = useMobileBetUiEvents({
+  betResultModal: betResultModalRef,
+  onPostBetSuccess: () => {
+    cancelBetResultModal()
+    toggleBetBottomModal(false)
+  },
+})
 
 const handleOpenPillarList = () => {
   /* 如果是顯示組碼列表, 則打開下注Modal */
@@ -182,7 +133,7 @@ const onPillarPicked = () => {
 }
 
 onMounted(() => {
-  bindEvents()
+  bindMobileBetUiEvents()
   selfPlayStore.resetNumberPickers()
 })
 </script>
@@ -233,7 +184,6 @@ onMounted(() => {
   <MobileDuoxuanDuozuBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
-    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >

@@ -1,25 +1,11 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useToast } from 'vue-toastification'
 import { computed, onMounted, ref } from 'vue'
 
-import {
-  ErrorCode,
-  type XingpengBetRspData,
-  type XingpengBetCountType,
-  type XingpengBetReqMsg,
-} from '@/types'
-import {
-  useBetStore,
-  useGameStore,
-  usePlayStore,
-  useSocketStore,
-  useXingpengPlayStore,
-} from '@/stores'
+import { type XingpengBetCountType, type XingpengBetReqMsg } from '@/types'
+import { useBetStore, useGameStore, usePlayStore, useXingpengPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
-import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useMobileBetUiEvents } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
 import MobileBetBottomSheet from '../../MobileBetBottomSheet.vue'
 import MobileBetBottomModal from '../../MobileBetBottomModal.vue'
@@ -29,12 +15,6 @@ import MobileLianpengNumberPickers from './MobileLianpengNumberPickers.vue'
 
 const activeBetTypes: XingpengBetCountType[] = ['XINGPENG2', 'XINGPENG3', 'XINGPENG4', 'XINGPENG5']
 
-const { t } = useI18n()
-const { showErrorToast } = useFallbackToast()
-const toast = useToast()
-const { isComponentActive } = useIsComponentActive()
-
-const socketStore = useSocketStore()
 const gameStore = useGameStore()
 const playStore = usePlayStore()
 const betStore = useBetStore()
@@ -53,8 +33,6 @@ const activeOdds = ref<XingpengBetCountType>('XINGPENG2')
 const focusedBetType = ref<XingpengBetCountType>()
 
 const betReqMsg = ref<XingpengBetReqMsg>()
-
-const showConfirmLoading = ref(false)
 
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
@@ -120,12 +98,7 @@ const toggleBetBottomModal = (v: boolean) => {
   !v && clearBetBottomModal()
 }
 
-const toastSuccess = () => {
-  toast.success(t('shuangmianDashboard.betSuccess'))
-}
-
 const confirmBetResultModal = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
@@ -133,39 +106,18 @@ const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betBottomSheetOpen.value = true
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      // 測試單
-      const isSuccess = data.err === ErrorCode.success
-      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
-      if (isSuccess || isBetError) {
-        betResultModalRef.value?.addRspData(data)
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-    } else {
-      // 正式單
-      if (data.err === ErrorCode.success) {
-        toastSuccess()
-        cancelBetResultModal()
-        toggleBetBottomModal(false)
-        selfPlayStore.resetNumberPickers()
-      } else {
-        showErrorToast({ code: data.msg.code || data.err })
-      }
-      showConfirmLoading.value = false
-    }
-  })
-}
+const { bindMobileBetUiEvents } = useMobileBetUiEvents({
+  betResultModal: betResultModalRef,
+  onPostBetSuccess: () => {
+    cancelBetResultModal()
+    toggleBetBottomModal(false)
+  },
+})
 
 onMounted(() => {
-  bindEvents()
+  bindMobileBetUiEvents()
   selfPlayStore.resetNumberPickers()
 })
 </script>
@@ -252,7 +204,6 @@ onMounted(() => {
   <MobileXingpengBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
-    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >

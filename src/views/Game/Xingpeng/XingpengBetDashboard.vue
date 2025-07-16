@@ -1,19 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useToast } from 'vue-toastification'
 import { ref, onMounted, onBeforeMount, computed } from 'vue'
 
-import { useBetStore, useSocketStore, useXingpengPlayStore } from '@/stores'
-import {
-  type XingpengBetRspData,
-  ErrorCode,
-  type XingpengBetCountType,
-  type XingpengBetReqMsg,
-} from '@/types'
+import { useBetStore, useXingpengPlayStore } from '@/stores'
+import { type XingpengBetCountType, type XingpengBetReqMsg } from '@/types'
 import { padLeadingZero } from '@/utils/numbers'
-import { MIN_ZHU_PILLAR_COUNT } from '@/utils/constants'
-import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useBetUiEvents } from '@/composables'
 import BetActions from '@/components/BetActions'
 import XingpengBetResultModal from './XingpengBetResultModal.vue'
 import ZhupengLikeSelectedNumberList from './ZhupengLikeSelectedNumberList.vue'
@@ -21,15 +13,16 @@ import XingpengBetAmountInput from './XingpengBetAmountInput.vue'
 
 const betResultModalRef = ref<InstanceType<typeof XingpengBetResultModal> | null>(null)
 
-const toast = useToast()
 const { t } = useI18n()
-const { isComponentActive } = useIsComponentActive()
-const { showErrorToast } = useFallbackToast()
 
-const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useXingpengPlayStore()
 const betReqMsg = ref<XingpengBetReqMsg>()
+
+const { bindBetUiEvents } = useBetUiEvents({
+  betConfirmModal: betResultModalRef,
+  betErrorModal: ref(null),
+})
 
 const title = computed(() => {
   if (selfPlayStore.isLianpeng) return t('xingpengBetDashboard.lianpengExpress')
@@ -69,42 +62,12 @@ const handleDismissBet = () => {
   betStore.updateConfirmBetLoading(false)
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: XingpengBetRspData) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      // 測試單
-      const isSuccess = data.err === ErrorCode.success
-      const isBetError = isErrorCodeWithinSeries(data.err, ErrorCode.bet)
-      if (isSuccess || isBetError) {
-        betResultModalRef.value?.addRspData(data)
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    } else {
-      if (data.err === ErrorCode.success) {
-        toast.success(t('shuangmianDashboard.betSuccess'))
-        betResultModalRef.value?.close()
-        selfPlayStore.resetNumberPickers()
-        selfPlayStore.pillarCount = MIN_ZHU_PILLAR_COUNT
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    }
-  })
-}
-
 onBeforeMount(() => {
   betStore.clearXingpengBetsMap()
 })
 
 onMounted(() => {
-  bindEvents()
+  bindBetUiEvents()
 })
 </script>
 <template>

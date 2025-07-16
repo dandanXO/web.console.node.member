@@ -1,29 +1,24 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import { ref, onMounted } from 'vue'
-import { useToast } from 'vue-toastification'
 
-import { useBetStore, useSocketStore, useTaihaoPlayStore } from '@/stores'
-import { type SocketResponseData, type Order, ErrorCode } from '@/types'
+import { useBetStore, useTaihaoPlayStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
-import { isErrorCodeWithinSeries } from '@/utils/error'
-import { useIsComponentActive, useFallbackToast } from '@/composables'
+import { useBetUiEvents } from '@/composables'
 import BetActions from '@/components/BetActions'
 import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
 import DanmaBetErrorModal from '../DanmaBetErrorModal.vue'
 import TaihaoBetAmountInput from './TaihaoBetAmountInput.vue'
 
-const toast = useToast()
-const { t } = useI18n()
-const { isComponentActive } = useIsComponentActive()
-const { showErrorToast } = useFallbackToast()
-
-const socketStore = useSocketStore()
 const betStore = useBetStore()
 const selfPlayStore = useTaihaoPlayStore()
 
 const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
 const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
+
+const { bindBetUiEvents } = useBetUiEvents({
+  betConfirmModal,
+  betErrorModal,
+})
 
 const handleClearNumberPickers = () => {
   selfPlayStore.resetNumberPickers()
@@ -42,35 +37,8 @@ const handleDismissBet = () => {
   betStore.updateConfirmBetLoading(false)
 }
 
-const bindEvents = () => {
-  socketStore.on('RSP.POST.bet', (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
-    if (!isComponentActive.value) return
-
-    if (data.msg.test) {
-      if (data.err === ErrorCode.success) {
-        betConfirmModal.value?.showModal()
-      } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-        betErrorModal.value?.showModal()
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    } else {
-      if (data.err === ErrorCode.success) {
-        toast.success(t('shuangmianDashboard.betSuccess'))
-        betConfirmModal.value?.close()
-      } else {
-        showErrorToast({
-          code: data.msg.code || data.err,
-        })
-      }
-    }
-  })
-}
-
 onMounted(() => {
-  bindEvents()
+  bindBetUiEvents()
 })
 </script>
 <template>

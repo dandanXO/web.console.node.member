@@ -1,6 +1,5 @@
 import { ref, readonly } from 'vue'
 import { defineStore } from 'pinia'
-import BigNumber from 'bignumber.js'
 
 import {
   ErrorCode,
@@ -30,7 +29,6 @@ import {
   generateQiuseSlips,
   generateShuangmianSlips,
   generateDanmaTestBetErrors,
-  generateTestBetConfirmSlips,
   generateXingpengOrders,
   generateTiandipengOrders,
   generateDuoxuanFuxuanOrders,
@@ -41,13 +39,20 @@ import {
 } from '@/utils/bet'
 import { isErrorCodeWithinSeries } from '@/utils/error'
 import { isShuangmianPlayType } from '@/utils/play'
+import { useIsMobile } from '@/composables/useIsMobile'
 
 import { useDanmaBets } from './useDanmaBets'
 import { useShuangmianBets } from './useShuangmianBets'
 import { useXingpengBets } from './useXingpengBets'
 import { useTiandipengBets } from './useTiandipengBets'
 import { useDuoxuanBets } from './useDuoxuanBets'
-import { lianpengPlayIdMap, zhupengPlayIdMap } from '@/utils/constants'
+import {
+  lianpengPlayIdMap,
+  MIN_TIAN_ZHU_PILLAR_COUNT,
+  MIN_ZHU_PILLAR_COUNT,
+  MOBILE_MIN_ZHU_PILLAR_COUNT,
+  zhupengPlayIdMap,
+} from '@/utils/constants'
 
 export const useBetStore = defineStore('bet', () => {
   const authStore = useAuthStore()
@@ -61,6 +66,7 @@ export const useBetStore = defineStore('bet', () => {
   const duoxuanPlayStore = useDuoxuanPlayStore()
   const taihaoPlayStore = useTaihaoPlayStore()
   const tewei3PlayStore = useTewei3PlayStore()
+  const { isMobile } = useIsMobile()
 
   const isConfirmBetLoading = ref(false)
 
@@ -356,7 +362,10 @@ export const useBetStore = defineStore('bet', () => {
           break
         }
         case 'XINGPENG': {
-          xingpengPlayStore.resetNumberPickers()
+          xingpengPlayStore.resetNumberPickers({ isMobile: isMobile.value })
+          xingpengPlayStore.pillarCount = isMobile.value
+            ? MOBILE_MIN_ZHU_PILLAR_COUNT
+            : MIN_ZHU_PILLAR_COUNT
           break
         }
         case 'TAIHAO': {
@@ -369,6 +378,18 @@ export const useBetStore = defineStore('bet', () => {
           clearDanmaBetsMap()
           tewei3PlayStore.clearSelectedNumbers()
           tewei3PlayStore.updateTewei3BetAmount(0)
+          break
+        }
+        case 'TIANDIPENG': {
+          tiandipengPlayStore.resetNumberPickers({ isMobile: isMobile.value })
+          tiandipengPlayStore.pillarCount = isMobile.value
+            ? MOBILE_MIN_ZHU_PILLAR_COUNT
+            : MIN_TIAN_ZHU_PILLAR_COUNT
+          break
+        }
+        case 'DUOXUANBUZHONG_FUXUAN':
+        case 'DUOXUANBUZHONG_DUOZU': {
+          duoxuanPlayStore.resetNumberPickers()
           break
         }
         default: {

@@ -55,9 +55,19 @@ export const useBetUiEvents = ({
 
         if (data.msg.test) {
           if (data.err === ErrorCode.success) {
-            betConfirmModal.value?.showModal()
+            // 檢查是否有 addRspData 方法，如果有就使用它，否則使用 showModal
+            if (betConfirmModal.value && 'addRspData' in betConfirmModal.value) {
+              ;(betConfirmModal.value as any).addRspData(data)
+            } else {
+              betConfirmModal.value?.showModal()
+            }
           } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            betErrorModal.value?.showModal()
+            // 錯誤情況也檢查 addRspData
+            if (betConfirmModal.value && 'addRspData' in betConfirmModal.value) {
+              ;(betConfirmModal.value as any).addRspData(data)
+            } else {
+              betErrorModal.value?.showModal()
+            }
           } else {
             showErrorToast({
               code: data.msg.code || data.err,
@@ -82,5 +92,83 @@ export const useBetUiEvents = ({
 
   return {
     bindBetUiEvents,
+  }
+}
+
+// Mobile 端的 BetUiEvents
+interface UseMobileBetEventsOptions {
+  // 回調模式（傳統 Mobile 組件）
+  onTestBetSuccess?: () => void
+  onTestBetError?: () => void
+
+  // Result Modal 模式（Xingpeng/Tiandipeng 等特殊組件）
+  betResultModal?: Ref<any>
+
+  // 通用選項
+  successMessageKey?: string
+  isOrderValid?: (orders: Order[]) => boolean
+  onPostBetSuccess?: () => void
+}
+
+export const useMobileBetUiEvents = ({
+  onTestBetSuccess,
+  onTestBetError,
+  betResultModal,
+  successMessageKey = 'shuangmianDashboard.betSuccess',
+  onPostBetSuccess,
+}: UseMobileBetEventsOptions) => {
+  const socketStore = useSocketStore()
+  const betStore = useBetStore()
+
+  const { t } = useI18n()
+  const toast = useToast()
+
+  const { isComponentActive } = useIsComponentActive()
+  const { showErrorToast } = useFallbackToast()
+
+  // 檢測模式：回調模式 vs Result Modal 模式
+  const isCallbackMode = onTestBetSuccess && onTestBetError
+  const isResultModalMode = betResultModal
+
+  const bindMobileBetUiEvents = () => {
+    socketStore.on(
+      'RSP.POST.bet',
+      (data: SocketResponseData<{ test: boolean; orders: Order[] }>) => {
+        if (!isComponentActive.value) return
+
+        if (data.msg.test) {
+          // 測試單
+          if (data.err === ErrorCode.success) {
+            if (isResultModalMode) {
+              betResultModal!.value?.addRspData(data)
+            } else if (isCallbackMode) {
+              onTestBetSuccess!()
+            }
+          } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
+            if (isResultModalMode) {
+              betResultModal!.value?.addRspData(data)
+            } else if (isCallbackMode) {
+              onTestBetError!()
+            }
+          } else {
+            showErrorToast({ code: data.msg.code || data.err })
+          }
+        } else {
+          // 正式單
+          if (data.err === ErrorCode.success) {
+            toast.success(t(successMessageKey))
+            onPostBetSuccess?.()
+          } else {
+            showErrorToast({ code: data.msg.code || data.err })
+          }
+
+          betStore.updateConfirmBetLoading(false)
+        }
+      },
+    )
+  }
+
+  return {
+    bindMobileBetUiEvents,
   }
 }
