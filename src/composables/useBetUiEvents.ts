@@ -98,18 +98,26 @@ export const useBetUiEvents = ({
   }
 }
 
-// Mobile 端專用的 BetUiEvents
+// Mobile 端的 BetUiEvents
 interface UseMobileBetEventsOptions {
-  successMessageKey?: string
+  // 回調模式（傳統 Mobile 組件）
   onTestBetSuccess?: () => void
   onTestBetError?: () => void
+
+  // Result Modal 模式（Xingpeng/Tiandipeng 等特殊組件）
+  betResultModal?: Ref<any>
+
+  // 通用選項
+  successMessageKey?: string
+  isOrderValid?: (orders: Order[]) => boolean
   onPostBetSuccess?: () => void
 }
 
 export const useMobileBetUiEvents = ({
-  successMessageKey = 'shuangmianDashboard.betSuccess',
   onTestBetSuccess,
   onTestBetError,
+  betResultModal,
+  successMessageKey = 'shuangmianDashboard.betSuccess',
   onPostBetSuccess,
 }: UseMobileBetEventsOptions) => {
   const socketStore = useSocketStore()
@@ -121,6 +129,10 @@ export const useMobileBetUiEvents = ({
   const { isComponentActive } = useIsComponentActive()
   const { showErrorToast } = useFallbackToast()
 
+  // 檢測模式：回調模式 vs Result Modal 模式
+  const isCallbackMode = onTestBetSuccess && onTestBetError
+  const isResultModalMode = betResultModal
+
   const bindMobileBetUiEvents = () => {
     socketStore.on(
       'RSP.POST.bet',
@@ -130,12 +142,19 @@ export const useMobileBetUiEvents = ({
         if (data.msg.test) {
           // 測試單
           if (data.err === ErrorCode.success) {
-            onTestBetSuccess?.()
+            if (isResultModalMode) {
+              betResultModal!.value?.addRspData(data)
+            } else if (isCallbackMode) {
+              onTestBetSuccess!()
+            }
           } else if (isErrorCodeWithinSeries(data.err, ErrorCode.bet)) {
-            onTestBetError?.()
+            if (isResultModalMode) {
+              betResultModal!.value?.addRspData(data)
+            } else if (isCallbackMode) {
+              onTestBetError!()
+            }
           } else {
-            const errorCode = data.msg.code || data.err
-            showErrorToast({ code: errorCode })
+            showErrorToast({ code: data.msg.code || data.err })
           }
         } else {
           // 正式單
@@ -143,8 +162,7 @@ export const useMobileBetUiEvents = ({
             toast.success(t(successMessageKey))
             onPostBetSuccess?.()
           } else {
-            const errorCode = data.msg.code || data.err
-            showErrorToast({ code: errorCode })
+            showErrorToast({ code: data.msg.code || data.err })
           }
 
           betStore.updateConfirmBetLoading(false)
