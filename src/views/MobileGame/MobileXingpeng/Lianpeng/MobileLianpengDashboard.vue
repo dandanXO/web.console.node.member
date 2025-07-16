@@ -39,8 +39,6 @@ const focusedBetType = ref<XingpengBetCountType>()
 
 const betReqMsg = ref<XingpengBetReqMsg>()
 
-const showConfirmLoading = ref(false)
-
 const focusedValue = computed(() => {
   if (focusedBetType.value === undefined) return ''
   return betStore.xingpengBetsMap.get(focusedBetType.value)?.toString() || ''
@@ -106,7 +104,6 @@ const toggleBetBottomModal = (v: boolean) => {
 }
 
 const confirmBetResultModal = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
@@ -114,7 +111,6 @@ const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betBottomSheetOpen.value = true
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
 }
 
 const { bindMobileBetUiEvents } = useMobileBetUiEvents({
@@ -123,7 +119,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
     cancelBetResultModal()
     toggleBetBottomModal(false)
     selfPlayStore.resetNumberPickers()
-    showConfirmLoading.value = false
   },
 })
 
@@ -215,7 +210,6 @@ onMounted(() => {
   <MobileXingpengBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
-    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >

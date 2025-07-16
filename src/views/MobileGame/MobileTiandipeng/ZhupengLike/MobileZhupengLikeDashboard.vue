@@ -36,8 +36,6 @@ const focusedBetType = ref<TiandipengBetCountType>()
 
 const betReqMsg = ref<XingpengBetReqMsg>()
 
-const showConfirmLoading = ref(false)
-
 const activeBetTypes = computed<TiandipengBetCountType[]>(() => {
   // TODO: 加上特串
   if (selfPlayStore.isTianZhupeng) return ['TIANDIPENG3']
@@ -141,14 +139,12 @@ const toggleBetBottomModal = (v: boolean) => {
 }
 
 const confirmBetConfirmModal = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
 const cancelBetConfirmModal = () => {
   betBottomModalOpen.value = true
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
 }
 
 const { bindMobileBetUiEvents } = useMobileBetUiEvents({
@@ -158,7 +154,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
     toggleBetBottomModal(false)
     selfPlayStore.resetNumberPickers({ isMobile: true })
     selfPlayStore.pillarCount = MOBILE_MIN_ZHU_PILLAR_COUNT
-    showConfirmLoading.value = false
   },
 })
 
@@ -287,7 +282,6 @@ onMounted(() => {
   <MobileTiandipengBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
-    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetConfirmModal"
     @cancel="cancelBetConfirmModal"
   >

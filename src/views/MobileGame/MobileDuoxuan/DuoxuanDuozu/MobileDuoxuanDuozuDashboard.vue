@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import BigNumber from 'bignumber.js'
-import { useToast } from 'vue-toastification'
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { type DuoxuanBetReqMsg, type DuoxuanBuzhongPlayType } from '@/types'
@@ -15,9 +13,6 @@ import MobileDuoxuanNumberPickers from '../MobileDuoxuanNumberPickers.vue'
 import MobileDuoxuanPillarPickerList from '../MobileDuoxuanPillarPickerList.vue'
 import MobileDuoxuanDuozuBetInputs from './MobileDuoxuanDuozuBetInputs.vue'
 import MobileDuoxuanDuozuBetResultModal from './MobileDuoxuanDuozuBetResultModal.vue'
-
-const { t } = useI18n()
-const toast = useToast()
 
 const selfPlayStore = useDuoxuanPlayStore()
 const playStore = usePlayStore()
@@ -35,8 +30,6 @@ const betBottomModalOpen = ref(false)
 const focusedBetType = ref<DuoxuanBuzhongPlayType>(selfPlayStore.currentDuoxuanId)
 
 const betReqMsg = ref<DuoxuanBetReqMsg>()
-
-const showConfirmLoading = ref(false)
 
 const displayPillarList = ref<boolean>(false)
 
@@ -91,14 +84,12 @@ const toggleBetBottomModal = (v: boolean) => {
 }
 
 const confirmBetResultModal = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
 const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
 }
 
 const { bindMobileBetUiEvents } = useMobileBetUiEvents({
@@ -107,7 +98,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
     cancelBetResultModal()
     toggleBetBottomModal(false)
     selfPlayStore.resetNumberPickers()
-    showConfirmLoading.value = false
   },
 })
 
@@ -195,7 +185,6 @@ onMounted(() => {
   <MobileDuoxuanDuozuBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
-    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >

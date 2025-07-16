@@ -36,8 +36,6 @@ const focusedBetType = ref<DuoxuanBuzhongPlayType>()
 
 const betReqMsg = ref<DuoxuanBetReqMsg>()
 
-const showConfirmLoading = ref(false)
-
 const activeBetTypes = computed<DuoxuanBuzhongPlayType[]>(() => [selfPlayStore.currentDuoxuanId])
 
 const focusedValue = computed(() => {
@@ -100,14 +98,12 @@ const toggleBetBottomModal = (v: boolean) => {
 }
 
 const confirmBetResultModal = () => {
-  showConfirmLoading.value = true
   betStore.postBetsToWs()
 }
 
 const cancelBetResultModal = () => {
   betBottomModalOpen.value = true
   betResultModalRef.value?.close()
-  showConfirmLoading.value = false
 }
 
 const { bindMobileBetUiEvents } = useMobileBetUiEvents({
@@ -116,7 +112,6 @@ const { bindMobileBetUiEvents } = useMobileBetUiEvents({
     cancelBetResultModal()
     toggleBetBottomModal(false)
     selfPlayStore.resetNumberPickers()
-    showConfirmLoading.value = false
   },
 })
 
@@ -204,7 +199,6 @@ onMounted(() => {
   <MobileDuoxuanBetResultModal
     ref="betResultModalRef"
     :bet-req-msg="betReqMsg"
-    :show-confirm-loading="showConfirmLoading"
     @confirm="confirmBetResultModal"
     @cancel="cancelBetResultModal"
   >
