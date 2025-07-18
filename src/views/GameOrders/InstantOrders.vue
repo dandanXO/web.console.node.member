@@ -83,7 +83,7 @@ onMounted(() => {
           {{ $t('gameOrders.return') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ orderStore.gameOrderTotalSummary?.reward_amount }}
+          {{ orderStore.gameOrderTotalSummary?.refund_amount }}
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
