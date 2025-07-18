@@ -6,6 +6,7 @@ import { gameResultCountFallbackMap } from '@/utils/constants'
 
 export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
   const spanStore = useSpanStore()
+  const isTie = '-'
   const isEvenSmall = ['E', 'S']
 
   const currentBallCount = computed(() => {
@@ -85,6 +86,7 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
   })
 
   const getEvenSmallClass = (value: string) => {
+    if (value === isTie) return 'text-txt-card-tit'
     return isEvenSmall.includes(value) ? 'text-wave-blue' : 'text-txt-attention'
   }
 
