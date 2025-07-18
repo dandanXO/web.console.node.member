@@ -21,14 +21,13 @@ const orderSlipsModalRef = ref<InstanceType<typeof OrderSlipsModal> | null>(null
 const currentOrder = ref<Order<OrderDataType>>()
 
 const getOrderBetResultObject = (order: Order<OrderDataType>) => {
-  const expectRewardAmount2 = new BigNumber(order.expect_reward_amount_2 || 0)
+  const expectRewardAmount2 = new BigNumber(order.expect_reward_amount_2 || 0) // FIXME: 成本盤顯示需要判定 expect_reward_amount_1 or expect_reward_amount_2
   const remainAmount = new BigNumber(order.remain_amount || 0)
-  const rewardAmount = new BigNumber(order.reward_amount || 0)
   const refundAmount = new BigNumber(order.refund_amount || 0)
 
   return {
     potentialWin: expectRewardAmount2.minus(remainAmount).toString(), // 可贏
-    returnAmount: rewardAmount.toString(), // 返還
+    refundAmount: refundAmount.toString(), // 返還
     result: refundAmount.minus(remainAmount).toString(), // 結果
   }
 }
@@ -189,7 +188,7 @@ onMounted(() => {
               {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).potentialWin, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
-              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).returnAmount, 0) }}
+              {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).refundAmount, 0) }}
             </td>
             <td class="w-[150px] text-right text-[13px] font-medium text-txt-link">
               {{ toFixedWithoutTrailingZero(getOrderBetResultObject(order).result, 0) }}
