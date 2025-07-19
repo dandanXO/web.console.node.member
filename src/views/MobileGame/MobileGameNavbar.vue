@@ -12,6 +12,10 @@ const playStore = usePlayStore()
 const router = useRouter()
 const route = useRoute()
 
+defineProps<{
+  isLobby?: boolean
+}>()
+
 const handleGoHome = () => {
   router.push({
     name: 'lobby',
@@ -73,7 +77,7 @@ onMounted(() => {
     <div class="flex items-center justify-center gap-[10px]">
       <MobileGameSelect />
       <div
-        v-if="route.name !== 'game'"
+        v-if="route.name !== 'game' && !isLobby"
         @click="handleBackToGame"
         class="flex h-[30px] w-[88px] items-center justify-center rounded-full border border-[#5F5F5F] bg-[rgba(0,0,0,0.19)] font-noto-sans-tc text-[16px] font-bold"
       >

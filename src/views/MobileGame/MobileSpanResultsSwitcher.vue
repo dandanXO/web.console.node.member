@@ -10,8 +10,8 @@ const spanStore = useSpanStore()
 const gameStore = useGameStore()
 
 const isDetailOpen = ref(false)
-const gameFilterIdRef = toRef(() => gameStore.currentGameId)
-const { formattedGameResults, getEvenSmallClass } = useGameResults(gameFilterIdRef)
+const gameFilterIdRef = toRef(() => gameStore.currentGameId || 'LOTTOSIX')
+const { formattedGameResults } = useGameResults(gameFilterIdRef)
 
 const currentResultIndex = ref(0)
 

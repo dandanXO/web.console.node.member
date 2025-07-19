@@ -15,14 +15,8 @@ const isLobbyGameResults = computed(() => route.name === 'lobby-game-results')
   <div
     class="flex h-screen flex-1 flex-col items-center bg-[url('@/assets/images/game-bg.jpeg')] bg-cover bg-center"
   >
-    <template v-if="isLobbyGameResults">
-      <MobileTopNav />
-    </template>
-    <template v-else>
-      <MobileGameNavbar />
-      <MobileGameStatus />
-    </template>
-
+    <MobileGameNavbar :isLobby="isLobbyGameResults" />
+    <MobileGameStatus />
     <MobileGameResults />
   </div>
 </template>

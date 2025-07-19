@@ -41,6 +41,11 @@ const handleLogout = () => {
 
 const handleClickMenu = (item: MenuItem) => {
   if (item.routeName) {
+    /*
+     MobileGameStatus.vue 需要指定 gameId 來取得期號資訊, 因此需要指定 gameId, 預設為 LOTTOSIX
+    */
+    const routesToUpdateGameid = ['lobby-game-results', 'lobby-orders']
+    if (routesToUpdateGameid.includes(item.routeName)) gameStore.currentGameId = 'LOTTOSIX'
     router.push({ name: item.routeName, params: item.params })
     hideDrawer()
   }
@@ -59,8 +64,7 @@ const lobbyMenuItems: MenuItem[] = [
   // TODO: Lobby 入口需要重構，以解耦 currentGameId (SL-616)
   {
     text: t('lobbyNav.kickOffResult'),
-    routeName: 'game-results',
-    params: { gameId: 'LOTTOSIX' }, // Mobile 的 TopNav 的下拉選單沒有全部, 所以用 LOTTOSIX 固定。
+    routeName: 'lobby-game-results',
     onClick: handleClickMenu,
   },
   {

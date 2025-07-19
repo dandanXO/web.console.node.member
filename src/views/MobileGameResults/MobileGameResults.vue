@@ -9,7 +9,7 @@ import MobileGameResultBall from './MobileGameResultBall.vue'
 const gameStore = useGameStore()
 const spanStore = useSpanStore()
 
-const gameFilterIdRef = toRef(gameStore, 'currentGameId')
+const gameFilterIdRef = toRef(() => gameStore.currentGameId || 'LOTTOSIX')
 const { formattedGameResults, getMobileEvenSmallClass, getGameResultColumnHeaders } =
   useGameResults(gameFilterIdRef)
 
@@ -17,7 +17,7 @@ watch(
   () => gameStore.currentGameId,
   (newVal) => {
     spanStore.getGameResultsFromWs({
-      gameId: newVal,
+      gameId: newVal || 'LOTTOSIX',
     })
   },
   {
