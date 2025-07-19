@@ -151,7 +151,7 @@ export const xingpengSubPlays: XingpengSubPlayType[] = [
   'LIANPENG',
   'ZHUPENG',
   'SHUANGXINGLIANZHUPENG',
-  'SHUANGLIANPENG',
+  // 'SHUANGLIANPENG',
   // NOTE: Hide below 2 plays for demo purpose
   // 'THREE_ZHONG_TWO',
   // 'TWO_ZHONG_TE',
