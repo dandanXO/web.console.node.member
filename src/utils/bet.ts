@@ -474,13 +474,13 @@ export const generateDuoxuanDuozuOrders = (params: {
         .filter((n) => n.length === DUOXUAN_DUOZU_NUMS[betType as DuoxuanPlayType])
         .map((n) => n.map((n) => padLeadingZero(n, 2)))
 
-      sets.forEach((set) => {
-        orders.push({
-          game_id: params.gameId,
-          play_id: betType,
-          span_id: params.spanId,
-          slips: [generateDuoxuanSlip({ set, amount })],
-        })
+      const duozuSlips = sets.map((set) => generateDuoxuanSlip({ set, amount }))
+
+      orders.push({
+        game_id: params.gameId,
+        play_id: betType,
+        span_id: params.spanId,
+        slips: duozuSlips,
       })
     }
   })
