@@ -29,3 +29,17 @@ publish-testing:
 	git checkout testing; \
 	rm -rf ./dist; \
 	mv ../web.console.node.member/dist .
+
+publish-release-0:
+	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build:release-0'; \
+	cd ../../deploy.web.console.node.member; \
+	git checkout release-0; \
+	rm -rf ./dist; \
+	mv ../web.console.node.member/dist .
+
+publish-release-1:
+	@docker exec -it super-lottery-web-console-node-member bash -c 'cd /app; npm run build:release-1'; \
+	cd ../../deploy.web.console.node.member; \
+	git checkout release-1; \
+	rm -rf ./dist; \
+	mv ../web.console.node.member/dist .
