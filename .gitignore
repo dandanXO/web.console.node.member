@@ -37,3 +37,5 @@ coverage
 CLAUDE.md
 
 *.tsbuildinfo
+
+vite.config.ts.timestamp-*.mjs

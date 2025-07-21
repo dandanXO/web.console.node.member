@@ -120,11 +120,13 @@ export const ErrorMessages: { [key: string]: string } = {
   '10242': 'SPAN_FAILED_REASON_CAN_NOT_BE_CLOSED', // 期別相關異常：無法關盤
   '10243': 'SPAN_FAILED_REASON_CAN_NOT_BE_REDEEMED', // 期別相關異常：無法兌獎
   '10244': 'SPAN_FAILED_REASON_CAN_NOT_BE_BACKUPED', // 期別相關異常：無法備份
+  '10245': 'SPAN_FAILED_REASON_CAN_NOT_BE_TRANSFERED', // 期別相關異常：無法移轉
   '10300': 'STEP_FAILED', // 盤面相關異常
   '10301': 'STEP_FAILED_REASON_UNKNOWN', // 盤面相關異常：不明原因
   '10302': 'STEP_FAILED_REASON_NOT_EXIST', // 盤面相關異常：取得盤面失敗
   '100000': 'BET_FAILED', // 下注相關異常
   '100001': 'BET_FAILED_REASON_MEMBER_WALLET_BALANCE_NOT_ENOUGH', // 下注相關異常：會員餘額餘額不足
+  '100002': 'BET_FAILED_REASON_NOT_IN_ALLOWED_PLAY_TIME_RANGE', // 下注相關異常：不在玩法的允許下注時間
   '100009': 'BET_FAILED_REASON_PLAY_DISABLED', // 下注相關異常：玩法已停用（封牌）
   '100010': 'BET_FAILED_REASON_GAME_PLAY_DISABLED', // 下注相關異常：期別玩法已停用（封牌）
   '100011': 'BET_FAILED_REASON_USER_PLAY_DISABLED', // 下注相關異常：用戶玩法已停用（封牌）
