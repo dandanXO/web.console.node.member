@@ -145,6 +145,7 @@ export type DetailPlayType =
   | XingpengPlayType
   | TiandipengPlayType
   | DuoxuanBuzhongPlayType
+  | DuoxuanZhongPlayType
 
 export interface PeibiSet {
   symbol: number
