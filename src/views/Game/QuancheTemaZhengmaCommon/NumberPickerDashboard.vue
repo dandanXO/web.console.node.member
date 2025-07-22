@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onBeforeUnmount, onMounted } from 'vue'
+import { ref, onBeforeUnmount, onMounted, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
@@ -13,7 +13,6 @@ import {
 import { useBetUiEvents } from '@/composables'
 import PlayTabs from '@/components/PlayTabs'
 import BetActions from '@/components/BetActions'
-import { ZHENGMA_BALLS_COUNT } from '@/utils/constants'
 import { isQuancheTemaZhengmaOrder } from '@/utils/play'
 import { padLeadingZero } from '@/utils/numbers'
 
@@ -29,7 +28,7 @@ const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const playStore = usePlayStore()
 const betStore = useBetStore()
 const gameStore = useGameStore()
-const { currentGameId } = storeToRefs(gameStore)
+const { currentGameId, generalBallsCount } = storeToRefs(gameStore)
 
 const tabIndex = ref(0)
 const betConfirmModal = ref<InstanceType<typeof DanmaBetConfirmModal> | null>(null)
@@ -61,15 +60,17 @@ const handleDismissBet = () => {
   betStore.updateConfirmBetLoading(false)
 }
 
-const zhengmaTabs = Array.from({ length: ZHENGMA_BALLS_COUNT }, (_, index) => ({
-  id: index,
-  title: t('numberPickerDashboard.nthBall', { number: index + 1 }),
-  value: (index + 1).toString(),
-}))
+const zhengmaTabs = computed(() => {
+  return Array.from({ length: generalBallsCount.value }, (_, index) => ({
+    id: index,
+    title: t('numberPickerDashboard.nthBall', { number: index + 1 }),
+    value: (index + 1).toString(),
+  }))
+})
 
 const handleTabClick = (index: number) => {
   tabIndex.value = index
-  selfPlayStore.updateZhengmaBallIndex(zhengmaTabs[index].value)
+  selfPlayStore.updateZhengmaBallIndex(zhengmaTabs.value[index].value)
 }
 
 const handleAddUnits = (units: number) => {

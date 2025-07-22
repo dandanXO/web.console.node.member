@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 import { QiuseNavId, QiuseColors } from '@/types'
-import { useQiusePlayStore } from '@/stores'
+import { useQiusePlayStore, useGameStore } from '@/stores'
 
+const { t } = useI18n()
 const selfPlayStore = useQiusePlayStore()
+const gameStore = useGameStore()
+const { specialBallsCount } = storeToRefs(gameStore)
 
 const emit = defineEmits(['openBallPickerModal'])
 
@@ -39,6 +45,19 @@ const getBetTypeCountByColor = (color: QiuseNavId) => {
   return colorBetTypes.length
 }
 
+const getBallLabel = computed(() => {
+  const ballIndex = selfPlayStore.ballIndex
+
+  // Check if current ball index is a special ball
+  if (ballIndex < specialBallsCount.value) {
+    return t('qiuse.tema')
+  } else {
+    // For general balls, calculate the correct number
+    const generalBallNumber = ballIndex - specialBallsCount.value + 1
+    return t('qiuse.nthBall', { number: generalBallNumber })
+  }
+})
+
 const betTypeNumberLabelClass = (color: QiuseNavId, isActive: boolean) => {
   if (!isActive) return `bg-wave-${color} text-white`
   return `bg-white  text-txt-card-tit`
@@ -63,11 +82,7 @@ const betTypeNumberLabelClass = (color: QiuseNavId, isActive: boolean) => {
     >
       <template v-if="tabId === QiuseNavId.ballPicker">
         <span v-if="tabId === QiuseNavId.ballPicker">
-          {{
-            selfPlayStore.ballIndex === 0
-              ? $t('qiuse.tema')
-              : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex })
-          }}
+          {{ getBallLabel }}
         </span>
         <span
           v-if="tabId === QiuseNavId.ballPicker"

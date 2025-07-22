@@ -18,7 +18,13 @@ import {
   SpanStatus,
 } from '@/types'
 import { useSocketStore, useAuthStore, usePlayStore } from '@/stores'
-import { DEFAULT_NUMBERS_COUNT, fallbackXiaosSets, gameTypeIdTitleMap } from '@/utils/constants'
+import {
+  DEFAULT_NUMBERS_COUNT,
+  fallbackXiaosSets,
+  gameTypeIdTitleMap,
+  numOfGeneralBallsMap,
+  numOfSpecialBallsMap,
+} from '@/utils/constants'
 
 export const useGameStore = defineStore('game', () => {
   const route = useRoute()
@@ -33,6 +39,22 @@ export const useGameStore = defineStore('game', () => {
   const currentGameNumbersCount = computed<number>(() => {
     return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
   })
+
+  // 正碼球數
+  const generalBallsCount = computed(() => {
+    const count = currentGameSetting.value?.data?.option.result.general
+
+    // general 有可能是 0 | null | undefined
+    return count || numOfGeneralBallsMap[currentGameId.value as GameTypeId] || 0
+  })
+
+  // 特碼球數
+  const specialBallsCount = computed(() => {
+    const count = currentGameSetting.value?.data?.option.result.special ?? 0
+
+    return count ?? numOfSpecialBallsMap[currentGameId.value as GameTypeId]
+  })
+
   const currentXiaosOrder = computed(
     () => currentGameSetting.value?.data?.xiaos || Object.keys(fallbackXiaosSets),
   )
@@ -276,5 +298,7 @@ export const useGameStore = defineStore('game', () => {
     clearShengxiaoBets,
     deleteShengxiaoBet,
     currentGameSubPlaySettingsMap,
+    generalBallsCount,
+    specialBallsCount,
   }
 })

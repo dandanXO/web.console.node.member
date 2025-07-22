@@ -85,10 +85,12 @@ export const generateQiuseSlips = ({
   isOddsMode,
   serial = 0,
   betsMap,
+  specialBallsCount = 0,
 }: {
   isOddsMode: boolean
   serial: number
   betsMap: Map<string, number>
+  specialBallsCount?: number
 }) => {
   const slips: Slip[] = []
 
@@ -103,9 +105,19 @@ export const generateQiuseSlips = ({
       const suffix = qiuseBetTypeToSymbolMap[betType as QiuseTypes] || ''
       const symbol = `${baseSymbol}${suffix}`
 
+      // Dynamic serial mapping based on special balls count
+      let serialKey: string
+      if (specialBallsCount > 0) {
+        // When there are special balls: serial 0 = special_1, serial 1+ = general_1+
+        serialKey = serial === 0 ? 'special_1' : `general_${serial}`
+      } else {
+        // When no special balls: serial 0+ = general_1+
+        serialKey = `general_${serial + 1}`
+      }
+
       slips.push({
         data: {
-          serial: serial === 0 ? 'special_1' : `general_${serial}`,
+          serial: serialKey,
           amount: unit.toString(),
           symbol,
         },

@@ -16,20 +16,39 @@ const betStore = useBetStore()
 
 const tabIndex = defineModel<number>('tabIndex', { required: true })
 
-const tabs: {
-  id: number
-  title: string
-  value: number
-  pickType: QiusePickType
-}[] = [
-  { id: 1, title: t('qiuse.tema'), value: 0, pickType: QiusePickType.special },
-  ...Array.from({ length: 6 }, (_, i) => ({
-    id: i + 2,
-    title: t('qiuse.nthBall', { number: i + 1 }),
-    value: i + 1,
-    pickType: QiusePickType.general,
-  })),
-]
+const tabs = computed(() => {
+  const specialBallsCount = gameStore.specialBallsCount
+  const generalBallsCount = gameStore.generalBallsCount
+
+  const tabsArray: {
+    id: number
+    title: string
+    value: number
+    pickType: QiusePickType
+  }[] = []
+
+  // Add special ball tabs (tema)
+  for (let i = 0; i < specialBallsCount; i++) {
+    tabsArray.push({
+      id: i + 1,
+      title: t('qiuse.tema'),
+      value: i,
+      pickType: QiusePickType.special,
+    })
+  }
+
+  // Add general ball tabs
+  for (let i = 0; i < generalBallsCount; i++) {
+    tabsArray.push({
+      id: specialBallsCount + i + 1,
+      title: t('qiuse.nthBall', { number: i + 1 }),
+      value: specialBallsCount + i,
+      pickType: QiusePickType.general,
+    })
+  }
+
+  return tabsArray
+})
 
 const playStore = usePlayStore()
 const { currentGameId } = storeToRefs(gameStore)
@@ -46,7 +65,7 @@ const handleTabClick = (index: number) => {
   tabIndex.value = index
 }
 
-const currentBallTab = computed(() => tabs[tabIndex.value])
+const currentBallTab = computed(() => tabs.value[tabIndex.value])
 </script>
 <template>
   <div class="font-noto-sans-tc text-txt-base">

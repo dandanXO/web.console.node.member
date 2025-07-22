@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { storeToRefs } from 'pinia'
 
 import { ZhengmaNavId } from '@/types'
-import { useQuancheTemaZhengmaPlayStore } from '@/stores'
+import { useQuancheTemaZhengmaPlayStore, useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import MobileExpressPicker from '../MobileExpressPicker.vue'
 
@@ -11,6 +12,8 @@ const navId = defineModel<ZhengmaNavId>()
 const expressPickerOpen = ref(false)
 
 const selfPlayStore = useQuancheTemaZhengmaPlayStore()
+const gameStore = useGameStore()
+const { generalBallsCount } = storeToRefs(gameStore)
 
 const tabs = [
   {
@@ -95,7 +98,7 @@ onMounted(() => {
     class="flex h-[44px] w-full items-center justify-between gap-2 text-nowrap bg-[#e6e6e6] px-[6px] py-[4px]"
   >
     <button
-      v-for="item in 6"
+      v-for="item in generalBallsCount"
       :key="item"
       class="flex-1 rounded-[8px] bg-bw-200 p-[8px] font-noto-sans-tc text-[14px] text-txt-card-base"
       :class="{
