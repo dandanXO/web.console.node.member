@@ -6,7 +6,7 @@ import type { MainPlayNav, MainPlayType } from '@/types'
 import { localStorageKeys, fallbackXiaosSets, xiaosNumbersOrder } from '@/utils/constants'
 import { useGameStore } from '@/stores'
 
-const playNavTabs: {
+const playNavTabs49: {
   title: string
   id: MainPlayNav
   children: { title: string; id: MainPlayType }[]
@@ -27,6 +27,71 @@ const playNavTabs: {
       { title: '全車', id: 'QUANCHE' },
       { title: '正碼', id: 'ZHENGMA' },
       { title: '特碼', id: 'TEMA' },
+      { title: '球色', id: 'QIUSE' },
+      { title: '台號', id: 'TAIHAO' },
+      { title: '特尾三', id: 'TEWEI3' },
+
+      // NOTE: Hide below 2 plays for demo purpose
+      // { title: '過關', id: Math.random() },
+      // { title: '七碼位數', id: Math.random() },
+
+      // { title: '生肖雙面', id: 'SHENGXIAO_SHUANGMIAN' },
+      // { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
+    ],
+  },
+  {
+    title: '連碼',
+    id: 'LIANMA',
+    children: [
+      { title: '星碰', id: 'XINGPENG' },
+      { title: '天地碰', id: 'TIANDIPENG' },
+      { title: '多選不中 - 複選', id: 'DUOXUANBUZHONG_FUXUAN' },
+      { title: '多選不中 - 多組', id: 'DUOXUANBUZHONG_DUOZU' },
+      // { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
+      // { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
+      // { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
+    ],
+  },
+  {
+    title: '多選',
+    id: 'DUOXUAN',
+    children: [
+      { title: '多選不中 - 複選', id: 'DUOXUANBUZHONG_FUXUAN' },
+      { title: '多選不中 - 多組', id: 'DUOXUANBUZHONG_DUOZU' },
+      // { title: '多選中一 - 複選', id: 'DUOXUANZHONG_FUXUAN' },
+      // { title: '多選中一 - 多組', id: 'DUOXUANZHONG_DUOZU' },
+    ],
+  },
+  // {
+  //   title: '生肖',
+  //   id: 'SHENGXIAO',
+  //   children: [
+  //     { title: '生肖/雙面', id: 'SHENGXIAO_SHUANGMIAN' },
+  //     { title: '生肖特碼', id: 'SHENGXIAO_TEMA' },
+  //     { title: '生肖連中/不中', id: 'SHENGXIAO_LIANZHONG_BUZHONG' },
+  //   ],
+  // },
+]
+
+const playNavTabs39: {
+  title: string
+  id: MainPlayNav
+  children: { title: string; id: MainPlayType }[]
+}[] = [
+  {
+    title: '熱門',
+    id: 'HOT',
+    children: [
+      { title: '全車', id: 'QUANCHE' },
+      { title: '正碼', id: 'ZHENGMA' },
+    ],
+  },
+  {
+    title: '單碼',
+    id: 'DANMA',
+    children: [
+      { title: '全車', id: 'QUANCHE' },
+      { title: '正碼', id: 'ZHENGMA' },
       { title: '球色', id: 'QIUSE' },
       { title: '台號', id: 'TAIHAO' },
       { title: '特尾三', id: 'TEWEI3' },
@@ -105,13 +170,17 @@ export const useAppStore = defineStore('app', () => {
 
   const { t, locale } = useI18n()
 
+  const playNavTabs = computed(() => {
+    return gameStore.isCurrentGameWith39NumbersCount ? playNavTabs39 : playNavTabs49
+  })
+
   const playNavList = computed(() => {
-    const tab = playNavTabs.find((tab) => tab.id === currentGameTab.value)
+    const tab = playNavTabs.value.find((tab) => tab.id === currentGameTab.value)
     return tab?.children ?? []
   })
 
   const validPlayIds = computed(
-    () => new Set(playNavTabs.flatMap((tab) => tab.children.map((child) => child.id))),
+    () => new Set(playNavTabs.value.flatMap((tab) => tab.children.map((child) => child.id))),
   )
 
   // TODO: 之後需要串接 API 這邊就不會 hardcode, 要隨著玩法開關訊號動態 compute list
@@ -145,7 +214,7 @@ export const useAppStore = defineStore('app', () => {
   }
 
   const getDefaultPlayId = () => {
-    return playNavTabs[0].children[0].id
+    return playNavTabs.value[0].children[0].id
   }
 
   const isValidPlayId = (playId: any): playId is MainPlayType => {
@@ -153,7 +222,7 @@ export const useAppStore = defineStore('app', () => {
   }
 
   const getMatchedNavId = (playId: MainPlayType) => {
-    return playNavTabs.find((tab) => tab.children.find((child) => child.id === playId))?.id
+    return playNavTabs.value.find((tab) => tab.children.find((child) => child.id === playId))?.id
   }
 
   const setCurrentGameTab = (value: MainPlayNav) => {
