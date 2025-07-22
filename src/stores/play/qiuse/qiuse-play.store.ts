@@ -9,7 +9,7 @@ import {
   type QiuseStepPlayData,
   type QiuseIndex,
 } from '@/types'
-import { usePlayStore, useAuthStore } from '@/stores'
+import { usePlayStore, useAuthStore, useGameStore } from '@/stores'
 import { qiuseBetTypeToSymbolMap } from '@/utils/constants'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { useSelectedSymbols } from '@/composables'
@@ -20,6 +20,7 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
 
   const authStore = useAuthStore()
   const playStore = usePlayStore()
+  const gameStore = useGameStore()
 
   const { selectedSymbolsSet, sortedSelectedSymbols, toggleSelectedSymbol, clearSelectedSymbols } =
     useSelectedSymbols()
@@ -42,22 +43,30 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     ballIndex.value = index
   }
 
+  const getWsGeneralIndex = (serial: string | number): string => {
+    const specialBallsCount = gameStore.specialBallsCount
+    const serialNum = Number(serial)
+    return specialBallsCount > 0 ? String(serialNum) : String(serialNum + 1)
+  }
+
   const getGeneralRewardRateObject = (serial: string | number, symbol: string) => {
-    const index = `general_${serial}` as QiuseIndex
-    return currentModePlayStep.value?.[index].set[symbol].reward_rate
+    const wsIndex = getWsGeneralIndex(serial)
+    const generalIndex = `general_${wsIndex}` as QiuseIndex
+    return currentModePlayStep.value?.[generalIndex]?.set?.[symbol]?.reward_rate
   }
 
   const getSpecialRewardRateObject = (symbol: string) => {
-    return currentModePlayStep.value?.special_1.set[symbol].reward_rate
+    return currentModePlayStep.value?.special_1?.set?.[symbol]?.reward_rate
   }
 
   const getGeneralRetainRateObject = (serial: string | number, symbol: string) => {
-    const index = `general_${serial}` as QiuseIndex
-    return currentModePlayStep.value?.[index].set[symbol].retain_rate
+    const wsIndex = getWsGeneralIndex(serial)
+    const generalIndex = `general_${wsIndex}` as QiuseIndex
+    return currentModePlayStep.value?.[generalIndex]?.set?.[symbol]?.retain_rate
   }
 
   const getSpecialRetainRateObject = (symbol: string) => {
-    return currentModePlayStep.value?.special_1.set[symbol].retain_rate
+    return currentModePlayStep.value?.special_1?.set?.[symbol]?.retain_rate
   }
 
   const checkQiuseSymbolEnabled = ({
@@ -75,12 +84,14 @@ export const useQiusePlayStore = defineStore('qiuse-play', () => {
     const suffix = qiuseBetTypeToSymbolMap[betType] || ''
     const fullSymbol = `${baseSymbol}${suffix}`
     const isSpecial = pickType === QiusePickType.special
-    const generalSerial = `general_${serial}` as QiuseIndex
 
-    return (
-      currentModePlayStep.value?.[isSpecial ? 'special_1' : generalSerial].set[fullSymbol]
-        .enabled || false
-    )
+    if (isSpecial) {
+      return currentModePlayStep.value?.special_1?.set?.[fullSymbol]?.enabled || false
+    } else {
+      const wsIndex = getWsGeneralIndex(serial)
+      const generalIndex = `general_${wsIndex}` as QiuseIndex
+      return currentModePlayStep.value?.[generalIndex]?.set?.[fullSymbol]?.enabled || false
+    }
   }
 
   const getQiuseOddsObject = (params: {
