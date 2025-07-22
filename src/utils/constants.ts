@@ -25,8 +25,6 @@ export const playIdMap = {
 
 export const DEFAULT_NUMBERS_COUNT = 49
 
-export const ZHENGMA_BALLS_COUNT = 6
-
 export const MIN_ZHU_PILLAR_COUNT = 9
 
 export const MAX_ZHU_PILLAR_COUNT = 49
@@ -417,4 +415,16 @@ export const GAME_NAV_VISIBILITY: Record<string, boolean> = {
   'game-orders': true,
   reports: false,
   game: true, // 返回遊戲為 conditionalItem, 由 route.name 控制, 這裏設定為 true
+}
+
+export const numOfGeneralBallsMap: Partial<Record<GameTypeId, number>> = {
+  LOTTOSIX: 6,
+  LOTTO539: 5,
+  LOTTOCA5: 5,
+  LOTTO649: 6,
+}
+
+export const numOfSpecialBallsMap: Partial<Record<GameTypeId, number>> = {
+  LOTTOSIX: 1,
+  LOTTO649: 1,
 }
