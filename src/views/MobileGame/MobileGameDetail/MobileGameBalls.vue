@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
-import { useAppStore } from '@/stores'
-import { getBallColorByNumber } from '@/utils/game'
+import { useAppStore, useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 interface Props {
   isDetailOpen: boolean
@@ -14,19 +13,20 @@ interface Props {
 
 const { t } = useI18n()
 const appStore = useAppStore()
+const gameStore = useGameStore()
 defineProps<Props>()
 
 const getBallClasses = (ball: string | undefined, isDetailOpen: boolean) => {
   const baseClasses = [
     'flex items-center justify-center rounded-full border font-[arial] font-bold text-white',
-    ball ? `bg-wave-${getBallColorByNumber(ball)}` : 'bg-bw-600',
+    ball ? `bg-wave-${gameStore.getBallColorByNumber(ball)}` : 'bg-bw-600',
     !isDetailOpen ? 'h-[18px] w-[19px] text-[12px]' : ' h-[33px] w-[35px] text-[20px]',
   ]
 
   const borderClasses = {
-    'border-[#60b39f]': ball && getBallColorByNumber(ball) === 'green',
-    'border-[#ff7171]': ball && getBallColorByNumber(ball) === 'red',
-    'border-[#4a9bf9]': ball && getBallColorByNumber(ball) === 'blue',
+    'border-[#60b39f]': ball && gameStore.getBallColorByNumber(ball) === 'green',
+    'border-[#ff7171]': ball && gameStore.getBallColorByNumber(ball) === 'red',
+    'border-[#4a9bf9]': ball && gameStore.getBallColorByNumber(ball) === 'blue',
     'border-transparent': !ball,
   }
 

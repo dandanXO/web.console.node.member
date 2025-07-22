@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import { qiuseSets, tailMultiples } from '@/utils/constants'
+import { storeToRefs } from 'pinia'
+import { useGameStore } from '@/stores'
+import { tailMultiples } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
+
+const gameStore = useGameStore()
+const { qiuseSets } = storeToRefs(gameStore)
 </script>
 
 <template>

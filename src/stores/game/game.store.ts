@@ -24,6 +24,8 @@ import {
   gameTypeIdTitleMap,
   numOfGeneralBallsMap,
   numOfSpecialBallsMap,
+  qiuseSets49,
+  qiuseSets39,
 } from '@/utils/constants'
 
 export const useGameStore = defineStore('game', () => {
@@ -39,6 +41,22 @@ export const useGameStore = defineStore('game', () => {
   const currentGameNumbersCount = computed<number>(() => {
     return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
   })
+
+  // Dynamic qiuseSets based on currentGameId
+  const qiuseSets = computed(() => {
+    const gamesWith39Numbers = ['LOTTO539', 'LOTTOCA5']
+    return gamesWith39Numbers.includes(currentGameId.value) ? qiuseSets39 : qiuseSets49
+  })
+
+  // Get ball color by number
+  const getBallColorByNumber = (number: string): string | undefined => {
+    for (const [color, numbers] of Object.entries(qiuseSets.value)) {
+      if (numbers.has(parseInt(number))) {
+        return color
+      }
+    }
+    return ''
+  }
 
   // 正碼球數
   const generalBallsCount = computed(() => {
@@ -287,6 +305,8 @@ export const useGameStore = defineStore('game', () => {
     currentShengxiaoTemaId,
     currentXiaosOrder,
     currentGameNumbersCount,
+    qiuseSets,
+    getBallColorByNumber,
     currentSpanInfo,
     spanStatus,
     isSpanOpened,

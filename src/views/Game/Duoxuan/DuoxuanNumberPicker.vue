@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 
 import { useAuthStore, useGameStore, useDuoxuanPlayStore } from '@/stores'
-import { qiuseSets, DUOXUAN_MAX_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
+import { DUOXUAN_MAX_NUMS, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 
 interface Props {
@@ -14,6 +15,7 @@ const props = defineProps<Props>()
 const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 const authStore = useAuthStore()
+const { qiuseSets } = storeToRefs(gameStore)
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 const rateChange = computed(() => selfPlayStore.getNumberRateChange(paddedNumber.value))
@@ -42,9 +44,9 @@ const isSelected = computed(() => {
 const isWarning = computed(() => gameStore.warningNumbersSet.has(props.number))
 
 const color = computed<string>(() => {
-  if (qiuseSets.red.has(props.number)) {
+  if (qiuseSets.value.red.has(props.number)) {
     return 'wave-red'
-  } else if (qiuseSets.blue.has(props.number)) {
+  } else if (qiuseSets.value.blue.has(props.number)) {
     return 'wave-blue'
   } else {
     return 'wave-green'

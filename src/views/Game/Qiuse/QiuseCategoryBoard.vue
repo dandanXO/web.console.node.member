@@ -1,63 +1,68 @@
 <script setup lang="ts">
-import { qiuseSets } from '@/utils/constants'
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { type ColorCategory } from '@/types'
 import QiuseTypeList from './QiuseTypeList.vue'
 
-const colorCategories: Record<string, ColorCategory> = {
+const gameStore = useGameStore()
+const { qiuseSets } = storeToRefs(gameStore)
+
+const colorCategories = computed<Record<string, ColorCategory>>(() => ({
   blue: {
-    all: Array.from(qiuseSets.blue),
+    all: Array.from(qiuseSets.value.blue),
     bigSmall: {
-      big: Array.from(qiuseSets.blue).filter((ball) => ball >= 25),
-      small: Array.from(qiuseSets.blue).filter((ball) => ball < 25),
+      big: Array.from(qiuseSets.value.blue).filter((ball) => ball >= 25),
+      small: Array.from(qiuseSets.value.blue).filter((ball) => ball < 25),
     },
     oddEven: {
-      odd: Array.from(qiuseSets.blue).filter((ball) => ball % 2 !== 0),
-      even: Array.from(qiuseSets.blue).filter((ball) => ball % 2 === 0),
+      odd: Array.from(qiuseSets.value.blue).filter((ball) => ball % 2 !== 0),
+      even: Array.from(qiuseSets.value.blue).filter((ball) => ball % 2 === 0),
     },
     multiple: {
-      bigOdd: Array.from(qiuseSets.blue).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      bigEven: Array.from(qiuseSets.blue).filter((ball) => ball >= 25 && ball % 2 === 0),
-      smallOdd: Array.from(qiuseSets.blue).filter((ball) => ball < 25 && ball % 2 !== 0),
-      smallEven: Array.from(qiuseSets.blue).filter((ball) => ball < 25 && ball % 2 === 0),
+      bigOdd: Array.from(qiuseSets.value.blue).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      bigEven: Array.from(qiuseSets.value.blue).filter((ball) => ball >= 25 && ball % 2 === 0),
+      smallOdd: Array.from(qiuseSets.value.blue).filter((ball) => ball < 25 && ball % 2 !== 0),
+      smallEven: Array.from(qiuseSets.value.blue).filter((ball) => ball < 25 && ball % 2 === 0),
     },
   },
   red: {
-    all: Array.from(qiuseSets.red),
+    all: Array.from(qiuseSets.value.red),
     bigSmall: {
-      big: Array.from(qiuseSets.red).filter((ball) => ball >= 25),
-      small: Array.from(qiuseSets.red).filter((ball) => ball < 25),
+      big: Array.from(qiuseSets.value.red).filter((ball) => ball >= 25),
+      small: Array.from(qiuseSets.value.red).filter((ball) => ball < 25),
     },
     oddEven: {
-      odd: Array.from(qiuseSets.red).filter((ball) => ball % 2 !== 0),
-      even: Array.from(qiuseSets.red).filter((ball) => ball % 2 === 0),
+      odd: Array.from(qiuseSets.value.red).filter((ball) => ball % 2 !== 0),
+      even: Array.from(qiuseSets.value.red).filter((ball) => ball % 2 === 0),
     },
     multiple: {
-      bigOdd: Array.from(qiuseSets.red).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      bigEven: Array.from(qiuseSets.red).filter((ball) => ball >= 25 && ball % 2 === 0),
-      smallOdd: Array.from(qiuseSets.red).filter((ball) => ball < 25 && ball % 2 !== 0),
-      smallEven: Array.from(qiuseSets.red).filter((ball) => ball < 25 && ball % 2 === 0),
+      bigOdd: Array.from(qiuseSets.value.red).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      bigEven: Array.from(qiuseSets.value.red).filter((ball) => ball >= 25 && ball % 2 === 0),
+      smallOdd: Array.from(qiuseSets.value.red).filter((ball) => ball < 25 && ball % 2 !== 0),
+      smallEven: Array.from(qiuseSets.value.red).filter((ball) => ball < 25 && ball % 2 === 0),
     },
   },
 
   green: {
-    all: Array.from(qiuseSets.green),
+    all: Array.from(qiuseSets.value.green),
     bigSmall: {
-      big: Array.from(qiuseSets.green).filter((ball) => ball >= 25),
-      small: Array.from(qiuseSets.green).filter((ball) => ball < 25),
+      big: Array.from(qiuseSets.value.green).filter((ball) => ball >= 25),
+      small: Array.from(qiuseSets.value.green).filter((ball) => ball < 25),
     },
     oddEven: {
-      odd: Array.from(qiuseSets.green).filter((ball) => ball % 2 !== 0),
-      even: Array.from(qiuseSets.green).filter((ball) => ball % 2 === 0),
+      odd: Array.from(qiuseSets.value.green).filter((ball) => ball % 2 !== 0),
+      even: Array.from(qiuseSets.value.green).filter((ball) => ball % 2 === 0),
     },
     multiple: {
-      bigOdd: Array.from(qiuseSets.green).filter((ball) => ball >= 25 && ball % 2 !== 0),
-      bigEven: Array.from(qiuseSets.green).filter((ball) => ball >= 25 && ball % 2 === 0),
-      smallOdd: Array.from(qiuseSets.green).filter((ball) => ball < 25 && ball % 2 !== 0),
-      smallEven: Array.from(qiuseSets.green).filter((ball) => ball < 25 && ball % 2 === 0),
+      bigOdd: Array.from(qiuseSets.value.green).filter((ball) => ball >= 25 && ball % 2 !== 0),
+      bigEven: Array.from(qiuseSets.value.green).filter((ball) => ball >= 25 && ball % 2 === 0),
+      smallOdd: Array.from(qiuseSets.value.green).filter((ball) => ball < 25 && ball % 2 !== 0),
+      smallEven: Array.from(qiuseSets.value.green).filter((ball) => ball < 25 && ball % 2 === 0),
     },
   },
-}
+}))
 </script>
 <template>
   <div class="flex min-w-[250px] flex-col font-noto-sans-tc text-txt-base">

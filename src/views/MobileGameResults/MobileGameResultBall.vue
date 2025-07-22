@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useAppStore } from '@/stores'
-import { getBallColorByNumber } from '@/utils/game'
+import { useAppStore, useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 
 const appStore = useAppStore()
+const gameStore = useGameStore()
 
 defineProps<{
   ball: string | null
@@ -11,7 +11,7 @@ defineProps<{
 }>()
 
 const getBallBorderClass = (ball: string) => {
-  const color = getBallColorByNumber(ball)
+  const color = gameStore.getBallColorByNumber(ball)
 
   switch (color) {
     case 'blue':
@@ -32,7 +32,7 @@ const getBallBorderClass = (ball: string) => {
       v-if="ball"
       :class="[
         'flex h-[20px] w-[21px] items-center justify-center rounded-full border px-[1px] py-[3px] font-arial-black text-[12px] font-[900] text-white',
-        `bg-wave-${getBallColorByNumber(ball)}`,
+        `bg-wave-${gameStore.getBallColorByNumber(ball)}`,
         getBallBorderClass(ball),
       ]"
     >

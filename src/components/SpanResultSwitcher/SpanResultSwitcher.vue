@@ -4,7 +4,7 @@ import { computed, ref, watch, toRef } from 'vue'
 import { useAppStore, useGameStore, useSpanStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameResults } from '@/composables/useGameResults'
-import { getBallColorByNumber, isBigNumbers, isOddNumbers } from '@/utils/game'
+import { isBigNumbers, isOddNumbers } from '@/utils/game'
 
 const appStore = useAppStore()
 const gameStore = useGameStore()
@@ -67,7 +67,7 @@ const getBallStyles = (number: string): string[] => {
     green: ['border-[#60B39F]', 'bg-wave-green'],
   }
 
-  const ballColor = getBallColorByNumber(number) as keyof typeof styleMap
+  const ballColor = gameStore.getBallColorByNumber(number) as keyof typeof styleMap
   return styleMap[ballColor]
 }
 

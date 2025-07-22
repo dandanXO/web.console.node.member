@@ -4,7 +4,6 @@ import { storeToRefs } from 'pinia'
 import BigNumber from 'bignumber.js'
 
 import { useAuthStore, useBetStore, useGameStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
-import { qiuseSets } from '@/utils/constants'
 import { getValidRateChangeBn } from '@/utils/rate'
 import { padLeadingZero, toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
@@ -26,7 +25,7 @@ const selfPlayStore = useQuancheTemaZhengmaPlayStore()
 const authStore = useAuthStore()
 const betStore = useBetStore()
 const gameStore = useGameStore()
-const { warningNumbersSet, maxBetCap, maxBetUnits, minBetUnits } = storeToRefs(gameStore)
+const { warningNumbersSet, maxBetCap, maxBetUnits, minBetUnits, qiuseSets } = storeToRefs(gameStore)
 
 const rewardRateObj = computed(() => {
   return selfPlayStore.playStepMap[paddedNumber.value]?.reward_rate
@@ -94,9 +93,9 @@ const isNumberEnabled = computed<boolean>(() => {
 const isWarning = computed<boolean>(() => warningNumbersSet.value.has(props.number))
 
 const color = computed<string>(() => {
-  if (qiuseSets.red.has(props.number)) {
+  if (qiuseSets.value.red.has(props.number)) {
     return 'wave-red'
-  } else if (qiuseSets.blue.has(props.number)) {
+  } else if (qiuseSets.value.blue.has(props.number)) {
     return 'wave-blue'
   } else {
     return 'wave-green'

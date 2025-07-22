@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { qiuseSets } from '@/utils/constants'
+import { storeToRefs } from 'pinia'
+import { useGameStore } from '@/stores'
+
+const gameStore = useGameStore()
+const { qiuseSets } = storeToRefs(gameStore)
 
 const introTableCol1Style = [
   'relative flex h-full items-center border-b-2 border-b-white bg-bw-100 px-4 py-2 text-[13px] font-medium text-txt-card-tit',

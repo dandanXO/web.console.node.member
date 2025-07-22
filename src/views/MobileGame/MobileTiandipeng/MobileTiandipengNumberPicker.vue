@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 
-import { useTiandipengPlayStore } from '@/stores'
+import { useTiandipengPlayStore, useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import type {
   TiandipengBetCountType,
@@ -9,7 +10,6 @@ import type {
   PlayControlRetainOption,
   TiandipengPlayType,
 } from '@/types'
-import { qiuseSets } from '@/utils/constants'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
 
@@ -21,6 +21,8 @@ interface Props {
 const props = defineProps<Props>()
 
 const selfPlayStore = useTiandipengPlayStore()
+const gameStore = useGameStore()
+const { qiuseSets } = storeToRefs(gameStore)
 
 const { rate, rateTextColor } = useNumberRateObject({
   rewardRateObj: computed(() => {
@@ -65,9 +67,9 @@ const isDisabled = computed<boolean>(() =>
 const isMarked = computed(() => props.number === 2)
 
 const ballBgColor = computed<string>(() => {
-  if (qiuseSets.red.has(props.number)) {
+  if (qiuseSets.value.red.has(props.number)) {
     return 'bg-wave-red'
-  } else if (qiuseSets.blue.has(props.number)) {
+  } else if (qiuseSets.value.blue.has(props.number)) {
     return 'bg-wave-blue'
   } else {
     return 'bg-wave-green'
@@ -75,9 +77,9 @@ const ballBgColor = computed<string>(() => {
 })
 
 const ballBdColor = computed<string>(() => {
-  if (qiuseSets.red.has(props.number)) {
+  if (qiuseSets.value.red.has(props.number)) {
     return 'border border-[#FF7171]'
-  } else if (qiuseSets.blue.has(props.number)) {
+  } else if (qiuseSets.value.blue.has(props.number)) {
     return 'border border-[#4A9BF9]'
   } else {
     return 'border border-[#60B39F]'

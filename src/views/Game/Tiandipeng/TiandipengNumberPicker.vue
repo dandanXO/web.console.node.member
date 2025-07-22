@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { storeToRefs } from 'pinia'
 
-import { qiuseSets } from '@/utils/constants'
 import { padLeadingZero } from '@/utils/numbers'
 import { useGameStore, useTiandipengPlayStore } from '@/stores'
 import type { TiandipengBetCountType } from '@/types'
@@ -18,6 +18,7 @@ const inputRef = ref<HTMLInputElement>()
 
 const selfPlayStore = useTiandipengPlayStore()
 const gameStore = useGameStore()
+const { qiuseSets } = storeToRefs(gameStore)
 
 const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
@@ -40,9 +41,9 @@ const isDisabled = computed<boolean>(() =>
 const isWarning = computed<boolean>(() => gameStore.warningNumbersSet.has(props.number))
 
 const color = computed<string>(() => {
-  if (qiuseSets.red.has(props.number)) {
+  if (qiuseSets.value.red.has(props.number)) {
     return 'wave-red'
-  } else if (qiuseSets.blue.has(props.number)) {
+  } else if (qiuseSets.value.blue.has(props.number)) {
     return 'wave-blue'
   } else {
     return 'wave-green'

@@ -1,12 +1,13 @@
+import { storeToRefs } from 'pinia'
 import { useAppStore, useGameStore, usePlayStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
-import { qiuseSets } from '@/utils/constants'
 import { getDigitsSum } from '@/utils/numbers'
 
 export const useExpressPicker = () => {
   const appStore = useAppStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
+  const { qiuseSets } = storeToRefs(gameStore)
 
   /**
    * 取得該線排所有球號
@@ -99,7 +100,7 @@ export const useExpressPicker = () => {
       case QuickSelectionType.red:
       case QuickSelectionType.blue:
       case QuickSelectionType.green: {
-        const colorArr = [...qiuseSets[quickType]].filter(
+        const colorArr = [...qiuseSets.value[quickType]].filter(
           (num) => num <= gameStore.currentGameNumbersCount,
         )
         arr.push(...colorArr)

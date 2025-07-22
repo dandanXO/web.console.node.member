@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 import type { ZodiacType } from '@/types/enums'
-import { getBallColorByNumber } from '@/utils/game'
+import { useGameStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
 import ShengxiaoChipInput from './ShengxiaoChipInput.vue'
 
@@ -13,6 +13,7 @@ const props = defineProps<{
   disabled: boolean
 }>()
 
+const gameStore = useGameStore()
 const betUnits = ref<number>()
 
 const getBallStyles = (number: string): string[] => {
@@ -22,7 +23,7 @@ const getBallStyles = (number: string): string[] => {
     green: ['border-[#60B39F]', 'bg-wave-green'],
   }
 
-  const ballColor = getBallColorByNumber(number) as keyof typeof styleMap
+  const ballColor = gameStore.getBallColorByNumber(number) as keyof typeof styleMap
   return styleMap[ballColor]
 }
 </script>

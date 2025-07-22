@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { getBallColorByNumber } from '@/utils/game'
 import { padLeadingZero } from '@/utils/numbers'
-import { useAppStore } from '@/stores'
+import { useAppStore, useGameStore } from '@/stores'
 
 const appStore = useAppStore()
+const gameStore = useGameStore()
 
 defineProps<{
   number: string
@@ -16,7 +16,7 @@ defineProps<{
       v-if="number"
       :class="[
         'flex h-[24px] w-[24px] items-center justify-center rounded-full font-montserrat text-[15px] font-bold text-white',
-        `bg-wave-${getBallColorByNumber(number)}`,
+        `bg-wave-${gameStore.getBallColorByNumber(number)}`,
       ]"
     >
       {{ padLeadingZero(number, 2) }}
