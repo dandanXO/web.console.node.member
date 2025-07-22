@@ -192,6 +192,7 @@ export const useBetStore = defineStore('bet', () => {
           isOddsMode: authStore.isOddsMode,
           serial: qiusePlayStore.ballIndex,
           betsMap: danmaBetsMap.value,
+          specialBallsCount: gameStore.specialBallsCount,
         })
 
         if (slips.length === 0 || !gameStore.currentGameSetting?.span?.id) break
