@@ -2,9 +2,10 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
-import type { MainPlayNav, MainPlayType } from '@/types'
+import { ControlMode, type MainPlayNav, type MainPlayType } from '@/types'
 import { localStorageKeys, fallbackXiaosSets, xiaosNumbersOrder } from '@/utils/constants'
 import { useGameStore } from '@/stores'
+import { useAvailablePlayIds } from '@/composables/useAvaliableIds'
 
 const playNavTabs49: {
   title: string
@@ -169,6 +170,7 @@ export const useAppStore = defineStore('app', () => {
   )
 
   const { t, locale } = useI18n()
+  const { checkAvailablePlay } = useAvailablePlayIds({ controlMode: ControlMode.odds })
 
   const playNavTabs = computed(() => {
     return gameStore.isCurrentGameWith39NumbersCount ? playNavTabs39 : playNavTabs49
@@ -176,19 +178,21 @@ export const useAppStore = defineStore('app', () => {
 
   const playNavList = computed(() => {
     const tab = playNavTabs.value.find((tab) => tab.id === currentGameTab.value)
-    return tab?.children ?? []
+
+    return tab?.children.filter((child) => checkAvailablePlay(child.id)) ?? []
   })
 
   const validPlayIds = computed(
     () => new Set(playNavTabs.value.flatMap((tab) => tab.children.map((child) => child.id))),
   )
 
-  // TODO: 之後需要串接 API 這邊就不會 hardcode, 要隨著玩法開關訊號動態 compute list
   const mobilePlayNavList = computed(() => {
-    return mobileDefaultPlays.map((id) => ({
-      id,
-      title: t(`play.${id}`),
-    }))
+    return mobileDefaultPlays
+      .filter((id) => checkAvailablePlay(id))
+      .map((id) => ({
+        id,
+        title: t(`play.${id}`),
+      }))
   })
 
   const orderedXiaosSets = computed(() => {
