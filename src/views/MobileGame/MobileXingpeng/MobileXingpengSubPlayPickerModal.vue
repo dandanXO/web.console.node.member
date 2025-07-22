@@ -12,8 +12,6 @@ const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
   'ZHUPENG',
   'SHUANGXINGLIANZHUPENG',
   'SHUANGLIANPENG',
-  'THREE_ZHONG_TWO',
-  'TWO_ZHONG_TE',
 ]
 
 const handleClickSubPlay = (subPlay: XingpengSubPlayType) => {
