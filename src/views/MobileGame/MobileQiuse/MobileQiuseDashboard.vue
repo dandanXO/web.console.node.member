@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import { computed, onMounted, ref } from 'vue'
+import { storeToRefs } from 'pinia'
 
 import { QiuseNavId, QiuseColors, QiusePickType, type QiuseTypes } from '@/types'
 import { useBetStore, useGameStore, usePlayStore, useQiusePlayStore } from '@/stores'
@@ -16,12 +16,11 @@ import MobileBetBottomModal from './MobileQiuseBetBottomModal.vue'
 import MobileBetConfirmModal from './MobileQiuseBetConfirmModal.vue'
 import MobileBetErrorModal from './MobileQiuseBetErrorModal.vue'
 
-const { t } = useI18n()
-
 const gameStore = useGameStore()
 const selfPlayStore = useQiusePlayStore()
 const playStore = usePlayStore()
 const betStore = useBetStore()
+const { specialBallsCount } = storeToRefs(gameStore)
 
 const numpadRef = ref<InstanceType<typeof MobileBetNumpad>>()
 
@@ -42,6 +41,12 @@ const focusedQiuseBetType = ref<string>()
 const currentColor = computed(() => {
   if (!qiuseNavId.value) return QiuseColors.red
   return QiuseColors[qiuseNavId.value as keyof typeof QiuseColors]
+})
+
+const currentPickType = computed(() => {
+  const ballIndex = selfPlayStore.ballIndex
+  // Check if current ball index is a special ball
+  return ballIndex < specialBallsCount.value ? QiusePickType.special : QiusePickType.general
 })
 
 const focusedValue = computed(() => {
@@ -159,7 +164,7 @@ onMounted(() => {
   <MobileQiusePickers
     :color="currentColor"
     :tab-index="selfPlayStore.ballIndex"
-    :pick-type="selfPlayStore.ballIndex === 0 ? QiusePickType.special : QiusePickType.general"
+    :pick-type="currentPickType"
   />
 
   <MobileQiuseBetBottomSheet
@@ -180,9 +185,9 @@ onMounted(() => {
       {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
-        selfPlayStore.ballIndex === 0
+        currentPickType === QiusePickType.special
           ? $t('qiuse.tema')
-          : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex })
+          : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex - specialBallsCount + 1 })
       }}
     </template>
 
@@ -230,9 +235,9 @@ onMounted(() => {
       {{ $t(`play.${playStore.currentMainPlayId}`) }}
       -
       {{
-        selfPlayStore.ballIndex === 0
+        currentPickType === QiusePickType.special
           ? $t('qiuse.tema')
-          : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex })
+          : $t('qiuse.nthBall', { number: selfPlayStore.ballIndex - specialBallsCount + 1 })
       }}
     </template>
   </MobileBetConfirmModal>
