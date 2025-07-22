@@ -163,7 +163,7 @@ export const xingpengSubPlays: XingpengSubPlayType[] = [
 
 export const tiandipengSubPlays: TiandipengSubPlayType[] = ['TIANLIANPENG', 'TIANZHUPENG']
 
-export const quancheShuangmianPickerItems: MobileShuangmianBetItem[] = [
+export const quancheShuangmianPickerItems49: MobileShuangmianBetItem[] = [
   {
     label: 'quancheBiggerThan',
     symbol: 'NS_L',
@@ -186,7 +186,30 @@ export const quancheShuangmianPickerItems: MobileShuangmianBetItem[] = [
   },
 ]
 
-export const temaZhengmaShuangmianPickerItems: MobileShuangmianBetItem[] = [
+export const quancheShuangmianPickerItems39: MobileShuangmianBetItem[] = [
+  {
+    label: 'quancheBiggerThan39',
+    symbol: 'NS_L',
+    color: 'red',
+  },
+  {
+    label: 'quancheSmallerThan39',
+    symbol: 'NS_S',
+    color: 'blue',
+  },
+  {
+    label: 'oddNumber',
+    symbol: 'NS_O',
+    color: 'red',
+  },
+  {
+    label: 'evenNumber',
+    symbol: 'NS_E',
+    color: 'blue',
+  },
+]
+
+export const temaZhengmaShuangmianPickerItems49: MobileShuangmianBetItem[] = [
   {
     label: 'temaBiggerThan',
     symbol: 'L',
@@ -194,6 +217,59 @@ export const temaZhengmaShuangmianPickerItems: MobileShuangmianBetItem[] = [
   },
   {
     label: 'temaSmallerThan',
+    symbol: 'S',
+    color: 'blue',
+  },
+  {
+    label: 'sumBig',
+    symbol: 'DS_L',
+    color: 'red',
+  },
+  {
+    label: 'sumSmall',
+    symbol: 'DS_S',
+    color: 'blue',
+  },
+  {
+    label: 'sumOdd',
+    symbol: 'DS_O',
+    color: 'red',
+  },
+  {
+    label: 'sumEven',
+    symbol: 'DS_E',
+    color: 'blue',
+  },
+  {
+    label: 'oddNumber',
+    symbol: 'O',
+    color: 'red',
+  },
+  {
+    label: 'evenNumber',
+    symbol: 'E',
+    color: 'blue',
+  },
+  {
+    label: 'tailBig',
+    symbol: 'DT_L',
+    color: 'red',
+  },
+  {
+    label: 'tailSmall',
+    symbol: 'DT_S',
+    color: 'blue',
+  },
+]
+
+export const temaZhengmaShuangmianPickerItems39: MobileShuangmianBetItem[] = [
+  {
+    label: 'temaBiggerThan39',
+    symbol: 'L',
+    color: 'red',
+  },
+  {
+    label: 'temaSmallerThan39',
     symbol: 'S',
     color: 'blue',
   },

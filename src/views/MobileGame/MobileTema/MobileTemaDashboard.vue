@@ -6,7 +6,10 @@ import { TemaNavId, type ShuangmianSymbol } from '@/types'
 import { useBetStore, useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { useMobileBetUiEvents } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
-import { temaZhengmaShuangmianPickerItems } from '@/utils/constants'
+import {
+  temaZhengmaShuangmianPickerItems39,
+  temaZhengmaShuangmianPickerItems49,
+} from '@/utils/constants'
 
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileDanmaBetErrorModal.vue'
@@ -184,7 +187,11 @@ watch(temaNavId, (newVal) => {
     <MobileTemaNumberPickers v-show="temaNavId !== TemaNavId.shuangmian" />
     <MobileShuangmianPickers
       v-show="temaNavId === TemaNavId.shuangmian"
-      :items="temaZhengmaShuangmianPickerItems"
+      :items="
+        gameStore.isCurrentGameWith39NumbersCount
+          ? temaZhengmaShuangmianPickerItems39
+          : temaZhengmaShuangmianPickerItems49
+      "
     />
   </div>
 

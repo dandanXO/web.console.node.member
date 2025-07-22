@@ -6,7 +6,12 @@ import { useBetStore, usePlayStore, useQuancheTemaZhengmaPlayStore, useGameStore
 import { useBetUiEvents } from '@/composables'
 import BetActions from '@/components/BetActions'
 import { isShuangmianPlayType } from '@/utils/play'
-import { quancheShuangmianPickerItems, temaZhengmaShuangmianPickerItems } from '@/utils/constants'
+import {
+  quancheShuangmianPickerItems49,
+  quancheShuangmianPickerItems39,
+  temaZhengmaShuangmianPickerItems49,
+  temaZhengmaShuangmianPickerItems39,
+} from '@/utils/constants'
 
 import ShuangmianNumberPicker from './ShuangmianNumberPicker.vue'
 import DanmaBetConfirmModal from '../DanmaBetConfirmModal.vue'
@@ -51,10 +56,14 @@ const handleDismissBet = () => {
 const currentShuangmianPickerItems = computed(() => {
   switch (playStore.currentMainPlayId) {
     case 'QUANCHE':
-      return quancheShuangmianPickerItems
+      return gameStore.isCurrentGameWith39NumbersCount
+        ? quancheShuangmianPickerItems39
+        : quancheShuangmianPickerItems49
     case 'TEMA':
     case 'ZHENGMA':
-      return temaZhengmaShuangmianPickerItems
+      return gameStore.isCurrentGameWith39NumbersCount
+        ? temaZhengmaShuangmianPickerItems39
+        : temaZhengmaShuangmianPickerItems49
     default:
       return []
   }

@@ -42,10 +42,14 @@ export const useGameStore = defineStore('game', () => {
     return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
   })
 
+  const isCurrentGameWith39NumbersCount = computed(() => {
+    const gamesWith39Numbers = ['LOTTO539', 'LOTTOCA5']
+    return gamesWith39Numbers.includes(currentGameId.value)
+  })
+
   // Dynamic qiuseSets based on currentGameId
   const qiuseSets = computed(() => {
-    const gamesWith39Numbers = ['LOTTO539', 'LOTTOCA5']
-    return gamesWith39Numbers.includes(currentGameId.value) ? qiuseSets39 : qiuseSets49
+    return isCurrentGameWith39NumbersCount.value ? qiuseSets39 : qiuseSets49
   })
 
   // Get ball color by number
@@ -305,6 +309,7 @@ export const useGameStore = defineStore('game', () => {
     currentShengxiaoTemaId,
     currentXiaosOrder,
     currentGameNumbersCount,
+    isCurrentGameWith39NumbersCount,
     qiuseSets,
     getBallColorByNumber,
     currentSpanInfo,

@@ -6,7 +6,7 @@ import { QuancheNavId, type ShuangmianSymbol } from '@/types'
 import { useBetStore, useGameStore, usePlayStore, useQuancheTemaZhengmaPlayStore } from '@/stores'
 import { useMobileBetUiEvents } from '@/composables'
 import { MobileBetNumpad } from '@/components/MobileBetNumpad'
-import { quancheShuangmianPickerItems } from '@/utils/constants'
+import { quancheShuangmianPickerItems49, quancheShuangmianPickerItems39 } from '@/utils/constants'
 
 import MobileBetConfirmModal from '../MobileBetConfirmModal.vue'
 import MobileBetErrorModal from '../MobileDanmaBetErrorModal.vue'
@@ -184,7 +184,11 @@ watch(quancheNavId, (newVal) => {
     <MobileQuancheNumberPickers v-show="quancheNavId !== QuancheNavId.shuangmian" />
     <MobileShuangmianPickers
       v-show="quancheNavId === QuancheNavId.shuangmian"
-      :items="quancheShuangmianPickerItems"
+      :items="
+        gameStore.isCurrentGameWith39NumbersCount
+          ? quancheShuangmianPickerItems39
+          : quancheShuangmianPickerItems49
+      "
     />
   </div>
 
