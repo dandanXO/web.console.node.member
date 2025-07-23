@@ -37,7 +37,7 @@ const betErrorModal = ref<InstanceType<typeof DanmaBetErrorModal> | null>(null)
 const { bindBetUiEvents } = useBetUiEvents({
   betConfirmModal,
   betErrorModal,
-  isOrderValid: (orders) => orders.every(isQuancheTemaZhengmaOrder),
+  isOrderValid: (orders) => orders?.every(isQuancheTemaZhengmaOrder) ?? false,
 })
 
 const handleClearNumberPickers = () => {

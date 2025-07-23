@@ -33,7 +33,7 @@ const { bindBetUiEvents } = useBetUiEvents({
   betConfirmModal,
   betErrorModal,
   isOrderValid: (orders) =>
-    orders.every((order) => isShuangmianPlayType(order.play_id as DetailPlayType)),
+    orders?.every((order) => isShuangmianPlayType(order.play_id as DetailPlayType)) ?? false,
 })
 
 const handleClearNumberPickers = () => {
