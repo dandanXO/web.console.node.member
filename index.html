@@ -16,10 +16,17 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/src/assets/styles/loading.css" />
     <!-- Google Fonts end -->
   </head>
-  <body>
+  <body class="loading">
     <div id="app" data-env="%VITE_BUILD_TYPE%" data-version="%VITE_GIT_HASH%"></div>
+
+    <div class="loading-container">
+      <img src="/logo-icon-win.svg" alt="loading" />
+      <div class="loading-text">LOADING</div>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
