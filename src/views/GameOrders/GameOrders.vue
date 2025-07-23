@@ -35,7 +35,6 @@ watchEffect(() => {
   }
   const spanId = route.name === 'lobby-orders' ? undefined : gameStore.currentSpanInfo?.id
   const status = spanStatusTab.value === 'ALL' ? undefined : spanStatusTab.value
-
   orderStore.getOrdersFromWs({
     page: currentPage.value,
     size: pageSize.value,
@@ -158,33 +157,33 @@ onMounted(() => {
           </button>
         </div>
         <div class="flex items-center gap-[8px]">
-          <div class="mr-[8px] font-noto-sans-tc text-[13px] font-[500] text-white">
-            {{ $t('gameOrders.game') }}
-          </div>
-          <div class="dropdown dropdown-end h-[30px]">
-            <label
-              tabindex="0"
-              role="button"
-              class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
-            >
-              <span class="min-w-[50px] text-left font-normal">
-                {{ $t(`games.${gameFilterId}`) }}
-              </span>
-              <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
-            </label>
-            <ul
-              tabindex="0"
-              class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
-            >
-              <li v-for="game in gameFilterList" :key="game.id">
-                <a @click="updateGameFilter(game)"> {{ game.name }} </a>
-              </li>
-            </ul>
-          </div>
-
-          <template v-if="activeOrderTab === 'instantOrders'">
+          <template v-if="route.name === 'lobby-orders'">
+            <div class="mr-[8px] font-noto-sans-tc text-[13px] font-[500] text-white">
+              {{ $t('gameOrders.game') }}
+            </div>
+            <div class="dropdown dropdown-end h-[30px]">
+              <label
+                tabindex="0"
+                role="button"
+                class="btn h-full min-h-0 rounded-[3px] border-none bg-bw-100 text-txt-base hover:bg-bw-100"
+              >
+                <span class="min-w-[50px] text-left font-normal">
+                  {{ $t(`games.${gameFilterId}`) }}
+                </span>
+                <div class="arrow-down-icon ml-[5px] h-[16px] w-[16px]"></div>
+              </label>
+              <ul
+                tabindex="0"
+                class="menu dropdown-content z-10 w-full rounded-[3px] bg-base-100 p-2 shadow"
+              >
+                <li v-for="game in gameFilterList" :key="game.id">
+                  <a @click="updateGameFilter(game)"> {{ game.name }} </a>
+                </li>
+              </ul>
+            </div>
             <div class="mx-[8px] h-[17px] w-[2px] bg-[#C0C0C0]"></div>
-
+          </template>
+          <template v-if="activeOrderTab === 'instantOrders'">
             <div
               v-if="statusTabs && statusTabs.length > 0"
               class="result-tabs tabs-m tabs-boxed tabs ml-auto flex h-[30px] items-center gap-0 rounded-[3px] bg-bw-100 p-[1px]"
