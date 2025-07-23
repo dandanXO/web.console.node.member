@@ -128,7 +128,7 @@ onMounted(() => {
   </div>
 
   <MobileBetBottomSheet
-    :open="betBottomSheetOpen && !!selfPlayStore.selectedNumbersSet.size"
+    :open="betBottomSheetOpen"
     :number-count="selfPlayStore.selectedNumbersSet.size"
     @confirm="openBetBottomModal()"
     @clear="selfPlayStore.resetNumberPickers()"
