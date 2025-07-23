@@ -129,16 +129,15 @@ onMounted(() => {
         </thead>
         <tbody v-if="orderStore.gameOrders?.length">
           <tr
-            v-for="(order, index) in orderStore.gameOrders"
+            v-for="order in orderStore.gameOrders"
             :key="order.id"
             class="border-bw-100 hover:bg-txt-attention-lightest"
           >
-            <th class="w-[60px]">{{ orderStore.gameOrders.length - index }}</th>
-
             <!-- 注單訊息 -->
             <!-- NOTE: Set width to 1px for shrinking the cell to min-content (ref: https://stackoverflow.com/a/43615091) -->
             <th
               class="w-[250px] text-nowrap p-2.5 align-top text-[13px] font-medium text-txt-card-base"
+              colspan="2"
             >
               <div class="font-bold text-txt-card-tit">
                 {{ $t(`games.${order.game?.id}`) }} {{ order.span?.code }} 期
