@@ -135,7 +135,8 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
       if (
         data.err === ErrorCode.success &&
         data.msg.step.game_id === gameStore.currentGameId &&
-        data.msg.step.play_id === currentDetailPlayId.value
+        (data.msg.step.play_id.includes(currentMainPlayId.value) ||
+          data.msg.step.play_id === currentDetailPlayId.value)
       ) {
         if (currentStepData.value) {
           const pushedPlayData = data.msg.step.data.option.play
