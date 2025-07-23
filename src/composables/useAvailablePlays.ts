@@ -7,14 +7,14 @@ import type {
   ShuangmianPlayType,
   XingpengSubPlayType,
   TianDiPengSetType,
-  QiuseTypes,
+  QiuSeSetType,
 } from '@/types'
 
 type IsAvailablePlayArgs = {
   controlMode?: ControlMode
   detailPlayType: DetailPlayType
   subPlayType?: 'PEIBIBAOPAI' | 'SHUANGMIANBAOPAI' | 'SHUANGMIAN' | XingpengSubPlayType
-  setType?: ShuangmianPlayType | QiuseTypes | TianDiPengSetType
+  setType?: ShuangmianPlayType | QiuSeSetType | TianDiPengSetType
 }
 
 /**
