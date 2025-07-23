@@ -90,7 +90,7 @@ const rateDisplayClasses = computed(() => {
     <div class="dropdown dropdown-top">
       <label
         class="input flex h-[22px] w-[65px] min-w-[45px] items-center gap-[3px] rounded-[3px] px-[8px] py-[2px] focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base disabled:border-none disabled:bg-bw-300"
-        :class="`${betUnits ? 'border-wave-blue bg-white text-txt-card-base' : 'bg-bw-100 text-txt-card-base'}`"
+        :class="`${betUnits ? 'border-wave-blue bg-white text-txt-card-base' : 'bg-bw-100 text-txt-card-base'} ${!isSymbolEnabled ? 'border-none !bg-bw-100' : ''}`"
       >
         <input
           class="flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
