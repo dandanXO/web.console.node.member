@@ -1265,6 +1265,7 @@
     "odds": "賠率",
     "bet": "投注",
     "potentialWin": "可贏",
-    "betsCount": "注數"
+    "betsCount": "注數",
+    "result": "結果"
   }
 }
