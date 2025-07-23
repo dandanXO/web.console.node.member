@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch, onMounted } from 'vue'
+import { watch, onMounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
@@ -12,9 +12,9 @@ const playStore = usePlayStore()
 const router = useRouter()
 const route = useRoute()
 
-defineProps<{
-  isLobby?: boolean
-}>()
+const showBackToGameButton = computed(() => {
+  return !route.path.includes('lobby') && route.name !== 'game'
+})
 
 const handleGoHome = () => {
   router.push({
@@ -77,7 +77,7 @@ onMounted(() => {
     <div class="flex items-center justify-center gap-[10px]">
       <MobileGameSelect />
       <div
-        v-if="route.name !== 'game' && !isLobby"
+        v-if="showBackToGameButton"
         @click="handleBackToGame"
         class="flex h-[30px] w-[88px] items-center justify-center rounded-full border border-[#5F5F5F] bg-[rgba(0,0,0,0.19)] font-noto-sans-tc text-[16px] font-bold"
       >
