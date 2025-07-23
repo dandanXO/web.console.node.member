@@ -67,7 +67,7 @@ const lobbyMenuItems: MenuItem[] = [
     routeName: 'lobby-orders',
     onClick: handleClickMenu,
   },
-  { text: t('lobbyNav.gameRules'), onClick: handleClickMenu },
+  // { text: t('lobbyNav.gameRules'), onClick: handleClickMenu },
   // { text: t('lobbyNav.announcements'), onClick: handleClickMenu },
   // { text: t('lobbyNav.personalInfo'), onClick: handleClickMenu },
   // {
@@ -90,12 +90,12 @@ const lobbyMenuItems: MenuItem[] = [
 const gameMenuItems: MenuItem[] = [
   // { text: t('gameNav.announcementsHistory'), onClick: handleClickMenu },
   // { text: t('gameNav.contactUs'), onClick: handleClickMenu },
-  {
-    text: t('gameNav.rules'),
-    routeName: 'game-rules',
-    params: { gameId: gameStore.currentGameId },
-    onClick: handleClickMenu,
-  },
+  // {
+  //   text: t('gameNav.rules'),
+  //   routeName: 'game-rules',
+  //   params: { gameId: gameStore.currentGameId },
+  //   onClick: handleClickMenu,
+  // },
   // {
   //   text: t('gameNav.personalInfo'),
   //   routeName: 'personal-info',
