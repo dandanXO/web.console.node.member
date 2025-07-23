@@ -4,7 +4,7 @@ import BigNumber from 'bignumber.js'
 import { useRoute } from 'vue-router'
 
 import { useGameStore, useOrderStore } from '@/stores'
-import { OrderStatus, type Order, type OrderDataType } from '@/types'
+import { OrderStatus, type Order, type OrderDataType, type GameTypeId } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import MobileSlipsBottomSheet from './MobileSlipsBottomSheet.vue'
@@ -118,9 +118,9 @@ watch(
     const status = props.orderStatus === 'ALL' ? undefined : props.orderStatus
 
     orderStore.getOrdersFromWs({
-      page: newPage,
-      size: newPageSize,
-      gameId: route.name === 'lobby-orders' ? undefined : newGameId,
+      page: newPage as number,
+      size: newPageSize as number,
+      gameId: route.name === 'lobby-orders' ? undefined : (newGameId as GameTypeId),
       spanId: route.name === 'lobby-orders' ? undefined : gameStore.currentSpanInfo?.id,
       status,
     })
