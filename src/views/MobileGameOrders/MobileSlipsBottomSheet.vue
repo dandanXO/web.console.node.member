@@ -135,8 +135,9 @@ onMounted(() => {
         <div>{{ $t('betSlip.odds') }}</div>
         <div>{{ $t('betSlip.content') }}</div>
         <div class="text-right">
-          <div>{{ $t('betSlip.bet') }}</div>
-          <div>{{ $t('betSlip.potentialWin') }}</div>
+          <div>
+            {{ $t('betSlip.bet') }}/{{ $t('betSlip.potentialWin') }}/{{ $t('betSlip.result') }}
+          </div>
         </div>
       </div>
 
@@ -194,7 +195,7 @@ onMounted(() => {
             </template>
           </div>
 
-          <!-- 投注可贏 -->
+          <!-- 投注 可贏 結果-->
           <div class="text-right text-white">
             <div>
               {{
@@ -204,6 +205,13 @@ onMounted(() => {
               }}
             </div>
             <div>{{ getSlipPotentialWin(slip) }}</div>
+            <div>
+              {{
+                slip.remain_amount
+                  ? parseFloat(toFixedWithoutTrailingZero(slip.remain_amount)).toLocaleString()
+                  : '-'
+              }}
+            </div>
           </div>
         </div>
       </div>
