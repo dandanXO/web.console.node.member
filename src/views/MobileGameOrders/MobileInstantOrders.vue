@@ -8,6 +8,7 @@ import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import MobileSlipsBottomSheet from './MobileSlipsBottomSheet.vue'
 import { getOrderStatusClass, getOrderStatusText } from './utils'
+import { usePlayTypeText } from '@/composables'
 
 const props = defineProps<{
   orderStatus: OrderStatus | 'ALL'
@@ -15,6 +16,7 @@ const props = defineProps<{
 
 const gameStore = useGameStore()
 const orderStore = useOrderStore()
+const { getPlayTypeText } = usePlayTypeText()
 
 const activeRowIds = ref<Set<string>>(new Set())
 const orders = ref<Order<OrderDataType<any>>[]>([])
@@ -263,6 +265,9 @@ onUnmounted(() => {
                   >
                     {{ getOrderStatusText(order.status as OrderStatus) }}
                   </span>
+                </div>
+                <div class="text-[11px]">
+                  {{ getPlayTypeText(order) }}
                 </div>
                 <div class="flex items-center justify-between">
                   <div class="text-[#FFEC87]">
