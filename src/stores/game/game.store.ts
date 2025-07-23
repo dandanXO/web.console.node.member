@@ -35,8 +35,9 @@ export const useGameStore = defineStore('game', () => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
 
-  const currentGameId = ref()
+  const currentGameId = ref<GameTypeId>('LOTTOSIX')
   const currentGameSetting = ref<GameSetting | undefined>()
+  const isEventsBinded = ref(false)
 
   const currentGameNumbersCount = computed<number>(() => {
     return currentGameSetting.value?.data?.numbers.length ?? DEFAULT_NUMBERS_COUNT
@@ -118,18 +119,6 @@ export const useGameStore = defineStore('game', () => {
    */
   const isSpanOpened = computed(() => spanStatus.value === SpanStatus.opened)
 
-  // 監聽路由參數中的 gameId，確保其為有效的遊戲類型，否則重定向到大廳
-  watch(
-    () => route.params.gameId,
-    (newGameId) => {
-      if (Object.keys(gameTypeIdTitleMap).includes(newGameId as GameTypeId)) {
-        currentGameId.value = newGameId as GameTypeId
-      } else {
-        router.push({ name: 'lobby' })
-      }
-    },
-  )
-
   watch(
     () => playStore.currentMainPlayId,
     () => {
@@ -146,6 +135,8 @@ export const useGameStore = defineStore('game', () => {
   }
 
   const bindEvents = () => {
+    isEventsBinded.value = true
+
     // WS: 02.03
     socketStore.on('RSP.GET.games', (data: SocketResponseData<{ games: GameSetting[] }>) => {
       if (data.err === ErrorCode.success) {
@@ -200,13 +191,10 @@ export const useGameStore = defineStore('game', () => {
   }
 
   watch(
-    currentGameId,
-    (newGameId) => {
-      if (!newGameId) return
+    [currentGameId, isEventsBinded, () => socketStore.isConnected],
+    ([newGameId, newIsEventsBinded, newIsConnected]) => {
+      if (!newGameId || !newIsEventsBinded || !newIsConnected) return
       getGameFromWs(newGameId)
-    },
-    {
-      immediate: true,
     },
   )
 

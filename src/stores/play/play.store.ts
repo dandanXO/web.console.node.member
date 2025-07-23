@@ -156,9 +156,14 @@ export const usePlayStore = defineStore('play', (): PlayStoreReturn => {
 
   // 每當切換遊戲 (Game) 或 玩法 (Play) 時，更新當前玩法之盤面 (Step)
   watch(
-    [isEventsBinded, currentDetailPlayId, () => gameStore.currentGameId],
-    ([newEventBinded, newPlayId, newGameId]) => {
-      if (!newEventBinded || !newPlayId || !newGameId) return
+    [
+      isEventsBinded,
+      currentDetailPlayId,
+      () => gameStore.currentGameId,
+      () => socketStore.isConnected,
+    ],
+    ([newEventBinded, newPlayId, newGameId, newIsConnected]) => {
+      if (!newEventBinded || !newPlayId || !newGameId || !newIsConnected) return
       getGameStepOfPlay({ gameId: newGameId, playId: newPlayId })
     },
   )

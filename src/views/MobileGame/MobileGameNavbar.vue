@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch, onMounted } from 'vue'
+import { watch, onMounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
@@ -11,6 +11,10 @@ const { currentGameId } = storeToRefs(gameStore)
 const playStore = usePlayStore()
 const router = useRouter()
 const route = useRoute()
+
+const showBackToGameButton = computed(() => {
+  return !route.path.includes('lobby') && route.name !== 'game'
+})
 
 const handleGoHome = () => {
   router.push({
@@ -44,6 +48,7 @@ watch(currentGameId, (newGameId) => {
     name: 'game',
     params: {
       gameId: newGameId,
+      playId: playStore.currentMainPlayId,
     },
   })
 })
@@ -72,7 +77,7 @@ onMounted(() => {
     <div class="flex items-center justify-center gap-[10px]">
       <MobileGameSelect />
       <div
-        v-if="route.name !== 'game'"
+        v-if="showBackToGameButton"
         @click="handleBackToGame"
         class="flex h-[30px] w-[88px] items-center justify-center rounded-full border border-[#5F5F5F] bg-[rgba(0,0,0,0.19)] font-noto-sans-tc text-[16px] font-bold"
       >
@@ -99,7 +104,8 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .mobile-top-bg {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%),
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%),
     linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%), var(--body, #2e2e2e);
 }
 </style>

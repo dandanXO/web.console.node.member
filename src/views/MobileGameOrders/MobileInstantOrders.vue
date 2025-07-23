@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
 import BigNumber from 'bignumber.js'
+import { useRoute } from 'vue-router'
 
 import { useGameStore, useOrderStore } from '@/stores'
-import { OrderStatus, type Order, type OrderDataType } from '@/types'
+import { OrderStatus, type Order, type OrderDataType, type GameTypeId } from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import MobileSlipsBottomSheet from './MobileSlipsBottomSheet.vue'
@@ -17,6 +18,7 @@ const props = defineProps<{
 const gameStore = useGameStore()
 const orderStore = useOrderStore()
 const { getPlayTypeText } = usePlayTypeText()
+const route = useRoute()
 
 const activeRowIds = ref<Set<string>>(new Set())
 const orders = ref<Order<OrderDataType<any>>[]>([])
@@ -109,19 +111,21 @@ watch(
     props.orderStatus,
   ],
   ([newPage, newPageSize, newGameId, newSpanInfo]) => {
-    if (!newGameId || !newSpanInfo) return
+    if (route.name !== 'lobby-orders' && !newSpanInfo) {
+      return
+    }
 
     const status = props.orderStatus === 'ALL' ? undefined : props.orderStatus
 
     orderStore.getOrdersFromWs({
-      page: newPage,
-      size: newPageSize,
-      gameId: newGameId,
-      spanId: typeof newSpanInfo === 'number' ? String(newSpanInfo) : newSpanInfo?.id,
+      page: newPage as number,
+      size: newPageSize as number,
+      gameId: route.name === 'lobby-orders' ? undefined : (newGameId as GameTypeId),
+      spanId: route.name === 'lobby-orders' ? undefined : gameStore.currentSpanInfo?.id,
       status,
     })
   },
-  { deep: true },
+  { deep: true, immediate: true },
 )
 
 watch(

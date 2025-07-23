@@ -4,11 +4,11 @@ import dayjs from 'dayjs'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useAuthStore, useGameStore } from '@/stores'
-import SwitchLang from '@/assets/images/mobile/switch-lang.svg'
-import SwitchMobile from '@/assets/images/mobile/switch-mobile.svg'
+// import SwitchLang from '@/assets/images/mobile/switch-lang.svg'
+// import SwitchMobile from '@/assets/images/mobile/switch-mobile.svg'
 import Logout from '@/assets/images/mobile/mobile-logout.svg'
-import Lang from '@/assets/images/mobile/switch-lang.svg'
-import Mobile from '@/assets/images/mobile/switch-mobile.svg'
+// import Lang from '@/assets/images/mobile/switch-lang.svg'
+// import Mobile from '@/assets/images/mobile/switch-mobile.svg'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -57,12 +57,16 @@ interface MenuItem {
 const lobbyMenuItems: MenuItem[] = [
   // { text: t('lobbyNav.reports'), onClick: handleClickMenu },
   // TODO: Lobby 入口需要重構，以解耦 currentGameId (SL-616)
-  // {
-  //   text: 'lobbyNav.gameOrders',
-  //   routeName: 'game-orders',
-  //   params: { gameId: gameStore.currentGameId },
-  //   onClick: handleClickMenu,
-  // },
+  {
+    text: t('lobbyNav.kickOffResult'),
+    routeName: 'lobby-game-results',
+    onClick: handleClickMenu,
+  },
+  {
+    text: t('lobbyNav.gameOrders'),
+    routeName: 'lobby-orders',
+    onClick: handleClickMenu,
+  },
   { text: t('lobbyNav.gameRules'), onClick: handleClickMenu },
   // { text: t('lobbyNav.announcements'), onClick: handleClickMenu },
   // { text: t('lobbyNav.personalInfo'), onClick: handleClickMenu },
