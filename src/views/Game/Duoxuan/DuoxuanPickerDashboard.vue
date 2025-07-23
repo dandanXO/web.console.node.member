@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
       </template>
     </div>
 
-    <div class="flex">
+    <div class="flex h-[640px]">
       <!-- 快選區 -->
       <ExpressPicker
         @quick-select="handleQuickSelect"
