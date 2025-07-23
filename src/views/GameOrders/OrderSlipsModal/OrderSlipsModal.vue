@@ -3,7 +3,7 @@ import dayjs from 'dayjs'
 import { ref } from 'vue'
 import { OrderStatus, type Order, type OrderDataType, type OrderDetailSlip } from '@/types'
 import { usePlayTypeText } from '@/composables'
-import { getSlipPotentialWin } from '@/utils/slip'
+import { getSlipPotentialWin, getSlipResult } from '@/utils/slip'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import BaseModal from '@/components/BaseModal'
@@ -82,9 +82,7 @@ defineExpose({ showModal, close })
             <th class="text-right font-medium">
               {{ $t('gameOrders.slipsTotal') }}
             </th>
-            <th class="text-right font-medium">
-              {{ $t('gameOrders.betAmount') }}
-            </th>
+            <th class="text-right font-medium">{{ $t('gameOrders.betAmount') }}</th>
           </tr>
         </thead>
 
@@ -140,8 +138,9 @@ defineExpose({ showModal, close })
       <table class="table table-sm mt-[30px] table-fixed">
         <colgroup>
           <col class="w-[45px]" />
-          <col class="w-[342px]" />
-          <col class="w-[342px]" />
+          <col class="w-[285px]" />
+          <col class="w-[285px]" />
+          <col class="w-[115px]" />
           <col class="w-[115px]" />
           <col class="w-[115px]" />
         </colgroup>
@@ -160,6 +159,9 @@ defineExpose({ showModal, close })
             </th>
             <th class="text-right font-medium">
               {{ $t('gameOrders.potentialWin') }}
+            </th>
+            <th class="text-right font-medium">
+              {{ $t('gameOrders.result') }}
             </th>
           </tr>
         </thead>
@@ -197,6 +199,11 @@ defineExpose({ showModal, close })
             <!-- 可贏 -->
             <td class="text-right">
               {{ getSlipPotentialWin(slip) }}
+            </td>
+
+            <!-- 結果 -->
+            <td class="text-right">
+              {{ getSlipResult(slip) }}
             </td>
           </tr>
         </tbody>

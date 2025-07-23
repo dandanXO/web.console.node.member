@@ -8,3 +8,9 @@ export const getSlipPotentialWin = (
   if (potentialWin.isNaN()) return '-'
   return potentialWin.toNumber().toLocaleString('en', { maximumFractionDigits: 0 })
 }
+
+export const getSlipResult = (slip: Pick<OrderDetailSlip, 'refund_amount' | 'remain_amount'>) => {
+  const result = new BigNumber(slip.refund_amount).minus(slip.remain_amount)
+  if (result.isNaN()) return '-'
+  return result.toNumber().toLocaleString('en', { maximumFractionDigits: 0 })
+}
