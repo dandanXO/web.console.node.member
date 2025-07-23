@@ -41,11 +41,6 @@ const handleLogout = () => {
 
 const handleClickMenu = (item: MenuItem) => {
   if (item.routeName) {
-    /*
-     MobileGameStatus.vue 需要指定 gameId 來取得期號資訊, 因此需要指定 gameId, 預設為 LOTTOSIX
-    */
-    const routesToUpdateGameid = ['lobby-game-results', 'lobby-orders']
-    if (routesToUpdateGameid.includes(item.routeName)) gameStore.currentGameId = 'LOTTOSIX'
     router.push({ name: item.routeName, params: item.params })
     hideDrawer()
   }
