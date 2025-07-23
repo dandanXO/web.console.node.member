@@ -246,7 +246,7 @@ onUnmounted(() => {
         </thead>
 
         <tbody class="bg-[#494949] px-[5px] font-roboto text-[12px] text-white">
-          <template v-for="(order, index) in orders" :key="order.id">
+          <template v-for="order in orders" :key="order.id">
             <tr
               class="border-t border-[#646464] last:border-b"
               :class="{
@@ -255,10 +255,7 @@ onUnmounted(() => {
               }"
               @click="handleRowClick(order.id!)"
             >
-              <td class="min-w-[24px] py-[8px] text-center text-bw-300">
-                {{ index + 1 }}
-              </td>
-              <td class="min-w-[176px] px-[5px] py-[8px]">
+              <td class="min-w-[176px] px-[5px] py-[8px]" colspan="2">
                 <div class="flex items-center justify-between">
                   <div class="font-roboto font-bold">
                     {{ order.id }}
