@@ -8,6 +8,7 @@ export type GameTypeId =
   | 'LOTTOCA5' // 天天樂
   | 'LOTTO638' // 威力彩
   | 'SYUANRD' // 迦納彩
+  | string
 
 export interface GamePeriod {
   category: number

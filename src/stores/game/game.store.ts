@@ -95,6 +95,12 @@ export const useGameStore = defineStore('game', () => {
   watch(
     () => route.params.gameId,
     (newGameId) => {
+      if (route.name === 'lobby-orders') {
+        currentGameId.value = newGameId as GameTypeId
+      }
+      if (!newGameId) {
+        return
+      }
       if (Object.keys(gameTypeIdTitleMap).includes(newGameId as GameTypeId)) {
         currentGameId.value = newGameId as GameTypeId
       } else {

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 import { useGameStore } from '@/stores'
 import { type GameSetting } from '@/types'
@@ -7,9 +9,15 @@ import { type GameSetting } from '@/types'
 const gameStore = useGameStore()
 const isOpen = ref(false)
 const dropdownRef = ref<HTMLElement | null>(null)
+const route = useRoute()
+const emit = defineEmits(['select-all'])
+
+const currentSelectedGameId = ref(
+  route.name == 'lobby-orders' ? 'ALL' : (route.params.gameId as GameSetting['id']),
+)
 
 const selectedOption = computed(() =>
-  gameStore.availableGames.find((game) => game.id === gameStore.currentGameId),
+  gameFilterList.value.find((game) => game.id === currentSelectedGameId.value),
 )
 
 const toggleDropdown = () => {
@@ -17,16 +25,38 @@ const toggleDropdown = () => {
 }
 
 const selectOption = (setting: GameSetting) => {
-  gameStore.currentGameId = setting.id
+  if (setting.id !== 'ALL') {
+    gameStore.currentGameId = setting.id
+  } else {
+    emit('select-all')
+  }
+  currentSelectedGameId.value = setting.id
   isOpen.value = false
 }
+
+const { t } = useI18n()
 
 const handleClickOutside = (event: MouseEvent) => {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
     isOpen.value = false
   }
 }
-
+const gameFilterList = computed(() => {
+  if (route.name === 'lobby-orders' || route.name === 'game-orders') {
+    return [
+      {
+        id: 'ALL',
+        gametype_id: 'ALL',
+        name: t('games.ALL'),
+        status: 'active', // or another default value matching your GameSetting type
+        // Add any other required properties with default or placeholder values
+      } as unknown as GameSetting,
+      ...gameStore.availableGames,
+    ]
+  } else {
+    return gameStore.availableGames
+  }
+})
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
 })
@@ -59,7 +89,7 @@ onUnmounted(() => {
         class="absolute left-0 top-full z-10 mt-1 w-full rounded-lg bg-[#2e2e2e] shadow-lg"
       >
         <div
-          v-for="option in gameStore.availableGames"
+          v-for="option in gameFilterList"
           :key="option.id"
           @click="selectOption(option)"
           class="cursor-pointer p-2 hover:bg-[#3e3e3e]"

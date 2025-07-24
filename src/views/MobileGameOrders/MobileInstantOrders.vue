@@ -121,7 +121,10 @@ watch(
       page: newPage as number,
       size: newPageSize as number,
       gameId: route.name === 'lobby-orders' ? undefined : (newGameId as GameTypeId),
-      spanId: route.name === 'lobby-orders' ? undefined : gameStore.currentSpanInfo?.id,
+      spanId:
+        route.name === 'lobby-orders' || route.name === 'game-orders'
+          ? undefined
+          : gameStore.currentSpanInfo?.id,
       status,
     })
   },

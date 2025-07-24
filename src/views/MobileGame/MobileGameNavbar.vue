@@ -42,8 +42,24 @@ const handleBackToGame = () => {
     },
   })
 }
-
+const showAllOrderPage = () => {
+  router.push({
+    name: 'lobby-orders',
+  })
+}
 watch(currentGameId, (newGameId) => {
+  if (!newGameId) {
+    return
+  }
+  if (route.name === 'game-orders' || route.name === 'lobby-orders') {
+    router.push({
+      name: 'game-orders',
+      params: {
+        gameId: newGameId,
+      },
+    })
+    return
+  }
   router.push({
     name: 'game',
     params: {
@@ -75,7 +91,7 @@ onMounted(() => {
       />
     </div>
     <div class="flex items-center justify-center gap-[10px]">
-      <MobileGameSelect />
+      <MobileGameSelect @select-all="showAllOrderPage" />
       <div
         v-if="showBackToGameButton"
         @click="handleBackToGame"

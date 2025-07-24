@@ -106,13 +106,13 @@ const gameMenuItems: MenuItem[] = [
   {
     text: t('gameNav.gameResults'),
     routeName: 'game-results',
-    params: { gameId: gameStore.currentGameId },
+    params: { gameId: route.params.gameId as string },
     onClick: handleClickMenu,
   },
   {
     text: t('gameNav.gameOrders'),
     routeName: 'game-orders',
-    params: { gameId: gameStore.currentGameId },
+    params: { gameId: route.params.gameId as string },
     onClick: handleClickMenu,
   },
   // { text: t('gameNav.reports'), onClick: handleClickMenu },
