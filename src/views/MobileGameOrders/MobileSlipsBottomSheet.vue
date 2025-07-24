@@ -10,6 +10,7 @@ import { usePlayTypeText } from '@/composables'
 import { useOrderSlips } from '@/composables/useOrderSlips'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 import { getOrderStatusClass, getOrderStatusText } from './utils'
+import { getSlipResult } from '@/utils/slip'
 
 const props = defineProps<{
   activeOrder: Order<OrderDataType> | null
@@ -208,7 +209,7 @@ onMounted(() => {
             <div>
               {{
                 slip.remain_amount
-                  ? parseFloat(toFixedWithoutTrailingZero(slip.remain_amount)).toLocaleString()
+                  ? parseFloat(toFixedWithoutTrailingZero(getSlipResult(slip))).toLocaleString()
                   : '-'
               }}
             </div>
