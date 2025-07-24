@@ -91,6 +91,7 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
   }
 
   const getMobileEvenSmallClass = (value: string) => {
+    if (value === isTie) return 'text-white'
     return isEvenSmall.includes(value) ? 'text-txt-plateB' : 'text-txt-attention-normal'
   }
 
