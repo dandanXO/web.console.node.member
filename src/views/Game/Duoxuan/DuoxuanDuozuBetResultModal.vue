@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, toRef } from 'vue'
+import { ref, toRef, computed } from 'vue'
 
 import { useGameStore, useDuoxuanPlayStore } from '@/stores'
 import { getErrorMessageKey } from '@/utils/error'
@@ -26,9 +26,13 @@ const modal = ref<InstanceType<typeof BaseModal> | null>(null)
 const selfPlayStore = useDuoxuanPlayStore()
 const gameStore = useGameStore()
 
-const { reqOrders, rspOrders, totalAmount, resultOrders, isAbleToBet } = useDuoxuanBetResult(
+const { rspOrders, totalAmount, resultOrders, isAbleToBet } = useDuoxuanBetResult(
   toRef(() => props.betReqMsg),
 )
+
+const totalCount = computed(() => {
+  return resultOrders.value.reduce((total, order) => total + (order.totalCount ?? 0), 0)
+})
 
 // 開啟彈窗
 // 因為星碰下注是一次送多個 Order，所以能預先知道總共要收到幾個RSP
@@ -82,39 +86,39 @@ defineExpose({ showModal, close, addRspData })
 
       <div class="flex flex-col">
         <div
-          class="flex h-[32px] items-center px-[5px] text-[15px] font-medium text-bw-800"
+          class="flex items-center px-3 text-[15px] font-medium text-bw-800"
           v-for="(order, orderIdx) in resultOrders"
           :key="orderIdx"
         >
-          <div v-if="order.status === BetResultOrderStatus.success">
-            <span class="font-arial font-bold leading-[18px] text-wave-blue">
-              {{ order?.set?.join(',') }}
-            </span>
-            <span class="mx-[5px] text-txt-card-base"> @ </span>
-            <span class="mr-[20px] font-normal text-wave-red">2.19</span>
-            <span class="font-bold text-txt-card-base">${{ order.totalAmount }}</span>
-          </div>
-
-          <div v-else-if="order.status === BetResultOrderStatus.error">
+          <div v-if="order.status === BetResultOrderStatus.error">
             <span class="text-txt-card-base">
               {{ $t(`errorCode.${getErrorMessageKey(order.errorCode)}`) }}
             </span>
           </div>
 
-          <div v-else>
-            <span class="font-arial font-bold leading-[18px] text-wave-blue">
-              {{ order?.set?.join(',') }}
-            </span>
-            <span class="mx-[5px] text-txt-card-base"> @ </span>
-            <span class="mr-[20px] font-normal text-wave-red">2.19</span>
-            <span v-show="order.totalAmount" class="font-bold text-txt-card-base"
-              >${{ order.totalAmount }}</span
-            >
-            <span>[</span>
-            <span class="mx-1 text-txt-attention">
-              {{ $t(`shuangmianDashboard.waitingForResponse`) }}......
-            </span>
-            <span>]</span>
+          <div v-else class="flex flex-col gap-1">
+            <div v-for="(set, idx) in order.set" :key="idx">
+              <span class="font-arial font-bold leading-[18px] text-wave-blue">
+                {{ set.join(',') }}
+              </span>
+              <span class="mx-[5px] text-txt-card-base"> @ </span>
+              <span class="mr-[20px] font-normal text-wave-red">2.19</span>
+
+              <span
+                class="font-bold text-txt-card-base"
+                v-if="order.status === BetResultOrderStatus.success"
+              >
+                ${{ order.amountPerPeng }}
+              </span>
+
+              <template v-else>
+                <span>[</span>
+                <span class="mx-1 text-txt-attention">
+                  {{ $t(`shuangmianDashboard.waitingForResponse`) }}......
+                </span>
+                <span>]</span>
+              </template>
+            </div>
           </div>
         </div>
       </div>
@@ -130,7 +134,7 @@ defineExpose({ showModal, close, addRspData })
       <div
         class="divider divider-horizontal mx-[5px] w-[5px] before:w-[1px] before:bg-[#C8C8C8] after:w-[1px] after:bg-[#C8C8C8]"
       ></div>
-      <div class="font-[700] text-wave-blue">{{ reqOrders.length }}</div>
+      <div class="font-[700] text-wave-blue">{{ totalCount }}</div>
 
       <div class="ml-auto font-bold text-txt-card-tit">
         {{ $t('shuangmianDashboard.betAmount') }}
