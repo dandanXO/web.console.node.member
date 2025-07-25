@@ -95,9 +95,6 @@ onBeforeUnmount(() => {
       <ExpressPicker
         @quick-select="handleQuickSelect"
         :feature-flags-override="{
-          tensSelect: false,
-          zodiacSelectHr: false,
-          quickSelect: false,
           quickSelectHr: false,
           sumSelect: false,
           addBets: false,
