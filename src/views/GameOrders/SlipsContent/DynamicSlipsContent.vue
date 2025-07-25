@@ -53,6 +53,7 @@ const currentComponent = computed(() => {
 </script>
 
 <template>
+  {{ playId }}
   <component :is="currentComponent" :order="order" />
 </template>
 

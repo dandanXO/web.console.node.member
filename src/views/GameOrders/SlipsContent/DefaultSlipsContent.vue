@@ -15,6 +15,7 @@ const visibleSlips = computed(() => props.order.slips.slice(0, MIN_SHOWING_SLIPS
 <template>
   <div v-for="slip in visibleSlips" :key="slip.id" class="flex items-center gap-[3px] font-medium">
     <!-- 球號 -->
+
     <span class="min-w-[20px] text-wave-blue">
       {{ slip.data.data!.number }}
     </span>

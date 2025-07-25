@@ -61,6 +61,11 @@ const playId = computed(() => props.order.data?.play_id)
       <div v-else-if="playId?.startsWith('TEWEI3') || playId?.startsWith('TAIHAO')">
         {{ order.data?.slips.map((slip: any) => slip.data.symbol).join(', ') }}
       </div>
+      <!-- 多選不中-多組 5 6 7 -->
+      <div v-else-if="playId?.startsWith('DUOXUANBUZHONG')">
+        <!-- 使用 Set 去除重複的投注內容-->
+        {{ [...new Set(order.data?.slips.flatMap((slip: any) => slip.data.set))].join(', ') }}
+      </div>
 
       <!-- 預設、正碼、特碼 -->
       <div v-else>
