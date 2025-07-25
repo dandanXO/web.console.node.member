@@ -40,6 +40,9 @@ const handleLogout = () => {
 }
 
 const handleClickMenu = (item: MenuItem) => {
+  if (item.routeName === 'lobby-orders') {
+    gameStore.currentGameId = 'ALL'
+  }
   if (item.routeName) {
     router.push({ name: item.routeName, params: item.params })
     hideDrawer()

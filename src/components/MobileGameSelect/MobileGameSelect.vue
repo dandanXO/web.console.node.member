@@ -42,7 +42,7 @@ const handleClickOutside = (event: MouseEvent) => {
   }
 }
 const gameFilterList = computed(() => {
-  if (route.name === 'lobby-orders' || route.name === 'game-orders') {
+  if (route.name === 'lobby-orders') {
     return [
       {
         id: 'ALL',
