@@ -50,4 +50,4 @@ app.use(createPinia())
 app.mount('#app')
 
 // 在 mount 之後移除 loading
-document.body.classList.remove('loading')
+document.body.classList.remove('initial-loading')
