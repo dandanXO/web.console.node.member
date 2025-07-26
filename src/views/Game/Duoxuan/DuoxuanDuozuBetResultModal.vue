@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, toRef, computed } from 'vue'
+import { ref, toRef, computed, watch } from 'vue'
 
 import { useGameStore, useDuoxuanPlayStore } from '@/stores'
 import { getErrorMessageKey } from '@/utils/error'
@@ -97,19 +97,18 @@ defineExpose({ showModal, close, addRspData })
           </div>
 
           <div v-else class="flex flex-col gap-1">
-            <div v-for="(set, idx) in order.set" :key="idx">
+            <div v-for="(slip, idx) in order.slips" :key="idx">
               <span class="font-arial font-bold leading-[18px] text-wave-blue">
-                {{ set.join(',') }}
+                {{ slip.set.join(',') }}
               </span>
               <span class="mx-[5px] text-txt-card-base"> @ </span>
-              <span class="mr-[20px] font-normal text-wave-red">2.19</span>
 
-              <span
-                class="font-bold text-txt-card-base"
-                v-if="order.status === BetResultOrderStatus.success"
-              >
-                ${{ order.amountPerPeng }}
-              </span>
+              <template v-if="order.status === BetResultOrderStatus.success">
+                <span class="mr-[20px] font-normal text-wave-red">
+                  {{ Number.parseFloat(slip.reward_rate ?? '0').toFixed(2) }}
+                </span>
+                <span class="font-bold text-txt-card-base"> ${{ order.amountPerPeng }} </span>
+              </template>
 
               <template v-else>
                 <span>[</span>
