@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import BigNumber from 'bignumber.js'
 
 import { useBetUiEvents } from '@/composables'
 import { useDuoxuanPlayStore, useBetStore } from '@/stores'
@@ -28,6 +29,19 @@ const displayingDuozuSets = computed(() => {
     .filter((sets) => sets.length === duozuSetNum)
     .map((sets) => sets.sort((a, b) => Number(a) - Number(b)))
 })
+
+/**
+ * 取得多組號碼的最低賠率
+ */
+const getDuozuNumberRate = (sets: number[]) => {
+  const numberRates = sets.map((set) => {
+    const numberRate = selfPlayStore.getNumberDisplayRate(padLeadingZero(set, 2))
+
+    return numberRate
+  })
+
+  return BigNumber.min(...numberRates)
+}
 
 const handleTestConfirmBet = () => {
   // TODO remove any
@@ -74,7 +88,7 @@ onMounted(() => {
             </div>
             <div class="flex h-[18px] items-center">
               <span class="mr-[5px] text-txt-base">@</span>
-              <span class="text-wave-red">9.5</span>
+              <span class="text-wave-red">{{ getDuozuNumberRate(sets) }}</span>
             </div>
           </div>
           <img
