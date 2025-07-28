@@ -38,17 +38,22 @@ export const useDuoxuanBetResult = (reqMsg: Ref<DuoxuanBetReqMsg | undefined>) =
         // 等待回應
         return {
           status: BetResultOrderStatus.pending,
-          // FixMe: 多組的注單需要顯示各組號碼,  這裡需要確認多組的 WS 格式
-          set: reqOrder.slips.map((slip) => slip.data.set),
+          slips: reqOrder.slips.map((slip) => {
+            return {
+              set: slip.data.set,
+              reward_rate: null,
+            }
+          }),
         }
 
       const isSuccess = order.slips[0] && order.slips.every((slip) => !slip.error)
-      if (!isSuccess)
+      if (!isSuccess) {
         // 錯誤 order
         return {
           status: BetResultOrderStatus.error,
           errorCode: order.slips[0].error?.code,
         }
+      }
 
       // 成功 order
       return {
@@ -59,8 +64,12 @@ export const useDuoxuanBetResult = (reqMsg: Ref<DuoxuanBetReqMsg | undefined>) =
         totalCount: order.slips.reduce((total, slip) => total + slip.count, 0),
         // 直接取下注金額
         totalAmount: order.amount,
-        // FixMe: 多組的注單需要顯示各組號碼,  這裡需要確認多組的 WS 格式
-        set: order.slips.map((slip) => slip.data.data.set),
+        slips: order.slips.map((slip) => {
+          return {
+            set: slip.data.data.set,
+            reward_rate: slip.reward_rate,
+          }
+        }),
       }
     })
 
