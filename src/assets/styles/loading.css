@@ -1,8 +1,8 @@
-body.loading {
+body.initial-loading {
   background: #272929;
 }
 
-body:not(.loading) .loading-container {
+body:not(.initial-loading) .loading-container {
   display: none;
 }
 
