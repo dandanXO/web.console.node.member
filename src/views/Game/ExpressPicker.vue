@@ -8,15 +8,25 @@ import { useExpressPicker } from '@/composables'
 import { preventNonNumberKeyDown } from '@/utils/keyboard'
 
 interface FeatureFlags {
+  /** 快速輸入 */
   quickInput: boolean
+  /** 線數 */
   lineSelect: boolean
+  /** 十位數 */
   tensSelect: boolean
+  /** 個位數 */
   onesSelect: boolean
+  /** 個位數 hr */
   onesSelectHr: boolean
+  /** 生肖 */
   zodiacSelect: boolean
+  /** 生肖 hr */
   zodiacSelectHr: boolean
+  /** 快速選號 */
   quickSelect: boolean
+  /** 快速選號 hr */
   quickSelectHr: boolean
+  /** 十位與個位相加 */
   sumSelect: boolean
   /** 可以加注金額/車數 */
   addBets: boolean
