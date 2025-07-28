@@ -163,7 +163,7 @@ const getLeftPosition = (index: number, offset = 0) => {
             <div
               class="flex items-center justify-center text-[13px] font-medium text-txt-card-base"
             >
-              {{ spanInfo.result?.TOTAL }}
+              {{ spanInfo.result?.NS || spanInfo.result?.TOTAL || '' }}
             </div>
           </td>
         </tr>

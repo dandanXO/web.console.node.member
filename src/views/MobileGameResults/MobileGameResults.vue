@@ -182,7 +182,7 @@ onMounted(() => {
               </td>
               <td>
                 <div class="flex justify-center text-[12px] font-[400] text-white">
-                  {{ spanInfo.result?.TOTAL }}
+                  {{ spanInfo.result?.NS || spanInfo.result?.TOTAL || '' }}
                 </div>
               </td>
             </tr>
