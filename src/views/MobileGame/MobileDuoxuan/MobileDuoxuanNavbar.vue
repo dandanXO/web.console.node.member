@@ -63,9 +63,5 @@ const handleQuickSelect = (arr: number[]) => {
     </a>
   </div>
 
-  <MobileExpressPicker
-    @quick-select="handleQuickSelect"
-    :feature-flags-override="{ tensSelect: false, quickSelect: false }"
-    v-model="expressPickerOpen"
-  />
+  <MobileExpressPicker @quick-select="handleQuickSelect" v-model="expressPickerOpen" />
 </template>
