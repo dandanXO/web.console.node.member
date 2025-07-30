@@ -25,11 +25,21 @@ const toggleDropdown = () => {
 }
 
 const selectOption = (setting: GameSetting) => {
-  if (setting.id !== 'ALL') {
-    gameStore.currentGameId = setting.id
+  if (route.name == 'lobby-orders') {
+    if (setting.id !== 'ALL') {
+      gameStore.currentGameId = setting.id
+    } else {
+      gameStore.currentGameId = 'ALL'
+      emit('select-all')
+    }
   } else {
-    emit('select-all')
+    if (setting.id !== 'ALL') {
+      gameStore.currentGameId = setting.id
+    } else {
+      emit('select-all')
+    }
   }
+
   currentSelectedGameId.value = setting.id
   isOpen.value = false
 }

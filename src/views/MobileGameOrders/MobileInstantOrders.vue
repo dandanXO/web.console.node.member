@@ -120,11 +120,8 @@ watch(
     orderStore.getOrdersFromWs({
       page: newPage as number,
       size: newPageSize as number,
-      gameId: route.name === 'lobby-orders' ? undefined : (newGameId as GameTypeId),
-      spanId:
-        route.name === 'lobby-orders' || route.name === 'game-orders'
-          ? undefined
-          : gameStore.currentSpanInfo?.id,
+      gameId: newGameId === 'ALL' ? undefined : (newGameId as GameTypeId),
+      spanId: newGameId === 'ALL' ? undefined : gameStore.currentSpanInfo?.id,
       status,
     })
   },
