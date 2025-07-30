@@ -34,22 +34,38 @@ const handleTabClick = (index: number) => {
   tabIndex.value = index
   selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
 }
+/**
+ * 檢查號碼是否可以選擇
+ * @param number - 要檢查的號碼
+ * @returns {boolean} - 如果號碼可以選擇則返回 true，否則返回 false
+ */
+const checkCanSelectNumber = (number: number) => {
+  const _numString = number < 10 ? `0${number}` : number.toString()
+  return !selfPlayStore.isNumberDisabled(_numString)
+}
 
 const handleQuickSelect = (arr: number[]) => {
+  const _arr = arr.filter((num) => {
+    if (!checkCanSelectNumber(num)) {
+      return false
+    }
+    return num
+  })
+
   if (selfPlayStore.isDuoxuanDuozu) {
-    selfPlayStore.addDuoxuanDuozuNumberSet(arr)
+    selfPlayStore.addDuoxuanDuozuNumberSet(_arr)
 
     const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
-    if (arr.length === duozuSetNum) {
+    if (_arr.length === duozuSetNum) {
       selfPlayStore.currentDuozuNumberSetIndex++
       selfPlayStore.duozuSelectedSets.push([])
     }
   } else {
-    if (selfPlayStore.isSameSelectedNumbers(arr)) {
+    if (selfPlayStore.isSameSelectedNumbers(_arr)) {
       selfPlayStore.clearSelectedNumbers()
     } else {
       selfPlayStore.clearSelectedNumbers()
-      selfPlayStore.addSelectedNumbers(arr)
+      selfPlayStore.addSelectedNumbers(_arr)
     }
   }
 }

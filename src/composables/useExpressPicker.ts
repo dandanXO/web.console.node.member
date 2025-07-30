@@ -1,5 +1,5 @@
 import { storeToRefs } from 'pinia'
-import { useAppStore, useGameStore, usePlayStore, useDuoxuanPlayStore } from '@/stores'
+import { useAppStore, useGameStore, usePlayStore } from '@/stores'
 import { QuickSelectionType, SumSelectionType, type ZodiacType } from '@/types'
 import { getDigitsSum } from '@/utils/numbers'
 
@@ -7,7 +7,6 @@ export const useExpressPicker = () => {
   const appStore = useAppStore()
   const gameStore = useGameStore()
   const playStore = usePlayStore()
-  const selfPlayStore = useDuoxuanPlayStore()
   const { qiuseSets } = storeToRefs(gameStore)
 
   /**
@@ -29,9 +28,7 @@ export const useExpressPicker = () => {
       arr.push(num)
       if (num % 10 === 9) {
         num += 1
-        if (num <= 99 && checkCanSelectNumber(num)) {
-          arr.push(num)
-        }
+        arr.push(num)
       }
     }
 
@@ -46,9 +43,7 @@ export const useExpressPicker = () => {
 
     for (let num = digit === 0 ? initNumber : digit * 10; num < digit * 10 + 10; num++) {
       if (num <= numbersCount) {
-        if (checkCanSelectNumber(num)) {
-          arr.push(num)
-        }
+        arr.push(num)
       }
     }
 
@@ -63,11 +58,8 @@ export const useExpressPicker = () => {
 
     let num = digit === 0 ? initNumber : digit
     while (num <= numbersCount) {
-      const _numString = num < 10 ? `0${num}` : num.toString()
-      console.log('Checking number:', _numString, selfPlayStore.isNumberDisabled(_numString))
-      if (checkCanSelectNumber(num)) {
-        arr.push(num)
-      }
+      arr.push(num)
+
       num += 10
     }
 
@@ -90,9 +82,8 @@ export const useExpressPicker = () => {
     }
 
     while (num < endRange) {
-      if (checkCanSelectNumber(num)) {
-        arr.push(num)
-      }
+      arr.push(num)
+
       num += 10
     }
 
@@ -101,13 +92,6 @@ export const useExpressPicker = () => {
 
   const getNumbersByZodiac = (zodiac: ZodiacType) => {
     const zodiacArr = [...appStore.orderedXiaosSets[zodiac]]
-    for (let i = 0; i < zodiacArr.length; i++) {
-      const num = zodiacArr[i]
-      if (!checkCanSelectNumber(num)) {
-        zodiacArr.splice(i, 1)
-        i-- // Adjust index after removal
-      }
-    }
     return zodiacArr.filter((num) => num <= gameStore.currentGameNumbersCount)
   }
 
@@ -126,42 +110,32 @@ export const useExpressPicker = () => {
       }
       case QuickSelectionType.all: {
         for (let num = 1; num <= gameStore.currentGameNumbersCount; num++) {
-          if (checkCanSelectNumber(num)) {
-            arr.push(num)
-          }
+          arr.push(num)
         }
         break
       }
       case QuickSelectionType.odd: {
         for (let num = 1; num <= Math.ceil(gameStore.currentGameNumbersCount / 2); num++) {
-          if (checkCanSelectNumber(num * 2 - 1)) {
-            arr.push(num * 2 - 1)
-          }
+          arr.push(num * 2 - 1)
         }
         break
       }
       case QuickSelectionType.even: {
         for (let num = 1; num <= Math.floor(gameStore.currentGameNumbersCount / 2); num++) {
-          if (checkCanSelectNumber(num * 2)) {
-            arr.push(num * 2)
-          }
+          arr.push(num * 2)
         }
         break
       }
       case QuickSelectionType.big: {
         const medianNumber = Math.floor(gameStore.currentGameNumbersCount / 2)
         for (let num = medianNumber + 1; num <= medianNumber * 2; num++) {
-          if (checkCanSelectNumber(num)) {
-            arr.push(num)
-          }
+          arr.push(num)
         }
         break
       }
       case QuickSelectionType.small: {
         for (let num = 1; num <= Math.floor(gameStore.currentGameNumbersCount / 2); num++) {
-          if (checkCanSelectNumber(num)) {
-            arr.push(num)
-          }
+          arr.push(num)
         }
         break
       }
@@ -177,9 +151,7 @@ export const useExpressPicker = () => {
       case SumSelectionType.sumOdd: {
         for (let num = 1; num <= gameStore.currentGameNumbersCount; num++) {
           if (getDigitsSum(num) % 2 !== 0) {
-            if (checkCanSelectNumber(num)) {
-              arr.push(num)
-            }
+            arr.push(num)
           }
         }
         break
@@ -187,9 +159,7 @@ export const useExpressPicker = () => {
       case SumSelectionType.sumEven: {
         for (let num = 1; num <= gameStore.currentGameNumbersCount; num++) {
           if (getDigitsSum(num) % 2 === 0) {
-            if (checkCanSelectNumber(num)) {
-              arr.push(num)
-            }
+            arr.push(num)
           }
         }
         break
@@ -197,9 +167,7 @@ export const useExpressPicker = () => {
       case SumSelectionType.sumBig: {
         for (let num = 1; num <= gameStore.currentGameNumbersCount; num++) {
           if (getDigitsSum(num) > 6) {
-            if (checkCanSelectNumber(num)) {
-              arr.push(num)
-            }
+            arr.push(num)
           }
         }
         break
@@ -207,9 +175,7 @@ export const useExpressPicker = () => {
       case SumSelectionType.sumSmall: {
         for (let num = 1; num <= gameStore.currentGameNumbersCount; num++) {
           if (getDigitsSum(num) < 7) {
-            if (checkCanSelectNumber(num)) {
-              arr.push(num)
-            }
+            arr.push(num)
           }
         }
         break
@@ -225,21 +191,10 @@ export const useExpressPicker = () => {
     const endRange = digit * 100 + 100
 
     for (let num = startRange; num < endRange; num++) {
-      if (checkCanSelectNumber(num)) {
-        arr.push(num)
-      }
+      arr.push(num)
     }
 
     return arr
-  }
-  /**
-   * 檢查號碼是否可以選擇
-   * @param number - 要檢查的號碼
-   * @returns {boolean} - 如果號碼可以選擇則返回 true，否則返回 false
-   */
-  const checkCanSelectNumber = (number: number) => {
-    const _numString = number < 10 ? `0${number}` : number.toString()
-    return !selfPlayStore.isNumberDisabled(_numString)
   }
   return {
     getNumbersByLine,
