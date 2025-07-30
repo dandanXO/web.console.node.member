@@ -13,20 +13,26 @@ const playStore = usePlayStore()
 const selfPlayStore = useDuoxuanPlayStore()
 
 const handleQuickSelect = (arr: number[]) => {
+  const _arr = arr.filter((num) => {
+    if (!selfPlayStore.checkCanSelectNumber(num)) {
+      return false
+    }
+    return num
+  })
   if (selfPlayStore.isDuoxuanDuozu) {
-    selfPlayStore.addDuoxuanDuozuNumberSet(arr)
+    selfPlayStore.addDuoxuanDuozuNumberSet(_arr)
 
     const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
-    if (arr.length === duozuSetNum) {
+    if (_arr.length === duozuSetNum) {
       selfPlayStore.currentDuozuNumberSetIndex++
       selfPlayStore.duozuSelectedSets.push([])
     }
   } else {
-    if (selfPlayStore.isSameSelectedNumbers(arr)) {
+    if (selfPlayStore.isSameSelectedNumbers(_arr)) {
       selfPlayStore.clearSelectedNumbers()
     } else {
       selfPlayStore.clearSelectedNumbers()
-      selfPlayStore.addSelectedNumbers(arr)
+      selfPlayStore.addSelectedNumbers(_arr)
     }
   }
 }
