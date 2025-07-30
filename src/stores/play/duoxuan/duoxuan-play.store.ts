@@ -193,17 +193,7 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
       }
     },
   )
-  /**
-   * 檢查號碼是否可以選擇
-   * @param number - 要檢查的號碼
-   * @returns {boolean} - 如果號碼可以選擇則返回 true，否則返回 false
-   */
-  const checkCanSelectNumber = (number: number) => {
-    const _numString = number < 10 ? `0${number}` : number.toString()
-    return !isNumberDisabled(_numString)
-  }
   return {
-    checkCanSelectNumber,
     currentDuoxuanId: readonly(currentDuoxuanId),
     duoxuanBetCount,
     isDuoxuanFuxuan,

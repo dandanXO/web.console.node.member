@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
+import { padLeadingZero } from '@/utils/numbers'
 import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
 import { duoxuanBuzhongPlays, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import PlayTabs from '@/components/PlayTabs'
@@ -34,23 +35,9 @@ const handleTabClick = (index: number) => {
   tabIndex.value = index
   selfPlayStore.updateDuoxuanPlayId(duoxuanTabs[tabIndex.value].value)
 }
-// /**
-//  * 檢查號碼是否可以選擇
-//  * @param number - 要檢查的號碼
-//  * @returns {boolean} - 如果號碼可以選擇則返回 true，否則返回 false
-//  */
-// const checkCanSelectNumber = (number: number) => {
-//   const _numString = number < 10 ? `0${number}` : number.toString()
-//   return !selfPlayStore.isNumberDisabled(_numString)
-// }
 
 const handleQuickSelect = (arr: number[]) => {
-  const _arr = arr.filter((num) => {
-    if (!selfPlayStore.checkCanSelectNumber(num)) {
-      return false
-    }
-    return num
-  })
+  const _arr = arr.filter((num) => !selfPlayStore.isNumberDisabled(padLeadingZero(num, 2)))
 
   if (selfPlayStore.isDuoxuanDuozu) {
     selfPlayStore.addDuoxuanDuozuNumberSet(_arr)

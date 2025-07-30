@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import { padLeadingZero } from '@/utils/numbers'
+
 import { useDuoxuanPlayStore, usePlayStore } from '@/stores'
 import MobileExpressPicker from '../MobileExpressPicker.vue'
 import { DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
@@ -13,12 +15,8 @@ const playStore = usePlayStore()
 const selfPlayStore = useDuoxuanPlayStore()
 
 const handleQuickSelect = (arr: number[]) => {
-  const _arr = arr.filter((num) => {
-    if (!selfPlayStore.checkCanSelectNumber(num)) {
-      return false
-    }
-    return num
-  })
+  const _arr = arr.filter((num) => !selfPlayStore.isNumberDisabled(padLeadingZero(num, 2)))
+
   if (selfPlayStore.isDuoxuanDuozu) {
     selfPlayStore.addDuoxuanDuozuNumberSet(_arr)
 
