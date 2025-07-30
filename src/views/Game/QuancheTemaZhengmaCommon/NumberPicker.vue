@@ -190,7 +190,7 @@ const handleClearInput = () => {
             ]"
           >
             <input
-              class="flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
+              class="w-full flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
               type="number"
               ref="inputRef"
               :value="betUnits"
