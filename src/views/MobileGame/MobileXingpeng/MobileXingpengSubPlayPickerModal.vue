@@ -7,12 +7,7 @@ const selfPlayStore = useXingpengPlayStore()
 
 const open = defineModel<boolean>()
 
-const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = [
-  'LIANPENG',
-  'ZHUPENG',
-  'SHUANGXINGLIANZHUPENG',
-  'SHUANGLIANPENG',
-]
+const XINGPENG_SUB_PLAYS: XingpengSubPlayType[] = ['LIANPENG', 'ZHUPENG', 'SHUANGXINGLIANZHUPENG']
 
 const handleClickSubPlay = (subPlay: XingpengSubPlayType) => {
   selfPlayStore.updateXingpengNavId(subPlay)
