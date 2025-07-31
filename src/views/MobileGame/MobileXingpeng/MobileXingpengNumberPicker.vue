@@ -45,6 +45,18 @@ const isSelected = computed<boolean>(() => {
   }
 })
 
+const isNumberSelectedByPrevPillar = computed<boolean>(() => {
+  if (selfPlayStore.isZhupengLike) {
+    const hasPillarIndex = selfPlayStore.numberPillarMap[props.number] !== undefined
+    return (
+      hasPillarIndex &&
+      selfPlayStore.numberPillarMap[props.number] !== selfPlayStore.currentPillarIndex
+    )
+  }
+
+  return false
+})
+
 const isNumberEnabled = computed<boolean>(() => {
   return !!selfPlayStore.isXingpengNumberEnabled(
     props.activeOdds as XingpengPlayType,
@@ -99,7 +111,7 @@ const handleToggleNumber = (idx: number) => {
 <template>
   <MobileNumberPicker
     :rate="formatXingpengRate(rate)"
-    :disabled="!isNumberEnabled"
+    :disabled="isNumberSelectedByPrevPillar || !isNumberEnabled"
     :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"

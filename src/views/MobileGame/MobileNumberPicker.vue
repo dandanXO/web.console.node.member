@@ -28,8 +28,8 @@ defineProps<Props>()
     </div>
 
     <div
-      class="h-10 w-full rounded-[3px] bg-white px-1 pt-5 text-center font-roboto text-[15px] font-black shadow-[0_0_4px_0_#FFFFFFBD]"
-      :class="rateClass"
+      class="h-10 w-full rounded-[3px] px-1 pt-5 text-center font-roboto text-[15px] font-black shadow-[0_0_4px_0_#FFFFFFBD]"
+      :class="[rateClass, disabled ? 'bg-[#A2A2A2]' : 'bg-white']"
     >
       {{ rate }}
     </div>
