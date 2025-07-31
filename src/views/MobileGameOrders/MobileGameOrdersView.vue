@@ -9,7 +9,7 @@ import MobileInstantOrders from './MobileInstantOrders.vue'
 import MobileCategorizedOrders from './MobileCategorizedOrders.vue'
 import MobileGameOrdersTab from './MobileGameOrdersTab.vue'
 
-const currentOrderType = ref(0)
+const currentOrderType = ref<0 | 1>(0)
 const currentTab = ref<OrderStatus | 'ALL'>('ALL')
 </script>
 <template>
