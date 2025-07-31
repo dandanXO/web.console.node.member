@@ -1,22 +1,25 @@
 <script setup lang="ts">
 import { OrderStatus } from '@/types'
+import { useI18n } from 'vue-i18n'
 
 const currentTab = defineModel<OrderStatus | 'ALL'>('currentTab', { required: true })
+
+const { t } = useI18n()
 
 const tabs: {
   title: string
   type: OrderStatus | 'ALL'
 }[] = [
   {
-    title: 'gameOrders.showAll',
+    title: t('gameOrders.showAll'),
     type: 'ALL',
   },
   {
-    title: 'gameOrders.settled',
+    title: t('gameOrders.settled'),
     type: OrderStatus.REDEEMED,
   },
   {
-    title: 'gameOrders.unsettled',
+    title: t('gameOrders.unsettled'),
     type: OrderStatus.CREATED,
   },
 ]
@@ -43,7 +46,7 @@ const handleClickTab = (tabType: OrderStatus | 'ALL') => {
       :class="getTabClass(tab.type)"
       @click="handleClickTab(tab.type)"
     >
-      {{ $t(tab.title) }}
+      {{ tab.title }}
     </button>
   </div>
 </template>
