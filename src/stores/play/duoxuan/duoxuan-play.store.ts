@@ -193,7 +193,6 @@ export const useDuoxuanPlayStore = defineStore('duoxuan-play', () => {
       }
     },
   )
-
   return {
     currentDuoxuanId: readonly(currentDuoxuanId),
     duoxuanBetCount,

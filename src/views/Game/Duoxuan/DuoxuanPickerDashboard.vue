@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { ref, onBeforeUnmount, watch } from 'vue'
 
+import { padLeadingZero } from '@/utils/numbers'
 import { useAuthStore, useDuoxuanPlayStore, useGameStore, usePlayStore } from '@/stores'
 import { duoxuanBuzhongPlays, DUOXUAN_DUOZU_NUMS } from '@/utils/constants'
 import PlayTabs from '@/components/PlayTabs'
@@ -36,20 +37,22 @@ const handleTabClick = (index: number) => {
 }
 
 const handleQuickSelect = (arr: number[]) => {
+  const _arr = arr.filter((num) => !selfPlayStore.isNumberDisabled(padLeadingZero(num, 2)))
+
   if (selfPlayStore.isDuoxuanDuozu) {
-    selfPlayStore.addDuoxuanDuozuNumberSet(arr)
+    selfPlayStore.addDuoxuanDuozuNumberSet(_arr)
 
     const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
-    if (arr.length === duozuSetNum) {
+    if (_arr.length === duozuSetNum) {
       selfPlayStore.currentDuozuNumberSetIndex++
       selfPlayStore.duozuSelectedSets.push([])
     }
   } else {
-    if (selfPlayStore.isSameSelectedNumbers(arr)) {
+    if (selfPlayStore.isSameSelectedNumbers(_arr)) {
       selfPlayStore.clearSelectedNumbers()
     } else {
       selfPlayStore.clearSelectedNumbers()
-      selfPlayStore.addSelectedNumbers(arr)
+      selfPlayStore.addSelectedNumbers(_arr)
     }
   }
 }

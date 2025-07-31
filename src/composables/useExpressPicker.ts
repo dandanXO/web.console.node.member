@@ -59,6 +59,7 @@ export const useExpressPicker = () => {
     let num = digit === 0 ? initNumber : digit
     while (num <= numbersCount) {
       arr.push(num)
+
       num += 10
     }
 
@@ -82,6 +83,7 @@ export const useExpressPicker = () => {
 
     while (num < endRange) {
       arr.push(num)
+
       num += 10
     }
 
@@ -194,7 +196,6 @@ export const useExpressPicker = () => {
 
     return arr
   }
-
   return {
     getNumbersByLine,
     getNumbersByTens,
