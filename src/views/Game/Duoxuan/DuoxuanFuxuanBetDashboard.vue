@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 
 import { useBetUiEvents } from '@/composables'
 import { useDuoxuanPlayStore, useBetStore } from '@/stores'
@@ -36,6 +36,10 @@ const handleDismissBet = () => {
   betResultModalRef.value?.close()
   betStore.updateConfirmBetLoading(false)
 }
+
+const isPlaceBetDisabled = computed(() => {
+  return selfPlayStore.selectedNumbersSet.size > 8
+})
 
 onMounted(() => {
   bindBetUiEvents()
@@ -104,6 +108,7 @@ onMounted(() => {
         @placeBet="handleTestConfirmBet"
         clearAllClass="w-[102px]"
         placeBetClass="w-[102px]"
+        :disablePlaceBet="isPlaceBetDisabled"
       />
     </div>
 
