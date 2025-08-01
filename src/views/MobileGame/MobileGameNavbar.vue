@@ -66,6 +66,15 @@ watch(currentGameId, (newGameId) => {
     })
     return
   }
+  if (route.name === 'game-results') {
+    router.push({
+      name: 'game-results',
+      params: {
+        gameId: newGameId,
+      },
+    })
+    return
+  }
   router.push({
     name: 'game',
     params: {
