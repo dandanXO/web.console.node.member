@@ -35,7 +35,8 @@ export const useGameStore = defineStore('game', () => {
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
 
-  const currentGameId = ref<GameTypeId>('ALL')
+  const currentGameId = ref<GameTypeId>('LOTTOSIX')
+
   const currentGameSetting = ref<GameSetting | undefined>()
   const isEventsBinded = ref(false)
 

@@ -51,7 +51,12 @@ watch(currentGameId, (newGameId) => {
   if (!newGameId) {
     return
   }
-  if (route.name === 'lobby-orders') return
+  if (route.name === 'lobby-orders') {
+    return
+  }
+  if (route.name === 'lobby-game-results') {
+    return
+  }
   if (route.name === 'game-orders') {
     router.push({
       name: 'game-orders',

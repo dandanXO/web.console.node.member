@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { watch, toRef, onMounted } from 'vue'
+import { watch, ref, onMounted } from 'vue'
 import dayjs from 'dayjs'
+import { useRoute } from 'vue-router'
 
 import { useGameStore, useSpanStore } from '@/stores'
 import { useGameResults } from '@/composables/useGameResults'
@@ -9,15 +10,27 @@ import MobileGameResultBall from './MobileGameResultBall.vue'
 const gameStore = useGameStore()
 const spanStore = useSpanStore()
 
-const gameFilterIdRef = toRef(() => gameStore.currentGameId || 'LOTTOSIX')
+const route = useRoute()
+
+const gameFilterIdRef = ref(
+  (!gameStore.currentGameId || gameStore.currentGameId == 'ALL'
+    ? 'LOTTOSIX'
+    : gameStore.currentGameId) || 'LOTTOSIX',
+)
+
 const { formattedGameResults, getMobileEvenSmallClass, getGameResultColumnHeaders } =
   useGameResults(gameFilterIdRef)
 
 watch(
   () => gameStore.currentGameId,
   (newVal) => {
+    let _newVal = newVal || 'LOTTOSIX'
+    if (route.name === 'lobby-game-results' && newVal === 'ALL') {
+      _newVal = 'LOTTOSIX'
+    }
+
     spanStore.getGameResultsFromWs({
-      gameId: newVal || 'LOTTOSIX',
+      gameId: _newVal || 'LOTTOSIX',
     })
   },
   {
@@ -72,7 +85,10 @@ onMounted(() => {
               </th>
             </tr>
           </thead>
-          <tbody class="relative z-[1]">
+          <tbody
+            class="relative z-[1]"
+            v-if="formattedGameResults && formattedGameResults.length > 0"
+          >
             <tr v-for="spanInfo in formattedGameResults" :key="spanInfo.id">
               <td
                 class="sticky left-0 z-[1] w-[92px] min-w-[92px] border-r-2 border-r-[#494949] bg-bw-800 px-[5px]"
@@ -95,14 +111,14 @@ onMounted(() => {
                   v-if="spanInfo.claimed_at_1"
                   class="flex flex-col items-center justify-center font-roboto text-[11px] text-bw-300"
                 >
-                  <span>{{ dayjs(spanInfo.claimed_at_1).format('YYYY-MM-DD') }}</span>
-                  <span>{{ dayjs(spanInfo.claimed_at_1).format('HH:mm:ss') }}</span>
+                  <span>{{ dayjs(spanInfo?.claimed_at_1).format('YYYY-MM-DD') }}</span>
+                  <span>{{ dayjs(spanInfo?.claimed_at_1).format('HH:mm:ss') }}</span>
                 </div>
               </td>
               <td class="px-0">
                 <div class="flex items-center justify-center">
                   <div
-                    v-for="(ball, index) in spanInfo.result?.general"
+                    v-for="(ball, index) in spanInfo?.result?.general"
                     :key="index"
                     class="px-[5px]"
                   >

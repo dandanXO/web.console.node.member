@@ -15,14 +15,14 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
     return {
       general: gameResult?.result?.general?.length
         ? gameResult?.result?.general.length
-        : gameResultCountFallbackMap[gameFilterId.value as GameTypeId].general,
+        : gameResultCountFallbackMap[gameFilterId.value as GameTypeId]?.general,
       special: gameResult?.result?.special?.length
         ? gameResult?.result?.special.length
-        : gameResultCountFallbackMap[gameFilterId.value as GameTypeId].special,
+        : gameResultCountFallbackMap[gameFilterId.value as GameTypeId]?.special,
 
       taihao: gameResult?.result?.TAIHAO?.length
         ? gameResult?.result?.TAIHAO.length
-        : gameResultCountFallbackMap[gameFilterId.value as GameTypeId].taihao,
+        : gameResultCountFallbackMap[gameFilterId.value as GameTypeId]?.taihao,
     }
   })
 
@@ -55,6 +55,10 @@ export function useGameResults(gameFilterId: Ref<string | GameTypeId>) {
 
   const formattedGameResults = computed(() => {
     const ballCounts = gameResultCountFallbackMap[gameFilterId.value as GameTypeId]
+    if (!ballCounts || !gameResultCountFallbackMap[gameFilterId.value as GameTypeId]) {
+      console.warn(`No fallback counts found for game type: ${gameFilterId.value}`)
+      return []
+    }
     return spanStore.gameResults.map((gameResult) => {
       const result = gameResult.result
       return {

@@ -15,7 +15,9 @@ const emit = defineEmits(['select-all'])
 const currentSelectedGameId = ref(
   route.name == 'lobby-orders' ? 'ALL' : (route.params.gameId as GameSetting['id']),
 )
-
+if (route.name == 'lobby-game-results') {
+  currentSelectedGameId.value = 'LOTTOSIX'
+}
 const selectedOption = computed(() =>
   gameFilterList.value.find((game) => game.id === currentSelectedGameId.value),
 )
