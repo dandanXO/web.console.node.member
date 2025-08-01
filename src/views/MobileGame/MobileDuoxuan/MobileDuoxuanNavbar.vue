@@ -19,12 +19,6 @@ const handleQuickSelect = (arr: number[]) => {
 
   if (selfPlayStore.isDuoxuanDuozu) {
     selfPlayStore.addDuoxuanDuozuNumberSet(_arr)
-
-    const duozuSetNum = DUOXUAN_DUOZU_NUMS[selfPlayStore.currentDuoxuanId]
-    if (_arr.length === duozuSetNum) {
-      selfPlayStore.currentDuozuNumberSetIndex++
-      selfPlayStore.duozuSelectedSets.push([])
-    }
   } else {
     if (selfPlayStore.isSameSelectedNumbers(_arr)) {
       selfPlayStore.clearSelectedNumbers()
