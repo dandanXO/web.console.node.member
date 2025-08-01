@@ -38,7 +38,7 @@ const summaryResult = computed(() => {
     !orderStore.gameOrderTotalSummary.amount ||
     !orderStore.gameOrderTotalSummary.refund_amount
   )
-    return '-'
+    return 0
 
   return new BigNumber(orderStore.gameOrderTotalSummary?.amount || 0).minus(
     new BigNumber(orderStore.gameOrderTotalSummary?.remain_amount || 0),
@@ -74,7 +74,7 @@ onMounted(() => {
           {{ $t('gameOrders.betAmount') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ orderStore.gameOrderTotalSummary?.amount }}
+          {{ toFixedWithoutTrailingZero(orderStore.gameOrderTotalSummary?.amount, 0) }}
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
@@ -82,7 +82,7 @@ onMounted(() => {
           {{ $t('gameOrders.return') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ orderStore.gameOrderTotalSummary?.refund_amount }}
+          {{ toFixedWithoutTrailingZero(orderStore.gameOrderTotalSummary?.refund_amount, 0) }}
         </div>
       </div>
       <div class="flex flex-1 items-center justify-center">
@@ -90,7 +90,7 @@ onMounted(() => {
           {{ $t('gameOrders.result') }}
         </div>
         <div class="font-roboto text-[16px] font-[700] text-[#FFEC87]">
-          {{ summaryResult }}
+          {{ toFixedWithoutTrailingZero(Number(summaryResult), 0) }}
         </div>
       </div>
     </div>
