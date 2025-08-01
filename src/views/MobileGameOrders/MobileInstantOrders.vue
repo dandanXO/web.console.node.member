@@ -89,9 +89,14 @@ const getOrderBetResultObject = (order: Order<OrderDataType>) => {
 }
 
 watch(
-  () => [gameStore.currentGameId, gameStore.currentSpanInfo],
-  ([newGameId, newSpanInfo], [oldGameId, oldSpanInfo]) => {
-    if (newSpanInfo !== oldSpanInfo || !newGameId || newGameId !== oldGameId) {
+  () => [gameStore.currentGameId, gameStore.currentSpanInfo, props.orderStatus],
+  ([newGameId, newSpanInfo, newOrderStatus], [oldGameId, oldSpanInfo, oldOrderStatus]) => {
+    if (
+      newSpanInfo !== oldSpanInfo ||
+      !newGameId ||
+      newGameId !== oldGameId ||
+      newOrderStatus !== oldOrderStatus
+    ) {
       currentPage.value = 1
       orders.value = []
       hasMore.value = true
