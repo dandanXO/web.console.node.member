@@ -52,9 +52,10 @@ const countDownTime = computed(() => {
 <template>
   <ScrollArea class="w-full bg-main-900">
     <div
-      class="flex h-[35px] items-center justify-between text-nowrap px-[5px] font-arial text-[13px]"
+      class="flex h-[35px] items-center text-nowrap px-[5px] font-arial text-[13px]"
+      :class="gameStore.currentGameSetting?.span?.code ? 'justify-between' : 'justify-end'"
     >
-      <div class="flex items-center gap-[5px]">
+      <div class="flex items-center gap-[5px]" v-if="gameStore.currentGameSetting?.span?.code">
         <div v-if="!!spanStatus" class="font-arial text-[13px] font-bold text-[#FDFFAB]">
           {{ gameStore.currentGameSetting?.span?.code + $t('gameNav.span') }}
         </div>
