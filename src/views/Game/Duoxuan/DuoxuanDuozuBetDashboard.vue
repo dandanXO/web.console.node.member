@@ -73,7 +73,7 @@ onMounted(() => {
     </div>
 
     <!-- Inputs -->
-    <div class="max-h-[470px] flex-1 overflow-y-auto border-b bg-white text-lg text-wave-blue">
+    <div class="flex-1 overflow-y-auto border-b bg-white text-lg text-wave-blue">
       <div class="flex flex-col flex-wrap">
         <div
           v-for="(sets, index) in displayingDuozuSets"
