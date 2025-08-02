@@ -24,8 +24,11 @@ export const useZhupengPicker = () => {
     )
   })
 
+  /** 取得所有選中的球號 */
   const selectedPillarNumbers = computed(() =>
-    Object.values(numberPillarMap.value).filter((p) => p !== undefined),
+    Object.entries(numberPillarMap.value)
+      .filter(([, pillarIndex]) => pillarIndex !== undefined)
+      .map(([number]) => number),
   )
 
   const getPillarNumbers = (pillarIndex = currentPillarIndex.value) => {

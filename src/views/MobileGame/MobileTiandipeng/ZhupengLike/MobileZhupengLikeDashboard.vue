@@ -67,14 +67,15 @@ const pickerWrapperClass = computed(() => {
   return {
     'pb-24': selfPlayStore.hasCurrentPillar,
     'h-[calc(100%-64px)]':
-      !selfPlayStore.hasCurrentPillar && !selfPlayStore.selectedPillarNumbers.length,
-    'h-full pb-16': !selfPlayStore.hasCurrentPillar && selfPlayStore.selectedPillarNumbers.length,
+      !selfPlayStore.hasCurrentPillar && !selfPlayStore.pillarNumbersSets.flat().length,
+    'h-full pb-16':
+      !selfPlayStore.hasCurrentPillar && selfPlayStore.pillarNumbersSets.flat().length,
   }
 })
 
 const pillarBetModalOpen = computed(() => {
   if (selfPlayStore.isTianZhupengLike) return !selfPlayStore.hasCurrentPillar
-  return !!selfPlayStore.selectedPillarNumbers.length
+  return !!selfPlayStore.pillarNumbersSets.flat().length
 })
 
 const focusBetType = (betType?: TiandipengBetCountType) => {
@@ -175,9 +176,9 @@ onMounted(() => {
 
   <MobileBetBottomSheet
     :open="pillarBetModalOpen"
-    :number-count="selfPlayStore.selectedPillarNumbers.length"
-    :disable-clear="selfPlayStore.selectedPillarNumbers.length === 0"
-    :show-confirm="selfPlayStore.selectedPillarNumbers.length > 0"
+    :number-count="selfPlayStore.pillarNumbersSets.flat().length"
+    :disable-clear="selfPlayStore.pillarNumbersSets.flat().length === 0"
+    :show-confirm="selfPlayStore.pillarNumbersSets.flat().length > 0"
     @clear="selfPlayStore.clearAllPillarsNumbers()"
     @confirm="openBetBottomModal()"
   />

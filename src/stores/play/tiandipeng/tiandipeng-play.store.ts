@@ -10,7 +10,7 @@ import {
   type TiandipengSubPlayType,
 } from '@/types'
 import { tiandipengPlays } from '@/utils/constants'
-import { useSelectedNumbers, useZhupengPicker } from '@/composables'
+import { useSelectedNumbers, useTiandipengZhupengPicker } from '@/composables'
 import { useTiandipengNavId } from './useTiandipengNavId'
 
 export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
@@ -40,9 +40,11 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     pillarCount,
     currentPillarIndex,
     hasCurrentPillar,
-    numberPillarMap,
+    specialPillarNumbers,
+    generalPillarMap,
     pillarNumbersMap,
-    selectedPillarNumbers,
+    pillarNumbersSets,
+    selectedGeneralPillarNumbers,
     isPillarsContinuous,
     getPillarNumbers,
     getFirstEmptyPillarIndex,
@@ -54,7 +56,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     addPillarNumbers,
     clearPillarNumbers,
     clearAllPillarsNumbers,
-  } = useZhupengPicker()
+  } = useTiandipengZhupengPicker()
 
   const tiandipengControlModeDataMap = computed(() => {
     const [mode, type, group] = [
@@ -114,12 +116,12 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   }
 
   /**
-   * 判斷球號是否已經被選中，則正碼不可再選
+   * 若該正碼球號已被選中則不能再選
    */
-  const isTiandipengNumberDisabled = (number: string) => {
+  const isTiandipengZhengmaNumberDisabled = (number: string) => {
     if (isTianZhupengLike.value) {
-      const hasPillarIndex = numberPillarMap.value[number] !== undefined
-      return hasPillarIndex && numberPillarMap.value[number] !== currentPillarIndex.value
+      const hasPillarIndex = generalPillarMap.value[number] !== undefined
+      return hasPillarIndex && generalPillarMap.value[number] !== currentPillarIndex.value
     }
 
     return false
@@ -146,7 +148,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
     isTiandipengNumberAllDisabled,
-    isTiandipengNumberDisabled,
+    isTiandipengZhengmaNumberDisabled,
     updateTiandipengNavId,
     resetNumberPickers,
     sortedSelectedNumbers,
@@ -158,14 +160,16 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     hasCurrentPillar,
     pillarCount,
     currentPillarIndex,
-    numberPillarMap,
+    specialPillarNumbers,
+    generalPillarMap,
     togglePillarNumber,
     findEmptyPillarInRange,
     getPillarNumbers,
     addPillarNumbers,
     clearPillarNumbers,
     pillarNumbersMap,
-    selectedPillarNumbers,
+    pillarNumbersSets,
+    selectedGeneralPillarNumbers,
     isPillarsContinuous,
     isSamePillarNumbers,
     setCurrentPillarIndex,

@@ -8,7 +8,6 @@ import type {
   TiandipengBetCountType,
   PlayControlRewardOption,
   PlayControlRetainOption,
-  TiandipengPlayType,
 } from '@/types'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
@@ -49,7 +48,11 @@ const currentPillarType = computed(() =>
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
-    return selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
+    // 特碼
+    if (selfPlayStore.currentPillarIndex === 0)
+      return selfPlayStore.specialPillarNumbers.includes(props.number)
+    // 正碼
+    return selfPlayStore.generalPillarMap[props.number] === selfPlayStore.currentPillarIndex
   } else {
     return selfPlayStore.selectedNumbersSet.has(props.number)
   }
@@ -60,7 +63,7 @@ const isNumberAllDisabled = computed<boolean>(() => {
 })
 
 const isDisabled = computed<boolean>(() =>
-  selfPlayStore.isTiandipengNumberDisabled(paddedNumber.value),
+  selfPlayStore.isTiandipengZhengmaNumberDisabled(paddedNumber.value),
 )
 
 // TODO: 從後端取得被特殊標記的球號

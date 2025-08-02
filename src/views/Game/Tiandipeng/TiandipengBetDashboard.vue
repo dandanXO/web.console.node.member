@@ -40,7 +40,10 @@ const activeBetCountTypes = computed<TiandipengBetCountType[]>(() => {
 })
 
 const selectedNumberCount = computed(() => {
-  if (selfPlayStore.isTianZhupengLike) return selfPlayStore.selectedPillarNumbers.length
+  if (selfPlayStore.isTianZhupengLike)
+    return (
+      selfPlayStore.specialPillarNumbers.length + selfPlayStore.selectedGeneralPillarNumbers.length
+    )
 
   return selfPlayStore.selectedNumbersSet.size
 })

@@ -24,7 +24,11 @@ const paddedNumber = computed(() => padLeadingZero(props.number, 2))
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
-    return selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
+    // 特碼
+    if (selfPlayStore.currentPillarIndex === 0)
+      return selfPlayStore.specialPillarNumbers.includes(props.number)
+    // 正碼
+    return selfPlayStore.generalPillarMap[props.number] === selfPlayStore.currentPillarIndex
   } else {
     return selfPlayStore.selectedNumbersSet.has(props.number)
   }
@@ -34,8 +38,10 @@ const isNumberAllDisabled = computed<boolean>(() => {
   return !selfPlayStore.isTiandipengNumberAllDisabled(paddedNumber.value)
 })
 
-const isDisabled = computed<boolean>(() =>
-  selfPlayStore.isTiandipengNumberDisabled(paddedNumber.value),
+const isDisabled = computed<boolean>(
+  () =>
+    selfPlayStore.currentPillarIndex !== 0 &&
+    selfPlayStore.isTiandipengZhengmaNumberDisabled(paddedNumber.value),
 )
 
 const isWarning = computed<boolean>(() => gameStore.warningNumbersSet.has(props.number))
