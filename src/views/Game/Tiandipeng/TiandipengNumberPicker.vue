@@ -38,10 +38,8 @@ const isNumberAllDisabled = computed<boolean>(() => {
   return !selfPlayStore.isTiandipengNumberAllDisabled(paddedNumber.value)
 })
 
-const isDisabled = computed<boolean>(
-  () =>
-    selfPlayStore.currentPillarIndex !== 0 &&
-    selfPlayStore.isTiandipengZhengmaNumberDisabled(paddedNumber.value),
+const isNumberSelectedByOtherPillar = computed<boolean>(() =>
+  selfPlayStore.isNumberSelectedByOtherPillar(props.number),
 )
 
 const isWarning = computed<boolean>(() => gameStore.warningNumbersSet.has(props.number))
@@ -59,7 +57,7 @@ const color = computed<string>(() => {
 const containerBgColor = computed(() => {
   if (!isNumberAllDisabled.value) {
     return 'bg-txt-attention-disable'
-  } else if (isDisabled.value) {
+  } else if (isNumberSelectedByOtherPillar.value) {
     return 'bg-[#5F5F5F4D]'
   } else if (isSelected.value) {
     return 'bg-txt-attention-light'
@@ -95,14 +93,15 @@ const handleToggleNumber = (idx: number) => {
     <div
       class="flex w-full cursor-pointer items-center justify-center self-stretch p-1"
       :class="{
-        'pointer-events-none': !isNumberAllDisabled || isDisabled,
-        'group-hover:bg-txt-attention-normal': isNumberAllDisabled && !isDisabled,
+        'pointer-events-none': !isNumberAllDisabled || isNumberSelectedByOtherPillar,
+        'group-hover:bg-txt-attention-normal':
+          isNumberAllDisabled && !isNumberSelectedByOtherPillar,
       }"
       @click="handleToggleNumber(number)"
     >
       <div
         class="relative flex h-[30px] w-[30px] items-center justify-center rounded-full text-[20px] font-[700]"
-        :class="[`bg-${color}`, { 'text-[#CFCFCF]': isDisabled }]"
+        :class="[`bg-${color}`, { 'text-[#CFCFCF]': isNumberSelectedByOtherPillar }]"
       >
         {{ paddedNumber }}
 

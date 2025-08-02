@@ -118,10 +118,12 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
   /**
    * 若該正碼球號已被選中則不能再選
    */
-  const isTiandipengZhengmaNumberDisabled = (number: string) => {
+  const isNumberSelectedByOtherPillar = (number: number) => {
     if (isTianZhupengLike.value) {
+      if (currentPillarIndex.value === 0) return false
       const hasPillarIndex = generalPillarMap.value[number] !== undefined
-      return hasPillarIndex && generalPillarMap.value[number] !== currentPillarIndex.value
+      const notCurrentPillar = generalPillarMap.value[number] !== currentPillarIndex.value
+      return hasPillarIndex && notCurrentPillar
     }
 
     return false
@@ -148,7 +150,7 @@ export const useTiandipengPlayStore = defineStore('tiandipeng-play', () => {
     getTiandipengNumberRetainOptionMap,
     isTiandipengNumberEnabled,
     isTiandipengNumberAllDisabled,
-    isTiandipengZhengmaNumberDisabled,
+    isNumberSelectedByOtherPillar,
     updateTiandipengNavId,
     resetNumberPickers,
     sortedSelectedNumbers,

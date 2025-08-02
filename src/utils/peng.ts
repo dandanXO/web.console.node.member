@@ -88,7 +88,6 @@ export const getShuangLianpengCount = (l1: number, l2: number) =>
 export const getTiandipeng2LianpengCount = (specialSet: string[], generalSet: string[]) => {
   const overlap = specialSet.filter((n) => generalSet.includes(n)).length
   // 特碼區號碼數 X 正碼區號碼數 - 二區號碼重複數
-  console.log(specialSet, generalSet, overlap)
   return specialSet.length * generalSet.length - overlap
 }
 
