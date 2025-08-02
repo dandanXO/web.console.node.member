@@ -38,7 +38,7 @@ const handleDismissBet = () => {
 }
 
 const isPlaceBetDisabled = computed(() => {
-  return selfPlayStore.selectedNumbersSet.size > 8
+  return selfPlayStore.selectedNumbersSet.size > DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
 })
 
 onMounted(() => {
