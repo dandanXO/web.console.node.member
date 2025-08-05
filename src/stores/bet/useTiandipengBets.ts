@@ -2,8 +2,12 @@ import { computed, ref, watch } from 'vue'
 import BigNumber from 'bignumber.js'
 
 import type { TiandipengBetCountType } from '@/types'
-import { useTiandipengPlayStore } from '@/stores/play/tiandipeng/tiandipend-play.store'
-import { getLianpengCount, getTiandiZhupengCount, getZhupengCount } from '@/utils/peng'
+import { useTiandipengPlayStore } from '@/stores/play/tiandipeng/tiandipeng-play.store'
+import {
+  getTiandipeng2LianpengCount,
+  getTiandipeng3LianpengCount,
+  getTiandipeng3ZhupengCount,
+} from '@/utils/peng'
 
 export const useTiandipengBets = () => {
   const tiandipengPlayStore = useTiandipengPlayStore()
@@ -12,23 +16,22 @@ export const useTiandipengBets = () => {
 
   const activeTiandipengBetCounts = computed<Partial<Record<TiandipengBetCountType, number>>>(
     () => {
-      const pillarNumberCounts = Object.values(tiandipengPlayStore.pillarNumbersMap ?? {}).map(
-        (nums) => nums.length,
-      )
-
       if (tiandipengPlayStore.isTianLianpeng) {
         return {
-          TIANDIPENG2: getZhupengCount(pillarNumberCounts, 2),
-          TIANDIPENG3:
-            pillarNumberCounts.length === 2
-              ? pillarNumberCounts[0] * getLianpengCount(pillarNumberCounts[1], 2)
-              : 0,
+          TIANDIPENG2: getTiandipeng2LianpengCount(
+            tiandipengPlayStore.specialPillarNumbers.map(String),
+            tiandipengPlayStore.selectedGeneralPillarNumbers,
+          ),
+          TIANDIPENG3: getTiandipeng3LianpengCount(
+            tiandipengPlayStore.specialPillarNumbers.map(String),
+            tiandipengPlayStore.selectedGeneralPillarNumbers,
+          ),
         }
       }
 
       if (tiandipengPlayStore.isTianZhupeng) {
         return {
-          TIANDIPENG3: getTiandiZhupengCount(pillarNumberCounts),
+          TIANDIPENG3: getTiandipeng3ZhupengCount(tiandipengPlayStore.pillarNumbersSets),
         }
       }
 

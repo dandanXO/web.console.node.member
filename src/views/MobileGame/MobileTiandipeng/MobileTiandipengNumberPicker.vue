@@ -8,7 +8,6 @@ import type {
   TiandipengBetCountType,
   PlayControlRewardOption,
   PlayControlRetainOption,
-  TiandipengPlayType,
 } from '@/types'
 import { useNumberRateObject } from '@/composables'
 import MobileNumberPicker from '../MobileNumberPicker.vue'
@@ -49,7 +48,11 @@ const currentPillarType = computed(() =>
 
 const isSelected = computed<boolean>(() => {
   if (selfPlayStore.isTianZhupengLike) {
-    return selfPlayStore.numberPillarMap[props.number] === selfPlayStore.currentPillarIndex
+    // 特碼
+    if (selfPlayStore.currentPillarIndex === 0)
+      return selfPlayStore.specialPillarNumbers.includes(props.number)
+    // 正碼
+    return selfPlayStore.generalPillarMap[props.number] === selfPlayStore.currentPillarIndex
   } else {
     return selfPlayStore.selectedNumbersSet.has(props.number)
   }
@@ -59,8 +62,8 @@ const isNumberAllDisabled = computed<boolean>(() => {
   return selfPlayStore.isTiandipengNumberAllDisabled(paddedNumber.value)
 })
 
-const isDisabled = computed<boolean>(() =>
-  selfPlayStore.isTiandipengNumberDisabled(paddedNumber.value),
+const isNumberSelectedByOtherPillar = computed<boolean>(() =>
+  selfPlayStore.isNumberSelectedByOtherPillar(props.number),
 )
 
 // TODO: 從後端取得被特殊標記的球號
@@ -97,7 +100,10 @@ const ballClass = computed(() => {
 const rateClass = computed(() => {
   return [
     rateTextColor.value,
-    { '!bg-txt-attention-disable ': isNumberAllDisabled.value || isDisabled.value },
+    {
+      '!bg-txt-attention-disable ':
+        isNumberAllDisabled.value || isNumberSelectedByOtherPillar.value,
+    },
   ]
 })
 
@@ -113,7 +119,7 @@ const handleToggleNumber = (idx: number) => {
 <template>
   <MobileNumberPicker
     :rate="rate"
-    :disabled="isDisabled || isNumberAllDisabled"
+    :disabled="isNumberSelectedByOtherPillar || isNumberAllDisabled"
     :marked="isMarked"
     :number="paddedNumber"
     :selected="isSelected"
