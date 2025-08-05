@@ -35,7 +35,7 @@ const summaryResult = computed(() => {
     !orderStore.gameOrderTotalSummary.amount ||
     !orderStore.gameOrderTotalSummary.refund_amount
   )
-    return '-'
+    return 0
 
   return new BigNumber(orderStore.gameOrderTotalSummary?.amount || 0).minus(
     new BigNumber(orderStore.gameOrderTotalSummary?.remain_amount || 0),
@@ -48,7 +48,7 @@ const summaryPotentialWin = computed(() => {
     !orderStore.gameOrderTotalSummary.expect_reward_amount_2 ||
     !orderStore.gameOrderTotalSummary.remain_amount
   )
-    return '-'
+    return 0
 
   return new BigNumber(orderStore.gameOrderTotalSummary?.expect_reward_amount_2 || 0).minus(
     new BigNumber(orderStore.gameOrderTotalSummary?.remain_amount || 0),
@@ -201,7 +201,7 @@ onUnmounted(() => {
       <div class="flex w-[100px] flex-col items-end justify-start pl-[5px]">
         <span class="text-[11px] font-[500] text-white">{{ $t('gameOrders.betAmount') }} </span>
         <span class="font-roboto text-[12px] font-[500] text-[#FFEC87]">
-          {{ orderStore.gameOrderTotalSummary?.amount }}
+          {{ toFixedWithoutTrailingZero(orderStore.gameOrderTotalSummary?.amount, 0) }}
         </span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center pl-[5px]">
@@ -209,19 +209,19 @@ onUnmounted(() => {
           {{ $t('gameOrders.potentialWin') }}
         </span>
         <span class="text-right font-roboto text-[12px] font-[500] text-white">
-          {{ summaryPotentialWin }}
+          {{ toFixedWithoutTrailingZero(Number(summaryPotentialWin), 0) || '-' }}
         </span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center">
         <span class="text-[11px] font-[500] text-white">{{ $t('gameOrders.return') }} </span>
         <span class="font-roboto text-[12px] font-[500] text-txt-plateB">
-          {{ orderStore.gameOrderTotalSummary?.reward_amount }}
+          {{ toFixedWithoutTrailingZero(orderStore.gameOrderTotalSummary?.reward_amount, 0) }}
         </span>
       </div>
       <div class="flex w-[100px] flex-col items-end justify-center">
         <span class="text-[11px] font-[500] text-white">{{ $t('gameOrders.result') }} </span>
         <span class="font-roboto text-[12px] font-[500] text-txt-plateB">
-          {{ summaryResult }}
+          {{ toFixedWithoutTrailingZero(Number(summaryResult), 0) || '-' }}
         </span>
       </div>
     </div>
