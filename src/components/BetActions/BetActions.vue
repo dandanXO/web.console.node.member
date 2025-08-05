@@ -4,6 +4,7 @@ defineProps<{
   hidePlaceBet?: boolean
   clearAllClass?: ClassValue
   placeBetClass?: ClassValue
+  disablePlaceBet?: boolean
 }>()
 
 const emit = defineEmits(['clearAll', 'placeBet'])
@@ -32,6 +33,7 @@ const handlePlaceBet = () => {
       v-if="!hidePlaceBet"
       class="btn btn-primary h-6 min-h-fit rounded-[100px] border-none px-[12px] py-[4px] text-[13px] font-[700] leading-tight text-white"
       :class="placeBetClass"
+      :disabled="disablePlaceBet"
       @click="handlePlaceBet"
     >
       {{ $t('numberPickerDashboard.placeBet') }}
