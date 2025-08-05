@@ -8,6 +8,7 @@ withDefaults(
     disableClear?: boolean
     showConfirm?: boolean
     confirmText?: string
+    disablePlaceBet?: boolean
   }>(),
   { showConfirm: true },
 )
@@ -35,6 +36,7 @@ defineEmits(['clear', 'confirm'])
       <button
         v-if="showConfirm"
         class="btn h-10 min-h-0 flex-1 rounded-lg border-none bg-main-700 px-[15px] py-[10px] font-noto-sans-tc font-bold text-white"
+        :disabled="disablePlaceBet"
         @click="$emit('confirm')"
       >
         <div class="flex w-full justify-between">
