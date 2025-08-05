@@ -59,9 +59,9 @@ const handleClearInput = () => {
       {{ $t('betDashboard.betAmount') }}
     </div>
 
-    <div class="relative">
+    <div class="dropdown dropdown-end dropdown-top">
       <label
-        class="input flex h-6 w-[168px] items-center gap-[3px] rounded-[3px] pr-6 focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base disabled:bg-bw-300"
+        class="input flex h-[22px] items-center gap-[3px] rounded-[3px] bg-bw-200 px-[8px] py-[2px] focus-within:border-wave-blue focus-within:outline-none focus:bg-white focus:text-txt-card-base"
         :class="{
           'pointer-events-none': isDisabled,
           'bg-bw-200 text-txt-card-base': !betAmount,
@@ -69,9 +69,9 @@ const handleClearInput = () => {
         }"
       >
         <input
-          ref="inputRef"
+          class="w-full flex-1 border-none text-end text-[12px] outline-none placeholder:text-txt-card-base"
           type="number"
-          class="flex-1 border-none text-end text-[12px] text-txt-card-base outline-none placeholder:text-txt-card-base"
+          ref="inputRef"
           :value="betAmount"
           :placeholder="authStore.isOddsMode ? '0' : '0.00'"
           @input="handleInput"
@@ -80,14 +80,13 @@ const handleClearInput = () => {
         />
         <img
           v-show="betAmount"
-          class="mr-[-8px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
+          class="mr-[-6px] h-[14px] w-[14px] cursor-pointer rounded-full bg-bw-200 p-[2px]"
           src="@/assets/images/modal-close-icon.svg"
           alt="close button"
           @click="handleClearInput"
         />
       </label>
       <ChipSelector
-        class="absolute -top-1 right-0 -translate-y-full"
         :chips="CHIP_AMOUNTS"
         :inputRef="inputRef"
         :onChipClick="handleChipClick"
