@@ -147,8 +147,8 @@ export const duoxuanBuzhongPlays: DuoxuanBuzhongPlayType[] = [
   'DUOXUANBUZHONG08',
   'DUOXUANBUZHONG09',
   'DUOXUANBUZHONG10',
-  // 'DUOXUANBUZHONG11',
-  // 'DUOXUANBUZHONG12',
+  'DUOXUANBUZHONG11',
+  'DUOXUANBUZHONG12',
 ]
 
 export const xingpengSubPlays: XingpengSubPlayType[] = [
