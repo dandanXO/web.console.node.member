@@ -8,7 +8,15 @@ export type GameTypeId =
   | 'LOTTOCA5' // 天天樂
   | 'LOTTO638' // 威力彩
   | 'SYUANRD' // 迦納彩
-  | string
+
+export type NavbarSelectGameTypeId =
+  | 'LOTTOSIX' // 六合彩
+  | 'LOTTO649' // 大樂透
+  | 'LOTTO539' // 539
+  | 'LOTTOCA5' // 天天樂
+  | 'LOTTO638' // 威力彩
+  | 'SYUANRD' // 迦納彩
+  | 'ALL' // 全部遊戲
 
 export interface GamePeriod {
   category: number

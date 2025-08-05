@@ -8,6 +8,7 @@ import {
   type GameSetting,
   type SocketResponseData,
   type GameTypeId,
+  type NavbarSelectGameTypeId,
   type SpanInfo,
   type ShengxiaoShuangmianPlayType,
   type ShengxiaoTemaPlayType,
@@ -34,7 +35,7 @@ export const useGameStore = defineStore('game', () => {
   const playStore = usePlayStore()
   const authStore = useAuthStore()
   const socketStore = useSocketStore()
-
+  const navBarCurentSelectId = ref<NavbarSelectGameTypeId>('ALL')
   const currentGameId = ref<GameTypeId>('LOTTOSIX')
 
   const currentGameSetting = ref<GameSetting | undefined>()
@@ -299,6 +300,7 @@ export const useGameStore = defineStore('game', () => {
     maxBetUnits,
     minBetUnits,
     currentGameId,
+    navBarCurentSelectId,
     currentGameSetting,
     currentShengxiaoShuangmianId,
     currentShengxiaoTemaId,

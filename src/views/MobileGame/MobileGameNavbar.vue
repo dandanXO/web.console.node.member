@@ -42,47 +42,6 @@ const handleBackToGame = () => {
     },
   })
 }
-const showAllOrderPage = () => {
-  router.push({
-    name: 'lobby-orders',
-  })
-}
-watch(currentGameId, (newGameId) => {
-  if (!newGameId) {
-    return
-  }
-  if (route.name === 'lobby-orders') {
-    return
-  }
-  if (route.name === 'lobby-game-results') {
-    return
-  }
-  if (route.name === 'game-orders') {
-    router.push({
-      name: 'game-orders',
-      params: {
-        gameId: newGameId,
-      },
-    })
-    return
-  }
-  if (route.name === 'game-results') {
-    router.push({
-      name: 'game-results',
-      params: {
-        gameId: newGameId,
-      },
-    })
-    return
-  }
-  router.push({
-    name: 'game',
-    params: {
-      gameId: newGameId,
-      playId: playStore.currentMainPlayId,
-    },
-  })
-})
 
 onMounted(() => {
   gameStore.getGamesFromWs()
@@ -106,7 +65,7 @@ onMounted(() => {
       />
     </div>
     <div class="flex items-center justify-center gap-[10px]">
-      <MobileGameSelect @select-all="showAllOrderPage" />
+      <MobileGameSelect />
       <div
         v-if="showBackToGameButton"
         @click="handleBackToGame"

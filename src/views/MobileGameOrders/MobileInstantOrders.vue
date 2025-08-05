@@ -4,7 +4,13 @@ import BigNumber from 'bignumber.js'
 import { useRoute } from 'vue-router'
 
 import { useGameStore, useOrderStore } from '@/stores'
-import { OrderStatus, type Order, type OrderDataType, type GameTypeId } from '@/types'
+import {
+  OrderStatus,
+  type Order,
+  type OrderDataType,
+  type GameTypeId,
+  type NavbarSelectGameTypeId,
+} from '@/types'
 import { toFixedWithoutTrailingZero } from '@/utils/numbers'
 
 import MobileSlipsBottomSheet from './MobileSlipsBottomSheet.vue'
@@ -16,7 +22,9 @@ const props = defineProps<{
 }>()
 
 const gameStore = useGameStore()
+
 const orderStore = useOrderStore()
+
 const { getPlayTypeText } = usePlayTypeText()
 const route = useRoute()
 
@@ -101,6 +109,9 @@ watch(
   },
   { deep: true },
 )
+const computedNavBarCurentSelectId = computed(() => {
+  return gameStore.navBarCurentSelectId
+})
 
 watch(
   () => [
@@ -109,19 +120,20 @@ watch(
     gameStore.currentGameId,
     gameStore.currentSpanInfo,
     props.orderStatus,
+    gameStore.navBarCurentSelectId,
   ],
-  ([newPage, newPageSize, newGameId, newSpanInfo]) => {
-    if (route.name !== 'lobby-orders' && !newSpanInfo) {
-      return
-    }
-
+  ([newPage, newPageSize, _newGameId, _newSpanInfo, _newNavBarCurentSelectId]) => {
     const status = props.orderStatus === 'ALL' ? undefined : props.orderStatus
 
     orderStore.getOrdersFromWs({
       page: newPage as number,
       size: newPageSize as number,
-      gameId: newGameId === 'ALL' ? undefined : (newGameId as GameTypeId),
-      spanId: newGameId === 'ALL' ? undefined : gameStore.currentSpanInfo?.id,
+      gameId:
+        computedNavBarCurentSelectId.value === 'ALL'
+          ? undefined
+          : (computedNavBarCurentSelectId.value as GameTypeId),
+      spanId:
+        computedNavBarCurentSelectId.value === 'ALL' ? undefined : gameStore.currentSpanInfo?.id,
       status,
     })
   },

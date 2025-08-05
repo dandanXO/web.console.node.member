@@ -10,6 +10,7 @@ import Logout from '@/assets/images/mobile/mobile-logout.svg'
 // import Lang from '@/assets/images/mobile/switch-lang.svg'
 // import Mobile from '@/assets/images/mobile/switch-mobile.svg'
 import { useI18n } from 'vue-i18n'
+import { type NavbarSelectGameTypeId } from '@/types'
 
 const { t } = useI18n()
 
@@ -41,7 +42,17 @@ const handleLogout = () => {
 
 const handleClickMenu = (item: MenuItem) => {
   if (item.routeName === 'lobby-orders') {
-    gameStore.currentGameId = 'ALL'
+    gameStore.navBarCurentSelectId = gameStore.navBarCurentSelectId
+      ? gameStore.navBarCurentSelectId
+      : (item.defaultParams?.gameId as NavbarSelectGameTypeId)
+  } else if (item.routeName === 'lobby-game-results') {
+    if (gameStore.navBarCurentSelectId === 'ALL') {
+      gameStore.navBarCurentSelectId = 'LOTTOSIX'
+    } else {
+      gameStore.navBarCurentSelectId = gameStore.navBarCurentSelectId
+        ? gameStore.navBarCurentSelectId
+        : (item.defaultParams?.gameId as NavbarSelectGameTypeId)
+    }
   }
   if (item.routeName) {
     router.push({ name: item.routeName, params: item.params })
@@ -55,6 +66,7 @@ interface MenuItem {
   routeName?: string
   params?: Record<string, string>
   onClick?: (item: MenuItem) => void
+  defaultParams?: Record<string, string>
 }
 
 const lobbyMenuItems: MenuItem[] = [
@@ -62,11 +74,14 @@ const lobbyMenuItems: MenuItem[] = [
   // TODO: Lobby 入口需要重構，以解耦 currentGameId (SL-616)
   {
     text: t('lobbyNav.kickOffResult'),
+    defaultParams: { gameId: 'LOTTOSIX' },
     routeName: 'lobby-game-results',
+
     onClick: handleClickMenu,
   },
   {
     text: t('lobbyNav.gameOrders'),
+    defaultParams: { gameId: 'ALL' },
     routeName: 'lobby-orders',
     onClick: handleClickMenu,
   },

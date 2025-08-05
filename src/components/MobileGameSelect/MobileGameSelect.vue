@@ -1,44 +1,55 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { storeToRefs } from 'pinia'
 
-import { useGameStore } from '@/stores'
+import { useGameStore, usePlayStore } from '@/stores'
 import { type GameSetting } from '@/types'
 
 const gameStore = useGameStore()
+const { navBarCurentSelectId } = storeToRefs(gameStore)
 const isOpen = ref(false)
 const dropdownRef = ref<HTMLElement | null>(null)
 const route = useRoute()
-const emit = defineEmits(['select-all'])
+const router = useRouter()
 
-const currentSelectedGameId = ref(
-  route.name == 'lobby-orders' ? 'ALL' : (route.params.gameId as GameSetting['id']),
+const currentSelectedGameId = ref('')
+const playStore = usePlayStore()
+
+watch(
+  () => gameStore.navBarCurentSelectId,
+  (newGameId) => {
+    currentSelectedGameId.value = newGameId
+  },
 )
-if (route.name == 'lobby-game-results') {
-  currentSelectedGameId.value = 'LOTTOSIX'
-}
-const selectedOption = computed(() =>
-  gameFilterList.value.find((game) => game.id === currentSelectedGameId.value),
-)
+const selectedOption = computed(() => {
+  return gameFilterList.value.find((game) => game.id === currentSelectedGameId.value)
+})
 
 const toggleDropdown = () => {
   isOpen.value = !isOpen.value
 }
 
-const selectOption = (setting: GameSetting) => {
+const selectOption = (setting: any) => {
   if (route.name == 'lobby-orders') {
     if (setting.id !== 'ALL') {
       gameStore.currentGameId = setting.id
+      navBarCurentSelectId.value = setting.id
     } else {
-      gameStore.currentGameId = 'ALL'
-      emit('select-all')
+      navBarCurentSelectId.value = 'ALL'
     }
   } else {
     if (setting.id !== 'ALL') {
       gameStore.currentGameId = setting.id
-    } else {
-      emit('select-all')
+      navBarCurentSelectId.value = setting.id
+      router.push({
+        name: route.name as string,
+        params: {
+          gameId: setting.id,
+          playId: playStore.currentMainPlayId,
+        },
+      })
     }
   }
 
@@ -70,6 +81,12 @@ const gameFilterList = computed(() => {
   }
 })
 onMounted(() => {
+  if (route.params?.gameId) {
+    currentSelectedGameId.value = route.params.gameId as string
+  } else if (navBarCurentSelectId.value) {
+    currentSelectedGameId.value = navBarCurentSelectId.value
+  }
+
   document.addEventListener('click', handleClickOutside)
 })
 

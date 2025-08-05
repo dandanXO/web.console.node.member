@@ -13,7 +13,7 @@ const spanStore = useSpanStore()
 const route = useRoute()
 
 const gameFilterIdRef = ref(
-  (!gameStore.currentGameId || gameStore.currentGameId == 'ALL'
+  (!gameStore.currentGameId || gameStore.navBarCurentSelectId == 'ALL'
     ? 'LOTTOSIX'
     : gameStore.currentGameId) || 'LOTTOSIX',
 )
@@ -22,15 +22,15 @@ const { formattedGameResults, getMobileEvenSmallClass, getGameResultColumnHeader
   useGameResults(gameFilterIdRef)
 
 watch(
-  () => gameStore.currentGameId,
+  () => gameStore.navBarCurentSelectId,
   (newVal) => {
     let _newVal = newVal || 'LOTTOSIX'
-    if (route.name === 'lobby-game-results' && newVal === 'ALL') {
-      _newVal = 'LOTTOSIX'
+    if (_newVal === 'ALL') {
+      return
     }
 
     spanStore.getGameResultsFromWs({
-      gameId: _newVal || 'LOTTOSIX',
+      gameId: _newVal,
     })
   },
   {
