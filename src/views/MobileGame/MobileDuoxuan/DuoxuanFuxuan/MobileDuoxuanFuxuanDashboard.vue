@@ -44,6 +44,10 @@ const amount = computed(() => {
   return new BigNumber(amount).times(pengCount).toString()
 })
 
+const isPlaceBetDisabled = computed(() => {
+  return selfPlayStore.selectedNumbersSet.size > DUOXUAN_MAX_NUMS[selfPlayStore.currentDuoxuanId]
+})
+
 const focusBetType = (betType?: DuoxuanBuzhongPlayType) => {
   focusedBetType.value = betType
 }
@@ -123,6 +127,7 @@ onMounted(() => {
   <MobileBetBottomSheet
     :open="betBottomSheetOpen && !!selfPlayStore.selectedNumbersSet.size"
     :number-count="selfPlayStore.selectedNumbersSet.size"
+    :disablePlaceBet="isPlaceBetDisabled"
     @confirm="openBetBottomModal()"
     @clear="selfPlayStore.resetNumberPickers()"
   >
