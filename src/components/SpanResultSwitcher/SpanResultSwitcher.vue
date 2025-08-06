@@ -3,6 +3,7 @@ import { computed, ref, watch, toRef } from 'vue'
 
 import { useAppStore, useGameStore, useSpanStore } from '@/stores'
 import { padLeadingZero } from '@/utils/numbers'
+import { gameTypeIdTitleMap } from '@/utils/constants'
 import { useGameResults } from '@/composables/useGameResults'
 import { isBigNumbers, isOddNumbers } from '@/utils/game'
 
@@ -118,7 +119,7 @@ watch(
       />
 
       <div class="flex flex-row font-[700]">
-        {{ $t(`games.${gameStore.currentGameId}`)?.substring(0, 2) }}
+        {{ gameTypeIdTitleMap[gameStore.currentGameId] }}
         <div class="mx-0.5 font-[700] text-[#FDFFAB]">
           {{ currentResult?.code }}
         </div>
